@@ -3349,6 +3349,23 @@ function applyDonateConfig() {
   const empty = document.querySelector("#donate-empty");
   const main = document.querySelector("#donate-main");
   const note = document.querySelector("#donate-note");
+  const monthly = document.querySelector("#donate-monthly");
+  const monthlyLink = document.querySelector("#donate-monthly-link");
+  const monthlyNote = document.querySelector("#donate-monthly-note");
+
+  // Maandelijks steunen loopt via een externe provider (bijvoorbeeld Ko-fi).
+  // Zonder ingestelde link tonen we niets, zodat er nooit een dode knop staat.
+  const monthlyUrl = String(serverConfig.donateMonthlyUrl || "").trim();
+  const hasMonthlyUrl = /^https?:\/\//i.test(monthlyUrl);
+  if (monthly) monthly.hidden = !hasMonthlyUrl;
+  if (monthlyNote) monthlyNote.hidden = !hasMonthlyUrl;
+  if (monthlyLink && hasMonthlyUrl) {
+    monthlyLink.href = monthlyUrl;
+    monthlyLink.textContent = `♥ ${
+      String(serverConfig.donateMonthlyLabel || "Steun maandelijks").trim() ||
+      "Steun maandelijks"
+    }`;
+  }
 
   if (header) header.hidden = !configured;
   if (footer) footer.hidden = !configured;

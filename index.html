@@ -394,6 +394,11 @@
         <a class="btn brand donate-main" id="donate-main" href="#" target="_blank" rel="noopener noreferrer">♥ Doneer</a>
         <p class="donate-note" id="donate-note"></p>
       </div>
+      <div class="donate-iban donate-monthly" id="donate-monthly" hidden>
+        <p class="donate-iban-label">Automatisch steunen</p>
+        <p class="donate-note">Eens per maand via Ko-fi. Je stopt het wanneer je wilt.</p>
+        <a class="btn brand donate-main" id="donate-monthly-link" href="#" target="_blank" rel="noopener noreferrer">♥ Steun maandelijks</a>
+      </div>
       <div class="donate-iban" id="donate-iban" hidden>
         <p class="donate-iban-label" id="donate-iban-label">Rechtstreeks overschrijven</p>
         <div class="donate-iban-row">
@@ -413,7 +418,8 @@
         <code>DONATE_URL</code> of met <code>DONATE_IBAN</code>.
       </p>
       <p class="modal-fineprint">
-        Een overschrijving loopt rechtstreeks via jouw bank naar de rekening hierboven.
+        Een eenmalige overschrijving loopt rechtstreeks via jouw bank.
+        <span id="donate-monthly-note" hidden>Maandelijks steunen loopt via Ko-fi.</span>
         EasyCodey ontvangt of bewaart zelf geen betaalgegevens.
       </p>
     </div>

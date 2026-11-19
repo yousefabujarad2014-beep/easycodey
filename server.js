@@ -36,6 +36,12 @@ try {
 
 const DONATE_URL = String(process.env.DONATE_URL || siteConfig.donateUrl || "").trim();
 const DONATE_LABEL = String(process.env.DONATE_LABEL || siteConfig.donateLabel || "").trim();
+const DONATE_MONTHLY_URL = String(
+  process.env.DONATE_MONTHLY_URL || siteConfig.donateMonthlyUrl || ""
+).trim();
+const DONATE_MONTHLY_LABEL = String(
+  process.env.DONATE_MONTHLY_LABEL || siteConfig.donateMonthlyLabel || "Steun maandelijks"
+).trim();
 const DONATE_NOTE = String(process.env.DONATE_NOTE || siteConfig.donateNote || "").trim();
 const DONATE_IBAN = String(process.env.DONATE_IBAN || siteConfig.donateIban || "").trim();
 const DONATE_NAME = String(process.env.DONATE_NAME || siteConfig.donateName || "").trim();
@@ -387,6 +393,8 @@ const server = http.createServer(async (req, res) => {
       accessCodeRequired: Boolean(ACCESS_CODE),
       donateUrl: DONATE_URL,
       donateLabel: DONATE_LABEL,
+      donateMonthlyUrl: DONATE_MONTHLY_URL,
+      donateMonthlyLabel: DONATE_MONTHLY_LABEL,
       donateNote: DONATE_NOTE,
       donateIban: DONATE_IBAN,
       donateName: DONATE_NAME,

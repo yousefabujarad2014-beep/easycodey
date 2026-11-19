@@ -35,6 +35,13 @@ const DONATE_IBAN = configValue(siteConfig.donateIban, "BE69 0638 3621 2278");
 const DONATE_NAME = configValue(siteConfig.donateName, "Yousef Abujarad (EasyCodey)");
 const DONATE_BANK = configValue(siteConfig.donateBank, "Belfius");
 const DONATE_BIC = "GKCCBEBB";
+// Maandelijks steunen loopt via een externe provider (bijvoorbeeld Ko-fi).
+// Zonder geldige https-link tonen we niets, zodat er nooit een dode knop staat.
+const DONATE_MONTHLY_URL = /^https?:\/\//i.test(String(siteConfig.donateMonthlyUrl || "").trim())
+  ? String(siteConfig.donateMonthlyUrl).trim()
+  : "";
+const DONATE_MONTHLY_LABEL = configValue(siteConfig.donateMonthlyLabel, "Steun maandelijks");
+const HAS_MONTHLY = Boolean(DONATE_MONTHLY_URL);
 const BUILD_DATE = new Date().toISOString().slice(0, 10);
 const IDEAS_DIR = path.join(root, "idee");
 const OVERVIEW_DIR = path.join(root, "projecten");
@@ -1850,6 +1857,31 @@ function renderDonatePage() {
     155
   );
 
+  const amountsNote = HAS_MONTHLY
+    ? "Kies zelf een bedrag. Ook €1 is welkom. Overschrijf eenmalig via je bank of steun maandelijks via Ko-fi."
+    : "Kies zelf een bedrag. Ook €1 is welkom. Je kunt één keer of maandelijks overschrijven.";
+  const transparencyIncasso = HAS_MONTHLY
+    ? "<li>Er is geen SEPA-automatische incasso van je bankrekening. Maandelijks steunen loopt via Ko-fi en stop je zelf.</li>"
+    : "<li>Er is geen automatische incasso en geen abonnement. Jij kiest zelf of en wanneer je overschrijft.</li>";
+  const monthlyFaq = HAS_MONTHLY
+    ? "<p>Ja. Eenmalig via Overschrijven hierboven, of maandelijks via Ko-fi. Bij Ko-fi kies je zelf het bedrag en de frequentie en stop je wanneer je wilt. Een doorlopende opdracht in je eigen bankapp kan ook.</p>"
+    : "<p>Ja, via een doorlopende opdracht of periodieke overschrijving in je eigen bankapp. De site stelt dat niet automatisch in.</p>";
+  const monthlySection = HAS_MONTHLY
+    ? `
+    <section class="panel install-section donate-monthly" id="maandelijks">
+      <h2>Maandelijks steunen via Ko-fi</h2>
+      <p>
+        Wil je EasyCodey elke maand een klein bedrag geven? Dat kan via Ko-fi. Je kiest zelf
+        het bedrag en de frequentie; Ko-fi regelt de betaling en jij stopt wanneer je wilt.
+      </p>
+      <a class="btn brand donate-main" href="${esc(DONATE_MONTHLY_URL)}" target="_blank" rel="noopener noreferrer">♥ ${esc(DONATE_MONTHLY_LABEL)}</a>
+      <p class="static-note">
+        De maandelijkse betaling loopt volledig via Ko-fi. EasyCodey ontvangt of bewaart zelf geen kaart- of betaalgegevens.
+      </p>
+    </section>
+    `
+    : "";
+
   const ld = {
     "@context": "https://schema.org",
     "@graph": [
@@ -1926,7 +1958,7 @@ function renderDonatePage() {
           <span class="donate-amount">€10</span>
           <span class="donate-amount">€25</span>
         </div>
-        <p class="static-note">Kies zelf een bedrag. Ook €1 is welkom. Je kunt één keer of maandelijks overschrijven.</p>
+        <p class="static-note">${amountsNote}</p>
       </section>
 
       <section class="panel">
@@ -1947,7 +1979,7 @@ function renderDonatePage() {
         </p>
       </section>
     </div>
-
+${monthlySection}
     <section class="panel install-section">
       <h2><span class="h2-num">1</span> Zo doneer je in 4 stappen</h2>
       <ol class="donate-steps">
@@ -1978,7 +2010,7 @@ function renderDonatePage() {
       <h2><span class="h2-num">3</span> Transparantie</h2>
       <ul class="tips">
         <li>Donaties zijn vrijwillig. Je kunt EasyCodey gratis blijven gebruiken, met of zonder donatie.</li>
-        <li>Er is geen automatische incasso en geen abonnement. Jij kiest zelf of en wanneer je overschrijft.</li>
+        ${transparencyIncasso}
         <li>De site verwerkt geen betalingen en bewaart geen IBAN-, kaart- of betaalgegevens van bezoekers.</li>
         <li>Er is geen tegenprestatie: je krijgt geen extra functies, geen reclame verwijderd en geen fiscaal attest.</li>
         <li>EasyCodey is geen vzw, stichting of erkend goed doel. Het is een persoonlijk project van ${esc(DONATE_NAME)}.</li>
@@ -2000,7 +2032,7 @@ function renderDonatePage() {
         </details>
         <details>
           <summary>Kan ik maandelijks doneren?</summary>
-          <p>Ja, via een doorlopende opdracht of periodieke overschrijving in je eigen bankapp. De site stelt dat niet automatisch in.</p>
+          ${monthlyFaq}
         </details>
         <details>
           <summary>Krijg ik een bevestiging of factuur?</summary>
