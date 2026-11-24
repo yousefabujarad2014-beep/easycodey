@@ -1,0 +1,686 @@
+/* EasyCodey meertaligheid: Nederlands (standaard), Engels en Frans.
+   De sleutels zijn de bestaande Nederlandse teksten. Zo blijft de app ook
+   zonder vertaling werken: onbekende teksten blijven gewoon Nederlands. */
+
+const STORE_KEY = "easycodey.locale.v1";
+export const LOCALES = ["nl", "en", "fr"];
+export const LOCALE_NAMES = {
+  nl: "Nederlands",
+  en: "English",
+  fr: "Français"
+};
+
+/* [English, Français] per Nederlandse sleutel. */
+const PAIRS = {
+  /* --- algemeen / navigatie --- */
+  "Sluiten": ["Close", "Fermer"],
+  "Annuleren": ["Cancel", "Annuler"],
+  "Ja": ["Yes", "Oui"],
+  "Nee": ["No", "Non"],
+  "OK": ["OK", "OK"],
+  "Terug": ["Back", "Retour"],
+  "Verder": ["Continue", "Continuer"],
+  "Volgende": ["Next", "Suivant"],
+  "Vorige": ["Previous", "Précédent"],
+  "Klaar": ["Done", "Terminé"],
+  "Klaar.": ["Done.", "Terminé."],
+  "Ga verder": ["Continue", "Continuer"],
+  "Begin nu": ["Start now", "Commencer"],
+  "Open": ["Open", "Ouvrir"],
+  "Bekijk": ["View", "Voir"],
+  "Kopieer": ["Copy", "Copier"],
+  "Kopiëren lukte niet.": ["Copying failed.", "La copie a échoué."],
+  "Code gekopieerd.": ["Code copied.", "Code copié."],
+  "Alle projectcode gekopieerd.": ["All project code copied.", "Tout le code du projet a été copié."],
+  "Deeltekst gekopieerd. Plak hem in WhatsApp, e-mail of een bericht.": ["Text copied. Paste it into WhatsApp, email or a message.", "Texte copié. Collez-le dans WhatsApp, un e-mail ou un message."],
+  "Kopieer IBAN": ["Copy IBAN", "Copier l'IBAN"],
+  "IBAN gekopieerd.": ["IBAN copied.", "IBAN copié."],
+  "Alles": ["All", "Tout"],
+  "Alle projecten": ["All projects", "Tous les projets"],
+  "Alle projecten — EasyCodey": ["All projects — EasyCodey", "Tous les projets — EasyCodey"],
+  "Alle Python-projecten": ["All Python projects", "Tous les projets Python"],
+  "Home": ["Home", "Accueil"],
+  "Startpagina": ["Home", "Accueil"],
+  "Profiel": ["Profile", "Profil"],
+  "Mijn profiel": ["My profile", "Mon profil"],
+  "Mijn profiel — EasyCodey": ["My profile — EasyCodey", "Mon profil — EasyCodey"],
+  "Voortgang": ["Progress", "Progression"],
+  "Jouw voortgang": ["Your progress", "Votre progression"],
+  "Jouw voortgang — EasyCodey": ["Your progress — EasyCodey", "Votre progression — EasyCodey"],
+  "Mijn EasyCodey-voortgang": ["My EasyCodey progress", "Ma progression EasyCodey"],
+  "Diploma": ["Diploma", "Diplôme"],
+  "Diploma — EasyCodey": ["Diploma — EasyCodey", "Diplôme — EasyCodey"],
+  "Bekijk je diploma": ["View your diploma", "Voir votre diplôme"],
+  "Mijn ideeën": ["My ideas", "Mes idées"],
+  "Mijn ideeën — EasyCodey": ["My ideas — EasyCodey", "Mes idées — EasyCodey"],
+  "Instellingen": ["Settings", "Paramètres"],
+  "Instellingen opgeslagen.": ["Settings saved.", "Paramètres enregistrés."],
+  "Taal": ["Language", "Langue"],
+  "Taalkeuze": ["Language", "Choix de la langue"],
+  "Op dit apparaat bewaard.": ["Saved on this device.", "Enregistré sur cet appareil."],
+  "Doneren": ["Donate", "Faire un don"],
+  "Doneer aan EasyCodey": ["Donate to EasyCodey", "Faire un don à EasyCodey"],
+  "Steun EasyCodey": ["Support EasyCodey", "Soutenir EasyCodey"],
+  "Steun maandelijks": ["Support monthly", "Soutenir chaque mois"],
+  "Rechtstreeks overschrijven": ["Bank transfer", "Virement bancaire"],
+  "Meer over steunen": ["More about supporting", "En savoir plus sur le soutien"],
+  "Kopieer IBAN": ["Copy IBAN", "Copier l'IBAN"],
+  "Zoek een project": ["Search a project", "Rechercher un projet"],
+  "Zoeken": ["Search", "Rechercher"],
+  "Zoekfunctie": ["Search", "Recherche"],
+  "Filter": ["Filter", "Filtre"],
+  "Filters": ["Filters", "Filtres"],
+  "Filter op tijdsduur": ["Filter by duration", "Filtrer par durée"],
+  "Sorteer projecten": ["Sort projects", "Trier les projets"],
+  "Sorteren": ["Sort", "Trier"],
+  "Wis filters": ["Clear filters", "Effacer les filtres"],
+  "Meer laden": ["Load more", "Charger plus"],
+  "Categorie": ["Category", "Catégorie"],
+  "Niveau": ["Level", "Niveau"],
+  "Tijdsduur": ["Duration", "Durée"],
+  "Beginner": ["Beginner", "Débutant"],
+  "Gemiddeld": ["Intermediate", "Intermédiaire"],
+  "Gevorderd": ["Advanced", "Avancé"],
+  "Aanbevolen": ["Recommended", "Recommandé"],
+  "Nieuwste": ["Newest", "Plus récents"],
+  "Naam (A-Z)": ["Name (A-Z)", "Nom (A-Z)"],
+  "Kort": ["Short", "Court"],
+  "Moeilijk": ["Hard", "Difficile"],
+  "Alle niveaus": ["All levels", "Tous les niveaux"],
+  "Alle categorieën": ["All categories", "Toutes les catégories"],
+  "Alle tijden": ["All durations", "Toutes les durées"],
+
+  /* --- home / projecten --- */
+  "161 Python-projecten, stap voor stap uitgelegd. Met voortgang, een programmeer-editor en een AI-coach.": ["161 Python projects explained step by step. With progress, a code editor and an AI coach.", "161 projets Python expliqués étape par étape. Avec progression, un éditeur de code et un coach IA."],
+  "161 Python-projecten, stap voor stap uitgelegd. Programmeer direct in je browser.": ["161 Python projects explained step by step. Code right in your browser.", "161 projets Python expliqués étape par étape. Codez directement dans votre navigateur."],
+  "Leer gratis Python met 161 projecten op EasyCodey.": ["Learn Python for free with 161 projects on EasyCodey.", "Apprenez Python gratuitement avec 161 projets sur EasyCodey."],
+  "Nieuw hier?": ["New here?", "Nouveau ici ?"],
+  "Begin met één klein project.": ["Start with one small project.", "Commencez par un petit projet."],
+  "Begin met een project": ["Start with a project", "Commencez par un projet"],
+  "Ik leg elke stap uit.": ["I explain every step.", "J'explique chaque étape."],
+  "korte stappen.": ["short steps.", "étapes courtes."],
+  "Later": ["Later", "Plus tard"],
+  "Verder waar je was": ["Continue where you were", "Reprendre là où vous étiez"],
+  "Verder waar je was": ["Continue where you were", "Reprendre là où vous étiez"],
+  "Bekijk project": ["View project", "Voir le projet"],
+  "Je hebt dit project al afgerond. Bekijk het nog eens of kies iets nieuws.": ["You have already finished this project. Review it or choose something new.", "Vous avez déjà terminé ce projet. Revoyez-le ou choisissez autre chose."],
+  "stappen klaar. Ga gewoon verder.": ["steps done. Just carry on.", "étapes terminées. Continuez simplement."],
+  "van": ["of", "sur"],
+  "Projecten met voortgang": ["Projects with progress", "Projets avec progression"],
+  "nog niet afgerond": ["not finished yet", "pas encore terminé"],
+  "✓ Afgerond": ["✓ Completed", "✓ Terminé"],
+  "Geen projecten gevonden": ["No projects found", "Aucun projet trouvé"],
+  "Geen projecten in deze categorie": ["No projects in this category", "Aucun projet dans cette catégorie"],
+  "Geen projecten in deze selectie.": ["No projects in this selection.", "Aucun projet dans cette sélection."],
+  "Geen geldige projecten gevonden.": ["No valid projects found.", "Aucun projet valide trouvé."],
+  "Kies een andere categorie.": ["Choose another category.", "Choisissez une autre catégorie."],
+  "Pas je filters aan of vraag de AI om een project op maat.": ["Adjust your filters or ask the AI for a custom project.", "Ajustez vos filtres ou demandez à l'IA un projet sur mesure."],
+  "Bedoelde je …?": ["Did you mean …?", "Vouliez-vous dire … ?"],
+  "Kleine typfout? Misschien bedoelde je een van deze:": ["Small typo? Maybe you meant one of these:", "Petite faute ? Vouliez-vous dire l'un de ceux-ci :"],
+  "Geen projecten gevonden": ["No projects found", "Aucun projet trouvé"],
+  "Deze pagina bestaat niet": ["This page does not exist", "Cette page n'existe pas"],
+  "Project niet gevonden": ["Project not found", "Projet introuvable"],
+  "Dit project bestaat niet meer of de link is oud.": ["This project no longer exists or the link is old.", "Ce projet n'existe plus ou le lien est ancien."],
+  "Ga terug naar de projectbibliotheek en kies een project.": ["Go back to the project library and choose a project.", "Revenez à la bibliothèque de projets et choisissez-en un."],
+  "Project afgerond! 🎉": ["Project completed! 🎉", "Projet terminé ! 🎉"],
+  "Project afgerond. Goed bezig!": ["Project completed. Well done!", "Projet terminé. Bravo !"],
+  "Markeer als afgerond": ["Mark as completed", "Marquer comme terminé"],
+  "Vink een stap af zodra je code werkt.": ["Tick a step as soon as your code works.", "Cochez une étape dès que votre code fonctionne."],
+  "Test je code na elke stap.": ["Test your code after every step.", "Testez votre code après chaque étape."],
+  "Bewaar een werkende versie voordat je verder bouwt.": ["Save a working version before building further.", "Enregistrez une version fonctionnelle avant de continuer."],
+  "Kijk naar de genoemde regel en de regel erboven. Vaak ontbreekt een dubbele punt, haakje of aanhalingsteken.": ["Look at the mentioned line and the one above it. Often a colon, bracket or quote is missing.", "Regardez la ligne indiquée et celle du dessus. Il manque souvent un deux-points, un crochet ou un guillemet."],
+
+  /* --- detail / code --- */
+  "👀 Bekijk de demo": ["👀 View the demo", "👀 Voir la démo"],
+  "📖 Bekijk de code": ["📖 View the code", "📖 Voir le code"],
+  "🚀 Gebruik de code": ["🚀 Use the code", "🚀 Utiliser le code"],
+  "🚀 Voer uit": ["🚀 Run", "🚀 Exécuter"],
+  "Python-uitvoer": ["Python output", "Sortie Python"],
+  "Python-ruimte": ["Python playground", "Espace Python"],
+  "Code-kleuren konden niet worden getekend.": ["Code colours could not be rendered.", "Les couleurs du code n'ont pas pu être affichées."],
+  "Uitvoer verschijnt hier.": ["Output appears here.", "La sortie apparaît ici."],
+  "(geen uitvoer)": ["(no output)", "(aucune sortie)"],
+  "Typ eerst wat code.": ["Type some code first.", "Tapez d'abord du code."],
+  "Voer eerst je code uit. Daarna kan ik de fout uitleggen.": ["Run your code first. Then I can explain the error.", "Exécutez d'abord votre code. Je pourrai ensuite expliquer l'erreur."],
+  "De foutregel is niet meer beschikbaar. Voer de code opnieuw uit.": ["The error line is no longer available. Run the code again.", "La ligne d'erreur n'est plus disponible. Exécutez à nouveau le code."],
+  "Er ging iets mis. Lees de uitleg onder de uitvoer.": ["Something went wrong. Read the explanation below the output.", "Une erreur s'est produite. Lisez l'explication sous la sortie."],
+  "Wat je kunt doen:": ["What you can do:", "Ce que vous pouvez faire :"],
+  "Technische foutmelding (voor gevorderden):": ["Technical error (for advanced users):", "Erreur technique (pour les utilisateurs avancés) :"],
+  "Kopieer alle code": ["Copy all code", "Copier tout le code"],
+  "Regel": ["Line", "Ligne"],
+  "kolom": ["column", "colonne"],
+  "Projectcode opnieuw geladen.": ["Project code reloaded.", "Code du projet rechargé."],
+  "Projectcode opnieuw laden? Je aanpassingen in de editor worden vervangen.": ["Reload project code? Your editor changes will be replaced.", "Recharger le code du projet ? Vos modifications seront remplacées."],
+  "De demo kon niet laden. Je ziet nu de volledige code.": ["The demo could not load. You now see the full code.", "La démo n'a pas pu se charger. Vous voyez maintenant le code complet."],
+  "Preview-module niet geladen, code-weergave blijft werken.": ["Preview module not loaded, code view still works.", "Module d'aperçu non chargé, la vue code fonctionne toujours."],
+  "Er is nog geen code om te downloaden.": ["There is no code to download yet.", "Il n'y a pas encore de code à télécharger."],
+  "Je code is gedownload.": ["Your code has been downloaded.", "Votre code a été téléchargé."],
+  "Downloaden lukte niet. Controleer je internet en probeer opnieuw.": ["Download failed. Check your internet and try again.", "Échec du téléchargement. Vérifiez votre connexion et réessayez."],
+
+  /* --- python / editor --- */
+  "Python-uitvoer": ["Python output", "Sortie Python"],
+  "Python-ruimte": ["Python playground", "Espace Python"],
+  "Python wordt gedownload (eenmalig, ±10 MB)…": ["Python is downloading (once, ~10 MB)…", "Téléchargement de Python (une fois, ~10 Mo)…"],
+  "Python laden (eenmalig, ±10 MB)…": ["Loading Python (once, ~10 MB)…", "Chargement de Python (une fois, ~10 Mo)…"],
+  "Python kon niet worden gedownload. Probeer het later opnieuw.": ["Python could not be downloaded. Try again later.", "Python n'a pas pu être téléchargé. Réessayez plus tard."],
+  "Pyodide kon niet worden geladen.": ["Pyodide could not be loaded.", "Pyodide n'a pas pu être chargé."],
+  "Pyodide kon niet worden geladen. Controleer je internetverbinding.": ["Pyodide could not be loaded. Check your internet connection.", "Pyodide n'a pas pu être chargé. Vérifiez votre connexion Internet."],
+  "Python is klaar voor offline gebruik.": ["Python is ready for offline use.", "Python est prêt pour une utilisation hors ligne."],
+  "Python is al klaar voor offline gebruik.": ["Python is already ready for offline use.", "Python est déjà prêt pour une utilisation hors ligne."],
+  "Klaar: Python werkt nu ook zonder internet.": ["Done: Python now works offline too.", "Terminé : Python fonctionne aussi hors ligne."],
+  "Sneltoetsen voor code": ["Keyboard shortcuts for code", "Raccourcis clavier pour le code"],
+  "Tekens in je editor": ["Characters in your editor", "Caractères dans votre éditeur"],
+  "Weet je zeker dat je je code wilt wissen?": ["Are you sure you want to clear your code?", "Voulez-vous vraiment effacer votre code ?"],
+  "Toon wachtwoord": ["Show password", "Afficher le mot de passe"],
+  "Verberg wachtwoord": ["Hide password", "Masquer le mot de passe"],
+  "Code of wachtwoord": ["Code or password", "Code ou mot de passe"],
+
+  /* --- profiel / account --- */
+  "Jouw naam": ["Your name", "Votre nom"],
+  "Jouw wachtwoord": ["Your password", "Votre mot de passe"],
+  "Bijv. Yousef": ["e.g. Yousef", "ex. Yousef"],
+  "Kies je account": ["Choose your account", "Choisissez votre compte"],
+  "Kies een naam en wachtwoord. Geen e-mail, geen gedoe. Je voortgang blijft op dit apparaat.": ["Choose a name and password. No email, no hassle. Your progress stays on this device.", "Choisissez un nom et un mot de passe. Pas d'e-mail, pas de tracas. Votre progression reste sur cet appareil."],
+  "Profielen op dit toestel": ["Profiles on this device", "Profils sur cet appareil"],
+  "Gast": ["Guest", "Invité"],
+  "Account niet gevonden.": ["Account not found.", "Compte introuvable."],
+  "Geen account met deze naam. Maak er eerst een aan.": ["No account with this name. Create one first.", "Aucun compte avec ce nom. Créez-en un d'abord."],
+  "Er bestaat al een account met deze naam.": ["An account with this name already exists.", "Un compte avec ce nom existe déjà."],
+  "Dat wachtwoord klopt niet.": ["That password is incorrect.", "Ce mot de passe est incorrect."],
+  "Dat wachtwoord klopt niet. Probeer opnieuw.": ["That password is incorrect. Try again.", "Ce mot de passe est incorrect. Réessayez."],
+  "Die code of dat wachtwoord klopt niet. Probeer opnieuw.": ["That code or password is incorrect. Try again.", "Ce code ou mot de passe est incorrect. Réessayez."],
+  "Profiel niet gevonden.": ["Profile not found.", "Profil introuvable."],
+  "Account verwijderd.": ["Account deleted.", "Compte supprimé."],
+  "Het eigenaarsaccount kan niet verwijderd worden.": ["The owner account cannot be deleted.", "Le compte propriétaire ne peut pas être supprimé."],
+  "Deze naam is voorbehouden voor de eigenaar van EasyCodey.": ["This name is reserved for the owner of EasyCodey.", "Ce nom est réservé au propriétaire d'EasyCodey."],
+  "Vul je naam in.": ["Enter your name.", "Saisissez votre nom."],
+  "Kies een naam van minstens 2 tekens.": ["Choose a name of at least 2 characters.", "Choisissez un nom d'au moins 2 caractères."],
+  "Kies een wachtwoord van minstens 4 tekens.": ["Choose a password of at least 4 characters.", "Choisissez un mot de passe d'au moins 4 caractères."],
+  "Kies een wachtwoord van maximaal 64 tekens.": ["Choose a password of at most 64 characters.", "Choisissez un mot de passe de 64 caractères maximum."],
+  "Naam mag niet leeg zijn.": ["Name cannot be empty.", "Le nom ne peut pas être vide."],
+  "Welkom terug": ["Welcome back", "Bon retour"],
+  "Test je code na elke stap.": ["Test your code after every step.", "Testez votre code après chaque étape."],
+
+  /* --- voortgang / streak / diploma --- */
+  "Dagelijkse leerserie": ["Daily learning streak", "Série d'apprentissage quotidienne"],
+  "Je leerserie: dagen op rij geoefend": ["Your streak: days practised in a row", "Votre série : jours d'entraînement consécutifs"],
+  "dag": ["day", "jour"],
+  "dagen": ["days", "jours"],
+  "op rij": ["in a row", "d'affilée"],
+  "beste:": ["best:", "record :"],
+  "beste serie": ["best streak", "meilleure série"],
+  "dagen geoefend": ["days practised", "jours d'entraînement"],
+  "Vandaag is de eerste dag van je serie. Kom morgen terug om hem te verlengen.": ["Today is the first day of your streak. Come back tomorrow to extend it.", "Aujourd'hui est le premier jour de votre série. Revenez demain pour la prolonger."],
+  "Je hebt vandaag al geoefend. Mooi bezig — je serie blijft groeien!": ["You have already practised today. Well done — your streak keeps growing!", "Vous vous êtes déjà entraîné aujourd'hui. Bravo — votre série continue de grandir !"],
+  "Oefen vandaag om je serie te verlengen.": ["Practise today to extend your streak.", "Entraînez-vous aujourd'hui pour prolonger votre série."],
+  "Op weg naar je diploma": ["On your way to your diploma", "En route vers votre diplôme"],
+  "Groot EasyCodey-diploma": ["Large EasyCodey diploma", "Grand diplôme EasyCodey"],
+  "Je grote diploma is klaar om te printen.": ["Your large diploma is ready to print.", "Votre grand diplôme est prêt à imprimer."],
+  "Voor de oprichter en eigenaar van EasyCodey: voor het bouwen, beheren en blijven verbeteren van een gratis leerplek voor iedereen.": ["For the founder and owner of EasyCodey: for building, managing and continuously improving a free learning place for everyone.", "Pour le fondateur et propriétaire d'EasyCodey : pour construire, gérer et améliorer sans cesse un lieu d'apprentissage gratuit pour tous."],
+  "Je hebt 10 Python-projecten helemaal afgerond en laten zien dat je stap voor stap kunt bouwen, testen en verbeteren.": ["You have completed 10 Python projects and shown that you can build, test and improve step by step.", "Vous avez terminé 10 projets Python et montré que vous savez construire, tester et améliorer étape par étape."],
+  "Diploma Bedrijfseigenaar": ["Business Owner Diploma", "Diplôme de propriétaire d'entreprise"],
+  "EasyCodey-diploma": ["EasyCodey diploma", "Diplôme EasyCodey"],
+  "Voortgang gewist.": ["Progress cleared.", "Progression effacée."],
+  "Voortgang gereset.": ["Progress reset.", "Progression réinitialisée."],
+  "Alles is gewist. Je begint met een lege app.": ["Everything has been cleared. You start with an empty app.", "Tout a été effacé. Vous partez d'une application vide."],
+  "Niets gewist. Typ precies WISSEN om te bevestigen.": ["Nothing cleared. Type WISSEN exactly to confirm.", "Rien n'a été effacé. Tapez exactement WISSEN pour confirmer."],
+  "Typ WISSEN (met hoofdletters) om alles te verwijderen:": ["Type WISSEN (in capitals) to delete everything:", "Tapez WISSEN (en majuscules) pour tout supprimer :"],
+  "Bezig met opruimen…": ["Cleaning up…", "Nettoyage en cours…"],
+
+  /* --- tellers --- */
+  "unieke bezoekers": ["unique visitors", "visiteurs uniques"],
+  "unieke installaties": ["unique installs", "installations uniques"],
+  "actieve apps": ["active apps", "applications actives"],
+  "bezoeken": ["visits", "visites"],
+  "APK-downloads": ["APK downloads", "téléchargements APK"],
+  "bezoek": ["visit", "visite"],
+  "installatie": ["install", "installation"],
+  "installaties": ["installs", "installations"],
+  "downloads": ["downloads", "téléchargements"],
+  "vandaag": ["today", "aujourd'hui"],
+  "week": ["week", "semaine"],
+  "maand": ["month", "mois"],
+  "Cijfers worden opgehaald…": ["Fetching figures…", "Récupération des chiffres…"],
+  "De teller is nu niet bereikbaar. Probeer het later opnieuw met de knop hierboven.": ["The counter is currently unavailable. Try again later with the button above.", "Le compteur est momentanément indisponible. Réessayez plus tard avec le bouton ci-dessus."],
+  "De teller antwoordt even niet. Dit zijn de laatst bekende cijfers. Probeer het zo opnieuw met de knop hierboven.": ["The counter is not responding. These are the last known figures. Try again shortly with the button above.", "Le compteur ne répond pas. Voici les derniers chiffres connus. Réessayez bientôt avec le bouton ci-dessus."],
+  "De teller antwoordt (gecontroleerd om": ["The counter responded (checked at", "Le compteur a répondu (vérifié à"],
+  "Alle cijfers staan op 0 omdat er nog geen bezoek is dat meetelt. Jouw eigen toestel en tests tellen nooit mee.": ["All figures are 0 because there is no counted visit yet. Your own device and tests never count.", "Tous les chiffres sont à 0 car aucune visite n'a encore été comptée. Votre propre appareil et les tests ne comptent jamais."],
+  "Deze vergelijking groeit terwijl je het paneel vaker opent. Alleen op dit toestel bewaard.": ["This comparison grows as you open the panel more often. Saved on this device only.", "Cette comparaison grandit à mesure que vous ouvrez le panneau. Enregistré uniquement sur cet appareil."],
+  "Nog geen vergelijking. Open het paneel later opnieuw om het verschil te zien.": ["No comparison yet. Open the panel again later to see the difference.", "Aucune comparaison pour l'instant. Rouvrez le panneau plus tard pour voir la différence."],
+
+  /* --- AI-coach --- */
+  "AI-coach": ["AI coach", "Coach IA"],
+  "Chat met EasyCoach": ["Chat with EasyCoach", "Discuter avec EasyCoach"],
+  "Berichten in je AI-gesprek": ["Messages in your AI conversation", "Messages dans votre conversation IA"],
+  "Typ je antwoord in het venster bovenaan…": ["Type your answer in the box above…", "Tapez votre réponse dans le champ ci-dessus…"],
+  "Gesprek wissen": ["Clear conversation", "Effacer la conversation"],
+  "Context wissen": ["Clear context", "Effacer le contexte"],
+  "Verstuur bericht": ["Send message", "Envoyer le message"],
+  "Sluit AI-coach": ["Close AI coach", "Fermer le coach IA"],
+  "AI-instellingen": ["AI settings", "Paramètres IA"],
+  "AI-coach gratis online": ["AI coach free online", "Coach IA gratuit en ligne"],
+  "AI-coach met jouw sleutel": ["AI coach with your key", "Coach IA avec votre clé"],
+  "AI-coach online": ["AI coach online", "Coach IA en ligne"],
+  "offline coach": ["offline coach", "coach hors ligne"],
+  "De online AI-coach staat uit.": ["The online AI coach is off.", "Le coach IA en ligne est désactivé."],
+  "De AI is niet bereikbaar.": ["The AI is unavailable.", "L'IA est indisponible."],
+  "De AI gaf geen JSON terug.": ["The AI returned no JSON.", "L'IA n'a renvoyé aucun JSON."],
+  "De AI gaf te weinig stappen terug.": ["The AI returned too few steps.", "L'IA a renvoyé trop peu d'étapes."],
+  "Leeg antwoord van de AI.": ["Empty reply from the AI.", "Réponse vide de l'IA."],
+  "Op de server staat al een sleutel. Laat dit leeg om die te gebruiken.": ["The server already has a key. Leave this empty to use it.", "Le serveur possède déjà une clé. Laissez ce champ vide pour l'utiliser."],
+  "Alleen nodig als de server erom vraagt": ["Only needed if the server asks for it", "Uniquement si le serveur le demande"],
+  "Leg deze stap simpeler uit.": ["Explain this step more simply.", "Expliquez cette étape plus simplement."],
+  "Leg dit simpeler uit.": ["Explain this more simply.", "Expliquez cela plus simplement."],
+  "Leg uit hoe ik een begin maak met Python en wat ik nodig heb.": ["Explain how to get started with Python and what I need.", "Expliquez comment débuter avec Python et ce dont j'ai besoin."],
+  "Waarom werkt deze code?": ["Why does this code work?", "Pourquoi ce code fonctionne-t-il ?"],
+  "Waar moet ik op letten bij dit project?": ["What should I watch out for in this project?", "À quoi dois-je faire attention dans ce projet ?"],
+  "Ik bedoelde iets anders.": ["I meant something else.", "Je voulais dire autre chose."],
+  "Ik begrijp een begrip niet goed. Leg het me stap voor stap uit met een klein voorbeeld.": ["I don't understand a concept well. Explain it step by step with a small example.", "Je ne comprends pas bien un concept. Expliquez-le étape par étape avec un petit exemple."],
+  "Mijn code geeft een foutmelding. Help me stap voor stap met debuggen.": ["My code gives an error. Help me debug step by step.", "Mon code affiche une erreur. Aidez-moi à déboguer étape par étape."],
+  "Mijn code werkt niet. Ik plak zo mijn code en de foutmelding.": ["My code doesn't work. I'll paste my code and the error.", "Mon code ne fonctionne pas. Je vais coller mon code et l'erreur."],
+  "Ik heb nog geen idee. Stel me drie vragen om een project te kiezen dat bij me past.": ["I have no idea yet. Ask me three questions to choose a project that suits me.", "Je n'ai pas encore d'idée. Posez-moi trois questions pour choisir un projet qui me convient."],
+  "Ik wil iets maken, maar ik heb nog geen code. Help me eerst mijn doel kiezen.": ["I want to build something but have no code yet. Help me choose a goal first.", "Je veux créer quelque chose mais n'ai pas encore de code. Aidez-moi d'abord à choisir un objectif."],
+  "Kies samen met mij een project dat past bij mijn niveau en de tijd die ik heb.": ["Help me choose a project that fits my level and the time I have.", "Aidez-moi à choisir un projet adapté à mon niveau et au temps dont je dispose."],
+  "Goede vraag": ["Good question", "Bonne question"],
+
+  /* --- editor / generator / import --- */
+  "Beschrijf je idee en laat EasyCoach er een compleet stappenplan van maken.": ["Describe your idea and let EasyCoach make a complete step-by-step plan.", "Décrivez votre idée et laissez EasyCoach créer un plan complet étape par étape."],
+  "bijv. een budget-app, een game of een weer-dashboard": ["e.g. a budget app, a game or a weather dashboard", "ex. une application de budget, un jeu ou un tableau de bord météo"],
+  "Voeg een actie toe": ["Add an action", "Ajouter une action"],
+  "Dit bestand is geen geldige JSON.": ["This file is not valid JSON.", "Ce fichier n'est pas un JSON valide."],
+  "Dit bestand kon niet worden geïmporteerd.": ["This file could not be imported.", "Ce fichier n'a pas pu être importé."],
+  "Dit bestand lijkt geen EasyCodey-back-up.": ["This file does not look like an EasyCodey backup.", "Ce fichier ne semble pas être une sauvegarde EasyCodey."],
+  "Je eigen projecten zijn geëxporteerd.": ["Your own projects have been exported.", "Vos propres projets ont été exportés."],
+  "Lokale gegevens gedownload.": ["Local data downloaded.", "Données locales téléchargées."],
+
+  /* --- installatie / netwerk --- */
+  "Installeer als app": ["Install as app", "Installer comme application"],
+  "Installeer EasyCodey als app": ["Install EasyCodey as app", "Installer EasyCodey comme application"],
+  "📲 Zo installeer je": ["📲 How to install", "📲 Comment installer"],
+  "EasyCodey als app": ["EasyCodey as an app", "EasyCodey comme application"],
+  "EasyCodey staat als app op je apparaat.": ["EasyCodey is installed as an app on your device.", "EasyCodey est installé comme application sur votre appareil."],
+  "Ja! EasyCodey staat als app op je apparaat.": ["Yes! EasyCodey is installed as an app on your device.", "Oui ! EasyCodey est installé comme application sur votre appareil."],
+  "Mooi! Je hebt bevestigd dat EasyCodey als app op je apparaat staat.": ["Great! You confirmed EasyCodey is installed as an app on your device.", "Super ! Vous avez confirmé que EasyCodey est installé comme application sur votre appareil."],
+  "EasyCodey wordt geïnstalleerd.": ["EasyCodey is being installed.", "EasyCodey est en cours d'installation."],
+  "Installatie geannuleerd. Je kunt het later opnieuw proberen.": ["Installation cancelled. You can try again later.", "Installation annulée. Vous pouvez réessayer plus tard."],
+  "Je browser toont geen installatievenster. Volg de stappen hierboven of open de uitleg.": ["Your browser does not show an install prompt. Follow the steps above or open the guide.", "Votre navigateur n'affiche pas d'invite d'installation. Suivez les étapes ci-dessus ou ouvrez le guide."],
+  "iPhone of iPad": ["iPhone or iPad", "iPhone ou iPad"],
+  "Bekijk de EasyCodey-website": ["Visit the EasyCodey website", "Visiter le site EasyCodey"],
+  "Bekijk de website ↗": ["Visit the website ↗", "Visiter le site ↗"],
+  "Open de website ↗": ["Open the website ↗", "Ouvrir le site ↗"],
+  "Open EasyCodey in je browser": ["Open EasyCodey in your browser", "Ouvrez EasyCodey dans votre navigateur"],
+  "App-info en website": ["App info and website", "Infos sur l'application et site web"],
+  "App-info en website openen": ["Open app info and website", "Ouvrir les infos et le site web"],
+  "Je bent weer online.": ["You are back online.", "Vous êtes de nouveau en ligne."],
+  "Je toestel lijkt offline. Zet wifi of mobiele data aan en probeer opnieuw.": ["Your device seems offline. Turn on Wi-Fi or mobile data and try again.", "Votre appareil semble hors ligne. Activez le Wi-Fi ou les données mobiles et réessayez."],
+  "Je bekijkt de lokale versie. De live app gebruikt HTTPS.": ["You are viewing the local version. The live app uses HTTPS.", "Vous consultez la version locale. L'application en ligne utilise HTTPS."],
+  "Beveiligde HTTPS-verbinding": ["Secure HTTPS connection", "Connexion HTTPS sécurisée"],
+  "Je verbinding met EasyCodey is versleuteld.": ["Your connection to EasyCodey is encrypted.", "Votre connexion à EasyCodey est chiffrée."],
+  "Nieuwe versie gevonden. De app wordt bijgewerkt…": ["New version found. The app is updating…", "Nouvelle version trouvée. Mise à jour de l'application…"],
+  "Anonieme statistieken staan aan.": ["Anonymous statistics are on.", "Les statistiques anonymes sont activées."],
+  "Anonieme statistieken staan uit.": ["Anonymous statistics are off.", "Les statistiques anonymes sont désactivées."],
+  "De app-bestanden zijn niet volledig binnengehaald. Meestal helpt opnieuw laden of een schone start.": ["The app files were not fully downloaded. Reloading or a clean start usually helps.", "Les fichiers de l'application n'ont pas été entièrement téléchargés. Un rechargement ou un démarrage propre aide généralement."],
+  "Deze functie is niet beschikbaar in deze browser.": ["This feature is not available in this browser.", "Cette fonctionnalité n'est pas disponible dans ce navigateur."],
+  "Delen lukt hier niet. Kopieer de link uit de adresbalk.": ["Sharing is not available here. Copy the link from the address bar.", "Le partage n'est pas disponible ici. Copiez le lien dans la barre d'adresse."],
+  "Deel je voortgang": ["Share your progress", "Partagez votre progression"],
+  "Deel je diploma": ["Share your diploma", "Partagez votre diplôme"],
+  "Doe mee met EasyCodey.": ["Join EasyCodey.", "Rejoignez EasyCodey."],
+  "EasyCodey — Leer Python door te bouwen": ["EasyCodey — Learn Python by building", "EasyCodey — Apprenez Python en créant"],
+  "Je voortgang, eigen projecten en editor-code staan klaar. Je coach is één tik weg.": ["Your progress, own projects and editor code are ready. Your coach is one tap away.", "Votre progression, vos projets et votre code sont prêts. Votre coach est à un clic."],
+  "Rekenen en variabelen": ["Arithmetic and variables", "Calculs et variables"],
+  "Lijsten en sorteren": ["Lists and sorting", "Listes et tri"],
+  "Herhalen met een loop": ["Repeating with a loop", "Répéter avec une boucle"],
+  "Een functie maken": ["Making a function", "Créer une fonction"],
+  "Combineer functies, bestanden en externe bibliotheken.": ["Combine functions, files and external libraries.", "Combinez fonctions, fichiers et bibliothèques externes."],
+  "Werk aan grotere projecten met architectuur, data en foutafhandeling.": ["Work on larger projects with architecture, data and error handling.", "Travaillez sur des projets plus grands avec architecture, données et gestion des erreurs."],
+  "Raad het getal (zonder input)": ["Guess the number (without input)", "Devinez le nombre (sans saisie)"],
+  "een spel maken": ["make a game", "créer un jeu"],
+  "een verrassend beginnersproject": ["a surprising beginner project", "un projet débutant surprenant"],
+  "Toon wachtwoord": ["Show password", "Afficher le mot de passe"],
+
+  /* --- foutmeldingen python --- */
+  "Er ging iets mis": ["Something went wrong", "Une erreur s'est produite"],
+  "De code is niet geldig (SyntaxError)": ["The code is not valid (SyntaxError)", "Le code n'est pas valide (SyntaxError)"],
+  "De regel is geen geldige Python (SyntaxError)": ["The line is not valid Python (SyntaxError)", "La ligne n'est pas du Python valide (SyntaxError)"],
+  "Haakje of aanhalingsteken vergeten (SyntaxError)": ["Missing bracket or quote (SyntaxError)", "Parenthèse ou guillemet manquant (SyntaxError)"],
+  "De inspringing klopt niet (IndentationError)": ["The indentation is wrong (IndentationError)", "L'indentation est incorrecte (IndentationError)"],
+  "Te veel inspringing (IndentationError)": ["Too much indentation (IndentationError)", "Trop d'indentation (IndentationError)"],
+  "Deze regel staat verder naar rechts dan Python verwacht.": ["This line is further right than Python expects.", "Cette ligne est plus à droite que prévu par Python."],
+  "Zet de regel eronder 4 spaties naar rechts. Gebruik spaties, geen tabs.": ["Indent the line below by 4 spaces. Use spaces, not tabs.", "Décalez la ligne suivante de 4 espaces. Utilisez des espaces, pas des tabulations."],
+  "Gebruik altijd 4 spaties per niveau en meng geen tabs met spaties.": ["Always use 4 spaces per level and don't mix tabs with spaces.", "Utilisez toujours 4 espaces par niveau et ne mélangez pas tabulations et espaces."],
+  "Haal de extra spaties weg, zodat de regel op dezelfde hoogte staat als de code eromheen.": ["Remove the extra spaces so the line lines up with the surrounding code.", "Supprimez les espaces supplémentaires pour aligner la ligne avec le code environnant."],
+  "Zet een : achter de regel en zet de code eronder 4 spaties naar rechts.": ["Put a : after the line and indent the code below by 4 spaces.", "Ajoutez un : après la ligne et décalez le code suivant de 4 espaces."],
+  "Controleer dubbele punten, komma's, haakjes en aanhalingstekens. Let ook op een Nederlandse komma in plaats van een punt.": ["Check colons, commas, brackets and quotes. Also watch for a comma instead of a decimal point.", "Vérifiez les deux-points, virgules, crochets et guillemets. Attention aussi à une virgule à la place d'un point décimal."],
+  "Tel de haakjes en aanhalingstekens op de genoemde regel. Elk haakje dat opengaat, moet ook weer dicht.": ["Count the brackets and quotes on the mentioned line. Every opening bracket must close again.", "Comptez les parenthèses et guillemets sur la ligne indiquée. Chaque ouverture doit être refermée."],
+  "Kijk naar de regel die genoemd wordt en naar de regel erboven. Test daarna opnieuw.": ["Look at the mentioned line and the one above it. Then test again.", "Regardez la ligne indiquée et celle du dessus. Testez ensuite à nouveau."],
+  "Lees de laatste regel van de foutmelding. Daar staat meestal wat Python niet begrijpt.": ["Read the last line of the error. It usually says what Python does not understand.", "Lisez la dernière ligne de l'erreur. Elle indique généralement ce que Python ne comprend pas."],
+  "Lees de laatste regel van de technische foutmelding. Kijk naar de genoemde regel en test daarna opnieuw.": ["Read the last line of the technical error. Look at the mentioned line and test again.", "Lisez la dernière ligne de l'erreur technique. Regardez la ligne indiquée et testez à nouveau."],
+  "Python kan deze regel niet lezen.": ["Python cannot read this line.", "Python ne peut pas lire cette ligne."],
+  "Er staat een teken of woord dat Python op deze plek niet verwacht. Kijk naar de regel zelf en naar de regel erboven.": ["There is a character or word Python does not expect here. Look at the line itself and the one above it.", "Il y a un caractère ou un mot que Python n'attend pas ici. Regardez la ligne et celle du dessus."],
+  "De soorten waarden kloppen niet (TypeError)": ["The value types do not match (TypeError)", "Les types de valeurs ne correspondent pas (TypeError)"],
+  "Twee soorten waarden passen niet bij elkaar (TypeError)": ["Two kinds of values do not go together (TypeError)", "Deux types de valeurs ne vont pas ensemble (TypeError)"],
+  "Tekst en getal opgeteld (TypeError)": ["Text and number added together (TypeError)", "Texte et nombre additionnés (TypeError)"],
+  "Je plakt tekst en een getal aan elkaar met +. Python wil dan aan beide kanten tekst.": ["You join text and a number with +. Python wants text on both sides.", "Vous concaténez du texte et un nombre avec +. Python veut du texte des deux côtés."],
+  "Dit is geen functie (TypeError)": ["This is not a function (TypeError)", "Ceci n'est pas une fonction (TypeError)"],
+  "Deze functie hoort niet bij dit soort waarde (TypeError)": ["This function does not belong to this kind of value (TypeError)", "Cette fonction ne convient pas à ce type de valeur (TypeError)"],
+  "Je gebruikt een functie die niet bij dit soort waarde hoort.": ["You are using a function that does not belong to this kind of value.", "Vous utilisez une fonction qui ne convient pas à ce type de valeur."],
+  "Je kunt hier geen [ ] gebruiken (TypeError)": ["You cannot use [ ] here (TypeError)", "Vous ne pouvez pas utiliser [ ] ici (TypeError)"],
+  "Een functie mist een argument (TypeError)": ["A function is missing an argument (TypeError)", "Il manque un argument à une fonction (TypeError)"],
+  "Je geeft meer waarden aan een functie dan de functie verwacht.": ["You pass more values to a function than it expects.", "Vous passez plus de valeurs à une fonction qu'elle n'en attend."],
+  "Te veel waarden meegegeven (TypeError)": ["Too many values passed (TypeError)", "Trop de valeurs transmises (TypeError)"],
+  "De waarde klopt niet (ValueError)": ["The value is wrong (ValueError)", "La valeur est incorrecte (ValueError)"],
+  "Dit is geen getal (ValueError)": ["This is not a number (ValueError)", "Ceci n'est pas un nombre (ValueError)"],
+  "Dit is geen kommagetal (ValueError)": ["This is not a decimal number (ValueError)", "Ceci n'est pas un nombre décimal (ValueError)"],
+  "Python kon de tekst niet omzetten naar een getal met float().": ["Python could not convert the text to a number with float().", "Python n'a pas pu convertir le texte en nombre avec float()."],
+  "Gebruik een punt in plaats van een komma, bijvoorbeeld `1.5`, of vervang eerst de komma door een punt.": ["Use a point instead of a comma, e.g. `1.5`, or replace the comma with a point first.", "Utilisez un point au lieu d'une virgule, par exemple `1.5`, ou remplacez d'abord la virgule par un point."],
+  "Controleer wat de gebruiker invult of wat er in de variabele zit. Gebruik zo nodig try en except ValueError.": ["Check what the user enters or what is in the variable. Use try and except ValueError if needed.", "Vérifiez ce que l'utilisateur saisit ou ce que contient la variable. Utilisez try et except ValueError si nécessaire."],
+  "Vraag alleen om een getal, of vang de fout op met try en except ValueError.": ["Only ask for a number, or catch the error with try and except ValueError.", "Demandez uniquement un nombre, ou interceptez l'erreur avec try et except ValueError."],
+  "Te veel waarden om te verdelen (ValueError)": ["Too many values to unpack (ValueError)", "Trop de valeurs à décompresser (ValueError)"],
+  "Je probeert meer waarden in variabelen te stoppen dan er beschikbaar zijn.": ["You are trying to put more values into variables than are available.", "Vous essayez d'affecter plus de valeurs à des variables qu'il n'y en a."],
+  "Naam nog geen waarde (UnboundLocalError)": ["Name has no value yet (UnboundLocalError)", "Le nom n'a pas encore de valeur (UnboundLocalError)"],
+  "Je gebruikt een variabele in een functie voordat je hem daar een waarde geeft.": ["You use a variable in a function before giving it a value there.", "Vous utilisez une variable dans une fonction avant de lui donner une valeur."],
+  "Deze naam is voorbehouden voor de eigenaar van EasyCodey.": ["This name is reserved for the owner of EasyCodey.", "Ce nom est réservé au propriétaire d'EasyCodey."],
+  "Niet aan deze naam toewijzen (SyntaxError)": ["Cannot assign to this name (SyntaxError)", "Impossible d'assigner ce nom (SyntaxError)"],
+  "Deze sleutel staat niet in de dictionary (KeyError)": ["This key is not in the dictionary (KeyError)", "Cette clé n'est pas dans le dictionnaire (KeyError)"],
+  "Je zoekt een sleutel op die niet in de dictionary staat.": ["You are looking up a key that is not in the dictionary.", "Vous cherchez une clé qui n'est pas dans le dictionnaire."],
+  "Controleer de spelling. Bij een lijst hoort `.append()`, bij tekst hoort bijvoorbeeld `.upper()`. Vraag EasyCoach als je twijfelt.": ["Check the spelling. A list uses `.append()`, text uses e.g. `.upper()`. Ask EasyCoach if in doubt.", "Vérifiez l'orthographe. Une liste utilise `.append()`, un texte utilise par exemple `.upper()`. Demandez à EasyCoach en cas de doute."],
+  "Deze functie bestaat niet voor dit soort waarde (AttributeError)": ["This function does not exist for this kind of value (AttributeError)", "Cette fonction n'existe pas pour ce type de valeur (AttributeError)"],
+  "Controleer de spelling. Bij een lijst hoort `.append()`, bij tekst bijvoorbeeld `.upper()`.": ["Check the spelling. A list uses `.append()`, text e.g. `.upper()`.", "Vérifiez l'orthographe. Une liste utilise `.append()`, un texte par exemple `.upper()`."],
+  "Die plek bestaat niet (IndexError)": ["That position does not exist (IndexError)", "Cette position n'existe pas (IndexError)"],
+  "Je vraagt een plek in een tekst of lijst die niet bestaat.": ["You ask for a position in a text or list that does not exist.", "Vous demandez une position dans un texte ou une liste qui n'existe pas."],
+  "Je vraagt een plek in een lijst die niet bestaat. Een lijst met 3 items heeft de plekken 0, 1 en 2.": ["You ask for a position in a list that does not exist. A list with 3 items has positions 0, 1 and 2.", "Vous demandez une position dans une liste qui n'existe pas. Une liste de 3 éléments a les positions 0, 1 et 2."],
+  "Gebruik `len(lijst)` om te zien hoeveel items er zijn. De hoogste plek is `len(lijst) - 1`.": ["Use `len(list)` to see how many items there are. The highest position is `len(list) - 1`.", "Utilisez `len(liste)` pour voir le nombre d'éléments. La position maximale est `len(liste) - 1`."],
+  "De functie roept zichzelf te vaak aan (RecursionError)": ["The function calls itself too often (RecursionError)", "La fonction s'appelle trop souvent (RecursionError)"],
+  "Een functie blijft zichzelf aanroepen en stopt nooit.": ["A function keeps calling itself and never stops.", "Une fonction continue de s'appeler elle-même et ne s'arrête jamais."],
+  "Deze module is niet gevonden (ModuleNotFoundError)": ["This module was not found (ModuleNotFoundError)", "Ce module est introuvable (ModuleNotFoundError)"],
+  "Python vindt een module of onderdeel niet.": ["Python cannot find a module or part of one.", "Python ne trouve pas un module ou une de ses parties."],
+  "Het bestand is niet gevonden (FileNotFoundError)": ["The file was not found (FileNotFoundError)", "Le fichier est introuvable (FileNotFoundError)"],
+  "Het bestand staat niet op de plek die je opgeeft.": ["The file is not at the location you specify.", "Le fichier n'est pas à l'emplacement indiqué."],
+  "Het bestand staat niet op de plek die je opgeeft. Controleer de naam, de map en of je het bestand eerst hebt gemaakt.": ["The file is not at the location you specify. Check the name, folder and whether you created the file first.", "Le fichier n'est pas à l'emplacement indiqué. Vérifiez le nom, le dossier et si vous avez d'abord créé le fichier."],
+  "Controleer de naam en de map. In de browser heb je meestal geen echte bestanden: gebruik invoer of een lijst in je code.": ["Check the name and folder. In the browser you usually have no real files: use input or a list in your code.", "Vérifiez le nom et le dossier. Dans le navigateur, il n'y a généralement pas de vrais fichiers : utilisez une saisie ou une liste."],
+  "Je deelt een getal door 0. Dat kan in de wiskunde niet.": ["You divide a number by 0. That is not possible in maths.", "Vous divisez un nombre par 0. C'est impossible en mathématiques."],
+  "Je deelt door nul. Dat kan niet. Controleer de deler voordat je deelt.": ["You divide by zero. That is not possible. Check the divisor before dividing.", "Vous divisez par zéro. C'est impossible. Vérifiez le diviseur avant de diviser."],
+  "Delen door nul kan niet (ZeroDivisionError)": ["Division by zero is not possible (ZeroDivisionError)", "La division par zéro est impossible (ZeroDivisionError)"],
+  "Het programma gebruikt te veel geheugen (MemoryError)": ["The program uses too much memory (MemoryError)", "Le programme utilise trop de mémoire (MemoryError)"],
+  "Je maakt iets heel groots, bijvoorbeeld een lijst die steeds maar blijft groeien.": ["You are making something very large, e.g. a list that keeps growing.", "Vous créez quelque chose de très grand, par exemple une liste qui grossit sans cesse."],
+  "Maak de lijst kleiner of stop met herhalen zodra je klaar bent.": ["Make the list smaller or stop repeating once you are done.", "Réduisez la liste ou arrêtez de répéter une fois terminé."],
+  "Python stopte met een fout die niet in een standaardcategorie past.": ["Python stopped with an error that does not fit a standard category.", "Python s'est arrêté avec une erreur qui ne correspond à aucune catégorie standard."],
+  "Controleer of je de juiste functienaam gebruikt en of je geen variabele dezelfde naam hebt gegeven.": ["Check that you use the right function name and that no variable has the same name.", "Vérifiez que vous utilisez le bon nom de fonction et qu'aucune variable ne porte le même nom."],
+  "Controleer de spelling en zet de regel waarin je de variabele maakt boven de regel waar je hem gebruikt.": ["Check the spelling and put the line where you create the variable above the line where you use it.", "Vérifiez l'orthographe et placez la ligne de création de la variable avant celle où vous l'utilisez."],
+  "Python kent een naam in je code nog niet. Meestal staat er een typfout, of je gebruikt de variabele te vroeg.": ["Python does not yet know a name in your code. Usually there is a typo or you use the variable too early.", "Python ne connaît pas encore un nom dans votre code. Il y a souvent une faute ou vous utilisez la variable trop tôt."],
+  "Python kent een naam niet. Meestal is de variabele nog niet gemaakt, staat er een typfout, of gebruik je hem vóór de regel waarin je hem maakt.": ["Python does not know a name. Usually the variable was not created yet, there is a typo, or you use it before the line that creates it.", "Python ne connaît pas un nom. Généralement, la variable n'a pas encore été créée, il y a une faute, ou vous l'utilisez avant sa création."],
+
+  /* --- eigenaar --- */
+  "eigenaar": ["owner", "propriétaire"],
+  "Eigenaar": ["Owner", "Propriétaire"],
+  "Eigenaarspaneel": ["Owner panel", "Panneau propriétaire"],
+  "Eigenaarsdiploma": ["Owner diploma", "Diplôme propriétaire"],
+  "Beheer": ["Manage", "Gérer"],
+  "Code of wachtwoord": ["Code or password", "Code ou mot de passe"],
+  "Weet je zeker dat je dit eigen project wilt verwijderen?": ["Are you sure you want to delete this own project?", "Voulez-vous vraiment supprimer ce projet personnel ?"],
+  "Project verwijderd.": ["Project deleted.", "Projet supprimé."],
+
+  /* --- index.html chrome --- */
+  "Hoofdnavigatie": ["Main navigation", "Navigation principale"],
+  "Leerpad": ["Learning path", "Parcours d'apprentissage"],
+  "Programmeren": ["Coding", "Programmer"],
+  "Contact": ["Contact", "Contact"],
+  "Wissel licht/donker thema": ["Switch light/dark theme", "Changer le thème clair/sombre"],
+  "Taal wisselen": ["Switch language", "Changer de langue"],
+  "EasyCodey — leren door te bouwen. Optioneel account, geen reclame.": ["EasyCodey — learn by building. Optional account, no ads.", "EasyCodey — apprenez en créant. Compte facultatif, pas de publicité."],
+  "Je voortgang en eigen projecten worden lokaal in je browser opgeslagen.": ["Your progress and own projects are stored locally in your browser.", "Votre progression et vos projets sont enregistrés localement dans votre navigateur."],
+  "Beveiligde verbinding": ["Secure connection", "Connexion sécurisée"],
+  "Geen advertenties of trackers": ["No ads or trackers", "Pas de publicité ni de traceurs"],
+  "Je gegevens blijven op dit apparaat": ["Your data stays on this device", "Vos données restent sur cet appareil"],
+  "⌨ Programmeer zelf": ["⌨ Code yourself", "⌨ Codez vous-même"],
+  "▶ Probeer Python": ["▶ Try Python", "▶ Essayez Python"],
+  "⬇ Android-app": ["⬇ Android app", "⬇ Application Android"],
+  "✉ Contact": ["✉ Contact", "✉ Contact"],
+  "🔒 Privacy": ["🔒 Privacy", "🔒 Confidentialité"],
+  "🔑 Beheer": ["🔑 Manage", "🔑 Gérer"],
+  "Chat": ["Chat", "Discussion"],
+  "De offline coach staat aan. Die geeft je een algemeen stappenplan.": ["The offline coach is on. It gives you a general step-by-step plan.", "Le coach hors ligne est activé. Il vous donne un plan général étape par étape."],
+  "Wil je duidelijke antwoorden op jouw vraag? Zet de online AI-coach aan. Dat is gratis en je hebt geen account nodig.": ["Want clear answers to your question? Turn on the online AI coach. It is free and you need no account.", "Vous voulez des réponses claires ? Activez le coach IA en ligne. C'est gratuit et aucun compte n'est nécessaire."],
+  "Online AI aanzetten": ["Turn on online AI", "Activer l'IA en ligne"],
+  "Geen idee?": ["No idea?", "Aucune idée ?"],
+  "Ik ben nieuw": ["I am new", "Je suis nouveau"],
+  "Foutmelding": ["Error", "Erreur"],
+  "✦ Eigen idee": ["✦ Own idea", "✦ Ma propre idée"],
+  "Waar heb je hulp bij nodig?": ["What do you need help with?", "De quelle aide avez-vous besoin ?"],
+  "Iets maken": ["Make something", "Créer quelque chose"],
+  "Code werkt niet": ["Code doesn't work", "Le code ne fonctionne pas"],
+  "Begrip uitleggen": ["Explain a concept", "Expliquer un concept"],
+  "Project kiezen": ["Choose a project", "Choisir un projet"],
+  "Beschrijf je idee of stel een vraag…": ["Describe your idea or ask a question…", "Décrivez votre idée ou posez une question…"],
+  "Bericht aan AI-coach": ["Message to AI coach", "Message au coach IA"],
+  "EasyCoach vat eerst samen wat je bedoelt en stelt vragen als iets ontbreekt. AI kan fouten maken. Test je code altijd zelf. Je bericht gaat alleen naar de AI-dienst als de online coach aan staat.": ["EasyCoach first summarises what you mean and asks questions if something is missing. AI can make mistakes. Always test your code yourself. Your message is only sent to the AI service when the online coach is on.", "EasyCoach résume d'abord votre demande et pose des questions si quelque chose manque. L'IA peut faire des erreurs. Testez toujours votre code vous-même. Votre message n'est envoyé au service IA que lorsque le coach en ligne est activé."],
+  "De AI-coach werkt standaard met een gratis online AI-dienst. Je hebt geen account en geen sleutel nodig. Alleen je vraag en de context van het project worden verstuurd, nooit je voortgang of je account.": ["The AI coach uses a free online AI service by default. You need no account and no key. Only your question and the project context are sent, never your progress or account.", "Le coach IA utilise par défaut un service IA en ligne gratuit. Aucun compte ni clé requis. Seules votre question et le contexte du projet sont envoyés, jamais votre progression ou votre compte."],
+  "Online AI-coach gebruiken": ["Use online AI coach", "Utiliser le coach IA en ligne"],
+  "duidelijkere antwoorden op jouw vraag": ["clearer answers to your question", "des réponses plus claires à votre question"],
+  "Tekstgrootte": ["Text size", "Taille du texte"],
+  "Normaal": ["Normal", "Normal"],
+  "Groot": ["Large", "Grand"],
+  "Extra groot": ["Extra large", "Très grand"],
+  "Grotere letters zijn prettig op een telefoon of als je minder goed ziet.": ["Larger letters are nicer on a phone or if you see less well.", "Des lettres plus grandes sont plus agréables sur un téléphone ou si vous voyez moins bien."],
+  "De taal van de app-interface. Projectlessen blijven in het Nederlands.": ["The language of the app interface. Project lessons stay in Dutch.", "La langue de l'interface. Les leçons des projets restent en néerlandais."],
+  "Eigen OpenAI-sleutel (optioneel)": ["Your own OpenAI key (optional)", "Votre propre clé OpenAI (facultatif)"],
+  "Leeg laten = gratis online AI-coach gebruiken.": ["Leave empty = use the free online AI coach.", "Laissez vide = utiliser le coach IA en ligne gratuit."],
+  "Model": ["Model", "Modèle"],
+  "API-basis-URL": ["API base URL", "URL de base de l'API"],
+  "Toegangscode (optioneel)": ["Access code (optional)", "Code d'accès (facultatif)"],
+  "De beheerder kan de AI achter een toegangscode zetten.": ["The admin can put the AI behind an access code.", "L'administrateur peut protéger l'IA par un code d'accès."],
+  "Opslaan": ["Save", "Enregistrer"],
+  "Jouw gegevens op dit toestel": ["Your data on this device", "Vos données sur cet appareil"],
+  "EasyCodey bewaart je voortgang, je code, je gesprek en je account alleen in deze browser. Er is geen server die meeleest. Hieronder zie je precies wat er staat.": ["EasyCodey stores your progress, code, conversation and account only in this browser. No server is reading along. Below you see exactly what is stored.", "EasyCodey enregistre votre progression, votre code, votre conversation et votre compte uniquement dans ce navigateur. Aucun serveur ne lit ces données. Vous voyez ci-dessous exactement ce qui est enregistré."],
+  "Overzicht laden…": ["Loading overview…", "Chargement de l'aperçu…"],
+  "🧹 Al mijn gegevens wissen": ["🧹 Clear all my data", "🧹 Effacer toutes mes données"],
+  "Lees het privacybeleid": ["Read the privacy policy", "Lire la politique de confidentialité"],
+  "Je eigen sleutel wordt alleen in deze browser bewaard. Zet de online coach uit als je liever volledig offline werkt. Op een gedeelde computer kun je de sleutel beter via een .env-bestand op de server zetten. Zie de README.": ["Your own key is only stored in this browser. Turn off the online coach if you prefer to work fully offline. On a shared computer it is better to set the key via a .env file on the server. See the README.", "Votre propre clé n'est enregistrée que dans ce navigateur. Désactivez le coach en ligne si vous préférez travailler entièrement hors ligne. Sur un ordinateur partagé, mieux vaut définir la clé via un fichier .env sur le serveur. Consultez le README."],
+  "AI-idee maken": ["Create an AI idea", "Créer une idée IA"],
+  "Beschrijf kort wat je wilt maken. EasyCoach maakt een compleet project met uitleg, code en stappen. Het project wordt daarna in je eigen lijst opgeslagen.": ["Briefly describe what you want to make. EasyCoach creates a complete project with explanation, code and steps. It is then saved in your own list.", "Décrivez brièvement ce que vous voulez créer. EasyCoach crée un projet complet avec explication, code et étapes. Il est ensuite enregistré dans votre liste."],
+  "Wat wil je maken?": ["What do you want to make?", "Que voulez-vous créer ?"],
+  "Beschikbare tijd": ["Available time", "Temps disponible"],
+  "Project maken": ["Create project", "Créer le projet"],
+  "Nog geen eigen projecten": ["No own projects yet", "Aucun projet personnel pour l'instant"],
+  "Geen lijst met ideeën.": ["No list of ideas.", "Aucune liste d'idées."],
+  "Project gemaakt met AI.": ["Project created with AI.", "Projet créé avec l'IA."],
+  "Project gemaakt met de offline coach.": ["Project created with the offline coach.", "Projet créé avec le coach hors ligne."],
+  "EasyCoach schrijft het stappenplan…": ["EasyCoach is writing the step-by-step plan…", "EasyCoach rédige le plan étape par étape…"],
+  "Deze functie is niet beschikbaar in deze browser.": ["This feature is not available in this browser.", "Cette fonctionnalité n'est pas disponible dans ce navigateur."],
+
+  /* --- dynamische JS-teksten --- */
+  "programmeren": ["coding", "programmer"],
+  "Opgeslagen": ["Saved", "Enregistré"],
+  "Bezig…": ["Working…", "En cours…"],
+  "Bezig.": ["Working.", "En cours."],
+  "Gekopieerd!": ["Copied!", "Copié !"],
+  "Verberg": ["Hide", "Masquer"],
+  "Toon": ["Show", "Afficher"],
+  "Niet gevonden — EasyCodey": ["Not found — EasyCodey", "Introuvable — EasyCodey"],
+  "Beheer — EasyCodey": ["Manage — EasyCodey", "Gérer — EasyCodey"],
+  "Leerpad — EasyCodey": ["Learning path — EasyCodey", "Parcours d'apprentissage — EasyCodey"],
+  "Programmeren — EasyCodey": ["Coding — EasyCodey", "Programmation — EasyCodey"],
+  "Mededeling sluiten": ["Dismiss notice", "Fermer la notification"],
+  "Naar alle projecten": ["Go to all projects", "Voir tous les projets"]
+};
+
+const DICT = {
+  nl: {},
+  en: Object.fromEntries(Object.entries(PAIRS).map(([key, values]) => [key, values[0]])),
+  fr: Object.fromEntries(Object.entries(PAIRS).map(([key, values]) => [key, values[1]]))
+};
+
+/* Patronen voor teksten met variabelen erin. */
+const PATTERNS = [
+  { re: /^(\d+) van (\d+) stappen klaar\.$/, en: "$1 of $2 steps done.", fr: "$1 étapes sur $2 terminées." },
+  { re: /^(\d+) van (\d+) stappen$/, en: "$1 of $2 steps", fr: "$1 sur $2 étapes" },
+  { re: /^(\d+) stappen$/, en: "$1 steps", fr: "$1 étapes" },
+  { re: /^(\d+) projecten$/, en: "$1 projects", fr: "$1 projets" },
+  { re: /^(\d+) keer$/, en: "$1 times", fr: "$1 fois" },
+  { re: /^(\d+) dagen op rij$/, en: "$1 days in a row", fr: "$1 jours d'affilée" },
+  { re: /^(\d+) dag op rij$/, en: "$1 day in a row", fr: "$1 jour d'affilée" },
+  { re: /^Regel (\d+), kolom (\d+)$/, en: "Line $1, column $2", fr: "Ligne $1, colonne $2" },
+  { re: /^(\d+) projecten geïndexeerd$/, en: "$1 projects indexed", fr: "$1 projets indexés" }
+];
+
+let locale = detectLocale();
+let observer = null;
+const originals = new WeakMap();
+const trackedNodes = new Set();
+
+function detectLocale() {
+  try {
+    const stored = localStorage.getItem(STORE_KEY);
+    if (LOCALES.includes(stored)) return stored;
+  } catch {}
+  const language = String(navigator.language || "").toLowerCase();
+  if (language.startsWith("fr")) return "fr";
+  if (language.startsWith("en")) return "en";
+  return "nl";
+}
+
+export function getLocale() {
+  return locale;
+}
+
+export function t(text) {
+  const value = String(text ?? "");
+  if (locale === "nl") return value;
+  const key = value.trim();
+  if (!key) return value;
+  const dict = DICT[locale];
+  let translatedText = dict[key];
+  if (!translatedText) {
+    for (const pattern of PATTERNS) {
+      const match = key.match(pattern.re);
+      if (match) {
+        translatedText = key.replace(pattern.re, pattern[locale]);
+        break;
+      }
+    }
+  }
+  if (!translatedText) return value;
+  return value.replace(key, translatedText);
+}
+
+function translateTextNode(node) {
+  if (!node.nodeValue || !node.nodeValue.trim()) return;
+  const original = originals.get(node) ?? node.nodeValue;
+  const result = t(original);
+  if (result !== node.nodeValue) {
+    node.nodeValue = result;
+    originals.set(node, original);
+    trackedNodes.add(node);
+  }
+}
+
+const ATTRIBUTES = ["title", "placeholder", "aria-label", "alt", "aria-description"];
+
+function translateElement(element) {
+  if (element.nodeType !== 1) return;
+  if (element.hasAttribute("data-no-translate") || element.getAttribute("translate") === "no") return;
+  if (["SCRIPT", "STYLE", "CODE", "PRE", "TEXTAREA"].includes(element.tagName)) return;
+  for (const attr of ATTRIBUTES) {
+    const value = element.getAttribute(attr);
+    const original = originals.get(element) || {};
+    const source = original[attr] ?? value;
+    if (!source || !source.trim()) continue;
+    const result = t(source);
+    if (result !== value) {
+      element.setAttribute(attr, result);
+      original[attr] = source;
+      originals.set(element, original);
+      trackedNodes.add(element);
+    }
+  }
+}
+
+function restoreOriginals() {
+  for (const node of trackedNodes) {
+    if (node.nodeType === 3) {
+      const original = originals.get(node);
+      if (original !== undefined && node.nodeValue !== original) node.nodeValue = original;
+    } else if (node.nodeType === 1) {
+      const values = originals.get(node);
+      if (!values) continue;
+      for (const [attr, value] of Object.entries(values)) {
+        if (node.getAttribute(attr) !== value) node.setAttribute(attr, value);
+      }
+    }
+  }
+}
+
+function translateTree(root) {
+  if (!root) return;
+  if (root.nodeType === 3) {
+    translateTextNode(root);
+    return;
+  }
+  if (root.nodeType !== 1) return;
+  if (root.hasAttribute("data-no-translate") || root.getAttribute("translate") === "no") return;
+  translateElement(root);
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT, {
+    acceptNode(node) {
+      if (node.nodeType === 1) {
+        if (node.hasAttribute("data-no-translate") || node.getAttribute("translate") === "no") return NodeFilter.FILTER_REJECT;
+        if (["SCRIPT", "STYLE", "CODE", "PRE"].includes(node.tagName)) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+      if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_ACCEPT;
+    }
+  });
+  const nodes = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode);
+  for (const node of nodes) {
+    if (node.nodeType === 3) translateTextNode(node);
+    else translateElement(node);
+  }
+}
+
+function watch() {
+  if (observer || typeof MutationObserver === "undefined") return;
+  observer = new MutationObserver((records) => {
+    for (const record of records) {
+      for (const node of record.addedNodes) translateTree(node);
+      if (record.type === "characterData") translateTextNode(record.target);
+    }
+  });
+  observer.observe(document.body, { childList: true, subtree: true, characterData: true });
+}
+
+function updateDocumentLanguage() {
+  document.documentElement.lang = locale;
+  const meta = document.querySelector('meta[property="og:locale"]');
+  if (meta) meta.setAttribute("content", locale === "nl" ? "nl_NL" : locale === "en" ? "en_US" : "fr_FR");
+  document.querySelectorAll('script[type="application/ld+json"]').forEach((script) => {
+    try {
+      const data = JSON.parse(script.textContent);
+      const visit = (value) => {
+        if (!value || typeof value !== "object") return;
+        if ("inLanguage" in value) value.inLanguage = locale === "nl" ? "nl-NL" : locale === "en" ? "en" : "fr";
+        Object.values(value).forEach(visit);
+      };
+      visit(data);
+      script.textContent = JSON.stringify(data);
+    } catch {}
+  });
+}
+
+export function setLocale(next) {
+  if (!LOCALES.includes(next) || next === locale) return;
+  locale = next;
+  try {
+    localStorage.setItem(STORE_KEY, locale);
+  } catch {}
+  updateDocumentLanguage();
+  restoreOriginals();
+  translateTree(document.body);
+  window.dispatchEvent(new CustomEvent("easycodey:localechange", { detail: { locale } }));
+}
+
+export function initI18n() {
+  updateDocumentLanguage();
+  translateTree(document.body);
+  watch();
+}

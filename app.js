@@ -29,6 +29,14 @@ import {
   guessCategory
 } from "./js/ai.js";
 import { formatPythonError, explainPythonError } from "./js/python-errors.js";
+import {
+  initI18n,
+  getLocale,
+  setLocale,
+  t,
+  LOCALES,
+  LOCALE_NAMES
+} from "./js/i18n.js";
 
 /* De preview-module is groot. We laden hem pas wanneer iemand een project opent,
    zodat een trage of mislukte download nooit de hele site kan blokkeren. */
@@ -76,7 +84,7 @@ function showCodeFallback(root) {
 }
 
 const LIVE_URL = "https://yousefabujarad2014-beep.github.io/easycodey/";
-const APP_VERSION = "v17";
+const APP_VERSION = "v18";
 const OWNER_CODE_HASH = "j0qwup";
 const OWNER_SESSION_KEY = "easycodey.owner.unlocked.v1";
 const INSTALL_CONFIRMED_KEY = "easycodey.install.confirmed.v1";
@@ -292,7 +300,7 @@ function shareDiploma(button) {
 }
 
 function toast(message) {
-  toastEl.textContent = message;
+  toastEl.textContent = t(message);
   toastEl.classList.add("show");
   window.clearTimeout(toastTimer);
   toastTimer = window.setTimeout(() => toastEl.classList.remove("show"), 2600);
@@ -464,8 +472,8 @@ function emptyState(title, text, actions = "", level = 3) {
   const tag = level === 1 ? "h1" : "h3";
   return `<div class="empty-state">
     <div class="big">🐍</div>
-    <${tag}>${e(title)}</${tag}>
-    <p>${e(text)}</p>
+    <${tag}>${e(t(title))}</${tag}>
+    <p>${e(t(text))}</p>
     ${actions}
   </div>`;
 }
@@ -498,6 +506,31 @@ function toggleTheme() {
   const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
   applyTheme(next);
   store.setTheme(next);
+}
+
+/* ------------------------------ talen ------------------------------ */
+
+/* Locale voor datums en getallen: de app blijft Belgisch voor Nederlands. */
+function localeTag() {
+  const current = getLocale();
+  return current === "en" ? "en-US" : current === "fr" ? "fr-FR" : "nl-BE";
+}
+
+function syncLanguageUI() {
+  const current = getLocale();
+  const label = `${t("Taal")}: ${LOCALE_NAMES[current]}`;
+  const button = document.querySelector("#lang-header");
+  if (button) {
+    button.setAttribute("aria-label", label);
+    button.setAttribute("title", label);
+  }
+  const select = document.querySelector("#cfg-locale");
+  if (select) select.value = current;
+}
+
+function cycleLocale() {
+  const index = LOCALES.indexOf(getLocale());
+  setLocale(LOCALES[(index + 1) % LOCALES.length]);
 }
 
 /* ------------------------------ router ------------------------------ */
@@ -617,14 +650,14 @@ function renderRoute() {
     '<a class="btn" href="#/">Naar alle projecten</a>',
     1
   );
-  document.title = "Niet gevonden — EasyCodey";
+  document.title = t("Niet gevonden — EasyCodey");
 }
 
 /* ------------------------------ profiel ------------------------------ */
 
 function profileDate(value) {
   try {
-    return new Date(value).toLocaleDateString("nl-BE", {
+    return new Date(value).toLocaleDateString(localeTag(), {
       day: "numeric",
       month: "long",
       year: "numeric"
@@ -824,7 +857,7 @@ function renderProfile() {
     </section>
   `;
 
-  document.title = "Mijn profiel — EasyCodey";
+  document.title = t("Mijn profiel — EasyCodey");
 }
 
 /* ------------------------------ eigenaar / beheer ------------------------------ */
@@ -864,7 +897,7 @@ function setOwnerUnlocked(value) {
 function ownerDate(value) {
   if (!value) return "—";
   try {
-    return new Date(value).toLocaleString("nl-BE", {
+    return new Date(value).toLocaleString(localeTag(), {
       day: "2-digit",
       month: "2-digit",
       year: "numeric",
@@ -904,7 +937,7 @@ function renderOwner() {
         </p>
       </section>
     `;
-    document.title = "Beheer — EasyCodey";
+    document.title = t("Beheer — EasyCodey");
     return;
   }
 
@@ -1075,7 +1108,7 @@ function renderOwner() {
     </section>
   `;
 
-  document.title = "Beheer — EasyCodey";
+  document.title = t("Beheer — EasyCodey");
   loadOwnerStatus();
   loadOwnerCounter();
 }
@@ -1119,7 +1152,7 @@ function trendText(totals, base) {
   const add = (key, singular, plural) => {
     const diff = trendDelta(totals[key], snapshotValue(base, key));
     if (diff === null) return;
-    parts.push(`+${new Intl.NumberFormat("nl-BE").format(diff)} ${diff === 1 ? singular : plural}`);
+    parts.push(`+${new Intl.NumberFormat(localeTag()).format(diff)} ${diff === 1 ? singular : plural}`);
   };
   add("unique", "unieke bezoeker", "unieke bezoekers");
   add("visits", "bezoek", "bezoeken");
@@ -1164,7 +1197,7 @@ async function loadOwnerCounter() {
     const el = grid.querySelector(`[data-counter="${name}"]`);
     if (!el) return;
     el.textContent =
-      value === null ? "—" : new Intl.NumberFormat("nl-BE").format(value);
+      value === null ? "—" : new Intl.NumberFormat(localeTag()).format(value);
   };
   const paint = (values) => {
     put("active", values.active);
@@ -1201,7 +1234,7 @@ async function loadOwnerCounter() {
 
   if (note) {
     if (totals.live) {
-      const checked = new Date(now).toLocaleTimeString("nl-BE", {
+      const checked = new Date(now).toLocaleTimeString(localeTag(), {
         hour: "2-digit",
         minute: "2-digit"
       });
@@ -1214,7 +1247,7 @@ async function loadOwnerCounter() {
     } else if (totals.answered > 0) {
       // Vier van de vijf tellers antwoordden wel. Dat is geen storing: laat
       // zien wat er net is opgehaald en probeer het bij de volgende ronde weer.
-      const checked = new Date(now).toLocaleTimeString("nl-BE", {
+      const checked = new Date(now).toLocaleTimeString(localeTag(), {
         hour: "2-digit",
         minute: "2-digit"
       });
@@ -1226,7 +1259,7 @@ async function loadOwnerCounter() {
         : `De teller antwoordt, maar niet alle vijf cijfers kwamen net binnen. De getallen hierboven zijn deels vers en deels het laatst bekende cijfer. Probeer het zo opnieuw met de knop hierboven.`;
     } else if (totals.available) {
       const when = totals.at
-        ? new Date(totals.at).toLocaleString("nl-BE", {
+        ? new Date(totals.at).toLocaleString(localeTag(), {
             day: "2-digit",
             month: "2-digit",
             hour: "2-digit",
@@ -1301,7 +1334,7 @@ async function loadOwnerStatus() {
   set(
     "update",
     last.at
-      ? new Date(last.at).toLocaleDateString("nl-BE", { day: "2-digit", month: "2-digit" })
+      ? new Date(last.at).toLocaleDateString(localeTag(), { day: "2-digit", month: "2-digit" })
       : "—"
   );
 
@@ -1612,7 +1645,7 @@ function renderContinueCard() {
 
   const progress = ideaProgress(idea);
   const when = last.at
-    ? new Date(last.at).toLocaleDateString("nl-BE", { day: "numeric", month: "long" })
+    ? new Date(last.at).toLocaleDateString(localeTag(), { day: "numeric", month: "long" })
     : "";
   return `<section class="continue-card" aria-label="Verder waar je was">
     <span class="continue-emoji" aria-hidden="true">${e(idea.emoji)}</span>
@@ -1760,7 +1793,7 @@ function renderHome(params) {
     <div class="load-more-wrap" id="load-more-wrap"></div>
   `;
 
-  document.title = "EasyCodey — Leer Python door te bouwen";
+  document.title = t("EasyCodey — Leer Python door te bouwen");
   const search = document.querySelector("#home-search");
   search.value = homeState.q;
   searchTyped = false;
@@ -2520,7 +2553,7 @@ function renderRoadmap(params = new URLSearchParams()) {
   document.querySelectorAll("[data-road-category]").forEach((chip) => {
     chip.classList.toggle("active", chip.dataset.roadCategory === roadCategory);
   });
-  document.title = "Leerpad — EasyCodey";
+  document.title = t("Leerpad — EasyCodey");
 }
 
 /* ------------------------------ voortgang ------------------------------ */
@@ -2655,7 +2688,7 @@ function renderProgressOverview() {
     </section>
   </div>`;
 
-  document.title = "Jouw voortgang — EasyCodey";
+  document.title = t("Jouw voortgang — EasyCodey");
 }
 
 /* ------------------------------ diploma ------------------------------ */
@@ -2665,7 +2698,7 @@ function renderDiploma() {
   const stats = store.getStats(ideas);
   const active = store.getActiveProfile();
   const name = active?.name?.trim() || "Python-programmeur";
-  const today = new Date().toLocaleDateString("nl-BE", {
+  const today = new Date().toLocaleDateString(localeTag(), {
     day: "numeric",
     month: "long",
     year: "numeric"
@@ -2823,7 +2856,7 @@ function renderDiploma() {
     </section>
   </div>`;
 
-  document.title = "Diploma — EasyCodey";
+  document.title = t("Diploma — EasyCodey");
 }
 
 function printDiploma(button) {
@@ -2876,7 +2909,7 @@ function renderMyIdeas() {
         )
   }</div>`;
 
-  document.title = "Mijn ideeën — EasyCodey";
+  document.title = t("Mijn ideeën — EasyCodey");
 }
 
 /* ------------------------------ AI-paneel ------------------------------ */
@@ -3208,7 +3241,7 @@ function renderPrivacySummary() {
   ];
   box.innerHTML = `
     <ul class="privacy-list">
-      ${rows.map(([label, value]) => `<li><span>${e(label)}</span><strong>${new Intl.NumberFormat("nl-BE").format(value)}</strong></li>`).join("")}
+      ${rows.map(([label, value]) => `<li><span>${e(label)}</span><strong>${new Intl.NumberFormat(localeTag()).format(value)}</strong></li>`).join("")}
     </ul>
     <p class="static-note">Samen ongeveer <strong>${e(formatBytes(data.bytes))}</strong> in ${data.storageKeys} bewaarde onderdelen. Je voortgang en account blijven staan als je de app sluit.</p>
   `;
@@ -3246,6 +3279,7 @@ function openSettings() {
   document.querySelector("#cfg-access").value = settings.accessCode;
   document.querySelector("#cfg-online").checked = settings.useOnlineAI !== false;
   document.querySelector("#cfg-text-size").value = settings.textSize || "normaal";
+  syncLanguageUI();
   document.querySelector("#cfg-key-hint").textContent = serverConfig.hasServerKey
     ? "Op de server staat al een sleutel. Laat dit leeg om die te gebruiken."
     : "Leeg laten = gratis online AI-coach gebruiken.";
@@ -3260,6 +3294,8 @@ function closeSettings() {
 }
 
 function saveSettings() {
+  const nextLocale = document.querySelector("#cfg-locale")?.value || getLocale();
+  if (LOCALES.includes(nextLocale) && nextLocale !== getLocale()) setLocale(nextLocale);
   store.saveSettings({
     apiKey: document.querySelector("#cfg-key").value,
     model: document.querySelector("#cfg-model").value,
@@ -3901,7 +3937,9 @@ function renderEditor(params) {
     code = draft.code || PLAYGROUND_EXAMPLES.hallo;
   }
 
-  document.title = project ? `${project.title} programmeren — EasyCodey` : "Programmeren — EasyCodey";
+  document.title = project
+    ? `${project.title} ${t("programmeren")} — EasyCodey`
+    : t("Programmeren — EasyCodey");
 
   app.innerHTML = `<div class="editor-page">
     <header class="editor-hero">
@@ -4103,7 +4141,7 @@ function loadEditorExample() {
   if (banner) {
     banner.remove();
     history.replaceState(null, "", "#/programmeren");
-    document.title = "Programmeren — EasyCodey";
+    document.title = t("Programmeren — EasyCodey");
   }
 
   textarea.dispatchEvent(new Event("input", { bubbles: true }));
@@ -4374,6 +4412,7 @@ document.addEventListener("click", (event) => {
     const action = actionEl.dataset.action;
 
     if (action === "theme") toggleTheme();
+    if (action === "cycle-locale") cycleLocale();
     if (action === "dismiss-start") {
       try {
         localStorage.setItem(START_TIP_KEY, "1");
@@ -4874,6 +4913,11 @@ document.addEventListener("keydown", (event) => {
 });
 
 window.addEventListener("hashchange", route);
+window.addEventListener("easycodey:localechange", () => {
+  syncLanguageUI();
+  // Teksten die in JS zijn opgebouwd (titels, meldingen) opnieuw tekenen.
+  renderRoute();
+});
 window.addEventListener("pageshow", () => {
   // Na verversen of terugkeren kan de browser het formulier herstellen.
   cleanUsernameFromAddress();
@@ -5247,6 +5291,10 @@ function initPWA() {
 
 async function init() {
   window.__easycodeyBoot?.();
+  // Vertaal de vaste app-schil vóór de eerste render. De projectlessen zelf
+  // blijven Nederlands en worden door de i18n-module ontzien.
+  initI18n();
+  syncLanguageUI();
   // Meteen weten of dit het toestel van de eigenaar is. Zo tellen diens
   // bezoeken niet mee, ook niet in de analytische meting.
   if (store.isActiveProfileOwner()) counter.markOwnerDevice();
