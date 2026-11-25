@@ -204,6 +204,7 @@
         </div>
       </div>
       <div class="ai-head-tools">
+        <button class="icon-btn small ai-voice-toggle" id="ai-voice-toggle" type="button" data-action="toggle-voice-replies" aria-label="Spreek antwoorden uit" aria-pressed="false" title="Spreek antwoorden uit">🔊</button>
         <button class="icon-btn small" type="button" data-action="settings" aria-label="AI-instellingen" title="AI-instellingen">⚙</button>
         <button class="icon-btn small" type="button" data-action="clear-chat" aria-label="Gesprek wissen" title="Gesprek wissen">↺</button>
         <button class="icon-btn small" type="button" data-action="close-ai" aria-label="Sluit AI-coach">✕</button>
@@ -238,14 +239,15 @@
     </div>
 
     <form class="ai-composer" id="ai-form">
-      <textarea id="ai-input" rows="1" placeholder="Beschrijf je idee of stel een vraag…" aria-label="Bericht aan AI-coach"></textarea>
+      <button class="mic-btn" id="ai-mic" type="button" data-action="toggle-voice-input" aria-label="Praat je bericht in" aria-pressed="false" title="Praat je bericht in">🎙</button>
+      <textarea id="ai-input" rows="1" placeholder="Praat of typ je bericht…" aria-label="Bericht aan AI-coach"></textarea>
       <button type="submit" class="send-btn" id="ai-send" aria-label="Verstuur bericht">
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="m22 2-7 20-4-9-9-4Z"></path><path d="M22 2 11 13"></path>
         </svg>
       </button>
     </form>
-    <p class="ai-note">EasyCoach geeft meteen een antwoord en kijkt mee met je project, stap en code. AI kan fouten maken. Test je code altijd zelf. Je bericht gaat alleen naar de AI-dienst als de online coach aan staat.</p>
+    <p class="ai-note">EasyCoach praat met je mee, geeft eerst antwoord in gewone taal en kijkt mee met je project, stap en code. Spraak gaat via je browser; EasyCodey slaat je stem niet op. AI kan fouten maken. Test je code altijd zelf. Je bericht gaat alleen naar de AI-dienst als de online coach aan staat.</p>
   </aside>
 
   <!-- Instellingen -->

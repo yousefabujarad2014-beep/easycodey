@@ -28,6 +28,21 @@ export function cleanCoachReply(value) {
   return text.replace(/\n{3,}/g, "\n\n").trim();
 }
 
+/* Voor voorlezen: laat codeblokken weg en maak van markdown gewone spraak. */
+export function speechText(value) {
+  return String(value ?? "")
+    .replace(/```[^\n`]*\n[\s\S]*?```/g, " ")
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, "$1")
+    .replace(/`([^`]+)`/g, "$1")
+    .replace(/\*\*([^*]+)\*\*/g, "$1")
+    .replace(/\*([^*]+)\*/g, "$1")
+    .replace(/^#{1,6}\s+/gm, "")
+    .replace(/^[\s>]*[-*•]\s+/gm, "")
+    .replace(/^\s*\d+[.)]\s+/gm, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
 function inlineMarkdown(value) {
   return escapeHtml(value)
     .replace(/`([^`]+)`/g, '<code class="md-code">$1</code>')
@@ -679,8 +694,49 @@ ${found.code}
 **Volgende stap:** probeer dit voorbeeld uit en verander één regel. Wat gebeurt er?${offlineNote()}`;
 }
 
+/* Small talk hoort bij een chatassistent. Geen code, geen les en geen
+   geforceerde opdracht: het gesprek komt hier gewoon eerst. */
+function offlineSmallTalkReply(question) {
+  const text = String(question || "").trim().toLowerCase();
+  if (!text) return null;
+
+  if (/^(hoi|hallo|hey|hi|hello|goedemorgen|goedemiddag|goedenavond|dag)\b/.test(text)) {
+    return "Hoi! 👋 Leuk dat je er bent. Ik kan even meepraten, of meekijken met je Python-project.";
+  }
+
+  if (/(dank|bedankt|thanks|merci)/.test(text)) {
+    return "Graag! 😊 Ik ben er als je verder wilt kijken, naar code of gewoon even wilt kletsen.";
+  }
+
+  if (/(hoe gaat het|hoe is het|hoe ben je|alles goed|hoe voel je je)/.test(text)) {
+    return "Het gaat goed, dank je! 😊 Ik sta klaar om mee te denken; je kunt me van alles vragen.";
+  }
+
+  if (/(wie ben je|wat ben je|wat kun je|wat doe je)/.test(text)) {
+    return "Ik ben EasyCoach, je gratis Python-coach in EasyCodey. Ik kan uitleg geven, meekijken met je code en ook gewoon even chatten.";
+  }
+
+  if (/(tot ziens|tot later|doei|bye|ciao)/.test(text)) {
+    return "Tot ziens! 👋 Kom gerust terug als je verder wilt.";
+  }
+
+  if (/(haha|lol|grap|grapje)/.test(text)) {
+    return "Haha, leuk! 😄 Ik hou het graag licht, maar ik kan ook meteen serieus meekijken als je vastzit.";
+  }
+
+  if (/^(ok[eé]?|oke|top|cool|super|prima|ja|nee|mooi|begrepen)\b/.test(text)) {
+    return "Oké! Ik volg je. Zeg gerust wat je nu wilt doen.";
+  }
+
+  return null;
+}
+
 export function offlineReply({ text, context }) {
   const question = String(text || "").toLowerCase();
+
+  // Ook met een project open: small talk blijft small talk.
+  const chat = offlineSmallTalkReply(question);
+  if (chat) return chat;
 
   if (context?.step) {
     return offlineStepReply(context, question);
@@ -712,39 +768,14 @@ Daarna kun je op de homepage filteren op **niveau** en **tijdsduur**. Wil je iet
   if (/(simpeler|makkelijker|korter|begrijp het niet|snap het niet)/.test(question)) {
     return `## In gewone taal
 
-Programmeren is stapjes geven aan de computer. Doe het zo:
-
-1. **Zeg wat het programma moet doen.** Eén zin is genoeg.
-2. **Maak de kleinste versie die werkt.** Nog geen mooie knoppen of extra's.
-3. **Test meteen.** Klopt de uitvoer? Ga dan pas verder.
-4. **Voeg één ding tegelijk toe.** Dan weet je waar een fout vandaan komt.
-
-\`\`\`python
-# De kleinste start:
-print("Hallo EasyCodey!")
-\`\`\`
-
-**Volgende stap:** vertel me in één zin wat je wilt maken.${offlineNote()}`;
+Programmeren is stapjes geven aan de computer. Ik leg het graag zo klein mogelijk uit. Vertel me eerst welke regel of welk begrip je bedoelt, dan ga ik daar stap voor stap doorheen. Code geef ik pas als die echt helpt.${offlineNote()}`;
   }
 
-  return `## Zo help ik je het beste
+  return `## Zo praten we verder
 
-Ik kan je snel en gericht helpen. Geef me één van deze drie dingen:
+Je kunt me van alles vragen. Ik antwoord eerst in gewone taal en geef alleen code als die echt helpt.
 
-1. **Je doel:** "Ik wil een raadspel maken."
-2. **Je code:** plak de regels waar je mee bezig bent.
-3. **Je foutmelding:** plak de hele tekst, inclusief het regelnummer.
-
-\`\`\`python
-# Begin altijd met een kleine versie:
-def main():
-    print("Hallo EasyCodey!")
-
-if __name__ == "__main__":
-    main()
-\`\`\`
-
-**Volgende stap:** stuur je vraag, code of foutmelding. Dan ga ik meteen mee kijken.${offlineNote()}`;
+Vertel me kort wat je bezig bent: een vraag over Python, je project, of een foutmelding. Ik kijk mee en geef een kleine volgende stap als die nodig is.${offlineNote()}`;
 }
 
 export function buildProjectRequest({ topic, level, time, category }) {

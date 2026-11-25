@@ -1577,6 +1577,52 @@ button { cursor: pointer; }
 .send-btn:hover { transform: scale(1.04); }
 .send-btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
 
+.ai-voice-toggle.active {
+  background: var(--brand);
+  color: var(--brand-ink);
+}
+
+.mic-btn {
+  flex: 0 0 auto;
+  width: 32px;
+  height: 34px;
+  border: none;
+  border-radius: 10px;
+  background: var(--panel-2);
+  color: var(--ink-soft);
+  display: grid;
+  place-items: center;
+  font-size: 0.95rem;
+}
+
+.mic-btn:hover { color: var(--brand); background: var(--brand-soft); }
+.mic-btn[hidden] { display: none; }
+.mic-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.mic-btn.listening { background: var(--brand); color: var(--brand-ink); animation: mic-pulse 1.1s ease-in-out infinite; }
+
+@keyframes mic-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--brand) 45%, transparent); }
+  50% { box-shadow: 0 0 0 5px transparent; }
+}
+
+.chat-speak {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 8px;
+  padding: 3px 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--muted);
+  font-size: 0.72rem;
+  cursor: pointer;
+}
+
+.chat-speak:hover { color: var(--brand); border-color: var(--brand); background: var(--brand-soft); }
+.no-speech .ai-voice-toggle,
+.no-speech .chat-speak { display: none; }
+
 .ai-note {
   margin: 7px 16px 12px;
   font-size: 0.68rem;

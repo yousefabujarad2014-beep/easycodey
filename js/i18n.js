@@ -294,6 +294,21 @@ const PAIRS = {
   "Verstuur bericht": ["Send message", "Envoyer le message"],
   "Sluit AI-coach": ["Close AI coach", "Fermer le coach IA"],
   "AI-instellingen": ["AI settings", "Paramètres IA"],
+  "Spreek antwoorden uit": ["Read replies aloud", "Lire les réponses à voix haute"],
+  "Spreek antwoorden niet meer uit": ["Stop reading replies", "Arrêter la lecture des réponses"],
+  "Praat je bericht in": ["Dictate your message", "Dictez votre message"],
+  "Microfoon uitzetten": ["Turn off microphone", "Couper le micro"],
+  "Ik luister…": ["I'm listening…", "J'écoute…"],
+  "Antwoord opnieuw afspelen": ["Replay answer", "Réécouter la réponse"],
+  "Antwoorden worden voorgelezen.": ["Replies will be read aloud.", "Les réponses seront lues à voix haute."],
+  "Antwoorden worden niet meer voorgelezen.": ["Replies will no longer be read aloud.", "Les réponses ne seront plus lues à voix haute."],
+  "Spraak invoer wordt niet ondersteund door deze browser.": ["Voice input is not supported in this browser.", "La saisie vocale n'est pas prise en charge par ce navigateur."],
+  "Spraak uitvoer wordt niet ondersteund door deze browser.": ["Voice output is not supported in this browser.", "La lecture vocale n'est pas prise en charge par ce navigateur."],
+  "De microfoon is niet toegestaan. Controleer je browserinstellingen.": ["Microphone access is not allowed. Check your browser settings.", "L'accès au micro n'est pas autorisé. Vérifiez les paramètres de votre navigateur."],
+  "Ik kon niets horen. Probeer het opnieuw.": ["I couldn't hear you. Please try again.", "Je ne vous ai pas entendu. Réessayez."],
+  "Spraakherkenning is even niet bereikbaar. Probeer het later opnieuw.": ["Voice recognition is temporarily unavailable. Try again later.", "La reconnaissance vocale est momentanément indisponible. Réessayez plus tard."],
+  "Ik kon de microfoon niet openen.": ["I couldn't open the microphone.", "Je n'ai pas pu ouvrir le micro."],
+  "Spraak invoer werkte even niet. Probeer het opnieuw.": ["Voice input did not work just now. Please try again.", "La saisie vocale n'a pas fonctionné. Réessayez."],
   "AI-coach gratis online": ["AI coach free online", "Coach IA gratuit en ligne"],
   "AI-coach met jouw sleutel": ["AI coach with your key", "Coach IA avec votre clé"],
   "AI-coach online": ["AI coach online", "Coach IA en ligne"],
@@ -488,6 +503,7 @@ const PAIRS = {
   "Begrip uitleggen": ["Explain a concept", "Expliquer un concept"],
   "Project kiezen": ["Choose a project", "Choisir un projet"],
   "Beschrijf je idee of stel een vraag…": ["Describe your idea or ask a question…", "Décrivez votre idée ou posez une question…"],
+  "Praat of typ je bericht…": ["Speak or type your message…", "Parlez ou tapez votre message…"],
   "Bericht aan AI-coach": ["Message to AI coach", "Message au coach IA"],
   "EasyCoach vat eerst samen wat je bedoelt en stelt vragen als iets ontbreekt. AI kan fouten maken. Test je code altijd zelf. Je bericht gaat alleen naar de AI-dienst als de online coach aan staat.": ["EasyCoach first summarises what you mean and asks questions if something is missing. AI can make mistakes. Always test your code yourself. Your message is only sent to the AI service when the online coach is on.", "EasyCoach résume d'abord votre demande et pose des questions si quelque chose manque. L'IA peut faire des erreurs. Testez toujours votre code vous-même. Votre message n'est envoyé au service IA que lorsque le coach en ligne est activé."],
   "De AI-coach werkt standaard met een gratis online AI-dienst. Je hebt geen account en geen sleutel nodig. Alleen je vraag en de context van het project worden verstuurd, nooit je voortgang of je account.": ["The AI coach uses a free online AI service by default. You need no account and no key. Only your question and the project context are sent, never your progress or account.", "Le coach IA utilise par défaut un service IA en ligne gratuit. Aucun compte ni clé requis. Seules votre question et le contexte du projet sont envoyés, jamais votre progression ou votre compte."],
@@ -557,9 +573,9 @@ const PAIRS = {
   "Leg dit simpeler uit.": ["Explain this more simply.", "Explique ça plus simplement."],
   "Waarom gaat dit mis?": ["Why is this going wrong?", "Pourquoi est-ce que ça ne marche pas ?"],
   "Geef de kleinste fix.": ["Give the smallest fix.", "Donne la correction minimale."],
-  "EasyCoach geeft meteen een antwoord en kijkt mee met je project, stap en code. AI kan fouten maken. Test je code altijd zelf. Je bericht gaat alleen naar de AI-dienst als de online coach aan staat.": [
-    "EasyCoach answers right away and follows your project, step and code. AI can make mistakes. Always test your code. Your message is only sent to the AI service when the online coach is on.",
-    "EasyCoach répond tout de suite et suit ton projet, ton étape et ton code. L'IA peut se tromper. Teste toujours ton code. Ton message n'est envoyé au service IA que lorsque le coach en ligne est actif."
+  "EasyCoach praat met je mee, geeft eerst antwoord in gewone taal en kijkt mee met je project, stap en code. Spraak gaat via je browser; EasyCodey slaat je stem niet op. AI kan fouten maken. Test je code altijd zelf. Je bericht gaat alleen naar de AI-dienst als de online coach aan staat.": [
+    "EasyCoach chats with you, answers in plain language first and follows your project, step and code. Speech goes through your browser; EasyCodey does not store your voice. AI can make mistakes. Always test your code. Your message is only sent to the AI service when the online coach is on.",
+    "EasyCoach discute avec toi, répond d'abord en langage clair et suit ton projet, ton étape et ton code. La voix passe par ton navigateur ; EasyCodey ne stocke pas ta voix. L'IA peut se tromper. Teste toujours ton code. Ton message n'est envoyé au service IA que lorsque le coach en ligne est actif."
   ],
 
   /* --- gericht oefenen / slimme herhaling --- */

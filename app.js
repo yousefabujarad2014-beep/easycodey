@@ -18,6 +18,7 @@ import {
   escapeHtml as e,
   renderMarkdown,
   cleanCoachReply,
+  speechText,
   fetchConfig,
   isAIConfigured,
   aiMode,
@@ -85,7 +86,8 @@ function showCodeFallback(root) {
 }
 
 const LIVE_URL = "https://yousefabujarad2014-beep.github.io/easycodey/";
-const APP_VERSION = "v20";
+const APP_VERSION = "v21";
+const VOICE_KEY = "easycodey.ai.voice.v1";
 const OWNER_CODE_HASH = "j0qwup";
 const OWNER_SESSION_KEY = "easycodey.owner.unlocked.v1";
 const INSTALL_CONFIRMED_KEY = "easycodey.install.confirmed.v1";
@@ -101,6 +103,8 @@ const aiForm = document.querySelector("#ai-form");
 const aiInput = document.querySelector("#ai-input");
 const aiSend = document.querySelector("#ai-send");
 const aiContextEl = document.querySelector("#ai-context");
+const aiVoiceToggle = document.querySelector("#ai-voice-toggle");
+const aiMic = document.querySelector("#ai-mic");
 const aiSetupEl = document.querySelector("#ai-setup");
 const aiStatusEl = document.querySelector("#ai-status");
 const settingsModal = document.querySelector("#settings-modal");
@@ -135,6 +139,10 @@ let aiStreaming = false;
 let deferredInstallPrompt = null;
 let greetingShown = false;
 let currentContext = null;
+let voiceReplies = false;
+let listening = false;
+let speechRecognition = null;
+const speakTargets = new WeakMap();
 let homeBound = false;
 let searchTyped = false;
 let searchFeedback = { scores: new Map(), fuzzy: [], suggestions: [] };
@@ -537,6 +545,7 @@ function syncLanguageUI() {
   }
   const select = document.querySelector("#cfg-locale");
   if (select) select.value = current;
+  syncVoiceUI();
 }
 
 function cycleLocale() {
@@ -3482,6 +3491,11 @@ function renderMyIdeas() {
 /* ------------------------------ AI-paneel ------------------------------ */
 
 function updateAIStatus() {
+  if (listening) {
+    aiStatusEl.classList.add("offline");
+    aiStatusEl.innerHTML = `<span class="dot busy"></span> ${e(t("Ik luister…"))}`;
+    return;
+  }
   const settings = store.getSettings();
   const mode = aiMode(settings, serverConfig);
   const configured = isAIConfigured(settings, serverConfig);
@@ -3500,6 +3514,172 @@ function updateAIStatus() {
          <button class="btn tiny" type="button" data-action="settings">Online AI aanzetten</button>`;
     }
   }
+}
+
+function voiceLanguageTag() {
+  const current = getLocale();
+  return current === "en" ? "en-US" : current === "fr" ? "fr-FR" : "nl-NL";
+}
+
+function syncVoiceUI() {
+  if (aiVoiceToggle) {
+    const label = t(voiceReplies ? "Spreek antwoorden niet meer uit" : "Spreek antwoorden uit");
+    aiVoiceToggle.setAttribute("aria-pressed", String(voiceReplies));
+    aiVoiceToggle.setAttribute("aria-label", label);
+    aiVoiceToggle.setAttribute("title", label);
+    aiVoiceToggle.classList.toggle("active", voiceReplies);
+  }
+  if (aiMic) {
+    const canListen = Boolean(window.SpeechRecognition || window.webkitSpeechRecognition);
+    aiMic.hidden = !canListen;
+    const label = t(listening ? "Microfoon uitzetten" : "Praat je bericht in");
+    aiMic.setAttribute("aria-pressed", String(listening));
+    aiMic.setAttribute("aria-label", label);
+    aiMic.setAttribute("title", label);
+    aiMic.classList.toggle("listening", listening);
+  }
+  document.querySelectorAll(".chat-speak").forEach((button) => {
+    const label = t("Antwoord opnieuw afspelen");
+    button.setAttribute("aria-label", label);
+    button.setAttribute("title", label);
+  });
+}
+
+function stopAIReply() {
+  if ("speechSynthesis" in window) {
+    try {
+      window.speechSynthesis.cancel();
+    } catch {
+      // Negeer browsers zonder werkende spraakuitvoer.
+    }
+  }
+}
+
+function speakAIReply(content, { force = false } = {}) {
+  if ((!voiceReplies && !force) || !("speechSynthesis" in window)) return false;
+  if (typeof window.SpeechSynthesisUtterance === "undefined") return false;
+  const text = speechText(content);
+  if (!text) return false;
+
+  try {
+    window.speechSynthesis.cancel();
+    const utterance = new window.SpeechSynthesisUtterance(text);
+    utterance.lang = voiceLanguageTag();
+    const voices = window.speechSynthesis.getVoices?.() || [];
+    const prefix = utterance.lang.slice(0, 2).toLowerCase();
+    const voice =
+      voices.find((item) => item.lang.toLowerCase() === utterance.lang.toLowerCase()) ||
+      voices.find((item) => item.lang.toLowerCase().startsWith(prefix));
+    if (voice) utterance.voice = voice;
+    utterance.rate = 1;
+    window.speechSynthesis.speak(utterance);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function toggleVoiceReplies() {
+  voiceReplies = !voiceReplies;
+  try {
+    localStorage.setItem(VOICE_KEY, voiceReplies ? "1" : "0");
+  } catch {
+    // Zonder opslag werkt de schakelaar alleen voor deze sessie.
+  }
+  syncVoiceUI();
+  if (!voiceReplies) stopAIReply();
+  toast(t(voiceReplies ? "Antwoorden worden voorgelezen." : "Antwoorden worden niet meer voorgelezen."));
+}
+
+function setMicState(active) {
+  listening = Boolean(active);
+  syncVoiceUI();
+  updateAIStatus();
+}
+
+function voiceErrorToast(code) {
+  const message =
+    code === "not-allowed" || code === "service-not-allowed"
+      ? "De microfoon is niet toegestaan. Controleer je browserinstellingen."
+      : code === "no-speech"
+        ? "Ik kon niets horen. Probeer het opnieuw."
+        : code === "network"
+          ? "Spraakherkenning is even niet bereikbaar. Probeer het later opnieuw."
+          : code === "audio-capture"
+            ? "Ik kon de microfoon niet openen."
+            : "Spraak invoer werkte even niet. Probeer het opnieuw.";
+  toast(t(message));
+}
+
+function startVoiceInput() {
+  if (listening) {
+    speechRecognition?.stop();
+    return;
+  }
+  if (aiStreaming) return;
+
+  const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!Recognition) {
+    toast(t("Spraak invoer wordt niet ondersteund door deze browser."));
+    return;
+  }
+
+  stopAIReply();
+  try {
+    const recognition = new Recognition();
+    speechRecognition = recognition;
+    recognition.lang = voiceLanguageTag();
+    recognition.continuous = false;
+    recognition.interimResults = true;
+    recognition.maxAlternatives = 1;
+    let sent = false;
+
+    recognition.onstart = () => setMicState(true);
+    recognition.onresult = (event) => {
+      let transcript = "";
+      for (let index = 0; index < event.results.length; index += 1) {
+        transcript += event.results[index][0].transcript;
+      }
+      transcript = String(transcript).trim();
+      if (!transcript) return;
+      aiInput.value = transcript;
+      aiInput.style.height = "auto";
+      aiInput.style.height = `${Math.min(aiInput.scrollHeight, 120)}px`;
+      if (event.results[event.results.length - 1].isFinal && !sent) {
+        sent = true;
+        window.setTimeout(() => sendAIMessage(transcript), 0);
+      }
+    };
+    recognition.onerror = (event) => {
+      setMicState(false);
+      voiceErrorToast(event?.error || "");
+    };
+    recognition.onend = () => {
+      setMicState(false);
+      if (!aiStreaming) updateAIStatus();
+    };
+    recognition.start();
+  } catch {
+    setMicState(false);
+    toast(t("Spraak invoer werkte even niet. Probeer het opnieuw."));
+  }
+}
+
+function addSpeakButton(body, content) {
+  if (!body || !content || !("speechSynthesis" in window)) return;
+  body.querySelectorAll(".chat-speak").forEach((button) => {
+    speakTargets.delete(button);
+    button.remove();
+  });
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "chat-speak";
+  button.dataset.action = "speak-message";
+  button.textContent = "🔊";
+  button.setAttribute("aria-label", t("Antwoord opnieuw afspelen"));
+  button.setAttribute("title", t("Antwoord opnieuw afspelen"));
+  speakTargets.set(button, content);
+  body.append(button);
 }
 
 function renderAIContext() {
@@ -3542,6 +3722,8 @@ function openAI(context) {
 }
 
 function closeAI() {
+  if (listening) speechRecognition?.stop();
+  stopAIReply();
   document.body.classList.remove("ai-open");
   aiPanel.classList.remove("open");
   aiBackdrop.classList.remove("open");
@@ -3566,6 +3748,7 @@ function appendAIMessage(role, content, { typing = false, keep = true } = {}) {
   body.innerHTML = typing
     ? '<span class="typing"><i></i><i></i><i></i></span>'
     : renderMarkdown(content);
+  if (role === "assistant" && !typing && content) addSpeakButton(body, content);
   wrapper.append(avatar, body);
   aiMessagesEl.append(wrapper);
   if (keep) aiMessages.push({ role, content });
@@ -3611,9 +3794,7 @@ function ensureGreeting() {
     "assistant",
     `## ${hello}, ik ben EasyCoach
 
-Vraag me gewoon iets over Python, je project of een foutmelding. Ik kijk mee met de stap en de code waar je nu naar kijkt, en geef je een kleine volgende stap.
-
-Wat wil je vandaag begrijpen of maken?`,
+Vraag me gewoon iets over Python, je project of een foutmelding. Je kunt ook even kletsen. Ik kijk mee met de stap en de code waar je nu naar kijkt, en geef een kleine volgende stap als die helpt.`,
     { keep: false }
   );
 }
@@ -3697,12 +3878,14 @@ function setAIBusy(busy) {
   aiStreaming = busy;
   aiSend.disabled = busy;
   aiInput.disabled = busy;
+  if (aiMic) aiMic.disabled = busy;
 }
 
 async function sendAIMessage(text, { skipUser = false } = {}) {
   const message = String(text || "").trim();
   if (!message || aiStreaming) return;
 
+  stopAIReply();
   ensureGreeting();
   if (!skipUser) appendAIMessage("user", message);
   aiInput.value = "";
@@ -3720,9 +3903,11 @@ async function sendAIMessage(text, { skipUser = false } = {}) {
     await new Promise((resolve) => window.setTimeout(resolve, 250));
     const reply = cleanCoachReply(offlineReply({ text: message, context: contextPayload }));
     body.innerHTML = renderMarkdown(reply);
+    addSpeakButton(body, reply);
     aiMessages.push({ role: "assistant", content: reply });
     persistChatHistory();
     appendFollowUps(body, contextPayload);
+    if (voiceReplies) speakAIReply(reply);
     setAIBusy(false);
     updateAIStatus();
     scrollAIMessages();
@@ -3748,7 +3933,9 @@ async function sendAIMessage(text, { skipUser = false } = {}) {
     aiMessages.push({ role: "assistant", content: full });
     persistChatHistory();
     body.innerHTML = renderMarkdown(full);
+    addSpeakButton(body, full);
     appendFollowUps(body, contextPayload);
+    if (voiceReplies) speakAIReply(full);
   } catch (error) {
     if (error.status === 401 || error.code === "no-key") {
       aiSetupEl.hidden = false;
@@ -3762,9 +3949,11 @@ async function sendAIMessage(text, { skipUser = false } = {}) {
     body.innerHTML =
       renderMarkdown(reply) +
       `<button class="chat-retry" type="button" data-action="retry-ai" data-prompt="${e(message)}">↻ Opnieuw proberen met AI</button>`;
+    addSpeakButton(body, reply);
     aiMessages.push({ role: "assistant", content: reply });
     persistChatHistory();
     appendFollowUps(body, contextPayload);
+    if (voiceReplies) speakAIReply(reply);
     if (mode === "free") {
       analytics.trackEvent("ai-coach-fout");
     }
@@ -3791,6 +3980,7 @@ function retryAIMessage(text) {
 }
 
 function clearChat() {
+  stopAIReply();
   aiMessages = [];
   greetingShown = false;
   chatLoaded = true;
@@ -5036,6 +5226,14 @@ document.addEventListener("click", (event) => {
     if (action === "save-settings") saveSettings();
     if (action === "wipe-data") wipeAllData();
     if (action === "clear-chat") clearChat();
+    if (action === "toggle-voice-replies") toggleVoiceReplies();
+    if (action === "toggle-voice-input") startVoiceInput();
+    if (action === "speak-message") {
+      const text = speakTargets.get(actionEl) || "";
+      if (!speakAIReply(text, { force: true })) {
+        toast(t("Spraak uitvoer wordt niet ondersteund door deze browser."));
+      }
+    }
     if (action === "quick-prompt") {
       openAI();
       sendAIMessage(actionEl.dataset.prompt || actionEl.textContent);
@@ -6006,6 +6204,16 @@ async function init() {
   if (store.isActiveProfileOwner()) counter.markOwnerDevice();
   initTheme();
   applyTextSize(store.getSettings().textSize);
+  try {
+    voiceReplies = localStorage.getItem(VOICE_KEY) === "1";
+  } catch {
+    voiceReplies = false;
+  }
+  document.body.classList.toggle(
+    "no-speech",
+    !("speechSynthesis" in window) || typeof window.SpeechSynthesisUtterance === "undefined"
+  );
+  syncVoiceUI();
   // Eén keer per dag: houdt de leerserie bij (dagen op rij geoefend).
   store.touchStreak();
   cleanUsernameFromAddress();
