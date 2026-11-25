@@ -4,6 +4,7 @@ import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { createAccountStore, envFlag } from "./server-accounts.js";
+import { CHAT_SYSTEM_PROMPT, GENERATE_SYSTEM_PROMPT, contextToPrompt } from "./js/prompts.js";
 
 // ---------- .env laden (zonder extra pakketjes) ----------
 const root = path.dirname(fileURLToPath(import.meta.url));
@@ -85,50 +86,6 @@ const MIME = {
   ".md": "text/plain; charset=utf-8"
 };
 
-const SYSTEM_PROMPT = `Je bent EasyCoach, de Nederlandstalige AI-coach van EasyCodey.
-EasyCodey is een leerwebsite met Python-projecten en stap-voor-stap uitleg.
-
-Werkwijze:
-- Antwoord altijd in het Nederlands.
-- Wees vriendelijk, concreet en moedig de gebruiker aan.
-- Leg uit waarom iets werkt, niet alleen wat de gebruiker moet typen.
-- Geef korte, uitvoerbare codevoorbeelden in Python.
-- Verwijs naar de context als de gebruiker een project of stap bekijkt.
-- Als code niet werkt: vraag naar de foutmelding en help stap voor stap debuggen.
-- Verzin geen bibliotheken, functies of API's die niet bestaan.
-- Houd antwoorden overzichtelijk met kopjes, korte lijsten en codeblokken.
-- Bij een eigen idee: help het kleiner en haalbaarder maken voordat je code geeft.`;
-
-const GENERATOR_PROMPT = `Je bent EasyCoach, de Nederlandstalige projectgenerator van EasyCodey.
-Maak een compleet, haalbaar Python-projectidee voor een lerende gebruiker.
-
-Antwoord met ALLEEN geldige JSON, zonder markdown, uitleg of code fences. Gebruik exact deze structuur:
-{
-  "title": "korte pakkende titel",
-  "emoji": "één emoji",
-  "category": "Games|Web|GUI|Data & AI|Handige tools|Automatisering|Security|Wetenschap|Kunst & Creatief|Onderwijs",
-  "level": "Beginner|Gemiddeld|Gevorderd",
-  "time": "bijv. 45 min",
-  "summary": "één zin",
-  "description": "twee of drie zinnen uitleg",
-  "learn": ["vaardigheid1", "vaardigheid2", "vaardigheid3"],
-  "steps": [
-    {
-      "title": "titel van de stap",
-      "text": "uitleg in 1-3 zinnen",
-      "code": "werkende Python-code met \\n voor nieuwe regels"
-    }
-  ],
-  "tips": ["tip 1", "tip 2"]
-}
-
-Regels:
-- Minimaal 3 en maximaal 5 stappen.
-- Elke stap bevat echte, uitvoerbare Python-code.
-- Geen betaalde diensten of verplichte API-sleutels.
-- Geen externe bestanden die de gebruiker niet heeft.
-- Houd het project haalbaar binnen de opgegeven tijd.`;
-
 const rateBuckets = new Map();
 
 function isRateLimited(ip) {
@@ -208,28 +165,6 @@ function readBody(req, limit = 1_000_000) {
   });
 }
 
-function contextPrompt(context) {
-  if (!context || typeof context !== "object") return "";
-
-  const lines = ["\n\nContext van de gebruiker:"];
-  if (context.idea) {
-    lines.push(
-      `- Project: "${context.idea.title}" (${context.idea.category}, niveau ${context.idea.level}).`
-    );
-    if (context.idea.summary) lines.push(`- Samenvatting: ${context.idea.summary}`);
-  }
-  if (context.step) {
-    lines.push(
-      `- Huidige stap ${context.step.index + 1} van ${context.step.total}: "${context.step.title}".`
-    );
-    if (context.step.text) lines.push(`- Uitleg van de stap: ${context.step.text}`);
-    if (context.step.code) {
-      lines.push(`- Code van de stap:\n\`\`\`python\n${String(context.step.code).slice(0, 1600)}\n\`\`\``);
-    }
-  }
-  return lines.join("\n");
-}
-
 // ---------- Chat proxy ----------
 async function handleChat(req, res, ip) {
   let payload;
@@ -281,7 +216,7 @@ async function handleChat(req, res, ip) {
     : MODEL;
   const mode = payload.mode === "generate" ? "generate" : "chat";
   const systemPrompt =
-    mode === "generate" ? GENERATOR_PROMPT : SYSTEM_PROMPT + contextPrompt(payload.context);
+    mode === "generate" ? GENERATE_SYSTEM_PROMPT : CHAT_SYSTEM_PROMPT + contextToPrompt(payload.context);
 
   const upstreamBody = {
     model,
@@ -291,8 +226,8 @@ async function handleChat(req, res, ip) {
         .filter((message) => message && ["user", "assistant"].includes(message.role) && typeof message.content === "string")
         .slice(-24)
     ],
-    temperature: mode === "generate" ? 0.7 : 0.55,
-    max_tokens: mode === "generate" ? 1800 : 1200,
+    temperature: mode === "generate" ? 0.7 : 0.45,
+    max_tokens: mode === "generate" ? 1800 : 1400,
     stream: true
   };
 

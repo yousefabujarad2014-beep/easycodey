@@ -53,6 +53,11 @@ const DEFAULT_STATE = {
     best: 0,
     totalDays: 0,
     lastDay: ""
+  },
+  /* Slimme herhaling: stappen die eerst lastig waren, komen later terug.
+     Alles blijft lokaal op dit profiel en dit toestel. */
+  practice: {
+    difficult: {}
   }
 };
 
@@ -148,6 +153,41 @@ function stateKey(profileId = activeProfileId) {
   return profileId ? `${STORAGE_KEY}.profile.${profileId}` : STORAGE_KEY;
 }
 
+const DIFFICULT_INTERVALS = [10 * 60 * 1000, 24 * 60 * 60 * 1000, 72 * 60 * 60 * 1000];
+
+function difficultKey(ideaId, stepIndex) {
+  return `${ideaId}::${stepIndex}`;
+}
+
+function normalizePractice(value) {
+  const raw =
+    value && typeof value === "object" && value.difficult && typeof value.difficult === "object"
+      ? value.difficult
+      : {};
+  const difficult = {};
+
+  for (const [key, entry] of Object.entries(raw)) {
+    if (!entry || typeof entry !== "object") continue;
+    const separator = key.lastIndexOf("::");
+    if (separator < 1) continue;
+    const ideaId = key.slice(0, separator);
+    const stepIndex = Number(key.slice(separator + 2));
+    if (!Number.isInteger(stepIndex) || stepIndex < 0) continue;
+
+    difficult[difficultKey(ideaId, stepIndex)] = {
+      ideaId,
+      stepIndex,
+      misses: Math.max(1, Number(entry.misses) || 1),
+      successes: Math.max(0, Number(entry.successes) || 0),
+      dueAt: Math.max(0, Number(entry.dueAt) || Date.now()),
+      lastAt: Math.max(0, Number(entry.lastAt) || 0),
+      createdAt: Math.max(0, Number(entry.createdAt) || Date.now())
+    };
+  }
+
+  return { difficult };
+}
+
 function normalizeState(parsed) {
   const source = parsed && typeof parsed === "object" ? parsed : {};
   return {
@@ -171,7 +211,8 @@ function normalizeState(parsed) {
       best: Math.max(0, Number(source.streak?.best) || 0),
       totalDays: Math.max(0, Number(source.streak?.totalDays) || 0),
       lastDay: typeof source.streak?.lastDay === "string" ? source.streak.lastDay : ""
-    }
+    },
+    practice: normalizePractice(source.practice)
   };
 }
 
@@ -703,7 +744,8 @@ export function importBackup(value) {
     progress: normalized.progress,
     customIdeas: normalized.customIdeas,
     lastProject: normalized.lastProject,
-    editor: normalized.editor
+    editor: normalized.editor,
+    practice: normalized.practice
   };
   persist();
 
@@ -883,6 +925,90 @@ export function getStats(ideas) {
     stepsTotal,
     percent: stepsTotal ? Math.round((stepsDone / stepsTotal) * 100) : 0
   };
+}
+
+/* ------------------------------ slimme herhaling ------------------------------ */
+
+/* Alle lastige stappen, gesorteerd op wanneer ze weer terugkomen. */
+export function getDifficultSteps(ideaId = "") {
+  const id = String(ideaId || "");
+  return Object.values(state.practice?.difficult || {})
+    .filter((entry) => !id || entry.ideaId === id)
+    .map((entry) => ({ ...entry }))
+    .sort((a, b) => a.dueAt - b.dueAt || b.misses - a.misses || a.stepIndex - b.stepIndex);
+}
+
+/* De stappen die nu weer geoefend mogen worden. */
+export function getDueDifficultSteps(limit = 0, now = Date.now()) {
+  const due = getDifficultSteps().filter((entry) => entry.dueAt <= now);
+  return limit > 0 ? due.slice(0, limit) : due;
+}
+
+export function isStepDifficult(ideaId, stepIndex) {
+  const key = difficultKey(String(ideaId || ""), Number(stepIndex));
+  return Boolean(state.practice?.difficult?.[key]);
+}
+
+/* Markeer een stap als lastig. Een nieuwe fout zet de herhaalstand opnieuw
+   op nul: de stap komt dan meteen weer terug. */
+export function markStepDifficult(ideaId, stepIndex) {
+  const id = String(ideaId || "");
+  const index = Number(stepIndex);
+  if (!id || !Number.isInteger(index) || index < 0) return null;
+
+  const key = difficultKey(id, index);
+  const previous = state.practice.difficult[key];
+  const now = Date.now();
+  const entry = {
+    ideaId: id,
+    stepIndex: index,
+    misses: (Number(previous?.misses) || 0) + 1,
+    successes: 0,
+    dueAt: now,
+    lastAt: now,
+    createdAt: Number(previous?.createdAt) || now
+  };
+  state.practice.difficult[key] = entry;
+  touchStreak();
+  persist();
+  return { ...entry };
+}
+
+/* Een goede herhaling schuift de volgende datum op. Na drie goede keren is
+   de stap niet meer lastig en verdwijnt hij uit de lijst. */
+export function markStepSuccess(ideaId, stepIndex) {
+  const key = difficultKey(String(ideaId || ""), Number(stepIndex));
+  const entry = state.practice.difficult[key];
+  if (!entry) return null;
+
+  const successes = Number(entry.successes) || 0;
+  const now = Date.now();
+  if (successes + 1 >= DIFFICULT_INTERVALS.length) {
+    delete state.practice.difficult[key];
+    touchStreak();
+    persist();
+    return { ideaId: entry.ideaId, stepIndex: entry.stepIndex, mastered: true };
+  }
+
+  entry.successes = successes + 1;
+  entry.dueAt = now + DIFFICULT_INTERVALS[successes];
+  entry.lastAt = now;
+  touchStreak();
+  persist();
+  return { ...entry, mastered: false };
+}
+
+export function clearDifficultStep(ideaId, stepIndex) {
+  const key = difficultKey(String(ideaId || ""), Number(stepIndex));
+  if (!state.practice.difficult[key]) return false;
+  delete state.practice.difficult[key];
+  persist();
+  return true;
+}
+
+export function clearAllDifficultSteps() {
+  state.practice.difficult = {};
+  persist();
 }
 
 /* ------------------------------ dagelijkse leerserie ------------------------------ */

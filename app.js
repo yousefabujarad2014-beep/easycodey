@@ -84,7 +84,7 @@ function showCodeFallback(root) {
 }
 
 const LIVE_URL = "https://yousefabujarad2014-beep.github.io/easycodey/";
-const APP_VERSION = "v19";
+const APP_VERSION = "v20";
 const OWNER_CODE_HASH = "j0qwup";
 const OWNER_SESSION_KEY = "easycodey.owner.unlocked.v1";
 const INSTALL_CONFIRMED_KEY = "easycodey.install.confirmed.v1";
@@ -140,6 +140,8 @@ let searchFeedback = { scores: new Map(), fuzzy: [], suggestions: [] };
 let toastTimer = null;
 let roadCategory = "Alle";
 let lastPythonError = null;
+let pendingRunContext = null;
+let practiceSession = null;
 let pythonOfflineReady = false;
 let lastFocusedElement = null;
 let networkTimer = null;
@@ -170,17 +172,23 @@ function findIdea(id) {
 
 function ideaProgress(idea) {
   const total = idea.steps?.length || 0;
-  const done = store.getProgress(idea.id).steps.filter((index) => index < total);
+  const progress = store.getProgress(idea.id);
+  const done = progress.steps.filter((index) => index < total);
   return {
     total,
     done: done.length,
     pct: total ? Math.round((done.length / total) * 100) : 0,
-    isDone: total > 0 && done.length === total
+    isDone: total > 0 && done.length === total,
+    updatedAt: progress.updatedAt
   };
 }
 
-function codeBlock(code, language = "python") {
-  return `<div class="code-block project-code-only">
+function codeBlock(code, language = "python", meta = {}) {
+  const attributes = [
+    Number.isInteger(meta.stepIndex) ? `data-step-index="${meta.stepIndex}"` : "",
+    meta.ideaId ? `data-idea-id="${e(meta.ideaId)}"` : ""
+  ].filter(Boolean).join(" ");
+  return `<div class="code-block project-code-only"${attributes ? ` ${attributes}` : ""}>
     <div class="code-head">
       <span class="code-lang">${e(language)}</span>
       <div class="code-tools">
@@ -569,6 +577,7 @@ function trackCurrentView() {
   else if (segments[0] === "profiel") path = "profiel";
   else if (segments[0] === "eigenaar") path = "eigenaar";
   else if (segments[0] === "voortgang") path = "voortgang";
+  else if (segments[0] === "oefen") path = "oefen";
   else if (segments[0] === "diploma") path = "diploma";
   else if (segments.length) path = "404";
   analytics.trackView(path, document.title);
@@ -629,6 +638,12 @@ function renderRoute() {
   if (segments[0] === "voortgang") {
     setNav("voortgang");
     renderProgressOverview();
+    return;
+  }
+
+  if (segments[0] === "oefen") {
+    setNav("voortgang");
+    renderPractice(params);
     return;
   }
 
@@ -2419,7 +2434,7 @@ function renderDetail(id) {
         </div>
         <div class="step-body">
           <p>${e(step.text)}</p>
-          ${step.code ? codeBlock(step.code) : ""}
+          ${step.code ? codeBlock(step.code, "python", { ideaId: idea.id, stepIndex: index }) : ""}
           <div class="step-actions">
             <button class="ask-ai" type="button" data-action="ask-step" data-idea-id="${e(
               idea.id
@@ -2484,6 +2499,7 @@ function renderDetail(id) {
           <button class="btn ghost" type="button" data-action="download-idea" data-idea-id="${e(
             idea.id
           )}">⤓ Download .py</button>
+          <a class="btn ghost" href="#/oefen?idee=${encodeURIComponent(idea.id)}&van=1&tot=${idea.steps.length}">🎯 Oefen dit project</a>
           <button class="btn ghost" type="button" data-action="copy-idea-code" data-idea-id="${e(
             idea.id
           )}">Kopieer alle code</button>
@@ -2668,6 +2684,190 @@ function renderRoadmap(params = new URLSearchParams()) {
   document.title = t("Leerpad — EasyCodey");
 }
 
+/* ------------------------------ gericht oefenen ------------------------------ */
+
+function practiceRange(params, idea) {
+  const total = idea.steps.length;
+  const single = Number.parseInt(params.get("stap") || "", 10);
+  const fromParam = Number.parseInt(params.get("van") || "", 10);
+  const toParam = Number.parseInt(params.get("tot") || "", 10);
+  let from = Number.isFinite(single) ? single : Number.isFinite(fromParam) ? fromParam : 1;
+  let to = Number.isFinite(single) ? single : Number.isFinite(toParam) ? toParam : total;
+  from = Math.min(Math.max(from, 1), total);
+  to = Math.min(Math.max(to, from), total);
+  return { from, to };
+}
+
+function practiceItems(ideaId, index) {
+  const idea = findIdea(ideaId);
+  const step = idea?.steps[index];
+  return idea && step ? { idea, step, index } : null;
+}
+
+function renderPractice(params) {
+  const ideaId = String(params.get("idee") || "");
+  const showAll = params.get("modus") === "alle";
+  let items = [];
+  let title = t("Slimme herhaling");
+  let lead = t("Oefen precies de stappen die jij lastig vond. Elke goede herhaling schuift de volgende keer verder omhoog.");
+
+  if (ideaId) {
+    const idea = findIdea(ideaId);
+    if (!idea || !idea.steps.length) {
+      app.innerHTML = emptyState(
+        t("Project niet gevonden"),
+        t("Dit project bestaat niet meer of de link is oud."),
+        '<a class="btn" href="#/">' + t("Naar alle projecten") + "</a>"
+      );
+      document.title = t("Niet gevonden — EasyCodey");
+      return;
+    }
+    const { from, to } = practiceRange(params, idea);
+    items = Array.from({ length: to - from + 1 }, (_, offset) =>
+      practiceItems(idea.id, from - 1 + offset)
+    ).filter(Boolean);
+    title = t("Gericht oefenen");
+    lead = `${e(idea.emoji)} ${e(idea.title)} · ${t("stap")} ${from}–${to}`;
+  } else {
+    const entries = showAll ? store.getDifficultSteps() : store.getDueDifficultSteps();
+    items = entries.map((entry) => practiceItems(entry.ideaId, entry.stepIndex)).filter(Boolean);
+  }
+
+  practiceSession = { items, position: 0, ideaId, showAll, title, lead };
+  if (!items.length) {
+    const hasWaiting = store.getDifficultSteps().length > 0;
+    app.innerHTML = `<div class="practice-page">
+      <a class="back-link" href="#/voortgang">← ${t("Terug naar voortgang")}</a>
+      ${emptyState(
+        t("Niets te oefenen op dit moment"),
+        hasWaiting
+          ? t("Je lastige stappen zijn nog even niet aan de beurt. Kom later terug of bekijk ze allemaal.")
+          : t("Er zijn nog geen lastige stappen. Voer code uit in de Python-ruimte; als een stap fout gaat, komt hij hier terecht."),
+        `<div class="hero-actions">
+          ${
+            hasWaiting
+              ? `<a class="btn brand" href="#/oefen?modus=alle">${t("Bekijk alle lastige stappen")}</a>`
+              : `<a class="btn brand" href="#/">${t("Kies een project")}</a>`
+          }
+          <a class="btn ghost" href="#/voortgang">${t("Naar je voortgang")}</a>
+        </div>`
+      )}
+    </div>`;
+    document.title = `${t("Gericht oefenen")} — EasyCodey`;
+    return;
+  }
+
+  renderPracticeScreen(title, lead);
+}
+
+function renderPracticeScreen(title, lead) {
+  const session = practiceSession;
+  if (!session?.items.length) {
+    renderPractice(new URLSearchParams(location.hash.split("?")[1] || ""));
+    return;
+  }
+  session.title = title || session.title || t("Gericht oefenen");
+  session.lead = lead || session.lead || "";
+
+  const position = Math.min(session.position, session.items.length - 1);
+  session.position = position;
+  const current = session.items[position];
+  const done = store.getProgress(current.idea.id).steps.includes(current.index);
+  const difficult = store.isStepDifficult(current.idea.id, current.index);
+  const stepTitle = `${t("Stap")} ${current.index + 1}: ${e(current.step.title)}`;
+  const list = session.items
+    .map((item, index) => {
+      const itemDone = store.getProgress(item.idea.id).steps.includes(item.index);
+      const itemHard = store.isStepDifficult(item.idea.id, item.index);
+      const classes = ["practice-list-item", index === position ? "is-current" : "", itemDone ? "is-done" : ""]
+        .filter(Boolean)
+        .join(" ");
+      return `<button class="${classes}" type="button" data-action="practice-jump" data-position="${index}">
+        <span class="practice-list-num">${index + 1}</span>
+        <span class="practice-list-copy">
+          <strong>${e(item.idea.title)}</strong>
+          <span>${t("Stap")} ${item.index + 1}: ${e(item.step.title)}</span>
+        </span>
+        <span class="practice-list-flags">${itemHard ? "⚠" : ""}${itemDone ? "✓" : ""}</span>
+      </button>`;
+    })
+    .join("");
+
+  app.innerHTML = `<div class="practice-page" data-practice>
+    <a class="back-link" href="#/voortgang">← ${t("Terug naar voortgang")}</a>
+    <header class="practice-hero">
+      <div>
+        <p class="eyebrow">${t("EasyCodey · gericht oefenen")}</p>
+        <h1>${title}</h1>
+        <p>${lead}</p>
+      </div>
+      <div class="practice-progress" aria-label="${t("Voortgang van deze oefensessie")}">
+        <strong>${position + 1}/${session.items.length}</strong>
+        <span>${t("stappen in deze sessie")}</span>
+      </div>
+    </header>
+
+    <div class="practice-layout">
+      <section class="panel practice-card">
+        <div class="practice-card-head">
+          <span class="practice-kicker">${t("Nu aan de beurt")}</span>
+          ${difficult ? `<span class="practice-hard-badge">⚠ ${t("Lastige stap")}</span>` : ""}
+        </div>
+        <h2>${stepTitle}</h2>
+        <p class="practice-text">${e(current.step.text)}</p>
+        ${current.step.code ? codeBlock(current.step.code, "python", { ideaId: current.idea.id, stepIndex: current.index }) : ""}
+        <div class="practice-actions">
+          <a class="btn ghost" href="#/idee/${encodeURIComponent(current.idea.id)}?play=1">👀 ${t("Bekijk de demo")}</a>
+          <button class="btn ghost" type="button" data-action="practice-hard">😕 ${t("Dit was lastig")}</button>
+          ${
+            done
+              ? `<button class="btn brand" type="button" data-action="practice-next">${t("Volgende")} →</button>`
+              : `<button class="btn brand" type="button" data-action="practice-done">✓ ${t("Markeer als klaar")}</button>`
+          }
+        </div>
+        <div class="practice-nav">
+          <button class="btn ghost tiny" type="button" data-action="practice-prev" ${position === 0 ? "disabled" : ""}>← ${t("Vorige")}</button>
+          <button class="btn ghost tiny" type="button" data-action="practice-next" ${position === session.items.length - 1 ? "disabled" : ""}>${t("Volgende")} →</button>
+          <button class="link-btn" type="button" data-action="practice-stop">${t("Stop met oefenen")}</button>
+        </div>
+        <p class="practice-tip">${t("Tip")}: ${t("Voer de code uit. Gaat iets mis? Dan zet EasyCoach deze stap meteen bij je lastige stappen.")}</p>
+      </section>
+
+      <aside class="panel practice-side">
+        <div class="practice-side-head">
+          <h2>${t("Deze sessie")}</h2>
+          <span>${session.items.length}</span>
+        </div>
+        <div class="practice-list">${list}</div>
+      </aside>
+    </div>
+  </div>`;
+
+  document.title = `${t("Gericht oefenen")} — EasyCodey`;
+}
+
+function advancePractice() {
+  if (!practiceSession?.items.length) return;
+  practiceSession.position = Math.min(practiceSession.position + 1, practiceSession.items.length - 1);
+  renderPracticeScreen();
+}
+
+function exportDifficultSteps() {
+  const entries = store.getDifficultSteps();
+  if (!entries.length) {
+    toast(t("Nog geen lastige stappen om te exporteren."));
+    return;
+  }
+  const lines = entries.map((entry) => {
+    const idea = findIdea(entry.ideaId);
+    const step = idea?.steps[entry.stepIndex];
+    const when = entry.dueAt > Date.now() ? t("later") : t("nu");
+    return `${idea?.title || entry.ideaId} — ${t("Stap")} ${entry.stepIndex + 1}: ${step?.title || ""} (${entry.misses}× ${t("lastig")} · ${when})`;
+  });
+  downloadText("easycodey-lastige-stappen.txt", lines.join("\n"));
+  toast(t("Lastige stappen gedownload."));
+}
+
 /* ------------------------------ voortgang ------------------------------ */
 
 function renderProgressOverview() {
@@ -2685,6 +2885,56 @@ function renderProgressOverview() {
   const weekStart = Date.now() - 7 * 24 * 60 * 60 * 1000;
   const todayCount = items.filter(({ progress }) => progress.updatedAt >= todayStart.getTime()).length;
   const weekCount = items.filter(({ progress }) => progress.updatedAt >= weekStart).length;
+
+  const concepts = new Map();
+  for (const { idea, progress } of items) {
+    for (const rawConcept of idea.learn || []) {
+      const label = String(rawConcept || "").trim();
+      if (!label) continue;
+      const key = label.toLocaleLowerCase("nl-NL");
+      const group = concepts.get(key) || { label, total: 0, done: 0, projects: 0 };
+      group.total += progress.total;
+      group.done += progress.done;
+      group.projects += 1;
+      concepts.set(key, group);
+    }
+  }
+  const conceptRows = [...concepts.values()]
+    .filter((group) => group.total > 0)
+    .map((group) => ({ ...group, pct: Math.round((group.done / group.total) * 100) }))
+    .sort((a, b) => b.pct - a.pct || b.total - a.total || a.label.localeCompare(b.label, "nl"))
+    .slice(0, 12)
+    .map(
+      (group) => `<div class="bar-row">
+        <span class="bar-label">${e(group.label)}</span>
+        <span class="bar-track" aria-hidden="true"><i style="width:${group.pct}%"></i></span>
+        <span class="bar-value">${group.done}/${group.total}</span>
+      </div>`
+    )
+    .join("");
+
+  const difficult = store.getDifficultSteps();
+  const dueCount = difficult.filter((entry) => entry.dueAt <= Date.now()).length;
+  const difficultRows = difficult
+    .slice(0, 8)
+    .map((entry) => {
+      const idea = findIdea(entry.ideaId);
+      const step = idea?.steps[entry.stepIndex];
+      const due = entry.dueAt <= Date.now();
+      const days = Math.max(1, Math.ceil((entry.dueAt - Date.now()) / (24 * 60 * 60 * 1000)));
+      const when = due ? t("nu te oefenen") : days === 1 ? t("morgen") : `${days} ${t("dagen")}`;
+      return `<a class="difficult-item${due ? " is-due" : ""}" href="#/oefen?idee=${encodeURIComponent(
+        entry.ideaId
+      )}&stap=${entry.stepIndex + 1}">
+        <span class="difficult-mark" aria-hidden="true">⚠</span>
+        <span class="difficult-copy">
+          <strong>${e(idea?.title || entry.ideaId)}</strong>
+          <span>${t("Stap")} ${entry.stepIndex + 1}: ${e(step?.title || "")}</span>
+        </span>
+        <span class="difficult-meta">${entry.misses}× ${t("lastig")} · ${when}</span>
+      </a>`;
+    })
+    .join("");
 
   const categoryRows = CATEGORIES.map((category) => {
     const list = items.filter(({ idea }) => idea.category === category);
@@ -2742,7 +2992,8 @@ function renderProgressOverview() {
         <h1>Je ziet meteen hoe ver je bent.</h1>
         <p>Alles hier komt uit jouw eigen browser. Je voortgang wordt nooit verstuurd.</p>
         <div class="hero-actions">
-          <a class="btn brand" href="#/diploma">🎓 ${stats.completed >= 10 ? "Bekijk je diploma" : "Op weg naar je diploma"}</a>
+          <a class="btn brand" href="#/oefen">🎯 Gericht oefenen</a>
+          <a class="btn ghost" href="#/diploma">🎓 ${stats.completed >= 10 ? "Bekijk je diploma" : "Op weg naar je diploma"}</a>
           <button class="btn ghost" type="button" data-action="share-progress">🔗 Deel mijn voortgang</button>
           <a class="btn ghost" href="#/leerpad">Verder met het leerpad</a>
         </div>
@@ -2777,6 +3028,42 @@ function renderProgressOverview() {
         <div class="bar-chart">${levelRows}</div>
       </section>
     </div>
+
+    <section class="panel overview-panel">
+      <div class="overview-panel-head">
+        <h2>${t("Voortgang per concept")}</h2>
+        <span class="overview-pill">${concepts.size}</span>
+      </div>
+      <p class="panel-lead">${t("Zo zie je welke onderdelen van Python al goed gaan en welke nog aandacht nodig hebben.")}</p>
+      <div class="bar-chart">${
+        conceptRows || `<p class="muted">${t("Nog geen concepten gemeten. Begin met een project en vink stappen af.")}</p>`
+      }</div>
+    </section>
+
+    <section class="panel overview-panel">
+      <div class="overview-panel-head">
+        <h2>${t("Lastige stappen")}</h2>
+        <span class="overview-pill">${difficult.length}</span>
+      </div>
+      <p class="panel-lead">${
+        dueCount
+          ? `${dueCount} ${dueCount === 1 ? t("stap staat") : t("stappen staan")} ${t("nu klaar om te herhalen")}.`
+          : t("Alles wat lastig was, is nu even niet aan de beurt. Goed bezig!")
+      }</p>
+      ${
+        difficultRows ||
+        `<p class="muted">${t("Nog geen lastige stappen. Voer code uit in de Python-ruimte; een foutmelding zet de stap hier automatisch bij.")}</p>`
+      }
+      ${
+        difficult.length
+          ? `<div class="hero-actions practice-panel-actions">
+              <a class="btn brand" href="#/oefen">${t("Oefen nu")}</a>
+              <button class="btn ghost" type="button" data-action="export-difficult">⤓ ${t("Exporteer lijst")}</button>
+              <button class="btn ghost" type="button" data-action="clear-difficult">${t("Lijst wissen")}</button>
+            </div>`
+          : ""
+      }
+    </section>
 
     <section class="panel overview-panel">
       <div class="overview-panel-head">
@@ -3156,25 +3443,25 @@ function ensureGreeting() {
     "assistant",
     `## ${hello}, ik ben EasyCoach
 
-Ik help je met Python, je project en je fouten. **Eerst kijk ik of ik je vraag goed begrijp. Daarna help ik je.**
+Vraag me gewoon iets over Python, je project of een foutmelding. Ik kijk mee met de stap en de code waar je nu naar kijkt, en geef je een kleine volgende stap.
 
-**Zo werkt het:**
-1. Vertel wat je wilt maken of begrijpen.
-2. Vertel wat je al geprobeerd hebt.
-3. Plak de foutmelding als je er een ziet.
-
-Is je vraag nog niet helemaal duidelijk? Dan stel ik eerst 1 of 2 korte vragen. Daarna krijg je een antwoord dat bij jouw situatie past.`,
+Wat wil je vandaag begrijpen of maken?`,
     { keep: false }
   );
 }
 
-function appendFollowUps(body, contextPayload) {  const wrapper = body?.closest?.(".msg");
+function appendFollowUps(body, contextPayload) {
+  const wrapper = body?.closest?.(".msg");
   if (!wrapper) return;
 
-  const prompts = contextPayload?.step
-    ? ["Leg deze stap simpeler uit.", "Waarom werkt deze code?", "Ik bedoelde iets anders."]
-    : ["Leg dit simpeler uit.", "Geef een voorbeeld.", "Ik bedoelde iets anders."];
+  const prompts = contextPayload?.error
+    ? ["Waarom gaat dit mis?", "Geef de kleinste fix.", "Leg dit simpeler uit."]
+    : contextPayload?.step
+      ? ["Leg deze stap simpeler uit.", "Waarom werkt deze code?", "Wat kan ik nu proberen?"]
+      : ["Geef een voorbeeld.", "Maak een kort plan.", "Leg dit simpeler uit."];
 
+  // Eén rij suggesties per antwoord. Oude rijen weghalen houdt het gesprek rustig.
+  wrapper.parentElement?.querySelectorAll(".chat-followups").forEach((row) => row.remove());
   const row = document.createElement("div");
   row.className = "chat-followups";
   prompts.forEach((prompt) => {
@@ -3182,7 +3469,7 @@ function appendFollowUps(body, contextPayload) {  const wrapper = body?.closest?
     button.type = "button";
     button.dataset.action = "follow-up";
     button.dataset.prompt = prompt;
-    button.textContent = prompt;
+    button.textContent = t(prompt);
     row.append(button);
   });
   wrapper.insertAdjacentElement("afterend", row);
@@ -3193,12 +3480,30 @@ function scrollAIMessages() {
 }
 
 function buildContextPayload() {
-  if (!currentContext) return null;
+  const active = store.getActiveProfile();
+  const difficult = store.getDifficultSteps().slice(0, 5).map((entry) => {
+    const difficultIdea = findIdea(entry.ideaId);
+    return {
+      ideaId: entry.ideaId,
+      ideaTitle: difficultIdea?.title || entry.ideaId,
+      step: entry.stepIndex,
+      stepTitle: difficultIdea?.steps[entry.stepIndex]?.title || ""
+    };
+  });
+  const base = {
+    learner: active?.name ? { name: active.name } : null,
+    code: typeof currentContext?.code === "string" ? currentContext.code : "",
+    error: currentContext?.error || null,
+    difficult
+  };
+
+  if (!currentContext) return base;
   const idea = findIdea(currentContext.ideaId);
-  if (!idea) return null;
+  if (!idea) return base;
   const step = Number.isInteger(currentContext.stepIndex) ? idea.steps[currentContext.stepIndex] : null;
   const progress = ideaProgress(idea);
   return {
+    ...base,
     idea: {
       title: idea.title,
       category: idea.category,
@@ -3686,7 +3991,9 @@ function loadPlaygroundExample() {
   playgroundCode.value = PLAYGROUND_EXAMPLES[key] || PLAYGROUND_EXAMPLES.hallo;
 }
 
-function openPlayground(initialCode = "") {
+function openPlayground(initialCode = "", context = null) {
+  pendingRunContext = context;
+  if (context) currentContext = { ideaId: context.ideaId, stepIndex: context.stepIndex };
   rememberFocus();
   if (typeof initialCode === "string" && initialCode.trim()) {
     playgroundCode.value = initialCode;
@@ -3780,6 +4087,7 @@ async function runPlayground() {
   playgroundStatus.className = "playground-status busy";
   playgroundStatus.textContent = pyodideLoaded ? "Bezig…" : "Python laden (eenmalig, ±10 MB)…";
 
+  const runContext = pendingRunContext;
   let output = "";
   const append = (text) => {
     output += text + "\n";
@@ -3792,15 +4100,26 @@ async function runPlayground() {
     playgroundOutput.textContent = output;
     playgroundStatus.className = "playground-status";
     playgroundStatus.textContent = "Klaar.";
+    if (runContext) {
+      const result = store.markStepSuccess(runContext.ideaId, runContext.stepIndex);
+      if (result?.mastered) toast(t("Lastige stap overwonnen! Hij verdwijnt uit je lijst."));
+      else if (result) toast(t("Goed gedaan! Deze stap komt later nog eens terug."));
+    }
   } catch (error) {
     const prefix = output.trim() ? `${output}\n` : "";
     showPythonError(error, playgroundCode.value, playgroundOutput, "playground");
     playgroundOutput.textContent = prefix + playgroundOutput.textContent;
     playgroundStatus.className = "playground-status error";
     playgroundStatus.textContent = "Er ging iets mis. Lees de uitleg onder de uitvoer.";
+    if (runContext) {
+      store.markStepDifficult(runContext.ideaId, runContext.stepIndex);
+      toast(t("Deze stap staat nu bij je lastige stappen."));
+    }
   } finally {
+    pendingRunContext = null;
     playgroundOutput.setAttribute("aria-busy", "false");
     playgroundRun.disabled = false;
+    if (document.querySelector("[data-practice]")) renderPracticeScreen();
   }
 }
 
@@ -4565,12 +4884,20 @@ document.addEventListener("click", (event) => {
         { message: lastPythonError.message },
         lastPythonError.code
       );
-      const code = lastPythonError.code.slice(0, 1400);
+      const code = lastPythonError.code.slice(0, 2200);
       const message = lastPythonError.message.slice(0, 1600);
-      openAI();
-      sendAIMessage(
-        `Ik krijg deze fout en snap niet hoe ik verder moet.\n\nMijn code:\n\`\`\`python\n${code}\n\`\`\`\n\nDe foutmelding:\n${message}\n\nKort gezegd: ${info.hint}\n\nKun je me eerst vragen stellen als je nog iets mist?`
-      );
+      const type = (message.match(/([A-Za-z]+Error)/) || [])[1] || "";
+      openAI({
+        ...(currentContext || {}),
+        code,
+        error: {
+          type,
+          message,
+          line: lastPythonError.line || 0,
+          hint: info?.hint || ""
+        }
+      });
+      sendAIMessage("Deze code geeft een fout. Leg uit wat er mis is, geef de kleinste fix en zeg hoe ik het test.");
     }
     if (action === "prepare-python") prepareOfflinePython(actionEl);
     if (action === "open-generator") openGenerator();
@@ -4689,7 +5016,11 @@ document.addEventListener("click", (event) => {
     if (action === "play-code") {
       const block = actionEl.closest(".code-block");
       const code = block?.querySelector("pre code")?.textContent || "";
-      openPlayground(code);
+      const ideaId = String(block?.dataset.ideaId || "");
+      const stepIndex = Number(block?.dataset.stepIndex);
+      const context =
+        ideaId && Number.isInteger(stepIndex) ? { ideaId, stepIndex } : null;
+      openPlayground(code, context);
     }
     if (action === "copy-code") copyCode(actionEl);
     if (action === "editor-run") runEditorCode();
@@ -4739,6 +5070,42 @@ document.addEventListener("click", (event) => {
       celebrate();
       toast("Project afgerond! 🎉");
     }
+    if (action === "practice-jump") {
+      practiceSession.position = Number(actionEl.dataset.position) || 0;
+      renderPracticeScreen();
+    }
+    if (action === "practice-prev") {
+      if (practiceSession && practiceSession.position > 0) {
+        practiceSession.position -= 1;
+        renderPracticeScreen();
+      }
+    }
+    if (action === "practice-next") advancePractice();
+    if (action === "practice-stop") navigate("#/voortgang");
+    if (action === "practice-hard") {
+      const item = practiceSession?.items[practiceSession.position];
+      if (item) {
+        store.markStepDifficult(item.idea.id, item.index);
+        toast(t("Deze stap staat nu bij je lastige stappen."));
+        renderPracticeScreen();
+      }
+    }
+    if (action === "practice-done") {
+      const item = practiceSession?.items[practiceSession.position];
+      if (item) {
+        const wasDifficult = store.isStepDifficult(item.idea.id, item.index);
+        store.toggleStep(item.idea.id, item.index);
+        const result = wasDifficult ? store.markStepSuccess(item.idea.id, item.index) : null;
+        if (result?.mastered) toast(t("Lastige stap overwonnen! Hij verdwijnt uit je lijst."));
+        advancePractice();
+      }
+    }
+    if (action === "clear-difficult") {
+      store.clearAllDifficultSteps();
+      renderProgressOverview();
+      toast(t("Lijst met lastige stappen gewist."));
+    }
+    if (action === "export-difficult") exportDifficultSteps();
     if (action === "reset-idea") {
       store.clearProgress(actionEl.dataset.ideaId);
       renderDetail(actionEl.dataset.ideaId);

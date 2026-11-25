@@ -537,7 +537,98 @@ const PAIRS = {
   "Leerpad — EasyCodey": ["Learning path — EasyCodey", "Parcours d'apprentissage — EasyCodey"],
   "Programmeren — EasyCodey": ["Coding — EasyCodey", "Programmation — EasyCodey"],
   "Mededeling sluiten": ["Dismiss notice", "Fermer la notification"],
-  "Naar alle projecten": ["Go to all projects", "Voir tous les projets"]
+  "Naar alle projecten": ["Go to all projects", "Voir tous les projets"],
+
+  /* --- AI-coach --- */
+  "Project kiezen": ["Choose a project", "Choisir un projet"],
+  "Leg basis uit": ["Explain the basics", "Expliquer les bases"],
+  "Fout oplossen": ["Fix an error", "Corriger une erreur"],
+  "Weekplan": ["Week plan", "Plan de la semaine"],
+  "Leg deze stap simpeler uit.": ["Explain this step more simply.", "Explique cette étape plus simplement."],
+  "Waarom werkt deze code?": ["Why does this code work?", "Pourquoi ce code fonctionne-t-il ?"],
+  "Wat kan ik nu proberen?": ["What can I try now?", "Que puis-je essayer maintenant ?"],
+  "Geef een voorbeeld.": ["Give an example.", "Donne un exemple."],
+  "Maak een kort plan.": ["Make a short plan.", "Fais un plan court."],
+  "Leg dit simpeler uit.": ["Explain this more simply.", "Explique ça plus simplement."],
+  "Waarom gaat dit mis?": ["Why is this going wrong?", "Pourquoi est-ce que ça ne marche pas ?"],
+  "Geef de kleinste fix.": ["Give the smallest fix.", "Donne la correction minimale."],
+  "EasyCoach geeft meteen een antwoord en kijkt mee met je project, stap en code. AI kan fouten maken. Test je code altijd zelf. Je bericht gaat alleen naar de AI-dienst als de online coach aan staat.": [
+    "EasyCoach answers right away and follows your project, step and code. AI can make mistakes. Always test your code. Your message is only sent to the AI service when the online coach is on.",
+    "EasyCoach répond tout de suite et suit ton projet, ton étape et ton code. L'IA peut se tromper. Teste toujours ton code. Ton message n'est envoyé au service IA que lorsque le coach en ligne est actif."
+  ],
+
+  /* --- gericht oefenen / slimme herhaling --- */
+  "Slimme herhaling": ["Smart review", "Révision intelligente"],
+  "Gericht oefenen": ["Focused practice", "Entraînement ciblé"],
+  "Oefen precies de stappen die jij lastig vond. Elke goede herhaling schuift de volgende keer verder omhoog.": [
+    "Practise exactly the steps you found hard. Each correct repetition moves the next one further away.",
+    "Entraîne-toi exactement sur les étapes que tu as trouvées difficiles. Chaque bonne répétition repousse la suivante."
+  ],
+  "Terug naar voortgang": ["Back to progress", "Retour à la progression"],
+  "Naar je voortgang": ["To your progress", "Vers ta progression"],
+  "Kies een project": ["Choose a project", "Choisir un projet"],
+  "Bekijk alle lastige stappen": ["View all difficult steps", "Voir toutes les étapes difficiles"],
+  "Niets te oefenen op dit moment": ["Nothing to practise right now", "Rien à pratiquer pour le moment"],
+  "Je lastige stappen zijn nog even niet aan de beurt. Kom later terug of bekijk ze allemaal.": [
+    "Your difficult steps are not due yet. Come back later or view them all.",
+    "Tes étapes difficiles ne sont pas encore dues. Reviens plus tard ou vois-les toutes."
+  ],
+  "Er zijn nog geen lastige stappen. Voer code uit in de Python-ruimte; als een stap fout gaat, komt hij hier terecht.": [
+    "There are no difficult steps yet. Run code in the Python space; if a step fails, it will appear here.",
+    "Il n'y a pas encore d'étapes difficiles. Exécute du code dans l'espace Python ; si une étape échoue, elle apparaîtra ici."
+  ],
+  "EasyCodey · gericht oefenen": ["EasyCodey · focused practice", "EasyCodey · entraînement ciblé"],
+  "Voortgang van deze oefensessie": ["Progress in this session", "Progression de cette séance"],
+  "stappen in deze sessie": ["steps in this session", "étapes dans cette séance"],
+  "Nu aan de beurt": ["Up next", "À toi de jouer"],
+  "Lastige stap": ["Difficult step", "Étape difficile"],
+  "Bekijk de demo": ["View the demo", "Voir la démo"],
+  "Dit was lastig": ["This was hard", "C'était difficile"],
+  "Markeer als klaar": ["Mark as done", "Marquer comme terminée"],
+  "Stop met oefenen": ["Stop practising", "Arrêter l'entraînement"],
+  "Tip": ["Tip", "Astuce"],
+  "Voer de code uit. Gaat iets mis? Dan zet EasyCoach deze stap meteen bij je lastige stappen.": [
+    "Run the code. If something goes wrong, EasyCoach adds this step to your difficult steps right away.",
+    "Exécute le code. Si quelque chose ne va pas, EasyCoach ajoute tout de suite cette étape à tes étapes difficiles."
+  ],
+  "Deze sessie": ["This session", "Cette séance"],
+  "Stap": ["Step", "Étape"],
+  "stap": ["step", "étape"],
+  "Nog geen lastige stappen om te exporteren.": ["No difficult steps to export yet.", "Aucune étape difficile à exporter."],
+  "later": ["later", "plus tard"],
+  "lastig": ["hard", "difficile"],
+  "Lastige stappen gedownload.": ["Difficult steps downloaded.", "Étapes difficiles téléchargées."],
+  "Lastige stap overwonnen! Hij verdwijnt uit je lijst.": ["Difficult step conquered! It is removed from your list.", "Étape difficile vaincue ! Elle est retirée de ta liste."],
+  "Goed gedaan! Deze stap komt later nog eens terug.": ["Well done! This step will return later.", "Bien joué ! Cette étape reviendra plus tard."],
+  "Deze stap staat nu bij je lastige stappen.": ["This step is now in your difficult steps.", "Cette étape est maintenant dans tes étapes difficiles."],
+  "Lijst met lastige stappen gewist.": ["Difficult steps list cleared.", "Liste des étapes difficiles effacée."],
+  "🎯 Oefen dit project": ["🎯 Practise this project", "🎯 Entraîne-toi sur ce projet"],
+  "Voortgang per concept": ["Progress per concept", "Progression par concept"],
+  "Zo zie je welke onderdelen van Python al goed gaan en welke nog aandacht nodig hebben.": [
+    "See which Python topics are going well and which ones still need attention.",
+    "Vois quels sujets Python vont bien et lesquels nécessitent encore de l'attention."
+  ],
+  "Nog geen concepten gemeten. Begin met een project en vink stappen af.": [
+    "No concepts measured yet. Start a project and tick off steps.",
+    "Aucun concept mesuré. Commence un projet et coche des étapes."
+  ],
+  "Lastige stappen": ["Difficult steps", "Étapes difficiles"],
+  "nu te oefenen": ["due now", "à pratiquer maintenant"],
+  "morgen": ["tomorrow", "demain"],
+  "stap staat": ["step is", "étape est"],
+  "stappen staan": ["steps are", "étapes sont"],
+  "nu klaar om te herhalen": ["ready to review now", "prêtes à réviser maintenant"],
+  "Alles wat lastig was, is nu even niet aan de beurt. Goed bezig!": [
+    "Everything that was hard is not due right now. Nice work!",
+    "Tout ce qui était difficile n'est pas à revoir maintenant. Bravo !"
+  ],
+  "Nog geen lastige stappen. Voer code uit in de Python-ruimte; een foutmelding zet de stap hier automatisch bij.": [
+    "No difficult steps yet. Run code in the Python space; an error adds the step here automatically.",
+    "Aucune étape difficile. Exécute du code dans l'espace Python ; une erreur ajoute l'étape ici automatiquement."
+  ],
+  "Oefen nu": ["Practise now", "Entraîne-toi maintenant"],
+  "Exporteer lijst": ["Export list", "Exporter la liste"],
+  "Lijst wissen": ["Clear list", "Effacer la liste"]
 };
 
 const DICT = {

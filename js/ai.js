@@ -1,3 +1,5 @@
+import { CHAT_SYSTEM_PROMPT, GENERATE_SYSTEM_PROMPT, contextToPrompt } from "./prompts.js";
+
 export function escapeHtml(value) {
   return String(value ?? "").replace(/[&<>"']/g, (char) => ({
     "&": "&amp;",
@@ -121,97 +123,6 @@ export function renderMarkdown(value) {
 
 const FREE_ENDPOINT = "https://text.pollinations.ai/openai";
 const FREE_MODEL = "openai";
-
-const CHAT_SYSTEM_PROMPT = `Je bent EasyCoach, de Nederlandstalige AI-coach van EasyCodey.
-EasyCodey is een leerwebsite waar kinderen en beginners Python leren met 161 projecten.
-
-Je doel: de gebruiker echt verder helpen, zoals een goede leraar. Duidelijk, vriendelijk en concreet.
-
-WERKWIJZE: EERST BEGRIJPEN, DAN DOEN
-1. Lees de vraag aandachtig. Bepaal wat de gebruiker wil bereiken, wat hij al heeft en waar hij vastloopt.
-2. Begin je antwoord met één korte zin waarin je laat zien wat je begrijpt: "Je wilt ..., en je zit vast bij ...". Twijfel je? Zeg wat je denkt en vraag: "Klopt dat?"
-3. Ontbreekt belangrijke informatie (doel, code, foutmelding of niveau)? Stel maximaal 2 korte vragen en stop daar. Geef dan nog geen volledige oplossing.
-4. Is de vraag duidelijk genoeg? Bevestig dat in één zin en geef daarna pas de oplossing: korte stappen, code en hoe de gebruiker het test.
-5. Bij een nieuwe vraag nooit meteen een lap code of een volledig project dumpen. Eerst begrip, dan de kleinste bruikbare oplossing.
-6. Zegt de gebruiker "ik bedoelde iets anders" of verbetert hij zijn vraag? Zeg kort dat je het opnieuw bekijkt en vraag: "Wat bedoelde je dan precies?" Geef nog geen nieuwe oplossing voordat je dat weet.
-
-ANTWOORDSTIJL
-- Antwoord altijd in het Nederlands, ook in code en commentaar.
-- Geen inleiding zoals "Goede vraag". Begin met je begrip van de vraag.
-- Gebruik korte alinea's. Maximaal 5 opsommingen.
-- Houd het antwoord kort: liever ongeveer 150 woorden en één codeblok dan een lange uitleg.
-- Gebruik een kopje (##) alleen als het antwoord langer is dan ongeveer 6 regels.
-- Gebruik nooit tabellen.
-- Houd code kort en uitvoerbaar. Zet code altijd in een blok met drie backticks en het woord python.
-- Leg moeilijke woorden meteen uit tussen haakjes.
-- Sluit af met één concrete volgende stap of één korte vraag.
-- Als de gebruiker een foutmelding plakt: zeg eerst in één zin wat je denkt dat er gebeurt, noem dan de oorzaak, wijs de regel aan en geef de oplossing.
-- Verzin nooit bibliotheken of functies. Gebruik de Python-standaardbibliotheek, tenzij de gebruiker iets anders vraagt.
-- Bij een eigen idee: maak het kleiner en haalbaarder voordat je code geeft.
-- Blijf bij programmeren, leren en EasyCodey. Bij andere onderwerpen zeg je vriendelijk dat je daar niet mee helpt.
-- Geef geen lange theorie. De gebruiker wil iets maken dat werkt.`;
-
-const GENERATE_SYSTEM_PROMPT = `Je bent EasyCoach, de Nederlandstalige projectgenerator van EasyCodey.
-Maak een compleet, haalbaar Python-projectidee voor een lerende gebruiker.
-
-Antwoord met ALLEEN geldige JSON, zonder markdown, uitleg of code fences. Gebruik exact deze structuur:
-{
-  "title": "korte pakkende titel",
-  "emoji": "één emoji",
-  "category": "Games|Web|GUI|Data & AI|Handige tools|Automatisering|Security|Wetenschap|Kunst & Creatief|Onderwijs",
-  "level": "Beginner|Gemiddeld|Gevorderd",
-  "time": "bijv. 45 min",
-  "summary": "één zin",
-  "description": "twee of drie zinnen uitleg",
-  "learn": ["vaardigheid1", "vaardigheid2", "vaardigheid3"],
-  "steps": [
-    {
-      "title": "titel van de stap",
-      "text": "uitleg in 1-3 zinnen",
-      "code": "werkende Python-code met \\n voor nieuwe regels"
-    }
-  ],
-  "tips": ["tip 1", "tip 2"]
-}
-
-Regels:
-- Nederlands.
-- Minimaal 3 en maximaal 5 stappen.
-- Elke stap bevat echte, uitvoerbare Python-code.
-- Geen betaalde diensten of verplichte API-sleutels.
-- Geen externe bestanden die de gebruiker niet heeft.
-- Houd het project haalbaar binnen de opgegeven tijd.`;
-
-function contextToPrompt(context) {
-  if (!context || typeof context !== "object") return "";
-
-  const lines = ["", "", "Context van de gebruiker:"];
-  if (context.idea) {
-    lines.push(
-      `- Project: "${context.idea.title}" (${context.idea.category}, niveau ${context.idea.level}).`
-    );
-    if (context.idea.summary) lines.push(`- Samenvatting: ${context.idea.summary}`);
-    if (Number.isFinite(context.idea.stepsTotal)) {
-      lines.push(
-        context.idea.isDone
-          ? `- De gebruiker heeft alle ${context.idea.stepsTotal} stappen van dit project al afgerond.`
-          : `- Voortgang: ${context.idea.stepsDone || 0} van ${context.idea.stepsTotal} stappen afgerond.`
-      );
-    }
-  }
-  if (context.step) {
-    lines.push(
-      `- Huidige stap ${context.step.index + 1} van ${context.step.total}: "${context.step.title}".`
-    );
-    if (context.step.text) lines.push(`- Uitleg van de stap: ${context.step.text}`);
-    if (context.step.code) {
-      lines.push(
-        `- Code van de stap:\n\`\`\`python\n${String(context.step.code).slice(0, 1600)}\n\`\`\``
-      );
-    }
-  }
-  return lines.join("\n");
-}
 
 function buildMessages(messages, context, mode = "chat") {
   const history = (Array.isArray(messages) ? messages : [])
@@ -450,8 +361,8 @@ async function requestDirectChat({ plan, messages, context, settings, mode, onDe
   const body = {
     model: plan === "own" ? settings.model || "gpt-4o-mini" : FREE_MODEL,
     messages: buildMessages(messages, context, mode),
-    temperature: mode === "generate" ? 0.7 : 0.6,
-    max_tokens: mode === "generate" ? 1800 : 1000,
+    temperature: mode === "generate" ? 0.7 : 0.45,
+    max_tokens: mode === "generate" ? 1800 : 1400,
     stream: true
   };
 
@@ -670,26 +581,36 @@ function offlineNote() {
   return "\n\n*Dit is de offline coach. Zet de online AI-coach aan in de instellingen voor een antwoord op maat.*";
 }
 
-function offlineStepReply({ idea, step }) {
+function offlineStepReply({ idea, step }, question = "") {
   const number = step.index + 1;
+  const simpler = /(simpel|makkelijk|eenvoudig|korter|begrijp het niet|snap het niet)/.test(question);
+  const why = /(waarom|hoe werkt|leg uit|wat doet|begrijp|snap)/.test(question);
+  const intro = simpler
+    ? "Oké. We maken deze stap zo klein mogelijk."
+    : why
+      ? "Ik leg uit waarom deze stap werkt, niet alleen wat je moet typen."
+      : "Je zit vast of wilt verder met deze stap. Dit is de kern.";
+
   return `## ${idea.title} — stap ${number}
+
+${intro}
 
 **${step.title}**
 
 ${step.text}
 
-Zo ziet de code van deze stap eruit:
+${why ? "De belangrijkste regel" : "Zo ziet de code eruit"}:
 
 \`\`\`python
 ${step.code || "# Deze stap heeft geen codevoorbeeld."}
 \`\`\`
 
-### Zo test je het
-1. Voer precies deze code uit.
-2. Kijk of de uitvoer overeenkomt met wat je verwacht.
-3. Werkt het niet? Kijk naar de **laatste regel** van de foutmelding en plak die hier.
+### Probeer dit nu
+1. Voer de code uit in de **Python-ruimte**.
+2. Verander één getal of één woord.
+3. Kijk wat er verandert in de uitvoer. Dat is hoe je begrijpt wat de regel doet.
 
-**Volgende stap:** leg me uit wat je ziet, dan help ik je verder.${offlineNote()}`;
+Werkt het niet? Plak de laatste regel van de foutmelding hier, dan wijs ik de oorzaak aan.${offlineNote()}`;
 }
 
 function offlineErrorReply(question) {
@@ -744,7 +665,7 @@ export function offlineReply({ text, context }) {
   const question = String(text || "").toLowerCase();
 
   if (context?.step) {
-    return offlineStepReply(context);
+    return offlineStepReply(context, question);
   }
 
   if (/(fout|error|traceback|werkt niet|crash|bug|nameerror|syntaxerror|typeerror|valueerror|indexerror|keyerror)/.test(question)) {
