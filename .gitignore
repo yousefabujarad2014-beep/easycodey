@@ -5,6 +5,12 @@ npm-debug.log*
 Thumbs.db
 *.log
 
+# Accountgegevens van de optionele server nooit committen.
+data/accounts.json
+data/accounts.json.*
+data/*.tmp
+
 # Niet bij dit project horende bestanden en mappen
 fll folder 1/
 Easycode
+glibbo/

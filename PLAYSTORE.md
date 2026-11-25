@@ -163,8 +163,8 @@ VOOR WIE?
 WAAROM EASYCODEY?
 - Werkt op je telefoon, tablet en computer
 - Werkt ook offline, na de eerste keer laden
-- Optioneel account: alleen een naam en wachtwoord, geen e-mailadres nodig
-- Je voortgang en projecten blijven op je eigen apparaat
+- Optioneel account met gebruikersnaam, sterk wachtwoord en e-mailadres of telefoonnummer
+- Je voortgang en projecten blijven standaard op je eigen apparaat
 - Geen advertenties, geen trackers, geen verkoop van gegevens
 - Automatische updates: je krijgt altijd de nieuwste versie
 
@@ -174,7 +174,7 @@ naar een server gestuurd. Vraagt een project om invoer, dan verschijnt een venst
 een tekstvak.
 
 PRIVACY
-Alles wat je maakt, staat lokaal op je apparaat. Er is geen database en geen account op een server.
+Alles wat je maakt, staat lokaal op je apparaat. Er is geen database en geen verplicht account op een server.
 Lees het volledige privacybeleid op:
 https://yousefabujarad2014-beep.github.io/easycodey/privacy/
 

@@ -1,7 +1,7 @@
 /* EasyCodey service worker — installeerbare app en offline modus.
    Bij een grote wijziging: verhoog VERSION, dan wordt de oude cache opgeruimd. */
 
-const VERSION = "easycodey-v18";
+const VERSION = "easycodey-v19";
 const SHELL_CACHE = `${VERSION}-shell`;
 /* De Python-runtime is groot (ongeveer 10 MB). Bewaar hem in een vaste cache,
    zodat een app-update hem niet opnieuw hoeft te downloaden. */
@@ -23,6 +23,7 @@ const SHELL = [
   "./js/i18n.js",
   "./js/python-errors.js",
   "./js/store.js",
+  "./js/validation.js",
   "./js/analytics.js",
   "./js/counter.js",
   "./js/previews.js",

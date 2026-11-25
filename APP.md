@@ -93,7 +93,7 @@ iOS gebruikt hiervoor geen installatieprompt; de app opent daarna in een eigen v
 
 De service worker bewaart de app-shell (HTML, CSS, JavaScript, data en afbeeldingen) bij de eerste installatie. De Python-runtime (Pyodide, ongeveer 10 MB) wordt bewaard zodra je hem één keer gebruikt, of met **📥 Offline klaarzetten**. Daarna werken **🚀 Gebruik de code**, **👀 Bekijk de demo** en de editor ook zonder internet, en zie je **✅ Python werkt nu ook offline**. De runtime-cache blijft bewaard bij een app-update.
 
-Je voortgang staat per browser en per apparaat in `localStorage`. Met een optioneel account op `#/profiel` houd je gebruikers op hetzelfde apparaat gescheiden. Er is geen account op een server en geen automatische synchronisatie tussen apparaten; gebruik de back-up om je gegevens te verhuizen.
+Je voortgang staat per browser en per apparaat in `localStorage`. Met een optioneel account op `#/profiel` houd je gebruikers op hetzelfde apparaat gescheiden. Standaard is er geen serveraccount of automatische synchronisatie tussen apparaten; gebruik de back-up om je gegevens te verhuizen. Op een Node-server kun je optioneel online accounts inschakelen.
 
 De **online AI-coach staat standaard aan** en gebruikt een gratis AI-dienst. Hij **begrijpt eerst je vraag**: hij vat samen wat je bedoelt en stelt 1 of 2 korte vragen als er iets ontbreekt. Pas daarna krijg je uitleg of code. Je vraag, het gesprek en de projectcontext gaan naar die dienst; je voortgang, account en contactgegevens nooit. Je kunt de online coach in de instellingen uitzetten en dan volledig offline werken. Na elk antwoord krijg je vervolgvragen, waaronder **Ik bedoelde iets anders** (dat vult je invoerveld en verstuurt nog niets), en bij een storing een knop **Opnieuw proberen met AI**. Het gesprek wordt lokaal per profiel bewaard en blijft na verversen staan; **Gesprek wissen** ruimt het op.
 
@@ -188,11 +188,12 @@ Het script start zelf een tijdelijke headless Chrome. Staat Chrome ergens anders
 Een account is **optioneel**. Het is handig als meerdere mensen hetzelfde apparaat gebruiken: iedereen krijgt eigen voortgang, eigen projecten en eigen editor-code. Aanmelden gaat snel, zoals bij Kahoot.
 
 1. Open `#/profiel` via het **👤-icoon** in de header of de link in de footer.
-2. Kies een naam en een wachtwoord van minstens 4 tekens. Een e-mailadres of telefoonnummer is **optioneel**; het blijft lokaal op dit apparaat en wordt nooit verstuurd.
+2. Kies een gebruikersnaam, een wachtwoord van minstens 8 tekens met letters en cijfers, en verplicht een e-mailadres of telefoonnummer (of beide). Voor een lokaal account blijven die gegevens op dit apparaat.
 3. Vink **Neem mijn huidige voortgang mee** aan als je bestaande gastvoortgang wilt overnemen.
 4. Inloggen doe je met je naam en wachtwoord. Met **Toon/Verberg** kun je je wachtwoord even bekijken.
+5. Als de server online accounts aanbiedt, kun je **Online account op de server** aanzetten. Je ontvangt een verificatiecode in de serverlog of via de ingestelde webhook.
 
-Accounts staan alleen op dit apparaat in `localStorage`. Het wachtwoord houdt accounts uit elkaar, maar is geen sterke beveiliging tegen iemand met toegang tot het apparaat. Er is geen account op een server. Oude accounts met een PIN blijven werken: de PIN wordt automatisch als wachtwoord gelezen.
+Lokale accounts staan alleen op dit apparaat in `localStorage`. Wachtwoorden worden gehasht met een zout, maar een lokaal account is geen sterke beveiliging tegen iemand met toegang tot het apparaat. Online accounts staan op de server met een scrypt-hash en sessie-cookie. Oude accounts met een PIN blijven werken: de PIN wordt automatisch als wachtwoord gelezen. Oude 32-bits hashes blijven herkend.
 
 Zodra je bent ingelogd, verschijnt er een **chatknop** in de footer en als zwevende knop rechtsonder. Op je profielpagina staat bovendien een grote **Chat met EasyCoach**-kaart. De knop werkt op Android en op je laptop. De header heeft geen tweede chatknop: zo blijft het overzichtelijk.
 
@@ -233,11 +234,11 @@ Het paneel is een lokale toegangspoort, geen serverbeveiliging. Er is geen datab
 EasyCodey is bewust rustig en veilig opgezet:
 
 - **HTTPS:** de live app werkt via `https://yousefabujarad2014-beep.github.io/easycodey/` met een geldig certificaat, HSTS en een automatische doorverwijzing van HTTP naar HTTPS.
-- **Lokaal:** voortgang, accounts en eigen projecten staan alleen in de opslag van je eigen browser. Er is geen database en geen server die je gegevens bewaart.
+- **Lokaal:** voortgang, accounts en eigen projecten staan standaard alleen in de opslag van je eigen browser. Op een Node-server kun je optioneel echte online accounts inschakelen.
 - **Jij bepaalt wat er blijft:** in **Instellingen** zie je een overzicht van alle lokale gegevens en kun je met **🧹 Al mijn gegevens wissen** alles verwijderen. Je krijgt twee bevestigingen voordat er iets verdwijnt.
 - **Geen advertenties of trackers:** er zijn geen advertentienetwerken en geen externe meetdienst. De ingebouwde telling is cookieloos, telt geen persoonsgegevens en heeft een opt-out in **Mijn profiel → Privacy en statistieken**.
 - **Automatische updates:** de app controleert bij de start, elke 15 minuten, bij terugkeer naar de app, bij `pageshow` en zodra je weer online bent. Een nieuwe versie wordt automatisch geactiveerd.
-- **Geen sterke beveiliging:** het wachtwoord houdt accounts op hetzelfde apparaat uit elkaar. Gebruik geen belangrijk wachtwoord, want iemand met toegang tot je toestel kan bij de lokale opslag.
+- **Lokale accounts zijn geen sterke beveiliging:** het wachtwoord houdt accounts op hetzelfde apparaat uit elkaar. Gebruik geen belangrijk wachtwoord, want iemand met toegang tot je toestel kan bij de lokale opslag. Online accounts gebruiken daarentegen scrypt-hashes op de server.
 - **Oude app verwijderen:** krijg je nog een melding over een oude versie, verwijder dan de oude app of snelkoppeling en installeer opnieuw via de HTTPS-link. Stap voor stap staat op `/installeren/#oude-app`.
 
 Op de site staat een beveiligingsbadge in de footer. Op HTTPS toont die **Beveiligde HTTPS-verbinding**; lokaal toont die **Lokale ontwikkelversie**.

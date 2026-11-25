@@ -19,6 +19,17 @@ services:
         sync: false
       - key: RATE_LIMIT
         value: 30
+      # Echte accounts zijn uit tot een persistente schijf/database is gekoppeld.
+      - key: ACCOUNTS_ENABLED
+        value: "false"
+      - key: ACCOUNT_DATA_FILE
+        value: data/accounts.json
+      - key: VERIFY_WEBHOOK_URL
+        sync: false
+      - key: SECURE_COOKIES
+        value: "true"
+      - key: ACCOUNT_LOG_CODES
+        value: "0"
       - key: DONATE_URL
         sync: false
       - key: DONATE_LABEL

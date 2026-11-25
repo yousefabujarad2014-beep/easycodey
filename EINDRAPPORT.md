@@ -119,8 +119,8 @@ De site is gebouwd zonder framework en zonder build-stap: vanilla JavaScript (ES
 
 ### Optioneel account (`#/profiel`)
 - Een account is **optioneel**; zonder account werkt EasyCodey gewoon als gast.
-- Snel aanmelden zoals bij Kahoot: een naam en een wachtwoord van 4 tot 64 tekens.
-- Een e-mailadres of telefoonnummer is **optioneel**; het blijft lokaal en wordt nooit verstuurd.
+- Aanmelden met een gebruikersnaam, een wachtwoord van 8 tot 64 tekens met letters en cijfers, en verplicht een e-mailadres of telefoonnummer (bij voorkeur beide).
+- Lokale contactgegevens blijven op dit apparaat. Met `ACCOUNTS_ENABLED=1` kun je ook een online account met serveropslag aanmaken.
 - Inloggen op naam + wachtwoord, met **Toon/Verberg** voor het wachtwoordveld; uitloggen en een account verwijderen.
 - Elk account heeft eigen voortgang, eigen projecten en eigen editor-code via `easycodey.v1.profile.<id>`.
 - Bij het aanmaken kun je de huidige gastvoortgang meenemen.
@@ -142,11 +142,11 @@ De site is gebouwd zonder framework en zonder build-stap: vanilla JavaScript (ES
 - **Bezoekcijfers:** de ingebouwde anonieme teller toont meteen unieke bezoekers (één per toestel/browser), bezoeken, unieke installaties en APK-downloads. Geen account nodig en cookieloos.
 - **Eigen teller (optioneel):** een gratis Cloudflare Worker met D1 kan de anonieme teller overnemen; het adres staat in `site-config.json` bij `counterApi`. Zonder dat adres valt de app terug op Abacus. Er is geen externe meetdienst meer; bezoekers kunnen telling uitzetten via **Mijn profiel → Privacy en statistieken**.
 - Toont het aantal lokale profielen en totalen voor gestarte/afgeronde projecten, stappen en eigen ideeën.
-- Profielentabel met naam, optioneel contact, aanmaakdatum, laatste activiteit en voortgang.
+- Profielentabel met naam, verplicht e-mailadres of telefoonnummer, aanmaakdatum, laatste activiteit en voortgang.
 - **Voortgang wissen** en **Verwijderen** per profiel, met bevestiging.
 - Mededeling opslaan/wissen; gebruikers zien die bovenaan de app en kunnen hem sluiten.
 - **Alles downloaden** exporteert alle lokale profielen en hun data als JSON.
-- Wachtwoorden zijn nooit zichtbaar. Er is geen server: alleen dit apparaat.
+- Wachtwoorden zijn nooit zichtbaar. Zonder serveraccounts zie je alleen dit apparaat; een online account verschijnt als lokaal spiegelprofiel.
 
 ### Chatknop na inloggen
 - Zodra een account actief is, verschijnt een link in de footer en een zwevende knop rechtsonder.
@@ -428,8 +428,8 @@ FLL/
 - Voortgang, thema, AI-instellingen, eigen projecten en de editor-code staan in `localStorage`.
 - Zonder account gebruikt de site de gastsleutel `easycodey.v1`; met een account `easycodey.v1.profile.<id>`.
 - Accounts staan onder `easycodey.profiles.v1`, het actieve account onder `easycodey.activeProfile.v1`.
-- Er is **geen account op een server, geen database en geen server-side opslag** van gebruikersdata. Accounts leven alleen op het apparaat.
-- Het wachtwoord houdt accounts op hetzelfde apparaat uit elkaar, maar is geen sterke beveiliging.
+- Standaard zijn er **geen serveraccounts, geen database en geen server-side opslag** van gebruikersdata. Met `ACCOUNTS_ENABLED=1` bewaart `server.js` online accounts in `data/accounts.json` met scrypt-hashes.
+- Het lokale wachtwoord houdt accounts op hetzelfde apparaat uit elkaar, maar is geen sterke beveiliging tegen iemand met toegang tot het apparaat.
 - **Voortgang is per apparaat en per browser.** Op een ander apparaat begin je leeg, tenzij je een back-up herstelt.
 - Met **Back-up downloaden/herstellen** op `#/profiel` verplaats je voortgang, eigen projecten en editor-code.
 - Eigen projecten kun je daarnaast exporteren/importeren op **Mijn ideeën**.
@@ -511,7 +511,7 @@ Gebruik op Render `npm install` als build-stap. `npm run build` bestaat wel, maa
 - De service gaat na ongeveer 15 minuten zonder verkeer in slaapstand.
 - De eerste aanvraag daarna kan 30–60 seconden duren.
 - Er is een beperkt aantal gratis uren per maand.
-- Er is geen permanente schijf; gebruik geen server-side bestandsopslag voor gebruikersdata.
+- Op de gratis Render-plan is er geen permanente schijf; laat serveraccounts daar uit of koppel eerst een persistente schijf/database.
 - `localStorage` in de browser blijft gewoon werken.
 
 ---
@@ -600,7 +600,7 @@ Wat optioneel nog kan:
 - Er is geen automatische testrunner; `npm run check` controleert de data en de app-bestanden, niet de UI.
 - Het Python-Python-ruimte en de editor hebben een eenmalige download van ongeveer 10 MB nodig.
 - `input()` opent een venster bovenaan het scherm met de **vraag van het programma** en een tekstvak. Een oneindige loop stopt pas als je het tabblad of venster sluit.
-- Editor-code en profielen staan per browser/apparaat in `localStorage`; er is geen account op een server of automatische synchronisatie.
+- Editor-code en profielen staan per browser/apparaat in `localStorage`; zonder serveraccounts is er geen account op een server of automatische synchronisatie.
 - De geïnstalleerde app deelt de opslag met de website in dezelfde browser, maar niet met andere apparaten.
 - Offline werkt alles behalve de online AI-coach en doneren; de offline coach blijft beschikbaar.
 - De service worker werkt alleen via `https://` of `localhost`, niet als los bestand (`file://`).

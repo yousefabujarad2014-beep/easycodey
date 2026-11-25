@@ -1,3 +1,11 @@
+import {
+  normalizeName,
+  normalizeEmail,
+  normalizePhone,
+  validateRegistration,
+  contactLabel
+} from "./validation.js";
+
 const STORAGE_KEY = "easycodey.v1";
 const LEGACY_STORAGE_KEY = "easycode.v1";
 const PROFILES_KEY = "easycodey.profiles.v1";
@@ -6,7 +14,12 @@ const ACTIVE_PROFILE_KEY = "easycodey.activeProfile.v1";
 /* Het eigenaarsaccount. Alleen deze naam met dit wachtwoord krijgt beheer.
    Er staat bewust geen leesbaar wachtwoord in de code: alleen de hash. */
 const OWNER_NAME = "Yousef Abujarad";
-const OWNER_PASSWORD_HASH = "4rqs35"; // hash van het eigenaars-wachtwoord; het wachtwoord zelf staat nergens
+const OWNER_SALT = "easycodey-owner-v2";
+/* SHA-256 van OWNER_SALT + ":easycodey:yousef2014". Het wachtwoord zelf staat
+   nergens in de code. Oude 32-bits hashes blijven herkend voor bestaande profielen. */
+const OWNER_PASSWORD_HASH =
+  "ae4184ca0699db935f57acd577ef72f99fe94bd023e7d337fd4b3985dac737b7";
+const LEGACY_OWNER_HASH = "4rqs35";
 
 const DEFAULT_STATE = {
   version: 1,
@@ -232,9 +245,15 @@ function readProfiles() {
             : typeof profile.pin === "string"
               ? profile.pin
               : "",
+        passwordSalt: typeof profile.passwordSalt === "string" ? profile.passwordSalt : "",
         createdAt: Number(profile.createdAt) || Date.now(),
         lastLoginAt: Number(profile.lastLoginAt) || 0,
-        contact: typeof profile.contact === "string" ? profile.contact.slice(0, 120) : ""
+        contact: typeof profile.contact === "string" ? profile.contact.slice(0, 160) : "",
+        email: normalizeEmail(profile.email || ""),
+        phone: normalizePhone(profile.phone || ""),
+        online: profile.online === true,
+        verified: profile.verified === true,
+        remoteId: typeof profile.remoteId === "string" ? profile.remoteId : ""
       }));
   } catch {
     return [];
@@ -258,14 +277,90 @@ function readActiveProfileId() {
   }
 }
 
-function hashSecret(secret) {
-  const text = `easycodey:${secret}`;
+/* Kleine synchronous SHA-256 voor lokale profielen. Web Crypto is asynchroon;
+   deze functie houdt registreren en inloggen sync zonder extra pakket. */
+const SHA256_K = [
+  0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+  0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+  0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+  0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+  0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+  0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+  0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+  0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
+];
+
+function sha256Hex(text) {
+  const input = new TextEncoder().encode(String(text));
+  const bitLength = input.length * 8;
+  const totalLength = Math.ceil((input.length + 9) / 64) * 64;
+  const bytes = new Uint8Array(totalLength);
+  bytes.set(input);
+  bytes[input.length] = 0x80;
+  const view = new DataView(bytes.buffer);
+  view.setUint32(totalLength - 8, Math.floor(bitLength / 0x100000000));
+  view.setUint32(totalLength - 4, bitLength >>> 0);
+
+  const hash = [
+    0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a,
+    0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19
+  ];
+  const words = new Uint32Array(64);
+
+  for (let offset = 0; offset < totalLength; offset += 64) {
+    for (let index = 0; index < 16; index += 1) {
+      words[index] = view.getUint32(offset + index * 4);
+    }
+    for (let index = 16; index < 64; index += 1) {
+      const x = words[index - 15];
+      const y = words[index - 2];
+      const s0 = ((x >>> 7) | (x << 25)) ^ ((x >>> 18) | (x << 14)) ^ (x >>> 3);
+      const s1 = ((y >>> 17) | (y << 15)) ^ ((y >>> 19) | (y << 13)) ^ (y >>> 10);
+      words[index] = (words[index - 16] + s0 + words[index - 7] + s1) >>> 0;
+    }
+
+    let [a, b, c, d, e, f, g, h] = hash;
+    for (let index = 0; index < 64; index += 1) {
+      const s1 = ((e >>> 6) | (e << 26)) ^ ((e >>> 11) | (e << 21)) ^ ((e >>> 25) | (e << 7));
+      const choose = (e & f) ^ (~e & g);
+      const temporary1 = (h + s1 + choose + SHA256_K[index] + words[index]) >>> 0;
+      const s0 = ((a >>> 2) | (a << 30)) ^ ((a >>> 13) | (a << 19)) ^ ((a >>> 22) | (a << 10));
+      const majority = (a & b) ^ (a & c) ^ (b & c);
+      const temporary2 = (s0 + majority) >>> 0;
+      h = g; g = f; f = e;
+      e = (d + temporary1) >>> 0;
+      d = c; c = b; b = a;
+      a = (temporary1 + temporary2) >>> 0;
+    }
+    const next = [a, b, c, d, e, f, g, h];
+    for (let index = 0; index < 8; index += 1) {
+      hash[index] = (hash[index] + next[index]) >>> 0;
+    }
+  }
+
+  return hash.map((word) => word.toString(16).padStart(8, "0")).join("");
+}
+
+function hashSecret(secret, salt = "local-v1") {
+  return sha256Hex(`${salt}:easycodey:${secret}`);
+}
+
+function legacyHashSecret(secret) {
   let hash = 2166136261;
+  const text = `easycodey:${secret}`;
   for (let index = 0; index < text.length; index += 1) {
     hash ^= text.charCodeAt(index);
     hash = Math.imul(hash, 16777619);
   }
   return (hash >>> 0).toString(36);
+}
+
+function passwordMatches(profile, password) {
+  const clean = String(password || "").trim();
+  if (profile.passwordSalt) {
+    return hashSecret(clean, profile.passwordSalt) === profile.password;
+  }
+  return legacyHashSecret(clean) === profile.password;
 }
 
 function safeProfile(profile) {
@@ -275,7 +370,9 @@ function safeProfile(profile) {
     name: profile.name,
     createdAt: profile.createdAt,
     lastLoginAt: profile.lastLoginAt,
-    isOwner: isOwnerAccount(profile)
+    isOwner: isOwnerAccount(profile),
+    online: profile.online === true,
+    verified: profile.verified === true
   };
 }
 
@@ -287,7 +384,11 @@ function ownerProfile(profile) {
     createdAt: profile.createdAt,
     lastLoginAt: profile.lastLoginAt,
     contact: profile.contact || "",
-    isOwner: isOwnerAccount(profile)
+    email: profile.email || "",
+    phone: profile.phone || "",
+    isOwner: isOwnerAccount(profile),
+    online: profile.online === true,
+    verified: profile.verified === true
   };
 }
 
@@ -300,12 +401,16 @@ function isOwnerAccount(profile) {
   if (!profile || typeof profile.name !== "string") return false;
   return (
     profile.name.trim().toLowerCase() === OWNER_NAME.toLowerCase() &&
-    profile.password === OWNER_PASSWORD_HASH
+    (profile.password === OWNER_PASSWORD_HASH || profile.password === LEGACY_OWNER_HASH)
   );
 }
 
 export function isOwnerPassword(password) {
-  return hashSecret(String(password || "").trim()) === OWNER_PASSWORD_HASH;
+  const clean = String(password || "").trim();
+  return (
+    hashSecret(clean, OWNER_SALT) === OWNER_PASSWORD_HASH ||
+    legacyHashSecret(clean) === LEGACY_OWNER_HASH
+  );
 }
 
 export function isOwnerCredentials(name, password) {
@@ -356,18 +461,20 @@ export function getKnownNames() {
 }
 
 export function registerProfile(name, password, options = {}) {
-  const cleanName = String(name || "").trim().replace(/\s+/g, " ").slice(0, 40);
+  let email = options.email;
+  let phone = options.phone;
+  // Oude aanroepen met alleen een contactveld blijven werken.
+  if (!email && !phone && options.contact) {
+    const legacy = String(options.contact).trim();
+    if (legacy.includes("@")) email = legacy;
+    else phone = legacy;
+  }
+  const check = validateRegistration({ name, password, email, phone });
+  if (!check.ok) return { ok: false, error: check.error, field: check.field };
+
+  const cleanName = check.name;
   const cleanPassword = String(password || "").trim();
 
-  if (cleanName.length < 2) {
-    return { ok: false, error: "Kies een naam van minstens 2 tekens." };
-  }
-  if (cleanPassword.length < 4) {
-    return { ok: false, error: "Kies een wachtwoord van minstens 4 tekens." };
-  }
-  if (cleanPassword.length > 64) {
-    return { ok: false, error: "Kies een wachtwoord van maximaal 64 tekens." };
-  }
   if (profiles.some((profile) => profile.name.toLowerCase() === cleanName.toLowerCase())) {
     return { ok: false, error: "Er bestaat al een account met deze naam." };
   }
@@ -376,12 +483,17 @@ export function registerProfile(name, password, options = {}) {
   }
 
   const guestData = options.copyGuest === false ? clone(DEFAULT_STATE) : readStateFromKey(STORAGE_KEY);
-  const contact = String(options.contact || "").trim().slice(0, 120);
   const profile = {
     id: `p-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`,
     name: cleanName,
     password: hashSecret(cleanPassword),
-    contact,
+    passwordSalt: "local-v1",
+    contact: contactLabel(check.email, check.phone),
+    email: check.email,
+    phone: check.phone,
+    online: false,
+    verified: false,
+    remoteId: "",
     createdAt: Date.now(),
     lastLoginAt: Date.now()
   };
@@ -401,12 +513,70 @@ export function registerProfile(name, password, options = {}) {
   return { ok: true, profile: safeProfile(profile), copiedGuestData: options.copyGuest !== false };
 }
 
+/* Een online account krijgt lokaal een spiegelprofiel voor de voortgang op dit
+   apparaat. Het echte wachtwoord staat alleen op de server; hier bewaren we een
+   willekeurig wachtwoord dat de gebruiker nooit hoeft te weten. */
+export function registerRemoteProfile({ id, name, email, phone, verified }) {
+  const cleanName = normalizeName(name);
+  if (!id || cleanName.length < 2) {
+    return { ok: false, error: "Accountgegevens ontbreken." };
+  }
+  const cleanEmail = normalizeEmail(email);
+  const cleanPhone = normalizePhone(phone);
+  const guestData = readStateFromKey(STORAGE_KEY);
+  let profile = profiles.find(
+    (item) => item.remoteId === id || item.name.toLowerCase() === cleanName.toLowerCase()
+  );
+
+  if (profile) {
+    profile.remoteId = id;
+    profile.email = cleanEmail;
+    profile.phone = cleanPhone;
+    profile.contact = contactLabel(cleanEmail, cleanPhone);
+    profile.online = true;
+    profile.verified = Boolean(verified);
+    profile.lastLoginAt = Date.now();
+  } else {
+    const bytes = new Uint8Array(24);
+    if (globalThis.crypto?.getRandomValues) globalThis.crypto.getRandomValues(bytes);
+    else for (let i = 0; i < bytes.length; i += 1) bytes[i] = Math.floor(Math.random() * 256);
+    const token = [...bytes].map((byte) => byte.toString(16).padStart(2, "0")).join("");
+    profile = {
+      id: `p-remote-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`,
+      name: cleanName,
+      password: hashSecret(token),
+      passwordSalt: "local-v1",
+      contact: contactLabel(cleanEmail, cleanPhone),
+      email: cleanEmail,
+      phone: cleanPhone,
+      online: true,
+      verified: Boolean(verified),
+      remoteId: id,
+      createdAt: Date.now(),
+      lastLoginAt: Date.now()
+    };
+    profiles = [profile, ...profiles];
+    writeStateToKey(profile.id, guestData);
+  }
+
+  saveProfiles();
+  activeProfileId = profile.id;
+  try {
+    localStorage.setItem(ACTIVE_PROFILE_KEY, profile.id);
+  } catch {
+    // Zonder opslag werkt het profiel alleen in deze sessie.
+  }
+  state = readState();
+  persist();
+  return { ok: true, profile: safeProfile(profile) };
+}
+
 export function loginProfile(id, password) {
   const profile = profiles.find((item) => item.id === id);
   if (!profile) {
     return { ok: false, error: "Account niet gevonden." };
   }
-  if (profile.password !== hashSecret(String(password || "").trim())) {
+  if (!passwordMatches(profile, password)) {
     return { ok: false, error: "Dat wachtwoord klopt niet. Probeer opnieuw." };
   }
 
@@ -437,7 +607,10 @@ export function loginProfileByName(name, password) {
         id: `p-owner-${Date.now().toString(36)}`,
         name: OWNER_NAME,
         password: OWNER_PASSWORD_HASH,
-        contact: "",
+        passwordSalt: OWNER_SALT,
+        contact: "yousefabujarad2014@gmail.com",
+        email: "yousefabujarad2014@gmail.com",
+        phone: "+32 466 47 66 52",
         createdAt: Date.now(),
         lastLoginAt: 0
       };
@@ -446,6 +619,7 @@ export function loginProfileByName(name, password) {
       // De eigenaar bewijst met het juiste wachtwoord toegang; herstel het account.
       profile.name = OWNER_NAME;
       profile.password = OWNER_PASSWORD_HASH;
+      profile.passwordSalt = OWNER_SALT;
     }
     profile.lastLoginAt = Date.now();
     saveProfiles();
@@ -482,7 +656,7 @@ export function deleteProfile(id, password) {
   if (!profile) {
     return { ok: false, error: "Account niet gevonden." };
   }
-  if (profile.password !== hashSecret(String(password || "").trim())) {
+  if (!passwordMatches(profile, password)) {
     return { ok: false, error: "Dat wachtwoord klopt niet." };
   }
 

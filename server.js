@@ -3,6 +3,7 @@ import { readFile, stat } from "node:fs/promises";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { createAccountStore, envFlag } from "./server-accounts.js";
 
 // ---------- .env laden (zonder extra pakketjes) ----------
 const root = path.dirname(fileURLToPath(import.meta.url));
@@ -47,6 +48,25 @@ const DONATE_IBAN = String(process.env.DONATE_IBAN || siteConfig.donateIban || "
 const DONATE_NAME = String(process.env.DONATE_NAME || siteConfig.donateName || "").trim();
 const DONATE_BANK = String(process.env.DONATE_BANK || siteConfig.donateBank || "").trim();
 const SITE_URL = String(process.env.SITE_URL || "https://yousefabujarad2014-beep.github.io/easycodey").replace(/\/+$/, "");
+
+// Optionele echte accounts. Uit = de app werkt alleen met lokale profielen.
+const ACCOUNTS_ENABLED = envFlag(process.env.ACCOUNTS_ENABLED || siteConfig.accountsEnabled);
+const ACCOUNT_DATA_FILE = String(
+  process.env.ACCOUNT_DATA_FILE || path.join(root, "data", "accounts.json")
+);
+const VERIFY_WEBHOOK_URL = String(
+  process.env.VERIFY_WEBHOOK_URL || siteConfig.verifyWebhookUrl || ""
+).trim();
+const SECURE_COOKIES = envFlag(process.env.SECURE_COOKIES);
+const ACCOUNT_LOG_CODES = String(process.env.ACCOUNT_LOG_CODES || "1") !== "0";
+const accountStore = ACCOUNTS_ENABLED
+  ? createAccountStore({
+      dataFile: ACCOUNT_DATA_FILE,
+      webhookUrl: VERIFY_WEBHOOK_URL,
+      secureCookies: SECURE_COOKIES,
+      logCodes: ACCOUNT_LOG_CODES
+    })
+  : null;
 
 const MIME = {
   ".html": "text/html; charset=utf-8",
@@ -131,6 +151,43 @@ function sendJson(res, status, data) {
     "Cache-Control": "no-store"
   });
   res.end(body);
+}
+
+async function handleAccountApi(req, res, route, ip) {
+  if (!accountStore) return sendJson(res, 404, { error: "Serveraccounts staan uit." });
+
+  if (route === "me" && req.method === "GET") {
+    const result = accountStore.me(req);
+    return sendJson(res, result.status, result.body);
+  }
+  if (req.method !== "POST") return sendJson(res, 405, { error: "Alleen POST." });
+
+  let payload = {};
+  try {
+    const raw = await readBody(req, 20_000);
+    payload = JSON.parse(raw || "{}");
+    if (!payload || typeof payload !== "object" || Array.isArray(payload)) payload = {};
+  } catch {
+    return sendJson(res, 400, { error: "Ongeldig verzoek." });
+  }
+
+  if (route === "register") {
+    const result = await accountStore.register(payload, res, ip);
+    return sendJson(res, result.status, result.body);
+  }
+  if (route === "verify") {
+    const result = await accountStore.verify(payload, req, res, ip);
+    return sendJson(res, result.status, result.body);
+  }
+  if (route === "login") {
+    const result = await accountStore.login(payload, req, res, ip);
+    return sendJson(res, result.status, result.body);
+  }
+  if (route === "logout") {
+    const result = accountStore.logout(req, res);
+    return sendJson(res, result.status, result.body);
+  }
+  return sendJson(res, 404, { error: "Onbekende accountroute." });
 }
 
 function readBody(req, limit = 1_000_000) {
@@ -292,6 +349,7 @@ async function handleChat(req, res, ip) {
 // ---------- Statische bestanden ----------
 const BLOCKED_FILES = new Set([
   "server.js",
+  "server-accounts.js",
   "package.json",
   "package-lock.json",
   "render.yaml",
@@ -316,6 +374,7 @@ async function serveStatic(req, res, pathname) {
     path.basename(safePath).startsWith(".") ||
     path.extname(safePath).toLowerCase() === ".md" ||
     BLOCKED_FILES.has(relativePath.toLowerCase()) ||
+    relativePath.toLowerCase().startsWith("data/accounts.json") ||
     BLOCKED_DIRS.has(firstSegment)
   ) {
     return sendJson(res, 404, { error: "Niet gevonden." });
@@ -391,6 +450,7 @@ const server = http.createServer(async (req, res) => {
       hasServerKey: Boolean(process.env.OPENAI_API_KEY),
       model: MODEL,
       accessCodeRequired: Boolean(ACCESS_CODE),
+      accountsEnabled: ACCOUNTS_ENABLED,
       donateUrl: DONATE_URL,
       donateLabel: DONATE_LABEL,
       donateMonthlyUrl: DONATE_MONTHLY_URL,
@@ -405,6 +465,11 @@ const server = http.createServer(async (req, res) => {
   if (url.pathname === "/api/chat") {
     if (req.method !== "POST") return sendJson(res, 405, { error: "Alleen POST." });
     return handleChat(req, res, ip);
+  }
+
+  const accountMatch = url.pathname.match(/^\/api\/accounts\/([a-z]+)$/);
+  if (accountMatch) {
+    return handleAccountApi(req, res, accountMatch[1], ip);
   }
 
   if (req.method !== "GET" && req.method !== "HEAD") {
@@ -422,6 +487,7 @@ server.listen(PORT, HOST, () => {
       (process.env.OPENAI_API_KEY ? "server-sleutel gevonden" : "offline coach (voeg een sleutel toe in de site)")
   );
   console.log("  Toegangscode:       " + (ACCESS_CODE ? "aan" : "uit"));
+  console.log("  Serveraccounts:     " + (ACCOUNTS_ENABLED ? "aan" : "uit (alleen lokale profielen)"));
   console.log("  Rate limit:         " + RATE_LIMIT + " AI-verzoeken per uur per IP");
   console.log("  Doneren:            " + (DONATE_URL ? "aan" : "uit (stel DONATE_URL in)"));
   console.log("");

@@ -58,10 +58,10 @@ Open daarna **http://localhost:4173** in je browser. Op Windows kan dat ook met 
 - **161 projecten** van Beginner tot Gevorderd, verdeeld over Games, Web, GUI, Data & AI, Handige tools, Automatisering, Security, Wetenschap, Kunst & Creatief en Onderwijs.
 - Elke opdracht heeft een omslagafbeelding, uitleg, een stappenplan met code per stap, tips en vervolgprojecten.
 - **Voortgang bijhouden**: vink stappen af. Je voortgang wordt lokaal in je browser opgeslagen (`localStorage`).
-- **Optioneel account** (`#/profiel`): meld je snel aan zoals bij Kahoot, met alleen een naam en een wachtwoord. Elk account heeft eigen voortgang, eigen projecten en eigen editor-code. Zonder account werkt alles gewoon als gast. Je kunt optioneel een e-mailadres of telefoonnummer toevoegen; dat blijft lokaal en wordt nooit verstuurd.
+- **Veilig account** (`#/profiel`): kies een gebruikersnaam, een wachtwoord van minstens 8 tekens met letters en cijfers, en verplicht een e-mailadres of telefoonnummer (bij voorkeur beide). Elk account heeft eigen voortgang, eigen projecten en eigen editor-code. Zonder account werkt alles gewoon als gast. Lokale gegevens blijven op dit apparaat; met een Node-server kun je ook een echt online account met scrypt-hash, sessie-cookie en verificatiecode gebruiken.
 - **Chat met je coach**: zodra je bent ingelogd verschijnt er een chatknop in de footer en als zwevende knop rechtsonder. Op Android en laptop opent die direct EasyCoach. Je profielpagina heeft daarnaast een grote chatkaart.
 - **Back-up**: download je profieldata als JSON en zet die op een ander apparaat weer terug.
-- **Eigenaarspaneel** (`#/eigenaar`): log in als eigenaar op **Mijn profiel** (naam + wachtwoord) en het beheer opent zonder code; met de eigenaarscode kan het ook. Je ziet hoeveel profielen er op dit apparaat zijn, wat hun voortgang is, de app-status en anonieme bezoekcijfers. Er is geen server: je ziet alleen dit apparaat.
+- **Eigenaarspaneel** (`#/eigenaar`): log in als eigenaar op **Mijn profiel** (naam + wachtwoord) en het beheer opent zonder code; met de eigenaarscode kan het ook. Je ziet hoeveel profielen er op dit apparaat zijn, wat hun voortgang is, de app-status en anonieme bezoekcijfers. Zonder server zie je alleen dit apparaat; met serveraccounts zie je ook de lokale spiegelprofielen van online accounts.
 - **Gratis Android-app**: download de APK op `/download/` (versie 1.0.0, 1,89 MB) en installeer zonder Google Play. De app opent de website, werkt offline en houdt de inhoud automatisch actueel.
 - **Zoeken en filteren** op trefwoord, categorie, niveau, tijdsduur, meerdere vaardigheden, alleen niet-afgeronde projecten en sorteren.
 - **Filters in de URL**, bijvoorbeeld `#/?q=weer&categorie=Web&niveau=Gemiddeld&duur=kort`. Handig om een selectie te bewaren of te delen.
@@ -334,14 +334,28 @@ Publiceren en aanmelden bij Google staat stap voor stap in **[GOOGLE.md](GOOGLE.
 - Zonder profiel gebruik je de gastsleutel `easycodey.v1`.
 - Met een account gebruikt elk account een eigen sleutel: `easycodey.v1.profile.<id>`. De accounts zelf staan onder `easycodey.profiles.v1`; het actieve account onder `easycodey.activeProfile.v1`.
 - Bestaande voortgang van vóór de naamswijziging (`easycode.v1`) wordt automatisch overgezet.
-- Er is **geen account op een server en geen database**. Accounts leven alleen op dit apparaat.
-- Een account is bedoeld om gebruikers op hetzelfde apparaat te scheiden, niet als beveiliging. Het wachtwoord houdt accounts uit elkaar, maar is geen sterke beveiliging tegen iemand met toegang tot het apparaat.
-- Oude accounts met een PIN blijven werken: de PIN wordt bij het inlezen automatisch als wachtwoord gelezen.
-- Het contactveld bij registratie is **optioneel**. Het staat alleen in `easycodey.profiles.v1` op dit apparaat en wordt nooit verstuurd.
+- Standaard zijn er **geen serveraccounts en geen database**: accounts leven alleen op dit apparaat. Met `ACCOUNTS_ENABLED=1` voegt `server.js` optionele online accounts toe met scrypt-hash, sessie-cookie, verificatiecode en opslag in `data/accounts.json`.
+- Lokale accounts zijn bedoeld om gebruikers op hetzelfde apparaat te scheiden, niet als beveiliging tegen iemand met toegang tot het apparaat. Wachtwoorden worden gehasht met een zout; nieuwe wachtwoorden moeten minstens 8 tekens met letters en cijfers hebben.
+- Oude accounts met een PIN blijven werken: de PIN wordt bij het inlezen automatisch als wachtwoord gelezen. Oude 32-bits hashes blijven herkend.
+- Bij registratie zijn een **e-mailadres of telefoonnummer verplicht** (minstens één; bij voorkeur beide). Voor lokale accounts staat dat contact alleen in `easycodey.profiles.v1` op dit apparaat. Bij een online account staat het op de server.
 - Het **eigenaarspaneel** op `#/eigenaar` is lokaal beveiligd met de eigenaarscode. De eigenaar kan ook inloggen met het eigenaarsaccount op **Mijn profiel**; dan opent het paneel zonder code en werkt dat op elk toestel. Na **Vergrendelen** opent zowel de eigenaarscode als het eigenaars-wachtwoord het paneel opnieuw. Het toont het aantal profielen op dit apparaat, hun voortgang en contactgegevens. Wachtwoorden zijn nooit zichtbaar.
 - **Anonieme bezoekcijfers** zijn standaard cookieloos en anoniem (ingebouwde teller via Abacus): bezoeken, unieke bezoekers (één per toestel/browser), unieke installaties en APK-downloads op de app én de vaste pagina's. Geen account nodig en geen derdepartij-meetscript. Iedereen kan alle meting uitzetten via **Mijn profiel → Privacy en statistieken**.
 - **Voortgang is per apparaat en per browser.** Op een ander apparaat begin je leeg, tenzij je een back-up herstelt.
 - Gebruik **Back-up downloaden** en **Back-up herstellen** op `#/profiel` om voortgang, eigen projecten en editor-code mee te nemen. Op **Mijn ideeën** kun je daarnaast alleen je eigen projecten exporteren/importeren.
+
+### Serveraccounts (optioneel)
+
+Zet in `.env`:
+
+```env
+ACCOUNTS_ENABLED=1
+ACCOUNT_DATA_FILE=data/accounts.json
+VERIFY_WEBHOOK_URL=
+ACCOUNT_LOG_CODES=1
+SECURE_COOKIES=0
+```
+
+`ACCOUNT_LOG_CODES=0` zet het loggen van verificatiecodes uit; gebruik dan een webhook. Op HTTPS-hosting zet je `SECURE_COOKIES=1`. De server slaat accounts op in `data/accounts.json` (nooit committen) en gebruikt scrypt met een willekeurig zout. De 6-cijferige verificatiecode is 10 minuten geldig en verschijnt in de serverlog of gaat naar `VERIFY_WEBHOOK_URL`. EasyCodey verstuurt zelf geen e-mail of sms. Zonder serveraccounts blijft `/api/config` `accountsEnabled: false` en zijn de online-velden verborgen.
 
 ## Lokaal testen
 
@@ -359,7 +373,7 @@ Publiceren en aanmelden bij Google staat stap voor stap in **[GOOGLE.md](GOOGLE.
 12. Stel eventueel een eigen sleutel in via ⚙ en stel een vraag.
 13. Open **Programmeren**, voer `print("Hallo")` uit en herlaad: je code moet bewaard blijven. Voer daarna `print(naam)` uit en controleer de Nederlandse uitleg met regelnummer en de knop **✦ Vraag EasyCoach om hulp**.
 14. Open een project en test **👀 Bekijk de demo**, **📖 Bekijk de code**, **🚀 Gebruik de code**, **⌨ Programmeer zelf**, **Download .py** en **Kopieer alle code**. Controleer dat de invoerhulp bij `input()` zichtbaar is.
-15. Maak op `#/profiel` een account met naam en wachtwoord, log uit en weer in, en test **Back-up downloaden** en **Back-up herstellen**. Controleer dat de chatknop verschijnt zodra je ingelogd bent.
+15. Maak op `#/profiel` een account met naam, wachtwoord van minstens 8 tekens met letters en cijfers, en een e-mailadres of telefoonnummer. Log uit en weer in, en test **Back-up downloaden** en **Back-up herstellen**. Controleer dat de chatknop verschijnt zodra je ingelogd bent.
 16. Open `#/eigenaar`, ontgrendel met de eigenaarscode en controleer het aantal profielen, de mededeling en **Alles downloaden**.
 17. Open **📲 Installeer als app**: controleer dat je browser en toestel genoemd worden, dat alleen de juiste stap zichtbaar is en dat **Is het gelukt?** eerlijk antwoord geeft. In DevTools → Application moet de service worker actief zijn.
 18. Test offline: DevTools → Network → Offline, herlaad de pagina en voer Python uit. Gebruik eventueel **📥 Offline klaarzetten** en controleer de badge **✅ Python werkt nu ook offline**.

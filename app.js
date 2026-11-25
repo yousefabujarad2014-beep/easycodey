@@ -84,7 +84,7 @@ function showCodeFallback(root) {
 }
 
 const LIVE_URL = "https://yousefabujarad2014-beep.github.io/easycodey/";
-const APP_VERSION = "v18";
+const APP_VERSION = "v19";
 const OWNER_CODE_HASH = "j0qwup";
 const OWNER_SESSION_KEY = "easycodey.owner.unlocked.v1";
 const INSTALL_CONFIRMED_KEY = "easycodey.install.confirmed.v1";
@@ -121,6 +121,7 @@ let serverConfig = {
   hasServerKey: false,
   model: "",
   accessCodeRequired: false,
+  accountsEnabled: false,
   donateUrl: "",
   donateLabel: "",
   donateNote: "",
@@ -757,6 +758,10 @@ function renderProfile() {
               <button class="password-toggle" type="button" data-action="toggle-password" data-target="profile-login-password" aria-label="Toon wachtwoord">Toon</button>
             </span>
           </label>
+          <label class="profile-check" id="profile-login-online-wrap" ${serverConfig.accountsEnabled ? "" : "hidden"}>
+            <input id="profile-login-online" type="checkbox" />
+            <span>Online account op de server</span>
+          </label>
           <p class="form-error" id="profile-login-error" role="alert" hidden></p>
           <button class="btn brand btn-block" type="submit">Doe mee →</button>
         </form>
@@ -766,7 +771,7 @@ function renderProfile() {
           <span class="profile-step gold" aria-hidden="true">2</span>
           <div>
             <h2>Nieuw account</h2>
-            <p class="profile-text">Kies een naam en wachtwoord. Klaar.</p>
+            <p class="profile-text">Naam, wachtwoord en e-mail of telefoon. Klaar.</p>
           </div>
         </div>
         <form class="profile-form" id="profile-register-form">
@@ -777,21 +782,38 @@ function renderProfile() {
           <label class="field">
             <span>Wachtwoord</span>
             <span class="password-field">
-              <input id="profile-register-password" type="password" autocomplete="new-password" placeholder="Minstens 4 tekens" />
+              <input id="profile-register-password" type="password" autocomplete="new-password" placeholder="Minstens 8 tekens, letters en cijfers" />
               <button class="password-toggle" type="button" data-action="toggle-password" data-target="profile-register-password" aria-label="Toon wachtwoord">Toon</button>
             </span>
           </label>
           <label class="field">
-            <span>Contact <span class="field-optional">optioneel</span></span>
-            <input id="profile-register-contact" type="text" maxlength="120" autocomplete="email" placeholder="E-mail of telefoonnummer" />
+            <span>E-mailadres <span class="field-optional">of telefoon</span></span>
+            <input id="profile-register-email" type="email" maxlength="160" autocomplete="email" placeholder="naam@voorbeeld.be" />
           </label>
-          <p class="field-hint">Cijfers, letters of een mix. Je contact blijft lokaal op dit apparaat en wordt nooit verstuurd.</p>
+          <label class="field">
+            <span>Telefoonnummer <span class="field-optional">of e-mail</span></span>
+            <input id="profile-register-phone" type="tel" maxlength="40" autocomplete="tel" placeholder="+32 466 47 66 52" />
+          </label>
+          <p class="field-hint">Minstens 8 tekens met letters en cijfers. Vul een e-mailadres óf een telefoonnummer in — bij voorkeur beide.</p>
+          <label class="profile-check" id="profile-register-online-wrap" ${serverConfig.accountsEnabled ? "" : "hidden"}>
+            <input id="profile-register-online" type="checkbox" />
+            <span>Online account op de server (met verificatiecode)</span>
+          </label>
           <label class="profile-check">
             <input id="profile-register-copy" type="checkbox" checked />
             <span>Neem mijn huidige voortgang mee</span>
           </label>
           <p class="form-error" id="profile-register-error" role="alert" hidden></p>
           <button class="btn brand btn-block" type="submit">Maak mijn account</button>
+        </form>
+        <form class="profile-form" id="profile-verify-form" hidden>
+          <label class="field">
+            <span>Verificatiecode</span>
+            <input id="profile-verify-code" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="6 cijfers" />
+          </label>
+          <p class="field-hint">De code verschijnt in de serverlog of wordt naar de ingestelde webhook gestuurd.</p>
+          <p class="form-error" id="profile-verify-error" role="alert" hidden></p>
+          <button class="btn brand btn-block" type="submit">Bevestig mijn account</button>
         </form>
       </section>`;
 
@@ -804,11 +826,11 @@ function renderProfile() {
           ${
             active
               ? "Je voortgang, eigen projecten en editor-code staan klaar. Je coach is één tik weg."
-              : "Kies een naam en wachtwoord. Geen e-mail, geen gedoe. Je voortgang blijft op dit apparaat."
+              : "Kies een naam, een sterk wachtwoord en een e-mailadres of telefoonnummer. Je voortgang blijft op dit apparaat."
           }
         </p>
         <div class="profile-hero-points">
-          <span>✓ Geen e-mail nodig</span>
+          <span>✓ E-mail of telefoon nodig</span>
           <span>✓ Eigen voortgang</span>
           <span>✓ Chat met je coach</span>
         </div>
@@ -827,7 +849,7 @@ function renderProfile() {
       <h2>Back-up en verhuizen</h2>
       <p class="profile-text">
         Download je voortgang als bestand en zet hem op een ander apparaat weer terug.
-        Zo verhuis je je account zonder server of e-mail.
+        Zo verhuis je je lokale profiel en voortgang naar een ander apparaat.
       </p>
       <div class="profile-actions">
         <button class="btn ghost" type="button" data-action="profile-backup">⤓ Back-up downloaden</button>
@@ -844,8 +866,8 @@ function renderProfile() {
       <h2>Privacy en statistieken</h2>
       <p class="profile-text">
         EasyCodey bewaart je voortgang lokaal. Alleen anonieme getallen worden geteld: bezoeken,
-        unieke bezoekers, installaties, actieve apps en APK-downloads. Geen cookies, geen namen,
-        geen e-mail en geen profielgegevens.
+        unieke bezoekers, installaties, actieve apps en APK-downloads. Geen cookies, geen namen
+        en geen profielgegevens in de tellers.
       </p>
       <label class="profile-check">
         <input id="profile-analytics-toggle" type="checkbox" ${analytics.isAnalyticsOptOut() ? "" : "checked"} />
@@ -979,8 +1001,11 @@ function renderOwner() {
         <p class="eyebrow">Beheer</p>
         <h1>Eigenaarsoverzicht</h1>
         <p class="static-lead">
-          Je ziet hier de profielen die op <strong>dit apparaat</strong> zijn gemaakt. Er is geen server:
-          andere telefoons en computers hebben hun eigen lokale opslag.
+          Je ziet hier de profielen die op <strong>dit apparaat</strong> zijn gemaakt. ${
+            serverConfig.accountsEnabled
+              ? "Online accounts staan op de server; dit overzicht toont hun lokale spiegelprofielen."
+              : "Er is geen server: andere telefoons en computers hebben hun eigen lokale opslag."
+          }
         </p>
       </div>
       <div class="profile-actions">
@@ -1401,6 +1426,18 @@ function showProfileError(id, message) {
   if (!element) return;
   element.textContent = message;
   element.hidden = false;
+  element.scrollIntoView?.({ block: "nearest", behavior: "smooth" });
+  const form = element.closest("form");
+  const input = form?.querySelector("input:not([type=checkbox])");
+  input?.focus?.({ preventScroll: true });
+}
+
+function syncAccountOptions() {
+  const visible = serverConfig.accountsEnabled === true;
+  for (const id of ["profile-login-online-wrap", "profile-register-online-wrap"]) {
+    const element = document.querySelector(`#${id}`);
+    if (element) element.hidden = !visible;
+  }
 }
 
 function syncProfileChatUI() {
@@ -1439,9 +1476,51 @@ function syncSecurityBadge() {
   }
 }
 
-function handleProfileLogin() {
+async function accountRequest(path, payload) {
+  try {
+    const response = await fetch(path, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      credentials: "same-origin",
+      body: JSON.stringify(payload || {})
+    });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) {
+      return { ok: false, error: data.error || "De server is nu niet bereikbaar." };
+    }
+    return { ok: true, ...data };
+  } catch {
+    return { ok: false, error: "De server is nu niet bereikbaar." };
+  }
+}
+
+function mirrorOnlineUser(user) {
+  return store.registerRemoteProfile({
+    id: user.id,
+    name: user.name,
+    email: user.email,
+    phone: user.phone,
+    verified: user.verified
+  });
+}
+
+async function handleProfileLogin() {
   const name = document.querySelector("#profile-login-name")?.value || "";
   const password = document.querySelector("#profile-login-password")?.value || "";
+  if (document.querySelector("#profile-login-online")?.checked) {
+    const result = await accountRequest("/api/accounts/login", { name, password });
+    if (!result.ok) {
+      showProfileError("profile-login-error", result.error);
+      return;
+    }
+    const mirror = mirrorOnlineUser(result.user);
+    if (!mirror.ok) {
+      showProfileError("profile-login-error", mirror.error);
+      return;
+    }
+    location.reload();
+    return;
+  }
   const result = store.loginProfileByName(name, password);
   if (!result.ok) {
     showProfileError("profile-login-error", result.error);
@@ -1456,17 +1535,50 @@ function handleProfileLogin() {
   location.reload();
 }
 
-function handleProfileRegister() {
+async function handleProfileRegister() {
   const name = document.querySelector("#profile-register-name")?.value || "";
   const password = document.querySelector("#profile-register-password")?.value || "";
-  const contact = document.querySelector("#profile-register-contact")?.value || "";
+  const email = document.querySelector("#profile-register-email")?.value || "";
+  const phone = document.querySelector("#profile-register-phone")?.value || "";
   const copyGuest = Boolean(document.querySelector("#profile-register-copy")?.checked);
-  const result = store.registerProfile(name, password, { copyGuest, contact });
+  const online = Boolean(document.querySelector("#profile-register-online")?.checked);
+
+  if (online) {
+    const result = await accountRequest("/api/accounts/register", { name, password, email, phone });
+    if (!result.ok) {
+      showProfileError("profile-register-error", result.error);
+      return;
+    }
+    const registerForm = document.querySelector("#profile-register-form");
+    if (registerForm) registerForm.hidden = true;
+    const verifyForm = document.querySelector("#profile-verify-form");
+    if (verifyForm) verifyForm.hidden = false;
+    document.querySelector("#profile-verify-code")?.focus();
+    toast("Account aangemaakt. Vul nu de verificatiecode in.");
+    return;
+  }
+
+  const result = store.registerProfile(name, password, { copyGuest, email, phone });
   if (!result.ok) {
     showProfileError("profile-register-error", result.error);
     return;
   }
   if (result.owner) counter.markOwnerDevice();
+  location.reload();
+}
+
+async function handleProfileVerify() {
+  const code = document.querySelector("#profile-verify-code")?.value || "";
+  const result = await accountRequest("/api/accounts/verify", { code });
+  if (!result.ok) {
+    showProfileError("profile-verify-error", result.error);
+    return;
+  }
+  const mirror = mirrorOnlineUser(result.user);
+  if (!mirror.ok) {
+    showProfileError("profile-verify-error", mirror.error);
+    return;
+  }
   location.reload();
 }
 
@@ -4474,13 +4586,25 @@ document.addEventListener("click", (event) => {
     if (action === "check-install") checkInstall();
     if (action === "confirm-install") confirmInstall();
     if (action === "profile-logout") {
-      store.logoutProfile();
-      try {
-        sessionStorage.removeItem(OWNER_SESSION_KEY);
-      } catch {
-        // Negeer.
+      const finishLogout = () => {
+        store.logoutProfile();
+        try {
+          sessionStorage.removeItem(OWNER_SESSION_KEY);
+        } catch {
+          // Negeer.
+        }
+        location.reload();
+      };
+      if (serverConfig.accountsEnabled && store.getActiveProfile()?.online) {
+        fetch("/api/accounts/logout", {
+          method: "POST",
+          credentials: "same-origin"
+        })
+          .catch(() => {})
+          .finally(finishLogout);
+      } else {
+        finishLogout();
       }
-      location.reload();
     }
     if (action === "profile-pick") {
       const name = actionEl.dataset.profileName || "";
@@ -4797,6 +4921,10 @@ document.addEventListener("submit", (event) => {
   if (event.target.id === "profile-register-form") {
     event.preventDefault();
     handleProfileRegister();
+  }
+  if (event.target.id === "profile-verify-form") {
+    event.preventDefault();
+    handleProfileVerify();
   }
   if (event.target.id === "owner-unlock-form") {
     event.preventDefault();
@@ -5333,6 +5461,7 @@ async function init() {
   serverConfig = await fetchConfig();
   updateAIStatus();
   applyDonateConfig();
+  syncAccountOptions();
 
   document.querySelector("#cfg-key-hint").textContent = serverConfig.hasServerKey
     ? "Op de server staat al een sleutel. Laat dit leeg om die te gebruiken."

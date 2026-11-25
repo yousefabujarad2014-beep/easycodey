@@ -294,7 +294,7 @@ Zet sleutels **alleen** in het Render-dashboard, nooit in de repository. `.env` 
 - Geen tokens, wachtwoorden of API-sleutels in de repository.
 - `.env`, `node_modules/` en logbestanden zijn uitgesloten via `.gitignore`.
 - De server blokkeert publieke toegang tot `server.js`, `package.json`, `render.yaml`, alle `*.md`, `.env*`, `scripts/` en `.git/`.
-- Accounts staan alleen lokaal in `localStorage`. Er is geen account op een server en geen database. Het wachtwoord is bedoeld om gebruikers op hetzelfde apparaat te scheiden, niet als sterke beveiliging.
+- Lokale accounts staan in `localStorage`; het wachtwoord is bedoeld om gebruikers op hetzelfde apparaat te scheiden, niet als sterke beveiliging. Met `ACCOUNTS_ENABLED=1` zijn er ook serveraccounts met scrypt-hash, sessie-cookie en verificatiecode; `data/accounts.json` is uitgesloten via `.gitignore`.
 - Een GitHub-token of Render-API-sleutel wordt nooit in dit document of in de projectmap opgeslagen.
 - Deel een eenmalige device-code niet en gebruik hem alleen op GitHub.
 

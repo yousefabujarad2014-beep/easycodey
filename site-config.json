@@ -1,6 +1,7 @@
 {
   "publicCounter": "easycodey-yousef-v3",
   "counterApi": "",
+  "accountsEnabled": false,
   "counterBaseline": {
     "visits": 0,
     "unique": 0,
