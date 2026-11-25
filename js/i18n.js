@@ -633,7 +633,37 @@ const PAIRS = {
   ],
   "Oefen nu": ["Practise now", "Entraîne-toi maintenant"],
   "Exporteer lijst": ["Export list", "Exporter la liste"],
-  "Lijst wissen": ["Clear list", "Effacer la liste"]
+  "Lijst wissen": ["Clear list", "Effacer la liste"],
+
+  /* --- korte sessie, twee richtingen en samenvatting --- */
+  "Tijd over in deze sessie": ["Time left in this session", "Temps restant dans cette séance"],
+  "minuten over": ["minutes left", "minutes restantes"],
+  "Kies een oefenrichting": ["Choose a practice direction", "Choisis un sens d'entraînement"],
+  "Code → uitleg": ["Code → explanation", "Code → explication"],
+  "Uitleg → code": ["Explanation → code", "Explication → code"],
+  "Wat doet deze code?": ["What does this code do?", "Que fait ce code ?"],
+  "Schrijf de code bij deze uitleg.": ["Write the code for this explanation.", "Écris le code correspondant à cette explication."],
+  "Lees de uitleg en probeer de stap zelf.": ["Read the explanation and try the step yourself.", "Lis l'explication et essaie l'étape toi-même."],
+  "Deze stap heeft geen apart codevoorbeeld.": ["This step has no separate code example.", "Cette étape n'a pas d'exemple de code séparé."],
+  "Toon de uitleg": ["Show the explanation", "Voir l'explication"],
+  "Toon de code": ["Show the code", "Voir le code"],
+  "Antwoord": ["Answer", "Réponse"],
+  "Sessie afsluiten": ["Finish session", "Terminer la séance"],
+  "EasyCodey · sessie klaar": ["EasyCodey · session complete", "EasyCodey · séance terminée"],
+  "Mooi gewerkt!": ["Nice work!", "Bravo !"],
+  "Je hebt weer een paar stappen geoefend. Elke korte sessie helpt.": [
+    "You practised a few more steps. Every short session helps.",
+    "Tu as pratiqué quelques étapes de plus. Chaque courte séance aide."
+  ],
+  "stappen bekeken": ["steps reviewed", "étapes vues"],
+  "goed afgerond": ["completed well", "bien terminées"],
+  "nog lastig": ["still hard", "encore difficiles"],
+  "minuten gewerkt": ["minutes worked", "minutes travaillées"],
+  "Nog vijf minuten": ["Five more minutes", "Cinq minutes de plus"],
+  "Opnieuw oefenen": ["Practise again", "Pratiquer à nouveau"],
+  "Sessie klaar": ["Session complete", "Séance terminée"],
+  "Verder waar je bleef": ["Continue where you left off", "Reprendre là où tu t'es arrêté"],
+  "Alle lastige stappen": ["All difficult steps", "Toutes les étapes difficiles"]
 };
 
 const DICT = {

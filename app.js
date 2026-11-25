@@ -143,6 +143,7 @@ let roadCategory = "Alle";
 let lastPythonError = null;
 let pendingRunContext = null;
 let practiceSession = null;
+let practiceTimerId = null;
 let pythonOfflineReady = false;
 let lastFocusedElement = null;
 let networkTimer = null;
@@ -2705,12 +2706,104 @@ function practiceItems(ideaId, index) {
   return idea && step ? { idea, step, index } : null;
 }
 
+/* VERBUM-inspiratie: een korte sessie van vijf minuten, twee richtingen
+   (code ↔ uitleg) en een samenvatting aan het einde. */
+const PRACTICE_SESSION_MS = 5 * 60 * 1000;
+
+function practiceKey(ideaId, index) {
+  return `${ideaId}::${index}`;
+}
+
+function practiceHref(selection) {
+  if (!selection) return "#/oefen";
+  if (selection.mode === "alle") return "#/oefen?modus=alle";
+  if (selection.mode === "herhaling" || !selection.ideaId) return "#/oefen";
+  return `#/oefen?idee=${encodeURIComponent(selection.ideaId)}&van=${selection.from}&tot=${selection.to}`;
+}
+
+function notePracticeResult(item, kind) {
+  if (!practiceSession || !item) return;
+  practiceSession.results[practiceKey(item.idea.id, item.index)] = kind;
+}
+
+function resetPracticeTimer() {
+  if (practiceTimerId !== null) {
+    window.clearInterval(practiceTimerId);
+    practiceTimerId = null;
+  }
+}
+
+function startPracticeTimer() {
+  resetPracticeTimer();
+  practiceTimerId = window.setInterval(() => {
+    if (!practiceSession || practiceSession.finished || !document.querySelector("[data-practice]")) {
+      resetPracticeTimer();
+      return;
+    }
+    const remaining = Math.max(0, practiceSession.endsAt - Date.now());
+    const seconds = Math.ceil(remaining / 1000);
+    const timerEl = document.querySelector("#practice-timer");
+    if (timerEl) {
+      timerEl.textContent = `${String(Math.floor(seconds / 60)).padStart(2, "0")}:${String(seconds % 60).padStart(2, "0")}`;
+      timerEl.closest(".practice-timer")?.classList.toggle("is-low", seconds <= 30);
+    }
+    if (remaining <= 0) finishPracticeSession();
+  }, 1000);
+}
+
+function finishPracticeSession({ extend = false } = {}) {
+  if (!practiceSession || practiceSession.finished && !extend) return;
+  if (extend) {
+    practiceSession.finished = false;
+    practiceSession.endsAt = Date.now() + PRACTICE_SESSION_MS;
+    renderPracticeScreen();
+    startPracticeTimer();
+    return;
+  }
+  practiceSession.finished = true;
+  resetPracticeTimer();
+  renderPracticeSummary();
+}
+
+function renderPracticeSummary() {
+  const session = practiceSession;
+  if (!session) return;
+  const values = Object.values(session.results || {});
+  const good = values.filter((value) => value === "good").length;
+  const hard = values.filter((value) => value === "hard").length;
+  const minutes = Math.max(1, Math.round((Date.now() - session.startedAt) / 60000));
+
+  app.innerHTML = `<div class="practice-page" data-practice-summary>
+    <a class="back-link" href="#/voortgang">← ${t("Terug naar voortgang")}</a>
+    <section class="panel practice-summary">
+      <p class="eyebrow">${t("EasyCodey · sessie klaar")}</p>
+      <h1>${t("Mooi gewerkt!")}</h1>
+      <p>${t("Je hebt weer een paar stappen geoefend. Elke korte sessie helpt.")}</p>
+      <div class="practice-summary-stats">
+        <div><strong>${session.seenPositions.length}</strong><span>${t("stappen bekeken")}</span></div>
+        <div><strong>${good}</strong><span>${t("goed afgerond")}</span></div>
+        <div><strong>${hard}</strong><span>${t("nog lastig")}</span></div>
+        <div><strong>${minutes}</strong><span>${t("minuten gewerkt")}</span></div>
+      </div>
+      <div class="hero-actions practice-summary-actions">
+        <button class="btn brand" type="button" data-action="practice-extend">⏱ ${t("Nog vijf minuten")}</button>
+        <button class="btn ghost" type="button" data-action="practice-restart">↻ ${t("Opnieuw oefenen")}</button>
+        <a class="btn ghost" href="#/voortgang">${t("Naar je voortgang")}</a>
+        <a class="btn ghost" href="#/oefen?modus=alle">⚠ ${t("Lastige stappen")}</a>
+      </div>
+    </section>
+  </div>`;
+  document.title = `${t("Sessie klaar")} — EasyCodey`;
+}
+
 function renderPractice(params) {
+  resetPracticeTimer();
   const ideaId = String(params.get("idee") || "");
   const showAll = params.get("modus") === "alle";
   let items = [];
   let title = t("Slimme herhaling");
   let lead = t("Oefen precies de stappen die jij lastig vond. Elke goede herhaling schuift de volgende keer verder omhoog.");
+  let selection = { ideaId: "", from: 1, to: 1, mode: "herhaling" };
 
   if (ideaId) {
     const idea = findIdea(ideaId);
@@ -2729,12 +2822,30 @@ function renderPractice(params) {
     ).filter(Boolean);
     title = t("Gericht oefenen");
     lead = `${e(idea.emoji)} ${e(idea.title)} · ${t("stap")} ${from}–${to}`;
+    selection = { ideaId: idea.id, from, to, mode: "project" };
   } else {
     const entries = showAll ? store.getDifficultSteps() : store.getDueDifficultSteps();
     items = entries.map((entry) => practiceItems(entry.ideaId, entry.stepIndex)).filter(Boolean);
+    selection = { ideaId: "", from: 1, to: 1, mode: showAll ? "alle" : "herhaling" };
   }
 
-  practiceSession = { items, position: 0, ideaId, showAll, title, lead };
+  if (ideaId) store.savePracticeSelection(selection);
+  practiceSession = {
+    items,
+    position: 0,
+    ideaId,
+    showAll,
+    title,
+    lead,
+    selection,
+    direction: "code",
+    revealed: false,
+    seenPositions: [],
+    results: {},
+    startedAt: Date.now(),
+    endsAt: Date.now() + PRACTICE_SESSION_MS,
+    finished: false
+  };
   if (!items.length) {
     const hasWaiting = store.getDifficultSteps().length > 0;
     app.innerHTML = `<div class="practice-page">
@@ -2759,6 +2870,7 @@ function renderPractice(params) {
   }
 
   renderPracticeScreen(title, lead);
+  startPracticeTimer();
 }
 
 function renderPracticeScreen(title, lead) {
@@ -2776,6 +2888,24 @@ function renderPracticeScreen(title, lead) {
   const done = store.getProgress(current.idea.id).steps.includes(current.index);
   const difficult = store.isStepDifficult(current.idea.id, current.index);
   const stepTitle = `${t("Stap")} ${current.index + 1}: ${e(current.step.title)}`;
+  if (!session.seenPositions.includes(position)) session.seenPositions.push(position);
+
+  const hasCode = Boolean(String(current.step.code || "").trim());
+  const codeFirst = hasCode && session.direction !== "uitleg";
+  const prompt = !hasCode
+    ? t("Lees de uitleg en probeer de stap zelf.")
+    : codeFirst
+      ? t("Wat doet deze code?")
+      : t("Schrijf de code bij deze uitleg.");
+  const codeMarkup = codeBlock(current.step.code, "python", {
+    ideaId: current.idea.id,
+    stepIndex: current.index
+  });
+  const textMarkup = `<p class="practice-text">${e(current.step.text)}</p>`;
+  const shown = codeFirst ? codeMarkup : textMarkup;
+  const answer = codeFirst ? textMarkup : codeMarkup;
+  const revealLabel = codeFirst ? t("Toon de uitleg") : t("Toon de code");
+
   const list = session.items
     .map((item, index) => {
       const itemDone = store.getProgress(item.idea.id).steps.includes(item.index);
@@ -2802,9 +2932,15 @@ function renderPracticeScreen(title, lead) {
         <h1>${title}</h1>
         <p>${lead}</p>
       </div>
-      <div class="practice-progress" aria-label="${t("Voortgang van deze oefensessie")}">
-        <strong>${position + 1}/${session.items.length}</strong>
-        <span>${t("stappen in deze sessie")}</span>
+      <div class="practice-meta">
+        <div class="practice-timer" aria-label="${t("Tijd over in deze sessie")}">
+          <strong id="practice-timer">${String(Math.floor(Math.max(0, session.endsAt - Date.now()) / 60000)).padStart(2, "0")}:${String(Math.ceil((Math.max(0, session.endsAt - Date.now()) % 60000) / 1000)).padStart(2, "0")}</strong>
+          <span>${t("minuten over")}</span>
+        </div>
+        <div class="practice-progress" aria-label="${t("Voortgang van deze oefensessie")}">
+          <strong>${position + 1}/${session.items.length}</strong>
+          <span>${t("stappen in deze sessie")}</span>
+        </div>
       </div>
     </header>
 
@@ -2814,9 +2950,19 @@ function renderPracticeScreen(title, lead) {
           <span class="practice-kicker">${t("Nu aan de beurt")}</span>
           ${difficult ? `<span class="practice-hard-badge">⚠ ${t("Lastige stap")}</span>` : ""}
         </div>
+        <div class="practice-directions" role="group" aria-label="${t("Kies een oefenrichting")}">
+          <button class="practice-direction${codeFirst ? " is-active" : ""}" type="button" data-action="practice-direction" data-direction="code" ${hasCode ? "" : "disabled"}>💻 ${t("Code → uitleg")}</button>
+          <button class="practice-direction${!codeFirst ? " is-active" : ""}" type="button" data-action="practice-direction" data-direction="uitleg" ${hasCode ? "" : "disabled"}>📖 ${t("Uitleg → code")}</button>
+        </div>
         <h2>${stepTitle}</h2>
-        <p class="practice-text">${e(current.step.text)}</p>
-        ${current.step.code ? codeBlock(current.step.code, "python", { ideaId: current.idea.id, stepIndex: current.index }) : ""}
+        <p class="practice-prompt">${prompt}</p>
+        ${shown}
+        ${hasCode ? "" : `<p class="practice-note">${t("Deze stap heeft geen apart codevoorbeeld.")}</p>`}
+        ${
+          session.revealed || !hasCode
+            ? `<div class="practice-answer">${t("Antwoord")}${answer}</div>`
+            : `<button class="btn ghost practice-reveal" type="button" data-action="practice-reveal">👀 ${revealLabel}</button>`
+        }
         <div class="practice-actions">
           <a class="btn ghost" href="#/idee/${encodeURIComponent(current.idea.id)}?play=1">👀 ${t("Bekijk de demo")}</a>
           <button class="btn ghost" type="button" data-action="practice-hard">😕 ${t("Dit was lastig")}</button>
@@ -2829,7 +2975,7 @@ function renderPracticeScreen(title, lead) {
         <div class="practice-nav">
           <button class="btn ghost tiny" type="button" data-action="practice-prev" ${position === 0 ? "disabled" : ""}>← ${t("Vorige")}</button>
           <button class="btn ghost tiny" type="button" data-action="practice-next" ${position === session.items.length - 1 ? "disabled" : ""}>${t("Volgende")} →</button>
-          <button class="link-btn" type="button" data-action="practice-stop">${t("Stop met oefenen")}</button>
+          <button class="link-btn" type="button" data-action="practice-finish">✓ ${t("Sessie afsluiten")}</button>
         </div>
         <p class="practice-tip">${t("Tip")}: ${t("Voer de code uit. Gaat iets mis? Dan zet EasyCoach deze stap meteen bij je lastige stappen.")}</p>
       </section>
@@ -2850,6 +2996,7 @@ function renderPracticeScreen(title, lead) {
 function advancePractice() {
   if (!practiceSession?.items.length) return;
   practiceSession.position = Math.min(practiceSession.position + 1, practiceSession.items.length - 1);
+  practiceSession.revealed = false;
   renderPracticeScreen();
 }
 
@@ -2913,6 +3060,24 @@ function renderProgressOverview() {
       </div>`
     )
     .join("");
+
+  const lastPractice = store.getPracticeSelection();
+  const resumePractice = lastPractice
+    ? (() => {
+        const idea = lastPractice.ideaId ? findIdea(lastPractice.ideaId) : null;
+        const label =
+          lastPractice.mode === "alle"
+            ? t("Alle lastige stappen")
+            : lastPractice.mode === "herhaling"
+              ? t("Slimme herhaling")
+              : `${idea?.title || lastPractice.ideaId} · ${t("stap")} ${lastPractice.from}–${lastPractice.to}`;
+        return `<a class="practice-resume" href="${practiceHref(lastPractice)}">
+          <span class="practice-resume-icon" aria-hidden="true">⏱</span>
+          <span class="practice-resume-copy"><strong>${t("Verder waar je bleef")}</strong><small>${e(label)}</small></span>
+          <span aria-hidden="true">→</span>
+        </a>`;
+      })()
+    : "";
 
   const difficult = store.getDifficultSteps();
   const dueCount = difficult.filter((entry) => entry.dueAt <= Date.now()).length;
@@ -3007,6 +3172,8 @@ function renderProgressOverview() {
         <p>${stats.stepsDone} van ${stats.stepsTotal} stappen</p>
       </div>
     </div>
+
+    ${resumePractice}
 
     <div class="overview-stats">
       <div class="stat"><strong>${stats.completed}</strong><span>projecten afgerond</span></div>
@@ -4121,7 +4288,17 @@ async function runPlayground() {
     pendingRunContext = null;
     playgroundOutput.setAttribute("aria-busy", "false");
     playgroundRun.disabled = false;
-    if (document.querySelector("[data-practice]")) renderPracticeScreen();
+    if (document.querySelector("[data-practice]") && practiceSession && !practiceSession.finished) {
+      if (runContext) {
+        const item = practiceSession.items.find(
+          (candidate) => candidate.idea.id === runContext.ideaId && candidate.index === runContext.stepIndex
+        );
+        if (item) {
+          notePracticeResult(item, playgroundOutput.classList.contains("error") ? "hard" : "good");
+        }
+      }
+      renderPracticeScreen();
+    }
   }
 }
 
@@ -5074,20 +5251,51 @@ document.addEventListener("click", (event) => {
     }
     if (action === "practice-jump") {
       practiceSession.position = Number(actionEl.dataset.position) || 0;
+      practiceSession.revealed = false;
       renderPracticeScreen();
     }
     if (action === "practice-prev") {
       if (practiceSession && practiceSession.position > 0) {
         practiceSession.position -= 1;
+        practiceSession.revealed = false;
         renderPracticeScreen();
       }
     }
     if (action === "practice-next") advancePractice();
     if (action === "practice-stop") navigate("#/voortgang");
+    if (action === "practice-finish") finishPracticeSession();
+    if (action === "practice-extend") finishPracticeSession({ extend: true });
+    if (action === "practice-restart") {
+      if (practiceSession) {
+        practiceSession.position = 0;
+        practiceSession.revealed = false;
+        practiceSession.seenPositions = [];
+        practiceSession.results = {};
+        practiceSession.startedAt = Date.now();
+        practiceSession.endsAt = Date.now() + PRACTICE_SESSION_MS;
+        practiceSession.finished = false;
+        renderPracticeScreen();
+        startPracticeTimer();
+      }
+    }
+    if (action === "practice-reveal") {
+      if (practiceSession) {
+        practiceSession.revealed = true;
+        renderPracticeScreen();
+      }
+    }
+    if (action === "practice-direction") {
+      if (practiceSession) {
+        practiceSession.direction = actionEl.dataset.direction === "uitleg" ? "uitleg" : "code";
+        practiceSession.revealed = false;
+        renderPracticeScreen();
+      }
+    }
     if (action === "practice-hard") {
       const item = practiceSession?.items[practiceSession.position];
       if (item) {
         store.markStepDifficult(item.idea.id, item.index);
+        notePracticeResult(item, "hard");
         toast(t("Deze stap staat nu bij je lastige stappen."));
         renderPracticeScreen();
       }
@@ -5098,6 +5306,7 @@ document.addEventListener("click", (event) => {
         const wasDifficult = store.isStepDifficult(item.idea.id, item.index);
         store.toggleStep(item.idea.id, item.index);
         const result = wasDifficult ? store.markStepSuccess(item.idea.id, item.index) : null;
+        notePracticeResult(item, "good");
         if (result?.mastered) toast(t("Lastige stap overwonnen! Hij verdwijnt uit je lijst."));
         advancePractice();
       }

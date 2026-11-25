@@ -57,7 +57,8 @@ const DEFAULT_STATE = {
   /* Slimme herhaling: stappen die eerst lastig waren, komen later terug.
      Alles blijft lokaal op dit profiel en dit toestel. */
   practice: {
-    difficult: {}
+    difficult: {},
+    last: null
   }
 };
 
@@ -185,7 +186,23 @@ function normalizePractice(value) {
     };
   }
 
-  return { difficult };
+  const rawLast = value?.last && typeof value.last === "object" ? value.last : null;
+  const last = rawLast
+    ? (() => {
+        const ideaId = typeof rawLast.ideaId === "string" ? rawLast.ideaId : "";
+        const from = Math.max(1, Number(rawLast.from) || 1);
+        const to = Math.max(from, Number(rawLast.to) || from);
+        return {
+          ideaId,
+          from,
+          to,
+          mode: ["project", "alle", "herhaling"].includes(rawLast.mode) ? rawLast.mode : "project",
+          updatedAt: Math.max(0, Number(rawLast.updatedAt) || 0)
+        };
+      })()
+    : null;
+
+  return { difficult, last };
 }
 
 function normalizeState(parsed) {
@@ -1008,6 +1025,26 @@ export function clearDifficultStep(ideaId, stepIndex) {
 
 export function clearAllDifficultSteps() {
   state.practice.difficult = {};
+  persist();
+}
+
+/* Onthoud het laatste oefenbereik, zoals VERBUM het laatste caput onthoudt. */
+export function savePracticeSelection(selection) {
+  const ideaId = String(selection?.ideaId || "");
+  const from = Math.max(1, Number(selection?.from) || 1);
+  const to = Math.max(from, Number(selection?.to) || from);
+  const mode = ["project", "alle", "herhaling"].includes(selection?.mode) ? selection.mode : "project";
+  state.practice.last = { ideaId, from, to, mode, updatedAt: Date.now() };
+  persist();
+  return { ...state.practice.last };
+}
+
+export function getPracticeSelection() {
+  return state.practice.last ? { ...state.practice.last } : null;
+}
+
+export function clearPracticeSelection() {
+  state.practice.last = null;
   persist();
 }
 
