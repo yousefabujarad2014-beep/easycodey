@@ -17,6 +17,7 @@ import * as counter from "./js/counter.js";
 import {
   escapeHtml as e,
   renderMarkdown,
+  cleanCoachReply,
   fetchConfig,
   isAIConfigured,
   aiMode,
@@ -3550,7 +3551,7 @@ async function sendAIMessage(text, { skipUser = false } = {}) {
 
   if (!configured) {
     await new Promise((resolve) => window.setTimeout(resolve, 250));
-    const reply = offlineReply({ text: message, context: contextPayload });
+    const reply = cleanCoachReply(offlineReply({ text: message, context: contextPayload }));
     body.innerHTML = renderMarkdown(reply);
     aiMessages.push({ role: "assistant", content: reply });
     persistChatHistory();
@@ -3570,11 +3571,12 @@ async function sendAIMessage(text, { skipUser = false } = {}) {
       serverConfig,
       onDelta: (delta) => {
         full += delta;
-        body.innerHTML = renderMarkdown(full);
+        body.innerHTML = renderMarkdown(cleanCoachReply(full));
         scrollAIMessages();
       }
     });
 
+    full = cleanCoachReply(full);
     if (!full.trim()) throw new Error("Leeg antwoord van de AI.");
     aiMessages.push({ role: "assistant", content: full });
     persistChatHistory();
@@ -3589,7 +3591,7 @@ async function sendAIMessage(text, { skipUser = false } = {}) {
       error.status === 429
         ? "**Het is even druk bij de AI.** Ik help je tijdelijk met de offline coach.\n\n"
         : "**De AI is even niet bereikbaar.** Ik help je met de offline coach.\n\n";
-    const reply = note + fallback;
+    const reply = cleanCoachReply(note + fallback);
     body.innerHTML =
       renderMarkdown(reply) +
       `<button class="chat-retry" type="button" data-action="retry-ai" data-prompt="${e(message)}">↻ Opnieuw proberen met AI</button>`;

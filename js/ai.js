@@ -10,6 +10,24 @@ export function escapeHtml(value) {
   }[char]));
 }
 
+/* Het gratis model vergeet soms de sluitregels van de prompt. Ruim die
+   standaardzinnetjes en terminal-blokken op voordat we het antwoord tonen. */
+export function cleanCoachReply(value) {
+  let text = String(value ?? "").replace(/\r\n?/g, "\n").trim();
+
+  text = text.replace(
+    /```(?:bash|sh|shell|console|cmd|powershell)\s*\n([\s\S]*?)```/gi,
+    (_, command) => `\`${String(command).trim().replace(/\s*\n\s*/g, " ")}\``
+  );
+
+  text = text.replace(
+    /^[ \t>]*(?:[-*]\s*)?(?:laat\s+me\s+weten|laat\s+gerust\s+weten|als\s+je\s+nog\s+vragen\s+hebt|geef\s+gerust\s+een\s+seintje|hoop\s+dat\s+dit\s+helpt)[^\n]*$/gim,
+    ""
+  );
+
+  return text.replace(/\n{3,}/g, "\n\n").trim();
+}
+
 function inlineMarkdown(value) {
   return escapeHtml(value)
     .replace(/`([^`]+)`/g, '<code class="md-code">$1</code>')

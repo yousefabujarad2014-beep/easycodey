@@ -1247,6 +1247,19 @@ button { cursor: pointer; }
 
 .ai-title strong { display: block; font-size: 0.96rem; line-height: 1.2; letter-spacing: -0.01em; }
 
+.ai-version {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--brand) 16%, transparent);
+  color: var(--brand);
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  vertical-align: 1px;
+}
+
 .ai-status {
   display: inline-flex;
   align-items: center;
