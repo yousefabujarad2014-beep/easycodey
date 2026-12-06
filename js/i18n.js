@@ -2,6 +2,8 @@
    De sleutels zijn de bestaande Nederlandse teksten. Zo blijft de app ook
    zonder vertaling werken: onbekende teksten blijven gewoon Nederlands. */
 
+import { UI_PAIRS } from "../data/ui-i18n.js";
+
 const STORE_KEY = "easycodey.locale.v1";
 export const LOCALES = ["nl", "en", "fr"];
 export const LOCALE_NAMES = {
@@ -82,6 +84,9 @@ const PAIRS = {
   "Gemiddeld": ["Intermediate", "Intermédiaire"],
   "Gevorderd": ["Advanced", "Avancé"],
   "Aanbevolen": ["Recommended", "Recommandé"],
+  "Kortste duur": ["Shortest duration", "Durée la plus courte"],
+  "Moeilijkheid": ["Difficulty", "Difficulté"],
+  "2 uur": ["2 hours", "2 heures"],
   "Nieuwste": ["Newest", "Plus récents"],
   "Naam (A-Z)": ["Name (A-Z)", "Nom (A-Z)"],
   "Kort": ["Short", "Court"],
@@ -615,6 +620,9 @@ const PAIRS = {
   "Deze sessie": ["This session", "Cette séance"],
   "Stap": ["Step", "Étape"],
   "stap": ["step", "étape"],
+  "stappen": ["steps", "étapes"],
+  "Stappen": ["Steps", "Étapes"],
+  "geen code bij deze stap": ["no code for this step", "pas de code pour cette étape"],
   "Nog geen lastige stappen om te exporteren.": ["No difficult steps to export yet.", "Aucune étape difficile à exporter."],
   "later": ["later", "plus tard"],
   "lastig": ["hard", "difficile"],
@@ -679,19 +687,47 @@ const PAIRS = {
   "Opnieuw oefenen": ["Practise again", "Pratiquer à nouveau"],
   "Sessie klaar": ["Session complete", "Séance terminée"],
   "Verder waar je bleef": ["Continue where you left off", "Reprendre là où tu t'es arrêté"],
-  "Alle lastige stappen": ["All difficult steps", "Toutes les étapes difficiles"]
+  "Alle lastige stappen": ["All difficult steps", "Toutes les étapes difficiles"],
+
+  /* --- losse zinnen met vaste getallen of voorbeelden --- */
+  "Ik denk aan een getal tussen 1 en 100.": ["I'm thinking of a number between 1 and 100.", "Je pense à un nombre entre 1 et 100."],
+  "Tip: begin in het midden (50) en halveer steeds.": ["Tip: start in the middle (50) and keep halving.", "Astuce : commencez au milieu (50) et divisez par deux à chaque fois."],
+  "in je browser. De eerste keer wordt ongeveer 10 MB geladen.": ["in your browser. The first time, about 10 MB is loaded.", "dans votre navigateur. La première fois, environ 10 Mo sont chargés."],
+  ". De eerste keer wordt Python in je browser geladen\n        (ongeveer 10 MB). Je code wordt niet naar een server gestuurd.": [". The first time, Python is loaded in your browser (about 10 MB). Your code is not sent to a server.", ". La première fois, Python est chargé dans votre navigateur (environ 10 Mo). Votre code n'est pas envoyé à un serveur."],
+  "Bouw het echt.": ["Build it for real.", "Construisez-le pour de vrai."],
+  "# Jij kiest, wij leggen uit.": ["# You choose, we explain.", "# Vous choisissez, nous expliquons."]
 };
+
+const ALL_PAIRS = { ...UI_PAIRS, ...PAIRS };
 
 const DICT = {
   nl: {},
-  en: Object.fromEntries(Object.entries(PAIRS).map(([key, values]) => [key, values[0]])),
-  fr: Object.fromEntries(Object.entries(PAIRS).map(([key, values]) => [key, values[1]]))
+  en: Object.fromEntries(Object.entries(ALL_PAIRS).map(([key, values]) => [key, values[0]])),
+  fr: Object.fromEntries(Object.entries(ALL_PAIRS).map(([key, values]) => [key, values[1]]))
 };
 
 /* Patronen voor teksten met variabelen erin. */
 const PATTERNS = [
+  { re: /^(\d+) van (\d+) stappen klaar\. Ga gewoon verder\.$/, en: "$1 of $2 steps done. Just keep going.", fr: "$1 étapes sur $2 terminées. Continuez comme ça." },
   { re: /^(\d+) van (\d+) stappen klaar\.$/, en: "$1 of $2 steps done.", fr: "$1 étapes sur $2 terminées." },
   { re: /^(\d+) van (\d+) stappen$/, en: "$1 of $2 steps", fr: "$1 sur $2 étapes" },
+  { re: /^(\d+) van (\d+) projecten afgerond\.$/, en: "$1 of $2 projects completed.", fr: "$1 projets sur $2 terminés." },
+  { re: /^(\d+) van (\d+) klaar · nog (\d+)$/, en: "$1 of $2 done · $3 to go", fr: "$1 sur $2 terminés · encore $3" },
+  { re: /^·?\s*(\d+)\/(\d+) stappen$/, en: "· $1/$2 steps", fr: "· $1/$2 étapes" },
+  { re: /^Stap (\d+)$/, en: "Step $1", fr: "Étape $1" },
+  { re: /^Nog (\d+) projecten in Beginner tot dit diploma\.$/, en: "$1 more projects in Beginner until this diploma.", fr: "Encore $1 projets en Débutant avant ce diplôme." },
+  { re: /^Nog (\d+) projecten in Gemiddeld tot dit diploma\.$/, en: "$1 more projects in Intermediate until this diploma.", fr: "Encore $1 projets en Intermédiaire avant ce diplôme." },
+  { re: /^Nog (\d+) projecten in Gevorderd tot dit diploma\.$/, en: "$1 more projects in Advanced until this diploma.", fr: "Encore $1 projets en Avancé avant ce diplôme." },
+  { re: /^Nog (\d+) projecten tot je grote diploma\.$/, en: "$1 more projects until your big diploma.", fr: "Encore $1 projets avant votre grand diplôme." },
+  { re: /^Meer laden \((\d+) van (\d+)\)$/, en: "Load more ($1 of $2)", fr: "Charger plus ($1 sur $2)" },
+  { re: /^Verder waar je was · (.+)$/, en: "Continue where you were · $1", fr: "Reprendre où vous étiez · $1" },
+  { re: /^⏱ (\d+) uur$/, en: "⏱ $1 hours", fr: "⏱ $1 heures" },
+  { re: /^(\d+) uur$/, en: "$1 hours", fr: "$1 heures" },
+  { re: /^(\d+) spaties$/, en: "$1 spaces", fr: "$1 espaces" },
+  { re: /^(\d+) projecten helemaal afronden\.$/, en: "Complete $1 projects.", fr: "Terminez $1 projets." },
+  { re: /^(\d+) projecten in hetzelfde niveau afronden\.$/, en: "Complete $1 projects at the same level.", fr: "Terminez $1 projets du même niveau." },
+  { re: /^Rond (\d+) projecten in hetzelfde niveau af\.$/, en: "Complete $1 projects at the same level.", fr: "Réalisez $1 projets du même niveau." },
+  { re: /^(\d+) Python-projecten met uitleg, code en een stappenplan\.\s+Bewaar je voortgang, programmeer zelf in de browser en vraag de AI-coach om hulp\.$/, en: "$1 Python projects with explanations, code and a step-by-step plan. Save your progress, code yourself in the browser and ask the AI coach for help.", fr: "$1 projets Python avec des explications, du code et un plan étape par étape. Enregistrez votre progression, codez vous-même dans le navigateur et demandez de l'aide au coach IA." },
   { re: /^(\d+) stappen$/, en: "$1 steps", fr: "$1 étapes" },
   { re: /^(\d+) projecten$/, en: "$1 projects", fr: "$1 projets" },
   { re: /^(\d+) keer$/, en: "$1 times", fr: "$1 fois" },

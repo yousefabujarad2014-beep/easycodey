@@ -39,6 +39,7 @@ import {
   LOCALES,
   LOCALE_NAMES
 } from "./js/i18n.js";
+import { loadContentTranslations, ct, ctSkill, ctCode } from "./js/content-i18n.js";
 
 /* De preview-module is groot. We laden hem pas wanneer iemand een project opent,
    zodat een trage of mislukte download nooit de hele site kan blokkeren. */
@@ -86,7 +87,7 @@ function showCodeFallback(root) {
 }
 
 const LIVE_URL = "https://yousefabujarad2014-beep.github.io/easycodey/";
-const APP_VERSION = "v21";
+const APP_VERSION = "v23";
 const VOICE_KEY = "easycodey.ai.voice.v1";
 const OWNER_CODE_HASH = "j0qwup";
 const OWNER_SESSION_KEY = "easycodey.owner.unlocked.v1";
@@ -206,22 +207,22 @@ function codeBlock(code, language = "python", meta = {}) {
         <button class="code-copy" type="button" data-action="copy-code">Kopieer</button>
       </div>
     </div>
-    <pre><code>${e(code)}</code></pre>
+    <pre><code>${e(ctCode(code))}</code></pre>
   </div>`;
 }
 
 function combinedIdeaCode(idea) {
   if (!idea) return "";
   const header = [
-    `# ${idea.title} — EasyCodey`,
-    `# ${idea.summary}`,
-    `# ${idea.steps.length} stappen · ${idea.level} · ${idea.time}`,
+    `# ${ct(idea.title)} — EasyCodey`,
+    `# ${ct(idea.summary)}`,
+    `# ${idea.steps.length} ${t("stappen")} · ${ct(idea.level)} · ${ct(idea.time)}`,
     ""
   ].join("\n");
 
   const steps = idea.steps.map((step, index) => {
-    const title = `# --- Stap ${index + 1}: ${step.title} ---`;
-    return `${title}\n${(step.code || "# (geen code bij deze stap)").trim()}`;
+    const title = `# --- ${t("Stap")} ${index + 1}: ${ct(step.title)} ---`;
+    return `${title}\n${ctCode(step.code || `# (${t("geen code bij deze stap")})`).trim()}`;
   });
 
   return `${header}\n${steps.join("\n\n")}\n`;
@@ -1766,7 +1767,7 @@ function renderStartCard(stats) {
     <div class="continue-copy">
       <p class="continue-kicker">Nieuw hier?</p>
       <h2>Begin met één klein project.</h2>
-      <p>${e(idea.title)}: ${idea.steps.length} korte stappen. Ik leg elke stap uit.</p>
+      <p>${e(ct(idea.title))}: ${idea.steps.length} korte stappen. Ik leg elke stap uit.</p>
     </div>
     <div class="start-actions">
       <a class="btn brand" href="#/idee/${encodeURIComponent(idea.id)}">▶ Begin nu</a>
@@ -1789,7 +1790,7 @@ function renderContinueCard() {
     <span class="continue-emoji" aria-hidden="true">${e(idea.emoji)}</span>
     <div class="continue-copy">
       <p class="continue-kicker">Verder waar je was${when ? ` · ${e(when)}` : ""}</p>
-      <h2>${e(idea.title)}</h2>
+      <h2>${e(ct(idea.title))}</h2>
       <p>${
         progress.isDone
           ? "Je hebt dit project al afgerond. Bekijk het nog eens of kies iets nieuws."
@@ -1812,29 +1813,29 @@ function renderHome(params) {
   for (const idea of ideas) counts.set(idea.category, (counts.get(idea.category) || 0) + 1);
 
   const categoryChips = [
-    `<button class="chip" type="button" data-category="Alle">Alles <span class="count">${ideas.length}</span></button>`,
+    `<button class="chip" type="button" data-category="Alle">${t("Alles")} <span class="count">${ideas.length}</span></button>`,
     ...CATEGORIES.map(
       (category) =>
         `<button class="chip" type="button" data-category="${e(category)}">${CATEGORY_META[category].emoji} ${e(
-          category
+          ct(category)
         )} <span class="count">${counts.get(category) || 0}</span></button>`
     )
   ].join("");
 
   const levelChips = [
-    `<button class="chip" type="button" data-level="Alle">Alles</button>`,
-    ...LEVELS.map((level) => `<button class="chip" type="button" data-level="${e(level)}">${e(level)}</button>`)
+    `<button class="chip" type="button" data-level="Alle">${t("Alles")}</button>`,
+    ...LEVELS.map((level) => `<button class="chip" type="button" data-level="${e(level)}">${e(ct(level))}</button>`)
   ].join("");
 
   const durationOptions = DURATION_FILTERS.map(
-    (item) => `<option value="${item.id}">${item.label}</option>`
+    (item) => `<option value="${item.id}">${e(ct(item.label))}</option>`
   ).join("");
 
   const skillChecks = skills
     .map(
       (skill) => `<label class="filter-check">
         <input type="checkbox" data-skill="${e(skill.name)}" />
-        <span>${e(skill.name)}</span>
+        <span>${e(ctSkill(skill.name))}</span>
         <em>${skill.count}</em>
       </label>`
     )
@@ -1871,7 +1872,7 @@ function renderHome(params) {
 <span class="kw">def</span> <span class="fn">kies_project</span>():
     <span class="kw">return</span> <span class="st">"raad-het-getal"</span>
 
-<span class="cm"># Jij kiest, wij leggen uit.</span>
+<span class="cm">${e(t("# Jij kiest, wij leggen uit."))}</span>
 <span class="fn">print</span>(kies_project())</pre>
           <span class="hero-aside-tag">✦ AI-coach inbegrepen</span>
         </div>
@@ -2078,9 +2079,13 @@ function closestSearchWord(word, tokens, max) {
 }
 
 function searchTokensOf(idea) {
-  const title = normalizeSearch(idea.title);
-  const summary = normalizeSearch(`${idea.summary || ""} ${idea.description || ""}`);
-  const skills = normalizeSearch((idea.learn || []).join(" "));
+  const translatedTitle = ct(idea.title);
+  const translatedSummary = `${ct(idea.summary || "")} ${ct(idea.description || "")}`;
+  const translatedSkills = (idea.learn || []).map((skill) => ctSkill(skill)).join(" ");
+  const translatedSteps = (idea.steps || []).map((step) => `${ct(step.title)} ${ct(step.text)}`).join(" ");
+  const title = normalizeSearch(`${idea.title} ${translatedTitle}`);
+  const summary = normalizeSearch(`${idea.summary || ""} ${idea.description || ""} ${translatedSummary}`);
+  const skills = normalizeSearch(`${(idea.learn || []).join(" ")} ${translatedSkills}`);
   return {
     title,
     titleWords: [...new Set(title.split(" "))],
@@ -2088,8 +2093,12 @@ function searchTokensOf(idea) {
     summaryWords: [...new Set(summary.split(" "))],
     skills,
     skillWords: [...new Set(skills.split(" "))],
-    meta: normalizeSearch(`${idea.category || ""} ${idea.level || ""}`),
-    full: normalizeSearch(haystackOf(idea))
+    meta: normalizeSearch(
+      `${idea.category || ""} ${idea.level || ""} ${ct(idea.category || "")} ${ct(idea.level || "")}`
+    ),
+    full: normalizeSearch(
+      `${haystackOf(idea)} ${translatedTitle} ${translatedSummary} ${translatedSkills} ${translatedSteps}`
+    )
   };
 }
 
@@ -2145,7 +2154,9 @@ function searchIdeas(list, query) {
     }
   }
 
-  scored.sort((a, b) => b.score - a.score || a.idea.title.localeCompare(b.idea.title, "nl"));
+  scored.sort(
+    (a, b) => b.score - a.score || ct(a.idea.title).localeCompare(ct(b.idea.title), getLocale())
+  );
   const seen = new Set();
   const corrections = fuzzy.filter((item) => {
     const key = `${item.word}>${item.guess}`;
@@ -2168,7 +2179,7 @@ function suggestSearches(query, ideas) {
   const words = effectiveSearchWords(query);
   const candidates = [];
   for (const idea of ideas) {
-    const title = normalizeSearch(idea.title);
+    const title = normalizeSearch(`${idea.title} ${ct(idea.title)}`);
     const titleWords = [...new Set(title.split(" "))];
     let score = 0;
     for (const word of words) {
@@ -2183,13 +2194,13 @@ function suggestSearches(query, ideas) {
       const distance = searchDistance(query, title);
       if (distance <= Math.max(1, Math.floor(query.length / 3))) score += 4;
     }
-    if (score > 0) candidates.push({ title: idea.title, score });
+    if (score > 0) candidates.push({ title: ct(idea.title), score });
   }
 
   // Vaardigheden zijn vaak korter en daardoor makkelijker te raden.
   for (const idea of ideas) {
     for (const skill of idea.learn || []) {
-      const term = normalizeSearch(skill);
+      const term = normalizeSearch(`${skill} ${ctSkill(skill)}`);
       if (!term) continue;
       const termWords = [...new Set(term.split(" "))];
       let score = 0;
@@ -2200,7 +2211,7 @@ function suggestSearches(query, ideas) {
           if (closestSearchWord(word, { titleWords: termWords }, max)) score += 3;
         }
       }
-      if (score > 0) candidates.push({ title: skill, score });
+      if (score > 0) candidates.push({ title: ct(skill), score });
     }
   }
 
@@ -2379,24 +2390,24 @@ function renderCard(idea) {
     idea.id
   )}" style="--card-accent:${accent}">
     <div class="card-cover">
-      <img src="${e(coverFor(idea))}" alt="Omslagillustratie voor ${e(idea.category)}" loading="lazy" width="800" height="450" />
+      <img src="${e(coverFor(idea))}" alt="Omslagillustratie voor ${e(ct(idea.category))}" loading="lazy" width="800" height="450" />
       <span class="card-cover-emoji" aria-hidden="true">${e(idea.emoji)}</span>
-      <span class="card-cover-cat">${e(idea.category)}</span>
+      <span class="card-cover-cat">${e(ct(idea.category))}</span>
       <div class="card-badges">
         ${idea.custom ? '<span class="custom-flag">Eigen</span>' : ""}
-        <span class="badge-level" data-level="${e(idea.level)}">${e(idea.level)}</span>
+        <span class="badge-level" data-level="${e(idea.level)}">${e(ct(idea.level))}</span>
       </div>
     </div>
     <div class="card-body">
-      <h3>${e(idea.title)}</h3>
-      <p>${e(idea.summary)}</p>
+      <h3>${e(ct(idea.title))}</h3>
+      <p>${e(ct(idea.summary))}</p>
       <div class="tag-row">${(idea.learn || [])
         .slice(0, 4)
-        .map((tag) => `<span class="tag">${e(tag)}</span>`)
+        .map((tag) => `<span class="tag">${e(ctSkill(tag))}</span>`)
         .join("")}</div>
       <div class="card-foot">
         <div class="card-meta">
-          <span>⏱ ${e(idea.time)}</span><span class="sep">·</span><span>${idea.steps.length} stappen</span>
+          <span>⏱ ${e(ct(idea.time))}</span><span class="sep">·</span><span>${idea.steps.length} ${t("stappen")}</span>
         </div>
         <div class="card-progress">
           <span class="mini-bar" aria-hidden="true"><i style="width:${progress.pct}%"></i></span>
@@ -2424,7 +2435,7 @@ function renderDetail(id) {
   // Onthoud dit project, zodat de homepagina "Verder waar je was" kan tonen.
   store.setLastProject(idea.id);
   const doneSet = new Set(store.getProgress(idea.id).steps);
-  document.title = `${idea.title} — EasyCodey`;
+  document.title = `${ct(idea.title)} — EasyCodey`;
   const backHref = idea.custom ? "#/mijn-ideeen" : "#/";
   const backLabel = idea.custom ? "Mijn ideeën" : "Alle projecten";
 
@@ -2440,11 +2451,11 @@ function renderDetail(id) {
       }">✓</button>
           <div class="step-title-wrap">
             <span class="step-num">Stap ${index + 1}</span>
-            <h3 class="step-title">${e(step.title)}</h3>
+            <h3 class="step-title">${e(ct(step.title))}</h3>
           </div>
         </div>
         <div class="step-body">
-          <p>${e(step.text)}</p>
+          <p>${e(ct(step.text))}</p>
           ${step.code ? codeBlock(step.code, "python", { ideaId: idea.id, stepIndex: index }) : ""}
           <div class="step-actions">
             <button class="ask-ai" type="button" data-action="ask-step" data-idea-id="${e(
@@ -2470,22 +2481,22 @@ function renderDetail(id) {
 
     <header class="detail-hero">
       <div class="detail-cover">
-        <img src="${e(coverFor(idea))}" alt="Omslagillustratie voor ${e(idea.title)}" width="800" height="450" />
+        <img src="${e(coverFor(idea))}" alt="Omslagillustratie voor ${e(ct(idea.title))}" width="800" height="450" />
         <span class="detail-cover-emoji" aria-hidden="true">${e(idea.emoji)}</span>
-        <span class="detail-cover-cat">${CATEGORY_META[idea.category]?.emoji || "🧰"} ${e(idea.category)}</span>
+        <span class="detail-cover-cat">${CATEGORY_META[idea.category]?.emoji || "🧰"} ${e(ct(idea.category))}</span>
       </div>
       <div class="detail-hero-body">
         <div class="detail-title-row">
-          <h1>${e(idea.title)}</h1>
+          <h1>${e(ct(idea.title))}</h1>
         </div>
         <div class="detail-meta">
-          <span class="meta-pill">${CATEGORY_META[idea.category]?.emoji || "🧰"} ${e(idea.category)}</span>
-          <span class="meta-pill">🎚 ${e(idea.level)}</span>
-          <span class="meta-pill">⏱ ${e(idea.time)}</span>
+          <span class="meta-pill">${CATEGORY_META[idea.category]?.emoji || "🧰"} ${e(ct(idea.category))}</span>
+          <span class="meta-pill">🎚 ${e(ct(idea.level))}</span>
+          <span class="meta-pill">⏱ ${e(ct(idea.time))}</span>
           <span class="meta-pill">${idea.steps.length} stappen</span>
           ${idea.custom ? '<span class="meta-pill">✦ Eigen project</span>' : ""}
         </div>
-        <p class="detail-summary">${e(idea.summary)}</p>
+        <p class="detail-summary">${e(ct(idea.summary))}</p>
       </div>
     </header>
 
@@ -2522,8 +2533,8 @@ function renderDetail(id) {
         <div class="preview-stage" data-preview-stage>
           <div class="preview-fallback">
             <span class="preview-fallback-emoji" aria-hidden="true">${e(idea.emoji)}</span>
-            <strong>${e(idea.title)}</strong>
-            <p>${e(idea.summary)}</p>
+            <strong>${e(ct(idea.title))}</strong>
+            <p>${e(ct(idea.summary))}</p>
           </div>
         </div>
         <p class="preview-caption"><strong>Dit is een korte demo.</strong> Alle code en uitleg staan bij <em>📖 Bekijk de code</em>. Het echte programma start je met <em>🚀 Gebruik de code</em>.</p>
@@ -2533,13 +2544,13 @@ function renderDetail(id) {
       <div class="detail-main">
         <section class="panel">
           <h2><span class="h2-num">1</span> Waar gaat dit over?</h2>
-          <p>${e(idea.description)}</p>
+          <p>${e(ct(idea.description))}</p>
         </section>
 
         <section class="panel">
           <h2><span class="h2-num">2</span> Wat leer je?</h2>
           <div class="learn-grid">${(idea.learn || [])
-            .map((item) => `<span class="learn-item">${e(item)}</span>`)
+            .map((item) => `<span class="learn-item">${e(ctSkill(item))}</span>`)
             .join("")}</div>
         </section>
 
@@ -2552,7 +2563,7 @@ function renderDetail(id) {
           idea.tips?.length
             ? `<section class="panel">
                 <h2><span class="h2-num">4</span> Tips</h2>
-                <ul class="tips">${idea.tips.map((tip) => `<li>${e(tip)}</li>`).join("")}</ul>
+                <ul class="tips">${idea.tips.map((tip) => `<li>${e(ct(tip))}</li>`).join("")}</ul>
               </section>`
             : ""
         }
@@ -2584,9 +2595,9 @@ function renderDetail(id) {
 
         <div class="side-card">
           <h3>Over dit project</h3>
-          <div class="side-fact"><span>Categorie</span><strong>${e(idea.category)}</strong></div>
-          <div class="side-fact"><span>Niveau</span><strong>${e(idea.level)}</strong></div>
-          <div class="side-fact"><span>Tijdsduur</span><strong>${e(idea.time)}</strong></div>
+          <div class="side-fact"><span>Categorie</span><strong>${e(ct(idea.category))}</strong></div>
+          <div class="side-fact"><span>Niveau</span><strong>${e(ct(idea.level))}</strong></div>
+          <div class="side-fact"><span>Tijdsduur</span><strong>${e(ct(idea.time))}</strong></div>
           <div class="side-fact"><span>Stappen</span><strong>${idea.steps.length}</strong></div>
         </div>
 
@@ -2627,12 +2638,12 @@ function renderRoadmap(params = new URLSearchParams()) {
   const ideas = allIdeas();
   const stats = store.getStats(ideas);
   const categoryChips = [
-    `<button class="chip" type="button" data-road-category="Alle">Alles</button>`,
+    `<button class="chip" type="button" data-road-category="Alle">${t("Alles")}</button>`,
     ...CATEGORIES.map(
       (category) =>
         `<button class="chip" type="button" data-road-category="${e(category)}">${
           CATEGORY_META[category].emoji
-        } ${e(category)}</button>`
+        } ${e(ct(category))}</button>`
     )
   ].join("");
 
@@ -2644,7 +2655,7 @@ function renderRoadmap(params = new URLSearchParams()) {
     return `<section class="level-section" data-level="${e(level)}">
       <div class="level-head">
         <span class="level-dot" aria-hidden="true"></span>
-        <h2>${e(level)}</h2>
+        <h2>${e(ct(level))}</h2>
         <span class="badge-level" data-level="${e(level)}">${levelIdeas.length} projecten</span>
       </div>
       <p>${
@@ -2660,9 +2671,9 @@ function renderRoadmap(params = new URLSearchParams()) {
             const progress = ideaProgress(idea);
             return `<a class="road-item${progress.isDone ? " done" : ""}" href="#/idee/${encodeURIComponent(
               idea.id
-            )}" title="${e(idea.title)}">
+            )}" title="${e(ct(idea.title))}">
               <span class="road-num">${progress.isDone ? "✓" : index + 1}</span>
-              <span class="road-label">${e(idea.title)}</span>
+              <span class="road-label">${e(ct(idea.title))}</span>
             </a>`;
           })
           .join("")}
@@ -2830,7 +2841,7 @@ function renderPractice(params) {
       practiceItems(idea.id, from - 1 + offset)
     ).filter(Boolean);
     title = t("Gericht oefenen");
-    lead = `${e(idea.emoji)} ${e(idea.title)} · ${t("stap")} ${from}–${to}`;
+    lead = `${e(idea.emoji)} ${e(ct(idea.title))} · ${t("stap")} ${from}–${to}`;
     selection = { ideaId: idea.id, from, to, mode: "project" };
   } else {
     const entries = showAll ? store.getDifficultSteps() : store.getDueDifficultSteps();
@@ -2896,7 +2907,7 @@ function renderPracticeScreen(title, lead) {
   const current = session.items[position];
   const done = store.getProgress(current.idea.id).steps.includes(current.index);
   const difficult = store.isStepDifficult(current.idea.id, current.index);
-  const stepTitle = `${t("Stap")} ${current.index + 1}: ${e(current.step.title)}`;
+  const stepTitle = `${t("Stap")} ${current.index + 1}: ${e(ct(current.step.title))}`;
   if (!session.seenPositions.includes(position)) session.seenPositions.push(position);
 
   const hasCode = Boolean(String(current.step.code || "").trim());
@@ -2910,7 +2921,7 @@ function renderPracticeScreen(title, lead) {
     ideaId: current.idea.id,
     stepIndex: current.index
   });
-  const textMarkup = `<p class="practice-text">${e(current.step.text)}</p>`;
+  const textMarkup = `<p class="practice-text">${e(ct(current.step.text))}</p>`;
   const shown = codeFirst ? codeMarkup : textMarkup;
   const answer = codeFirst ? textMarkup : codeMarkup;
   const revealLabel = codeFirst ? t("Toon de uitleg") : t("Toon de code");
@@ -2925,8 +2936,8 @@ function renderPracticeScreen(title, lead) {
       return `<button class="${classes}" type="button" data-action="practice-jump" data-position="${index}">
         <span class="practice-list-num">${index + 1}</span>
         <span class="practice-list-copy">
-          <strong>${e(item.idea.title)}</strong>
-          <span>${t("Stap")} ${item.index + 1}: ${e(item.step.title)}</span>
+          <strong>${e(ct(item.idea.title))}</strong>
+          <span>${t("Stap")} ${item.index + 1}: ${e(ct(item.step.title))}</span>
         </span>
         <span class="practice-list-flags">${itemHard ? "⚠" : ""}${itemDone ? "✓" : ""}</span>
       </button>`;
@@ -3019,7 +3030,7 @@ function exportDifficultSteps() {
     const idea = findIdea(entry.ideaId);
     const step = idea?.steps[entry.stepIndex];
     const when = entry.dueAt > Date.now() ? t("later") : t("nu");
-    return `${idea?.title || entry.ideaId} — ${t("Stap")} ${entry.stepIndex + 1}: ${step?.title || ""} (${entry.misses}× ${t("lastig")} · ${when})`;
+    return `${ct(idea?.title || entry.ideaId)} — ${t("Stap")} ${entry.stepIndex + 1}: ${ct(step?.title || "")} (${entry.misses}× ${t("lastig")} · ${when})`;
   });
   downloadText("easycodey-lastige-stappen.txt", lines.join("\n"));
   toast(t("Lastige stappen gedownload."));
@@ -3063,7 +3074,7 @@ function renderProgressOverview() {
     .slice(0, 12)
     .map(
       (group) => `<div class="bar-row">
-        <span class="bar-label">${e(group.label)}</span>
+        <span class="bar-label">${e(ctSkill(group.label))}</span>
         <span class="bar-track" aria-hidden="true"><i style="width:${group.pct}%"></i></span>
         <span class="bar-value">${group.done}/${group.total}</span>
       </div>`
@@ -3079,7 +3090,7 @@ function renderProgressOverview() {
             ? t("Alle lastige stappen")
             : lastPractice.mode === "herhaling"
               ? t("Slimme herhaling")
-              : `${idea?.title || lastPractice.ideaId} · ${t("stap")} ${lastPractice.from}–${lastPractice.to}`;
+              : `${ct(idea?.title || lastPractice.ideaId)} · ${t("stap")} ${lastPractice.from}–${lastPractice.to}`;
         return `<a class="practice-resume" href="${practiceHref(lastPractice)}">
           <span class="practice-resume-icon" aria-hidden="true">⏱</span>
           <span class="practice-resume-copy"><strong>${t("Verder waar je bleef")}</strong><small>${e(label)}</small></span>
@@ -3103,8 +3114,8 @@ function renderProgressOverview() {
       )}&stap=${entry.stepIndex + 1}">
         <span class="difficult-mark" aria-hidden="true">⚠</span>
         <span class="difficult-copy">
-          <strong>${e(idea?.title || entry.ideaId)}</strong>
-          <span>${t("Stap")} ${entry.stepIndex + 1}: ${e(step?.title || "")}</span>
+          <strong>${e(ct(idea?.title || entry.ideaId))}</strong>
+          <span>${t("Stap")} ${entry.stepIndex + 1}: ${e(ct(step?.title || ""))}</span>
         </span>
         <span class="difficult-meta">${entry.misses}× ${t("lastig")} · ${when}</span>
       </a>`;
@@ -3116,7 +3127,7 @@ function renderProgressOverview() {
     const done = list.filter(({ progress }) => progress.isDone).length;
     const pct = list.length ? Math.round((done / list.length) * 100) : 0;
     return `<div class="bar-row">
-      <span class="bar-label">${CATEGORY_META[category].emoji} ${e(category)}</span>
+      <span class="bar-label">${CATEGORY_META[category].emoji} ${e(ct(category))}</span>
       <span class="bar-track" aria-hidden="true"><i style="width:${pct}%"></i></span>
       <span class="bar-value">${done}/${list.length}</span>
     </div>`;
@@ -3127,7 +3138,7 @@ function renderProgressOverview() {
     const done = list.filter(({ progress }) => progress.isDone).length;
     const pct = list.length ? Math.round((done / list.length) * 100) : 0;
     return `<div class="bar-row">
-      <span class="bar-label"><span class="badge-level" data-level="${e(level)}">${e(level)}</span></span>
+      <span class="bar-label"><span class="badge-level" data-level="${e(level)}">${e(ct(level))}</span></span>
       <span class="bar-track" aria-hidden="true"><i style="width:${pct}%"></i></span>
       <span class="bar-value">${done}/${list.length}</span>
     </div>`;
@@ -3139,7 +3150,7 @@ function renderProgressOverview() {
       return `<a class="almost-item" href="#/idee/${encodeURIComponent(idea.id)}">
         <span class="almost-emoji" aria-hidden="true">${e(idea.emoji)}</span>
         <span class="almost-copy">
-          <strong>${e(idea.title)}</strong>
+          <strong>${e(ct(idea.title))}</strong>
           <span>${left} ${left === 1 ? "stap" : "stappen"} te gaan · ${progress.pct}%</span>
         </span>
         <span class="almost-bar" aria-hidden="true"><i style="width:${progress.pct}%"></i></span>
@@ -3699,8 +3710,8 @@ function renderAIContext() {
   const step = Number.isInteger(currentContext.stepIndex) ? idea.steps[currentContext.stepIndex] : null;
   const progress = ideaProgress(idea);
   aiContextEl.hidden = false;
-  aiContextEl.innerHTML = `<span>📌 <strong>${e(idea.title)}</strong>${
-    step ? ` · stap ${currentContext.stepIndex + 1}: ${e(step.title)}` : ` · ${progress.done}/${progress.total} stappen`
+  aiContextEl.innerHTML = `<span>📌 <strong>${e(ct(idea.title))}</strong>${
+    step ? ` · ${t("stap")} ${currentContext.stepIndex + 1}: ${e(ct(step.title))}` : ` · ${progress.done}/${progress.total} ${t("stappen")}`
   }</span><button type="button" data-action="clear-context" aria-label="Context wissen">✕</button>`;
 }
 
@@ -3840,6 +3851,7 @@ function buildContextPayload() {
     };
   });
   const base = {
+    language: getLocale(),
     learner: active?.name ? { name: active.name } : null,
     code: typeof currentContext?.code === "string" ? currentContext.code : "",
     error: currentContext?.error || null,
@@ -3854,10 +3866,10 @@ function buildContextPayload() {
   return {
     ...base,
     idea: {
-      title: idea.title,
-      category: idea.category,
-      level: idea.level,
-      summary: idea.summary,
+      title: ct(idea.title),
+      category: ct(idea.category),
+      level: ct(idea.level),
+      summary: ct(idea.summary),
       stepsDone: progress.done,
       stepsTotal: progress.total,
       isDone: progress.isDone
@@ -3866,8 +3878,8 @@ function buildContextPayload() {
       ? {
           index: currentContext.stepIndex,
           total: idea.steps.length,
-          title: step.title,
-          text: step.text,
+          title: ct(step.title),
+          text: ct(step.text),
           code: step.code
         }
       : null
@@ -5009,7 +5021,9 @@ function programIdea(ideaId) {
   if (!idea) return;
   analytics.trackEvent("programmeer-zelf");
   const draft = store.getEditorDraft();
-  const looksLikeProjectCode = draft.code.startsWith(`# ${idea.title} — EasyCodey`);
+  const looksLikeProjectCode =
+    draft.code.startsWith(`# ${idea.title} — EasyCodey`) ||
+    draft.code.startsWith(`# ${ct(idea.title)} — EasyCodey`);
   if (draft.projectId !== idea.id || !draft.code || !looksLikeProjectCode) {
     store.saveEditorDraft(combinedIdeaCode(idea), idea.id);
   }
@@ -5817,9 +5831,11 @@ document.addEventListener("keydown", (event) => {
 });
 
 window.addEventListener("hashchange", route);
-window.addEventListener("easycodey:localechange", () => {
+window.addEventListener("easycodey:localechange", async (event) => {
   syncLanguageUI();
-  // Teksten die in JS zijn opgebouwd (titels, meldingen) opnieuw tekenen.
+  // Lessen en codecomments komen uit een apart vertaalbestand. Eerst laden,
+  // daarna opnieuw tekenen zodat ook de projectteksten meteen meeveranderen.
+  await loadContentTranslations(event.detail?.locale || getLocale());
   renderRoute();
 });
 window.addEventListener("pageshow", () => {
@@ -6195,10 +6211,11 @@ function initPWA() {
 
 async function init() {
   window.__easycodeyBoot?.();
-  // Vertaal de vaste app-schil vóór de eerste render. De projectlessen zelf
-  // blijven Nederlands en worden door de i18n-module ontzien.
+  // Vertaal de vaste app-schil én de projectlessen vóór de eerste render.
+  // Nederlands is de brontaal; EN/FR komen uit data/translations-*.js.
   initI18n();
   syncLanguageUI();
+  await loadContentTranslations(getLocale());
   // Meteen weten of dit het toestel van de eigenaar is. Zo tellen diens
   // bezoeken niet mee, ook niet in de analytische meting.
   if (store.isActiveProfileOwner()) counter.markOwnerDevice();

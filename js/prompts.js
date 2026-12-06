@@ -80,6 +80,14 @@ export function contextToPrompt(context) {
 
   const lines = ["\n\nContext uit EasyCodey (gebruik dit waar het helpt, herhaal het niet):"];
 
+  if (context.language === "en" || context.language === "fr") {
+    lines.push(
+      context.language === "en"
+        ? "- TAAL: de gebruiker koos Engels. Antwoord volledig in het Engels, inclusief comments in code. Deze taalregel gaat vóór alle andere taalregels."
+        : "- TAAL: de gebruiker koos Frans. Antwoord volledig in het Frans, inclusief comments in code. Deze taalregel gaat vóór alle andere taalregels."
+    );
+  }
+
   if (context.learner?.name) {
     lines.push(`- Leerling: ${clip(context.learner.name, 60)}.`);
   }

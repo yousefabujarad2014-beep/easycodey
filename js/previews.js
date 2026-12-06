@@ -4,6 +4,7 @@
    De echte code blijft gewoon in de pagina staan (alleen visueel verborgen in de app-stand). */
 
 import { IDEAS, CATEGORY_META } from "../data/index.js";
+import { ct } from "./content-i18n.js";
 
 /* ------------------------------ kleine DOM-helper ------------------------------ */
 
@@ -112,7 +113,7 @@ function frame(idea, { theme = "neutral", label, body = [], footer, className = 
         "span",
         { class: "pv-appname" },
         h("span", { class: "pv-appemoji", "aria-hidden": "true", text: idea.emoji || "✦" }),
-        h("span", { class: "pv-apptitle", text: idea.title })
+        h("span", { class: "pv-apptitle", text: ct(idea.title) })
       ),
       h("span", { class: "pv-tag", text: label || THEME_LABELS[theme] || "Demo" })
     ),
@@ -7346,14 +7347,14 @@ function genericGame(idea) {
     body: [
       h("div", { class: "pv-row pv-between" }, h("span", { class: "pv-score" }, "Score ", scoreEl), h("span", { class: "pv-state", text: "Tik op het doel" })),
       area,
-      h("p", { class: "pv-hint", text: idea.summary })
+      h("p", { class: "pv-hint", text: ct(idea.summary) })
     ]
   });
 }
 
 function genericWeb(idea) {
   const is404 = idea.id === "eigen-404";
-  const name = idea.title;
+  const name = ct(idea.title);
   return frame(idea, {
     theme: "web",
     label: is404 ? "Foutpagina" : "Website",
@@ -7363,7 +7364,7 @@ function genericWeb(idea) {
         h("div", { class: "pv-webpage" },
           is404
             ? [h("span", { class: "pv-404", text: "404" }), h("h3", { text: "Deze pagina bestaat niet" }), h("p", { text: "Geen zorgen — ga terug naar de startpagina." }), btn("← Terug naar home", () => {}, "pv-btn-primary")]
-            : [h("span", { class: "pv-web-badge", text: (CATEGORY_META[idea.category]?.emoji || "✦") + " " + idea.category }), h("h3", { text: name }), h("p", { text: idea.summary }), h("div", { class: "pv-web-cards" }, h("div", { class: "pv-web-card" }, "📄", "Overzicht"), h("div", { class: "pv-web-card" }, "⚡", "Snel"), h("div", { class: "pv-web-card" }, "🔒", "Veilig")), btn("Ontdek meer →", () => {}, "pv-btn-primary")]
+            : [h("span", { class: "pv-web-badge", text: (CATEGORY_META[idea.category]?.emoji || "✦") + " " + ct(idea.category) }), h("h3", { text: name }), h("p", { text: ct(idea.summary) }), h("div", { class: "pv-web-cards" }, h("div", { class: "pv-web-card" }, "📄", "Overzicht"), h("div", { class: "pv-web-card" }, "⚡", "Snel"), h("div", { class: "pv-web-card" }, "🔒", "Veilig")), btn("Ontdek meer →", () => {}, "pv-btn-primary")]
         )
       ),
       h("p", { class: "pv-hint", text: "Een voorbeeld van hoe de website eruit kan zien." })
@@ -7387,9 +7388,9 @@ function genericGui(idea) {
     label: "Venster",
     body: [
       h("div", { class: "pv-gui-window" },
-        h("div", { class: "pv-gui-title" }, h("span", { text: idea.emoji || "🪟" }), idea.title),
+        h("div", { class: "pv-gui-title" }, h("span", { text: idea.emoji || "🪟" }), ct(idea.title)),
         h("div", { class: "pv-gui-content" },
-          h("p", { text: idea.summary }),
+          h("p", { text: ct(idea.summary) }),
           h("div", { class: "pv-gui-row" }, h("span", { text: "Instelling" }), toggle),
           h("div", { class: "pv-gui-row" }, h("span", { text: "Waarde" }), valueEl),
           slider
@@ -7413,7 +7414,7 @@ function genericData(idea) {
       h("div", { class: "pv-chart-card" }, h("div", { class: "pv-row pv-between" }, h("strong", { text: "Resultaten" }), h("span", { class: "pv-state", text: "Live demo" })), chart),
       h("div", { class: "pv-row pv-between" }, kv("Rijen", "128"), kv("Kolommen", "7"), kv("Bron", "CSV")),
       h("div", { class: "pv-row pv-center" }, button),
-      h("p", { class: "pv-hint", text: idea.summary })
+      h("p", { class: "pv-hint", text: ct(idea.summary) })
     ]
   });
 }
@@ -7445,7 +7446,7 @@ function genericScience(idea) {
     body: [
       h("div", { class: "pv-canvas-wrap" }, c),
       h("div", { class: "pv-row pv-between" }, kv("Model", "Simulatie"), kv("Status", "Actief")),
-      h("p", { class: "pv-hint", text: idea.summary })
+      h("p", { class: "pv-hint", text: ct(idea.summary) })
     ]
   });
 }
@@ -7461,7 +7462,7 @@ function genericSecurity(idea) {
     body: [
       output,
       h("div", { class: "pv-row pv-center" }, run),
-      h("p", { class: "pv-hint", text: idea.summary })
+      h("p", { class: "pv-hint", text: ct(idea.summary) })
     ]
   });
 }
@@ -7487,7 +7488,7 @@ function genericArt(idea) {
     body: [
       h("div", { class: "pv-canvas-wrap" }, c),
       h("div", { class: "pv-row pv-center" }, btn("🎨 Genereer", draw, "pv-btn-primary")),
-      h("p", { class: "pv-hint", text: idea.summary })
+      h("p", { class: "pv-hint", text: ct(idea.summary) })
     ]
   });
 }
@@ -7524,7 +7525,7 @@ function genericSchool(idea) {
     body: [
       h("div", { class: "pv-flashcard" }, h("span", { class: "pv-flashcard-emoji", text: "🧠" }), questionEl, answerEl),
       h("div", { class: "pv-row pv-center" }, next),
-      h("p", { class: "pv-hint", text: idea.summary })
+      h("p", { class: "pv-hint", text: ct(idea.summary) })
     ]
   });
 }
@@ -7543,7 +7544,7 @@ function genericTool(idea) {
       field("Invoer", value),
       h("div", { class: "pv-tool-result" }, h("span", { class: "pv-state", text: "Resultaat" }), output),
       h("div", { class: "pv-row pv-center" }, action),
-      h("p", { class: "pv-hint", text: idea.summary })
+      h("p", { class: "pv-hint", text: ct(idea.summary) })
     ]
   });
 }
@@ -7578,7 +7579,7 @@ function genericAuto(idea) {
     body: [
       log,
       h("div", { class: "pv-row pv-center" }, btn("▶ Start", run, "pv-btn-primary")),
-      h("p", { class: "pv-hint", text: idea.summary })
+      h("p", { class: "pv-hint", text: ct(idea.summary) })
     ]
   });
 }
