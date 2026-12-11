@@ -87,7 +87,7 @@ function showCodeFallback(root) {
 }
 
 const LIVE_URL = "https://yousefabujarad2014-beep.github.io/easycodey/";
-const APP_VERSION = "v23";
+const APP_VERSION = "v24";
 const VOICE_KEY = "easycodey.ai.voice.v1";
 const OWNER_CODE_HASH = "j0qwup";
 const OWNER_SESSION_KEY = "easycodey.owner.unlocked.v1";
@@ -538,20 +538,9 @@ function localeTag() {
 
 function syncLanguageUI() {
   const current = getLocale();
-  const label = `${t("Taal")}: ${LOCALE_NAMES[current]}`;
-  const button = document.querySelector("#lang-header");
-  if (button) {
-    button.setAttribute("aria-label", label);
-    button.setAttribute("title", label);
-  }
   const select = document.querySelector("#cfg-locale");
   if (select) select.value = current;
   syncVoiceUI();
-}
-
-function cycleLocale() {
-  const index = LOCALES.indexOf(getLocale());
-  setLocale(LOCALES[(index + 1) % LOCALES.length]);
 }
 
 /* ------------------------------ router ------------------------------ */
@@ -5226,7 +5215,6 @@ document.addEventListener("click", (event) => {
     const action = actionEl.dataset.action;
 
     if (action === "theme") toggleTheme();
-    if (action === "cycle-locale") cycleLocale();
     if (action === "dismiss-start") {
       try {
         localStorage.setItem(START_TIP_KEY, "1");
