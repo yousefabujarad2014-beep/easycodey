@@ -190,7 +190,10 @@ function normalizeConfig(data) {
     donateNote: String(data.donateNote || ""),
     donateIban: String(data.donateIban || ""),
     donateName: String(data.donateName || ""),
-    donateBank: String(data.donateBank || "")
+    donateBank: String(data.donateBank || ""),
+    proCheckoutUrl: String(data.proCheckoutUrl || ""),
+    proLifetimeCheckoutUrl: String(data.proLifetimeCheckoutUrl || ""),
+    proContactEmail: String(data.proContactEmail || "yousefabujarad2014@gmail.com")
   };
 }
 
@@ -206,7 +209,10 @@ const EMPTY_CONFIG = {
   donateNote: "",
   donateIban: "",
   donateName: "",
-  donateBank: ""
+  donateBank: "",
+  proCheckoutUrl: "",
+  proLifetimeCheckoutUrl: "",
+  proContactEmail: "yousefabujarad2014@gmail.com"
 };
 
 async function fetchJsonConfig(url) {

@@ -59,6 +59,24 @@ const DEFAULT_STATE = {
   practice: {
     difficult: {},
     last: null
+  },
+  /* EasyCodey Pro: lokaal op dit profiel. De eigenaar krijgt Pro automatisch. */
+  pro: {
+    plan: "",
+    code: "",
+    activatedAt: 0,
+    lifetime: false,
+    aiDay: "",
+    aiUsed: 0
+  },
+  /* Mini-quizzen: welke mijlpalen (5, 10, 15, …) al gehaald zijn. */
+  quiz: {
+    passed: [],
+    lastResultAt: 0
+  },
+  /* Bug-jacht: welke kapotte snippets al opgelost zijn. */
+  bugHunt: {
+    solved: []
   }
 };
 
@@ -229,7 +247,41 @@ function normalizeState(parsed) {
       totalDays: Math.max(0, Number(source.streak?.totalDays) || 0),
       lastDay: typeof source.streak?.lastDay === "string" ? source.streak.lastDay : ""
     },
-    practice: normalizePractice(source.practice)
+    practice: normalizePractice(source.practice),
+    pro: normalizePro(source.pro),
+    quiz: normalizeQuiz(source.quiz),
+    bugHunt: normalizeBugHunt(source.bugHunt)
+  };
+}
+
+const PRO_PLANS = ["jaar", "levenslang"];
+
+function normalizePro(value) {
+  const plan = PRO_PLANS.includes(value?.plan) ? value.plan : "";
+  return {
+    plan,
+    code: typeof value?.code === "string" ? value.code : "",
+    activatedAt: Number(value?.activatedAt) || 0,
+    lifetime: value?.lifetime === true || plan === "levenslang",
+    aiDay: typeof value?.aiDay === "string" ? value.aiDay : "",
+    aiUsed: Math.max(0, Number(value?.aiUsed) || 0)
+  };
+}
+
+function normalizeQuiz(value) {
+  const passed = Array.isArray(value?.passed) ? value.passed : [];
+  return {
+    passed: [...new Set(passed.map((item) => Number(item)).filter((item) => Number.isInteger(item) && item >= 5))].sort(
+      (a, b) => a - b
+    ),
+    lastResultAt: Number(value?.lastResultAt) || 0
+  };
+}
+
+function normalizeBugHunt(value) {
+  const solved = Array.isArray(value?.solved) ? value.solved : [];
+  return {
+    solved: [...new Set(solved.filter((item) => typeof item === "string" && item.trim()).map((item) => item.trim()))]
   };
 }
 
@@ -798,6 +850,54 @@ export function saveSettings(settings) {
     textSize: TEXT_SIZES.includes(settings.textSize) ? settings.textSize : "normaal"
   };
   persist();
+}
+
+/* ------------------------------ Pro, quiz en bug-jacht ------------------------------ */
+
+export function getPro() {
+  return { ...state.pro };
+}
+
+export function savePro(patch) {
+  state.pro = normalizePro({ ...state.pro, ...patch });
+  persist();
+  return getPro();
+}
+
+export function clearPro() {
+  state.pro = clone(DEFAULT_STATE.pro);
+  persist();
+}
+
+export function getQuizState() {
+  return { passed: [...state.quiz.passed], lastResultAt: state.quiz.lastResultAt };
+}
+
+export function markQuizPassed(milestone) {
+  const value = Number(milestone);
+  if (!Number.isInteger(value) || value < 5) return getQuizState();
+  if (!state.quiz.passed.includes(value)) state.quiz.passed.push(value);
+  state.quiz.passed.sort((a, b) => a - b);
+  state.quiz.lastResultAt = Date.now();
+  persist();
+  return getQuizState();
+}
+
+export function markQuizAttempt() {
+  state.quiz.lastResultAt = Date.now();
+  persist();
+}
+
+export function getSolvedBugs() {
+  return [...state.bugHunt.solved];
+}
+
+export function markBugSolved(id) {
+  const value = String(id || "").trim();
+  if (!value) return getSolvedBugs();
+  if (!state.bugHunt.solved.includes(value)) state.bugHunt.solved.push(value);
+  persist();
+  return getSolvedBugs();
 }
 
 /* ------------------------------ privacy ------------------------------ */

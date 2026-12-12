@@ -31,6 +31,10 @@ import {
   guessCategory
 } from "./js/ai.js";
 import { formatPythonError, explainPythonError } from "./js/python-errors.js";
+import * as pro from "./js/pro.js";
+import { checkPythonCode } from "./js/code-check.js";
+import { BUG_HUNT, findBug, normalizeOutput, outputMatches } from "./js/bug-hunt.js";
+import { buildQuiz, quizResult, QUIZ_PASS_SCORE } from "./js/quiz.js";
 import {
   initI18n,
   getLocale,
@@ -87,7 +91,7 @@ function showCodeFallback(root) {
 }
 
 const LIVE_URL = "https://yousefabujarad2014-beep.github.io/easycodey/";
-const APP_VERSION = "v24";
+const APP_VERSION = "v25";
 const VOICE_KEY = "easycodey.ai.voice.v1";
 const OWNER_CODE_HASH = "j0qwup";
 const OWNER_SESSION_KEY = "easycodey.owner.unlocked.v1";
@@ -133,7 +137,10 @@ let serverConfig = {
   donateNote: "",
   donateIban: "",
   donateName: "",
-  donateBank: ""
+  donateBank: "",
+  proCheckoutUrl: "",
+  proLifetimeCheckoutUrl: "",
+  proContactEmail: "yousefabujarad2014@gmail.com"
 };
 let aiMessages = [];
 let aiStreaming = false;
@@ -153,6 +160,8 @@ let lastPythonError = null;
 let pendingRunContext = null;
 let practiceSession = null;
 let practiceTimerId = null;
+let quizSession = null;
+let bugHuntResult = null;
 let pythonOfflineReady = false;
 let lastFocusedElement = null;
 let networkTimer = null;
@@ -192,6 +201,55 @@ function ideaProgress(idea) {
     isDone: total > 0 && done.length === total,
     updatedAt: progress.updatedAt
   };
+}
+
+/* De laatste vijf afgeronde projecten, nieuwste eerst. De mini-quiz wordt
+   hieruit opgebouwd, zodat hij echt bij de leerling past. */
+function recentCompletedIdeas(limit = 5) {
+  return allIdeas()
+    .filter((idea) => ideaProgress(idea).isDone)
+    .sort((a, b) => (ideaProgress(b).updatedAt || 0) - (ideaProgress(a).updatedAt || 0))
+    .slice(0, limit);
+}
+
+function currentQuizMilestone(stats = store.getStats(allIdeas())) {
+  if (stats.completed < 5) return 0;
+  return Math.floor(stats.completed / 5) * 5;
+}
+
+function pendingQuizMilestone(stats = store.getStats(allIdeas())) {
+  const milestone = currentQuizMilestone(stats);
+  if (!milestone) return 0;
+  return store.getQuizState().passed.includes(milestone) ? 0 : milestone;
+}
+
+function renderQuizBanner(stats = store.getStats(allIdeas())) {
+  const milestone = pendingQuizMilestone(stats);
+  if (!milestone) return "";
+  return `<section class="quiz-banner">
+    <span class="quiz-banner-icon" aria-hidden="true">🧠</span>
+    <div>
+      <strong>${t("Je hebt een mini-quiz verdiend!")}</strong>
+      <p>${t("Drie korte vragen over je laatste vijf projecten.")} · ${milestone} ${t("projecten afgerond")}</p>
+    </div>
+    <a class="btn brand" href="#/quiz?mijlpaal=${milestone}">${t("Start de quiz")} →</a>
+  </section>`;
+}
+
+function renderProBanner() {
+  const status = pro.proStatus();
+  if (status.active) return "";
+  return `<section class="pro-banner">
+    <div class="pro-banner-copy">
+      <span class="pro-badge">✦ EasyCodey Pro</span>
+      <strong>${t("De eerste 25 projecten zijn gratis.")}</strong>
+      <p>${t("Ontgrendel alle 161 projecten, een hogere AI-limiet en een Pro-certificaat.")}</p>
+    </div>
+    <div class="pro-banner-actions">
+      <a class="btn brand" href="#/pro">${t("Bekijk Pro")} →</a>
+      <span class="pro-banner-price">${t("Vanaf € 29 per jaar")}</span>
+    </div>
+  </section>`;
 }
 
 function codeBlock(code, language = "python", meta = {}) {
@@ -580,6 +638,9 @@ function trackCurrentView() {
   else if (segments[0] === "voortgang") path = "voortgang";
   else if (segments[0] === "oefen") path = "oefen";
   else if (segments[0] === "diploma") path = "diploma";
+  else if (segments[0] === "pro") path = "pro";
+  else if (segments[0] === "quiz") path = "quiz";
+  else if (segments[0] === "bugjacht") path = "bugjacht";
   else if (segments.length) path = "404";
   analytics.trackView(path, document.title);
 }
@@ -606,7 +667,7 @@ function renderRoute() {
     const ideaId = routeIdeaId;
     setNav("home");
     renderDetail(ideaId);
-    if (params.get("play") === "1" && findIdea(ideaId)) {
+    if (params.get("play") === "1" && pro.isIdeaUnlocked(findIdea(ideaId))) {
       window.setTimeout(() => playIdea(ideaId), 0);
     }
     return;
@@ -651,6 +712,24 @@ function renderRoute() {
   if (segments[0] === "diploma") {
     setNav("voortgang");
     renderDiploma(params);
+    return;
+  }
+
+  if (segments[0] === "pro") {
+    setNav("pro");
+    renderPro(params);
+    return;
+  }
+
+  if (segments[0] === "quiz") {
+    setNav("voortgang");
+    renderQuiz(params);
+    return;
+  }
+
+  if (segments[0] === "bugjacht") {
+    setNav("bugjacht");
+    renderBugHunt(params);
     return;
   }
 
@@ -1876,6 +1955,8 @@ function renderHome(params) {
 
     ${renderStartCard(stats)}
     ${renderContinueCard()}
+    ${renderQuizBanner(stats)}
+    ${renderProBanner()}
 
     <section class="app-entry" id="app-entry" aria-label="EasyCodey als app">
       <div class="app-entry-copy">
@@ -2375,7 +2456,8 @@ function renderCard(idea) {
   const progress = ideaProgress(idea);
   const meta = CATEGORY_META[idea.category] || { color: "#1f5eff" };
   const accent = idea.custom ? "#7a3cff" : meta.color;
-  return `<a class="idea-card${progress.isDone ? " is-done" : ""}" href="#/idee/${encodeURIComponent(
+  const unlocked = pro.isIdeaUnlocked(idea);
+  return `<a class="idea-card${progress.isDone ? " is-done" : ""}${unlocked ? "" : " is-locked"}" href="#/idee/${encodeURIComponent(
     idea.id
   )}" style="--card-accent:${accent}">
     <div class="card-cover">
@@ -2385,6 +2467,7 @@ function renderCard(idea) {
       <div class="card-badges">
         ${idea.custom ? '<span class="custom-flag">Eigen</span>' : ""}
         <span class="badge-level" data-level="${e(idea.level)}">${e(ct(idea.level))}</span>
+        ${unlocked ? "" : '<span class="card-lock" aria-label="EasyCodey Pro">🔒 Pro</span>'}
       </div>
     </div>
     <div class="card-body">
@@ -2400,7 +2483,7 @@ function renderCard(idea) {
         </div>
         <div class="card-progress">
           <span class="mini-bar" aria-hidden="true"><i style="width:${progress.pct}%"></i></span>
-          <span class="card-arrow" aria-hidden="true">${progress.isDone ? "✓" : "→"}</span>
+          <span class="card-arrow" aria-hidden="true">${!unlocked ? "🔒" : progress.isDone ? "✓" : "→"}</span>
         </div>
       </div>
     </div>
@@ -2408,6 +2491,70 @@ function renderCard(idea) {
 }
 
 /* ------------------------------ detail ------------------------------ */
+
+function renderLockedDetail(idea) {
+  document.title = `${ct(idea.title)} — EasyCodey Pro`;
+  const priceCards = pro.PRO_PLANS.map(
+    (plan) => `<div class="pro-price-card${plan.id === "levenslang" ? " is-featured" : ""}">
+      <span class="pro-price-name">${e(t(plan.name))}</span>
+      <strong class="pro-price-amount">€ ${plan.price}</strong>
+      <span class="pro-price-period">${e(t(plan.period))}</span>
+      <p>${e(t(plan.note))}</p>
+    </div>`
+  ).join("");
+
+  app.innerHTML = `<div class="detail pro-gate" data-idea-id="${e(idea.id)}">
+    <a class="back-link" href="#/">← ${t("Alle projecten")}</a>
+
+    <header class="detail-hero">
+      <div class="detail-cover">
+        <img src="${e(coverFor(idea))}" alt="Omslagillustratie voor ${e(ct(idea.title))}" width="800" height="450" />
+        <span class="detail-cover-emoji" aria-hidden="true">${e(idea.emoji)}</span>
+        <span class="detail-cover-cat">${CATEGORY_META[idea.category]?.emoji || "🧰"} ${e(ct(idea.category))}</span>
+      </div>
+      <div class="detail-hero-body">
+        <div class="detail-title-row">
+          <h1>${e(ct(idea.title))}</h1>
+          <span class="meta-pill meta-pill-pro">🔒 Pro</span>
+        </div>
+        <div class="detail-meta">
+          <span class="meta-pill">${CATEGORY_META[idea.category]?.emoji || "🧰"} ${e(ct(idea.category))}</span>
+          <span class="meta-pill">🎚 ${e(ct(idea.level))}</span>
+          <span class="meta-pill">⏱ ${e(ct(idea.time))}</span>
+          <span class="meta-pill">${idea.steps.length} ${t("stappen")}</span>
+        </div>
+        <p class="detail-summary">${e(ct(idea.summary))}</p>
+      </div>
+    </header>
+
+    <section class="panel paywall-panel">
+      <span class="paywall-lock" aria-hidden="true">🔒</span>
+      <p class="eyebrow">EasyCodey Pro</p>
+      <h2>${t("Dit project zit in EasyCodey Pro.")}</h2>
+      <p>${t("De eerste 25 projecten zijn gratis. Met Pro ontgrendel je alle 161 projecten met volledige uitleg, code en stappenplannen.")}</p>
+      <ul class="pro-feature-list">
+        <li>${t("Alle 161 projecten, ook na de eerste 25")}</li>
+        <li>${t("Een hogere AI-limiet: 100 vragen per dag")}</li>
+        <li>${t("Een persoonlijk Pro-certificaat")}</li>
+        <li>${t("De offline editor blijft altijd gratis")}</li>
+      </ul>
+      <div class="pro-price-row">${priceCards}</div>
+      <div class="paywall-actions">
+        <a class="btn brand" href="#/pro?project=${encodeURIComponent(idea.id)}">${t("Ontgrendel met Pro")} →</a>
+        <a class="btn ghost" href="#/pro?code=1">${t("Ik heb al een code")}</a>
+        <a class="btn ghost" href="#/">${t("Kies een gratis project")}</a>
+      </div>
+      <p class="paywall-note">${t("Je voortgang en eigen projecten blijven van jou. EasyCodey verkoopt je gegevens nooit.")}</p>
+    </section>
+
+    <section class="panel">
+      <h2><span class="h2-num">1</span> ${t("Wat leer je?")}</h2>
+      <div class="learn-grid">${(idea.learn || [])
+        .map((item) => `<span class="learn-item">${e(ctSkill(item))}</span>`)
+        .join("")}</div>
+    </section>
+  </div>`;
+}
 
 function renderDetail(id) {
   const idea = findIdea(id);
@@ -2421,6 +2568,10 @@ function renderDetail(id) {
   }
 
   const progress = ideaProgress(idea);
+  if (!pro.isIdeaUnlocked(idea)) {
+    renderLockedDetail(idea);
+    return;
+  }
   // Onthoud dit project, zodat de homepagina "Verder waar je was" kan tonen.
   store.setLastProject(idea.id);
   const doneSet = new Set(store.getProgress(idea.id).steps);
@@ -2467,6 +2618,7 @@ function renderDetail(id) {
 
   app.innerHTML = `<div class="detail" data-idea-id="${e(idea.id)}">
     <a class="back-link" href="${backHref}">← ${backLabel}</a>
+    ${renderQuizBanner(store.getStats(allIdeas()))}
 
     <header class="detail-hero">
       <div class="detail-cover">
@@ -2658,10 +2810,11 @@ function renderRoadmap(params = new URLSearchParams()) {
         ${levelIdeas
           .map((idea, index) => {
             const progress = ideaProgress(idea);
-            return `<a class="road-item${progress.isDone ? " done" : ""}" href="#/idee/${encodeURIComponent(
-              idea.id
-            )}" title="${e(ct(idea.title))}">
-              <span class="road-num">${progress.isDone ? "✓" : index + 1}</span>
+            const unlocked = pro.isIdeaUnlocked(idea);
+            return `<a class="road-item${progress.isDone ? " done" : ""}${
+              unlocked ? "" : " is-locked"
+            }" href="#/idee/${encodeURIComponent(idea.id)}" title="${e(ct(idea.title))}">
+              <span class="road-num">${!unlocked ? "🔒" : progress.isDone ? "✓" : index + 1}</span>
               <span class="road-label">${e(ct(idea.title))}</span>
             </a>`;
           })
@@ -3192,6 +3345,7 @@ function renderProgressOverview() {
     </div>
 
     ${renderStreakPanel()}
+    ${renderQuizBanner(stats)}
 
     <div class="overview-grid">
       <section class="panel overview-panel">
@@ -3353,6 +3507,20 @@ function renderDiploma() {
     lockedText: `Nog ${bigNeed} ${bigNeed === 1 ? "project" : "projecten"} tot je grote diploma.`
   });
 
+  const proStatus = pro.proStatus();
+  const proCertificate = proStatus.active
+    ? certificate({
+        id: `EC-${year}-PLUS`,
+        title: "EasyCodey Pro-certificaat",
+        unlocked: true,
+        kind: "pro",
+        text: "Voor een nieuwsgierige bouwer die alle projecten openstelt, blijft oefenen en EasyCodey steunt in het maken van meer lessen.",
+        done: 1,
+        total: 1,
+        need: 0
+      })
+    : "";
+
   // Het eigenaarsdiploma hoort bij het eigenaarsaccount, niet bij het
   // beheerpaneel. Zo kan de eigenaar het gewoon bij de andere diploma's
   // bekijken, printen en delen.
@@ -3400,6 +3568,18 @@ function renderDiploma() {
     <div class="diploma-grid diploma-grid-main">
       ${bigCertificate}
     </div>
+
+    ${
+      proCertificate
+        ? `<div class="diploma-section-head">
+      <h2>Als Pro-lid</h2>
+      <p>Dit certificaat hoort bij je actieve EasyCodey Pro.</p>
+    </div>
+    <div class="diploma-grid diploma-grid-main">
+      ${proCertificate}
+    </div>`
+        : ""
+    }
 
     ${
       ownerCertificate
@@ -3488,6 +3668,473 @@ function renderMyIdeas() {
   document.title = t("Mijn ideeën — EasyCodey");
 }
 
+/* ------------------------------ EasyCodey Pro ------------------------------ */
+
+function payableHref(plan, url) {
+  if (url) return url;
+  const contact = serverConfig.proContactEmail || "yousefabujarad2014@gmail.com";
+  const subject = encodeURIComponent(`EasyCodey Pro — ${plan}`);
+  const body = encodeURIComponent(
+    `Hallo,\n\nIk wil graag EasyCodey Pro (${plan}) activeren. Stuur me een toegangscode.\n\nMijn naam: \n\nBedankt!`
+  );
+  return `mailto:${contact}?subject=${subject}&body=${body}`;
+}
+
+function renderPro(params = new URLSearchParams()) {
+  const status = pro.proStatus();
+  const quota = pro.aiQuota();
+  const stats = store.getStats(allIdeas());
+  const project = params.get("project") ? findIdea(params.get("project")) : null;
+  const wantsCode = params.get("code") === "1";
+  const yearUrl = serverConfig.proCheckoutUrl || "";
+  const lifeUrl = serverConfig.proLifetimeCheckoutUrl || "";
+  const hasCheckout = Boolean(yearUrl || lifeUrl);
+  const expiry = status.expiresAt
+    ? new Date(status.expiresAt).toLocaleDateString(localeTag(), {
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+      })
+    : "";
+
+  const priceCards = pro.PRO_PLANS.map((plan) => {
+    const url = plan.id === "levenslang" ? lifeUrl : yearUrl;
+    const label = status.active
+      ? plan.id === "levenslang" && status.lifetime
+        ? t("Al actief")
+        : t("Verleng met een jaar")
+      : t("Kies") + ` ${t(plan.name).toLowerCase()}`;
+    return `<article class="pro-price-card${plan.id === "levenslang" ? " is-featured" : ""}">
+      ${plan.id === "levenslang" ? `<span class="pro-popular">${t("Meest gekozen")}</span>` : ""}
+      <span class="pro-price-name">${e(t(plan.name))}</span>
+      <strong class="pro-price-amount">€ ${plan.price}</strong>
+      <span class="pro-price-period">${e(t(plan.period))}</span>
+      <p>${e(t(plan.note))}</p>
+      <a class="btn ${plan.id === "levenslang" ? "brand" : "ghost"}" href="${e(
+        payableHref(`${t(plan.name)} — € ${plan.price}`, url)
+      )}"${url ? ' target="_blank" rel="noopener"' : ""}>${e(label)}</a>
+      ${url ? "" : `<span class="pro-price-fallback">${t("Online betalen volgt binnenkort. Mail ons voor een code.")}</span>`}
+    </article>`;
+  }).join("");
+
+  const statusCard = status.active
+    ? `<section class="pro-status-card is-active">
+        <span class="pro-status-icon" aria-hidden="true">✦</span>
+        <div>
+          <strong>${t("EasyCodey Pro is actief")}</strong>
+          <p>${
+            status.owner
+              ? t("Je bent ingelogd als eigenaar. Je hebt onbeperkt Pro.")
+              : status.lifetime
+                ? t("Je hebt levenslang Pro. Alle 161 projecten zijn voor altijd open.")
+                : `${t("Je jaarabonnement loopt tot")} ${e(expiry)}.`
+          }</p>
+          <p class="pro-status-quota">${
+            quota.unlimited
+              ? t("AI-coach: onbeperkt")
+              : `${t("AI-coach vandaag:")} ${quota.used} / ${quota.limit}`
+          }</p>
+        </div>
+        <a class="btn ghost" href="#/diploma">${t("Bekijk je Pro-certificaat")} →</a>
+      </section>`
+    : `<section class="pro-status-card">
+        <span class="pro-status-icon" aria-hidden="true">🔓</span>
+        <div>
+          <strong>${t("Nog geen Pro")}</strong>
+          <p>${t("Je gebruikt nu de gratis versie met de eerste 25 projecten.")}</p>
+          <p class="pro-status-quota">${t("AI-coach vandaag:")} ${quota.used} / ${quota.limit}</p>
+        </div>
+      </section>`;
+
+  app.innerHTML = `<div class="pro-page">
+    <section class="pro-hero">
+      <p class="eyebrow">EasyCodey · Pro</p>
+      <h1>${t("Alle 161 projecten. Een hogere AI-limiet. Jouw tempo.")}</h1>
+      <p>${t("De eerste 25 projecten en de offline editor blijven gratis. Pro ontgrendelt de rest en geeft je meer ruimte om te vragen, te proberen en te bouwen.")}</p>
+      ${project ? `<p class="pro-context-note">🔒 ${t("Je wilde dit project openen:")} <strong>${e(ct(project.title))}</strong></p>` : ""}
+      <div class="pro-hero-actions">
+        <a class="btn brand" href="#/pro?code=1">${t("Ik heb een code")}</a>
+        <a class="btn ghost" href="#/diploma">${t("Bekijk diploma's")}</a>
+      </div>
+    </section>
+
+    ${statusCard}
+
+    <section class="pro-compare">
+      <div class="pro-compare-head">
+        <h2>${t("Wat krijg je met Pro?")}</h2>
+        <p>${t("Eén keer kiezen. Geen advertenties, geen verplicht abonnement en je gegevens blijven van jou.")}</p>
+      </div>
+      <div class="pro-feature-grid">
+        <div class="pro-feature"><span>📚</span><strong>${t("Alle 161 projecten")}</strong><p>${t("Ook de projecten na de eerste 25, met alle uitleg, code en stappen.")}</p></div>
+        <div class="pro-feature"><span>✦</span><strong>${t("100 AI-vragen per dag")}</strong><p>${t("Stel meer vragen aan EasyCoach. De offline coach blijft altijd gratis.")}</p></div>
+        <div class="pro-feature"><span>🎓</span><strong>${t("Pro-certificaat")}</strong><p>${t("Een persoonlijk certificaat dat je kunt printen of delen.")}</p></div>
+        <div class="pro-feature"><span>⌨</span><strong>${t("Offline editor")}</strong><p>${t("De editor en Python in je browser blijven gratis, ook zonder Pro.")}</p></div>
+      </div>
+      <div class="pro-price-row">${priceCards}</div>
+      ${hasCheckout ? "" : `<p class="pro-payment-note">${t("De online betaalknop wordt binnenkort toegevoegd. Tot dan krijg je na contact een persoonlijke toegangscode.")}</p>`}
+    </section>
+
+    <section class="panel pro-code-panel" id="pro-code-panel">
+      <h2>${t("Toegangscode activeren")}</h2>
+      <p>${t("Heb je al een code gekregen? Vul hem hier in. De code begint met ECY.")}</p>
+      <div class="pro-code-row">
+        <input id="pro-code" class="field-input pro-code-input" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ECY-XXXX-XXXX-XXXX" aria-label="Toegangscode"${wantsCode ? " autofocus" : ""} />
+        <button class="btn brand" type="button" data-action="activate-pro">${t("Activeer")}</button>
+      </div>
+      <p class="pro-code-help">${t("Geen code? Mail ons via de knop hierboven. Je ontvangt een code zodra de betaling in orde is.")}</p>
+    </section>
+
+    <section class="panel pro-faq">
+      <h2>${t("Veelgestelde vragen")}</h2>
+      <details><summary>${t("Verandert er iets aan mijn voortgang?")}</summary><p>${t("Nee. Je voortgang, eigen projecten en editor-code blijven precies waar ze zijn.")}</p></details>
+      <details><summary>${t("Werkt Pro ook offline?")}</summary><p>${t("Ja. Na de eerste keer laden werkt de app offline. De AI-coach heeft internet nodig, de projecten niet.")}</p></details>
+      <details><summary>${t("Is dit een abonnement dat automatisch verlengt?")}</summary><p>${t("Nee. Je kiest een jaar of levenslang. Er wordt niets automatisch afgeschreven.")}</p></details>
+      <details><summary>${t("Kan ik Pro delen met mijn klas?")}</summary><p>${t("Voor scholen en klassen komt er een apart pakket. Mail ons voor de mogelijkheden.")}</p></details>
+    </section>
+  </div>`;
+
+  document.title = t("EasyCodey Pro — alle projecten en een hogere AI-limiet");
+  if (wantsCode) {
+    window.setTimeout(() => document.querySelector("#pro-code")?.focus(), 80);
+  }
+  document.querySelector("#pro-code")?.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") {
+      event.preventDefault();
+      activateProFromForm();
+    }
+  });
+}
+
+function activateProFromForm() {
+  const input = document.querySelector("#pro-code");
+  const result = pro.activateProCode(input?.value || "");
+  if (!result.ok) {
+    toast(t(result.error));
+    input?.focus();
+    input?.select();
+    return;
+  }
+  toast(t(result.plan === "levenslang" ? "Levenslang Pro geactiveerd! 🎉" : "Pro voor een jaar geactiveerd! 🎉"));
+  celebrate();
+  renderPro(new URLSearchParams());
+}
+
+/* ------------------------------ mini-quiz ------------------------------ */
+
+function renderQuiz(params = new URLSearchParams()) {
+  const stats = store.getStats(allIdeas());
+  const pending = pendingQuizMilestone(stats);
+  const requested = Number(params.get("mijlpaal")) || pending;
+
+  if (!requested) {
+    const passed = store.getQuizState().passed;
+    app.innerHTML = `<div class="quiz-page">
+      <div class="quiz-hero">
+        <p class="eyebrow">EasyCodey · mini-quiz</p>
+        <h1>${t("Even checken wat je geleerd hebt.")}</h1>
+        <p>${
+          stats.completed < 5
+            ? `${t("Rond eerst vijf projecten af. Daarna krijg je automatisch een korte quiz over je laatste projecten.")} (${stats.completed} / 5)`
+            : `${t("Je hebt al")} ${passed.length} ${t("mini-quizzen gehaald.")} ${t("Rond nog vijf projecten af voor de volgende.")}`
+        }</p>
+        <div class="hero-actions"><a class="btn" href="#/">${t("Kies een project")}</a></div>
+      </div>
+    </div>`;
+    document.title = t("Mini-quiz — EasyCodey");
+    return;
+  }
+
+  if (!quizSession || quizSession.milestone !== requested) {
+    const alreadyPassed = store.getQuizState().passed.includes(requested);
+    if (alreadyPassed && requested !== pending) {
+      app.innerHTML = `<div class="quiz-page">
+        <div class="quiz-hero">
+          <p class="eyebrow">EasyCodey · mini-quiz</p>
+          <h1>${t("Deze quiz heb je al gehaald.")}</h1>
+          <p>${t("Rond nog vijf projecten af voor een nieuwe quiz.")}</p>
+          <div class="hero-actions"><a class="btn" href="#/">${t("Kies een project")}</a></div>
+        </div>
+      </div>`;
+      document.title = t("Mini-quiz — EasyCodey");
+      return;
+    }
+    quizSession = {
+      milestone: requested,
+      questions: buildQuiz(recentCompletedIdeas(5), requested),
+      answers: [],
+      submitted: false,
+      result: null
+    };
+  }
+
+  const questions = quizSession.questions;
+  if (!questions.length) {
+    app.innerHTML = emptyState(
+      t("De quiz kon niet worden gemaakt"),
+      t("Rond eerst vijf projecten af en probeer het daarna opnieuw."),
+      '<a class="btn" href="#/">Naar de projecten</a>'
+    );
+    return;
+  }
+
+  if (!quizSession.answers.length) quizSession.answers = new Array(questions.length).fill(null);
+  const submitted = quizSession.submitted;
+  const result = quizSession.result;
+
+  const questionCards = questions.map((question, index) => {
+    const title = ct(question.ideaTitle);
+    const prompt =
+      question.kind === "summary"
+        ? `${t("Welke omschrijving hoort bij")} “${title}”?`
+        : question.kind === "skill"
+          ? `${t("Welke vaardigheid leer je in")} “${title}”?`
+          : `${t("Welk niveau heeft")} “${title}”?`;
+
+    const options = question.options.map((option, optionIndex) => {
+      const selected = quizSession.answers[index] === optionIndex;
+      const isCorrect = optionIndex === question.correct;
+      const state = !submitted
+        ? ""
+        : isCorrect
+          ? " is-correct"
+          : selected
+            ? " is-wrong"
+            : "";
+      return `<label class="quiz-option${state}">
+        <input type="radio" name="quiz-q${index}" value="${optionIndex}" ${
+          selected ? "checked" : ""
+        } ${submitted ? "disabled" : ""} />
+        <span class="quiz-letter" aria-hidden="true">${String.fromCharCode(65 + optionIndex)}</span>
+        <span>${e(ct(option))}</span>
+      </label>`;
+    }).join("");
+
+    return `<article class="quiz-question${submitted ? (quizSession.answers[index] === question.correct ? " is-correct" : " is-wrong") : ""}">
+      <div class="quiz-question-head">
+        <span class="quiz-num">${index + 1}</span>
+        <h2>${e(prompt)}</h2>
+      </div>
+      <div class="quiz-options">${options}</div>
+    </article>`;
+  }).join("");
+
+  const resultCard = submitted && result
+    ? `<section class="quiz-result ${result.passed ? "is-pass" : "is-fail"}">
+        <span class="quiz-result-icon" aria-hidden="true">${result.passed ? "🎉" : "💪"}</span>
+        <div>
+          <strong>${result.passed ? t("Gehaald!") : t("Bijna!")} ${result.score} / ${result.total}</strong>
+          <p>${
+            result.passed
+              ? t("Je kent je laatste projecten goed. Ga zo door!")
+              : `${t("Je hebt minstens")} ${QUIZ_PASS_SCORE} ${t("van de")} ${result.total} ${t("goed nodig. Probeer het nog eens.")}`
+          }</p>
+        </div>
+        <div class="quiz-result-actions">
+          ${
+            result.passed
+              ? `<a class="btn brand" href="#/">${t("Verder bouwen")} →</a>`
+              : `<button class="btn brand" type="button" data-action="quiz-retry">${t("Opnieuw proberen")}</button>`
+          }
+          <button class="btn ghost" type="button" data-action="quiz-retry">${t("Nog eens oefenen")}</button>
+        </div>
+      </section>`
+    : "";
+
+  app.innerHTML = `<div class="quiz-page">
+    <div class="quiz-hero">
+      <p class="eyebrow">EasyCodey · mini-quiz</p>
+      <h1>${t("Mini-quiz na")} ${quizSession.milestone} ${t("projecten")}</h1>
+      <p>${t("Drie korte vragen over je laatste vijf afgeronde projecten. Je hebt")} ${QUIZ_PASS_SCORE} ${t("van de")} ${questions.length} ${t("goed nodig.")}</p>
+      <a class="back-link" href="#/">← ${t("Terug naar de projecten")}</a>
+    </div>
+    ${resultCard}
+    <div class="quiz-list">${questionCards}</div>
+    ${
+      submitted
+        ? ""
+        : `<div class="quiz-submit-row">
+            <p>${t("Kies bij elke vraag één antwoord.")}</p>
+            <button class="btn brand" type="button" data-action="quiz-submit">${t("Controleer mijn antwoorden")}</button>
+          </div>`
+    }
+  </div>`;
+
+  document.title = `${t("Mini-quiz")} ${quizSession.milestone} — EasyCodey`;
+  if (submitted && result?.passed) {
+    window.setTimeout(celebrate, 120);
+  }
+}
+
+function submitQuiz() {
+  if (!quizSession || quizSession.submitted) return;
+  const answers = quizSession.questions.map((_, index) => {
+    const checked = document.querySelector(`input[name="quiz-q${index}"]:checked`);
+    return checked ? Number(checked.value) : null;
+  });
+  if (answers.some((answer) => answer === null)) {
+    toast(t("Kies bij elke vraag één antwoord."));
+    return;
+  }
+  quizSession.answers = answers;
+  quizSession.result = quizResult(answers, quizSession.questions);
+  quizSession.submitted = true;
+  store.markQuizAttempt();
+  if (quizSession.result.passed) {
+    store.markQuizPassed(quizSession.milestone);
+    toast(t("Mini-quiz gehaald! 🎉"));
+  }
+  renderQuiz(new URLSearchParams({ mijlpaal: String(quizSession.milestone) }));
+}
+
+/* ------------------------------ bug-jacht ------------------------------ */
+
+function renderBugHunt(params = new URLSearchParams()) {
+  const { segments } = parseRoute();
+  const id = segments[1] || params.get("bug") || "";
+  if (id) {
+    const bug = findBug(id);
+    if (!bug) {
+      app.innerHTML = emptyState(
+        t("Deze bug bestaat niet"),
+        t("Kies een andere bug uit de lijst."),
+        '<a class="btn" href="#/bugjacht">Naar bug-jacht</a>'
+      );
+      return;
+    }
+    renderBugHuntDetail(bug);
+    return;
+  }
+
+  const solved = store.getSolvedBugs();
+  const cards = BUG_HUNT.map((bug) => {
+    const isSolved = solved.includes(bug.id);
+    return `<a class="bug-card${isSolved ? " is-solved" : ""}" href="#/bugjacht/${encodeURIComponent(bug.id)}">
+      <span class="bug-emoji" aria-hidden="true">${e(bug.emoji)}</span>
+      <div class="bug-card-body">
+        <div class="bug-card-top">
+          <span class="meta-pill">🎚 ${e(ct(bug.level))}</span>
+          ${isSolved ? `<span class="bug-solved-badge">✓ ${t("Opgelost")}</span>` : ""}
+        </div>
+        <h3>${e(t(bug.title))}</h3>
+        <p>${e(t(bug.intro))}</p>
+      </div>
+      <span class="bug-card-arrow" aria-hidden="true">${isSolved ? "✓" : "→"}</span>
+    </a>`;
+  }).join("");
+
+  app.innerHTML = `<div class="bug-page">
+    <div class="bug-hero">
+      <p class="eyebrow">EasyCodey · bug-jacht</p>
+      <h1>${t("Vind de fout. Leer sneller debuggen.")}</h1>
+      <p>${t("Elk stukje code heeft precies één duidelijke fout. Voer het uit, vergelijk de uitvoer en zoek de oplossing. Geen oneindige loops, beloofd.")}</p>
+      <p class="bug-progress">${t("Opgelost:")} <strong>${solved.length}</strong> / ${BUG_HUNT.length}</p>
+    </div>
+    <div class="bug-grid">${cards}</div>
+  </div>`;
+  document.title = t("Bug-jacht — EasyCodey");
+}
+
+function renderBugHuntDetail(bug) {
+  const solved = store.getSolvedBugs().includes(bug.id);
+  app.innerHTML = `<div class="bug-page bug-detail">
+    <a class="back-link" href="#/bugjacht">← ${t("Alle bugs")}</a>
+    <div class="bug-detail-head">
+      <span class="bug-emoji" aria-hidden="true">${e(bug.emoji)}</span>
+      <div>
+        <p class="eyebrow">${t("Bug-jacht")} · ${e(ct(bug.level))}</p>
+        <h1>${e(t(bug.title))}</h1>
+        <p>${e(t(bug.intro))}</p>
+        ${solved ? `<span class="bug-solved-badge">✓ ${t("Deze bug heb je al opgelost")}</span>` : ""}
+      </div>
+    </div>
+
+    <div class="bug-workbench">
+      <section class="bug-pane">
+        <h2>${t("De code")}</h2>
+        <pre class="bug-code"><code>${e(bug.broken)}</code></pre>
+        <div class="bug-actions">
+          <button class="btn brand" type="button" data-action="bughunt-run" data-bug-id="${e(bug.id)}">🚀 ${t("Voer uit")}</button>
+          <button class="btn ghost" type="button" data-action="bughunt-hint">💡 ${t("Hint")}</button>
+          <button class="btn ghost" type="button" data-action="bughunt-solution">🔧 ${t("Toon oplossing")}</button>
+        </div>
+        <div class="bug-hint" id="bughunt-hint" hidden>
+          <strong>${t("Hint")}</strong>
+          <p>${e(t(bug.hint))}</p>
+        </div>
+        <div class="bug-solution" id="bughunt-solution" hidden>
+          <strong>${t("Oplossing")}</strong>
+          <pre class="bug-code"><code>${e(bug.fix)}</code></pre>
+          <p>${e(t(bug.explanation))}</p>
+        </div>
+      </section>
+
+      <section class="bug-pane">
+        <h2>${t("Verwachte uitvoer")}</h2>
+        <pre class="bug-expected"><code>${e(bug.expected)}</code></pre>
+        <h2>${t("Jouw uitvoer")}</h2>
+        <pre class="bug-output" id="bughunt-output" aria-live="polite">${t("Uitvoer verschijnt hier.")}</pre>
+        <div class="bug-result" id="bughunt-result" hidden></div>
+      </section>
+    </div>
+  </div>`;
+  document.title = `${t(bug.title)} — EasyCodey`;
+}
+
+async function runBugHunt(id) {
+  const bug = findBug(id);
+  if (!bug) return;
+  const outputEl = document.querySelector("#bughunt-output");
+  const resultEl = document.querySelector("#bughunt-result");
+  const runButton = document.querySelector('[data-action="bughunt-run"]');
+  if (!outputEl || !resultEl) return;
+
+  if (runButton) runButton.disabled = true;
+  outputEl.textContent = t("Bezig…");
+  outputEl.classList.remove("is-error");
+  resultEl.hidden = true;
+
+  let output = "";
+  let failed = false;
+  const append = (text) => {
+    output += text + "\n";
+    outputEl.textContent = output;
+  };
+
+  try {
+    await executePython(bug.broken, append);
+  } catch (error) {
+    failed = true;
+    const message = String(error?.message || error || t("Onbekende fout"));
+    output += `${output ? "\n" : ""}${message}`;
+    outputEl.textContent = output;
+  }
+
+  outputEl.textContent = output.trim() || t("(geen uitvoer)");
+  const passed = !failed && outputMatches(output, bug.expected);
+  resultEl.hidden = false;
+
+  if (passed) {
+    store.markBugSolved(bug.id);
+    resultEl.className = "bug-result is-ok";
+    resultEl.innerHTML = `<strong>✅ ${t("Gevonden! De uitvoer klopt.")}</strong>
+      <p>${t("Bekijk de oplossing hiernaast en onthoud de fout voor de volgende keer.")}</p>
+      <a class="btn ghost tiny" href="#/bugjacht">${t("Volgende bug")} →</a>`;
+    celebrate();
+    toast(t("Bug opgelost! 🎉"));
+  } else {
+    outputEl.classList.toggle("is-error", failed);
+    resultEl.className = "bug-result is-fail";
+    resultEl.innerHTML = `<strong>${t("Nog niet goed.")}</strong>
+      <p>${
+        failed
+          ? t("Python stopte met een fout. Lees de foutmelding en bekijk de hint.")
+          : t("De code loopt, maar de uitvoer is nog niet wat er verwacht wordt. Vergelijk regel voor regel.")
+      }</p>`;
+  }
+  if (runButton) runButton.disabled = false;
+}
+
 /* ------------------------------ AI-paneel ------------------------------ */
 
 function updateAIStatus() {
@@ -3500,7 +4147,16 @@ function updateAIStatus() {
   const mode = aiMode(settings, serverConfig);
   const configured = isAIConfigured(settings, serverConfig);
   aiStatusEl.classList.toggle("offline", !configured);
-  aiStatusEl.innerHTML = `<span class="dot"></span> ${e(aiModeLabel(mode))}`;
+  const countsQuota = configured && (mode === "server" || mode === "free");
+  const quota = countsQuota ? pro.aiQuota() : null;
+  const quotaText = !quota
+    ? ""
+    : quota.unlimited
+      ? ` <span class="ai-quota">· ${t("onbeperkt")}</span>`
+      : quota.remaining > 0
+        ? ` <span class="ai-quota">· ${t("nog")} ${quota.remaining} ${t("vragen vandaag")}</span>`
+        : ` <span class="ai-quota is-empty">· ${t("daglimiet bereikt")}</span>`;
+  aiStatusEl.innerHTML = `<span class="dot"></span> ${e(aiModeLabel(mode))}${quotaText}`;
   aiSetupEl.hidden = configured;
 
   if (!configured) {
@@ -3897,6 +4553,24 @@ async function sendAIMessage(text, { skipUser = false } = {}) {
   const settings = store.getSettings();
   const mode = aiMode(settings, serverConfig);
   const configured = isAIConfigured(settings, serverConfig);
+  const countsQuota = configured && (mode === "server" || mode === "free");
+
+  if (countsQuota && !pro.canAskAI()) {
+    const quota = pro.aiQuota();
+    const reply = cleanCoachReply(
+      `${t("Je daglimiet is bereikt.")} ${t("Je gebruikte vandaag")} ${quota.used} ${t("van de")} ${quota.limit} ${t(
+        "gratis AI-vragen."
+      )}\n\n${t("Met EasyCodey Pro krijg je 100 vragen per dag. De offline coach blijft altijd gratis.")}`
+    );
+    body.innerHTML = `${renderMarkdown(reply)}<a class="btn tiny" href="#/pro">✦ ${t("Bekijk EasyCodey Pro")}</a>`;
+    aiMessages.push({ role: "assistant", content: reply });
+    persistChatHistory();
+    setAIBusy(false);
+    updateAIStatus();
+    scrollAIMessages();
+    return;
+  }
+
   setAIBusy(true);
   aiStatusEl.innerHTML = '<span class="dot busy"></span> EasyCoach denkt na…';
 
@@ -3916,6 +4590,7 @@ async function sendAIMessage(text, { skipUser = false } = {}) {
   }
 
   let full = "";
+  if (countsQuota) pro.recordAIQuestion();
   try {
     await streamChat({
       messages: aiMessages.slice(-22),
@@ -4380,6 +5055,8 @@ function clearPlayground() {
   clearPythonError("playground");
   playgroundStatus.textContent = "";
   playgroundStatus.className = "playground-status";
+  const check = document.querySelector("#playground-check");
+  if (check) check.hidden = true;
   playgroundCode.focus();
 }
 
@@ -4432,6 +5109,51 @@ async function executePython(code, append) {
   await pyodide.runPythonAsync(code);
 }
 
+const CODE_CHECK_ICONS = { error: "⛔", warning: "⚠️", tip: "💡" };
+
+function renderCodeCheck(container, code) {
+  if (!container) return;
+  const result = checkPythonCode(code);
+  if (!result.findings.length) {
+    container.hidden = false;
+    container.className = "code-check is-ok";
+    container.innerHTML = `<div class="code-check-head"><span class="code-check-icon" aria-hidden="true">✅</span><strong>${t(
+      "Code-controle: geen duidelijke fout gevonden."
+    )}</strong></div>`;
+    return;
+  }
+
+  const { error, warning, tip } = result.counts;
+  const parts = [];
+  if (error) parts.push(`${error} ${t(error === 1 ? "fout" : "fouten")}`);
+  if (warning) parts.push(`${warning} ${t(warning === 1 ? "waarschuwing" : "waarschuwingen")}`);
+  if (tip) parts.push(`${tip} ${t(tip === 1 ? "tip" : "tips")}`);
+
+  const items = result.findings
+    .slice(0, 8)
+    .map(
+      (finding) => `<li class="code-check-item is-${finding.level}">
+        <span class="code-check-icon" aria-hidden="true">${CODE_CHECK_ICONS[finding.level] || "•"}</span>
+        <div>
+          <strong>${e(t(finding.title))}</strong>
+          <p>${e(t(finding.detail))}${
+            finding.extra ? ` <code>${e(finding.extra)}</code>` : ""
+          }${finding.line ? ` <span class="code-check-line">${t("regel")} ${finding.line}</span>` : ""}</p>
+        </div>
+      </li>`
+    )
+    .join("");
+
+  container.hidden = false;
+  container.className = `code-check ${error ? "has-errors" : "has-warnings"}`;
+  container.innerHTML = `<div class="code-check-head">
+      <span class="code-check-icon" aria-hidden="true">${error ? "⛔" : "🔎"}</span>
+      <strong>${t("Code-controle")}</strong>
+      <span class="code-check-counts">${parts.join(" · ")}</span>
+    </div>
+    <ul class="code-check-list">${items}</ul>`;
+}
+
 async function runPlayground() {
   if (!playgroundCode.value.trim()) {
     playgroundStatus.className = "playground-status error";
@@ -4444,6 +5166,7 @@ async function runPlayground() {
   playgroundOutput.classList.remove("error");
   playgroundOutput.setAttribute("aria-busy", "true");
   clearPythonError("playground");
+  renderCodeCheck(document.querySelector("#playground-check"), playgroundCode.value);
   playgroundStatus.className = "playground-status busy";
   playgroundStatus.textContent = pyodideLoaded ? "Bezig…" : "Python laden (eenmalig, ±10 MB)…";
 
@@ -4717,6 +5440,10 @@ function initEditorDecorations() {
 function renderEditor(params) {
   const projectId = params.get("project");
   const project = projectId ? findIdea(projectId) : null;
+  if (project && !pro.isIdeaUnlocked(project)) {
+    renderLockedDetail(project);
+    return;
+  }
   const exampleKey = params.get("voorbeeld");
   const hasExample = Boolean(exampleKey && PLAYGROUND_EXAMPLES[exampleKey]);
   const editorProjectId = project ? project.id : "";
@@ -4822,6 +5549,7 @@ function renderEditor(params) {
           </div>
         </div>
         <pre class="editor-output" id="editor-output" aria-live="polite">Uitvoer verschijnt hier.</pre>
+        <div class="code-check" id="editor-check" hidden></div>
         <div class="python-error-actions">
           <button class="btn ghost tiny" type="button" id="editor-ai-help" data-action="ask-error" data-source="editor" hidden>✦ Vraag EasyCoach om hulp</button>
           <button class="btn ghost tiny" type="button" id="editor-jump-error" data-action="jump-error-line" data-source="editor" hidden>Bekijk regel</button>
@@ -4847,6 +5575,8 @@ function renderEditor(params) {
     store.saveEditorDraft(textarea.value, editorProjectId);
     saveStatus.textContent = "Opgeslagen";
     saveStatus.className = "editor-save-status";
+    const check = document.querySelector("#editor-check");
+    if (check) check.hidden = true;
   });
 
   textarea.addEventListener("keydown", (event) => {
@@ -4904,6 +5634,7 @@ async function runEditorCode() {
   output.classList.remove("error");
   output.setAttribute("aria-busy", "true");
   clearPythonError("editor");
+  renderCodeCheck(document.querySelector("#editor-check"), textarea.value);
   status.className = "playground-status busy";
   status.textContent = pyodideLoaded ? "Bezig…" : "Python laden (eenmalig, ±10 MB)…";
 
@@ -4957,6 +5688,8 @@ function clearEditorOutput() {
     output.classList.remove("error");
   }
   clearPythonError("editor");
+  const check = document.querySelector("#editor-check");
+  if (check) check.hidden = true;
   if (status) {
     status.textContent = "";
     status.className = "playground-status";
@@ -5008,6 +5741,10 @@ async function copyEditorCode(button) {
 function programIdea(ideaId) {
   const idea = findIdea(ideaId);
   if (!idea) return;
+  if (!pro.isIdeaUnlocked(idea)) {
+    navigate(`#/pro?project=${encodeURIComponent(idea.id)}`);
+    return;
+  }
   analytics.trackEvent("programmeer-zelf");
   const draft = store.getEditorDraft();
   const looksLikeProjectCode =
@@ -5022,6 +5759,10 @@ function programIdea(ideaId) {
 async function playIdea(ideaId) {
   const idea = findIdea(ideaId);
   if (!idea) return;
+  if (!pro.isIdeaUnlocked(idea)) {
+    navigate(`#/pro?project=${encodeURIComponent(idea.id)}`);
+    return;
+  }
   analytics.trackEvent("project-uitgevoerd");
   openPlayground(combinedIdeaCode(idea));
   await runPlayground();
@@ -5284,6 +6025,25 @@ document.addEventListener("click", (event) => {
     if (action === "open-donate") openDonate();
     if (action === "close-donate") closeDonate();
     if (action === "copy-iban") copyIban();
+    if (action === "activate-pro") activateProFromForm();
+    if (action === "quiz-submit") submitQuiz();
+    if (action === "quiz-retry") {
+      if (quizSession) {
+        quizSession.answers = new Array(quizSession.questions.length).fill(null);
+        quizSession.submitted = false;
+        quizSession.result = null;
+        renderQuiz(new URLSearchParams({ mijlpaal: String(quizSession.milestone) }));
+      }
+    }
+    if (action === "bughunt-run") runBugHunt(actionEl.dataset.bugId || "");
+    if (action === "bughunt-hint") {
+      const hint = document.querySelector("#bughunt-hint");
+      if (hint) hint.hidden = false;
+    }
+    if (action === "bughunt-solution") {
+      const solution = document.querySelector("#bughunt-solution");
+      if (solution) solution.hidden = false;
+    }
     if (action === "open-playground") openPlayground();
     if (action === "close-playground") closePlayground();
     if (action === "install-app") openInstall();

@@ -48,6 +48,13 @@ const DONATE_NOTE = String(process.env.DONATE_NOTE || siteConfig.donateNote || "
 const DONATE_IBAN = String(process.env.DONATE_IBAN || siteConfig.donateIban || "").trim();
 const DONATE_NAME = String(process.env.DONATE_NAME || siteConfig.donateName || "").trim();
 const DONATE_BANK = String(process.env.DONATE_BANK || siteConfig.donateBank || "").trim();
+const PRO_CHECKOUT_URL = String(process.env.PRO_CHECKOUT_URL || siteConfig.proCheckoutUrl || "").trim();
+const PRO_LIFETIME_CHECKOUT_URL = String(
+  process.env.PRO_LIFETIME_CHECKOUT_URL || siteConfig.proLifetimeCheckoutUrl || ""
+).trim();
+const PRO_CONTACT_EMAIL = String(
+  process.env.PRO_CONTACT_EMAIL || siteConfig.proContactEmail || "yousefabujarad2014@gmail.com"
+).trim();
 const SITE_URL = String(process.env.SITE_URL || "https://yousefabujarad2014-beep.github.io/easycodey").replace(/\/+$/, "");
 
 // Optionele echte accounts. Uit = de app werkt alleen met lokale profielen.
@@ -393,7 +400,10 @@ const server = http.createServer(async (req, res) => {
       donateNote: DONATE_NOTE,
       donateIban: DONATE_IBAN,
       donateName: DONATE_NAME,
-      donateBank: DONATE_BANK
+      donateBank: DONATE_BANK,
+      proCheckoutUrl: PRO_CHECKOUT_URL,
+      proLifetimeCheckoutUrl: PRO_LIFETIME_CHECKOUT_URL,
+      proContactEmail: PRO_CONTACT_EMAIL
     });
   }
 

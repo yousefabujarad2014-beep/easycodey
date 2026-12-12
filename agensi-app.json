@@ -1,0 +1,32 @@
+{
+  "id": "easycodey",
+  "name": "EasyCodey",
+  "type": "webapp",
+  "version": "2.0.0",
+  "language": ["nl", "en", "fr"],
+  "summary": "Gratis leerplatform om Python te leren met 161 stap-voor-stap projecten, een offline editor en een AI-coach.",
+  "description": "EasyCodey helpt beginners en gevorderden Python leren door echte projecten te bouwen. De app bevat 161 projecten, een browser-editor met Python-uitvoer, automatische code-controle, bug-jacht, mini-quizzen, voortgang en een AI-coach.",
+  "url": "https://yousefabujarad2014-beep.github.io/easycodey/",
+  "localStart": "index.html",
+  "category": ["education", "programming", "python"],
+  "audience": ["kinderen", "tieners", "beginners", "scholen"],
+  "features": [
+    "161 Python-projecten",
+    "NL/EN/FR taalwissel",
+    "Offline PWA",
+    "Python-editor in de browser",
+    "Automatische code-controle",
+    "Bug-jacht",
+    "Mini-quiz na elke 5 projecten",
+    "AI-coach",
+    "Voortgang en diploma's"
+  ],
+  "pricing": {
+    "free": "Eerste 25 projecten en de offline editor",
+    "proYear": "EUR 29 per jaar",
+    "proLifetime": "EUR 39 levenslang"
+  },
+  "contact": "yousefabujarad2014@gmail.com",
+  "owner": "Yousef Abujarad",
+  "status": "active"
+}

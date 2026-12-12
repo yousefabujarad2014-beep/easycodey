@@ -15,5 +15,8 @@
   "donateNote": "Elke bijdrage helpt om EasyCodey online te houden en nieuwe projecten toe te voegen.",
   "donateIban": "BE69 0638 3621 2278",
   "donateName": "Yousef Abujarad (EasyCodey)",
-  "donateBank": "Belfius"
+  "donateBank": "Belfius",
+  "proCheckoutUrl": "",
+  "proLifetimeCheckoutUrl": "",
+  "proContactEmail": "yousefabujarad2014@gmail.com"
 }

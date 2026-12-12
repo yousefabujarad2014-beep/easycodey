@@ -734,7 +734,10 @@ const PATTERNS = [
   { re: /^(\d+) dagen op rij$/, en: "$1 days in a row", fr: "$1 jours d'affilée" },
   { re: /^(\d+) dag op rij$/, en: "$1 day in a row", fr: "$1 jour d'affilée" },
   { re: /^Regel (\d+), kolom (\d+)$/, en: "Line $1, column $2", fr: "Ligne $1, colonne $2" },
-  { re: /^(\d+) projecten geïndexeerd$/, en: "$1 projects indexed", fr: "$1 projets indexés" }
+  { re: /^(\d+) projecten geïndexeerd$/, en: "$1 projects indexed", fr: "$1 projets indexés" },
+  { re: /^Er staat een (.+) zonder bijpassend openingshaakje\. Controleer je haakjes\.$/, en: "There is a $1 without a matching opening bracket. Check your brackets.", fr: "Il y a un $1 sans parenthèse d'ouverture correspondante. Vérifiez vos parenthèses." },
+  { re: /^Dit haakje \((.+)\) wordt niet meer gesloten\. Tel je haakjes per regel\.$/, en: "This bracket ($1) is never closed. Count your brackets per line.", fr: "Cette parenthèse ($1) n'est jamais fermée. Comptez vos parenthèses par ligne." },
+  { re: /^Na (.+) hoort een dubbele punt aan het einde van de regel\.$/, en: "After $1 there should be a colon at the end of the line.", fr: "Après $1, il faut un deux-points à la fin de la ligne." }
 ];
 
 let locale = detectLocale();
