@@ -73,6 +73,126 @@ const OVERRIDES = {
   "Vraag een klaspakket aan": {
     en: "Request a class package",
     fr: "Demander un forfait classe"
+  },
+  "De eerste 50 projecten zijn gratis.": {
+    en: "The first 50 projects are free.",
+    fr: "Les 50 premiers projets sont gratuits."
+  },
+  "Vanaf € 14,99 per jaar": {
+    en: "From € 14.99 per year",
+    fr: "À partir de 14,99 € par an"
+  },
+  "De eerste 50 projecten zijn gratis. Met Pro ontgrendel je alle 161 projecten met volledige uitleg, code en stappenplannen.": {
+    en: "The first 50 projects are free. With Pro you unlock all 161 projects with full explanations, code and step-by-step plans.",
+    fr: "Les 50 premiers projets sont gratuits. Avec Pro, vous débloquez les 161 projets avec des explications complètes, du code et des plans étape par étape."
+  },
+  "Alle 161 projecten, ook na de eerste 50": {
+    en: "All 161 projects, even after the first 50",
+    fr: "Les 161 projets, même après les 50 premiers"
+  },
+  "Je gebruikt nu de gratis versie met de eerste 50 projecten.": {
+    en: "You are now using the free version with the first 50 projects.",
+    fr: "Vous utilisez désormais la version gratuite avec les 50 premiers projets."
+  },
+  "De eerste 50 projecten en de offline editor blijven gratis. Pro ontgrendelt de rest en geeft je meer ruimte om te vragen, te proberen en te bouwen.": {
+    en: "The first 50 projects and the offline editor remain free. Pro unlocks the rest and gives you more room to ask, try and build.",
+    fr: "Les 50 premiers projets et l'éditeur hors ligne restent gratuits. Pro débloque le reste et vous donne plus de place pour poser des questions, essayer et construire."
+  },
+  "Ook de projecten na de eerste 50, met alle uitleg, code en stappen.": {
+    en: "Also the projects after the first 50, with all explanations, code and steps.",
+    fr: "Aussi les projets après les 50 premiers, avec toutes les explications, le code et les étapes."
+  },
+  "Voor 3 personen": {
+    en: "For 3 people",
+    fr: "Pour 3 personnes"
+  },
+  "Gebruik dezelfde toegangscode op maximaal 3 toestellen.": {
+    en: "Use the same access code on up to 3 devices.",
+    fr: "Utilisez le même code d'accès sur 3 appareils maximum."
+  },
+  "Alle 161 projecten, 1 jaar lang, voor 3 personen.": {
+    en: "All 161 projects, for 1 year, for 3 people.",
+    fr: "Les 161 projets, pendant 1 an, pour 3 personnes."
+  },
+  "Alle 161 projecten, voor altijd, voor 3 personen.": {
+    en: "All 161 projects, forever, for 3 people.",
+    fr: "Les 161 projets, pour toujours, pour 3 personnes."
+  },
+  "Scan de QR of mail ons voor een code.": {
+    en: "Scan the QR code or email us for a code.",
+    fr: "Scannez le QR code ou envoyez-nous un email pour un code."
+  },
+  "De online betaalknop wordt binnenkort toegevoegd. Scan de QR of mail ons voor een persoonlijke toegangscode.": {
+    en: "The online payment button will be added soon. Scan the QR code or email us for a personal access code.",
+    fr: "Le bouton de paiement en ligne sera bientôt ajouté. Scannez le QR code ou envoyez-nous un email pour un code d'accès personnel."
+  },
+  "Betaal met je bankapp": {
+    en: "Pay with your banking app",
+    fr: "Payez avec votre app bancaire"
+  },
+  "Scan de QR met je bankapp. Bedrag en mededeling staan al klaar.": {
+    en: "Scan the QR code with your banking app. The amount and payment reference are already filled in.",
+    fr: "Scannez le QR code avec votre app bancaire. Le montant et la communication sont déjà remplis."
+  },
+  "Betaal-QR voor EasyCodey Pro": {
+    en: "Payment QR for EasyCodey Pro",
+    fr: "QR de paiement pour EasyCodey Pro"
+  },
+  "De QR kon niet geladen worden. Mail ons voor een code.": {
+    en: "The QR code could not be loaded. Email us for a code.",
+    fr: "Le QR code n'a pas pu être chargé. Envoyez-nous un email pour un code."
+  },
+  "IBAN": {
+    en: "IBAN",
+    fr: "IBAN"
+  },
+  "Bedrag": {
+    en: "Amount",
+    fr: "Montant"
+  },
+  "Mededeling": {
+    en: "Payment reference",
+    fr: "Communication"
+  },
+  "EasyCodey Pro jaar": {
+    en: "EasyCodey Pro year",
+    fr: "EasyCodey Pro année"
+  },
+  "EasyCodey Pro levenslang": {
+    en: "EasyCodey Pro lifetime",
+    fr: "EasyCodey Pro à vie"
+  },
+  "Na je betaling: mail ons je naam en de mededeling. Je krijgt je toegangscode per e-mail.": {
+    en: "After your payment: email us your name and the payment reference. You will receive your access code by email.",
+    fr: "Après votre paiement : envoyez-nous votre nom et la communication. Vous recevrez votre code d'accès par email."
+  },
+  "Een schoolpakket voor je hele school: alle 161 projecten, de AI-coach en het Pro-certificaat. Twee schooljaren lang.": {
+    en: "A school package for your entire school: all 161 projects, the AI coach and the Pro certificate. For two school years.",
+    fr: "Un forfait scolaire pour toute votre école : les 161 projets, le coach IA et le certificat Pro. Pour deux années scolaires."
+  },
+  "Onbeperkt aantal leerlingen": {
+    en: "Unlimited number of students",
+    fr: "Nombre illimité d'élèves"
+  },
+  "voor 2 schooljaren": {
+    en: "for 2 school years",
+    fr: "pour 2 années scolaires"
+  },
+  "Vraag een schoolpakket aan": {
+    en: "Request a school package",
+    fr: "Demander un forfait scolaire"
+  },
+  "Ja. Voor scholen is er een schoolpakket van € 199,99 voor 2 schooljaren en een onbeperkt aantal leerlingen. Mail ons voor een offerte op maat.": {
+    en: "Yes. For schools there is a school package of € 199.99 for 2 school years and an unlimited number of students. Email us for a custom quote.",
+    fr: "Oui. Pour les écoles, il existe un forfait scolaire de 199,99 € pour 2 années scolaires et un nombre illimité d'élèves. Envoyez-nous un email pour un devis sur mesure."
+  },
+  "Met hoeveel personen kan ik Pro gebruiken?": {
+    en: "How many people can use Pro?",
+    fr: "Combien de personnes peuvent utiliser Pro ?"
+  },
+  "Met maximaal 3 personen. Je gebruikt dezelfde toegangscode op maximaal 3 toestellen.": {
+    en: "Up to 3 people. You use the same access code on up to 3 devices.",
+    fr: "Jusqu'à 3 personnes. Vous utilisez le même code d'accès sur 3 appareils maximum."
   }
 };
 

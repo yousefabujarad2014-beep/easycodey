@@ -5,24 +5,29 @@
 import { IDEAS } from "../data/index.js";
 import * as store from "./store.js";
 
-export const FREE_PROJECT_COUNT = 25;
+export const FREE_PROJECT_COUNT = 50;
 
 export const PRO_PLANS = [
   {
     id: "jaar",
     name: "Jaar",
-    price: 29,
+    price: 14.99,
     period: "per jaar",
-    note: "Alle 161 projecten, 1 jaar lang."
+    note: "Alle 161 projecten, 1 jaar lang, voor 3 personen."
   },
   {
     id: "levenslang",
     name: "Levenslang",
-    price: 39,
+    price: 99.99,
     period: "eenmalig",
-    note: "Alle 161 projecten, voor altijd."
+    note: "Alle 161 projecten, voor altijd, voor 3 personen."
   }
 ];
+
+/* Prijzen tonen met een komma, zoals in België en Nederland gebruikelijk. */
+export function formatPrice(value) {
+  return Number(value).toFixed(2).replace(".", ",");
+}
 
 export const AI_LIMITS = {
   free: 5,
@@ -33,6 +38,7 @@ const YEAR_MS = 365 * 24 * 60 * 60 * 1000;
 const ALPHABET = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 const CODE_PREFIX = "ECY";
 const CODE_LENGTH = 15; // ECY + 12 tekens
+const PLAN_LETTERS = { jaar: "Y", levenslang: "L" };
 
 function dayKey(date = new Date()) {
   const year = date.getFullYear();
@@ -86,7 +92,7 @@ export function isProActive() {
   return proStatus().active;
 }
 
-/* De eerste 25 projecten en alle eigen projecten zijn altijd gratis. */
+/* De eerste 50 projecten en alle eigen projecten zijn altijd gratis. */
 export function isIdeaUnlocked(idea) {
   if (!idea) return false;
   if (idea.custom) return true;
@@ -172,6 +178,36 @@ export function activateProCode(input) {
 
 export function deactivatePro() {
   store.clearPro();
+}
+
+/* Genereert een nieuwe geldige Pro-code (voor de eigenaar). De code werkt in de
+   app op basis van formaat + checksum; er is geen server die "eenmalig gebruikt"
+   afdwingt, tenzij je later een eigen teller/worker toevoegt. */
+export function generateProCode(plan = "jaar") {
+  const planLetter = PLAN_LETTERS[plan] || "Y";
+  const values = new Uint32Array(11);
+  if (globalThis.crypto?.getRandomValues) globalThis.crypto.getRandomValues(values);
+  else for (let i = 0; i < values.length; i += 1) values[i] = Math.floor(Math.random() * 0xffffffff);
+
+  let body = planLetter;
+  for (let i = 0; body.length < 11; i += 1) body += ALPHABET[values[i] % ALPHABET.length];
+  const sum = [...body].reduce((total, character) => total + ALPHABET.indexOf(character), 0);
+  const raw = `${CODE_PREFIX}${body}${ALPHABET[sum % ALPHABET.length]}`;
+  return formatProCode(raw);
+}
+
+export function generateProCodes(count = 10, plan = "jaar") {
+  const out = [];
+  const seen = new Set();
+  let guard = 0;
+  while (out.length < count && guard < count * 20) {
+    guard += 1;
+    const code = generateProCode(plan);
+    if (seen.has(code)) continue;
+    seen.add(code);
+    out.push(code);
+  }
+  return out;
 }
 
 /* De AI-daglimiet: gratis 5 vragen per dag, Pro 100. De eigenaar is onbeperkt.

@@ -91,7 +91,7 @@ function showCodeFallback(root) {
 }
 
 const LIVE_URL = "https://yousefabujarad2014-beep.github.io/easycodey/";
-const APP_VERSION = "v26";
+const APP_VERSION = "v27";
 const VOICE_KEY = "easycodey.ai.voice.v1";
 const OWNER_CODE_HASH = "j0qwup";
 const OWNER_SESSION_KEY = "easycodey.owner.unlocked.v1";
@@ -242,12 +242,12 @@ function renderProBanner() {
   return `<section class="pro-banner">
     <div class="pro-banner-copy">
       <span class="pro-badge">✦ EasyCodey Pro</span>
-      <strong>${t("De eerste 25 projecten zijn gratis.")}</strong>
+      <strong>${t("De eerste 50 projecten zijn gratis.")}</strong>
       <p>${t("Ontgrendel alle 161 projecten, een hogere AI-limiet en een Pro-certificaat.")}</p>
     </div>
     <div class="pro-banner-actions">
       <a class="btn brand" href="#/pro">${t("Bekijk Pro")} →</a>
-      <span class="pro-banner-price">${t("Vanaf € 29 per jaar")}</span>
+      <span class="pro-banner-price">${t("Vanaf € 14,99 per jaar")}</span>
     </div>
   </section>`;
 }
@@ -1209,6 +1209,24 @@ function renderOwner() {
           externe meetdienst nodig. Jouw eigen toestel telt nooit mee.
         </p>
       </div>
+    </section>
+
+    <section class="panel owner-panel">
+      <h2>Pro-codes</h2>
+      <p class="profile-text">
+        Genereer toegangscodes voor EasyCodey Pro. Deze codes werken in de app (formaat + controle).
+        Er is nog geen server die bijhoudt of een code al gebruikt is, dus bewaar ze zelf veilig.
+      </p>
+      <div class="profile-actions">
+        <button class="btn brand" type="button" data-action="owner-codes-year">Maak 10 jaarcodes</button>
+        <button class="btn ghost" type="button" data-action="owner-codes-life">Maak 10 levenslangcodes</button>
+        <button class="btn ghost" type="button" data-action="owner-codes-copy">Kopieer codes</button>
+      </div>
+      <label class="field" style="margin-top:14px;">
+        <span>Gegenereerde codes</span>
+        <textarea id="owner-codes-output" rows="8" readonly placeholder="Klik op een knop om codes te maken."></textarea>
+      </label>
+      <p class="static-note">Tip: geef elke klant een andere code en noteer aan wie je hem gaf.</p>
     </section>
 
     <section class="panel owner-panel">
@@ -2497,7 +2515,7 @@ function renderLockedDetail(idea) {
   const priceCards = pro.PRO_PLANS.map(
     (plan) => `<div class="pro-price-card${plan.id === "levenslang" ? " is-featured" : ""}">
       <span class="pro-price-name">${e(t(plan.name))}</span>
-      <strong class="pro-price-amount">€ ${plan.price}</strong>
+      <strong class="pro-price-amount">€ ${pro.formatPrice(plan.price)}</strong>
       <span class="pro-price-period">${e(t(plan.period))}</span>
       <p>${e(t(plan.note))}</p>
     </div>`
@@ -2531,9 +2549,9 @@ function renderLockedDetail(idea) {
       <span class="paywall-lock" aria-hidden="true">🔒</span>
       <p class="eyebrow">EasyCodey Pro</p>
       <h2>${t("Dit project zit in EasyCodey Pro.")}</h2>
-      <p>${t("De eerste 25 projecten zijn gratis. Met Pro ontgrendel je alle 161 projecten met volledige uitleg, code en stappenplannen.")}</p>
+      <p>${t("De eerste 50 projecten zijn gratis. Met Pro ontgrendel je alle 161 projecten met volledige uitleg, code en stappenplannen.")}</p>
       <ul class="pro-feature-list">
-        <li>${t("Alle 161 projecten, ook na de eerste 25")}</li>
+        <li>${t("Alle 161 projecten, ook na de eerste 50")}</li>
         <li>${t("Een hogere AI-limiet: 100 vragen per dag")}</li>
         <li>${t("Een persoonlijk Pro-certificaat")}</li>
         <li>${t("De offline editor blijft altijd gratis")}</li>
@@ -3682,11 +3700,43 @@ function payableHref(plan, url) {
 
 function schoolHref() {
   const contact = serverConfig.proContactEmail || "yousefabujarad2014@gmail.com";
-  const subject = encodeURIComponent("EasyCodey klaspakket");
+  const subject = encodeURIComponent("EasyCodey schoolpakket");
   const body = encodeURIComponent(
-    `Hallo,\n\nIk wil graag een klaspakket voor EasyCodey aanvragen.\n\nSchool: \nAantal leerlingen: \nMijn naam: \n\nBedankt!`
+    `Hallo,\n\nIk wil graag een schoolpakket voor EasyCodey aanvragen.\n\nSchool: \nAantal leerlingen: \nGewenste startdatum: \nMijn naam: \n\nBedankt!`
   );
   return `mailto:${contact}?subject=${subject}&body=${body}`;
+}
+
+/* EPC-QR: een betaalverzoek dat Belgische en Europese bankapps scannen.
+   Na het scannen staan IBAN, bedrag en mededeling al ingevuld. */
+function epcPaymentPayload(plan) {
+  const amount = Number(plan.price).toFixed(2);
+  const message = plan.id === "levenslang" ? "EasyCodey Pro levenslang" : "EasyCodey Pro jaar";
+  return [
+    "BCD",
+    "002",
+    "1",
+    "SCT",
+    "Yousef Abujarad (EasyCodey)",
+    "BE69063836212278",
+    `EUR${amount}`,
+    "",
+    "",
+    message,
+    ""
+  ].join("\n");
+}
+
+function paymentQrSvg(plan) {
+  if (typeof window.qrcode !== "function") return "";
+  try {
+    const qr = window.qrcode(0, "M");
+    qr.addData(epcPaymentPayload(plan));
+    qr.make();
+    return qr.createSvgTag({ cellSize: 4, margin: 2, scalable: true });
+  } catch (error) {
+    return "";
+  }
 }
 
 function renderPro(params = new URLSearchParams()) {
@@ -3716,13 +3766,13 @@ function renderPro(params = new URLSearchParams()) {
     return `<article class="pro-price-card${plan.id === "levenslang" ? " is-featured" : ""}">
       ${plan.id === "levenslang" ? `<span class="pro-popular">${t("Meest gekozen")}</span>` : ""}
       <span class="pro-price-name">${e(t(plan.name))}</span>
-      <strong class="pro-price-amount">€ ${plan.price}</strong>
+      <strong class="pro-price-amount">€ ${pro.formatPrice(plan.price)}</strong>
       <span class="pro-price-period">${e(t(plan.period))}</span>
       <p>${e(t(plan.note))}</p>
       <a class="btn ${plan.id === "levenslang" ? "brand" : "ghost"}" href="${e(
-        payableHref(`${t(plan.name)} — € ${plan.price}`, url)
+        payableHref(`${t(plan.name)} — € ${pro.formatPrice(plan.price)}`, url)
       )}"${url ? ' target="_blank" rel="noopener"' : ""}>${e(label)}</a>
-      ${url ? "" : `<span class="pro-price-fallback">${t("Online betalen volgt binnenkort. Mail ons voor een code.")}</span>`}
+      ${url ? "" : `<span class="pro-price-fallback">${t("Scan de QR of mail ons voor een code.")}</span>`}
     </article>`;
   }).join("");
 
@@ -3750,7 +3800,7 @@ function renderPro(params = new URLSearchParams()) {
         <span class="pro-status-icon" aria-hidden="true">🔓</span>
         <div>
           <strong>${t("Nog geen Pro")}</strong>
-          <p>${t("Je gebruikt nu de gratis versie met de eerste 25 projecten.")}</p>
+          <p>${t("Je gebruikt nu de gratis versie met de eerste 50 projecten.")}</p>
           <p class="pro-status-quota">${t("AI-coach vandaag:")} ${quota.used} / ${quota.limit}</p>
         </div>
       </section>`;
@@ -3759,7 +3809,7 @@ function renderPro(params = new URLSearchParams()) {
     <section class="pro-hero">
       <p class="eyebrow">EasyCodey · Pro</p>
       <h1>${t("Alle 161 projecten. Een hogere AI-limiet. Jouw tempo.")}</h1>
-      <p>${t("De eerste 25 projecten en de offline editor blijven gratis. Pro ontgrendelt de rest en geeft je meer ruimte om te vragen, te proberen en te bouwen.")}</p>
+      <p>${t("De eerste 50 projecten en de offline editor blijven gratis. Pro ontgrendelt de rest en geeft je meer ruimte om te vragen, te proberen en te bouwen.")}</p>
       ${project ? `<p class="pro-context-note">🔒 ${t("Je wilde dit project openen:")} <strong>${e(ct(project.title))}</strong></p>` : ""}
       <div class="pro-hero-actions">
         <a class="btn brand" href="#/pro?code=1">${t("Ik heb een code")}</a>
@@ -3775,13 +3825,38 @@ function renderPro(params = new URLSearchParams()) {
         <p>${t("Eén keer kiezen. Geen advertenties, geen verplicht abonnement en je gegevens blijven van jou.")}</p>
       </div>
       <div class="pro-feature-grid">
-        <div class="pro-feature"><span>📚</span><strong>${t("Alle 161 projecten")}</strong><p>${t("Ook de projecten na de eerste 25, met alle uitleg, code en stappen.")}</p></div>
+        <div class="pro-feature"><span>📚</span><strong>${t("Alle 161 projecten")}</strong><p>${t("Ook de projecten na de eerste 50, met alle uitleg, code en stappen.")}</p></div>
         <div class="pro-feature"><span>✦</span><strong>${t("100 AI-vragen per dag")}</strong><p>${t("Stel meer vragen aan EasyCoach. De offline coach blijft altijd gratis.")}</p></div>
+        <div class="pro-feature"><span>👥</span><strong>${t("Voor 3 personen")}</strong><p>${t("Gebruik dezelfde toegangscode op maximaal 3 toestellen.")}</p></div>
         <div class="pro-feature"><span>🎓</span><strong>${t("Pro-certificaat")}</strong><p>${t("Een persoonlijk certificaat dat je kunt printen of delen.")}</p></div>
         <div class="pro-feature"><span>⌨</span><strong>${t("Offline editor")}</strong><p>${t("De editor en Python in je browser blijven gratis, ook zonder Pro.")}</p></div>
       </div>
       <div class="pro-price-row">${priceCards}</div>
-      ${hasCheckout ? "" : `<p class="pro-payment-note">${t("De online betaalknop wordt binnenkort toegevoegd. Tot dan krijg je na contact een persoonlijke toegangscode.")}</p>`}
+      ${hasCheckout ? "" : `<p class="pro-payment-note">${t("De online betaalknop wordt binnenkort toegevoegd. Scan de QR of mail ons voor een persoonlijke toegangscode.")}</p>`}
+    </section>
+
+    <section class="panel pro-pay" id="betalen">
+      <div class="pro-pay-head">
+        <h2>${t("Betaal met je bankapp")}</h2>
+        <p>${t("Scan de QR met je bankapp. Bedrag en mededeling staan al klaar.")}</p>
+      </div>
+      <div class="pro-pay-grid">
+        ${pro.PRO_PLANS.map((plan) => {
+          const svg = paymentQrSvg(plan);
+          return `<article class="pro-pay-card">
+            <span class="pro-price-name">${e(t(plan.name))}</span>
+            <strong class="pro-pay-amount">€ ${pro.formatPrice(plan.price)}</strong>
+            <span class="pro-price-period">${e(t(plan.period))}</span>
+            ${svg ? `<div class="pro-pay-qr" role="img" aria-label="${t("Betaal-QR voor EasyCodey Pro")} ${e(t(plan.name))}">${svg}</div>` : `<p class="pro-pay-error">${t("De QR kon niet geladen worden. Mail ons voor een code.")}</p>`}
+            <dl class="pro-pay-details">
+              <div><dt>${t("IBAN")}</dt><dd>BE69 0638 3621 2278</dd></div>
+              <div><dt>${t("Bedrag")}</dt><dd>€ ${pro.formatPrice(plan.price)}</dd></div>
+              <div><dt>${t("Mededeling")}</dt><dd>${t(plan.id === "levenslang" ? "EasyCodey Pro levenslang" : "EasyCodey Pro jaar")}</dd></div>
+            </dl>
+          </article>`;
+        }).join("")}
+      </div>
+      <p class="pro-pay-note">${t("Na je betaling: mail ons je naam en de mededeling. Je krijgt je toegangscode per e-mail.")}</p>
     </section>
 
     <section class="pro-school" id="scholen">
@@ -3789,18 +3864,18 @@ function renderPro(params = new URLSearchParams()) {
         <span class="pro-school-icon" aria-hidden="true">🏫</span>
         <div>
           <h2>${t("Voor scholen en klassen")}</h2>
-          <p>${t("Een klaspakket voor je hele klas: alle 161 projecten, de AI-coach en het Pro-certificaat. Geen automatische verlenging.")}</p>
+          <p>${t("Een schoolpakket voor je hele school: alle 161 projecten, de AI-coach en het Pro-certificaat. Twee schooljaren lang.")}</p>
           <ul class="pro-school-list">
-            <li>${t("Tot 30 leerlingen")}</li>
+            <li>${t("Onbeperkt aantal leerlingen")}</li>
             <li>${t("Alle 161 projecten en de offline editor")}</li>
             <li>${t("Pro-certificaat voor elke leerling")}</li>
           </ul>
         </div>
       </div>
       <div class="pro-school-price">
-        <strong>€ 199</strong>
-        <span>${t("per schooljaar")}</span>
-        <a class="btn brand" href="${schoolHref()}">${t("Vraag een klaspakket aan")}</a>
+        <strong>€ 199,99</strong>
+        <span>${t("voor 2 schooljaren")}</span>
+        <a class="btn brand" href="${schoolHref()}">${t("Vraag een schoolpakket aan")}</a>
         <small>${t("Mail ons met je schoolnaam en het aantal leerlingen.")}</small>
       </div>
     </section>
@@ -3820,7 +3895,8 @@ function renderPro(params = new URLSearchParams()) {
       <details><summary>${t("Verandert er iets aan mijn voortgang?")}</summary><p>${t("Nee. Je voortgang, eigen projecten en editor-code blijven precies waar ze zijn.")}</p></details>
       <details><summary>${t("Werkt Pro ook offline?")}</summary><p>${t("Ja. Na de eerste keer laden werkt de app offline. De AI-coach heeft internet nodig, de projecten niet.")}</p></details>
       <details><summary>${t("Is dit een abonnement dat automatisch verlengt?")}</summary><p>${t("Nee. Je kiest een jaar of levenslang. Er wordt niets automatisch afgeschreven.")}</p></details>
-      <details><summary>${t("Kan ik Pro delen met mijn klas?")}</summary><p>${t("Ja. Voor scholen en klassen is er een klaspakket van € 199 per schooljaar voor maximaal 30 leerlingen. Mail ons voor een offerte op maat.")}</p></details>
+      <details><summary>${t("Met hoeveel personen kan ik Pro gebruiken?")}</summary><p>${t("Met maximaal 3 personen. Je gebruikt dezelfde toegangscode op maximaal 3 toestellen.")}</p></details>
+      <details><summary>${t("Kan ik Pro delen met mijn klas?")}</summary><p>${t("Ja. Voor scholen is er een schoolpakket van € 199,99 voor 2 schooljaren en een onbeperkt aantal leerlingen. Mail ons voor een offerte op maat.")}</p></details>
     </section>
   </div>`;
 
@@ -5980,7 +6056,7 @@ async function copyCode(button) {
 
 /* ------------------------------ events ------------------------------ */
 
-document.addEventListener("click", (event) => {
+document.addEventListener("click", async (event) => {
   const actionEl = event.target.closest("[data-action]");
   if (actionEl) {
     const action = actionEl.dataset.action;
@@ -6157,6 +6233,35 @@ document.addEventListener("click", (event) => {
       toast("Account verwijderd.");
     }
     if (action === "owner-export") ownerExportAll();
+    if (action === "owner-codes-year") {
+      const out = document.querySelector("#owner-codes-output");
+      if (out) out.value = pro.generateProCodes(10, "jaar").join("\n");
+      toast("10 jaarcodes gemaakt.");
+      return;
+    }
+    if (action === "owner-codes-life") {
+      const out = document.querySelector("#owner-codes-output");
+      if (out) out.value = pro.generateProCodes(10, "levenslang").join("\n");
+      toast("10 levenslangcodes gemaakt.");
+      return;
+    }
+    if (action === "owner-codes-copy") {
+      const out = document.querySelector("#owner-codes-output");
+      const value = out?.value.trim() || "";
+      if (!value) {
+        toast("Maak eerst codes.");
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(value);
+        toast("Codes gekopieerd.");
+      } catch {
+        out?.select();
+        document.execCommand("copy");
+        toast("Codes gekopieerd.");
+      }
+      return;
+    }
     if (action === "owner-counter-refresh") {
       loadOwnerCounter();
       toast("Cijfers worden opgehaald…");

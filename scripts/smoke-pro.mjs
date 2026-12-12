@@ -1,5 +1,5 @@
 import { IDEAS } from "../data/index.js";
-import { FREE_PROJECT_COUNT, validateProCode, activateProCode, proStatus, isIdeaUnlocked, aiQuota, recordAIQuestion, PRO_PLANS } from "../js/pro.js";
+import { FREE_PROJECT_COUNT, validateProCode, activateProCode, proStatus, isIdeaUnlocked, aiQuota, recordAIQuestion, PRO_PLANS, formatPrice, generateProCodes } from "../js/pro.js";
 import { checkPythonCode } from "../js/code-check.js";
 import { buildQuiz, quizResult } from "../js/quiz.js";
 import { BUG_HUNT, outputMatches } from "../js/bug-hunt.js";
@@ -15,8 +15,23 @@ console.log("Pro actief (leeg):", proStatus().active);
 if (proStatus().active) fail("Pro moet standaard uit staan");
 
 /* Gratis grens */
-if (!isIdeaUnlocked(IDEAS[FREE_PROJECT_COUNT - 1])) fail("Project 25 moet gratis zijn");
-if (isIdeaUnlocked(IDEAS[FREE_PROJECT_COUNT])) fail("Project 26 moet vergrendeld zijn");
+if (!isIdeaUnlocked(IDEAS[FREE_PROJECT_COUNT - 1])) fail("Project 50 moet gratis zijn");
+if (isIdeaUnlocked(IDEAS[FREE_PROJECT_COUNT])) fail("Project 51 moet vergrendeld zijn");
+if (FREE_PROJECT_COUNT !== 50) fail("Gratis grens moet 50 zijn");
+
+/* Prijzen */
+const yearPlan = PRO_PLANS.find((plan) => plan.id === "jaar");
+const lifePlan = PRO_PLANS.find((plan) => plan.id === "levenslang");
+if (yearPlan?.price !== 14.99) fail("Jaarprijs moet 14,99 zijn");
+if (lifePlan?.price !== 99.99) fail("Levenslangprijs moet 99,99 zijn");
+if (formatPrice(14.99) !== "14,99") fail("Prijsweergave moet een komma gebruiken");
+
+/* Eigenaarscodes */
+const generated = generateProCodes(10, "jaar");
+if (generated.length !== 10 || new Set(generated).size !== 10) fail("Eigenaarscodes moeten uniek zijn");
+if (!generated.every((code) => validateProCode(code).ok && validateProCode(code).plan === "jaar")) {
+  fail("Een gegenereerde code is ongeldig");
+}
 
 /* Codes */
 const yearCode = "ECY-YA59-DYI6-Q5T9";
@@ -33,7 +48,7 @@ if (validateProCode("ECY-YA59-DYI6-Q5T8").ok) fail("Foute checksum moet afgekeur
 const activated = activateProCode(yearCode);
 console.log("Geactiveerd:", activated);
 if (!proStatus().active || proStatus().plan !== "jaar") fail("Jaar-Pro niet actief");
-if (!isIdeaUnlocked(IDEAS[FREE_PROJECT_COUNT])) fail("Project 26 moet nu open zijn");
+if (!isIdeaUnlocked(IDEAS[FREE_PROJECT_COUNT])) fail("Project 51 moet nu open zijn");
 
 /* AI-quotum */
 const before = aiQuota();
