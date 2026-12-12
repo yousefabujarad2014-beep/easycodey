@@ -191,6 +191,7 @@ function normalizeConfig(data) {
     donateIban: String(data.donateIban || ""),
     donateName: String(data.donateName || ""),
     donateBank: String(data.donateBank || ""),
+    proMonthCheckoutUrl: String(data.proMonthCheckoutUrl || ""),
     proCheckoutUrl: String(data.proCheckoutUrl || ""),
     proLifetimeCheckoutUrl: String(data.proLifetimeCheckoutUrl || ""),
     proContactEmail: String(data.proContactEmail || "yousefabujarad2014@gmail.com")
@@ -210,6 +211,7 @@ const EMPTY_CONFIG = {
   donateIban: "",
   donateName: "",
   donateBank: "",
+  proMonthCheckoutUrl: "",
   proCheckoutUrl: "",
   proLifetimeCheckoutUrl: "",
   proContactEmail: "yousefabujarad2014@gmail.com"

@@ -695,7 +695,632 @@ const PAIRS = {
   "in je browser. De eerste keer wordt ongeveer 10 MB geladen.": ["in your browser. The first time, about 10 MB is loaded.", "dans votre navigateur. La première fois, environ 10 Mo sont chargés."],
   ". De eerste keer wordt Python in je browser geladen\n        (ongeveer 10 MB). Je code wordt niet naar een server gestuurd.": [". The first time, Python is loaded in your browser (about 10 MB). Your code is not sent to a server.", ". La première fois, Python est chargé dans votre navigateur (environ 10 Mo). Votre code n'est pas envoyé à un serveur."],
   "Bouw het echt.": ["Build it for real.", "Construisez-le pour de vrai."],
-  "# Jij kiest, wij leggen uit.": ["# You choose, we explain.", "# Vous choisissez, nous expliquons."]
+  "# Jij kiest, wij leggen uit.": ["# You choose, we explain.", "# Vous choisissez, nous expliquons."],
+
+  /* --- dagelijkse Python-uitdaging --- */
+  "Dagelijkse Python-uitdaging": ["Daily Python challenge", "Défi Python du jour"],
+  "Elke dag één kleine puzzel. Antwoord en je leerserie groeit.": [
+    "One small puzzle every day. Answer it and your streak grows.",
+    "Une petite énigme chaque jour. Réponds et ta série grandit."
+  ],
+  "Kies je antwoord": ["Choose your answer", "Choisis ta réponse"],
+  "Je leerserie": ["Your learning streak", "Ta série d'apprentissage"],
+  "Juist!": ["Correct!", "Correct !"],
+  "Nog niet juist.": ["Not correct yet.", "Pas encore correct."],
+  "Morgen krijg je hier een nieuwe puzzel. Je antwoord blijft op dit toestel bewaard.": [
+    "Tomorrow you get a new puzzle here. Your answer stays on this device.",
+    "Demain, tu recevras une nouvelle énigme ici. Ta réponse reste sur cet appareil."
+  ],
+  "Goed! Je reeks groeit.": ["Correct! Your streak grows.", "Correct ! Ta série grandit."],
+  "Bijna! Lees de uitleg. Morgen staat er een nieuwe puzzel klaar.": [
+    "Almost! Read the explanation. A new puzzle is ready tomorrow.",
+    "Presque ! Lis l'explication. Une nouvelle énigme t'attend demain."
+  ],
+  "Wat verschijnt er?": ["What appears?", "Qu'affiche le programme ?"],
+  "Foutmelding": ["Error message", "Message d'erreur"],
+  "Niets": ["Nothing", "Rien"],
+  "Eindeloos 0": ["Endless 0", "0 à l'infini"],
+  "0 en 1": ["0 and 1", "0 et 1"],
+  "1 en 2": ["1 and 2", "1 et 2"],
+
+  /* --- dagelijkse puzzels: titels --- */
+  "Rekenvolgorde": ["Order of operations", "Ordre des opérations"],
+  "Tekst aan elkaar": ["Joining text", "Coller du texte"],
+  "Tellen met range": ["Counting with range", "Compter avec range"],
+  "Hoe lang is de tekst?": ["How long is the text?", "Quelle est la longueur du texte ?"],
+  "Kies uit een lijst": ["Pick from a list", "Choisir dans une liste"],
+  "Als het groter is": ["If it is bigger", "Si c'est plus grand"],
+  "De while-lus": ["The while loop", "La boucle while"],
+  "Opzoeken in een dictionary": ["Looking up in a dictionary", "Chercher dans un dictionnaire"],
+  "Machten": ["Powers", "Puissances"],
+  "Delen zonder rest": ["Division without remainder", "Division sans reste"],
+  "Een functie met return": ["A function with return", "Une fonction avec return"],
+  "En, of": ["And, or", "Et, ou"],
+  "Iets toevoegen aan een lijst": ["Adding to a list", "Ajouter à une liste"],
+  "Alles in hoofdletters": ["All in capitals", "Tout en majuscules"],
+  "Een lijst sorteren": ["Sorting a list", "Trier une liste"],
+  "Een f-string": ["An f-string", "Une f-string"],
+  "De rest na delen": ["The remainder", "Le reste"],
+  "Commentaar": ["Comments", "Commentaires"],
+
+  /* --- dagelijkse puzzels: uitleg --- */
+  "Python doet eerst 3 * 4 = 12 en telt daarna 2 op. Het antwoord is 14.": [
+    "Python first does 3 * 4 = 12, then adds 2. The answer is 14.",
+    "Python fait d'abord 3 * 4 = 12, puis ajoute 2. La réponse est 14."
+  ],
+  "Met + plak je twee teksten aan elkaar. Samen wordt dat Python.": [
+    "With + you glue two texts together. Together they become Python.",
+    "Avec +, tu colles deux textes ensemble. Ensemble, ils forment Python."
+  ],
+  "range(3) geeft 0, 1 en 2. Het getal 3 zelf zit er niet bij.": [
+    "range(3) gives 0, 1 and 2. The number 3 itself is not included.",
+    "range(3) donne 0, 1 et 2. Le nombre 3 lui-même n'est pas inclus."
+  ],
+  "len() telt de tekens. c, o, d en e zijn samen 4 tekens.": [
+    "len() counts the characters. c, o, d and e are 4 characters together.",
+    "len() compte les caractères. c, o, d et e font ensemble 4 caractères."
+  ],
+  "Een lijst begint bij index 0. Index 1 is dus het tweede element: groen.": [
+    "A list starts at index 0. Index 1 is therefore the second item: groen.",
+    "Une liste commence à l'index 0. L'index 1 est donc le deuxième élément : groen."
+  ],
+  "7 is groter dan 5, dus de code binnen de if wordt uitgevoerd.": [
+    "7 is greater than 5, so the code inside the if runs.",
+    "7 est plus grand que 5, donc le code dans le if s'exécute."
+  ],
+  "De lus begint bij 0, print 0, wordt 1, print 1 en stopt daarna.": [
+    "The loop starts at 0, prints 0, becomes 1, prints 1 and then stops.",
+    "La boucle commence à 0, affiche 0, devient 1, affiche 1 puis s'arrête."
+  ],
+  "Met de sleutel \"Mila\" vraag je de waarde op. Die waarde is 11.": [
+    "With the key \"Mila\" you look up the value. That value is 11.",
+    "Avec la clé \"Mila\", tu cherches la valeur. Cette valeur est 11."
+  ],
+  "** betekent tot de macht. 2 * 2 * 2 = 8.": [
+    "** means to the power of. 2 * 2 * 2 = 8.",
+    "** signifie puissance. 2 * 2 * 2 = 8."
+  ],
+  "// deelt en gooit de rest weg. 7 // 2 is 3.": [
+    "// divides and throws away the remainder. 7 // 2 is 3.",
+    "// divise et jette le reste. 7 // 2 vaut 3."
+  ],
+  "De functie krijgt 4, doet 4 * 2 en geeft 8 terug.": [
+    "The function receives 4, does 4 * 2 and returns 8.",
+    "La fonction reçoit 4, fait 4 * 2 et renvoie 8."
+  ],
+  "5 > 3 klopt, maar 2 > 4 niet. Met and moet allebei kloppen, dus False.": [
+    "5 > 3 is true, but 2 > 4 is not. With and both must be true, so False.",
+    "5 > 3 est vrai, mais 2 > 4 ne l'est pas. Avec and, les deux doivent être vrais, donc False."
+  ],
+  "append(2) voegt er één getal aan toe. De lijst heeft daarna 2 elementen.": [
+    "append(2) adds one number. The list then has 2 items.",
+    "append(2) ajoute un nombre. La liste a alors 2 éléments."
+  ],
+  "upper() maakt alle letters hoofdletters: EASY.": [
+    "upper() turns all letters into capitals: EASY.",
+    "upper() met toutes les lettres en majuscules : EASY."
+  ],
+  "sorted() zet de getallen van klein naar groot: [1, 2, 3].": [
+    "sorted() puts the numbers from small to large: [1, 2, 3].",
+    "sorted() range les nombres du plus petit au plus grand : [1, 2, 3]."
+  ],
+  "De f voor de tekst zorgt dat {naam} wordt vervangen door Sam.": [
+    "The f before the text makes {naam} be replaced by Sam.",
+    "Le f devant le texte fait remplacer {naam} par Sam."
+  ],
+  "% geeft de rest. 10 gedeeld door 3 is 3 met rest 1.": [
+    "% gives the remainder. 10 divided by 3 is 3 with remainder 1.",
+    "% donne le reste. 10 divisé par 3 donne 3 avec un reste de 1."
+  ],
+  "Een regel die met # begint is commentaar. Python slaat hem over.": [
+    "A line starting with # is a comment. Python skips it.",
+    "Une ligne qui commence par # est un commentaire. Python l'ignore."
+  ],
+
+  /* --- XP, levels en badges --- */
+  "XP en badges": ["XP and badges", "XP et badges"],
+  "Jouw XP en badges": ["Your XP and badges", "Tes XP et badges"],
+  "Level": ["Level", "Niveau"],
+  "Voortgang naar het volgende level": ["Progress to the next level", "Progression vers le niveau suivant"],
+  "naar level": ["to level", "vers le niveau"],
+  "badges": ["badges", "badges"],
+  "daguitdagingen": ["daily challenges", "défis du jour"],
+  "daguitdagingen juist": ["daily challenges correct", "défis du jour réussis"],
+  "duels": ["duels", "duels"],
+  "duels gespeeld": ["duels played", "duels joués"],
+  "XP verzamel je met projecten, bugs, quizzen, uitdagingen en duels.": [
+    "You earn XP with projects, bugs, quizzes, challenges and duels.",
+    "Tu gagnes de l'XP avec des projets, des bugs, des quiz, des défis et des duels."
+  ],
+  "XP verzamel je met projecten, stappen, bugs, quizzen, daguitdagingen en duels. Alles blijft op dit toestel.": [
+    "You earn XP with projects, steps, bugs, quizzes, daily challenges and duels. Everything stays on this device.",
+    "Tu gagnes de l'XP avec des projets, des étapes, des bugs, des quiz, des défis du jour et des duels. Tout reste sur cet appareil."
+  ],
+  "Starter": ["Starter", "Débutant"],
+  "Ontdekker": ["Explorer", "Explorateur"],
+  "Bouwer": ["Builder", "Bâtisseur"],
+  "Speurder": ["Detective", "Enquêteur"],
+  "Maker": ["Maker", "Créateur"],
+  "Codeheld": ["Code hero", "Héros du code"],
+  "Meester": ["Master", "Maître"],
+  "Legende": ["Legend", "Légende"],
+  "Eerste stap": ["First step", "Premier pas"],
+  "Je hebt je eerste stap in een project gezet.": [
+    "You took your first step in a project.",
+    "Tu as fait ton premier pas dans un projet."
+  ],
+  "Eerste project": ["First project", "Premier projet"],
+  "Je hebt een heel project afgerond.": [
+    "You completed a whole project.",
+    "Tu as terminé un projet complet."
+  ],
+  "Vijf projecten afgerond.": ["Five projects completed.", "Cinq projets terminés."],
+  "Tien keer klaar": ["Ten times done", "Dix fois terminé"],
+  "Tien projecten afgerond.": ["Ten projects completed.", "Dix projets terminés."],
+  "Bug-jager": ["Bug hunter", "Chasseur de bugs"],
+  "Je eerste bug gevonden en opgelost.": [
+    "You found and fixed your first bug.",
+    "Tu as trouvé et corrigé ton premier bug."
+  ],
+  "Bug-meester": ["Bug master", "Maître des bugs"],
+  "Je hebt alle bugs van Bug-jacht opgelost.": [
+    "You solved every bug in Bug hunt.",
+    "Tu as résolu tous les bugs de la chasse aux bugs."
+  ],
+  "Quiz-starter": ["Quiz starter", "Débutant du quiz"],
+  "Je eerste mini-quiz gehaald.": ["You passed your first mini quiz.", "Tu as réussi ton premier mini-quiz."],
+  "Quiz-kampioen": ["Quiz champion", "Champion du quiz"],
+  "Vijf mini-quizzen gehaald.": ["Five mini quizzes passed.", "Cinq mini-quiz réussis."],
+  "Drie dagen op rij": ["Three days in a row", "Trois jours de suite"],
+  "Drie dagen na elkaar geoefend.": ["Practised three days in a row.", "Tu t'es entraîné trois jours de suite."],
+  "Een week volgehouden": ["A full week", "Une semaine entière"],
+  "Zeven dagen na elkaar geoefend.": ["Practised seven days in a row.", "Tu t'es entraîné sept jours de suite."],
+  "Vijf uitdagingen": ["Five challenges", "Cinq défis"],
+  "Vijf dagelijkse Python-uitdagingen opgelost.": [
+    "Five daily Python challenges solved.",
+    "Cinq défis Python du jour résolus."
+  ],
+  "Twintig uitdagingen": ["Twenty challenges", "Vingt défis"],
+  "Twintig dagelijkse Python-uitdagingen opgelost.": [
+    "Twenty daily Python challenges solved.",
+    "Vingt défis Python du jour résolus."
+  ],
+  "Eerste duel": ["First duel", "Premier duel"],
+  "Je eerste snelheidsduel gespeeld.": ["You played your first speed duel.", "Tu as joué ton premier duel de vitesse."],
+  "Duel-winnaar": ["Duel winner", "Vainqueur du duel"],
+  "Vijf snelheidsduels gespeeld.": ["Five speed duels played.", "Cinq duels de vitesse joués."],
+  "Ster aan de hemel": ["Star in the sky", "Étoile dans le ciel"],
+  "Samen 250 XP verzameld.": ["250 XP collected together.", "250 XP collectés ensemble."],
+  "Duizendpoot": ["Centipede", "Mille-pattes"],
+  "Samen 1000 XP verzameld.": ["1000 XP collected together.", "1000 XP collectés ensemble."],
+
+  /* --- code-uitleg --- */
+  "Uitleg van je code": ["Explanation of your code", "Explication de ton code"],
+  "Je uitleg gaat over de geselecteerde regels.": [
+    "Your explanation covers the selected lines.",
+    "Ton explication porte sur les lignes sélectionnées."
+  ],
+  "Je uitleg gaat over je hele code.": [
+    "Your explanation covers your whole code.",
+    "Ton explication porte sur tout ton code."
+  ],
+  "Regel voor regel": ["Line by line", "Ligne par ligne"],
+  "De uitleg stopt na 80 regels.": [
+    "The explanation stops after 80 lines.",
+    "L'explication s'arrête après 80 lignes."
+  ],
+  "EasyCoach legt het nog eens uit": ["EasyCoach explains it again", "EasyCoach explique encore une fois"],
+  "Je AI-vragen voor vandaag zijn op. De uitleg hierboven blijft beschikbaar.": [
+    "Your AI questions for today are used up. The explanation above stays available.",
+    "Tes questions IA du jour sont épuisées. L'explication ci-dessus reste disponible."
+  ],
+  "De online uitleg lukte niet. De uitleg hierboven werkt altijd.": [
+    "The online explanation did not work. The explanation above always works.",
+    "L'explication en ligne n'a pas fonctionné. L'explication ci-dessus fonctionne toujours."
+  ],
+  "Schrijf eerst een stukje code.": ["Write a little code first.", "Écris d'abord un peu de code."],
+  "EasyCoach denkt na…": ["EasyCoach is thinking…", "EasyCoach réfléchit…"],
+
+  /* --- betalen, Pro en doneren --- */
+  "Betaal met je bankapp": ["Pay with your banking app", "Payer avec ton app bancaire"],
+  "Scan de QR met je bankapp. Bedrag en mededeling staan al klaar.": [
+    "Scan the QR code with your banking app. The amount and message are already filled in.",
+    "Scanne le QR avec ton app bancaire. Le montant et la communication sont déjà remplis."
+  ],
+  "Scan de QR en betaal het juiste bedrag in je bankapp.": [
+    "Scan the QR code and pay the correct amount in your banking app.",
+    "Scanne le QR et paie le bon montant dans ton app bancaire."
+  ],
+  "Mail ons je naam, het bedrag en de mededeling. Gebruik de knop onder de QR.": [
+    "Email us your name, the amount and the message. Use the button under the QR code.",
+    "Envoie-nous ton nom, le montant et la communication. Utilise le bouton sous le QR."
+  ],
+  "Je krijgt je toegangscode per e-mail, meestal binnen 1 werkdag.": [
+    "You receive your access code by email, usually within 1 working day.",
+    "Tu recevras ton code d'accès par e-mail, généralement dans un délai d'un jour ouvrable."
+  ],
+  "Vul de code hieronder in bij Toegangscode activeren. Daarna is Pro meteen open.": [
+    "Enter the code below under Activate access code. Pro then opens right away.",
+    "Saisis le code ci-dessous sous Activer un code d'accès. Pro s'ouvre alors immédiatement."
+  ],
+  "Liever eerst uitleg of een vraag? Mail ons op": [
+    "Would you like an explanation or have a question first? Email us at",
+    "Tu veux d'abord une explication ou tu as une question ? Écris-nous à"
+  ],
+  "Ik heb betaald, mail mij de code": ["I have paid, email me the code", "J'ai payé, envoie-moi le code"],
+  "Na je betaling: mail ons je naam en de mededeling. Je krijgt je toegangscode per e-mail.": [
+    "After payment: email us your name and the message. You receive your access code by email.",
+    "Après le paiement : envoie-nous ton nom et la communication. Tu recevras ton code d'accès par e-mail."
+  ],
+  "Scan de QR of mail ons voor een code.": ["Scan the QR code or email us for a code.", "Scanne le QR ou écris-nous pour un code."],
+  "De QR kon niet geladen worden. Mail ons voor een code.": [
+    "The QR code could not be loaded. Email us for a code.",
+    "Le QR n'a pas pu être chargé. Écris-nous pour un code."
+  ],
+  "Betaal-QR voor EasyCodey Pro": ["Payment QR for EasyCodey Pro", "QR de paiement pour EasyCodey Pro"],
+  "Doneer-QR voor EasyCodey": ["Donation QR for EasyCodey", "QR de don pour EasyCodey"],
+  "Scan met je bankapp": ["Scan with your banking app", "Scanne avec ton app bancaire"],
+  "De QR kon niet geladen worden. Gebruik de doneerknop.": [
+    "The QR code could not be loaded. Use the donate button.",
+    "Le QR n'a pas pu être chargé. Utilise le bouton de don."
+  ],
+  "Meer over doneren": ["More about donating", "En savoir plus sur les dons"],
+  "Steun EasyCodey": ["Support EasyCodey", "Soutenir EasyCodey"],
+  "EasyCodey blijft gratis voor iedereen. Een donatie helpt om de site online te houden en nieuwe projecten te maken.": [
+    "EasyCodey stays free for everyone. A donation helps keep the site online and create new projects.",
+    "EasyCodey reste gratuit pour tous. Un don aide à garder le site en ligne et à créer de nouveaux projets."
+  ],
+  "Naam": ["Name", "Nom"],
+  "IBAN": ["IBAN", "IBAN"],
+  "Bedrag": ["Amount", "Montant"],
+  "Mededeling": ["Message", "Communication"],
+  "EasyCodey Pro maand": ["EasyCodey Pro monthly", "EasyCodey Pro mensuel"],
+  "EasyCodey Pro jaar": ["EasyCodey Pro yearly", "EasyCodey Pro annuel"],
+  "EasyCodey Pro levenslang": ["EasyCodey Pro lifetime", "EasyCodey Pro à vie"],
+  "Toegangscode activeren": ["Activate access code", "Activer un code d'accès"],
+  "Heb je al een code gekregen? Vul hem hier in. De code begint met ECY.": [
+    "Already received a code? Enter it here. The code starts with ECY.",
+    "Tu as déjà reçu un code ? Saisis-le ici. Le code commence par ECY."
+  ],
+  "Activeer": ["Activate", "Activer"],
+  "Geen code? Mail ons via de knop hierboven. Je ontvangt een code zodra de betaling in orde is.": [
+    "No code yet? Email us with the button above. You receive a code as soon as the payment is complete.",
+    "Pas encore de code ? Écris-nous via le bouton ci-dessus. Tu recevras un code dès que le paiement sera réglé."
+  ],
+  "Vraag een schoolpakket aan": ["Request a school package", "Demander un forfait scolaire"],
+  "Mail ons met je schoolnaam en het aantal leerlingen.": [
+    "Email us with your school name and the number of students.",
+    "Écris-nous avec le nom de ton école et le nombre d'élèves."
+  ],
+  "voor 2 schooljaren": ["for 2 school years", "pour 2 années scolaires"],
+  "Onbeperkt aantal leerlingen": ["Unlimited number of students", "Nombre illimité d'élèves"],
+  "Alle 161 projecten en de offline editor": [
+    "All 161 projects and the offline editor",
+    "Les 161 projets et l'éditeur hors ligne"
+  ],
+  "Pro-certificaat voor elke leerling": [
+    "Pro certificate for every student",
+    "Certificat Pro pour chaque élève"
+  ],
+  "Voor scholen en klassen": ["For schools and classes", "Pour les écoles et les classes"],
+  "Een schoolpakket voor je hele school: alle 161 projecten, de AI-coach en het Pro-certificaat. Twee schooljaren lang.": [
+    "A school package for your whole school: all 161 projects, the AI coach and the Pro certificate. For two school years.",
+    "Un forfait scolaire pour toute ton école : les 161 projets, le coach IA et le certificat Pro. Pendant deux années scolaires."
+  ],
+  "Eén keer kiezen. Geen advertenties, geen verplicht abonnement en je gegevens blijven van jou.": [
+    "Choose once. No ads, no forced subscription and your data stays yours.",
+    "Choisis une fois. Sans publicité, sans abonnement obligatoire et tes données restent à toi."
+  ],
+  "Ook de projecten na de eerste 50, met alle uitleg, code en stappen.": [
+    "Including the projects after the first 50, with all explanations, code and steps.",
+    "Y compris les projets après les 50 premiers, avec toutes les explications, le code et les étapes."
+  ],
+  "Stel meer vragen aan EasyCoach. De offline coach blijft altijd gratis.": [
+    "Ask EasyCoach more questions. The offline coach always stays free.",
+    "Pose plus de questions à EasyCoach. Le coach hors ligne reste toujours gratuit."
+  ],
+  "Gebruik dezelfde toegangscode op maximaal 3 toestellen.": [
+    "Use the same access code on up to 3 devices.",
+    "Utilise le même code d'accès sur 3 appareils maximum."
+  ],
+  "Een persoonlijk certificaat dat je kunt printen of delen.": [
+    "A personal certificate you can print or share.",
+    "Un certificat personnel que tu peux imprimer ou partager."
+  ],
+  "De editor en Python in je browser blijven gratis, ook zonder Pro.": [
+    "The editor and Python in your browser stay free, even without Pro.",
+    "L'éditeur et Python dans ton navigateur restent gratuits, même sans Pro."
+  ],
+  "De online betaalknop wordt binnenkort toegevoegd. Scan de QR of mail ons voor een persoonlijke toegangscode.": [
+    "The online payment button is coming soon. Scan the QR code or email us for a personal access code.",
+    "Le bouton de paiement en ligne arrive bientôt. Scanne le QR ou écris-nous pour un code d'accès personnel."
+  ],
+  "Pro is voor 3 personen.": ["Pro is for 3 people.", "Pro est pour 3 personnes."],
+  "Nodig je vrienden uit": ["Invite your friends", "Invite tes amis"],
+  "Alle 161 projecten": ["All 161 projects", "Les 161 projets"],
+  "100 AI-vragen per dag": ["100 AI questions per day", "100 questions IA par jour"],
+  "Voor 3 personen": ["For 3 people", "Pour 3 personnes"],
+  "Pro-certificaat": ["Pro certificate", "Certificat Pro"],
+  "Offline editor": ["Offline editor", "Éditeur hors ligne"],
+  "Kies een jaar of levenslang. Er wordt niets automatisch afgeschreven.": [
+    "Choose a year or lifetime. Nothing is charged automatically.",
+    "Choisis un an ou à vie. Rien n'est débité automatiquement."
+  ],
+  "Met maximaal 3 personen. Je gebruikt dezelfde toegangscode op maximaal 3 toestellen.": [
+    "With up to 3 people. You use the same access code on up to 3 devices.",
+    "Avec 3 personnes maximum. Tu utilises le même code d'accès sur 3 appareils maximum."
+  ],
+  "Ja. Voor scholen is er een schoolpakket van € 299,99 voor 2 schooljaren en een onbeperkt aantal leerlingen. Mail ons voor een offerte op maat.": [
+    "Yes. For schools there is a school package of € 299.99 for 2 school years and an unlimited number of students. Email us for a custom quote.",
+    "Oui. Pour les écoles, il existe un forfait scolaire de 299,99 € pour 2 années scolaires et un nombre illimité d'élèves. Écris-nous pour un devis sur mesure."
+  ],
+
+  /* --- directe code na betaling --- */
+  "Betaal hieronder met de QR en toon daarna meteen je code.": [
+    "Pay below with the QR code and show your code right away.",
+    "Paie ci-dessous avec le QR et affiche ton code tout de suite."
+  ],
+  "Kom terug naar deze pagina en klik op Ik heb betaald.": [
+    "Come back to this page and click I have paid.",
+    "Reviens sur cette page et clique sur J'ai payé."
+  ],
+  "Je code verschijnt meteen op je scherm en Pro is direct open.": [
+    "Your code appears on screen right away and Pro opens immediately.",
+    "Ton code s'affiche immédiatement et Pro s'ouvre directement."
+  ],
+  "Je code is klaar 🎉": ["Your code is ready 🎉", "Ton code est prêt 🎉"],
+  "Pro is nu actief op dit toestel. Bewaar deze code goed: je kunt hem later opnieuw invoeren.": [
+    "Pro is now active on this device. Keep this code safe: you can enter it again later.",
+    "Pro est maintenant actif sur cet appareil. Conserve bien ce code : tu pourras le saisir à nouveau plus tard."
+  ],
+  "De QR kon niet geladen worden. Herlaad de pagina of mail ons.": [
+    "The QR code could not be loaded. Reload the page or email us.",
+    "Le QR n'a pas pu être chargé. Recharge la page ou écris-nous."
+  ],
+  "Ik heb betaald — toon mijn code": ["I have paid — show my code", "J'ai payé — afficher mon code"],
+  "Je code verschijnt meteen na het klikken. Er wordt niets automatisch verlengd.": [
+    "Your code appears right after clicking. Nothing renews automatically.",
+    "Ton code apparaît juste après le clic. Rien ne se renouvelle automatiquement."
+  ],
+  "Scan de QR, betaal en klik daarna op Ik heb betaald. Je code verschijnt meteen.": [
+    "Scan the QR code, pay and then click I have paid. Your code appears right away.",
+    "Scanne le QR, paie puis clique sur J'ai payé. Ton code apparaît tout de suite."
+  ],
+  "Heb je net betaald? Klik bij Betalen op Ik heb betaald — toon mijn code. De code verschijnt meteen op je scherm.": [
+    "Just paid? Under Payment, click I have paid — show my code. The code appears on screen right away.",
+    "Tu viens de payer ? Sous Paiement, clique sur J'ai payé — afficher mon code. Le code s'affiche immédiatement."
+  ],
+  "Betaling bevestigd. Je code staat nu op het scherm.": [
+    "Payment confirmed. Your code is now on screen.",
+    "Paiement confirmé. Ton code est maintenant à l'écran."
+  ],
+  "Code gekopieerd.": ["Code copied.", "Code copié."],
+
+  /* --- vrienden --- */
+  "Vrienden": ["Friends", "Amis"],
+  "Leer samen. Daag elkaar uit.": ["Learn together. Challenge each other.", "Apprends ensemble. Défiez-vous."],
+  "Voeg vrienden toe met een korte code. Daarna spelen jullie dezelfde drie bugs en wint wie de fouten het snelst vindt.": [
+    "Add friends with a short code. Then you play the same three bugs and whoever finds the mistakes fastest wins.",
+    "Ajoute des amis avec un code court. Ensuite, vous jouez les trois mêmes bugs et celui qui trouve les erreurs le plus vite gagne."
+  ],
+  "Maak eerst een account": ["Create an account first", "Crée d'abord un compte"],
+  "Vrienden horen bij je profiel. Zo blijven je vrienden en duels van jou.": [
+    "Friends belong to your profile. That keeps your friends and duels yours.",
+    "Les amis font partie de ton profil. Ainsi, tes amis et tes duels restent à toi."
+  ],
+  "Naar mijn profiel": ["Go to my profile", "Vers mon profil"],
+  "Naar vrienden": ["Go to friends", "Vers les amis"],
+  "Jouw vriendcode": ["Your friend code", "Ton code d'ami"],
+  "Je vriend vult jouw code in bij Vrienden. Daarna kan die je uitdagen.": [
+    "Your friend enters your code under Friends. Then they can challenge you.",
+    "Ton ami saisit ton code dans Amis. Ensuite, il peut te défier."
+  ],
+  "Vriend toevoegen": ["Add a friend", "Ajouter un ami"],
+  "Vraag de vriendcode van je vriend en vul hem hier in.": [
+    "Ask your friend for their friend code and enter it here.",
+    "Demande le code d'ami de ton ami et saisis-le ici."
+  ],
+  "Vriendcode": ["Friend code", "Code d'ami"],
+  "optioneel": ["optional", "facultatif"],
+  "Bijv. Mila": ["E.g. Mila", "Ex. Mila"],
+  "Voeg toe": ["Add", "Ajouter"],
+  "Mijn vrienden": ["My friends", "Mes amis"],
+  "Recente duels": ["Recent duels", "Duels récents"],
+  "Bekijk alle bugs": ["View all bugs", "Voir tous les bugs"],
+  "Nog geen vrienden. Deel je code of voeg de code van je vriend toe.": [
+    "No friends yet. Share your code or add your friend's code.",
+    "Pas encore d'amis. Partage ton code ou ajoute le code de ton ami."
+  ],
+  "Nog geen duels. Daag een vriend uit en speel dezelfde drie bugs.": [
+    "No duels yet. Challenge a friend and play the same three bugs.",
+    "Pas encore de duels. Défie un ami et joue les trois mêmes bugs."
+  ],
+  "Vrienden en uitslagen worden op dit toestel bewaard. Er is nog geen server die live bijhoudt wie eerst klaar is; daarom deel je je uitslag met een link of code.": [
+    "Friends and results are stored on this device. There is no server yet that tracks live who finishes first, so you share your result with a link or code.",
+    "Les amis et les résultats sont conservés sur cet appareil. Il n'y a pas encore de serveur qui suit en direct qui termine en premier ; c'est pourquoi tu partages ton résultat avec un lien ou un code."
+  ],
+  "Al toegevoegd": ["Already added", "Déjà ajouté"],
+  "Daag uit": ["Challenge", "Défier"],
+  "Verwijder": ["Remove", "Supprimer"],
+  "Een vriend": ["A friend", "Un ami"],
+  "Je vriend": ["Your friend", "Ton ami"],
+  "Deze vriend": ["This friend", "Cet ami"],
+  "Vriend toegevoegd.": ["Friend added.", "Ami ajouté."],
+  "Vriend verwijderd.": ["Friend removed.", "Ami supprimé."],
+  "Deze vriend stond al in je lijst.": ["This friend was already in your list.", "Cet ami était déjà dans ta liste."],
+  "Vriendcode gekopieerd.": ["Friend code copied.", "Code d'ami copié."],
+  "Vriendcode:": ["Friend code:", "Code d'ami :"],
+  "Kopieer code": ["Copy code", "Copier le code"],
+  "Deel uitnodiging": ["Share invite", "Partager l'invitation"],
+  "Daag een vriend uit": ["Challenge a friend", "Défie un ami"],
+  "vrienden": ["friends", "amis"],
+  "jouw code:": ["your code:", "ton code :"],
+  "Jouw code:": ["Your code:", "Ton code :"],
+  "Maak eerst een account. Vrienden horen bij je profiel.": [
+    "Create an account first. Friends belong to your profile.",
+    "Crée d'abord un compte. Les amis font partie de ton profil."
+  ],
+  "Die vriendcode klopt niet. Hij begint met ECY-F.": [
+    "That friend code is not valid. It starts with ECY-F.",
+    "Ce code d'ami n'est pas valide. Il commence par ECY-F."
+  ],
+  "Dat is je eigen vriendcode.": ["That is your own friend code.", "C'est ton propre code d'ami."],
+  "Je vriendenlijst is vol.": ["Your friends list is full.", "Ta liste d'amis est pleine."],
+
+  /* --- snelheidsduel --- */
+  "Snelheidsduel": ["Speed duel", "Duel de vitesse"],
+  "Wie vindt de fout het eerst?": ["Who finds the mistake first?", "Qui trouve l'erreur en premier ?"],
+  "Jullie krijgen dezelfde drie bugs. Klik telkens de juiste fout aan. Hoe sneller je antwoordt, hoe meer punten je krijgt.": [
+    "You both get the same three bugs. Tap the correct mistake each time. The faster you answer, the more points you score.",
+    "Vous recevez les trois mêmes bugs. Clique à chaque fois sur la bonne erreur. Plus tu réponds vite, plus tu marques de points."
+  ],
+  "Snel antwoorden = bonuspunten": ["Fast answers = bonus points", "Réponses rapides = points bonus"],
+  "Eerste klik telt": ["First click counts", "Le premier clic compte"],
+  "Hoogste score wint, daarna de snelste tijd": [
+    "Highest score wins, then the fastest time",
+    "Le score le plus élevé gagne, puis le temps le plus rapide"
+  ],
+  "Jouw vorige uitslag:": ["Your previous result:", "Ton résultat précédent :"],
+  "Je vriend opent dezelfde link en speelt exact dezelfde drie bugs.": [
+    "Your friend opens the same link and plays exactly the same three bugs.",
+    "Ton ami ouvre le même lien et joue exactement les trois mêmes bugs."
+  ],
+  "Start het duel": ["Start the duel", "Commencer le duel"],
+  "Speel opnieuw": ["Play again", "Rejouer"],
+  "Deel de uitdaging": ["Share the challenge", "Partager le défi"],
+  "Vind de fout zo snel als je kunt.": ["Find the mistake as fast as you can.", "Trouve l'erreur aussi vite que possible."],
+  "Kies de fout": ["Choose the mistake", "Choisis l'erreur"],
+  "Vraag": ["Question", "Question"],
+  "Stop": ["Stop", "Arrêter"],
+  "Tegen": ["Versus", "Contre"],
+  "De fout:": ["The mistake:", "L'erreur :"],
+  "Goed!": ["Correct!", "Correct !"],
+  "Deze uitdaging bestaat niet": ["This challenge does not exist", "Ce défi n'existe pas"],
+  "Vraag je vriend om de link opnieuw te delen.": [
+    "Ask your friend to share the link again.",
+    "Demande à ton ami de partager à nouveau le lien."
+  ],
+  "Probeer het opnieuw.": ["Try again.", "Réessaie."],
+  "Duel klaar! Deel je uitslag.": ["Duel finished! Share your result.", "Duel terminé ! Partage ton résultat."],
+  "Uitslag": ["Result", "Résultat"],
+  "Jij wint! 🎉": ["You win! 🎉", "Tu gagnes ! 🎉"],
+  "Je vriend was sneller of nauwkeuriger.": [
+    "Your friend was faster or more accurate.",
+    "Ton ami a été plus rapide ou plus précis."
+  ],
+  "Gelijkspel!": ["A draw!", "Match nul !"],
+  "Gelijkspel.": ["A draw.", "Match nul."],
+  "Goed gespeeld!": ["Well played!", "Bien joué !"],
+  "Jij won deze ronde.": ["You won this round.", "Tu as gagné cette manche."],
+  "Je vriend won deze ronde.": ["Your friend won this round.", "Ton ami a gagné cette manche."],
+  "Je vriend wint deze ronde.": ["Your friend wins this round.", "Ton ami gagne cette manche."],
+  "Speel nu zelf en vergelijk.": ["Play now yourself and compare.", "Joue maintenant et compare."],
+  "punten": ["points", "points"],
+  "juist": ["correct", "correctes"],
+  "tijd": ["time", "temps"],
+  "Jouw uitslagcode": ["Your result code", "Ton code de résultat"],
+  "Deel mijn uitslag": ["Share my result", "Partager mon résultat"],
+  "Uitslagcode gekopieerd.": ["Result code copied.", "Code de résultat copié."],
+  "Stuur je uitslag naar je vriend. Die opent de link, speelt dezelfde drie bugs en ziet meteen wie won.": [
+    "Send your result to your friend. They open the link, play the same three bugs and see right away who won.",
+    "Envoie ton résultat à ton ami. Il ouvre le lien, joue les trois mêmes bugs et voit tout de suite qui a gagné."
+  ],
+  "Vergelijk met je vriend": ["Compare with your friend", "Comparer avec ton ami"],
+  "Plak de uitslagcode of de link van je vriend.": [
+    "Paste your friend's result code or link.",
+    "Colle le code de résultat ou le lien de ton ami."
+  ],
+  "Vergelijk": ["Compare", "Comparer"],
+  "Uitslagcode van je vriend": ["Your friend's result code", "Code de résultat de ton ami"],
+  "Die uitslagcode hoort niet bij dit duel.": [
+    "That result code does not belong to this duel.",
+    "Ce code de résultat ne correspond pas à ce duel."
+  ],
+  "Kopiëren lukte niet. Selecteer de code en kopieer hem zelf.": [
+    "Copying failed. Select the code and copy it yourself.",
+    "La copie a échoué. Sélectionne le code et copie-le toi-même."
+  ],
+
+  /* --- volledige zinnen met variabelen --- */
+  "{name} wil je toevoegen": ["{name} wants to add you", "{name} veut t'ajouter"],
+  "Weet je zeker dat je {name} wilt verwijderen?": [
+    "Are you sure you want to remove {name}?",
+    "Veux-tu vraiment supprimer {name} ?"
+  ],
+  "Deed deze uitdaging in {time} en haalde {score} punten.": [
+    "Did this challenge in {time} and scored {score} points.",
+    "A fait ce défi en {time} et a marqué {score} points."
+  ],
+  "{name} nodigt je uit op EasyCodey. Voeg de vriendcode toe en daag elkaar uit.": [
+    "{name} invites you to EasyCodey. Add the friend code and challenge each other.",
+    "{name} t'invite sur EasyCodey. Ajoute le code d'ami et défiez-vous."
+  ],
+  "{name} daagt je uit: wie vindt de drie fouten het snelst?": [
+    "{name} challenges you: who finds the three mistakes fastest?",
+    "{name} te défie : qui trouve les trois erreurs le plus vite ?"
+  ],
+  "{name} haalde {score} punten in {time}. Speel jij sneller?": [
+    "{name} scored {score} points in {time}. Can you play faster?",
+    "{name} a marqué {score} points en {time}. Peux-tu faire plus vite ?"
+  ],
+
+  /* --- paginatitels --- */
+  "Vrienden — EasyCodey": ["Friends — EasyCodey", "Amis — EasyCodey"],
+  "Duel — EasyCodey": ["Duel — EasyCodey", "Duel — EasyCodey"],
+  "Snelheidsduel — EasyCodey": ["Speed duel — EasyCodey", "Duel de vitesse — EasyCodey"],
+  "Uitslag — EasyCodey": ["Result — EasyCodey", "Résultat — EasyCodey"],
+  "Instellingen — EasyCodey": ["Settings — EasyCodey", "Paramètres — EasyCodey"],
+  "Mini-quiz — EasyCodey": ["Mini quiz — EasyCodey", "Mini-quiz — EasyCodey"],
+  "Diploma — EasyCodey": ["Certificate — EasyCodey", "Diplôme — EasyCodey"],
+  "badges": ["badges", "badges"],
+
+  /* --- bug-jacht: duelvragen --- */
+  "Wat is de fout?": ["What is the mistake?", "Quelle est l'erreur ?"],
+  "Het getal wordt niet omgezet naar tekst.": [
+    "The number is not converted to text.",
+    "Le nombre n'est pas converti en texte."
+  ],
+  "De variabele score bestaat niet.": ["The variable score does not exist.", "La variable score n'existe pas."],
+  "print() kan alleen getallen tonen.": ["print() can only show numbers.", "print() ne peut afficher que des nombres."],
+  "range() stopt net vóór het tweede getal.": [
+    "range() stops just before the second number.",
+    "range() s'arrête juste avant le deuxième nombre."
+  ],
+  "De lus print alleen de eerste waarde.": ["The loop only prints the first value.", "La boucle n'affiche que la première valeur."],
+  "Er ontbreekt een variabele in de lus.": ["A variable is missing in the loop.", "Il manque une variable dans la boucle."],
+  "Er staat één = in plaats van ==.": ["There is one = instead of ==.", "Il y a un seul = au lieu de ==."],
+  "De variabele score heeft de verkeerde naam.": ["The variable score has the wrong name.", "La variable score a le mauvais nom."],
+  "print() hoort buiten de if te staan.": ["print() should be outside the if.", "print() devrait être en dehors du if."],
+  "De sleutel heeft een hoofdletter: Naam in plaats van naam.": [
+    "The key has a capital letter: Naam instead of naam.",
+    "La clé a une majuscule : Naam au lieu de naam."
+  ],
+  "De dictionary is leeg.": ["The dictionary is empty.", "Le dictionnaire est vide."],
+  "print() kan geen dictionary tonen.": ["print() cannot show a dictionary.", "print() ne peut pas afficher un dictionnaire."],
+  "De functie mist return.": ["The function is missing return.", "La fonction n'a pas de return."],
+  "De optelling a + b is verkeerd.": ["The addition a + b is wrong.", "L'addition a + b est incorrecte."],
+  "print() hoort binnen de functie te staan.": [
+    "print() should be inside the function.",
+    "print() devrait être à l'intérieur de la fonction."
+  ],
+  "Index 3 bestaat niet; de lijst heeft indexen 0, 1 en 2.": [
+    "Index 3 does not exist; the list has indexes 0, 1 and 2.",
+    "L'index 3 n'existe pas ; la liste a les index 0, 1 et 2."
+  ],
+  "De lijst heeft te weinig kleuren.": ["The list has too few colours.", "La liste a trop peu de couleurs."],
+  "print() telt vanaf 1.": ["print() counts from 1.", "print() compte à partir de 1."],
+  "De regel binnen de functie is niet ingesprongen.": [
+    "The line inside the function is not indented.",
+    "La ligne dans la fonction n'est pas indentée."
+  ],
+  "De functienaam hallo is gereserveerd.": ["The function name hallo is reserved.", "Le nom de fonction hallo est réservé."],
+  "Er ontbreekt een dubbele punt.": ["A colon is missing.", "Il manque deux-points."],
+  "De methode heet upper(), niet uppercase().": [
+    "The method is called upper(), not uppercase().",
+    "La méthode s'appelle upper(), pas uppercase()."
+  ],
+  "Tekst kan niet in hoofdletters.": ["Text cannot be capitalised.", "Le texte ne peut pas être mis en majuscules."],
+  "Je moet print() vervangen.": ["You need to replace print().", "Tu dois remplacer print()."]
 };
 
 const ALL_PAIRS = { ...UI_PAIRS, ...PAIRS };
@@ -778,6 +1403,17 @@ export function t(text) {
   }
   if (!translatedText) return value;
   return value.replace(key, translatedText);
+}
+
+/* Vertaalt een volledige zin en vult daarna {placeholders} in. Zo blijft de
+   woordvolgorde per taal kloppen; losse stukjes aan elkaar plakken werkt in
+   het Engels en Frans vaak niet. De waarden worden niet ontsnapt, dus geef
+   alleen tekst mee die al veilig is. */
+export function tFull(template, values = {}) {
+  const translated = t(template);
+  return String(translated).replace(/\{(\w+)\}/g, (match, key) =>
+    Object.prototype.hasOwnProperty.call(values, key) ? String(values[key]) : match
+  );
 }
 
 function translateTextNode(node) {

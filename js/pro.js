@@ -9,6 +9,13 @@ export const FREE_PROJECT_COUNT = 50;
 
 export const PRO_PLANS = [
   {
+    id: "maand",
+    name: "Maand",
+    price: 4.99,
+    period: "per maand",
+    note: "Alle 161 projecten, 30 dagen, voor 3 personen."
+  },
+  {
     id: "jaar",
     name: "Jaar",
     price: 14.99,
@@ -34,11 +41,12 @@ export const AI_LIMITS = {
   pro: 100
 };
 
+const MONTH_MS = 30 * 24 * 60 * 60 * 1000;
 const YEAR_MS = 365 * 24 * 60 * 60 * 1000;
 const ALPHABET = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 const CODE_PREFIX = "ECY";
 const CODE_LENGTH = 15; // ECY + 12 tekens
-const PLAN_LETTERS = { jaar: "Y", levenslang: "L" };
+const PLAN_LETTERS = { maand: "M", jaar: "Y", levenslang: "L" };
 
 function dayKey(date = new Date()) {
   const year = date.getFullYear();
@@ -56,7 +64,7 @@ export function formatProCode(raw) {
 }
 
 export function planLabel(plan) {
-  return plan === "levenslang" ? "Levenslang" : plan === "jaar" ? "Jaar" : "";
+  return plan === "levenslang" ? "Levenslang" : plan === "jaar" ? "Jaar" : plan === "maand" ? "Maand" : "";
 }
 
 /* Pro is actief als de eigenaar is ingelogd, of als er een geldige code is
@@ -74,6 +82,9 @@ export function proStatus() {
     lifetime = true;
   } else if (!active && pro.plan === "jaar" && pro.activatedAt > 0) {
     expiresAt = pro.activatedAt + YEAR_MS;
+    active = now < expiresAt;
+  } else if (!active && pro.plan === "maand" && pro.activatedAt > 0) {
+    expiresAt = pro.activatedAt + MONTH_MS;
     active = now < expiresAt;
   }
 
@@ -125,7 +136,7 @@ export function validateProCode(input) {
   const check = raw[14];
   const planLetter = body[0];
 
-  if (planLetter !== "Y" && planLetter !== "L") {
+  if (planLetter !== "Y" && planLetter !== "L" && planLetter !== "M") {
     return { ok: false, error: "Deze code hoort niet bij EasyCodey Pro." };
   }
   if (![...raw].every((character) => ALPHABET.includes(character))) {
@@ -139,7 +150,7 @@ export function validateProCode(input) {
 
   return {
     ok: true,
-    plan: planLetter === "L" ? "levenslang" : "jaar",
+    plan: planLetter === "L" ? "levenslang" : planLetter === "M" ? "maand" : "jaar",
     code: formatProCode(raw)
   };
 }
@@ -165,15 +176,16 @@ export function activateProCode(input) {
     return { ok: true, plan: "levenslang", extended: current.active };
   }
 
-  // Een jaar verlengt vanaf de huidige einddatum als Pro nog loopt.
-  const start = current.active && current.plan === "jaar" && current.expiresAt > now ? current.expiresAt : now;
+  // Een maand of jaar verlengt vanaf de huidige einddatum als hetzelfde plan nog loopt.
+  const sameTimedPlan = current.active && current.plan === result.plan && current.expiresAt > now;
+  const start = sameTimedPlan ? current.expiresAt : now;
   store.savePro({
-    plan: "jaar",
+    plan: result.plan,
     code: result.code,
     activatedAt: start,
     lifetime: false
   });
-  return { ok: true, plan: "jaar", extended: current.active };
+  return { ok: true, plan: result.plan, extended: current.active };
 }
 
 export function deactivatePro() {

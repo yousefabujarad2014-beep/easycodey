@@ -4,6 +4,10 @@ import { checkPythonCode } from "../js/code-check.js";
 import { buildQuiz, quizResult } from "../js/quiz.js";
 import { BUG_HUNT, outputMatches } from "../js/bug-hunt.js";
 import * as store from "../js/store.js";
+import { DAILY_PUZZLES, dailyPuzzle, dayKey, dayNumber } from "../js/daily.js";
+import { xpFrom, levelInfo, badgeStatus, BADGES } from "../js/xp.js";
+import { generateFriendCode, validateFriendCode, formatFriendCode, buildDuel, resultCode, parseResult, compareResults, normalizeDuelSeed } from "../js/friends.js";
+import { explainLocally, buildExplainPrompt } from "../js/explain.js";
 
 const fail = (message) => {
   console.error("FAIL:", message);
@@ -20,11 +24,19 @@ if (isIdeaUnlocked(IDEAS[FREE_PROJECT_COUNT])) fail("Project 51 moet vergrendeld
 if (FREE_PROJECT_COUNT !== 50) fail("Gratis grens moet 50 zijn");
 
 /* Prijzen */
+const monthPlan = PRO_PLANS.find((plan) => plan.id === "maand");
 const yearPlan = PRO_PLANS.find((plan) => plan.id === "jaar");
 const lifePlan = PRO_PLANS.find((plan) => plan.id === "levenslang");
+if (monthPlan?.price !== 4.99) fail("Maandprijs moet 4,99 zijn");
 if (yearPlan?.price !== 14.99) fail("Jaarprijs moet 14,99 zijn");
 if (lifePlan?.price !== 99.99) fail("Levenslangprijs moet 99,99 zijn");
+if (formatPrice(4.99) !== "4,99") fail("Maandprijs moet een komma gebruiken");
 if (formatPrice(14.99) !== "14,99") fail("Prijsweergave moet een komma gebruiken");
+
+/* Maandcodes */
+const monthCodes = generateProCodes(10, "maand");
+if (monthCodes.length !== 10 || new Set(monthCodes).size !== 10) fail("Maandcodes moeten uniek zijn");
+if (!monthCodes.every((code) => validateProCode(code).plan === "maand")) fail("Maandcode ongeldig");
 
 /* Eigenaarscodes */
 const generated = generateProCodes(10, "jaar");
@@ -49,6 +61,14 @@ const activated = activateProCode(yearCode);
 console.log("Geactiveerd:", activated);
 if (!proStatus().active || proStatus().plan !== "jaar") fail("Jaar-Pro niet actief");
 if (!isIdeaUnlocked(IDEAS[FREE_PROJECT_COUNT])) fail("Project 51 moet nu open zijn");
+
+/* Maand activeren: 30 dagen geldig. */
+const monthActivated = activateProCode(monthCodes[0]);
+if (!monthActivated.ok || monthActivated.plan !== "maand") fail("Maandcode niet geactiveerd");
+const monthStatus = proStatus();
+const thirtyDays = 30 * 24 * 60 * 60 * 1000;
+if (monthStatus.plan !== "maand") fail("Maand-Pro niet actief");
+if (Math.abs(monthStatus.expiresAt - (Date.now() + thirtyDays)) > 5000) fail("Maand-Pro moet 30 dagen duren");
 
 /* AI-quotum */
 const before = aiQuota();
@@ -81,5 +101,70 @@ store.markQuizPassed(5);
 store.markBugSolved(BUG_HUNT[0].id);
 if (!store.getQuizState().passed.includes(5)) fail("Quiz-state niet bewaard");
 if (!store.getSolvedBugs().includes(BUG_HUNT[0].id)) fail("Bug-state niet bewaard");
+
+/* Dagelijkse uitdaging */
+if (DAILY_PUZZLES.length < 10) fail("Te weinig dagelijkse puzzels");
+if (DAILY_PUZZLES.some((puzzle) => !puzzle.code || !puzzle.options?.length || puzzle.correctIndex < 0 || puzzle.correctIndex >= puzzle.options.length)) {
+  fail("Dagelijkse puzzel onvolledig");
+}
+const today = new Date(2026, 11, 12);
+const todayPuzzle = dailyPuzzle(today);
+const samePuzzle = dailyPuzzle(new Date(2026, 11, 12, 23, 59));
+const tomorrowPuzzle = dailyPuzzle(new Date(2026, 11, 13));
+if (todayPuzzle.id !== samePuzzle.id) fail("Dagelijkse puzzel moet per dag vast staan");
+if (todayPuzzle.id === tomorrowPuzzle.id && DAILY_PUZZLES.length > 1) fail("Morgen moet een andere puzzel geven");
+if (dayNumber(new Date(2026, 11, 13)) - dayNumber(today) !== 1) fail("Dagovergang klopt niet");
+if (dayKey(today) !== "2026-12-12") fail("Dagsleutel klopt niet");
+const savedDaily = store.saveDailyResult(todayPuzzle.day, { correct: true, choice: todayPuzzle.correctIndex });
+if (!savedDaily?.correct) fail("Dagelijkse uitslag niet bewaard");
+if (store.getDailyStats().correct !== 1) fail("Dagelijkse statistiek telt niet");
+if (store.getStreak().totalDays < 1) fail("Dagelijkse uitdaging moet de reeks bijwerken");
+
+/* XP en badges */
+const xpContext = {
+  completedProjects: 2,
+  stepsDone: 10,
+  solvedBugs: 2,
+  quizzesPassed: 1,
+  dailyDays: 3,
+  duels: 1,
+  bestStreak: 3
+};
+const totalXp = xpFrom(xpContext);
+if (totalXp <= 0) fail("XP moet groter zijn dan nul");
+const level = levelInfo(totalXp);
+if (level.level < 1 || level.percent < 0 || level.percent > 100) fail("Levelberekening klopt niet");
+if (levelInfo(totalXp + 1000).level <= level.level) fail("Meer XP moet een hoger level geven");
+const badges = badgeStatus(xpContext, totalXp);
+if (badges.length !== BADGES.length) fail("Badges ontbreken");
+if (!badges.find((badge) => badge.id === "eerste-project")?.earned) fail("Badge eerste project niet behaald");
+if (badges.find((badge) => badge.id === "tien-projecten")?.earned) fail("Badge tien projecten mag nog niet behaald zijn");
+
+/* Vrienden en duels */
+const friendCode = generateFriendCode();
+if (!validateFriendCode(friendCode)) fail("Vriendcode ongeldig");
+if (formatFriendCode(friendCode) !== friendCode) fail("Vriendcode-opmaak klopt niet");
+if (validateFriendCode("ECY-F-ABCD-EFGH") !== "") fail("Foute vriendcode moet afgekeurd worden");
+const seed = normalizeDuelSeed("ABC123");
+if (!seed) fail("Duelseed ongeldig");
+const duelA = buildDuel(seed);
+const duelB = buildDuel(seed);
+if (duelA.length !== 3) fail("Duel moet 3 vragen hebben");
+if (duelA.map((q) => q.bug.id).join() !== duelB.map((q) => q.bug.id).join()) fail("Duel moet deterministisch zijn");
+if (duelA.some((q) => q.correctIndex < 0 || q.correctIndex >= q.options.length)) fail("Duelantwoord ongeldig");
+const duelResult = { score: 450, ms: 38210 };
+const code = resultCode(seed, duelResult);
+const parsed = parseResult(code);
+if (!parsed || parsed.seed !== seed || parsed.score !== 450 || parsed.ms !== 38210) fail("Uitslagcode klopt niet");
+if (compareResults(duelResult, { score: 450, ms: 40000 }) !== -1) fail("Snelste tijd moet winnen");
+if (compareResults(duelResult, { score: 300, ms: 1000 }) !== -1) fail("Hoogste score moet winnen");
+if (compareResults(duelResult, { score: 450, ms: 38210 }) !== 0) fail("Gelijke uitslag moet gelijk zijn");
+
+/* Code-uitleg */
+const explained = explainLocally('print("hoi")\nfor i in range(2):\n    print(i)');
+if (explained.lines.length !== 3) fail("Uitleg moet elke regel behandelen");
+if (!explained.lines[0].text.toLowerCase().includes("scherm")) fail("Print-uitleg ontbreekt");
+if (!explained.lines[1].text.toLowerCase().includes("herhaal")) fail("Lus-uitleg ontbreekt");
+if (!buildExplainPrompt('print("hoi")').includes('print("hoi")')) fail("Uitlegprompt mist de code");
 
 console.log("Klaar. Fouten:", process.exitCode || 0);

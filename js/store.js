@@ -77,6 +77,10 @@ const DEFAULT_STATE = {
   /* Bug-jacht: welke kapotte snippets al opgelost zijn. */
   bugHunt: {
     solved: []
+  },
+  /* Dagelijkse Python-uitdaging: het gekozen antwoord per dag. */
+  daily: {
+    done: {}
   }
 };
 
@@ -250,11 +254,12 @@ function normalizeState(parsed) {
     practice: normalizePractice(source.practice),
     pro: normalizePro(source.pro),
     quiz: normalizeQuiz(source.quiz),
-    bugHunt: normalizeBugHunt(source.bugHunt)
+    bugHunt: normalizeBugHunt(source.bugHunt),
+    daily: normalizeDaily(source.daily)
   };
 }
 
-const PRO_PLANS = ["jaar", "levenslang"];
+const PRO_PLANS = ["maand", "jaar", "levenslang"];
 
 function normalizePro(value) {
   const plan = PRO_PLANS.includes(value?.plan) ? value.plan : "";
@@ -283,6 +288,22 @@ function normalizeBugHunt(value) {
   return {
     solved: [...new Set(solved.filter((item) => typeof item === "string" && item.trim()).map((item) => item.trim()))]
   };
+}
+
+/* Eén antwoord per lokale dag. Een nieuwe poging op dezelfde dag overschrijft
+   het vorige antwoord, zodat de geschiedenis niet dubbel telt. */
+function normalizeDaily(value) {
+  const done = {};
+  const source = value?.done && typeof value.done === "object" ? value.done : {};
+  for (const [day, entry] of Object.entries(source)) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(day) || !entry || typeof entry !== "object") continue;
+    done[day] = {
+      correct: entry.correct === true,
+      choice: Number.isInteger(Number(entry.choice)) ? Number(entry.choice) : -1,
+      at: Number(entry.at) || 0
+    };
+  }
+  return { done };
 }
 
 const CHAT_LIMIT = 40;
@@ -898,6 +919,43 @@ export function markBugSolved(id) {
   if (!state.bugHunt.solved.includes(value)) state.bugHunt.solved.push(value);
   persist();
   return getSolvedBugs();
+}
+
+/* ------------------------------ dagelijkse uitdaging ------------------------------ */
+
+export function getDailyResult(day) {
+  const key = String(day || "");
+  const entry = state.daily.done[key];
+  return entry ? { day: key, ...entry } : null;
+}
+
+export function saveDailyResult(day, result = {}) {
+  const key = String(day || "");
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(key)) return null;
+  const entry = {
+    correct: result.correct === true,
+    choice: Number.isInteger(Number(result.choice)) ? Number(result.choice) : -1,
+    at: Date.now()
+  };
+  state.daily.done[key] = entry;
+  touchStreak();
+  persist();
+  return { day: key, ...entry };
+}
+
+export function getDailyHistory() {
+  return Object.entries(state.daily.done)
+    .map(([day, entry]) => ({ day, ...entry }))
+    .sort((a, b) => (a.day < b.day ? 1 : a.day > b.day ? -1 : 0));
+}
+
+export function getDailyStats() {
+  const history = getDailyHistory();
+  return {
+    days: history.length,
+    correct: history.filter((entry) => entry.correct).length,
+    history
+  };
 }
 
 /* ------------------------------ privacy ------------------------------ */

@@ -182,9 +182,9 @@ const OVERRIDES = {
     en: "Request a school package",
     fr: "Demander un forfait scolaire"
   },
-  "Ja. Voor scholen is er een schoolpakket van € 199,99 voor 2 schooljaren en een onbeperkt aantal leerlingen. Mail ons voor een offerte op maat.": {
-    en: "Yes. For schools there is a school package of € 199.99 for 2 school years and an unlimited number of students. Email us for a custom quote.",
-    fr: "Oui. Pour les écoles, il existe un forfait scolaire de 199,99 € pour 2 années scolaires et un nombre illimité d'élèves. Envoyez-nous un email pour un devis sur mesure."
+  "Ja. Voor scholen is er een schoolpakket van € 299,99 voor 2 schooljaren en een onbeperkt aantal leerlingen. Mail ons voor een offerte op maat.": {
+    en: "Yes. For schools there is a school package of € 299.99 for 2 school years and an unlimited number of students. Email us for a custom quote.",
+    fr: "Oui. Pour les écoles, il existe un forfait scolaire de 299,99 € pour 2 années scolaires et un nombre illimité d'élèves. Envoyez-nous un email pour un devis sur mesure."
   },
   "Met hoeveel personen kan ik Pro gebruiken?": {
     en: "How many people can use Pro?",

@@ -5,6 +5,14 @@
 export const BUG_HUNT = [
   {
     id: "tekst-en-getal",
+    duel: {
+      question: "Wat is de fout?",
+      options: [
+        "Het getal wordt niet omgezet naar tekst.",
+        "De variabele score bestaat niet.",
+        "print() kan alleen getallen tonen.",
+      ]
+    },
     title: "De score die niet opgeteld wordt",
     emoji: "🔢",
     level: "Beginner",
@@ -19,6 +27,14 @@ print("Score: " + str(score))`,
   },
   {
     id: "range-einde",
+    duel: {
+      question: "Wat is de fout?",
+      options: [
+        "range() stopt net vóór het tweede getal.",
+        "De lus print alleen de eerste waarde.",
+        "Er ontbreekt een variabele in de lus.",
+      ]
+    },
     title: "Eén getal te weinig",
     emoji: "🔁",
     level: "Beginner",
@@ -33,6 +49,14 @@ print("Score: " + str(score))`,
   },
   {
     id: "enkele-is",
+    duel: {
+      question: "Wat is de fout?",
+      options: [
+        "Er staat één = in plaats van ==.",
+        "De variabele score heeft de verkeerde naam.",
+        "print() hoort buiten de if te staan.",
+      ]
+    },
     title: "De vergelijking die niet klopt",
     emoji: "⚖️",
     level: "Beginner",
@@ -49,6 +73,14 @@ if score == 10:
   },
   {
     id: "hoofdletter-sleutel",
+    duel: {
+      question: "Wat is de fout?",
+      options: [
+        "De sleutel heeft een hoofdletter: Naam in plaats van naam.",
+        "De dictionary is leeg.",
+        "print() kan geen dictionary tonen.",
+      ]
+    },
     title: "De sleutel met een hoofdletter",
     emoji: "🔑",
     level: "Beginner",
@@ -63,6 +95,14 @@ print(persoon["naam"])`,
   },
   {
     id: "vergeten-return",
+    duel: {
+      question: "Wat is de fout?",
+      options: [
+        "De functie mist return.",
+        "De optelling a + b is verkeerd.",
+        "print() hoort binnen de functie te staan.",
+      ]
+    },
     title: "De functie die niets teruggeeft",
     emoji: "📦",
     level: "Gemiddeld",
@@ -82,6 +122,14 @@ print(optellen(2, 3))`,
   },
   {
     id: "lijst-index",
+    duel: {
+      question: "Wat is de fout?",
+      options: [
+        "Index 3 bestaat niet; de lijst heeft indexen 0, 1 en 2.",
+        "De lijst heeft te weinig kleuren.",
+        "print() telt vanaf 1.",
+      ]
+    },
     title: "Voorbij het einde van de lijst",
     emoji: "📋",
     level: "Beginner",
@@ -96,6 +144,14 @@ print(kleuren[2])`,
   },
   {
     id: "inspringen",
+    duel: {
+      question: "Wat is de fout?",
+      options: [
+        "De regel binnen de functie is niet ingesprongen.",
+        "De functienaam hallo is gereserveerd.",
+        "Er ontbreekt een dubbele punt.",
+      ]
+    },
     title: "De regel die buiten de functie valt",
     emoji: "↪️",
     level: "Beginner",
@@ -110,6 +166,14 @@ print("Hallo")`,
   },
   {
     id: "verkeerde-methode",
+    duel: {
+      question: "Wat is de fout?",
+      options: [
+        "De methode heet upper(), niet uppercase().",
+        "Tekst kan niet in hoofdletters.",
+        "Je moet print() vervangen.",
+      ]
+    },
     title: "De methode die niet bestaat",
     emoji: "🔤",
     level: "Gemiddeld",

@@ -5,7 +5,7 @@
   "version": "2.0.0",
   "language": ["nl", "en", "fr"],
   "summary": "Gratis leerplatform om Python te leren met 161 stap-voor-stap projecten, een offline editor en een AI-coach.",
-  "description": "EasyCodey helpt beginners en gevorderden Python leren door echte projecten te bouwen. De app bevat 161 projecten, een browser-editor met Python-uitvoer, automatische code-controle, bug-jacht, mini-quizzen, voortgang en een AI-coach.",
+  "description": "EasyCodey helpt beginners en gevorderden Python leren door echte projecten te bouwen. De app bevat 161 projecten, een browser-editor met Python-uitvoer en code-uitleg, automatische code-controle, bug-jacht, mini-quizzen, een dagelijkse Python-uitdaging, XP en badges, vrienden en snelheidsduels, voortgang en een AI-coach.",
   "url": "https://yousefabujarad2014-beep.github.io/easycodey/",
   "localStart": "index.html",
   "category": ["education", "programming", "python"],
@@ -18,14 +18,19 @@
     "Automatische code-controle",
     "Bug-jacht",
     "Mini-quiz na elke 5 projecten",
+    "Dagelijkse Python-uitdaging met reeks",
+    "XP, levels en badges",
+    "Code-uitleg regel voor regel",
+    "Vrienden en snelheidsduels",
     "AI-coach",
     "Voortgang en diploma's"
   ],
   "pricing": {
     "free": "Eerste 50 projecten en de offline editor",
+    "proMonth": "EUR 4.99 per maand, voor 3 personen",
     "proYear": "EUR 14.99 per jaar, voor 3 personen",
     "proLifetime": "EUR 99.99 levenslang, voor 3 personen",
-    "school": "EUR 199.99 voor 2 schooljaren, onbeperkt aantal leerlingen"
+    "school": "EUR 299.99 voor 2 schooljaren, onbeperkt aantal leerlingen"
   },
   "contact": "yousefabujarad2014@gmail.com",
   "owner": "Yousef Abujarad",

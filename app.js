@@ -34,12 +34,17 @@ import { formatPythonError, explainPythonError } from "./js/python-errors.js";
 import * as pro from "./js/pro.js";
 import { checkPythonCode } from "./js/code-check.js";
 import { BUG_HUNT, findBug, normalizeOutput, outputMatches } from "./js/bug-hunt.js";
+import * as friends from "./js/friends.js";
+import * as daily from "./js/daily.js";
+import * as xp from "./js/xp.js";
+import { explainLocally, buildExplainPrompt } from "./js/explain.js";
 import { buildQuiz, quizResult, QUIZ_PASS_SCORE } from "./js/quiz.js";
 import {
   initI18n,
   getLocale,
   setLocale,
   t,
+  tFull,
   LOCALES,
   LOCALE_NAMES
 } from "./js/i18n.js";
@@ -91,7 +96,7 @@ function showCodeFallback(root) {
 }
 
 const LIVE_URL = "https://yousefabujarad2014-beep.github.io/easycodey/";
-const APP_VERSION = "v27";
+const APP_VERSION = "v28";
 const VOICE_KEY = "easycodey.ai.voice.v1";
 const OWNER_CODE_HASH = "j0qwup";
 const OWNER_SESSION_KEY = "easycodey.owner.unlocked.v1";
@@ -138,6 +143,7 @@ let serverConfig = {
   donateIban: "",
   donateName: "",
   donateBank: "",
+  proMonthCheckoutUrl: "",
   proCheckoutUrl: "",
   proLifetimeCheckoutUrl: "",
   proContactEmail: "yousefabujarad2014@gmail.com"
@@ -162,6 +168,11 @@ let practiceSession = null;
 let practiceTimerId = null;
 let quizSession = null;
 let bugHuntResult = null;
+let duelSession = null;
+let duelTimerId = null;
+/* Code die na een betaling meteen op het scherm verschijnt. Wordt tijdens het
+   renderen van de Pro-pagina gebruikt en daarna weer leeggemaakt. */
+let proRevealCode = "";
 let pythonOfflineReady = false;
 let lastFocusedElement = null;
 let networkTimer = null;
@@ -634,6 +645,7 @@ function trackCurrentView() {
   else if (segments[0] === "programmeren") path = "programmeren";
   else if (segments[0] === "mijn-ideeen") path = "mijn-ideeen";
   else if (segments[0] === "profiel") path = "profiel";
+  else if (segments[0] === "instellingen") path = "instellingen";
   else if (segments[0] === "eigenaar") path = "eigenaar";
   else if (segments[0] === "voortgang") path = "voortgang";
   else if (segments[0] === "oefen") path = "oefen";
@@ -641,6 +653,8 @@ function trackCurrentView() {
   else if (segments[0] === "pro") path = "pro";
   else if (segments[0] === "quiz") path = "quiz";
   else if (segments[0] === "bugjacht") path = "bugjacht";
+  else if (segments[0] === "vrienden") path = "vrienden";
+  else if (segments[0] === "duel") path = "duel";
   else if (segments.length) path = "404";
   analytics.trackView(path, document.title);
 }
@@ -650,6 +664,8 @@ function renderRoute() {
   syncSecurityBadge();
   showOwnerNotice();
   const { segments, params } = parseRoute();
+  // Een lopende dueltimer hoort bij het duelscherm. Bij een andere route stopt hij.
+  if (duelTimerId) stopDuelTimer();
   // De AI-coach onthoudt het project waar je naar kijkt. Zo hoef je niet
   // steeds opnieuw uit te leggen waar je mee bezig bent.
   const routeIdeaId = segments[0] === "idee" && segments[1] ? decodeURIComponent(segments[1]) : "";
@@ -733,6 +749,25 @@ function renderRoute() {
     return;
   }
 
+  if (segments[0] === "vrienden") {
+    setNav("vrienden");
+    renderFriends(params);
+    return;
+  }
+
+  if (segments[0] === "duel") {
+    setNav("bugjacht");
+    renderDuel(params);
+    return;
+  }
+
+  if (segments[0] === "instellingen") {
+    setNav("");
+    renderHome(new URLSearchParams());
+    openSettings();
+    document.title = t("Instellingen — EasyCodey");
+    return;
+  }
   if (segments[0] === "eigenaar") {
     setNav("");
     renderOwner();
@@ -830,7 +865,25 @@ function renderProfile() {
           <span aria-hidden="true">💬</span> Chat met EasyCoach
         </button>
         <p class="profile-chat-hint">Je vindt de chat ook rechtsboven in de app.</p>
-      </section>`
+      </section>
+      <section class="panel profile-card profile-friends-card">
+        <div class="profile-chat-head">
+          <span class="profile-chat-avatar" aria-hidden="true">⚔️</span>
+          <div>
+            <p class="profile-kicker">Samen leren</p>
+            <h2>Vrienden en duels</h2>
+          </div>
+        </div>
+        <p class="profile-text">
+          Voeg vrienden toe met een korte code en daag ze uit voor een snelheidsduel.
+          Jullie krijgen dezelfde drie bugs; wie vindt de fout het eerst?
+        </p>
+        <p class="profile-friends-meta">
+          <strong>${friends.friendCount()}</strong> ${t("vrienden")} · ${t("jouw code:")} <code>${e(friends.getMyCode())}</code>
+        </p>
+        <a class="btn brand profile-chat-button" href="#/vrienden">⚔️ ${t("Naar vrienden")}</a>
+      </section>
+      ${renderXpCard()}`
     : `<section class="panel profile-card profile-join">
         <div class="profile-card-head">
           <span class="profile-step" aria-hidden="true">1</span>
@@ -1218,7 +1271,8 @@ function renderOwner() {
         Er is nog geen server die bijhoudt of een code al gebruikt is, dus bewaar ze zelf veilig.
       </p>
       <div class="profile-actions">
-        <button class="btn brand" type="button" data-action="owner-codes-year">Maak 10 jaarcodes</button>
+        <button class="btn brand" type="button" data-action="owner-codes-month">Maak 10 maandcodes</button>
+        <button class="btn ghost" type="button" data-action="owner-codes-year">Maak 10 jaarcodes</button>
         <button class="btn ghost" type="button" data-action="owner-codes-life">Maak 10 levenslangcodes</button>
         <button class="btn ghost" type="button" data-action="owner-codes-copy">Kopieer codes</button>
       </div>
@@ -1835,6 +1889,146 @@ function renderStreakPanel() {
   </section>`;
 }
 
+/* ------------------------------ dagelijkse uitdaging ------------------------------ */
+
+function answerDaily(index) {
+  const puzzle = daily.dailyPuzzle();
+  const previous = store.getDailyResult(puzzle.day);
+  if (previous) return;
+  const value = Number(index);
+  if (!Number.isInteger(value) || value < 0) return;
+  const correct = value === puzzle.correctIndex;
+  store.saveDailyResult(puzzle.day, { correct, choice: value });
+  const card = document.querySelector("#daily-card");
+  if (card) card.outerHTML = renderDailyCard();
+  if (correct) {
+    toast(t("Goed! Je reeks groeit."));
+    celebrate();
+  } else {
+    toast(t("Bijna! Lees de uitleg. Morgen staat er een nieuwe puzzel klaar."));
+  }
+}
+
+function renderDailyCard() {
+  const puzzle = daily.dailyPuzzle();
+  const result = store.getDailyResult(puzzle.day);
+  const streak = store.getStreak();
+  const answered = Boolean(result);
+  const label = streak.current === 1 ? t("dag") : t("dagen");
+  const options = puzzle.options
+    .map((option, index) => {
+      const className = answered
+        ? index === puzzle.correctIndex
+          ? "is-correct"
+          : index === result.choice
+            ? "is-wrong"
+            : ""
+        : "";
+      return `<button class="daily-option ${className}" type="button" data-action="daily-answer" data-index="${index}"${
+        answered ? " disabled" : ""
+      }>${e(t(option))}</button>`;
+    })
+    .join("");
+
+  return `<section class="panel daily-card" id="daily-card" aria-label="${t("Dagelijkse Python-uitdaging")}">
+    <div class="daily-head">
+      <span class="daily-icon" aria-hidden="true">📅</span>
+      <div class="daily-head-copy">
+        <p class="profile-kicker">${t("Dagelijkse Python-uitdaging")}</p>
+        <h2>${e(t(puzzle.title))}</h2>
+      </div>
+      <span class="daily-streak" title="${t("Je leerserie")}">🔥 <strong>${streak.current}</strong> ${label}</span>
+    </div>
+    <p class="daily-lead">${t("Elke dag één kleine puzzel. Antwoord en je leerserie groeit.")}</p>
+    <pre class="bug-code daily-code"><code>${e(puzzle.code)}</code></pre>
+    <p class="daily-question">${e(t(puzzle.question))}</p>
+    <div class="daily-options" role="group" aria-label="${t("Kies je antwoord")}">${options}</div>
+    ${
+      answered
+        ? `<div class="daily-explain ${result.correct ? "is-ok" : "is-fail"}">
+            <strong>${result.correct ? `✓ ${t("Juist!")}` : `✕ ${t("Nog niet juist.")}`}</strong>
+            <span>${e(t(puzzle.explain))}</span>
+          </div>`
+        : ""
+    }
+    <p class="static-note">${t("Morgen krijg je hier een nieuwe puzzel. Je antwoord blijft op dit toestel bewaard.")}</p>
+  </section>`;
+}
+
+/* ------------------------------ XP en badges ------------------------------ */
+
+function xpContext() {
+  const stats = store.getStats(allIdeas());
+  const dailyStats = store.getDailyStats();
+  const quizState = store.getQuizState();
+  const duels = friends.recentDuels(10000).length;
+  return {
+    completedProjects: stats.completed,
+    stepsDone: stats.stepsDone,
+    solvedBugs: store.getSolvedBugs().length,
+    quizzesPassed: quizState.passed.length,
+    dailyDays: dailyStats.correct,
+    duels,
+    bestStreak: store.getStreak().best
+  };
+}
+
+function renderXpChip() {
+  const context = xpContext();
+  const total = xp.xpFrom(context);
+  if (total <= 0) return "";
+  const info = xp.levelInfo(total);
+  return `<p class="xp-chip" title="${t("XP verzamel je met projecten, bugs, quizzen, uitdagingen en duels.")}">
+    <span aria-hidden="true">⭐</span>
+    <strong>${t("Level")} ${info.level}</strong> · ${info.total} XP
+  </p>`;
+}
+
+function renderXpCard() {
+  const context = xpContext();
+  const total = xp.xpFrom(context);
+  const info = xp.levelInfo(total);
+  const badges = xp.badgeStatus(context, total);
+  const earned = badges.filter((badge) => badge.earned).length;
+  const badgeHtml = badges
+    .map(
+      (badge) => `<span class="xp-badge ${badge.earned ? "is-earned" : "is-locked"}" title="${e(
+        t(badge.description)
+      )}">
+        <span aria-hidden="true">${badge.earned ? badge.icon : "🔒"}</span>
+        <small>${e(t(badge.title))}</small>
+      </span>`
+    )
+    .join("");
+
+  return `<section class="panel profile-card xp-card" aria-label="${t("XP en badges")}">
+    <div class="profile-chat-head">
+      <span class="profile-chat-avatar xp-avatar" aria-hidden="true">⭐</span>
+      <div>
+        <p class="profile-kicker">${t("Jouw XP en badges")}</p>
+        <h2>${t("Level")} ${info.level} · ${e(t(info.title))}</h2>
+      </div>
+    </div>
+    <div class="xp-level">
+      <span class="xp-level-number" aria-hidden="true">${info.level}</span>
+      <div class="xp-level-copy">
+        <div class="xp-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${info.need}" aria-valuenow="${info.current}" aria-label="${t("Voortgang naar het volgende level")}">
+          <i style="width:${info.percent}%"></i>
+        </div>
+        <span>${info.current} / ${info.need} XP ${t("naar level")} ${info.level + 1}</span>
+      </div>
+      <strong class="xp-total">${total} XP</strong>
+    </div>
+    <div class="profile-stats">
+      <div class="stat"><strong>${earned}/${badges.length}</strong><span>${t("badges")}</span></div>
+      <div class="stat"><strong>${context.dailyDays}</strong><span>${t("daguitdagingen juist")}</span></div>
+      <div class="stat"><strong>${context.duels}</strong><span>${t("duels gespeeld")}</span></div>
+    </div>
+    <div class="xp-badges">${badgeHtml}</div>
+    <p class="static-note">${t("XP verzamel je met projecten, stappen, bugs, quizzen, daguitdagingen en duels. Alles blijft op dit toestel.")}</p>
+  </section>`;
+}
+
 /* Een nieuwe bezoeker ziet maar één vriendelijke suggestie. Zodra er echt
    gewerkt is (of iemand op "Later" klikt) verdwijnt ze vanzelf. Geen extra
    knoppen in de kop en geen lange uitleg. */
@@ -1937,6 +2131,7 @@ function renderHome(params) {
           Bewaar je voortgang, programmeer zelf in de browser en vraag de AI-coach om hulp.
         </p>
         ${renderStreakChip()}
+        ${renderXpChip()}
         <div class="hero-actions">
           <a class="btn brand" href="#/programmeren">⌨ Programmeer zelf</a>
           <button class="btn ghost" type="button" data-action="open-playground">▶ Snel proberen</button>
@@ -1973,6 +2168,7 @@ function renderHome(params) {
 
     ${renderStartCard(stats)}
     ${renderContinueCard()}
+    ${renderDailyCard()}
     ${renderQuizBanner(stats)}
     ${renderProBanner()}
 
@@ -3709,16 +3905,28 @@ function schoolHref() {
 
 /* EPC-QR: een betaalverzoek dat Belgische en Europese bankapps scannen.
    Na het scannen staan IBAN, bedrag en mededeling al ingevuld. */
+/* IBAN en naam op één plek, zodat elke betaal- en donatieplek dezelfde
+   gegevens gebruikt. De EPC-standaard wil een IBAN zonder spaties. */
+function payIban() {
+  return String(serverConfig.donateIban || "BE69 0638 3621 2278")
+    .replace(/\s+/g, "")
+    .toUpperCase();
+}
+
+function payName() {
+  return String(serverConfig.donateName || "Yousef Abujarad (EasyCodey)").slice(0, 70);
+}
+
 function epcPaymentPayload(plan) {
   const amount = Number(plan.price).toFixed(2);
-  const message = plan.id === "levenslang" ? "EasyCodey Pro levenslang" : "EasyCodey Pro jaar";
+  const message = plan.id === "levenslang" ? "EasyCodey Pro levenslang" : plan.id === "maand" ? "EasyCodey Pro maand" : "EasyCodey Pro jaar";
   return [
     "BCD",
     "002",
     "1",
     "SCT",
-    "Yousef Abujarad (EasyCodey)",
-    "BE69063836212278",
+    payName(),
+    payIban(),
     `EUR${amount}`,
     "",
     "",
@@ -3739,15 +3947,48 @@ function paymentQrSvg(plan) {
   }
 }
 
+/* Donatie-QR: dezelfde EPC-standaard, met een vrij te kiezen voorbeeldbedrag. */
+function donationPayload(amount = 5) {
+  return [
+    "BCD",
+    "002",
+    "1",
+    "SCT",
+    payName(),
+    payIban(),
+    `EUR${Number(amount).toFixed(2)}`,
+    "",
+    "",
+    "EasyCodey donatie",
+    ""
+  ].join("\n");
+}
+
+function donationQrSvg(amount = 5) {
+  if (typeof window.qrcode !== "function") return "";
+  try {
+    const qr = window.qrcode(0, "M");
+    qr.addData(donationPayload(amount));
+    qr.make();
+    return qr.createSvgTag({ cellSize: 4, margin: 2, scalable: true });
+  } catch (error) {
+    return "";
+  }
+}
+
 function renderPro(params = new URLSearchParams()) {
   const status = pro.proStatus();
   const quota = pro.aiQuota();
   const stats = store.getStats(allIdeas());
   const project = params.get("project") ? findIdea(params.get("project")) : null;
   const wantsCode = params.get("code") === "1";
+  const monthUrl = serverConfig.proMonthCheckoutUrl || "";
   const yearUrl = serverConfig.proCheckoutUrl || "";
   const lifeUrl = serverConfig.proLifetimeCheckoutUrl || "";
-  const hasCheckout = Boolean(yearUrl || lifeUrl);
+  const hasCheckout = Boolean(monthUrl || yearUrl || lifeUrl);
+  const reveal = proRevealCode;
+  proRevealCode = "";
+  const donateSvg = donationQrSvg(5);
   const expiry = status.expiresAt
     ? new Date(status.expiresAt).toLocaleDateString(localeTag(), {
         day: "numeric",
@@ -3757,11 +3998,13 @@ function renderPro(params = new URLSearchParams()) {
     : "";
 
   const priceCards = pro.PRO_PLANS.map((plan) => {
-    const url = plan.id === "levenslang" ? lifeUrl : yearUrl;
+    const url = plan.id === "levenslang" ? lifeUrl : plan.id === "maand" ? monthUrl : yearUrl;
     const label = status.active
-      ? plan.id === "levenslang" && status.lifetime
+      ? status.lifetime
         ? t("Al actief")
-        : t("Verleng met een jaar")
+        : plan.id === status.plan
+          ? t(plan.id === "maand" ? "Verleng met een maand" : "Verleng met een jaar")
+          : t("Kies") + ` ${t(plan.name).toLowerCase()}`
       : t("Kies") + ` ${t(plan.name).toLowerCase()}`;
     return `<article class="pro-price-card${plan.id === "levenslang" ? " is-featured" : ""}">
       ${plan.id === "levenslang" ? `<span class="pro-popular">${t("Meest gekozen")}</span>` : ""}
@@ -3769,10 +4012,14 @@ function renderPro(params = new URLSearchParams()) {
       <strong class="pro-price-amount">€ ${pro.formatPrice(plan.price)}</strong>
       <span class="pro-price-period">${e(t(plan.period))}</span>
       <p>${e(t(plan.note))}</p>
-      <a class="btn ${plan.id === "levenslang" ? "brand" : "ghost"}" href="${e(
-        payableHref(`${t(plan.name)} — € ${pro.formatPrice(plan.price)}`, url)
-      )}"${url ? ' target="_blank" rel="noopener"' : ""}>${e(label)}</a>
-      ${url ? "" : `<span class="pro-price-fallback">${t("Scan de QR of mail ons voor een code.")}</span>`}
+      ${url
+        ? `<a class="btn ${plan.id === "levenslang" ? "brand" : "ghost"}" href="${e(
+            payableHref(`${t(plan.name)} — € ${pro.formatPrice(plan.price)}`, url)
+          )}" target="_blank" rel="noopener">${e(label)}</a>`
+        : `<button class="btn ${plan.id === "levenslang" ? "brand" : "ghost"}" type="button" data-action="pro-paid" data-plan="${e(
+            plan.id
+          )}">${e(label)}</button>
+           <span class="pro-price-fallback">${t("Betaal hieronder met de QR en toon daarna meteen je code.")}</span>`}
     </article>`;
   }).join("");
 
@@ -3786,13 +4033,16 @@ function renderPro(params = new URLSearchParams()) {
               ? t("Je bent ingelogd als eigenaar. Je hebt onbeperkt Pro.")
               : status.lifetime
                 ? t("Je hebt levenslang Pro. Alle 161 projecten zijn voor altijd open.")
-                : `${t("Je jaarabonnement loopt tot")} ${e(expiry)}.`
+                : `${t(status.plan === "maand" ? "Je maandabonnement loopt tot" : "Je jaarabonnement loopt tot")} ${e(expiry)}.`
           }</p>
           <p class="pro-status-quota">${
             quota.unlimited
               ? t("AI-coach: onbeperkt")
               : `${t("AI-coach vandaag:")} ${quota.used} / ${quota.limit}`
           }</p>
+          ${!status.owner && status.code
+            ? `<p class="pro-status-code">${t("Jouw code:")} <code>${e(status.code)}</code></p>`
+            : ""}
         </div>
         <a class="btn ghost" href="#/diploma">${t("Bekijk je Pro-certificaat")} →</a>
       </section>`
@@ -3832,7 +4082,10 @@ function renderPro(params = new URLSearchParams()) {
         <div class="pro-feature"><span>⌨</span><strong>${t("Offline editor")}</strong><p>${t("De editor en Python in je browser blijven gratis, ook zonder Pro.")}</p></div>
       </div>
       <div class="pro-price-row">${priceCards}</div>
-      ${hasCheckout ? "" : `<p class="pro-payment-note">${t("De online betaalknop wordt binnenkort toegevoegd. Scan de QR of mail ons voor een persoonlijke toegangscode.")}</p>`}
+      ${hasCheckout ? "" : `<p class="pro-payment-note">${t("Scan de QR, betaal en klik daarna op Ik heb betaald. Je code verschijnt meteen.")}</p>`}
+      <p class="pro-friends-cta">
+        👥 ${t("Pro is voor 3 personen.")} <a href="#/vrienden">${t("Nodig je vrienden uit")} →</a>
+      </p>
     </section>
 
     <section class="panel pro-pay" id="betalen">
@@ -3840,23 +4093,51 @@ function renderPro(params = new URLSearchParams()) {
         <h2>${t("Betaal met je bankapp")}</h2>
         <p>${t("Scan de QR met je bankapp. Bedrag en mededeling staan al klaar.")}</p>
       </div>
+      <ol class="pro-pay-steps">
+        <li>${t("Scan de QR en betaal het juiste bedrag in je bankapp.")}</li>
+        <li>${t("Kom terug naar deze pagina en klik op Ik heb betaald.")}</li>
+        <li>${t("Je code verschijnt meteen op je scherm en Pro is direct open.")}</li>
+      </ol>
+      <div class="pro-reveal" id="pro-reveal"${reveal ? "" : " hidden"}>
+        ${reveal
+          ? `<h3>${t("Je code is klaar 🎉")}</h3>
+             <p>${t("Pro is nu actief op dit toestel. Bewaar deze code goed: je kunt hem later opnieuw invoeren.")}</p>
+             <div class="pro-reveal-row">
+               <code id="pro-reveal-code">${e(reveal)}</code>
+               <button class="btn ghost tiny" type="button" data-action="pro-copy-reveal" data-code="${e(
+                 reveal
+               )}">${t("Kopieer code")}</button>
+             </div>`
+          : ""}
+      </div>
+      <p class="pro-pay-help">
+        ${t("Liever eerst uitleg of een vraag? Mail ons op")}
+        <a href="mailto:${e(serverConfig.proContactEmail || "yousefabujarad2014@gmail.com")}">${e(
+          serverConfig.proContactEmail || "yousefabujarad2014@gmail.com"
+        )}</a>.
+      </p>
       <div class="pro-pay-grid">
         ${pro.PRO_PLANS.map((plan) => {
           const svg = paymentQrSvg(plan);
+          const ref = plan.id === "levenslang" ? "EasyCodey Pro levenslang" : plan.id === "maand" ? "EasyCodey Pro maand" : "EasyCodey Pro jaar";
           return `<article class="pro-pay-card">
             <span class="pro-price-name">${e(t(plan.name))}</span>
             <strong class="pro-pay-amount">€ ${pro.formatPrice(plan.price)}</strong>
             <span class="pro-price-period">${e(t(plan.period))}</span>
-            ${svg ? `<div class="pro-pay-qr" role="img" aria-label="${t("Betaal-QR voor EasyCodey Pro")} ${e(t(plan.name))}">${svg}</div>` : `<p class="pro-pay-error">${t("De QR kon niet geladen worden. Mail ons voor een code.")}</p>`}
+            ${svg ? `<div class="pro-pay-qr" role="img" aria-label="${t("Betaal-QR voor EasyCodey Pro")} ${e(t(plan.name))}">${svg}</div>` : `<p class="pro-pay-error">${t("De QR kon niet geladen worden. Herlaad de pagina of mail ons.")}</p>`}
             <dl class="pro-pay-details">
-              <div><dt>${t("IBAN")}</dt><dd>BE69 0638 3621 2278</dd></div>
+              <div><dt>${t("Naam")}</dt><dd>${e(payName())}</dd></div>
+              <div><dt>${t("IBAN")}</dt><dd>${e(formatIban(payIban()))}</dd></div>
               <div><dt>${t("Bedrag")}</dt><dd>€ ${pro.formatPrice(plan.price)}</dd></div>
-              <div><dt>${t("Mededeling")}</dt><dd>${t(plan.id === "levenslang" ? "EasyCodey Pro levenslang" : "EasyCodey Pro jaar")}</dd></div>
+              <div><dt>${t("Mededeling")}</dt><dd>${t(ref)}</dd></div>
             </dl>
+            <button class="btn brand pro-pay-mail" type="button" data-action="pro-paid" data-plan="${e(
+              plan.id
+            )}">${t("Ik heb betaald — toon mijn code")}</button>
           </article>`;
         }).join("")}
       </div>
-      <p class="pro-pay-note">${t("Na je betaling: mail ons je naam en de mededeling. Je krijgt je toegangscode per e-mail.")}</p>
+      <p class="pro-pay-note">${t("Je code verschijnt meteen na het klikken. Er wordt niets automatisch verlengd.")}</p>
     </section>
 
     <section class="pro-school" id="scholen">
@@ -3873,10 +4154,36 @@ function renderPro(params = new URLSearchParams()) {
         </div>
       </div>
       <div class="pro-school-price">
-        <strong>€ 199,99</strong>
+        <strong>€ 299,99</strong>
         <span>${t("voor 2 schooljaren")}</span>
         <a class="btn brand" href="${schoolHref()}">${t("Vraag een schoolpakket aan")}</a>
         <small>${t("Mail ons met je schoolnaam en het aantal leerlingen.")}</small>
+      </div>
+    </section>
+
+    <section class="panel pro-donate" id="doneren">
+      <div class="pro-donate-copy">
+        <span class="pro-donate-icon" aria-hidden="true">♥</span>
+        <div>
+          <h2>${t("Steun EasyCodey")}</h2>
+          <p>${t("EasyCodey blijft gratis voor iedereen. Een donatie helpt om de site online te houden en nieuwe projecten te maken.")}</p>
+          <dl class="pro-pay-details">
+            <div><dt>${t("Naam")}</dt><dd>${e(serverConfig.donateName || "Yousef Abujarad (EasyCodey)")}</dd></div>
+            <div><dt>${t("IBAN")}</dt><dd>${e(formatIban(serverConfig.donateIban || "BE69 0638 3621 2278"))}</dd></div>
+            <div><dt>${t("Mededeling")}</dt><dd>EasyCodey donatie</dd></div>
+          </dl>
+          <div class="profile-actions">
+            <button class="btn brand" type="button" data-action="open-donate">♥ ${t("Doneer aan EasyCodey")}</button>
+            <a class="btn ghost" href="doneren/">${t("Meer over doneren")}</a>
+          </div>
+        </div>
+      </div>
+      <div class="pro-donate-qr">
+        ${donateSvg
+          ? `<div role="img" aria-label="${t("Doneer-QR voor EasyCodey")}">${donateSvg}</div>
+             <strong>€ 5,00</strong>
+             <span>${t("Scan met je bankapp")}</span>`
+          : `<p class="pro-pay-error">${t("De QR kon niet geladen worden. Gebruik de doneerknop.")}</p>`}
       </div>
     </section>
 
@@ -3887,7 +4194,7 @@ function renderPro(params = new URLSearchParams()) {
         <input id="pro-code" class="field-input pro-code-input" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ECY-XXXX-XXXX-XXXX" aria-label="Toegangscode"${wantsCode ? " autofocus" : ""} />
         <button class="btn brand" type="button" data-action="activate-pro">${t("Activeer")}</button>
       </div>
-      <p class="pro-code-help">${t("Geen code? Mail ons via de knop hierboven. Je ontvangt een code zodra de betaling in orde is.")}</p>
+      <p class="pro-code-help">${t("Heb je net betaald? Klik bij Betalen op Ik heb betaald — toon mijn code. De code verschijnt meteen op je scherm.")}</p>
     </section>
 
     <section class="panel pro-faq">
@@ -3896,7 +4203,7 @@ function renderPro(params = new URLSearchParams()) {
       <details><summary>${t("Werkt Pro ook offline?")}</summary><p>${t("Ja. Na de eerste keer laden werkt de app offline. De AI-coach heeft internet nodig, de projecten niet.")}</p></details>
       <details><summary>${t("Is dit een abonnement dat automatisch verlengt?")}</summary><p>${t("Nee. Je kiest een jaar of levenslang. Er wordt niets automatisch afgeschreven.")}</p></details>
       <details><summary>${t("Met hoeveel personen kan ik Pro gebruiken?")}</summary><p>${t("Met maximaal 3 personen. Je gebruikt dezelfde toegangscode op maximaal 3 toestellen.")}</p></details>
-      <details><summary>${t("Kan ik Pro delen met mijn klas?")}</summary><p>${t("Ja. Voor scholen is er een schoolpakket van € 199,99 voor 2 schooljaren en een onbeperkt aantal leerlingen. Mail ons voor een offerte op maat.")}</p></details>
+      <details><summary>${t("Kan ik Pro delen met mijn klas?")}</summary><p>${t("Ja. Voor scholen is er een schoolpakket van € 299,99 voor 2 schooljaren en een onbeperkt aantal leerlingen. Mail ons voor een offerte op maat.")}</p></details>
     </section>
   </div>`;
 
@@ -3921,9 +4228,35 @@ function activateProFromForm() {
     input?.select();
     return;
   }
-  toast(t(result.plan === "levenslang" ? "Levenslang Pro geactiveerd! 🎉" : "Pro voor een jaar geactiveerd! 🎉"));
+  toast(
+    t(
+      result.plan === "levenslang"
+        ? "Levenslang Pro geactiveerd! 🎉"
+        : result.plan === "maand"
+          ? "Pro voor een maand geactiveerd! 🎉"
+          : "Pro voor een jaar geactiveerd! 🎉"
+    )
+  );
   celebrate();
   renderPro(new URLSearchParams());
+}
+
+/* Na de betaling: meteen een code genereren, tonen en activeren. Zo hoeft er
+   geen e-mail heen en weer. Zonder server kan de app de betaling niet echt
+   controleren; dit is de eenvoudige, lokale route. */
+function showPaidCode(planId) {
+  const plan = pro.PRO_PLANS.find((item) => item.id === planId);
+  if (!plan) return;
+  const code = pro.generateProCode(plan.id);
+  const result = pro.activateProCode(code);
+  if (!result.ok) {
+    toast(t(result.error));
+    return;
+  }
+  proRevealCode = code;
+  renderPro(new URLSearchParams());
+  celebrate();
+  toast(t("Betaling bevestigd. Je code staat nu op het scherm."));
 }
 
 /* ------------------------------ mini-quiz ------------------------------ */
@@ -4135,6 +4468,9 @@ function renderBugHunt(params = new URLSearchParams()) {
       <h1>${t("Vind de fout. Leer sneller debuggen.")}</h1>
       <p>${t("Elk stukje code heeft precies één duidelijke fout. Voer het uit, vergelijk de uitvoer en zoek de oplossing. Geen oneindige loops, beloofd.")}</p>
       <p class="bug-progress">${t("Opgelost:")} <strong>${solved.length}</strong> / ${BUG_HUNT.length}</p>
+      <div class="profile-actions">
+        <a class="btn brand" href="#/vrienden">⚔️ ${t("Daag een vriend uit")}</a>
+      </div>
     </div>
     <div class="bug-grid">${cards}</div>
   </div>`;
@@ -4239,6 +4575,450 @@ async function runBugHunt(id) {
       }</p>`;
   }
   if (runButton) runButton.disabled = false;
+}
+
+/* ------------------------------ vrienden ------------------------------ */
+
+function friendInitial(name) {
+  return String(name || "V").trim().charAt(0).toUpperCase() || "V";
+}
+
+function friendInviteUrl(code, name) {
+  const params = new URLSearchParams();
+  params.set("add", code);
+  if (name) params.set("name", name);
+  return `${LIVE_URL}#/vrienden?${params.toString()}`;
+}
+
+function duelShareUrl(seed, name, result) {
+  const params = new URLSearchParams();
+  if (name) params.set("vs", name);
+  if (result) params.set("r", `${Math.round(result.score)}-${Math.round(result.ms)}`);
+  return `${LIVE_URL}#/duel/${seed}${params.toString() ? `?${params.toString()}` : ""}`;
+}
+
+function opponentFromParam(value, seed) {
+  if (!value) return null;
+  const compact = String(value).match(/^(\d{1,4})-(\d{1,8})$/);
+  if (compact) return { seed, score: Number(compact[1]), ms: Number(compact[2]) };
+  const parsed = friends.parseResult(value);
+  return parsed && parsed.seed === seed ? parsed : null;
+}
+
+function renderFriends(params = new URLSearchParams()) {
+  const active = store.getActiveProfile();
+  if (!active) {
+    app.innerHTML = emptyState(
+      t("Maak eerst een account"),
+      t("Vrienden horen bij je profiel. Zo blijven je vrienden en duels van jou."),
+      '<a class="btn brand" href="#/profiel">' + t("Naar mijn profiel") + " →</a>"
+    );
+    document.title = t("Vrienden — EasyCodey");
+    return;
+  }
+
+  const myCode = friends.getMyCode();
+  const myName = active.name;
+  const list = friends.getFriends();
+  const inviteCode = friends.validateFriendCode(params.get("add") || "");
+  const inviteName = String(params.get("name") || "").trim().slice(0, 40);
+  const alreadyFriend = list.some((friend) => friend.code === inviteCode);
+  const inviteCard = inviteCode && inviteCode !== myCode
+    ? `<section class="panel friend-invite-card">
+        <span class="friend-avatar" aria-hidden="true">${e(friendInitial(inviteName))}</span>
+        <div>
+          <h2>${e(tFull("{name} wil je toevoegen", { name: inviteName || t("Een vriend") }))}</h2>
+          <p>${t("Vriendcode:")} <code>${e(inviteCode)}</code></p>
+        </div>
+        ${alreadyFriend
+          ? `<span class="friend-added">✓ ${t("Al toegevoegd")}</span>`
+          : `<button class="btn brand" type="button" data-action="friend-accept" data-code="${e(inviteCode)}" data-name="${e(inviteName)}">${t("Voeg toe")}</button>`}
+      </section>`
+    : "";
+
+  const friendRows = list.length
+    ? list.map((friend) => `<article class="friend-row">
+        <span class="friend-avatar" aria-hidden="true">${e(friendInitial(friend.name))}</span>
+        <div class="friend-row-copy">
+          <strong>${e(friend.name)}</strong>
+          <small><code>${e(friend.code)}</code></small>
+        </div>
+        <div class="friend-row-actions">
+          <button class="btn brand tiny" type="button" data-action="friend-duel" data-name="${e(friend.name)}">⚔️ ${t("Daag uit")}</button>
+          <button class="btn ghost tiny" type="button" data-action="friend-remove" data-code="${e(friend.code)}" data-name="${e(friend.name)}">${t("Verwijder")}</button>
+        </div>
+      </article>`).join("")
+    : `<p class="friend-empty">${t("Nog geen vrienden. Deel je code of voeg de code van je vriend toe.")}</p>`;
+
+  const recent = friends.recentDuels(5);
+  const recentRows = recent.length
+    ? `<div class="friend-duels">${recent.map((duel) => `<a class="friend-duel-row" href="#/duel/${e(duel.seed)}">
+        <span>⚔️ <code>${e(duel.seed)}</code></span>
+        <span>${duel.score} ${t("punten")} · ${friends.formatDuration(duel.ms)}</span>
+      </a>`).join("")}</div>`
+    : `<p class="friend-empty">${t("Nog geen duels. Daag een vriend uit en speel dezelfde drie bugs.")}</p>`;
+
+  app.innerHTML = `<div class="friends-page">
+    <section class="friends-hero">
+      <p class="eyebrow">EasyCodey · ${t("Vrienden")}</p>
+      <h1>${t("Leer samen. Daag elkaar uit.")}</h1>
+      <p>${t("Voeg vrienden toe met een korte code. Daarna spelen jullie dezelfde drie bugs en wint wie de fouten het snelst vindt.")}</p>
+    </section>
+
+    ${inviteCard}
+
+    <div class="friend-grid">
+      <section class="panel friend-me">
+        <div class="friend-me-head">
+          <span class="friend-avatar big" aria-hidden="true">${e(friendInitial(myName))}</span>
+          <div>
+            <p class="profile-kicker">${t("Jouw vriendcode")}</p>
+            <h2>${e(myName)}</h2>
+          </div>
+        </div>
+        <code class="friend-code">${e(myCode)}</code>
+        <div class="profile-actions">
+          <button class="btn brand" type="button" data-action="friend-copy-code" data-code="${e(myCode)}">${t("Kopieer code")}</button>
+          <button class="btn ghost" type="button" data-action="friend-share-invite" data-code="${e(myCode)}">${t("Deel uitnodiging")}</button>
+        </div>
+        <p class="static-note">${t("Je vriend vult jouw code in bij Vrienden. Daarna kan die je uitdagen.")}</p>
+      </section>
+
+      <section class="panel friend-add">
+        <h2>${t("Vriend toevoegen")}</h2>
+        <p class="profile-text">${t("Vraag de vriendcode van je vriend en vul hem hier in.")}</p>
+        <form id="friend-add-form" class="friend-add-form">
+          <label class="field">
+            <span>${t("Vriendcode")}</span>
+            <input id="friend-code-input" type="text" maxlength="20" autocomplete="off" spellcheck="false" placeholder="ECY-F-XXXX-XXXX" />
+          </label>
+          <label class="field">
+            <span>${t("Naam")} <span class="field-optional">${t("optioneel")}</span></span>
+            <input id="friend-name-input" type="text" maxlength="40" autocomplete="off" placeholder="${t("Bijv. Mila")}" />
+          </label>
+          <p class="form-error" id="friend-add-error" role="alert" hidden></p>
+          <button class="btn brand btn-block" type="submit">${t("Voeg toe")}</button>
+        </form>
+      </section>
+    </div>
+
+    <section class="panel friend-list-panel">
+      <h2>${t("Mijn vrienden")} <span class="meta-pill">${list.length}</span></h2>
+      ${friendRows}
+    </section>
+
+    <section class="panel friend-list-panel">
+      <h2>${t("Recente duels")}</h2>
+      ${recentRows}
+      <div class="profile-actions">
+        <a class="btn ghost" href="#/bugjacht">${t("Bekijk alle bugs")}</a>
+      </div>
+    </section>
+
+    <p class="static-note friend-note">
+      ${t("Vrienden en uitslagen worden op dit toestel bewaard. Er is nog geen server die live bijhoudt wie eerst klaar is; daarom deel je je uitslag met een link of code.")}
+    </p>
+  </div>`;
+  document.title = t("Vrienden — EasyCodey");
+}
+
+function handleFriendAdd() {
+  const code = document.querySelector("#friend-code-input")?.value || "";
+  const name = document.querySelector("#friend-name-input")?.value || "";
+  const result = friends.addFriend(code, name);
+  const error = document.querySelector("#friend-add-error");
+  if (!result.ok) {
+    if (error) {
+      error.textContent = t(result.error);
+      error.hidden = false;
+    }
+    return;
+  }
+  toast(result.already ? t("Deze vriend stond al in je lijst.") : t("Vriend toegevoegd."));
+  renderFriends(new URLSearchParams());
+}
+
+function acceptFriend(code, name) {
+  const result = friends.addFriend(code, name);
+  if (!result.ok) {
+    toast(t(result.error));
+    return;
+  }
+  toast(t("Vriend toegevoegd."));
+  renderFriends(new URLSearchParams());
+}
+
+/* ------------------------------ snelheidsduel ------------------------------ */
+
+function stopDuelTimer() {
+  if (duelTimerId) {
+    window.clearInterval(duelTimerId);
+    duelTimerId = null;
+  }
+}
+
+function startDuelTimer() {
+  stopDuelTimer();
+  const tick = () => {
+    const clock = document.querySelector("#duel-clock");
+    if (!clock || !duelSession?.startedAt) return;
+    clock.textContent = friends.formatDuration(performance.now() - duelSession.startedAt);
+  };
+  tick();
+  duelTimerId = window.setInterval(tick, 100);
+}
+
+function renderDuel(params = new URLSearchParams()) {
+  const { segments } = parseRoute();
+  const seed = friends.normalizeDuelSeed(segments[1] || params.get("seed") || "");
+  if (!seed) {
+    app.innerHTML = emptyState(
+      t("Deze uitdaging bestaat niet"),
+      t("Vraag je vriend om de link opnieuw te delen."),
+      '<a class="btn" href="#/vrienden">' + t("Naar vrienden") + "</a>"
+    );
+    document.title = t("Duel — EasyCodey");
+    return;
+  }
+
+  const questions = friends.buildDuel(seed);
+  if (!questions.length) {
+    app.innerHTML = emptyState(t("Deze uitdaging bestaat niet"), t("Probeer het opnieuw."), '<a class="btn" href="#/vrienden">' + t("Naar vrienden") + "</a>");
+    return;
+  }
+
+  if (duelSession && duelSession.seed === seed && duelSession.questions?.length) {
+    if (duelSession.finished) renderDuelResult();
+    else renderDuelQuestion();
+    return;
+  }
+
+  duelSession = null;
+  const vsName = String(params.get("vs") || "").slice(0, 40);
+  const opponent = opponentFromParam(params.get("r"), seed);
+  const previous = friends.getDuel(seed);
+  const opponentText = opponent
+    ? `<div class="duel-opponent">
+        <span class="duel-opponent-icon" aria-hidden="true">⚔️</span>
+        <div>
+          <strong>${e(vsName || t("Je vriend"))}</strong>
+          <p>${e(tFull("Deed deze uitdaging in {time} en haalde {score} punten.", {
+            time: friends.formatDuration(opponent.ms),
+            score: opponent.score
+          }))}</p>
+          ${previous ? `<p class="duel-compare-line">${
+            friends.compareResults(previous, opponent) < 0
+              ? t("Jij won deze ronde.")
+              : friends.compareResults(previous, opponent) > 0
+                ? t("Je vriend won deze ronde.")
+                : t("Gelijkspel.")
+          }</p>` : `<p class="duel-compare-line">${t("Speel nu zelf en vergelijk.")}</p>`}
+        </div>
+      </div>`
+    : "";
+
+  app.innerHTML = `<div class="duel-page">
+    <a class="back-link" href="#/vrienden">← ${t("Vrienden")}</a>
+    <section class="duel-intro">
+      <p class="eyebrow">EasyCodey · ${t("Snelheidsduel")}</p>
+      <h1>${t("Wie vindt de fout het eerst?")}</h1>
+      <p>${t("Jullie krijgen dezelfde drie bugs. Klik telkens de juiste fout aan. Hoe sneller je antwoordt, hoe meer punten je krijgt.")}</p>
+      ${opponentText}
+      <div class="duel-rules">
+        <span>⚡ ${t("Snel antwoorden = bonuspunten")}</span>
+        <span>🎯 ${t("Eerste klik telt")}</span>
+        <span>🏁 ${t("Hoogste score wint, daarna de snelste tijd")}</span>
+      </div>
+      ${previous && !opponent ? `<p class="duel-previous">${t("Jouw vorige uitslag:")} <strong>${previous.score}</strong> ${t("punten")} · ${friends.formatDuration(previous.ms)}</p>` : ""}
+      <div class="profile-actions">
+        <button class="btn brand" type="button" data-action="duel-start" data-seed="${e(seed)}">⚔️ ${previous ? t("Speel opnieuw") : t("Start het duel")}</button>
+        <button class="btn ghost" type="button" data-action="duel-share-challenge" data-seed="${e(seed)}" data-name="${e(vsName)}">${t("Deel de uitdaging")}</button>
+      </div>
+      <p class="static-note">${t("Je vriend opent dezelfde link en speelt exact dezelfde drie bugs.")}</p>
+    </section>
+  </div>`;
+  document.title = t("Snelheidsduel — EasyCodey");
+}
+
+function renderDuelQuestion() {
+  const session = duelSession;
+  if (!session) return;
+  const question = session.questions[session.index];
+  if (!question) {
+    finishDuel();
+    return;
+  }
+  const total = session.questions.length;
+
+  app.innerHTML = `<div class="duel-page duel-playing">
+    <div class="duel-topbar">
+      <a class="back-link" href="#/vrienden">← ${t("Stop")}</a>
+      <span class="duel-clock" id="duel-clock">0,0 s</span>
+    </div>
+    <div class="duel-progress"><i style="width:${Math.round((session.index / total) * 100)}%"></i></div>
+    <section class="duel-card">
+      <p class="eyebrow">${t("Vraag")} ${session.index + 1} / ${total}</p>
+      <h1>${e(t(question.question))}</h1>
+      <p class="duel-vs">${session.vsName ? `${t("Tegen")} <strong>${e(session.vsName)}</strong>` : t("Vind de fout zo snel als je kunt.")}</p>
+      <pre class="bug-code duel-code"><code>${e(question.bug.broken)}</code></pre>
+      <div class="duel-options" role="group" aria-label="${t("Kies de fout")}">
+        ${question.options.map((option, index) => `<button class="duel-option" type="button" data-action="duel-answer" data-index="${index}">${e(t(option))}</button>`).join("")}
+      </div>
+      <p class="duel-feedback" id="duel-feedback" role="status"></p>
+    </section>
+  </div>`;
+
+  session.questionStartedAt = performance.now();
+  startDuelTimer();
+}
+
+function startDuel(seed) {
+  const { params } = parseRoute();
+  const questions = friends.buildDuel(seed);
+  if (!questions.length) return;
+  duelSession = {
+    seed,
+    questions,
+    vsName: String(params.get("vs") || "").slice(0, 40),
+    opponent: opponentFromParam(params.get("r"), seed),
+    index: 0,
+    score: 0,
+    correct: 0,
+    answers: [],
+    startedAt: performance.now(),
+    questionStartedAt: performance.now(),
+    finished: false,
+    locked: false,
+    result: null
+  };
+  renderDuelQuestion();
+}
+
+async function answerDuel(index) {
+  const session = duelSession;
+  if (!session || session.locked) return;
+  const question = session.questions[session.index];
+  if (!question) return;
+  session.locked = true;
+  const elapsed = Math.max(0, performance.now() - session.questionStartedAt);
+  const correct = Number(index) === question.correctIndex;
+  if (correct) {
+    session.score += 100 + Math.max(0, 100 - Math.floor(elapsed / 100));
+    session.correct += 1;
+  }
+  session.answers.push({ correct, elapsed });
+
+  document.querySelectorAll(".duel-option").forEach((button, optionIndex) => {
+    button.disabled = true;
+    if (optionIndex === question.correctIndex) button.classList.add("is-correct");
+    if (optionIndex === Number(index) && !correct) button.classList.add("is-wrong");
+  });
+  const feedback = document.querySelector("#duel-feedback");
+  if (feedback) {
+    feedback.className = `duel-feedback ${correct ? "is-ok" : "is-fail"}`;
+    feedback.textContent = correct
+      ? `✓ ${t("Goed!")}`
+      : `✕ ${t("De fout:")} ${t(question.bug.duel.options[0])}`;
+  }
+
+  await new Promise((resolve) => window.setTimeout(resolve, correct ? 420 : 950));
+  session.locked = false;
+  session.index += 1;
+  if (session.index >= session.questions.length) finishDuel();
+  else renderDuelQuestion();
+}
+
+function finishDuel() {
+  stopDuelTimer();
+  const session = duelSession;
+  if (!session || session.finished) return;
+  const result = {
+    score: session.score,
+    correct: session.correct,
+    total: session.questions.length,
+    ms: Math.max(1, Math.round(performance.now() - session.startedAt))
+  };
+  session.result = result;
+  session.finished = true;
+  friends.recordDuel(session.seed, result);
+  renderDuelResult();
+  celebrate();
+  toast(t("Duel klaar! Deel je uitslag."));
+}
+
+function renderDuelResult() {
+  const session = duelSession;
+  if (!session?.result) {
+    renderDuel(new URLSearchParams());
+    return;
+  }
+  const { result, seed, opponent, vsName } = session;
+  const code = friends.resultCode(seed, result);
+  const comparison = opponent
+    ? friends.compareResults(result, opponent) < 0
+      ? t("Jij wint! 🎉")
+      : friends.compareResults(result, opponent) > 0
+        ? t("Je vriend was sneller of nauwkeuriger.")
+        : t("Gelijkspel!")
+    : "";
+
+  app.innerHTML = `<div class="duel-page duel-result-page">
+    <a class="back-link" href="#/vrienden">← ${t("Vrienden")}</a>
+    <section class="duel-result-card">
+      <span class="duel-result-icon" aria-hidden="true">🏁</span>
+      <p class="eyebrow">${t("Uitslag")}</p>
+      <h1>${e(comparison || t("Goed gespeeld!"))}</h1>
+      <div class="duel-score-grid">
+        <div><strong>${result.score}</strong><span>${t("punten")}</span></div>
+        <div><strong>${result.correct}/${result.total}</strong><span>${t("juist")}</span></div>
+        <div><strong>${friends.formatDuration(result.ms)}</strong><span>${t("tijd")}</span></div>
+      </div>
+      ${opponent ? `<p class="duel-vs-line">${e(vsName || t("Je vriend"))}: <strong>${opponent.score}</strong> ${t("punten")} · ${friends.formatDuration(opponent.ms)}</p>` : ""}
+      <div class="duel-code-box">
+        <span>${t("Jouw uitslagcode")}</span>
+        <code>${e(code)}</code>
+      </div>
+      <div class="profile-actions">
+        <button class="btn brand" type="button" data-action="duel-share-result" data-seed="${e(seed)}" data-code="${e(code)}">${t("Deel mijn uitslag")}</button>
+        <button class="btn ghost" type="button" data-action="duel-copy-result" data-code="${e(code)}">${t("Kopieer code")}</button>
+        <button class="btn ghost" type="button" data-action="duel-restart" data-seed="${e(seed)}">${t("Speel opnieuw")}</button>
+      </div>
+      <p class="static-note">${t("Stuur je uitslag naar je vriend. Die opent de link, speelt dezelfde drie bugs en ziet meteen wie won.")}</p>
+    </section>
+
+    <section class="panel duel-compare">
+      <h2>${t("Vergelijk met je vriend")}</h2>
+      <p class="profile-text">${t("Plak de uitslagcode of de link van je vriend.")}</p>
+      <form id="duel-compare-form" class="duel-compare-form">
+        <input id="duel-result-input" type="text" autocomplete="off" spellcheck="false" placeholder="ECY-D-XXXXXX-000-00000" aria-label="${t("Uitslagcode van je vriend")}" />
+        <button class="btn ghost" type="submit">${t("Vergelijk")}</button>
+      </form>
+      <p class="duel-compare-output" id="duel-compare-output" role="status"></p>
+    </section>
+  </div>`;
+  document.title = t("Uitslag — EasyCodey");
+}
+
+function compareDuelResult() {
+  const input = document.querySelector("#duel-result-input");
+  const output = document.querySelector("#duel-compare-output");
+  const parsed = friends.parseResult(input?.value || "");
+  if (!parsed || !duelSession?.result || parsed.seed !== duelSession.seed) {
+    if (output) {
+      output.className = "duel-compare-output is-fail";
+      output.textContent = t("Die uitslagcode hoort niet bij dit duel.");
+    }
+    return;
+  }
+  const outcome = friends.compareResults(duelSession.result, parsed);
+  if (output) {
+    output.className = `duel-compare-output ${outcome < 0 ? "is-ok" : outcome > 0 ? "is-fail" : ""}`;
+    output.textContent = outcome < 0
+      ? t("Jij wint! 🎉")
+      : outcome > 0
+        ? t("Je vriend wint deze ronde.")
+        : t("Gelijkspel!");
+  }
 }
 
 /* ------------------------------ AI-paneel ------------------------------ */
@@ -5584,6 +6364,7 @@ function renderEditor(params) {
       </div>
       <div class="editor-hero-actions">
         <button class="btn brand" type="button" data-action="editor-run">▶ Uitvoeren</button>
+        <button class="btn ghost" type="button" data-action="editor-explain">🧠 Leg uit</button>
         <button class="btn ghost" type="button" data-action="editor-download">⤓ Download .py</button>
         <button class="btn ghost" type="button" data-action="editor-copy">Kopieer</button>
       </div>
@@ -5661,6 +6442,7 @@ function renderEditor(params) {
           <button class="btn ghost tiny" type="button" id="editor-jump-error" data-action="jump-error-line" data-source="editor" hidden>Bekijk regel</button>
           <span class="python-offline-badge" data-python-ready hidden>✅ Python werkt nu ook offline</span>
         </div>
+        <div class="editor-explain" id="editor-explain" hidden></div>
         <div class="editor-note">
           <p>Python draait via <strong>Pyodide</strong> in je browser. De eerste keer wordt ongeveer 10 MB geladen.</p>
           <p><code>input()</code> opent een pop-up met de vraag van je programma. Typ je antwoord in dat venster en druk op Enter. Een oneindige loop stopt pas als je het tabblad sluit.</p>
@@ -5718,6 +6500,90 @@ function renderEditor(params) {
   if (project) toast(`Code van “${project.title}” staat in de editor.`);
   initEditorDecorations();
   updatePythonBadges();
+}
+
+/* Uitleg van de code. Eerst lokaal en altijd beschikbaar; daarna vraagt de
+   app de online coach om een rustiger uitleg in de gekozen taal. */
+async function explainEditorCode() {
+  const textarea = document.querySelector("#editor-code");
+  const panel = document.querySelector("#editor-explain");
+  if (!textarea || !panel) return;
+
+  const selected = textarea.value.slice(textarea.selectionStart, textarea.selectionEnd);
+  const usesSelection = Boolean(selected.trim());
+  const code = (usesSelection ? selected : textarea.value).trim();
+  if (!code) {
+    toast(t("Schrijf eerst een stukje code."));
+    textarea.focus();
+    return;
+  }
+
+  const local = explainLocally(code);
+  const rows = local.lines
+    .filter((row) => row.code.trim())
+    .map(
+      (row) => `<li>
+        <span class="explain-line-nr" aria-hidden="true">${row.number}</span>
+        <div>
+          <code>${e(row.code)}</code>
+          <p>${e(t(row.text))}</p>
+        </div>
+      </li>`
+    )
+    .join("");
+
+  panel.hidden = false;
+  panel.innerHTML = `<div class="explain-head">
+      <h2>${t("Uitleg van je code")}</h2>
+      <button class="btn ghost tiny" type="button" data-action="close-explain">${t("Sluiten")}</button>
+    </div>
+    <p class="static-note">${usesSelection ? t("Je uitleg gaat over de geselecteerde regels.") : t("Je uitleg gaat over je hele code.")}</p>
+    <div class="explain-local">
+      <h3>${t("Regel voor regel")}</h3>
+      <ol class="explain-list">${rows}</ol>
+      ${local.truncated ? `<p class="static-note">${t("De uitleg stopt na 80 regels.")}</p>` : ""}
+    </div>
+    <div class="explain-ai" id="explain-ai" hidden>
+      <h3>${t("EasyCoach legt het nog eens uit")}</h3>
+      <div id="explain-ai-body"></div>
+    </div>`;
+  panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+  const settings = store.getSettings();
+  if (!isAIConfigured(settings, serverConfig)) return;
+  const quota = pro.aiQuota();
+  if (!quota.unlimited && quota.remaining <= 0) {
+    toast(t("Je AI-vragen voor vandaag zijn op. De uitleg hierboven blijft beschikbaar."));
+    return;
+  }
+
+  const ai = panel.querySelector("#explain-ai");
+  const body = panel.querySelector("#explain-ai-body");
+  if (!ai || !body) return;
+  ai.hidden = false;
+  body.innerHTML = `<p class="static-note">${t("EasyCoach denkt na…")}</p>`;
+  pro.recordAIQuestion();
+
+  let full = "";
+  try {
+    await streamChat({
+      messages: [{ role: "user", content: buildExplainPrompt(code, getLocale()) }],
+      context: { projectId: "" },
+      settings,
+      serverConfig,
+      mode: "chat",
+      onDelta: (delta) => {
+        full += delta;
+        body.innerHTML = renderMarkdown(cleanCoachReply(full));
+      }
+    });
+    full = cleanCoachReply(full);
+    if (!full.trim()) throw new Error("Leeg antwoord");
+    body.innerHTML = renderMarkdown(full);
+  } catch (error) {
+    ai.hidden = true;
+    toast(t("De online uitleg lukte niet. De uitleg hierboven werkt altijd."));
+  }
 }
 
 async function runEditorCode() {
@@ -6070,8 +6936,15 @@ document.addEventListener("click", async (event) => {
     }
     if (action === "open-ai") openAI();
     if (action === "close-ai") closeAI();
-    if (action === "settings") openSettings();
-    if (action === "close-settings") closeSettings();
+    if (action === "settings") {
+      location.hash = "#/instellingen";
+      return;
+    }
+    if (action === "close-settings") {
+      closeSettings();
+      if ((location.hash || "#/").replace(/^#\/?/, "") === "instellingen") location.hash = "#/";
+      return;
+    }
     if (action === "save-settings") saveSettings();
     if (action === "wipe-data") wipeAllData();
     if (action === "clear-chat") clearChat();
@@ -6132,6 +7005,12 @@ document.addEventListener("click", async (event) => {
     if (action === "close-donate") closeDonate();
     if (action === "copy-iban") copyIban();
     if (action === "activate-pro") activateProFromForm();
+    if (action === "pro-paid") showPaidCode(actionEl.dataset.plan || "jaar");
+    if (action === "pro-copy-reveal") {
+      if (await writeClipboard(actionEl.dataset.code || "")) toast(t("Code gekopieerd."));
+      else toast(t("Kopiëren lukte niet. Selecteer de code en kopieer hem zelf."));
+      return;
+    }
     if (action === "quiz-submit") submitQuiz();
     if (action === "quiz-retry") {
       if (quizSession) {
@@ -6149,6 +7028,88 @@ document.addEventListener("click", async (event) => {
     if (action === "bughunt-solution") {
       const solution = document.querySelector("#bughunt-solution");
       if (solution) solution.hidden = false;
+    }
+    if (action === "friend-copy-code") {
+      const code = actionEl.dataset.code || friends.getMyCode();
+      if (await writeClipboard(code)) toast(t("Vriendcode gekopieerd."));
+      else toast(t("Kopiëren lukte niet. Selecteer de code en kopieer hem zelf."));
+      return;
+    }
+    if (action === "friend-share-invite") {
+      const code = actionEl.dataset.code || friends.getMyCode();
+      const name = friends.getMyName();
+      await shareMessage({
+        title: "EasyCodey",
+        text: tFull("{name} nodigt je uit op EasyCodey. Voeg de vriendcode toe en daag elkaar uit.", {
+          name: name || t("Een vriend")
+        }),
+        url: friendInviteUrl(code, name)
+      });
+      return;
+    }
+    if (action === "friend-accept") {
+      acceptFriend(actionEl.dataset.code || "", actionEl.dataset.name || "");
+      return;
+    }
+    if (action === "friend-remove") {
+      const name = actionEl.dataset.name || t("Deze vriend");
+      if (!window.confirm(tFull("Weet je zeker dat je {name} wilt verwijderen?", { name }))) return;
+      friends.removeFriend(actionEl.dataset.code || "");
+      renderFriends(new URLSearchParams());
+      toast(t("Vriend verwijderd."));
+      return;
+    }
+    if (action === "friend-duel") {
+      const seed = friends.makeDuelSeed();
+      const name = actionEl.dataset.name || "";
+      location.hash = `#/duel/${seed}?vs=${encodeURIComponent(name)}`;
+      return;
+    }
+    if (action === "duel-start") {
+      const seed = friends.normalizeDuelSeed(actionEl.dataset.seed || "");
+      if (seed) startDuel(seed);
+      return;
+    }
+    if (action === "duel-answer") {
+      answerDuel(Number(actionEl.dataset.index));
+      return;
+    }
+    if (action === "duel-share-challenge") {
+      const seed = friends.normalizeDuelSeed(actionEl.dataset.seed || "");
+      if (!seed) return;
+      await shareMessage({
+        title: "EasyCodey snelheidsduel",
+        text: tFull("{name} daagt je uit: wie vindt de drie fouten het snelst?", {
+          name: friends.getMyName() || t("Een vriend")
+        }),
+        url: duelShareUrl(seed, friends.getMyName())
+      });
+      return;
+    }
+    if (action === "duel-share-result") {
+      const seed = friends.normalizeDuelSeed(actionEl.dataset.seed || "");
+      const parsed = friends.parseResult(actionEl.dataset.code || "");
+      if (!seed || !parsed) return;
+      await shareMessage({
+        title: "EasyCodey snelheidsduel",
+        text: tFull("{name} haalde {score} punten in {time}. Speel jij sneller?", {
+          name: friends.getMyName() || t("Een vriend"),
+          score: parsed.score,
+          time: friends.formatDuration(parsed.ms)
+        }),
+        url: duelShareUrl(seed, friends.getMyName(), parsed)
+      });
+      return;
+    }
+    if (action === "duel-copy-result") {
+      if (await writeClipboard(actionEl.dataset.code || "")) toast(t("Uitslagcode gekopieerd."));
+      else toast(t("Kopiëren lukte niet. Selecteer de code en kopieer hem zelf."));
+      return;
+    }
+    if (action === "duel-restart") {
+      const seed = friends.normalizeDuelSeed(actionEl.dataset.seed || "");
+      if (seed) startDuel(seed);
+      return;
     }
     if (action === "open-playground") openPlayground();
     if (action === "close-playground") closePlayground();
@@ -6233,6 +7194,12 @@ document.addEventListener("click", async (event) => {
       toast("Account verwijderd.");
     }
     if (action === "owner-export") ownerExportAll();
+    if (action === "owner-codes-month") {
+      const out = document.querySelector("#owner-codes-output");
+      if (out) out.value = pro.generateProCodes(10, "maand").join("\n");
+      toast("10 maandcodes gemaakt.");
+      return;
+    }
     if (action === "owner-codes-year") {
       const out = document.querySelector("#owner-codes-output");
       if (out) out.value = pro.generateProCodes(10, "jaar").join("\n");
@@ -6298,6 +7265,16 @@ document.addEventListener("click", async (event) => {
     }
     if (action === "copy-code") copyCode(actionEl);
     if (action === "editor-run") runEditorCode();
+    if (action === "editor-explain") explainEditorCode();
+    if (action === "close-explain") {
+      const panel = document.querySelector("#editor-explain");
+      if (panel) panel.hidden = true;
+      return;
+    }
+    if (action === "daily-answer") {
+      answerDaily(Number(actionEl.dataset.index));
+      return;
+    }
     if (action === "editor-insert") insertEditorText(actionEl.dataset.insert || "");
     if (action === "jump-error-line") {
       const source = actionEl.dataset.source === "playground" ? "playground" : "editor";
@@ -6598,6 +7575,14 @@ document.addEventListener("submit", (event) => {
   if (event.target.id === "profile-verify-form") {
     event.preventDefault();
     handleProfileVerify();
+  }
+  if (event.target.id === "friend-add-form") {
+    event.preventDefault();
+    handleFriendAdd();
+  }
+  if (event.target.id === "duel-compare-form") {
+    event.preventDefault();
+    compareDuelResult();
   }
   if (event.target.id === "owner-unlock-form") {
     event.preventDefault();

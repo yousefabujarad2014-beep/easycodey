@@ -48,6 +48,9 @@ const DONATE_NOTE = String(process.env.DONATE_NOTE || siteConfig.donateNote || "
 const DONATE_IBAN = String(process.env.DONATE_IBAN || siteConfig.donateIban || "").trim();
 const DONATE_NAME = String(process.env.DONATE_NAME || siteConfig.donateName || "").trim();
 const DONATE_BANK = String(process.env.DONATE_BANK || siteConfig.donateBank || "").trim();
+const PRO_MONTH_CHECKOUT_URL = String(
+  process.env.PRO_MONTH_CHECKOUT_URL || siteConfig.proMonthCheckoutUrl || ""
+).trim();
 const PRO_CHECKOUT_URL = String(process.env.PRO_CHECKOUT_URL || siteConfig.proCheckoutUrl || "").trim();
 const PRO_LIFETIME_CHECKOUT_URL = String(
   process.env.PRO_LIFETIME_CHECKOUT_URL || siteConfig.proLifetimeCheckoutUrl || ""
@@ -401,6 +404,7 @@ const server = http.createServer(async (req, res) => {
       donateIban: DONATE_IBAN,
       donateName: DONATE_NAME,
       donateBank: DONATE_BANK,
+      proMonthCheckoutUrl: PRO_MONTH_CHECKOUT_URL,
       proCheckoutUrl: PRO_CHECKOUT_URL,
       proLifetimeCheckoutUrl: PRO_LIFETIME_CHECKOUT_URL,
       proContactEmail: PRO_CONTACT_EMAIL

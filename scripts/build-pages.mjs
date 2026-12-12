@@ -224,8 +224,6 @@ function footer(prefix) {
         <span aria-hidden="true">·</span>
         <a class="link-btn" href="${prefix}privacy/">🔒 Privacy</a>
         <span aria-hidden="true">·</span>
-        <a class="link-btn" href="${prefix}#/eigenaar">🔑 Beheer</a>
-        <span aria-hidden="true">·</span>
         <a class="link-btn" href="${prefix}#/programmeren">⌨ Programmeer zelf</a>
       </p>
     </div>
