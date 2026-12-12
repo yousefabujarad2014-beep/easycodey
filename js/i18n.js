@@ -1068,11 +1068,20 @@ const PAIRS = {
     "Your code appears on screen right away and Pro opens immediately.",
     "Ton code s'affiche immédiatement et Pro s'ouvre directement."
   ],
-  "Je code is klaar 🎉": ["Your code is ready 🎉", "Ton code est prêt 🎉"],
-  "Pro is nu actief op dit toestel. Bewaar deze code goed: je kunt hem later opnieuw invoeren.": [
-    "Pro is now active on this device. Keep this code safe: you can enter it again later.",
-    "Pro est maintenant actif sur cet appareil. Conserve bien ce code : tu pourras le saisir à nouveau plus tard."
+  "Stuur de bevestigingsmail die op je scherm verschijnt, zodat we je betaling kunnen controleren.": [
+    "Send the confirmation email that appears on your screen so we can check your payment.",
+    "Envoie l'e-mail de confirmation qui apparaît à l'écran pour que nous puissions vérifier ton paiement."
   ],
+  "Betaling gelukt 🎉": ["Payment successful 🎉", "Paiement réussi 🎉"],
+  "Je code staat hieronder en Pro is meteen actief. Bewaar de code goed: je kunt hem later opnieuw invoeren.": [
+    "Your code is below and Pro is active right away. Keep the code safe: you can enter it again later.",
+    "Ton code est ci-dessous et Pro est actif tout de suite. Conserve bien le code : tu pourras le saisir à nouveau plus tard."
+  ],
+  "Stuur nu de bevestiging naar EasyCodey met deze knop. Dan weten we dat je betaling gelukt is.": [
+    "Now send the confirmation to EasyCodey with this button. That way we know your payment succeeded.",
+    "Envoie maintenant la confirmation à EasyCodey avec ce bouton. Ainsi nous savons que ton paiement a réussi."
+  ],
+  "Stuur betaalbevestiging": ["Send payment confirmation", "Envoyer la confirmation de paiement"],
   "De QR kon niet geladen worden. Herlaad de pagina of mail ons.": [
     "The QR code could not be loaded. Reload the page or email us.",
     "Le QR n'a pas pu être chargé. Recharge la page ou écris-nous."
@@ -1090,9 +1099,9 @@ const PAIRS = {
     "Just paid? Under Payment, click I have paid — show my code. The code appears on screen right away.",
     "Tu viens de payer ? Sous Paiement, clique sur J'ai payé — afficher mon code. Le code s'affiche immédiatement."
   ],
-  "Betaling bevestigd. Je code staat nu op het scherm.": [
-    "Payment confirmed. Your code is now on screen.",
-    "Paiement confirmé. Ton code est maintenant à l'écran."
+  "Betaling gelukt. Stuur nu de bevestiging en bewaar je code.": [
+    "Payment successful. Now send the confirmation and keep your code.",
+    "Paiement réussi. Envoie maintenant la confirmation et conserve ton code."
   ],
   "Code gekopieerd.": ["Code copied.", "Code copié."],
 

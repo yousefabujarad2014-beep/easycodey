@@ -11034,3 +11034,7 @@ select.pv-input option {
 }
 .pro-status-code { margin: 4px 0 0; font-size: 0.85rem; color: var(--ink-soft); }
 .pro-status-code code { font-family: var(--mono); font-size: 0.82rem; }
+
+/* Bevestiging na de betaling */
+.pro-reveal-note { margin: 14px 0 8px; font-size: 0.88rem; color: var(--ink-soft); }
+.pro-reveal-send { margin-bottom: 2px; }

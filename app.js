@@ -1,4 +1,4 @@
-import {
+﻿import {
   IDEAS,
   CATEGORIES,
   CATEGORY_META,
@@ -96,7 +96,7 @@ function showCodeFallback(root) {
 }
 
 const LIVE_URL = "https://yousefabujarad2014-beep.github.io/easycodey/";
-const APP_VERSION = "v28";
+const APP_VERSION = "v29";
 const VOICE_KEY = "easycodey.ai.voice.v1";
 const OWNER_CODE_HASH = "j0qwup";
 const OWNER_SESSION_KEY = "easycodey.owner.unlocked.v1";
@@ -3935,6 +3935,25 @@ function epcPaymentPayload(plan) {
   ].join("\n");
 }
 
+/* Bevestigingsmail die de gebruiker na de betaling kan sturen. De code staat
+   erin, zodat de eigenaar de betaling kan controleren. */
+function paymentConfirmHref(code) {
+  const contact = serverConfig.proContactEmail || "yousefabujarad2014@gmail.com";
+  const info = pro.validateProCode(code);
+  const plan =
+    pro.PRO_PLANS.find((item) => item.id === (info.ok ? info.plan : "jaar")) || pro.PRO_PLANS[0];
+  const date = new Date().toLocaleDateString(localeTag(), {
+    day: "numeric",
+    month: "long",
+    year: "numeric"
+  });
+  const subject = encodeURIComponent(`Betaling gelukt — EasyCodey Pro ${t(plan.name)}`);
+  const body = encodeURIComponent(
+    `Hallo,\n\nIk heb zojuist EasyCodey Pro (${t(plan.name)}, € ${pro.formatPrice(plan.price)}) betaald via de QR-code.\n\nMijn code: ${code}\nDatum: ${date}\n\nKunnen jullie mijn betaling controleren? Bedankt!`
+  );
+  return `mailto:${contact}?subject=${subject}&body=${body}`;
+}
+
 function paymentQrSvg(plan) {
   if (typeof window.qrcode !== "function") return "";
   try {
@@ -4097,17 +4116,22 @@ function renderPro(params = new URLSearchParams()) {
         <li>${t("Scan de QR en betaal het juiste bedrag in je bankapp.")}</li>
         <li>${t("Kom terug naar deze pagina en klik op Ik heb betaald.")}</li>
         <li>${t("Je code verschijnt meteen op je scherm en Pro is direct open.")}</li>
+        <li>${t("Stuur de bevestigingsmail die op je scherm verschijnt, zodat we je betaling kunnen controleren.")}</li>
       </ol>
       <div class="pro-reveal" id="pro-reveal"${reveal ? "" : " hidden"}>
         ${reveal
-          ? `<h3>${t("Je code is klaar 🎉")}</h3>
-             <p>${t("Pro is nu actief op dit toestel. Bewaar deze code goed: je kunt hem later opnieuw invoeren.")}</p>
+          ? `<h3>${t("Betaling gelukt 🎉")}</h3>
+             <p>${t("Je code staat hieronder en Pro is meteen actief. Bewaar de code goed: je kunt hem later opnieuw invoeren.")}</p>
              <div class="pro-reveal-row">
                <code id="pro-reveal-code">${e(reveal)}</code>
                <button class="btn ghost tiny" type="button" data-action="pro-copy-reveal" data-code="${e(
                  reveal
                )}">${t("Kopieer code")}</button>
-             </div>`
+             </div>
+             <p class="pro-reveal-note">${t("Stuur nu de bevestiging naar EasyCodey met deze knop. Dan weten we dat je betaling gelukt is.")}</p>
+             <a class="btn brand pro-reveal-send" href="${e(
+               paymentConfirmHref(reveal)
+             )}">${t("Stuur betaalbevestiging")}</a>`
           : ""}
       </div>
       <p class="pro-pay-help">
@@ -4256,7 +4280,11 @@ function showPaidCode(planId) {
   proRevealCode = code;
   renderPro(new URLSearchParams());
   celebrate();
-  toast(t("Betaling bevestigd. Je code staat nu op het scherm."));
+  toast(t("Betaling gelukt. Stuur nu de bevestiging en bewaar je code."));
+  window.setTimeout(
+    () => document.querySelector("#pro-reveal")?.scrollIntoView({ behavior: "smooth", block: "center" }),
+    80
+  );
 }
 
 /* ------------------------------ mini-quiz ------------------------------ */
