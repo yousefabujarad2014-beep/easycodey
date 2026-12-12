@@ -1739,5 +1739,14 @@ export const UI_PAIRS = {
   "fout": ["wrong", "faux"],
   "waarschuwingen": ["warnings", "avertissements"],
   "tip": ["tip", "conseil"],
-  "tips": ["tips", "conseils"]
+  "tips": ["tips", "conseils"],
+  "Voor scholen en klassen": ["For schools and classes", "Pour les écoles et les classes"],
+  "Een klaspakket voor je hele klas: alle 161 projecten, de AI-coach en het Pro-certificaat. Geen automatische verlenging.": ["A class package for your entire class: all 161 projects, the AI coach and the Pro certificate. No automatic renewal.", "Un forfait classe pour toute votre classe : les 161 projets, le coach IA et le certificat Pro. Pas de renouvellement automatique."],
+  "Tot 30 leerlingen": ["Up to 30 students", "Jusqu'à 30 élèves"],
+  "Alle 161 projecten en de offline editor": ["All 161 projects and the offline editor", "Les 161 projets et l'éditeur hors ligne"],
+  "Pro-certificaat voor elke leerling": ["Pro certificate for every student", "Certificat Pro pour chaque élève"],
+  "per schooljaar": ["per school year", "par année scolaire"],
+  "Vraag een klaspakket aan": ["Request a class package", "Demander un forfait classe"],
+  "Mail ons met je schoolnaam en het aantal leerlingen.": ["Email us with your school name and the number of students.", "Envoyez-nous un email avec le nom de votre école et le nombre d'élèves."],
+  "Ja. Voor scholen en klassen is er een klaspakket van € 199 per schooljaar voor maximaal 30 leerlingen. Mail ons voor een offerte op maat.": ["Yes. For schools and classes there is a class package of € 199 per school year for a maximum of 30 students. Email us for a customized quote.", "Oui. Pour les écoles et les classes, il existe un forfait classe de 199 € par année scolaire pour un maximum de 30 élèves. Envoyez-nous un courriel pour un devis personnalisé."]
 };

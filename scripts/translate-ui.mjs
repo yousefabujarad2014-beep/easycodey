@@ -57,6 +57,22 @@ const OVERRIDES = {
   "Je naam komt van je profiel. Zonder account staat er": {
     en: "Your name comes from your profile. Without an account it says",
     fr: "Votre nom provient de votre profil. Sans compte, il indique"
+  },
+  "Een klaspakket voor je hele klas: alle 161 projecten, de AI-coach en het Pro-certificaat. Geen automatische verlenging.": {
+    en: "A class package for your entire class: all 161 projects, the AI coach and the Pro certificate. No automatic renewal.",
+    fr: "Un forfait classe pour toute votre classe : les 161 projets, le coach IA et le certificat Pro. Pas de renouvellement automatique."
+  },
+  "Tot 30 leerlingen": {
+    en: "Up to 30 students",
+    fr: "Jusqu'à 30 élèves"
+  },
+  "Pro-certificaat voor elke leerling": {
+    en: "Pro certificate for every student",
+    fr: "Certificat Pro pour chaque élève"
+  },
+  "Vraag een klaspakket aan": {
+    en: "Request a class package",
+    fr: "Demander un forfait classe"
   }
 };
 

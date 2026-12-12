@@ -91,7 +91,7 @@ function showCodeFallback(root) {
 }
 
 const LIVE_URL = "https://yousefabujarad2014-beep.github.io/easycodey/";
-const APP_VERSION = "v25";
+const APP_VERSION = "v26";
 const VOICE_KEY = "easycodey.ai.voice.v1";
 const OWNER_CODE_HASH = "j0qwup";
 const OWNER_SESSION_KEY = "easycodey.owner.unlocked.v1";
@@ -3680,6 +3680,15 @@ function payableHref(plan, url) {
   return `mailto:${contact}?subject=${subject}&body=${body}`;
 }
 
+function schoolHref() {
+  const contact = serverConfig.proContactEmail || "yousefabujarad2014@gmail.com";
+  const subject = encodeURIComponent("EasyCodey klaspakket");
+  const body = encodeURIComponent(
+    `Hallo,\n\nIk wil graag een klaspakket voor EasyCodey aanvragen.\n\nSchool: \nAantal leerlingen: \nMijn naam: \n\nBedankt!`
+  );
+  return `mailto:${contact}?subject=${subject}&body=${body}`;
+}
+
 function renderPro(params = new URLSearchParams()) {
   const status = pro.proStatus();
   const quota = pro.aiQuota();
@@ -3775,6 +3784,27 @@ function renderPro(params = new URLSearchParams()) {
       ${hasCheckout ? "" : `<p class="pro-payment-note">${t("De online betaalknop wordt binnenkort toegevoegd. Tot dan krijg je na contact een persoonlijke toegangscode.")}</p>`}
     </section>
 
+    <section class="pro-school" id="scholen">
+      <div class="pro-school-copy">
+        <span class="pro-school-icon" aria-hidden="true">🏫</span>
+        <div>
+          <h2>${t("Voor scholen en klassen")}</h2>
+          <p>${t("Een klaspakket voor je hele klas: alle 161 projecten, de AI-coach en het Pro-certificaat. Geen automatische verlenging.")}</p>
+          <ul class="pro-school-list">
+            <li>${t("Tot 30 leerlingen")}</li>
+            <li>${t("Alle 161 projecten en de offline editor")}</li>
+            <li>${t("Pro-certificaat voor elke leerling")}</li>
+          </ul>
+        </div>
+      </div>
+      <div class="pro-school-price">
+        <strong>€ 199</strong>
+        <span>${t("per schooljaar")}</span>
+        <a class="btn brand" href="${schoolHref()}">${t("Vraag een klaspakket aan")}</a>
+        <small>${t("Mail ons met je schoolnaam en het aantal leerlingen.")}</small>
+      </div>
+    </section>
+
     <section class="panel pro-code-panel" id="pro-code-panel">
       <h2>${t("Toegangscode activeren")}</h2>
       <p>${t("Heb je al een code gekregen? Vul hem hier in. De code begint met ECY.")}</p>
@@ -3790,7 +3820,7 @@ function renderPro(params = new URLSearchParams()) {
       <details><summary>${t("Verandert er iets aan mijn voortgang?")}</summary><p>${t("Nee. Je voortgang, eigen projecten en editor-code blijven precies waar ze zijn.")}</p></details>
       <details><summary>${t("Werkt Pro ook offline?")}</summary><p>${t("Ja. Na de eerste keer laden werkt de app offline. De AI-coach heeft internet nodig, de projecten niet.")}</p></details>
       <details><summary>${t("Is dit een abonnement dat automatisch verlengt?")}</summary><p>${t("Nee. Je kiest een jaar of levenslang. Er wordt niets automatisch afgeschreven.")}</p></details>
-      <details><summary>${t("Kan ik Pro delen met mijn klas?")}</summary><p>${t("Voor scholen en klassen komt er een apart pakket. Mail ons voor de mogelijkheden.")}</p></details>
+      <details><summary>${t("Kan ik Pro delen met mijn klas?")}</summary><p>${t("Ja. Voor scholen en klassen is er een klaspakket van € 199 per schooljaar voor maximaal 30 leerlingen. Mail ons voor een offerte op maat.")}</p></details>
     </section>
   </div>`;
 
