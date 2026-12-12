@@ -117,7 +117,7 @@ export function addFriend(input, name = "") {
   }
   const code = validateFriendCode(input);
   if (!code) {
-    return { ok: false, error: "Die vriendcode klopt niet. Hij begint met ECY-F." };
+    return { ok: false, error: "Die vriendcode klopt niet. Hij begint met ECYF." };
   }
   if (code === getMyCode()) {
     return { ok: false, error: "Dat is je eigen vriendcode." };

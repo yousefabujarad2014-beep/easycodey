@@ -11038,3 +11038,149 @@ select.pv-input option {
 /* Bevestiging na de betaling */
 .pro-reveal-note { margin: 14px 0 8px; font-size: 0.88rem; color: var(--ink-soft); }
 .pro-reveal-send { margin-bottom: 2px; }
+
+/* ------------------------------ instellingen-hub ------------------------------ */
+.settings-section {
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+.settings-section:first-of-type {
+  border-top: 0;
+  padding-top: 4px;
+}
+.settings-section h3 {
+  margin: 0 0 8px;
+  font-size: 0.98rem;
+}
+.settings-help {
+  margin: 0 0 10px;
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+  line-height: 1.55;
+}
+.settings-section .field:last-child { margin-bottom: 0; }
+.settings-account { font-size: 0.86rem; }
+.settings-account-row,
+.settings-invite-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.settings-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--brand-soft);
+  color: var(--brand);
+  font-weight: 800;
+}
+.settings-account-row small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.74rem;
+}
+.settings-invite code {
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--line-strong);
+  background: var(--bg);
+  font-family: var(--mono);
+  font-size: 0.8rem;
+}
+.settings-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.theme-choice {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.theme-choice .chip.is-active {
+  border-color: var(--brand);
+  background: var(--brand-soft);
+  color: var(--brand);
+}
+.settings-advanced {
+  margin: 12px 0;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--panel-2);
+}
+.settings-advanced > summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+.settings-advanced-inner {
+  margin-top: 12px;
+  background: var(--panel);
+}
+.settings-section + .modal-actions { margin-top: 16px; }
+
+/* ------------------------------ rustiger startpagina ------------------------------ */
+.hero-main-action {
+  padding: 14px 24px;
+  font-size: 1rem;
+}
+.projects-block {
+  margin-top: 44px;
+  scroll-margin-top: 92px;
+}
+.projects-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.projects-head h2 {
+  margin: 0;
+  font-size: clamp(1.45rem, 3vw, 2rem);
+  letter-spacing: -0.02em;
+}
+.projects-sub {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.home-filters-advanced {
+  margin: 12px 0 20px;
+  padding: 11px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--panel);
+}
+.home-filters-advanced > summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+}
+.home-filters-advanced > summary:hover { color: var(--brand); }
+.home-filters-advanced[open] > summary { margin-bottom: 12px; }
+.home-filters-advanced .level-row { margin: 0; }
+
+/* ------------------------------ vrienden: link eerst ------------------------------ */
+.friend-code-fallback > summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+.friend-code-fallback > summary:hover { color: var(--brand); }
+.friend-code-fallback[open] > summary { margin-bottom: 10px; }
+.friend-code-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.friend-code-row .friend-code { flex: 1 1 220px; }
+.friend-me details.friend-code-fallback { margin-top: 4px; }
+.friend-add.friend-code-fallback { padding: 14px 16px; }

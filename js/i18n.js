@@ -1173,6 +1173,10 @@ const PAIRS = {
     "That friend code is not valid. It starts with ECY-F.",
     "Ce code d'ami n'est pas valide. Il commence par ECY-F."
   ],
+  "Die vriendcode klopt niet. Hij begint met ECYF.": [
+    "That friend code is not valid. It starts with ECYF.",
+    "Ce code d'ami n'est pas valide. Il commence par ECYF."
+  ],
   "Dat is je eigen vriendcode.": ["That is your own friend code.", "C'est ton propre code d'ami."],
   "Je vriendenlijst is vol.": ["Your friends list is full.", "Ta liste d'amis est pleine."],
 
@@ -1329,7 +1333,132 @@ const PAIRS = {
     "La méthode s'appelle upper(), pas uppercase()."
   ],
   "Tekst kan niet in hoofdletters.": ["Text cannot be capitalised.", "Le texte ne peut pas être mis en majuscules."],
-  "Je moet print() vervangen.": ["You need to replace print().", "Tu dois remplacer print()."]
+  "Je moet print() vervangen.": ["You need to replace print().", "Tu dois remplacer print()."],
+
+  /* --- instellingen, vrienden en rustiger startpagina --- */
+  "Projecten": ["Projects", "Projets"],
+  "Kies je project": ["Choose your project", "Choisissez votre projet"],
+  "van eerste regel code tot een echt spel": [
+    "from your first line of code to a real game",
+    "de la première ligne de code à un vrai jeu"
+  ],
+  "Meer filters": ["More filters", "Plus de filtres"],
+  "Verras me": ["Surprise me", "Surprenez-moi"],
+  "Account": ["Account", "Compte"],
+  "Uiterlijk": ["Appearance", "Apparence"],
+  "Thema": ["Theme", "Thème"],
+  "App en snelkoppelingen": ["App and shortcuts", "Application et raccourcis"],
+  "AI-coach instellingen": ["AI coach settings", "Réglages du coach IA"],
+  "Geavanceerd: eigen sleutel en model": [
+    "Advanced: your own key and model",
+    "Avancé : votre clé et votre modèle"
+  ],
+  "Alleen nodig als je een eigen AI-sleutel wilt gebruiken. Laat alles leeg voor de gratis coach.": [
+    "Only needed if you want to use your own AI key. Leave everything empty for the free coach.",
+    "Nécessaire uniquement si vous voulez utiliser votre propre clé IA. Laissez tout vide pour le coach gratuit."
+  ],
+  "De AI-coach gebruikt standaard een gratis online dienst. Je hebt geen account en geen sleutel nodig. Alleen je vraag en de projectcontext worden verstuurd, nooit je voortgang.": [
+    "The AI coach uses a free online service by default. You do not need an account or a key. Only your question and the project context are sent, never your progress.",
+    "Le coach IA utilise par défaut un service en ligne gratuit. Vous n'avez besoin ni d'un compte ni d'une clé. Seuls votre question et le contexte du projet sont envoyés, jamais votre progression."
+  ],
+  "EasyCodey blijft gratis en zonder advertenties. Een donatie helpt om nieuwe projecten en uitleg te maken.": [
+    "EasyCodey stays free and ad-free. A donation helps create new projects and explanations.",
+    "EasyCodey reste gratuit et sans publicité. Un don aide à créer de nouveaux projets et explications."
+  ],
+  "Uitnodiging laden…": ["Loading invitation…", "Chargement de l'invitation…"],
+  "Account laden…": ["Loading account…", "Chargement du compte…"],
+  "Kies de taal van EasyCodey. De interface en de projectlessen veranderen mee.": [
+    "Choose the language of EasyCodey. The interface and project lessons change with it.",
+    "Choisissez la langue d'EasyCodey. L'interface et les leçons des projets changent aussi."
+  ],
+  "Je gegevens blijven op dit toestel. Maak af en toe een back-up, dan ben je je voortgang nooit kwijt als je je browsergeschiedenis wist.": [
+    "Your data stays on this device. Make a backup now and then, so you never lose your progress if you clear your browser history.",
+    "Vos données restent sur cet appareil. Faites de temps en temps une sauvegarde pour ne jamais perdre votre progression si vous effacez l'historique de votre navigateur."
+  ],
+  "EasyCodey bewaart je voortgang, je code, je gesprek en je lokale account in deze browser. Hieronder zie je precies wat er op dit toestel staat.": [
+    "EasyCodey saves your progress, your code, your conversation and your local account in this browser. Below you can see exactly what is on this device.",
+    "EasyCodey enregistre votre progression, votre code, votre conversation et votre compte local dans ce navigateur. Ci-dessous, vous voyez exactement ce qui se trouve sur cet appareil."
+  ],
+  "Doneren kan binnenkort ook online. Stuur ons gerust al een bericht als je wilt helpen.": [
+    "Online donations are coming soon. Feel free to send us a message if you want to help.",
+    "Les dons en ligne arrivent bientôt. N'hésitez pas à nous envoyer un message si vous voulez aider."
+  ],
+  "Instellingen, account en app": ["Settings, account and app", "Paramètres, compte et application"],
+  "☀ Licht": ["☀ Light", "☀ Clair"],
+  "☾ Donker": ["☾ Dark", "☾ Sombre"],
+  "♥ Doneer aan EasyCodey": ["♥ Donate to EasyCodey", "♥ Faire un don à EasyCodey"],
+  "⚙ Instellingen": ["⚙ Settings", "⚙ Paramètres"],
+  "💡 Mijn ideeën": ["💡 My ideas", "💡 Mes idées"],
+  "🐞 Bug-jacht": ["🐞 Bug hunt", "🐞 Chasse aux bugs"],
+  "✦ EasyCodey Pro": ["✦ EasyCodey Pro", "✦ EasyCodey Pro"],
+  "✦ Pro": ["✦ Pro", "✦ Pro"],
+
+  "{name} nodigt je uit op EasyCodey. Klik op de link en jullie zijn vrienden. Een account is nodig, een code niet.": [
+    "{name} invites you to EasyCodey. Click the link and you are friends. An account is required, a code is not.",
+    "{name} vous invite sur EasyCodey. Cliquez sur le lien et vous êtes amis. Un compte est nécessaire, pas de code."
+  ],
+  "AI-coach · toegangscode nodig": ["AI coach · access code needed", "Coach IA · code d'accès requis"],
+  "Offline coach · geen internet": ["Offline coach · no internet", "Coach hors ligne · pas d'internet"],
+  "Beheer mijn account": ["Manage my account", "Gérer mon compte"],
+  "Ingelogd op dit toestel": ["Signed in on this device", "Connecté sur cet appareil"],
+  "Nodig een vriend uit": ["Invite a friend", "Invitez un ami"],
+  "Deel de link. Je vriend klikt één keer en jullie zijn vrienden. Een account is nodig, een code niet.": [
+    "Share the link. Your friend clicks once and you are friends. An account is required, a code is not.",
+    "Partagez le lien. Votre ami clique une fois et vous êtes amis. Un compte est nécessaire, pas de code."
+  ],
+  "Deel deze link. Je vriend maakt een account aan en jullie zijn meteen vrienden. Geen code nodig.": [
+    "Share this link. Your friend creates an account and you are friends right away. No code needed.",
+    "Partagez ce lien. Votre ami crée un compte et vous êtes amis tout de suite. Aucun code nécessaire."
+  ],
+  "Kopieer link": ["Copy link", "Copier le lien"],
+  "Kopiëren lukte niet. Selecteer de link en kopieer hem zelf.": [
+    "Copying failed. Select the link and copy it yourself.",
+    "La copie a échoué. Sélectionnez le lien et copiez-le vous-même."
+  ],
+  "Uitnodigingslink gekopieerd.": ["Invite link copied.", "Lien d'invitation copié."],
+  "Uitnodiging voor EasyCodey": ["Invitation to EasyCodey", "Invitation à EasyCodey"],
+  "Nodig een vriend uit met één link. Je vriend maakt een account aan en jullie zijn meteen vrienden. Daarna spelen jullie dezelfde drie bugs en wint wie de fouten het snelst vindt.": [
+    "Invite a friend with one link. Your friend creates an account and you are friends right away. Then you both play the same three bugs and whoever finds the mistakes fastest wins.",
+    "Invitez un ami avec un seul lien. Votre ami crée un compte et vous êtes amis tout de suite. Ensuite, vous jouez aux mêmes trois bugs et celui qui trouve les erreurs le plus vite gagne."
+  ],
+  "Klik op Voeg toe. Je hoeft geen code te typen.": [
+    "Click Add. You do not need to type a code.",
+    "Cliquez sur Ajouter. Vous n'avez pas besoin de saisir un code."
+  ],
+  "Ja, voeg toe": ["Yes, add", "Oui, ajouter"],
+  "Liever een code?": ["Prefer a code?", "Vous préférez un code ?"],
+  "Heb je toch een vriendcode?": ["Do you have a friend code anyway?", "Vous avez quand même un code ami ?"],
+  "Je vriend vult deze code in bij Vrienden. Daarna kan die je uitdagen.": [
+    "Your friend enters this code under Friends. Then they can challenge you.",
+    "Votre ami saisit ce code dans Amis. Ensuite, il peut vous défier."
+  ],
+  "Vul de code van je vriend in. Meestal is de uitnodigingslink makkelijker.": [
+    "Enter your friend's code. Usually the invite link is easier.",
+    "Saisissez le code de votre ami. Le lien d'invitation est généralement plus simple."
+  ],
+  "Maak een account": ["Create an account", "Créer un compte"],
+  "Maak eerst een account. Daarna ben je meteen vrienden. Je hoeft geen code te typen.": [
+    "Create an account first. Then you are friends right away. You do not need to type a code.",
+    "Créez d'abord un compte. Ensuite, vous êtes amis tout de suite. Vous n'avez pas besoin de saisir un code."
+  ],
+  "Maak eerst een account. Daarna kun je vrienden uitnodigen.": [
+    "Create an account first. Then you can invite friends.",
+    "Créez d'abord un compte. Ensuite, vous pourrez inviter des amis."
+  ],
+  "Nog geen account. Maak er een aan om je voortgang te bewaren en vrienden uit te nodigen.": [
+    "No account yet. Create one to save your progress and invite friends.",
+    "Pas encore de compte. Créez-en un pour sauvegarder votre progression et inviter des amis."
+  ],
+  "Vrienden en duels horen bij je account. Maak eerst een account aan.": [
+    "Friends and duels belong to your account. Create an account first.",
+    "Les amis et les duels font partie de votre compte. Créez d'abord un compte."
+  ],
+  "Vrienden en duels horen bij je account. Nodig iemand uit met één link. Je vriend hoeft geen code te typen: één klik en jullie zijn vrienden.": [
+    "Friends and duels belong to your account. Invite someone with one link. Your friend does not need to type a code: one click and you are friends.",
+    "Les amis et les duels font partie de votre compte. Invitez quelqu'un avec un seul lien. Votre ami n'a pas besoin de saisir un code : un clic et vous êtes amis."
+  ],
+  "Licht thema aan.": ["Light theme on.", "Thème clair activé."],
+  "Donker thema aan.": ["Dark theme on.", "Thème sombre activé."]
 };
 
 const ALL_PAIRS = { ...UI_PAIRS, ...PAIRS };

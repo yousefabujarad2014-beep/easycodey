@@ -96,7 +96,7 @@ function showCodeFallback(root) {
 }
 
 const LIVE_URL = "https://yousefabujarad2014-beep.github.io/easycodey/";
-const APP_VERSION = "v29";
+const APP_VERSION = "v30";
 const VOICE_KEY = "easycodey.ai.voice.v1";
 const OWNER_CODE_HASH = "j0qwup";
 const OWNER_SESSION_KEY = "easycodey.owner.unlocked.v1";
@@ -129,6 +129,12 @@ const installModal = document.querySelector("#install-modal");
 const installHeader = document.querySelector("#install-header");
 const installFooter = document.querySelector("#install-footer");
 const installNowBtn = document.querySelector("#install-now");
+
+/* Een link in Instellingen brengt je naar een andere pagina. Sluit het paneel
+   meteen, ook als de hash toevallig al gelijk was. */
+settingsModal?.addEventListener("click", (event) => {
+  if (event.target.closest?.('a[href^="#/"]')) closeSettings();
+});
 const toastEl = document.querySelector("#toast");
 const networkBadge = document.querySelector("#network-badge");
 
@@ -421,10 +427,14 @@ function renderNetworkBadge(online, { announce = false } = {}) {
 
 function initNetworkStatus() {
   renderNetworkBadge(navigator.onLine !== false);
-  window.addEventListener("offline", () => renderNetworkBadge(false));
+  window.addEventListener("offline", () => {
+    renderNetworkBadge(false);
+    updateAIStatus();
+  });
   window.addEventListener("online", () => {
     renderNetworkBadge(true, { announce: true });
     toast("Je bent weer online.");
+    updateAIStatus();
   });
 }
 
@@ -959,7 +969,7 @@ function renderProfile() {
             <span>Verificatiecode</span>
             <input id="profile-verify-code" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="6 cijfers" />
           </label>
-          <p class="field-hint">De code verschijnt in de serverlog of wordt naar de ingestelde webhook gestuurd.</p>
+          <p class="field-hint">Je ziet de code zodra je account klaar is. Daarna kun je meteen verder.</p>
           <p class="form-error" id="profile-verify-error" role="alert" hidden></p>
           <button class="btn brand btn-block" type="submit">Bevestig mijn account</button>
         </form>
@@ -2133,15 +2143,15 @@ function renderHome(params) {
         ${renderStreakChip()}
         ${renderXpChip()}
         <div class="hero-actions">
-          <a class="btn brand" href="#/programmeren">⌨ Programmeer zelf</a>
-          <button class="btn ghost" type="button" data-action="open-playground">▶ Snel proberen</button>
+          <button class="btn brand hero-main-action" type="button" data-action="scroll-projects">
+            ${t("Kies een project")} ↓
+          </button>
           <label class="search-box">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
               <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path>
             </svg>
             <input id="home-search" name="zoek" type="search" placeholder="Zoek op titel, vaardigheid of onderwerp…" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="Zoek een project" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other" />
           </label>
-          <button class="btn ghost" type="button" data-action="random-idea">🎲 Verras me</button>
         </div>
         <p class="search-hint">Typ een titel, vaardigheid of onderwerp — kleine typfouten zijn geen probleem. Snel zoeken met <kbd>/</kbd> · kies met <kbd>↓</kbd> <kbd>↑</kbd> en open met <kbd>Enter</kbd>.</p>
         <p class="search-note" id="search-note" role="status" aria-live="polite" hidden></p>
@@ -2169,51 +2179,47 @@ function renderHome(params) {
     ${renderStartCard(stats)}
     ${renderContinueCard()}
     ${renderDailyCard()}
-    ${renderQuizBanner(stats)}
-    ${renderProBanner()}
 
-    <section class="app-entry" id="app-entry" aria-label="EasyCodey als app">
-      <div class="app-entry-copy">
-        <p class="app-entry-kicker">EasyCodey als app</p>
-        <h2>Neem je leerpad overal mee.</h2>
-        <p>
-          Installeer EasyCodey op je telefoon of laptop, of open de website in je browser.
-          Je voortgang en eigen projecten blijven gewoon bewaard.
-        </p>
+    <section class="projects-block" id="projecten" aria-labelledby="projects-title">
+      <div class="projects-head">
+        <div>
+          <h2 id="projects-title">${t("Kies je project")}</h2>
+          <p class="projects-sub">${ideas.length} ${t("projecten")} · ${t("van eerste regel code tot een echt spel")}</p>
+        </div>
+        <button class="btn ghost tiny" type="button" data-action="random-idea">🎲 ${t("Verras me")}</button>
       </div>
-      <div class="app-entry-actions">
-        <button class="btn brand" type="button" id="app-entry-install" data-action="install-app">Installeer de app</button>
-        <a class="btn ghost" id="app-entry-web" href="${LIVE_URL}" target="_blank" rel="noopener">Open de website ↗</a>
+
+      <div class="toolbar">
+        <div class="chips" id="category-chips">${categoryChips}</div>
+        <div class="toolbar-spacer"></div>
+        <span class="result-count" id="result-count" role="status" aria-live="polite"></span>
       </div>
-    </section>
 
-    <div class="toolbar">
-      <div class="chips" id="category-chips">${categoryChips}</div>
-      <div class="toolbar-spacer"></div>
-      <span class="result-count" id="result-count" role="status" aria-live="polite"></span>
-    </div>
-
-    <div class="level-row">
-      <span class="filter-label">Niveau</span>
-      <div class="chips" id="level-chips">${levelChips}</div>
-      <span class="filter-label">Duur</span>
-      <select class="filter-select" id="duration-filter" aria-label="Filter op tijdsduur">${durationOptions}</select>
-      <details class="filter-menu" id="skills-menu">
-        <summary>Vaardigheden <span id="skill-count"></span></summary>
-        <div class="filter-menu-panel">${skillChecks || '<p class="muted">Nog geen vaardigheden.</p>'}</div>
+      <details class="home-filters-advanced">
+        <summary>${t("Meer filters")}</summary>
+        <div class="level-row">
+          <span class="filter-label">Niveau</span>
+          <div class="chips" id="level-chips">${levelChips}</div>
+          <span class="filter-label">Duur</span>
+          <select class="filter-select" id="duration-filter" aria-label="Filter op tijdsduur">${durationOptions}</select>
+          <details class="filter-menu" id="skills-menu">
+            <summary>Vaardigheden <span id="skill-count"></span></summary>
+            <div class="filter-menu-panel">${skillChecks || '<p class="muted">Nog geen vaardigheden.</p>'}</div>
+          </details>
+          <select class="filter-select" id="sort-filter" aria-label="Sorteer projecten">
+            <option value="aanbevolen">Aanbevolen</option>
+            <option value="kort">Kortste duur</option>
+            <option value="moeilijk">Moeilijkheid</option>
+            <option value="az">A-Z</option>
+          </select>
+          <button class="chip" type="button" data-action="toggle-hide-done">Alleen niet afgerond</button>
+          <button class="chip" type="button" data-action="clear-filters">Filters wissen</button>
+        </div>
       </details>
-      <select class="filter-select" id="sort-filter" aria-label="Sorteer projecten">
-        <option value="aanbevolen">Aanbevolen</option>
-        <option value="kort">Kortste duur</option>
-        <option value="moeilijk">Moeilijkheid</option>
-        <option value="az">A-Z</option>
-      </select>
-      <button class="chip" type="button" data-action="toggle-hide-done">Alleen niet afgerond</button>
-      <button class="chip" type="button" data-action="clear-filters">Filters wissen</button>
-    </div>
 
-    <div class="idea-grid" id="idea-grid"></div>
-    <div class="load-more-wrap" id="load-more-wrap"></div>
+      <div class="idea-grid" id="idea-grid"></div>
+      <div class="load-more-wrap" id="load-more-wrap"></div>
+    </section>
   `;
 
   document.title = t("EasyCodey — Leer Python door te bouwen");
@@ -4618,6 +4624,43 @@ function friendInviteUrl(code, name) {
   return `${LIVE_URL}#/vrienden?${params.toString()}`;
 }
 
+/* Bewaar een uitnodiging als de bezoeker nog geen account heeft. Na het
+   aanmaken van een account wordt de vriend meteen toegevoegd, zonder dat er
+   een code overgetypt moet worden. */
+const PENDING_INVITE_KEY = "easycodey.pendingInvite.v1";
+
+function rememberPendingInvite(code, name) {
+  try {
+    localStorage.setItem(
+      PENDING_INVITE_KEY,
+      JSON.stringify({ code, name: String(name || "").slice(0, 40), at: Date.now() })
+    );
+  } catch {
+    // Zonder opslag blijft de uitnodiging gewoon op het scherm staan.
+  }
+}
+
+function processPendingInvite() {
+  if (!store.getActiveProfile()) return false;
+  try {
+    const raw = localStorage.getItem(PENDING_INVITE_KEY);
+    if (!raw) return false;
+    const data = JSON.parse(raw);
+    const code = friends.validateFriendCode(data?.code || "");
+    if (!code) {
+      localStorage.removeItem(PENDING_INVITE_KEY);
+      return false;
+    }
+    const result = friends.addFriend(code, data.name || "");
+    localStorage.removeItem(PENDING_INVITE_KEY);
+    if (!result.ok) return false;
+    toast(result.already ? t("Deze vriend stond al in je lijst.") : t("Vriend toegevoegd."));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 function duelShareUrl(seed, name, result) {
   const params = new URLSearchParams();
   if (name) params.set("vs", name);
@@ -4635,11 +4678,24 @@ function opponentFromParam(value, seed) {
 
 function renderFriends(params = new URLSearchParams()) {
   const active = store.getActiveProfile();
+  const inviteCode = friends.validateFriendCode(params.get("add") || "");
+  const inviteName = String(params.get("name") || "").trim().slice(0, 40);
+
+  /* Zonder account kun je nog geen vrienden bewaren. Onthoud de uitnodiging
+     en stuur de bezoeker naar het accountformulier. Na het aanmaken van het
+     account wordt de vriend automatisch toegevoegd. */
   if (!active) {
+    if (inviteCode) rememberPendingInvite(inviteCode, inviteName);
     app.innerHTML = emptyState(
-      t("Maak eerst een account"),
-      t("Vrienden horen bij je profiel. Zo blijven je vrienden en duels van jou."),
-      '<a class="btn brand" href="#/profiel">' + t("Naar mijn profiel") + " →</a>"
+      inviteCode
+        ? tFull("{name} wil je toevoegen", { name: inviteName || t("Een vriend") })
+        : t("Maak eerst een account"),
+      inviteCode
+        ? t("Maak eerst een account. Daarna ben je meteen vrienden. Je hoeft geen code te typen.")
+        : t("Vrienden horen bij je profiel. Zo blijven je vrienden en duels van jou."),
+      '<a class="btn brand" href="#/profiel">' +
+        (inviteCode ? t("Maak een account") : t("Naar mijn profiel")) +
+        " →</a>"
     );
     document.title = t("Vrienden — EasyCodey");
     return;
@@ -4648,21 +4704,29 @@ function renderFriends(params = new URLSearchParams()) {
   const myCode = friends.getMyCode();
   const myName = active.name;
   const list = friends.getFriends();
-  const inviteCode = friends.validateFriendCode(params.get("add") || "");
-  const inviteName = String(params.get("name") || "").trim().slice(0, 40);
   const alreadyFriend = list.some((friend) => friend.code === inviteCode);
   const inviteCard = inviteCode && inviteCode !== myCode
     ? `<section class="panel friend-invite-card">
         <span class="friend-avatar" aria-hidden="true">${e(friendInitial(inviteName))}</span>
         <div>
           <h2>${e(tFull("{name} wil je toevoegen", { name: inviteName || t("Een vriend") }))}</h2>
-          <p>${t("Vriendcode:")} <code>${e(inviteCode)}</code></p>
+          <p>${t("Klik op Voeg toe. Je hoeft geen code te typen.")}</p>
         </div>
         ${alreadyFriend
           ? `<span class="friend-added">✓ ${t("Al toegevoegd")}</span>`
-          : `<button class="btn brand" type="button" data-action="friend-accept" data-code="${e(inviteCode)}" data-name="${e(inviteName)}">${t("Voeg toe")}</button>`}
+          : `<button class="btn brand" type="button" data-action="friend-accept" data-code="${e(inviteCode)}" data-name="${e(inviteName)}">${t("Ja, voeg toe")}</button>`}
       </section>`
     : "";
+
+  const inviteUrl = friendInviteUrl(myCode, myName);
+  const inviteText = tFull(
+    "{name} nodigt je uit op EasyCodey. Klik op de link en jullie zijn vrienden. Een account is nodig, een code niet.",
+    { name: myName }
+  );
+  const whatsappHref = `https://wa.me/?text=${encodeURIComponent(`${inviteText} ${inviteUrl}`)}`;
+  const mailHref = `mailto:?subject=${encodeURIComponent(t("Uitnodiging voor EasyCodey"))}&body=${encodeURIComponent(
+    `${inviteText}\n\n${inviteUrl}`
+  )}`;
 
   const friendRows = list.length
     ? list.map((friend) => `<article class="friend-row">
@@ -4690,7 +4754,7 @@ function renderFriends(params = new URLSearchParams()) {
     <section class="friends-hero">
       <p class="eyebrow">EasyCodey · ${t("Vrienden")}</p>
       <h1>${t("Leer samen. Daag elkaar uit.")}</h1>
-      <p>${t("Voeg vrienden toe met een korte code. Daarna spelen jullie dezelfde drie bugs en wint wie de fouten het snelst vindt.")}</p>
+      <p>${t("Nodig een vriend uit met één link. Je vriend maakt een account aan en jullie zijn meteen vrienden. Daarna spelen jullie dezelfde drie bugs en wint wie de fouten het snelst vindt.")}</p>
     </section>
 
     ${inviteCard}
@@ -4700,25 +4764,34 @@ function renderFriends(params = new URLSearchParams()) {
         <div class="friend-me-head">
           <span class="friend-avatar big" aria-hidden="true">${e(friendInitial(myName))}</span>
           <div>
-            <p class="profile-kicker">${t("Jouw vriendcode")}</p>
+            <p class="profile-kicker">${t("Nodig een vriend uit")}</p>
             <h2>${e(myName)}</h2>
           </div>
         </div>
-        <code class="friend-code">${e(myCode)}</code>
+        <p class="profile-text">${t("Deel deze link. Je vriend maakt een account aan en jullie zijn meteen vrienden. Geen code nodig.")}</p>
         <div class="profile-actions">
-          <button class="btn brand" type="button" data-action="friend-copy-code" data-code="${e(myCode)}">${t("Kopieer code")}</button>
-          <button class="btn ghost" type="button" data-action="friend-share-invite" data-code="${e(myCode)}">${t("Deel uitnodiging")}</button>
+          <button class="btn brand" type="button" data-action="friend-share-invite" data-code="${e(myCode)}">${t("Deel uitnodiging")}</button>
+          <button class="btn ghost" type="button" data-action="friend-copy-invite" data-code="${e(myCode)}">${t("Kopieer link")}</button>
+          <a class="btn ghost" href="${e(whatsappHref)}" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="btn ghost" href="${e(mailHref)}">E-mail</a>
         </div>
-        <p class="static-note">${t("Je vriend vult jouw code in bij Vrienden. Daarna kan die je uitdagen.")}</p>
+        <details class="friend-code-fallback">
+          <summary>${t("Liever een code?")}</summary>
+          <div class="friend-code-row">
+            <code class="friend-code">${e(myCode)}</code>
+            <button class="btn ghost tiny" type="button" data-action="friend-copy-code" data-code="${e(myCode)}">${t("Kopieer code")}</button>
+          </div>
+          <p class="static-note">${t("Je vriend vult deze code in bij Vrienden. Daarna kan die je uitdagen.")}</p>
+        </details>
       </section>
 
-      <section class="panel friend-add">
-        <h2>${t("Vriend toevoegen")}</h2>
-        <p class="profile-text">${t("Vraag de vriendcode van je vriend en vul hem hier in.")}</p>
+      <details class="panel friend-add friend-code-fallback">
+        <summary>${t("Heb je toch een vriendcode?")}</summary>
+        <p class="profile-text">${t("Vul de code van je vriend in. Meestal is de uitnodigingslink makkelijker.")}</p>
         <form id="friend-add-form" class="friend-add-form">
           <label class="field">
             <span>${t("Vriendcode")}</span>
-            <input id="friend-code-input" type="text" maxlength="20" autocomplete="off" spellcheck="false" placeholder="ECY-F-XXXX-XXXX" />
+            <input id="friend-code-input" type="text" maxlength="20" autocomplete="off" spellcheck="false" placeholder="ECYF-XXXX-XXXX" />
           </label>
           <label class="field">
             <span>${t("Naam")} <span class="field-optional">${t("optioneel")}</span></span>
@@ -4727,7 +4800,7 @@ function renderFriends(params = new URLSearchParams()) {
           <p class="form-error" id="friend-add-error" role="alert" hidden></p>
           <button class="btn brand btn-block" type="submit">${t("Voeg toe")}</button>
         </form>
-      </section>
+      </details>
     </div>
 
     <section class="panel friend-list-panel">
@@ -5060,6 +5133,29 @@ function updateAIStatus() {
   const settings = store.getSettings();
   const mode = aiMode(settings, serverConfig);
   const configured = isAIConfigured(settings, serverConfig);
+
+  // Zonder internet is er geen online coach. Zeg dat één keer duidelijk, in
+  // plaats van online antwoorden te beloven die niet kunnen komen.
+  if (navigator.onLine === false) {
+    aiStatusEl.classList.add("offline");
+    aiStatusEl.innerHTML = `<span class="dot"></span> ${e(t("Offline coach · geen internet"))}`;
+    aiSetupEl.hidden = false;
+    aiSetupEl.innerHTML = `<p>Je bent offline. De coach geeft nu <strong>algemene uitleg en stappenplannen</strong>. Je werk en je voortgang blijven bewaard.</p>
+      <p>Zodra je weer internet hebt, krijg je antwoorden op maat.</p>`;
+    return;
+  }
+
+  const needsCode =
+    mode === "server" && serverConfig.accessCodeRequired && !settings.accessCode;
+
+  if (needsCode) {
+    aiStatusEl.classList.add("offline");
+    aiStatusEl.innerHTML = `<span class="dot"></span> ${e(t("AI-coach · toegangscode nodig"))}`;
+    aiSetupEl.hidden = false;
+    aiSetupEl.innerHTML = `<p>Deze site vraagt een <strong>toegangscode</strong> voor de AI-coach.</p><button class="btn tiny" type="button" data-action="settings">Toegangscode instellen</button>`;
+    return;
+  }
+
   aiStatusEl.classList.toggle("offline", !configured);
   const countsQuota = configured && (mode === "server" || mode === "free");
   const quota = countsQuota ? pro.aiQuota() : null;
@@ -5070,19 +5166,13 @@ function updateAIStatus() {
       : quota.remaining > 0
         ? ` <span class="ai-quota">· ${t("nog")} ${quota.remaining} ${t("vragen vandaag")}</span>`
         : ` <span class="ai-quota is-empty">· ${t("daglimiet bereikt")}</span>`;
-  aiStatusEl.innerHTML = `<span class="dot"></span> ${e(aiModeLabel(mode))}${quotaText}`;
+  aiStatusEl.innerHTML = `<span class="dot"></span> ${e(t(aiModeLabel(mode)))}${quotaText}`;
   aiSetupEl.hidden = configured;
 
   if (!configured) {
-    const needsCode =
-      mode === "server" && serverConfig.accessCodeRequired && !settings.accessCode;
-    if (needsCode) {
-      aiSetupEl.innerHTML = `<p>Deze site vraagt een <strong>toegangscode</strong> voor de AI-coach.</p><button class="btn tiny" type="button" data-action="settings">Toegangscode instellen</button>`;
-    } else {
-      aiSetupEl.innerHTML = `<p>De <strong>offline coach</strong> staat aan. Je krijgt dan een algemeen stappenplan.</p>
-         <p>Wil je duidelijke antwoorden op jouw vraag? Zet de online AI-coach aan. Dat is gratis en je hebt geen account nodig.</p>
-         <button class="btn tiny" type="button" data-action="settings">Online AI aanzetten</button>`;
-    }
+    aiSetupEl.innerHTML = `<p>De <strong>offline coach</strong> staat aan. Je krijgt dan een algemeen stappenplan.</p>
+       <p>Wil je duidelijke antwoorden op jouw vraag? Zet de online AI-coach aan. Dat is gratis en je hebt geen account nodig.</p>
+       <button class="btn tiny" type="button" data-action="settings">Online AI aanzetten</button>`;
   }
 }
 
@@ -5636,6 +5726,46 @@ function wipeAllData() {
 
 /* ------------------------------ instellingen ------------------------------ */
 
+function syncThemeChoice() {
+  const current = document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+  document.querySelectorAll('[data-action="theme-mode"]').forEach((button) => {
+    const active = button.dataset.theme === current;
+    button.classList.toggle("is-active", active);
+    button.setAttribute("aria-pressed", active ? "true" : "false");
+  });
+}
+
+/* Het instellingenpaneel is de centrale plek voor account, vrienden, thema,
+   taal, app, doneren en privacy. Zo staan er geen losse knoppen meer in de
+   header. */
+function renderSettingsHub() {
+  const account = document.querySelector("#settings-account");
+  const invite = document.querySelector("#settings-invite");
+  if (!account || !invite) return;
+  const active = store.getActiveProfile();
+
+  if (active) {
+    account.innerHTML = `<div class="settings-account-row">
+      <span class="settings-avatar" aria-hidden="true">${e(
+        active.name.trim().charAt(0).toUpperCase() || "?"
+      )}</span>
+      <div><strong>${e(active.name)}</strong><small>${t("Ingelogd op dit toestel")}</small></div>
+      <a class="btn ghost tiny" href="#/profiel">${t("Beheer mijn account")}</a>
+    </div>`;
+    invite.innerHTML = `<div class="settings-invite-row">
+      <code>${e(friends.getMyCode())}</code>
+      <button class="btn brand tiny" type="button" data-action="settings-invite">${t("Nodig een vriend uit")}</button>
+    </div>
+    <p class="settings-help">${t("Deel de link. Je vriend klikt één keer en jullie zijn vrienden. Een account is nodig, een code niet.")}</p>`;
+  } else {
+    account.innerHTML = `<p class="settings-help">${t("Nog geen account. Maak er een aan om je voortgang te bewaren en vrienden uit te nodigen.")}</p>
+      <a class="btn brand tiny" href="#/profiel">${t("Maak een account")}</a>`;
+    invite.innerHTML = `<p class="settings-help">${t("Vrienden en duels horen bij je account. Maak eerst een account aan.")}</p>
+      <a class="btn ghost tiny" href="#/profiel">${t("Naar mijn profiel")}</a>`;
+  }
+  syncThemeChoice();
+}
+
 function openSettings() {
   rememberFocus();
   const settings = store.getSettings();
@@ -5646,15 +5776,19 @@ function openSettings() {
   document.querySelector("#cfg-online").checked = settings.useOnlineAI !== false;
   document.querySelector("#cfg-text-size").value = settings.textSize || "normaal";
   syncLanguageUI();
-  document.querySelector("#cfg-key-hint").textContent = serverConfig.hasServerKey
-    ? "Op de server staat al een sleutel. Laat dit leeg om die te gebruiken."
-    : "Leeg laten = gratis online AI-coach gebruiken.";
+  document.querySelector("#cfg-key-hint").textContent =
+    "Laat leeg voor de gratis online AI-coach.";
+  renderSettingsHub();
   renderPrivacySummary();
   settingsModal.hidden = false;
-  window.setTimeout(() => document.querySelector("#cfg-key").focus(), 80);
+  window.setTimeout(
+    () => document.querySelector("#settings-account a, [data-action='close-settings']")?.focus(),
+    80
+  );
 }
 
 function closeSettings() {
+  if (settingsModal.hidden) return;
   settingsModal.hidden = true;
   restoreFocus();
 }
@@ -6956,6 +7090,18 @@ document.addEventListener("click", async (event) => {
     const action = actionEl.dataset.action;
 
     if (action === "theme") toggleTheme();
+    if (action === "theme-mode") {
+      const theme = actionEl.dataset.theme === "dark" ? "dark" : "light";
+      applyTheme(theme);
+      store.setTheme(theme);
+      syncThemeChoice();
+      toast(theme === "dark" ? t("Donker thema aan.") : t("Licht thema aan."));
+      return;
+    }
+    if (action === "scroll-projects") {
+      document.querySelector("#projecten")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
     if (action === "dismiss-start") {
       try {
         localStorage.setItem(START_TIP_KEY, "1");
@@ -7063,16 +7209,32 @@ document.addEventListener("click", async (event) => {
       else toast(t("Kopiëren lukte niet. Selecteer de code en kopieer hem zelf."));
       return;
     }
-    if (action === "friend-share-invite") {
+    if (action === "friend-share-invite" || action === "settings-invite") {
+      if (!store.getActiveProfile()) {
+        toast(t("Maak eerst een account. Daarna kun je vrienden uitnodigen."));
+        return;
+      }
       const code = actionEl.dataset.code || friends.getMyCode();
       const name = friends.getMyName();
       await shareMessage({
         title: "EasyCodey",
-        text: tFull("{name} nodigt je uit op EasyCodey. Voeg de vriendcode toe en daag elkaar uit.", {
-          name: name || t("Een vriend")
-        }),
+        text: tFull(
+          "{name} nodigt je uit op EasyCodey. Klik op de link en jullie zijn vrienden. Een account is nodig, een code niet.",
+          { name: name || t("Een vriend") }
+        ),
         url: friendInviteUrl(code, name)
       });
+      return;
+    }
+    if (action === "friend-copy-invite") {
+      if (!store.getActiveProfile()) {
+        toast(t("Maak eerst een account. Daarna kun je vrienden uitnodigen."));
+        return;
+      }
+      const code = actionEl.dataset.code || friends.getMyCode();
+      const url = friendInviteUrl(code, friends.getMyName());
+      if (await writeClipboard(url)) toast(t("Uitnodigingslink gekopieerd."));
+      else toast(t("Kopiëren lukte niet. Selecteer de link en kopieer hem zelf."));
       return;
     }
     if (action === "friend-accept") {
@@ -8156,6 +8318,15 @@ async function init() {
     counter.countActiveApp();
   });
 
+  if (processPendingInvite()) {
+    // De uitnodiging is meteen verwerkt. Ga naar het vriendenoverzicht zodat
+    // de bezoeker ziet dat het gelukt is, ook als de link op de home opende.
+    try {
+      history.replaceState(null, "", "#/vrienden");
+    } catch {
+      // Zonder history-API blijft de huidige route staan.
+    }
+  }
   route();
   serverConfig = await fetchConfig();
   updateAIStatus();

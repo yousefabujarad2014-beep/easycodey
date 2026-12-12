@@ -99,50 +99,21 @@
       </a>
 
       <nav class="main-nav" aria-label="Hoofdnavigatie">
-        <a href="#/" data-nav="home">Home</a>
+        <a href="#/" data-nav="home">Projecten</a>
         <a href="#/leerpad" data-nav="leerpad">Leerpad</a>
         <a href="#/programmeren" data-nav="programmeren">Programmeren</a>
-        <a href="#/mijn-ideeen" data-nav="mijn-ideeen">Mijn ideeën</a>
-        <a href="#/voortgang" data-nav="voortgang">Voortgang</a>
-        <a href="#/bugjacht" data-nav="bugjacht">Bug-jacht</a>
         <a href="#/vrienden" data-nav="vrienden">Vrienden</a>
         <a href="#/pro" data-nav="pro" class="nav-pro">✦ Pro</a>
-        <a href="contact/">Contact</a>
         <button class="nav-ai" type="button" data-action="open-ai" aria-controls="ai-panel" aria-expanded="false">
           <span class="ai-spark">✦</span> AI-coach
         </button>
       </nav>
 
       <div class="header-tools">
-        <a class="icon-btn profile-icon" href="#/profiel" aria-label="Mijn profiel" title="Mijn profiel">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="8" r="4"></circle>
-            <path d="M4 21a8 8 0 0 1 16 0"></path>
-          </svg>
-          <span class="profile-dot" id="profile-dot" hidden aria-hidden="true"></span>
-        </a>
-        <button class="icon-btn donate-icon" id="donate-header" type="button" data-action="open-donate" aria-label="Doneer aan EasyCodey" title="Doneer aan EasyCodey" hidden>♥</button>
-        <button class="icon-btn" id="install-header" type="button" data-action="install-app" aria-label="Installeer EasyCodey als app" title="Installeer als app">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="3" y="3" width="18" height="18" rx="4"></rect>
-            <path d="M12 7v7"></path>
-            <path d="m9 11 3 3 3-3"></path>
-            <path d="M8 17h8"></path>
-          </svg>
-        </button>
-        <button class="icon-btn" id="settings-header" type="button" data-action="settings" aria-label="Instellingen" title="Instellingen">
+        <button class="icon-btn" id="settings-header" type="button" data-action="settings" aria-label="Instellingen, account en app" title="Instellingen">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="3"></circle>
             <path d="M19.4 15a1 1 0 0 0 .2 1.8l.1.1a2 2 0 0 1-2.8 2.8l-.1-.1a1 1 0 0 0-1.8.2 1 1 0 0 0-.2.6V21a2 2 0 0 1-4 0v-.1a1 1 0 0 0-1.8-.2 1 1 0 0 0-1.8-.2l-.1.1a2 2 0 0 1-2.8-2.8l.1-.1a1 1 0 0 0-.2-1.8 1 1 0 0 0-.6-.2H3a2 2 0 0 1 0-4h.1a1 1 0 0 0 .2-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1 1 0 0 0 1.8-.2 1 1 0 0 0 .2-.6V3a2 2 0 0 1 4 0v.1a1 1 0 0 0 1.8.2 1 1 0 0 0 1.8.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1 1 0 0 0 .2 1.8 1 1 0 0 0 .6.2H21a2 2 0 0 1 0 4h-.1a1 1 0 0 0-.6.2Z"></path>
-          </svg>
-        </button>
-        <button class="icon-btn" type="button" data-action="theme" aria-label="Wissel licht/donker thema">
-          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-            <circle cx="12" cy="12" r="4"></circle>
-            <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
-          </svg>
-          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"></path>
           </svg>
         </button>
       </div>
@@ -170,13 +141,9 @@
         <span aria-hidden="true">·</span>
         <button class="link-btn" type="button" data-action="open-playground">▶ Probeer Python</button>
         <span aria-hidden="true">·</span>
-        <button class="link-btn" id="install-footer" type="button" data-action="install-app">📲 Installeer als app</button>
-        <span aria-hidden="true">·</span>
         <a class="link-btn" href="download/">⬇ Android-app</a>
         <span aria-hidden="true" id="chat-footer-sep" hidden>·</span>
         <button class="link-btn" id="chat-footer" type="button" data-action="open-ai" aria-controls="ai-panel" aria-expanded="false" hidden>✦ Chat met je coach</button>
-        <span aria-hidden="true">·</span>
-        <a class="link-btn" href="#/profiel">👤 Mijn profiel</a>
         <span aria-hidden="true">·</span>
         <a class="link-btn" href="#/voortgang">📊 Voortgang</a>
         <span aria-hidden="true">·</span>
@@ -190,9 +157,7 @@
         <span aria-hidden="true">·</span>
         <a class="link-btn" href="privacy/">🔒 Privacy</a>
         <span aria-hidden="true">·</span>
-        <a class="link-btn" href="doneren/" aria-label="Doneer aan EasyCodey" title="Doneer aan EasyCodey">♥</a>
-        <span aria-hidden="true" id="donate-footer-sep" hidden>·</span>
-        <button class="link-btn" id="donate-footer" type="button" data-action="open-donate" aria-label="Doneer aan EasyCodey" title="Doneer aan EasyCodey" hidden>♥</button>
+        <button class="link-btn" type="button" data-action="settings">⚙ Instellingen</button>
       </p>
     </div>
   </footer>
@@ -267,74 +232,131 @@
         <h2 id="settings-title">Instellingen</h2>
         <button class="icon-btn small" type="button" data-action="close-settings" aria-label="Sluiten">✕</button>
       </div>
-      <p class="modal-lead">
-        De AI-coach werkt standaard met een <strong>gratis online AI-dienst</strong>. Je hebt geen account
-        en geen sleutel nodig. Alleen je vraag en de context van het project worden verstuurd, nooit je
-        voortgang of je account.
-      </p>
-      <label class="profile-check">
-        <input type="checkbox" id="cfg-online" checked />
-        <span><strong>Online AI-coach gebruiken</strong> — duidelijkere antwoorden op jouw vraag</span>
-      </label>
-      <label class="field">
-        <span>Taal</span>
-        <select id="cfg-locale" class="field-select">
-          <option value="nl">Nederlands</option>
-          <option value="en">English</option>
-          <option value="fr">Français</option>
-        </select>
-        <small>Kies de taal van EasyCodey. De interface en alle projectlessen veranderen mee.</small>
-      </label>
-      <label class="field">
-        <span>Tekstgrootte</span>
-        <select id="cfg-text-size" class="field-select">
-          <option value="normaal">Normaal</option>
-          <option value="groot">Groot</option>
-          <option value="extra">Extra groot</option>
-        </select>
-        <small>Grotere letters zijn prettig op een telefoon of als je minder goed ziet.</small>
-      </label>
-      <label class="field">
-        <span>Eigen OpenAI-sleutel (optioneel)</span>
-        <input type="password" id="cfg-key" placeholder="sk-…" autocomplete="off" spellcheck="false" />
-        <small id="cfg-key-hint">Leeg laten = gratis online AI-coach gebruiken.</small>
-      </label>
-      <div class="field-row">
+      <section class="settings-section" aria-labelledby="settings-account-title">
+        <h3 id="settings-account-title">Account</h3>
+        <div id="settings-account" class="settings-account">Account laden…</div>
+      </section>
+
+      <section class="settings-section" aria-labelledby="settings-friends-title">
+        <h3 id="settings-friends-title">Vrienden</h3>
+        <p class="settings-help">
+          Vrienden en duels horen bij je account. Nodig iemand uit met één link. Je vriend hoeft
+          geen code te typen: één klik en jullie zijn vrienden.
+        </p>
+        <div id="settings-invite" class="settings-invite">Uitnodiging laden…</div>
+      </section>
+
+      <section class="settings-section" aria-labelledby="settings-look-title">
+        <h3 id="settings-look-title">Uiterlijk</h3>
+        <div class="theme-choice" role="group" aria-label="Thema">
+          <button class="chip" type="button" data-action="theme-mode" data-theme="light">☀ Licht</button>
+          <button class="chip" type="button" data-action="theme-mode" data-theme="dark">☾ Donker</button>
+        </div>
         <label class="field">
-          <span>Model</span>
-          <input type="text" id="cfg-model" placeholder="gpt-4o-mini" autocomplete="off" spellcheck="false" />
+          <span>Taal</span>
+          <select id="cfg-locale" class="field-select">
+            <option value="nl">Nederlands</option>
+            <option value="en">English</option>
+            <option value="fr">Français</option>
+          </select>
+          <small>Kies de taal van EasyCodey. De interface en de projectlessen veranderen mee.</small>
         </label>
         <label class="field">
-          <span>API-basis-URL</span>
-          <input type="text" id="cfg-base" placeholder="https://api.openai.com/v1" autocomplete="off" spellcheck="false" />
+          <span>Tekstgrootte</span>
+          <select id="cfg-text-size" class="field-select">
+            <option value="normaal">Normaal</option>
+            <option value="groot">Groot</option>
+            <option value="extra">Extra groot</option>
+          </select>
+          <small>Grotere letters zijn prettig op een telefoon of als je minder goed ziet.</small>
         </label>
-      </div>
-      <label class="field">
-        <span>Toegangscode (optioneel)</span>
-        <input type="password" id="cfg-access" placeholder="Alleen nodig als de server erom vraagt" autocomplete="off" spellcheck="false" />
-        <small>De beheerder kan de AI achter een toegangscode zetten.</small>
-      </label>
+      </section>
+
+      <section class="settings-section" aria-labelledby="settings-app-title">
+        <h3 id="settings-app-title">App en snelkoppelingen</h3>
+        <div class="settings-actions">
+          <button class="btn ghost tiny" type="button" data-action="install-app">📲 Installeer als app</button>
+          <a class="btn ghost tiny" href="#/voortgang">📊 Voortgang</a>
+          <a class="btn ghost tiny" href="#/mijn-ideeen">💡 Mijn ideeën</a>
+          <a class="btn ghost tiny" href="#/bugjacht">🐞 Bug-jacht</a>
+          <a class="btn ghost tiny" href="#/diploma">🎓 Diploma</a>
+          <a class="btn ghost tiny" href="#/pro">✦ EasyCodey Pro</a>
+          <a class="btn ghost tiny" href="projecten/">📚 Alle projecten</a>
+          <a class="btn ghost tiny" href="download/">⬇ Android-app</a>
+          <a class="btn ghost tiny" href="contact/">✉ Contact</a>
+        </div>
+      </section>
+
+      <section class="settings-section" aria-labelledby="settings-donate-title">
+        <h3 id="settings-donate-title">Steun EasyCodey</h3>
+        <p class="settings-help">
+          EasyCodey blijft gratis en zonder advertenties. Een donatie helpt om nieuwe projecten
+          en uitleg te maken.
+        </p>
+        <div class="settings-actions">
+          <button class="btn ghost tiny" type="button" data-action="open-donate">♥ Doneer aan EasyCodey</button>
+          <a class="btn ghost tiny" href="doneren/">Meer over doneren</a>
+        </div>
+      </section>
+
+      <details class="settings-advanced" id="settings-ai">
+        <summary>AI-coach instellingen</summary>
+        <p class="settings-help">
+          De AI-coach gebruikt standaard een gratis online dienst. Je hebt geen account en geen
+          sleutel nodig. Alleen je vraag en de projectcontext worden verstuurd, nooit je voortgang.
+        </p>
+        <label class="profile-check">
+          <input type="checkbox" id="cfg-online" checked />
+          <span><strong>Online AI-coach gebruiken</strong> — duidelijkere antwoorden op jouw vraag</span>
+        </label>
+        <details class="settings-advanced settings-advanced-inner">
+          <summary>Geavanceerd: eigen sleutel en model</summary>
+          <p class="settings-help">
+            Alleen nodig als je een eigen AI-sleutel wilt gebruiken. Laat alles leeg voor de gratis coach.
+          </p>
+          <label class="field">
+            <span>Eigen OpenAI-sleutel (optioneel)</span>
+            <input type="password" id="cfg-key" placeholder="sk-…" autocomplete="off" spellcheck="false" />
+            <small id="cfg-key-hint">Leeg laten = gratis online AI-coach gebruiken.</small>
+          </label>
+          <div class="field-row">
+            <label class="field">
+              <span>Model</span>
+              <input type="text" id="cfg-model" placeholder="gpt-4o-mini" autocomplete="off" spellcheck="false" />
+            </label>
+            <label class="field">
+              <span>API-basis-URL</span>
+              <input type="text" id="cfg-base" placeholder="https://api.openai.com/v1" autocomplete="off" spellcheck="false" />
+            </label>
+          </div>
+          <label class="field">
+            <span>Toegangscode (optioneel)</span>
+            <input type="password" id="cfg-access" placeholder="Alleen nodig als de server erom vraagt" autocomplete="off" spellcheck="false" />
+          </label>
+        </details>
+      </details>
+
       <div class="modal-actions">
         <button class="btn ghost" type="button" data-action="close-settings">Annuleren</button>
         <button class="btn" type="button" data-action="save-settings">Opslaan</button>
       </div>
+
       <section class="settings-privacy" aria-labelledby="settings-privacy-title">
         <h3 id="settings-privacy-title">Jouw gegevens op dit toestel</h3>
         <p class="modal-lead">
           EasyCodey bewaart je voortgang, je code, je gesprek en je lokale account in deze browser.
-          Alleen als je kiest voor een online account staat er ook een account op de server. Hieronder
-          zie je precies wat er op dit toestel staat.
+          Hieronder zie je precies wat er op dit toestel staat.
         </p>
         <div class="privacy-summary" id="privacy-summary">Overzicht laden…</div>
         <div class="profile-actions">
+          <button class="btn ghost tiny" type="button" data-action="profile-backup">⤓ Back-up downloaden</button>
           <button class="btn ghost tiny owner-danger" type="button" data-action="wipe-data">🧹 Al mijn gegevens wissen</button>
           <a class="btn ghost tiny" href="privacy/">Lees het privacybeleid</a>
         </div>
       </section>
       <p class="modal-fineprint">
-        Je eigen sleutel wordt alleen in deze browser bewaard. Zet de online coach uit als je liever
-        volledig offline werkt. Op een gedeelde computer kun je de sleutel beter via een
-        <code>.env</code>-bestand op de server zetten. Zie de README.
+        Je gegevens blijven op dit toestel. Maak af en toe een back-up, dan ben je je voortgang
+        nooit kwijt als je je browsergeschiedenis wist.
       </p>
     </div>
   </div>
@@ -438,8 +460,7 @@
         <a class="btn ghost tiny" href="doneren/">Meer over steunen</a>
       </div>
       <p class="donate-empty" id="donate-empty" hidden>
-        Er is nog geen doneerlink ingesteld. De beheerder kan dit instellen met de omgevingsvariabele
-        <code>DONATE_URL</code> of met <code>DONATE_IBAN</code>.
+        Doneren kan binnenkort ook online. Stuur ons gerust al een bericht als je wilt helpen.
       </p>
       <p class="modal-fineprint">
         Een eenmalige overschrijving loopt rechtstreeks via jouw bank.
