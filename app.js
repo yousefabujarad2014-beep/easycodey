@@ -96,7 +96,7 @@ function showCodeFallback(root) {
 }
 
 const LIVE_URL = "https://yousefabujarad2014-beep.github.io/easycodey/";
-const APP_VERSION = "v31";
+const APP_VERSION = "v32";
 const VOICE_KEY = "easycodey.ai.voice.v1";
 const OWNER_CODE_HASH = "j0qwup";
 const OWNER_SESSION_KEY = "easycodey.owner.unlocked.v1";
@@ -3949,32 +3949,43 @@ async function sendPaymentConfirmation({ reference, email, plan }) {
   const endpoint = String(serverConfig.proConfirmEndpoint || "").trim();
   if (!/^https:\/\//i.test(endpoint)) return { ok: false, skipped: true };
   const payload = {
-    _subject: `EasyCodey Pro betaling — ${t(plan.name)}`,
+    _subject: `EasyCodey Pro betaling - ${t(plan.name)}`,
     _template: "table",
     _captcha: "false",
+    _replyto: email,
     reference,
     email,
     plan: t(plan.name),
     price: `EUR ${pro.formatPrice(plan.price)}`,
     date: new Date().toLocaleString(localeTag()),
-    site: "EasyCodey",
-    message: `Nieuwe Pro-aanvraag. Codeaanvraag ${reference} voor ${t(plan.name)}.`
+    site: location.origin + location.pathname,
+    message: `Nieuwe Pro-aanvraag. Referentie ${reference}. Plan ${t(plan.name)}. E-mail koper: ${email}.`
   };
+  /* FormSubmit kan soms blijven hangen. Zonder timeout blijft de koper
+     eeuwig op "verstuurd…" staan; met deze grens verschijnt de fallback. */
+  const controller = new AbortController();
+  const timer = window.setTimeout(() => controller.abort(), 12000);
   try {
     const response = await fetch(endpoint, {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify(payload)
+      body: JSON.stringify(payload),
+      signal: controller.signal
     });
-    return { ok: response.ok, status: response.status };
-  } catch {
-    return { ok: false };
+    window.clearTimeout(timer);
+    let data = null;
+    try { data = await response.json(); } catch {}
+    const ok = response.ok && data?.success !== "false" && data?.success !== false;
+    return { ok, status: response.status, data };
+  } catch (error) {
+    window.clearTimeout(timer);
+    return { ok: false, timedOut: Boolean(error?.name === "AbortError") };
   }
 }
 
 function mailProHref(plan, email, reference) {
   const contact = serverConfig.proContactEmail || "yousefabujarad2014@gmail.com";
-  const subject = encodeURIComponent(`EasyCodey Pro — codeaanvraag ${reference}`);
+  const subject = encodeURIComponent(`EasyCodey Pro - codeaanvraag ${reference}`);
   const body = encodeURIComponent(
     `Hallo,\n\nIk heb betaald voor EasyCodey Pro (${t(plan.name)}, € ${pro.formatPrice(
       plan.price
@@ -3983,6 +3994,25 @@ function mailProHref(plan, email, reference) {
     )}\n\nKunnen jullie mijn code sturen? Bedankt!`
   );
   return `mailto:${contact}?subject=${subject}&body=${body}`;
+}
+
+function proRequestSummary(plan, email, reference) {
+  return [
+    `EasyCodey Pro aanvraag`,
+    `Plan: ${t(plan.name)}`,
+    `Bedrag: EUR ${pro.formatPrice(plan.price)}`,
+    `E-mail: ${email}`,
+    `Referentie: ${reference}`,
+    `Datum: ${new Date().toLocaleString(localeTag())}`
+  ].join("\n");
+}
+
+function savePendingProRequest(entry) {
+  try {
+    const list = JSON.parse(localStorage.getItem("easycodey.proRequests.v1") || "[]");
+    list.push(entry);
+    localStorage.setItem("easycodey.proRequests.v1", JSON.stringify(list.slice(-20)));
+  } catch {}
 }
 
 function paymentQrSvg(plan) {
@@ -4348,32 +4378,39 @@ async function requestProCode(planId) {
   const status = document.querySelector("#pro-request-status");
   const fallback = document.querySelector("#pro-request-fallback");
   const buttons = [...document.querySelectorAll('[data-action="pro-paid"]')];
+  const summary = proRequestSummary(plan, email, reference);
+  const mailHref = mailProHref(plan, email, reference);
+  /* Mail- en kopieerknoppen zijn er vanaf het eerste moment. Ook als het
+     automatisch versturen hangt, kan de koper zijn aanvraag nog kwijt. */
+  const actions = `
+      <div class="pro-request-actions">
+        <a class="btn ghost tiny" href="${e(mailHref)}">${t("Mail ons met mijn betaling")}</a>
+        <button class="btn ghost tiny" type="button" data-action="copy-pro-request" data-ref="${e(reference)}" data-summary="${e(summary)}">${t("Kopieer aanvraag")}</button>
+      </div>
+      <p class="pro-request-ref">${t("Referentie:")} <code>${e(reference)}</code></p>`;
+  savePendingProRequest({ reference, email, plan: plan.id, amount: plan.price, at: Date.now(), sent: false });
   buttons.forEach((button) => {
     button.disabled = true;
   });
   if (status) {
     status.hidden = false;
     status.className = "pro-request-status is-sending";
-    status.textContent = t("Je aanvraag wordt verstuurd…");
+    status.innerHTML = `<p>${e(t("Je aanvraag wordt verstuurd…"))}</p>${actions}`;
+    window.setTimeout(() => status.scrollIntoView({ behavior: "smooth", block: "center" }), 80);
   }
-  if (fallback) fallback.hidden = true;
+  if (fallback) { fallback.hidden = true; fallback.innerHTML = ""; }
   const result = await sendPaymentConfirmation({ reference, email, plan });
   if (!status) return;
+  savePendingProRequest({ reference, email, plan: plan.id, amount: plan.price, at: Date.now(), sent: Boolean(result.ok) });
   if (result.ok) {
     status.className = "pro-request-status is-ok";
-    status.textContent = `${t("Bedankt! We controleren je betaling en sturen je code naar")} ${email}.`;
+    status.innerHTML = `<p>${e(`${t("Bedankt! We controleren je betaling en sturen je code naar")} ${email}.`)}</p>${actions}`;
     const clicked = buttons.find((button) => button.dataset.plan === planId);
     if (clicked) clicked.textContent = t("Aanvraag verstuurd");
     toast(t("Aanvraag verstuurd. Je code komt per e-mail."));
   } else {
     status.className = "pro-request-status is-error";
-    status.textContent = t("Versturen lukte niet. Probeer het opnieuw of mail ons.");
-    if (fallback) {
-      fallback.innerHTML = `<a class="btn ghost tiny" href="${e(
-        mailProHref(plan, email, reference)
-      )}">${t("Mail ons met mijn betaling")}</a>`;
-      fallback.hidden = false;
-    }
+    status.innerHTML = `<p>${e(t("Automatisch versturen lukte niet. Gebruik de mailknop of kopieer je aanvraag."))}</p>${actions}`;
     buttons.forEach((button) => {
       button.disabled = false;
     });
@@ -5955,7 +5992,7 @@ async function copyIban() {
     document.execCommand("copy");
     area.remove();
   }
-  toast("IBAN gekopieerd.");
+  toast(t("IBAN gekopieerd."));
 }
 
 function syncDonateAmounts() {
@@ -5987,8 +6024,8 @@ function donationDetailsText() {
 }
 
 async function copyDonationDetails() {
-  if (await writeClipboard(donationDetailsText())) toast("Betaalgegevens gekopieerd.");
-  else toast("Kopiëren lukte niet. Selecteer de gegevens en kopieer ze zelf.");
+  if (await writeClipboard(donationDetailsText())) toast(t("Betaalgegevens gekopieerd."));
+  else toast(t("Kopiëren lukte niet. Selecteer de gegevens en kopieer ze zelf."));
 }
 
 function setDonateAmount(amount) {
@@ -7311,6 +7348,12 @@ document.addEventListener("click", async (event) => {
     if (action === "close-donate") closeDonate();
     if (action === "copy-iban") copyIban();
     if (action === "copy-donation") copyDonationDetails();
+    if (action === "copy-pro-request") {
+      const text = actionEl.dataset.summary || "";
+      if (await writeClipboard(text)) toast(t("Aanvraag gekopieerd."));
+      else toast(t("Kopiëren lukte niet. Selecteer de gegevens en kopieer ze zelf."));
+      return;
+    }
     if (action === "donate-amount") {
       setDonateAmount(actionEl.dataset.amount);
       return;

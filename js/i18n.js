@@ -36,7 +36,9 @@ const PAIRS = {
   "Alle projectcode gekopieerd.": ["All project code copied.", "Tout le code du projet a été copié."],
   "Deeltekst gekopieerd. Plak hem in WhatsApp, e-mail of een bericht.": ["Text copied. Paste it into WhatsApp, email or a message.", "Texte copié. Collez-le dans WhatsApp, un e-mail ou un message."],
   "Kopieer IBAN": ["Copy IBAN", "Copier l'IBAN"],
+  "Kopieer gegevens": ["Copy details", "Copier les informations"],
   "IBAN gekopieerd.": ["IBAN copied.", "IBAN copié."],
+  "Betaalgegevens gekopieerd.": ["Payment details copied.", "Informations de paiement copiées."],
   "Alles": ["All", "Tout"],
   "Alle projecten": ["All projects", "Tous les projets"],
   "Alle projecten — EasyCodey": ["All projects — EasyCodey", "Tous les projets — EasyCodey"],
@@ -1109,6 +1111,13 @@ const PAIRS = {
     "Automatic sending failed. Your code is still active.",
     "L'envoi automatique a échoué. Ton code reste actif."
   ],
+  "Automatisch versturen lukte niet. Gebruik de mailknop of kopieer je aanvraag.": [
+    "Automatic sending failed. Use the email button or copy your request.",
+    "L'envoi automatique a échoué. Utilise le bouton e-mail ou copie ta demande."
+  ],
+  "Kopieer aanvraag": ["Copy request", "Copier la demande"],
+  "Aanvraag gekopieerd.": ["Request copied.", "Demande copiée."],
+  "Referentie:": ["Reference:", "Référence :"],
   "Mail ons als de bevestiging niet aankomt": [
     "Email us if the confirmation doesn't arrive",
     "Écris-nous si la confirmation n'arrive pas"

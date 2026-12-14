@@ -10262,6 +10262,10 @@ select.pv-input option {
 .pro-request-status.is-sending { color: var(--muted); }
 .pro-request-status.is-ok { border-color: color-mix(in srgb, var(--green) 40%, var(--line)); color: var(--green); font-weight: 600; }
 .pro-request-status.is-error { border-color: color-mix(in srgb, var(--red, #c0392b) 40%, var(--line)); }
+.pro-request-status p { margin: 0; }
+.pro-request-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.pro-request-ref { margin: 8px 0 0; font-size: 0.8rem; color: var(--muted); }
+.pro-request-ref code { font-family: var(--mono); }
 .pro-request-fallback { margin: 0; }
 
 .pro-code-panel { margin-top: 0; }
