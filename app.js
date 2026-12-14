@@ -96,7 +96,7 @@ function showCodeFallback(root) {
 }
 
 const LIVE_URL = "https://yousefabujarad2014-beep.github.io/easycodey/";
-const APP_VERSION = "v34";
+const APP_VERSION = "v35";
 const VOICE_KEY = "easycodey.ai.voice.v1";
 const OWNER_CODE_HASH = "j0qwup";
 const OWNER_SESSION_KEY = "easycodey.owner.unlocked.v1";
@@ -3919,6 +3919,10 @@ function schoolHref() {
    We laden de SDK maar één keer en vangen een mislukte load netjes op, zodat
    de QR/IBAN hieronder altijd beschikbaar blijft. */
 let paypalSdkPromise = null;
+/* Eén gekozen plan en één gekozen betaalmethode: geen drie QR's en drie
+   aanvraagknoppen meer. Standaard is jaar + PayPal (als die beschikbaar is). */
+let selectedProPlan = "jaar";
+let selectedPayMethod = "";
 
 function paypalPlanButtonId(planId) {
   if (planId === "maand") return serverConfig.paypalMonthButtonId || "";
@@ -3938,7 +3942,7 @@ function paypalSlot(id, title, note) {
 function paypalFallback(container) {
   if (container) {
     container.innerHTML = `<p class="paypal-fallback">${t(
-      "PayPal is nu niet beschikbaar. Gebruik de QR hieronder of mail ons."
+      "PayPal is nu niet beschikbaar. Kies de bankapp of mail ons."
     )}</p>`;
   }
 }
@@ -4142,10 +4146,6 @@ function renderPro(params = new URLSearchParams()) {
   const monthUrl = serverConfig.proMonthCheckoutUrl || "";
   const yearUrl = serverConfig.proCheckoutUrl || "";
   const lifeUrl = serverConfig.proLifetimeCheckoutUrl || "";
-  const hasCheckout = Boolean(monthUrl || yearUrl || lifeUrl);
-  const hasPaypalPlan = Boolean(
-    paypalPlanButtonId("maand") || paypalPlanButtonId("jaar") || paypalPlanButtonId("levenslang")
-  );
   const donateSvg = donationQrSvg(5);
   const activeUsage = status.code ? pro.proCodeUsage(status.code) : null;
   const expiry = status.expiresAt
@@ -4158,6 +4158,7 @@ function renderPro(params = new URLSearchParams()) {
 
   const priceCards = pro.PRO_PLANS.map((plan) => {
     const url = plan.id === "levenslang" ? lifeUrl : plan.id === "maand" ? monthUrl : yearUrl;
+    const chosen = plan.id === selectedProPlan;
     const label = status.active
       ? status.lifetime
         ? t("Al actief")
@@ -4165,7 +4166,9 @@ function renderPro(params = new URLSearchParams()) {
           ? t(plan.id === "maand" ? "Verleng met een maand" : "Verleng met een jaar")
           : t("Kies") + ` ${t(plan.name).toLowerCase()}`
       : t("Kies") + ` ${t(plan.name).toLowerCase()}`;
-    return `<article class="pro-price-card${plan.id === "levenslang" ? " is-featured" : ""}">
+    return `<article class="pro-price-card${plan.id === "levenslang" ? " is-featured" : ""}${
+      chosen ? " is-selected" : ""
+    }">
       ${plan.id === "levenslang" ? `<span class="pro-popular">${t("Meest gekozen")}</span>` : ""}
       <span class="pro-price-name">${e(t(plan.name))}</span>
       <strong class="pro-price-amount">€ ${pro.formatPrice(plan.price)}</strong>
@@ -4175,12 +4178,30 @@ function renderPro(params = new URLSearchParams()) {
         ? `<a class="btn ${plan.id === "levenslang" ? "brand" : "ghost"}" href="${e(
             payableHref(`${t(plan.name)} — € ${pro.formatPrice(plan.price)}`, url)
           )}" target="_blank" rel="noopener">${e(label)}</a>`
-        : `<button class="btn ${plan.id === "levenslang" ? "brand" : "ghost"}" type="button" data-action="pro-choose-plan" data-plan="${e(
+        : `<button class="btn ${chosen ? "brand" : "ghost"}" type="button" data-action="pro-choose-plan" data-plan="${e(
             plan.id
-          )}">${e(label)}</button>
-           <span class="pro-price-fallback">${t("Kies dit plan en betaal met de QR. Je code komt per e-mail na controle.")}</span>`}
+          )}" aria-pressed="${chosen}">${e(chosen ? `${t("Gekozen")} ✓` : label)}</button>`}
     </article>`;
   }).join("");
+
+  const chosenPlan = pro.PRO_PLANS.find((item) => item.id === selectedProPlan) || pro.PRO_PLANS[1];
+  selectedProPlan = chosenPlan.id;
+  const canPaypal = Boolean(paypalPlanButtonId(chosenPlan.id));
+  const method = canPaypal && selectedPayMethod !== "bank" ? "paypal" : "bank";
+  const bankQr = paymentQrSvg(chosenPlan);
+  const paymentRef = chosenPlan.id === "levenslang"
+    ? "EasyCodey Pro levenslang"
+    : chosenPlan.id === "maand"
+      ? "EasyCodey Pro maand"
+      : "EasyCodey Pro jaar";
+  const bankSummary = [
+    "EasyCodey Pro",
+    `${t("Plan")}: ${t(chosenPlan.name)}`,
+    `${t("Bedrag")}: € ${pro.formatPrice(chosenPlan.price)}`,
+    `${t("Naam")}: ${payName()}`,
+    `${t("IBAN")}: ${formatIban(payIban())}`,
+    `${t("Mededeling")}: ${t(paymentRef)}`
+  ].join("\n");
 
   const statusCard = status.active
     ? `<section class="pro-status-card is-active">
@@ -4248,7 +4269,6 @@ function renderPro(params = new URLSearchParams()) {
         <div class="pro-feature"><span>⌨</span><strong>${t("Offline editor")}</strong><p>${t("De editor en Python in je browser blijven gratis, ook zonder Pro.")}</p></div>
       </div>
       <div class="pro-price-row">${priceCards}</div>
-      ${hasCheckout ? "" : `<p class="pro-payment-note">${t("Scan de QR, betaal en vraag daarna je code aan. Je code komt per e-mail zodra we de betaling zien.")}</p>`}
       <p class="pro-friends-cta">
         👥 ${t("Pro is voor 3 personen.")} <a href="#/vrienden">${t("Nodig je vrienden uit")} →</a>
       </p>
@@ -4256,64 +4276,84 @@ function renderPro(params = new URLSearchParams()) {
 
     <section class="panel pro-pay" id="betalen">
       <div class="pro-pay-head">
-        <h2>${t(hasPaypalPlan ? "Betaal met PayPal of je bankapp" : "Betaal met je bankapp")}</h2>
-        <p>${t(
-          hasPaypalPlan
-            ? "Betaal direct met PayPal, of scan de QR met je bankapp. Daarna vraag je je code aan."
-            : "Scan de QR met je bankapp. Bedrag en mededeling staan al klaar."
+        <p class="eyebrow">${t("Stap 2: betalen")}</p>
+        <h2>${t("Hoe wil je betalen?")}</h2>
+        <p>${t("Je koos")} <strong>${e(t(chosenPlan.name))} — € ${pro.formatPrice(
+          chosenPlan.price
+        )}</strong>. ${t(canPaypal ? "Kies PayPal of je bankapp." : "Betaal met je bankapp.")} ${t(
+          "Daarna vraag je je code aan."
         )}</p>
       </div>
-      <ol class="pro-pay-steps">
-        <li>${t("Scan de QR en betaal het juiste bedrag in je bankapp.")}</li>
-        <li>${t("Kom terug, vul je e-mailadres in en klik op Ik heb betaald.")}</li>
-        <li>${t("Wij controleren je betaling en sturen je code per e-mail.")}</li>
-        <li>${t("Heb je je code al? Vul hem bovenaan in bij Ik heb een code.")}</li>
-      </ol>
-      <label class="field pro-pay-email">
-        <span>${t("Je e-mailadres (voor je code)")}</span>
-        <input id="pro-pay-email" type="email" maxlength="160" autocomplete="email" placeholder="jij@voorbeeld.be" value="${e(
-          store.getActiveProfile()?.email || ""
-        )}" />
-      </label>
-      <div class="pro-request-status" id="pro-request-status" role="status" hidden></div>
-      <p class="pro-request-fallback" id="pro-request-fallback" hidden></p>
+      ${
+        canPaypal
+          ? `<div class="pro-pay-switch" role="group" aria-label="${t("Betaalmethode")}">
+              <button type="button" class="pay-method${
+                method === "paypal" ? " is-active" : ""
+              }" data-action="pro-pay-method" data-method="paypal" aria-pressed="${
+                method === "paypal"
+              }">💳 ${t("PayPal")}</button>
+              <button type="button" class="pay-method${
+                method === "bank" ? " is-active" : ""
+              }" data-action="pro-pay-method" data-method="bank" aria-pressed="${
+                method === "bank"
+              }">🏦 ${t("Bankapp")}</button>
+            </div>`
+          : ""
+      }
+      <div class="pro-pay-method-body">
+        ${
+          method === "paypal"
+            ? paypalSlot(
+                "paypal-pro",
+                "Betaal direct met PayPal",
+                "Na je betaling vraag je hieronder je code aan."
+              )
+            : `<div class="pro-bank-pay">
+                ${
+                  bankQr
+                    ? `<div class="pro-pay-qr" role="img" aria-label="${t(
+                        "Betaal-QR voor EasyCodey Pro"
+                      )} ${e(t(chosenPlan.name))}">${bankQr}</div>`
+                    : `<p class="pro-pay-error">${t("De QR kon niet geladen worden. Herlaad de pagina of mail ons.")}</p>`
+                }
+                <div class="pro-bank-details">
+                  <dl class="pro-pay-details">
+                    <div><dt>${t("Naam")}</dt><dd>${e(payName())}</dd></div>
+                    <div><dt>${t("IBAN")}</dt><dd>${e(formatIban(payIban()))}</dd></div>
+                    <div><dt>${t("Bedrag")}</dt><dd>€ ${pro.formatPrice(chosenPlan.price)}</dd></div>
+                    <div><dt>${t("Mededeling")}</dt><dd>${t(paymentRef)}</dd></div>
+                  </dl>
+                  <button class="btn ghost tiny" type="button" data-action="copy-pro-payment" data-summary="${e(
+                    bankSummary
+                  )}">${t("Kopieer betaalgegevens")}</button>
+                </div>
+              </div>`
+        }
+      </div>
+      <div class="pro-pay-request">
+        <p class="eyebrow">${t("Stap 3: je code")}</p>
+        <h3>${t("Betaald? Vraag je code aan")}</h3>
+        <label class="field pro-pay-email">
+          <span>${t("Je e-mailadres (voor je code)")}</span>
+          <input id="pro-pay-email" type="email" maxlength="160" autocomplete="email" placeholder="jij@voorbeeld.be" value="${e(
+            store.getActiveProfile()?.email || ""
+          )}" />
+        </label>
+        <button class="btn brand pro-pay-mail" type="button" data-action="pro-paid" data-plan="${e(
+          chosenPlan.id
+        )}">${t("Ik heb betaald — vraag mijn code")}</button>
+        <div class="pro-request-status" id="pro-request-status" role="status" hidden></div>
+        <p class="pro-request-fallback" id="pro-request-fallback" hidden></p>
+        <p class="pro-pay-note">${t(
+          "Je code komt per e-mail zodra we je betaling zien. Er wordt niets automatisch verlengd."
+        )}</p>
+      </div>
       <p class="pro-pay-help">
         ${t("Liever eerst uitleg of een vraag? Mail ons op")}
         <a href="mailto:${e(serverConfig.proContactEmail || "yousefabujarad2014@gmail.com")}">${e(
           serverConfig.proContactEmail || "yousefabujarad2014@gmail.com"
         )}</a>.
       </p>
-      <div class="pro-pay-grid">
-        ${pro.PRO_PLANS.map((plan) => {
-          const svg = paymentQrSvg(plan);
-          const ref = plan.id === "levenslang" ? "EasyCodey Pro levenslang" : plan.id === "maand" ? "EasyCodey Pro maand" : "EasyCodey Pro jaar";
-          return `<article class="pro-pay-card">
-            <span class="pro-price-name">${e(t(plan.name))}</span>
-            <strong class="pro-pay-amount">€ ${pro.formatPrice(plan.price)}</strong>
-            <span class="pro-price-period">${e(t(plan.period))}</span>
-            ${
-              paypalPlanButtonId(plan.id)
-                ? paypalSlot(
-                    `paypal-pro-${plan.id}`,
-                    "Betaal direct met PayPal",
-                    "Na je betaling vraag je hieronder je code aan."
-                  )
-                : ""
-            }
-            ${svg ? `<div class="pro-pay-qr" role="img" aria-label="${t("Betaal-QR voor EasyCodey Pro")} ${e(t(plan.name))}">${svg}</div>` : `<p class="pro-pay-error">${t("De QR kon niet geladen worden. Herlaad de pagina of mail ons.")}</p>`}
-            <dl class="pro-pay-details">
-              <div><dt>${t("Naam")}</dt><dd>${e(payName())}</dd></div>
-              <div><dt>${t("IBAN")}</dt><dd>${e(formatIban(payIban()))}</dd></div>
-              <div><dt>${t("Bedrag")}</dt><dd>€ ${pro.formatPrice(plan.price)}</dd></div>
-              <div><dt>${t("Mededeling")}</dt><dd>${t(ref)}</dd></div>
-            </dl>
-            <button class="btn brand pro-pay-mail" type="button" data-action="pro-paid" data-plan="${e(
-              plan.id
-            )}">${t("Ik heb betaald — vraag mijn code")}</button>
-          </article>`;
-        }).join("")}
-      </div>
-      <p class="pro-pay-note">${t("Je code komt per e-mail zodra we je betaling zien. Er wordt niets automatisch verlengd.")}</p>
     </section>
 
     <section class="pro-school" id="scholen">
@@ -4389,17 +4429,16 @@ function renderPro(params = new URLSearchParams()) {
       <details><summary>${t("Werkt Pro ook offline?")}</summary><p>${t("Ja. Na de eerste keer laden werkt de app offline. De AI-coach heeft internet nodig, de projecten niet.")}</p></details>
       <details><summary>${t("Is dit een abonnement dat automatisch verlengt?")}</summary><p>${t("Nee. Je kiest een jaar of levenslang. Er wordt niets automatisch afgeschreven.")}</p></details>
       <details><summary>${t("Met hoeveel personen kan ik Pro gebruiken?")}</summary><p>${t("Met maximaal 3 personen. De app telt hoeveel profielen je code al gebruiken en toont meteen of je code al gebruikt is.")}</p></details>
+      <details><summary>${t("Waarom krijg ik de code niet meteen?")}</summary><p>${t("We controleren eerst of je betaling echt is gedaan. Daarna sturen we je code per e-mail. Zo blijft Pro eerlijk voor iedereen.")}</p></details>
       <details><summary>${t("Kan ik Pro delen met mijn klas?")}</summary><p>${t("Ja. Voor scholen is er een schoolpakket van € 299,99 voor 2 schooljaren en een onbeperkt aantal leerlingen. Mail ons voor een offerte op maat.")}</p></details>
     </section>
   </div>`;
 
   document.title = t("EasyCodey Pro — alle projecten en een hogere AI-limiet");
-  ["maand", "jaar", "levenslang"].forEach((planId) => {
-    const buttonId = paypalPlanButtonId(planId);
-    if (buttonId) {
-      void mountPaypalButton(buttonId, document.querySelector(`#paypal-pro-${planId}-button`));
-    }
-  });
+  if (method === "paypal") {
+    const buttonId = paypalPlanButtonId(chosenPlan.id);
+    if (buttonId) void mountPaypalButton(buttonId, document.querySelector("#paypal-pro-button"));
+  }
   if (serverConfig.paypalDonateButtonId) {
     void mountPaypalButton(
       serverConfig.paypalDonateButtonId,
@@ -7470,9 +7509,12 @@ document.addEventListener("click", async (event) => {
     if (action === "close-donate") closeDonate();
     if (action === "copy-iban") copyIban();
     if (action === "copy-donation") copyDonationDetails();
-    if (action === "copy-pro-request") {
+    if (action === "copy-pro-request" || action === "copy-pro-payment") {
       const text = actionEl.dataset.summary || "";
-      if (await writeClipboard(text)) toast(t("Aanvraag gekopieerd."));
+      const copied = action === "copy-pro-payment"
+        ? t("Betaalgegevens gekopieerd.")
+        : t("Aanvraag gekopieerd.");
+      if (await writeClipboard(text)) toast(copied);
       else toast(t("Kopiëren lukte niet. Selecteer de gegevens en kopieer ze zelf."));
       return;
     }
@@ -7481,17 +7523,27 @@ document.addEventListener("click", async (event) => {
       return;
     }
     if (action === "activate-pro") activateProFromForm();
-    if (action === "pro-paid") requestProCode(actionEl.dataset.plan || "jaar");
+    if (action === "pro-paid") requestProCode(actionEl.dataset.plan || selectedProPlan);
+    if (action === "pro-pay-method") {
+      selectedPayMethod = actionEl.dataset.method === "bank" ? "bank" : "paypal";
+      renderPro(new URLSearchParams(location.hash.split("?")[1] || ""));
+      window.setTimeout(
+        () => document.querySelector("#betalen")?.scrollIntoView({ behavior: "smooth", block: "start" }),
+        40
+      );
+      return;
+    }
     if (action === "pro-choose-plan") {
       const planId = actionEl.dataset.plan || "jaar";
-      const target = document.querySelector(
-        `.pro-pay-card [data-action="pro-paid"][data-plan="${planId}"]`
+      if (planId !== selectedProPlan) {
+        selectedProPlan = planId;
+        if (!paypalPlanButtonId(planId)) selectedPayMethod = "bank";
+      }
+      renderPro(new URLSearchParams(location.hash.split("?")[1] || ""));
+      window.setTimeout(
+        () => document.querySelector("#betalen")?.scrollIntoView({ behavior: "smooth", block: "start" }),
+        40
       );
-      const card = target?.closest(".pro-pay-card");
-      document.querySelectorAll(".pro-pay-card.is-highlight").forEach((el) => el.classList.remove("is-highlight"));
-      card?.classList.add("is-highlight");
-      document.querySelector("#betalen")?.scrollIntoView({ behavior: "smooth", block: "start" });
-      window.setTimeout(() => document.querySelector("#pro-pay-email")?.focus({ preventScroll: true }), 450);
       return;
     }
     if (action === "quiz-submit") submitQuiz();

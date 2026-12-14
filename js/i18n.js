@@ -47,10 +47,32 @@ const PAIRS = {
     "Paie directement avec PayPal ou scanne le QR avec ton application bancaire. Demande ensuite ton code."
   ],
   "Na je betaling vraag je hieronder je code aan.": ["After paying, request your code below.", "Après le paiement, demande ton code ci-dessous."],
+  "PayPal": ["PayPal", "PayPal"],
+  "Bankapp": ["Bank app", "Application bancaire"],
+  "Betaalmethode": ["Payment method", "Moyen de paiement"],
+  "Gekozen": ["Selected", "Sélectionné"],
+  "Stap 2: betalen": ["Step 2: payment", "Étape 2 : paiement"],
+  "Stap 3: je code": ["Step 3: your code", "Étape 3 : ton code"],
+  "Hoe wil je betalen?": ["How do you want to pay?", "Comment veux-tu payer ?"],
+  "Je koos": ["You chose", "Tu as choisi"],
+  "Kies PayPal of je bankapp.": ["Choose PayPal or your bank app.", "Choisis PayPal ou ton application bancaire."],
+  "Betaal met je bankapp.": ["Pay with your bank app.", "Paie avec ton application bancaire."],
+  "Daarna vraag je je code aan.": ["Then request your code.", "Demande ensuite ton code."],
+  "Kopieer betaalgegevens": ["Copy payment details", "Copier les informations de paiement"],
+  "Betaald? Vraag je code aan": ["Paid? Request your code", "Payé ? Demande ton code"],
+  "Plan": ["Plan", "Formule"],
+  "Waarom krijg ik de code niet meteen?": [
+    "Why don't I get the code right away?",
+    "Pourquoi ne reçois-je pas le code tout de suite ?"
+  ],
+  "We controleren eerst of je betaling echt is gedaan. Daarna sturen we je code per e-mail. Zo blijft Pro eerlijk voor iedereen.": [
+    "We first check that your payment really went through. Then we email your code. That keeps Pro fair for everyone.",
+    "Nous vérifions d'abord que ton paiement a bien eu lieu. Ensuite nous t'envoyons ton code par e-mail. Ainsi Pro reste juste pour tout le monde."
+  ],
   "PayPal wordt geladen…": ["Loading PayPal…", "Chargement de PayPal…"],
-  "PayPal is nu niet beschikbaar. Gebruik de QR hieronder of mail ons.": [
-    "PayPal is unavailable right now. Use the QR code below or email us.",
-    "PayPal est indisponible pour le moment. Utilise le QR ci-dessous ou envoie-nous un e-mail."
+  "PayPal is nu niet beschikbaar. Kies de bankapp of mail ons.": [
+    "PayPal is unavailable right now. Choose the bank app or email us.",
+    "PayPal est indisponible pour le moment. Choisis l'application bancaire ou envoie-nous un e-mail."
   ],
   "Doneer met PayPal": ["Donate with PayPal", "Faire un don avec PayPal"],
   "Kies je bedrag in PayPal. Bedankt voor je steun!": ["Choose your amount in PayPal. Thank you for your support!", "Choisis ton montant dans PayPal. Merci pour ton soutien !"],
