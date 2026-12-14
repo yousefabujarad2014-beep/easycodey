@@ -195,7 +195,12 @@ function normalizeConfig(data) {
     proCheckoutUrl: String(data.proCheckoutUrl || ""),
     proLifetimeCheckoutUrl: String(data.proLifetimeCheckoutUrl || ""),
     proContactEmail: String(data.proContactEmail || "yousefabujarad2014@gmail.com"),
-    proConfirmEndpoint: String(data.proConfirmEndpoint || "")
+    proConfirmEndpoint: String(data.proConfirmEndpoint || ""),
+    paypalClientId: String(data.paypalClientId || ""),
+    paypalMonthButtonId: String(data.paypalMonthButtonId || ""),
+    paypalYearButtonId: String(data.paypalYearButtonId || ""),
+    paypalLifetimeButtonId: String(data.paypalLifetimeButtonId || ""),
+    paypalDonateButtonId: String(data.paypalDonateButtonId || "")
   };
 }
 
@@ -216,7 +221,12 @@ const EMPTY_CONFIG = {
   proCheckoutUrl: "",
   proLifetimeCheckoutUrl: "",
   proContactEmail: "yousefabujarad2014@gmail.com",
-  proConfirmEndpoint: ""
+  proConfirmEndpoint: "",
+  paypalClientId: "",
+  paypalMonthButtonId: "",
+  paypalYearButtonId: "",
+  paypalLifetimeButtonId: "",
+  paypalDonateButtonId: ""
 };
 
 async function fetchJsonConfig(url) {

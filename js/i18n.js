@@ -39,6 +39,22 @@ const PAIRS = {
   "Kopieer gegevens": ["Copy details", "Copier les informations"],
   "IBAN gekopieerd.": ["IBAN copied.", "IBAN copié."],
   "Betaalgegevens gekopieerd.": ["Payment details copied.", "Informations de paiement copiées."],
+  "Betaal met PayPal": ["Pay with PayPal", "Payer avec PayPal"],
+  "Betaal direct met PayPal": ["Pay directly with PayPal", "Payer directement avec PayPal"],
+  "Betaal met PayPal of je bankapp": ["Pay with PayPal or your bank app", "Paie avec PayPal ou ton application bancaire"],
+  "Betaal direct met PayPal, of scan de QR met je bankapp. Daarna vraag je je code aan.": [
+    "Pay directly with PayPal, or scan the QR with your bank app. Then request your code.",
+    "Paie directement avec PayPal ou scanne le QR avec ton application bancaire. Demande ensuite ton code."
+  ],
+  "Na je betaling vraag je hieronder je code aan.": ["After paying, request your code below.", "Après le paiement, demande ton code ci-dessous."],
+  "PayPal wordt geladen…": ["Loading PayPal…", "Chargement de PayPal…"],
+  "PayPal is nu niet beschikbaar. Gebruik de QR hieronder of mail ons.": [
+    "PayPal is unavailable right now. Use the QR code below or email us.",
+    "PayPal est indisponible pour le moment. Utilise le QR ci-dessous ou envoie-nous un e-mail."
+  ],
+  "Doneer met PayPal": ["Donate with PayPal", "Faire un don avec PayPal"],
+  "Kies je bedrag in PayPal. Bedankt voor je steun!": ["Choose your amount in PayPal. Thank you for your support!", "Choisis ton montant dans PayPal. Merci pour ton soutien !"],
+  "Kies je bedrag in PayPal. Daarna is je donatie klaar.": ["Choose your amount in PayPal. Your donation is then complete.", "Choisis ton montant dans PayPal. Ton don est ensuite terminé."],
   "Alles": ["All", "Tout"],
   "Alle projecten": ["All projects", "Tous les projets"],
   "Alle projecten — EasyCodey": ["All projects — EasyCodey", "Tous les projets — EasyCodey"],

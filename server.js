@@ -61,6 +61,22 @@ const PRO_CONTACT_EMAIL = String(
 const PRO_CONFIRM_ENDPOINT = String(
   process.env.PRO_CONFIRM_ENDPOINT || siteConfig.proConfirmEndpoint || ""
 ).trim();
+// PayPal "hosted buttons": de knop en het bedrag worden in PayPal beheerd.
+const PAYPAL_CLIENT_ID = String(
+  process.env.PAYPAL_CLIENT_ID || siteConfig.paypalClientId || ""
+).trim();
+const PAYPAL_MONTH_BUTTON_ID = String(
+  process.env.PAYPAL_MONTH_BUTTON_ID || siteConfig.paypalMonthButtonId || ""
+).trim();
+const PAYPAL_YEAR_BUTTON_ID = String(
+  process.env.PAYPAL_YEAR_BUTTON_ID || siteConfig.paypalYearButtonId || ""
+).trim();
+const PAYPAL_LIFETIME_BUTTON_ID = String(
+  process.env.PAYPAL_LIFETIME_BUTTON_ID || siteConfig.paypalLifetimeButtonId || ""
+).trim();
+const PAYPAL_DONATE_BUTTON_ID = String(
+  process.env.PAYPAL_DONATE_BUTTON_ID || siteConfig.paypalDonateButtonId || ""
+).trim();
 const SITE_URL = String(process.env.SITE_URL || "https://yousefabujarad2014-beep.github.io/easycodey").replace(/\/+$/, "");
 
 // Optionele echte accounts. Uit = de app werkt alleen met lokale profielen.
@@ -411,7 +427,12 @@ const server = http.createServer(async (req, res) => {
       proCheckoutUrl: PRO_CHECKOUT_URL,
       proLifetimeCheckoutUrl: PRO_LIFETIME_CHECKOUT_URL,
       proContactEmail: PRO_CONTACT_EMAIL,
-      proConfirmEndpoint: PRO_CONFIRM_ENDPOINT
+      proConfirmEndpoint: PRO_CONFIRM_ENDPOINT,
+      paypalClientId: PAYPAL_CLIENT_ID,
+      paypalMonthButtonId: PAYPAL_MONTH_BUTTON_ID,
+      paypalYearButtonId: PAYPAL_YEAR_BUTTON_ID,
+      paypalLifetimeButtonId: PAYPAL_LIFETIME_BUTTON_ID,
+      paypalDonateButtonId: PAYPAL_DONATE_BUTTON_ID
     });
   }
 

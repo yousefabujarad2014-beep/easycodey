@@ -20,5 +20,10 @@
   "proCheckoutUrl": "",
   "proLifetimeCheckoutUrl": "",
   "proContactEmail": "yousefabujarad2014@gmail.com",
-  "proConfirmEndpoint": "https://formsubmit.co/ajax/yousefabujarad2014@gmail.com"
+  "proConfirmEndpoint": "https://formsubmit.co/ajax/yousefabujarad2014@gmail.com",
+  "paypalClientId": "BAAYIEWAd8UQVR9cOgcjRZ1jqfl28LrqBJWZ3_WcWEr5_YsG8EmsZFU4C-mxXJLvpwf7P1VoMr7z2Rz2hU",
+  "paypalMonthButtonId": "T4CTMQ5FFHMHJ",
+  "paypalYearButtonId": "UVCQCNFSHEP9Q",
+  "paypalLifetimeButtonId": "VSNAVN7SNNF3N",
+  "paypalDonateButtonId": "M5CPGMA43RZ8E"
 }

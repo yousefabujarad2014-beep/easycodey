@@ -96,7 +96,7 @@ function showCodeFallback(root) {
 }
 
 const LIVE_URL = "https://yousefabujarad2014-beep.github.io/easycodey/";
-const APP_VERSION = "v32";
+const APP_VERSION = "v33";
 const VOICE_KEY = "easycodey.ai.voice.v1";
 const OWNER_CODE_HASH = "j0qwup";
 const OWNER_SESSION_KEY = "easycodey.owner.unlocked.v1";
@@ -153,7 +153,12 @@ let serverConfig = {
   proCheckoutUrl: "",
   proLifetimeCheckoutUrl: "",
   proContactEmail: "yousefabujarad2014@gmail.com",
-  proConfirmEndpoint: ""
+  proConfirmEndpoint: "",
+  paypalClientId: "",
+  paypalMonthButtonId: "",
+  paypalYearButtonId: "",
+  paypalLifetimeButtonId: "",
+  paypalDonateButtonId: ""
 };
 let aiMessages = [];
 let aiStreaming = false;
@@ -3910,6 +3915,74 @@ function schoolHref() {
   return `mailto:${contact}?subject=${subject}&body=${body}`;
 }
 
+/* PayPal hosted buttons: de knop en het bedrag worden in PayPal beheerd.
+   We laden de SDK maar één keer en vangen een mislukte load netjes op, zodat
+   de QR/IBAN hieronder altijd beschikbaar blijft. */
+let paypalSdkPromise = null;
+
+function paypalPlanButtonId(planId) {
+  if (planId === "maand") return serverConfig.paypalMonthButtonId || "";
+  if (planId === "levenslang") return serverConfig.paypalLifetimeButtonId || "";
+  return serverConfig.paypalYearButtonId || "";
+}
+
+function paypalSlot(id, title, note) {
+  return `<div class="paypal-slot" id="${e(id)}">
+    <div class="paypal-slot-copy"><strong>${t(title)}</strong><p>${t(note)}</p></div>
+    <div class="paypal-slot-button" id="${e(id)}-button" aria-live="polite"><span class="paypal-loading">${t(
+      "PayPal wordt geladen…"
+    )}</span></div>
+  </div>`;
+}
+
+function paypalFallback(container) {
+  if (container) {
+    container.innerHTML = `<p class="paypal-fallback">${t(
+      "PayPal is nu niet beschikbaar. Gebruik de QR hieronder of mail ons."
+    )}</p>`;
+  }
+}
+
+function loadPaypalSdk(clientId) {
+  if (window.paypal?.HostedButtons) return Promise.resolve(true);
+  if (!clientId) return Promise.resolve(false);
+  if (paypalSdkPromise) return paypalSdkPromise;
+  paypalSdkPromise = new Promise((resolve) => {
+    const script = document.createElement("script");
+    script.src = `https://www.paypal.com/sdk/js?client-id=${encodeURIComponent(
+      clientId
+    )}&components=hosted-buttons&disable-funding=venmo&currency=EUR`;
+    script.async = true;
+    const finish = (ok) => {
+      window.clearTimeout(timer);
+      resolve(Boolean(ok && window.paypal?.HostedButtons));
+    };
+    const timer = window.setTimeout(() => finish(Boolean(window.paypal?.HostedButtons)), 10000);
+    script.onload = () => finish(true);
+    script.onerror = () => finish(false);
+    document.head.appendChild(script);
+  });
+  return paypalSdkPromise;
+}
+
+async function mountPaypalButton(buttonId, container) {
+  if (!container || !buttonId || container.dataset.paypalMounted === "1") return;
+  container.dataset.paypalMounted = "pending";
+  const ready = await loadPaypalSdk(String(serverConfig.paypalClientId || "").trim());
+  if (!ready || !window.paypal?.HostedButtons) {
+    paypalFallback(container);
+    return;
+  }
+  try {
+    await window.paypal.HostedButtons({ hostedButtonId: buttonId }).render(
+      `#${container.id}`
+    );
+    container.dataset.paypalMounted = "1";
+  } catch {
+    paypalFallback(container);
+  }
+}
+
 /* EPC-QR: een betaalverzoek dat Belgische en Europese bankapps scannen.
    Na het scannen staan IBAN, bedrag en mededeling al ingevuld. */
 /* IBAN en naam op één plek, zodat elke betaal- en donatieplek dezelfde
@@ -4066,6 +4139,9 @@ function renderPro(params = new URLSearchParams()) {
   const yearUrl = serverConfig.proCheckoutUrl || "";
   const lifeUrl = serverConfig.proLifetimeCheckoutUrl || "";
   const hasCheckout = Boolean(monthUrl || yearUrl || lifeUrl);
+  const hasPaypalPlan = Boolean(
+    paypalPlanButtonId("maand") || paypalPlanButtonId("jaar") || paypalPlanButtonId("levenslang")
+  );
   const donateSvg = donationQrSvg(5);
   const activeUsage = status.code ? pro.proCodeUsage(status.code) : null;
   const expiry = status.expiresAt
@@ -4176,8 +4252,12 @@ function renderPro(params = new URLSearchParams()) {
 
     <section class="panel pro-pay" id="betalen">
       <div class="pro-pay-head">
-        <h2>${t("Betaal met je bankapp")}</h2>
-        <p>${t("Scan de QR met je bankapp. Bedrag en mededeling staan al klaar.")}</p>
+        <h2>${t(hasPaypalPlan ? "Betaal met PayPal of je bankapp" : "Betaal met je bankapp")}</h2>
+        <p>${t(
+          hasPaypalPlan
+            ? "Betaal direct met PayPal, of scan de QR met je bankapp. Daarna vraag je je code aan."
+            : "Scan de QR met je bankapp. Bedrag en mededeling staan al klaar."
+        )}</p>
       </div>
       <ol class="pro-pay-steps">
         <li>${t("Scan de QR en betaal het juiste bedrag in je bankapp.")}</li>
@@ -4207,6 +4287,15 @@ function renderPro(params = new URLSearchParams()) {
             <span class="pro-price-name">${e(t(plan.name))}</span>
             <strong class="pro-pay-amount">€ ${pro.formatPrice(plan.price)}</strong>
             <span class="pro-price-period">${e(t(plan.period))}</span>
+            ${
+              paypalPlanButtonId(plan.id)
+                ? paypalSlot(
+                    `paypal-pro-${plan.id}`,
+                    "Betaal direct met PayPal",
+                    "Na je betaling vraag je hieronder je code aan."
+                  )
+                : ""
+            }
             ${svg ? `<div class="pro-pay-qr" role="img" aria-label="${t("Betaal-QR voor EasyCodey Pro")} ${e(t(plan.name))}">${svg}</div>` : `<p class="pro-pay-error">${t("De QR kon niet geladen worden. Herlaad de pagina of mail ons.")}</p>`}
             <dl class="pro-pay-details">
               <div><dt>${t("Naam")}</dt><dd>${e(payName())}</dd></div>
@@ -4261,6 +4350,15 @@ function renderPro(params = new URLSearchParams()) {
           </div>
         </div>
       </div>
+      ${
+        serverConfig.paypalDonateButtonId
+          ? paypalSlot(
+              "paypal-donate-page",
+              "Doneer met PayPal",
+              "Kies je bedrag in PayPal. Bedankt voor je steun!"
+            )
+          : ""
+      }
       <div class="pro-donate-qr">
         ${donateSvg
           ? `<div role="img" aria-label="${t("Doneer-QR voor EasyCodey")}">${donateSvg}</div>
@@ -4292,6 +4390,18 @@ function renderPro(params = new URLSearchParams()) {
   </div>`;
 
   document.title = t("EasyCodey Pro — alle projecten en een hogere AI-limiet");
+  ["maand", "jaar", "levenslang"].forEach((planId) => {
+    const buttonId = paypalPlanButtonId(planId);
+    if (buttonId) {
+      void mountPaypalButton(buttonId, document.querySelector(`#paypal-pro-${planId}-button`));
+    }
+  });
+  if (serverConfig.paypalDonateButtonId) {
+    void mountPaypalButton(
+      serverConfig.paypalDonateButtonId,
+      document.querySelector("#paypal-donate-page-button")
+    );
+  }
   if (wantsCode) {
     window.setTimeout(() => document.querySelector("#pro-code")?.focus(), 80);
   }
@@ -6040,7 +6150,7 @@ function applyDonateConfig() {
   const noteText = String(serverConfig.donateNote || "").trim();
   const hasUrl = /^https?:\/\//i.test(url);
   const hasIban = isValidIban(serverConfig.donateIban);
-  const configured = hasUrl || hasIban;
+  const configured = hasUrl || hasIban || Boolean(serverConfig.paypalDonateButtonId);
 
   const header = document.querySelector("#donate-header");
   const footer = document.querySelector("#donate-footer");
@@ -6055,6 +6165,7 @@ function applyDonateConfig() {
   const monthly = document.querySelector("#donate-monthly");
   const monthlyLink = document.querySelector("#donate-monthly-link");
   const monthlyNote = document.querySelector("#donate-monthly-note");
+  const paypalModal = document.querySelector("#paypal-modal-slot");
 
   // Maandelijks steunen loopt via een externe provider (bijvoorbeeld Ko-fi).
   // Zonder ingestelde link tonen we niets, zodat er nooit een dode knop staat.
@@ -6098,6 +6209,7 @@ function applyDonateConfig() {
   }
 
   empty.hidden = configured;
+  if (paypalModal) paypalModal.hidden = !serverConfig.paypalDonateButtonId;
 }
 
 function openDonate() {
@@ -6105,6 +6217,12 @@ function openDonate() {
   if (donateModal.hidden) {
     applyDonateConfig();
     donateModal.hidden = false;
+  }
+  if (serverConfig.paypalDonateButtonId && !document.querySelector("#paypal-modal-slot")?.hidden) {
+    void mountPaypalButton(
+      serverConfig.paypalDonateButtonId,
+      document.querySelector("#paypal-modal-button")
+    );
   }
 }
 
@@ -8514,8 +8632,8 @@ async function init() {
       // Zonder history-API blijft de huidige route staan.
     }
   }
-  route();
   serverConfig = await fetchConfig();
+  route();
   updateAIStatus();
   applyDonateConfig();
   syncAccountOptions();
