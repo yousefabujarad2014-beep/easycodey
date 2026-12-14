@@ -96,7 +96,7 @@ function showCodeFallback(root) {
 }
 
 const LIVE_URL = "https://yousefabujarad2014-beep.github.io/easycodey/";
-const APP_VERSION = "v33";
+const APP_VERSION = "v34";
 const VOICE_KEY = "easycodey.ai.voice.v1";
 const OWNER_CODE_HASH = "j0qwup";
 const OWNER_SESSION_KEY = "easycodey.owner.unlocked.v1";
@@ -3955,7 +3955,11 @@ function loadPaypalSdk(clientId) {
     script.async = true;
     const finish = (ok) => {
       window.clearTimeout(timer);
-      resolve(Boolean(ok && window.paypal?.HostedButtons));
+      const ready = Boolean(ok && window.paypal?.HostedButtons);
+      // Een mislukte load mag de knoppen niet voor de rest van de sessie
+      // blokkeren: bij de volgende mount proberen we het opnieuw.
+      if (!ready) paypalSdkPromise = null;
+      resolve(ready);
     };
     const timer = window.setTimeout(() => finish(Boolean(window.paypal?.HostedButtons)), 10000);
     script.onload = () => finish(true);

@@ -243,11 +243,41 @@ async function fetchJsonConfig(url) {
 }
 
 export async function fetchConfig() {
-  // Eerst de Node-server (lokaal/Render). Die kent ook de online AI-coach.
+  /* Op GitHub Pages (ook met een eigen domein) bestaat /api/config niet.
+     Een probe daarheen geeft een 404 in de console, dus daar lezen we direct
+     de statische config. Alleen op een echte Node-server (lokaal of via
+     apiConfigUrl) vragen we de serverconfig op. */
+  let host = "";
+  try {
+    host = String(location.hostname || "").toLowerCase();
+  } catch {}
+  const isDevHost =
+    location.protocol === "file:" ||
+    host === "localhost" ||
+    host === "127.0.0.1" ||
+    host === "0.0.0.0" ||
+    host === "::1" ||
+    host === "[::1]";
+
+  if (!isDevHost) {
+    try {
+      const staticData = await fetchJsonConfig("site-config.json");
+      const apiUrl = String(staticData?.apiConfigUrl || "").trim();
+      if (/^https?:\/\//i.test(apiUrl)) {
+        try {
+          return { ...normalizeConfig(staticData), ...normalizeConfig(await fetchJsonConfig(apiUrl)) };
+        } catch {}
+      }
+      return normalizeConfig(staticData);
+    } catch {
+      return { ...EMPTY_CONFIG };
+    }
+  }
+
+  // Op de Node-server kent /api/config ook de omgevingsvariabelen van de AI.
   try {
     return normalizeConfig(await fetchJsonConfig("/api/config"));
   } catch {
-    // GitHub Pages heeft geen server: gebruik de statische config voor donaties.
     try {
       return normalizeConfig(await fetchJsonConfig("site-config.json"));
     } catch {

@@ -4,8 +4,14 @@
    namen, geen e-mail, geen profielen en geen apparaat-id. De eigenaar kan
    dit uitzetten met dezelfde opt-out als de statistieken. */
 
-const API = "https://abacus.jasoncameron.dev";
 const CONFIG_FILE = "site-config.json";
+const LOCAL_COUNTS_KEY = "easycodey.counter.local.v1";
+const BASELINE_FIELD = {
+  "bezoeken-v1": "visits",
+  "unieke-bezoekers-v1": "unique",
+  "installaties-v1": "installs",
+  "apk-downloads-v1": "downloads"
+};
 const OPTOUT_KEY = "easycodey.analytics.optout.v1";
 /* v2 sinds de tellerreset: bestaande toestellen tellen opnieuw mee vanaf nul.
    De opt-out- en eigenaarstoestel-vlaggen blijven op v1, zodat die keuzes
@@ -20,15 +26,13 @@ const ACTIVE_PREFIX = "actieve-apps-";
 
 const LAST_TOTALS_KEY = "easycodey.counter.last.v2";
 const REQUEST_TIMEOUT = 10000;
-const RETRY_DELAYS = [400, 1200];
 
 let namespace = "";
 let counterApi = "";
+let remoteEnabled = false;
 let configLoaded = false;
 let loadPromise = null;
 let baseline = {};
-
-const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 /* Op mijn eigen testcomputer en tijdens het bouwen mag niets meetellen. Zo
    blijven de cijfers van echte bezoekers zuiver. */
@@ -126,7 +130,7 @@ export function counterInfo() {
   return {
     namespace,
     api: counterApi,
-    enabled: Boolean(namespace || counterApi) && !isCounterOptedOut(),
+    enabled: !isCounterOptedOut(),
     optedOut: isCounterOptedOut()
   };
 }
@@ -145,6 +149,10 @@ export async function loadCounterConfig() {
         .replace(/[^a-z0-9._-]/g, "");
       const api = String(config?.counterApi || "").trim().replace(/\/+$/, "");
       counterApi = /^https:\/\/[^\s]+$/i.test(api) ? api : "";
+      /* Alleen een expliciet ingestelde eigen teller gebruikt het netwerk.
+         Zonder die instelling telt de app lokaal: geen 500’en van een derde,
+         geen consolefouten en de cijfers blijven op dit toestel beschikbaar. */
+      remoteEnabled = Boolean(counterApi);
       // Een paar bekende cijfers uit site-config.json. Die gebruiken we alleen
       // als de teller even niet antwoordt en dit toestel nog nooit een cijfer
       // zag. Zo staat er nooit een leeg streepje in het beheerscherm.
@@ -159,6 +167,7 @@ export async function loadCounterConfig() {
     } catch {
       namespace = "";
       counterApi = "";
+      remoteEnabled = false;
       baseline = {};
     }
     configLoaded = true;
@@ -167,38 +176,38 @@ export async function loadCounterConfig() {
   return loadPromise;
 }
 
-/* Een trage of drukke teller krijgt een paar extra kansen. Zo zie je niet
-   meteen een streepje als Abacus heel even niet antwoordt. */
-async function request(path, tries = 3) {
-  let lastError = null;
-  for (let attempt = 0; attempt < tries; attempt += 1) {
-    try {
-      // Abacus antwoordt soms met een oude, gecachte fout (bijv. een 500)
-      // terwijl de sleutel gewoon bestaat. Een unieke parameter per poging
-      // dwingt een verse lezing af; dat mag geen tellingen beïnvloeden.
-      const separator = path.includes("?") ? "&" : "?";
-      const response = await fetchWithTimeout(
-        `${API}${path}${separator}t=${Date.now()}-${attempt}`,
-        {
-          cache: "no-store",
-          headers: { Accept: "application/json" }
-        }
-      );
-      if (response.status === 404) return { status: 404, ok: false, data: null };
-      if (response.ok) {
-        return { status: response.status, ok: true, data: await response.json() };
-      }
-      lastError = new Error(`teller gaf ${response.status}`);
-    } catch (error) {
-      lastError = error;
-    }
-    if (attempt < tries - 1) await sleep(RETRY_DELAYS[attempt] || 1200);
+/* Lokale teller: geen netwerk, geen foutmeldingen in de console en geen
+   afhankelijkheid van een externe dienst. De baseline uit site-config.json
+   telt mee, zodat bekende cijfers niet verdwijnen. */
+function readLocalCounts() {
+  try {
+    const parsed = JSON.parse(read(LOCAL_COUNTS_KEY) || "{}");
+    return parsed && typeof parsed === "object" ? parsed : {};
+  } catch {
+    return {};
   }
-  throw lastError || new Error("teller niet bereikbaar");
 }
 
-/* Lezen uit de eigen Cloudflare-teller. Lukt dat niet, dan proberen we de
-   eenvoudige Abacus-teller. */
+function baselineFor(key) {
+  const field = BASELINE_FIELD[key] || "";
+  const value = Number(baseline[field]);
+  return Number.isFinite(value) && value >= 0 ? value : 0;
+}
+
+function localCount(key) {
+  const stored = Number(readLocalCounts()[key]);
+  return baselineFor(key) + (Number.isFinite(stored) && stored >= 0 ? stored : 0);
+}
+
+function localHit(key) {
+  const counts = readLocalCounts();
+  const stored = Number(counts[key]);
+  counts[key] = (Number.isFinite(stored) && stored >= 0 ? stored : 0) + 1;
+  write(LOCAL_COUNTS_KEY, JSON.stringify(counts));
+  return localCount(key);
+}
+
+/* Lezen uit een eventueel eigen, ingestelde teller. */
 async function readFromWorker(key) {
   if (!counterApi) return null;
   try {
@@ -237,23 +246,11 @@ async function hitWorker(key) {
    niet bestaat, telt als 0. */
 export async function getCount(key) {
   if (!configLoaded) await loadCounterConfig();
-  if (!namespace && !counterApi) return null;
-
-  const fromWorker = await readFromWorker(key);
-  if (fromWorker !== null) return fromWorker;
-  if (!namespace) return null;
-
-  try {
-    const result = await request(
-      `/get/${encodeURIComponent(namespace)}/${encodeURIComponent(key)}`,
-      2
-    );
-    if (result.status === 404) return 0;
-    const value = Number(result.data?.value);
-    return Number.isFinite(value) ? value : null;
-  } catch {
-    return null;
+  if (remoteEnabled) {
+    const fromWorker = await readFromWorker(key);
+    if (fromWorker !== null) return fromWorker;
   }
+  return localCount(key);
 }
 
 /* Ophogen gebeurt nooit als de bezoeker zich heeft afgemeld, op een
@@ -262,20 +259,11 @@ export async function hitCount(key) {
   if (!configLoaded) await loadCounterConfig();
   if (!countsHere()) return null;
 
-  const fromWorker = await hitWorker(key);
-  if (fromWorker !== null) return fromWorker;
-  if (!namespace) return null;
-
-  try {
-    const result = await request(
-      `/hit/${encodeURIComponent(namespace)}/${encodeURIComponent(key)}`,
-      2
-    );
-    const value = Number(result.data?.value);
-    return Number.isFinite(value) ? value : null;
-  } catch {
-    return null;
+  if (remoteEnabled) {
+    const fromWorker = await hitWorker(key);
+    if (fromWorker !== null) return fromWorker;
   }
+  return localHit(key);
 }
 
 /* De laatst bekende cijfers bewaren we lokaal. Als de teller heel even niet
