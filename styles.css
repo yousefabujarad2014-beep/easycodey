@@ -11327,3 +11327,10 @@ select.pv-input option {
 .friend-code-row .friend-code { flex: 1 1 220px; }
 .friend-me details.friend-code-fallback { margin-top: 4px; }
 .friend-add.friend-code-fallback { padding: 14px 16px; }
+
+/* v37 clarity */
+.hero-quick-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.hero-quick-link{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(255,255,255,.72);border:1px solid var(--line);color:var(--ink);font-weight:700;font-size:.92rem;box-shadow:0 4px 14px rgba(18,17,15,.04)}
+.hero-quick-link:hover{transform:translateY(-1px);border-color:#d7d1c8;text-decoration:none}
+[data-theme="dark"] .hero-quick-link{background:rgba(35,33,30,.9)}
+@media (max-width:640px){.hero-quick-link{padding:9px 12px;font-size:.86rem}}

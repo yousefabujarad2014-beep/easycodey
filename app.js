@@ -96,7 +96,7 @@ function showCodeFallback(root) {
 }
 
 const LIVE_URL = "https://yousefabujarad2014-beep.github.io/easycodey/";
-const APP_VERSION = "v37";
+const APP_VERSION = "v38";
 const VOICE_KEY = "easycodey.ai.voice.v1";
 const OWNER_CODE_HASH = "j0qwup";
 const OWNER_SESSION_KEY = "easycodey.owner.unlocked.v1";
@@ -624,6 +624,12 @@ function syncLanguageUI() {
   const current = getLocale();
   const select = document.querySelector("#cfg-locale");
   if (select) select.value = current;
+  document.querySelectorAll("[data-i18n]").forEach((el) => {
+    const key = el.dataset.i18n;
+    if (key) el.textContent = t(key);
+  });
+  const title = document.querySelector('[data-i18n-title]');
+  if (title) title.title = t(title.dataset.i18nTitle);
   syncVoiceUI();
 }
 
@@ -2149,14 +2155,20 @@ function renderHome(params) {
         ${renderXpChip()}
         <div class="hero-actions">
           <button class="btn brand hero-main-action" type="button" data-action="scroll-projects">
-            ${t("Kies een project")} ↓
+            ${t("Kies een project")} ?
           </button>
           <label class="search-box">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
               <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path>
             </svg>
-            <input id="home-search" name="zoek" type="search" placeholder="Zoek op titel, vaardigheid of onderwerp…" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="Zoek een project" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other" />
+            <input id="home-search" name="zoek" type="search" placeholder="${t("Zoek op titel, vaardigheid of onderwerp?")}" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="${t("Zoek een project")}" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other" />
           </label>
+        </div>
+        <div class="hero-quick-links" aria-label="${t("Snel starten")}">
+          <a class="hero-quick-link" href="#/leerpad"><span aria-hidden="true">??</span><span>${t("Leerpad")}</span></a>
+          <a class="hero-quick-link" href="#/bugjacht"><span aria-hidden="true">??</span><span>${t("Bug-jacht")}</span></a>
+          <a class="hero-quick-link" href="#/vrienden"><span aria-hidden="true">??</span><span>${t("Vrienden")}</span></a>
+          <a class="hero-quick-link" href="#/programmeren"><span aria-hidden="true">?</span><span>${t("Programmeren")}</span></a>
         </div>
         <p class="search-hint">Typ een titel, vaardigheid of onderwerp — kleine typfouten zijn geen probleem. Snel zoeken met <kbd>/</kbd> · kies met <kbd>↓</kbd> <kbd>↑</kbd> en open met <kbd>Enter</kbd>.</p>
         <p class="search-note" id="search-note" role="status" aria-live="polite" hidden></p>

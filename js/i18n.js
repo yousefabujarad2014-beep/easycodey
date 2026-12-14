@@ -1549,6 +1549,7 @@ const PAIRS = {
   "♥ Doneer aan EasyCodey": ["♥ Donate to EasyCodey", "♥ Faire un don à EasyCodey"],
   "⚙ Instellingen": ["⚙ Settings", "⚙ Paramètres"],
   "💡 Mijn ideeën": ["💡 My ideas", "💡 Mes idées"],
+  "Bug-jacht": ["Bug hunt", "Chasse aux bugs"],
   "🐞 Bug-jacht": ["🐞 Bug hunt", "🐞 Chasse aux bugs"],
   "✦ EasyCodey Pro": ["✦ EasyCodey Pro", "✦ EasyCodey Pro"],
   "✦ Pro": ["✦ Pro", "✦ Pro"],
