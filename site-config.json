@@ -19,5 +19,6 @@
   "proMonthCheckoutUrl": "",
   "proCheckoutUrl": "",
   "proLifetimeCheckoutUrl": "",
-  "proContactEmail": "yousefabujarad2014@gmail.com"
+  "proContactEmail": "yousefabujarad2014@gmail.com",
+  "proConfirmEndpoint": "https://formsubmit.co/ajax/yousefabujarad2014@gmail.com"
 }

@@ -1,5 +1,5 @@
 import { IDEAS } from "../data/index.js";
-import { FREE_PROJECT_COUNT, validateProCode, activateProCode, proStatus, isIdeaUnlocked, aiQuota, recordAIQuestion, PRO_PLANS, formatPrice, generateProCodes } from "../js/pro.js";
+import { FREE_PROJECT_COUNT, validateProCode, activateProCode, proCodeUsage, proStatus, isIdeaUnlocked, aiQuota, recordAIQuestion, PRO_PLANS, formatPrice, generateProCodes } from "../js/pro.js";
 import { checkPythonCode } from "../js/code-check.js";
 import { buildQuiz, quizResult } from "../js/quiz.js";
 import { BUG_HUNT, outputMatches } from "../js/bug-hunt.js";
@@ -65,6 +65,10 @@ if (!isIdeaUnlocked(IDEAS[FREE_PROJECT_COUNT])) fail("Project 51 moet nu open zi
 /* Maand activeren: 30 dagen geldig. */
 const monthActivated = activateProCode(monthCodes[0]);
 if (!monthActivated.ok || monthActivated.plan !== "maand") fail("Maandcode niet geactiveerd");
+const usedYear = proCodeUsage(yearCode);
+if (!usedYear.ok || !usedYear.used || usedYear.uses !== 1) fail("Gebruikte code moet zichtbaar zijn als gebruikt");
+if (proCodeUsage(generated[0]).used) fail("Ongebruikte code mag niet als gebruikt tellen");
+if (usedYear.remaining !== 2) fail("Een gebruikte code moet nog 2 plekken vrij hebben");
 const monthStatus = proStatus();
 const thirtyDays = 30 * 24 * 60 * 60 * 1000;
 if (monthStatus.plan !== "maand") fail("Maand-Pro niet actief");

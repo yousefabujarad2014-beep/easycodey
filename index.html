@@ -348,6 +348,9 @@
           Hieronder zie je precies wat er op dit toestel staat.
         </p>
         <div class="privacy-summary" id="privacy-summary">Overzicht laden…</div>
+        <p class="static-note">
+          Bij een Pro-aankoop sturen we je code, plan, datum en e-mailadres automatisch naar de eigenaar om de betaling te controleren en je code te sturen. Je voortgang wordt niet meegestuurd.
+        </p>
         <div class="profile-actions">
           <button class="btn ghost tiny" type="button" data-action="profile-backup">⤓ Back-up downloaden</button>
           <button class="btn ghost tiny owner-danger" type="button" data-action="wipe-data">🧹 Al mijn gegevens wissen</button>
@@ -447,15 +450,24 @@
       </div>
       <div class="donate-iban" id="donate-iban" hidden>
         <p class="donate-iban-label" id="donate-iban-label">Rechtstreeks overschrijven</p>
+        <div class="donate-amounts" id="donate-amounts" role="group" aria-label="Kies een bedrag">
+          <button type="button" class="donate-amount" data-action="donate-amount" data-amount="3">€ 3</button>
+          <button type="button" class="donate-amount is-active" data-action="donate-amount" data-amount="5">€ 5</button>
+          <button type="button" class="donate-amount" data-action="donate-amount" data-amount="10">€ 10</button>
+          <button type="button" class="donate-amount" data-action="donate-amount" data-amount="25">€ 25</button>
+        </div>
+        <div class="donate-qr" id="donate-qr" aria-live="polite"></div>
+        <p class="donate-qr-hint" id="donate-qr-hint">Scan de QR met je bankapp. Bedrag en mededeling staan al klaar.</p>
         <div class="donate-iban-row">
           <code class="donate-iban-value" id="donate-iban-value">BE69 0638 3621 2278</code>
           <button class="btn ghost tiny" type="button" data-action="copy-iban">Kopieer IBAN</button>
+          <button class="btn ghost tiny" type="button" data-action="copy-donation">Kopieer gegevens</button>
         </div>
         <p class="donate-bank" id="donate-bank"></p>
         <ol class="donate-steps">
-          <li>Open je bankapp en kies <strong>Overschrijven</strong>.</li>
-          <li>Plak het IBAN en vul zelf een bedrag in.</li>
-          <li>Vermeld eventueel <strong>EasyCodey donatie</strong> als mededeling.</li>
+          <li>Scan de QR met je bankapp of kopieer de gegevens.</li>
+          <li>Controleer het bedrag en de mededeling <strong>EasyCodey donatie</strong>.</li>
+          <li>Bevestig in je bankapp. Klaar — je hoeft niets terug te sturen.</li>
         </ol>
         <a class="btn ghost tiny" href="doneren/">Meer over steunen</a>
       </div>

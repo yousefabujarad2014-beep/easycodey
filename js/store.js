@@ -10,6 +10,19 @@ const STORAGE_KEY = "easycodey.v1";
 const LEGACY_STORAGE_KEY = "easycode.v1";
 const PROFILES_KEY = "easycodey.profiles.v1";
 const ACTIVE_PROFILE_KEY = "easycodey.activeProfile.v1";
+const USED_PRO_CODES_KEY = "easycodey.usedProCodes.v1";
+const USED_PRO_CODES_LIMIT = 200;
+
+/* Node-tests hebben geen localStorage. In de browser bestaat hij wel; deze
+   kleine terugval houdt de tests en de opslaglogica hetzelfde. */
+if (!globalThis.localStorage) {
+  const memory = new Map();
+  globalThis.localStorage = {
+    getItem: (key) => (memory.has(key) ? memory.get(key) : null),
+    setItem: (key, value) => memory.set(key, String(value)),
+    removeItem: (key) => memory.delete(key)
+  };
+}
 
 /* Het eigenaarsaccount. Alleen deze naam met dit wachtwoord krijgt beheer.
    Er staat bewust geen leesbaar wachtwoord in de code: alleen de hash. */
@@ -888,6 +901,62 @@ export function savePro(patch) {
 export function clearPro() {
   state.pro = clone(DEFAULT_STATE.pro);
   persist();
+}
+
+/* Gebruikte Pro-codes worden op het toestel bewaard, niet in het profiel.
+   Zo blijft zichtbaar dat een code al gebruikt is, ook als iemand van profiel
+   wisselt of zijn eigen voortgang wist. Eén code is geldig voor maximaal drie
+   profielen op dit toestel (zoals bij "voor 3 personen"). */
+function cleanProCode(code) {
+  const raw = String(code || "")
+    .toUpperCase()
+    .replace(/[^A-Z0-9]/g, "");
+  if (raw.length !== 15) return "";
+  return `${raw.slice(0, 3)}-${raw.slice(3, 7)}-${raw.slice(7, 11)}-${raw.slice(11)}`;
+}
+
+export function getUsedProCodes() {
+  try {
+    const list = JSON.parse(localStorage.getItem(USED_PRO_CODES_KEY) || "[]");
+    if (!Array.isArray(list)) return [];
+    return list.filter((entry) => entry && cleanProCode(entry.code));
+  } catch {
+    return [];
+  }
+}
+
+function saveUsedProCodes(list) {
+  try {
+    localStorage.setItem(USED_PRO_CODES_KEY, JSON.stringify(list.slice(-USED_PRO_CODES_LIMIT)));
+  } catch {
+    // Zonder opslag blijft Pro gewoon werken; alleen het gebruiksspoor ontbreekt.
+  }
+}
+
+export function getProCodeUsage(code) {
+  const clean = cleanProCode(code);
+  if (!clean) return null;
+  return getUsedProCodes().find((entry) => entry.code === clean) || null;
+}
+
+export function markProCodeUsed(code, plan) {
+  const clean = cleanProCode(code);
+  if (!clean) return null;
+  const active = getActiveProfile();
+  const profileId = active?.id || "gast";
+  const profileName = active?.name || "Deze speler";
+  const list = getUsedProCodes();
+  let entry = list.find((item) => item.code === clean);
+  if (!entry) {
+    entry = { code: clean, plan: plan || "", firstUsedAt: Date.now(), profiles: [] };
+    list.push(entry);
+  }
+  if (!Array.isArray(entry.profiles)) entry.profiles = [];
+  if (!entry.profiles.some((profile) => profile.id === profileId)) {
+    entry.profiles.push({ id: profileId, name: profileName, at: Date.now() });
+  }
+  saveUsedProCodes(list);
+  return entry;
 }
 
 export function getQuizState() {

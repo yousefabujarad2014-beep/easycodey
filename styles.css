@@ -1908,6 +1908,57 @@ button { cursor: pointer; }
 
 .donate-bank { margin: 0; font-size: 0.8rem; color: var(--muted); }
 
+.donate-amounts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.donate-amount {
+  min-width: 62px;
+  padding: 8px 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--bg);
+  font-family: var(--mono);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--ink);
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.donate-amount:hover {
+  border-color: var(--brand);
+  color: var(--brand);
+}
+
+.donate-amount.is-active {
+  border-color: var(--brand);
+  background: var(--brand);
+  color: #fff;
+}
+
+.donate-qr {
+  display: grid;
+  place-items: center;
+  align-self: center;
+  width: min(220px, 100%);
+  margin: 4px 0 0;
+  padding: 10px;
+  border-radius: 14px;
+  background: #fff;
+  border: 1px solid var(--line);
+}
+
+.donate-qr svg { display: block; width: 100%; height: auto; }
+
+.donate-qr-hint {
+  margin: 0;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
 .donate-steps {
   margin: 2px 0 0;
   padding-left: 20px;
@@ -10200,6 +10251,18 @@ select.pv-input option {
 .pro-pay-details dt { color: var(--muted); }
 .pro-pay-details dd { margin: 0; font-family: var(--mono); font-size: 0.78rem; text-align: right; overflow-wrap: anywhere; }
 .pro-pay-note { margin: 0; font-size: 0.84rem; color: var(--muted); }
+.pro-pay-email { max-width: 420px; }
+.pro-request-status {
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--panel-2);
+  font-size: 0.9rem;
+}
+.pro-request-status.is-sending { color: var(--muted); }
+.pro-request-status.is-ok { border-color: color-mix(in srgb, var(--green) 40%, var(--line)); color: var(--green); font-weight: 600; }
+.pro-request-status.is-error { border-color: color-mix(in srgb, var(--red, #c0392b) 40%, var(--line)); }
+.pro-request-fallback { margin: 0; }
 
 .pro-code-panel { margin-top: 0; }
 .pro-code-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
@@ -10218,6 +10281,18 @@ select.pv-input option {
 }
 .pro-code-input:focus { outline: none; border-color: var(--brand); box-shadow: 0 0 0 3px var(--brand-soft); }
 .pro-code-help { margin-top: 12px !important; font-size: 0.82rem; color: var(--muted); }
+.pro-code-status {
+  margin: 10px 0 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--panel-2);
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+.pro-code-status.is-ok { border-color: color-mix(in srgb, var(--green) 45%, var(--line)); color: var(--green); font-weight: 600; }
+.pro-code-status.is-warn { border-color: color-mix(in srgb, var(--gold) 55%, var(--line)); color: var(--ink); }
+.pro-code-status.is-error { border-color: color-mix(in srgb, var(--red, #c0392b) 45%, var(--line)); color: var(--red, #c0392b); }
 
 .pro-faq details { border-top: 1px solid var(--line); padding: 12px 0; }
 .pro-faq details:first-of-type { border-top: 0; }
@@ -11034,9 +11109,12 @@ select.pv-input option {
 }
 .pro-status-code { margin: 4px 0 0; font-size: 0.85rem; color: var(--ink-soft); }
 .pro-status-code code { font-family: var(--mono); font-size: 0.82rem; }
+.pro-status-usage { margin: 4px 0 0; font-size: 0.8rem; color: var(--muted); }
 
 /* Bevestiging na de betaling */
 .pro-reveal-note { margin: 14px 0 8px; font-size: 0.88rem; color: var(--ink-soft); }
+.pro-reveal-note.is-ok { color: var(--green); font-weight: 600; }
+.pro-reveal-fallback { margin: 0 0 8px; }
 .pro-reveal-send { margin-bottom: 2px; }
 
 /* ------------------------------ instellingen-hub ------------------------------ */

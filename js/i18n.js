@@ -1023,6 +1023,14 @@ const PAIRS = {
     "Use the same access code on up to 3 devices.",
     "Utilise le même code d'accès sur 3 appareils maximum."
   ],
+  "Gebruik dezelfde toegangscode op maximaal 3 profielen. De app toont of je code al gebruikt is.": [
+    "Use the same access code on up to 3 profiles. The app shows whether your code has already been used.",
+    "Utilise le même code d'accès sur 3 profils maximum. L'app indique si ton code a déjà été utilisé."
+  ],
+  "Met maximaal 3 personen. De app telt hoeveel profielen je code al gebruiken en toont meteen of je code al gebruikt is.": [
+    "Up to 3 people. The app counts how many profiles already use your code and shows right away whether it has been used.",
+    "Jusqu'à 3 personnes. L'app compte combien de profils utilisent déjà ton code et indique tout de suite s'il a été utilisé."
+  ],
   "Een persoonlijk certificaat dat je kunt printen of delen.": [
     "A personal certificate you can print or share.",
     "Un certificat personnel que tu peux imprimer ou partager."
@@ -1080,6 +1088,110 @@ const PAIRS = {
   "Stuur nu de bevestiging naar EasyCodey met deze knop. Dan weten we dat je betaling gelukt is.": [
     "Now send the confirmation to EasyCodey with this button. That way we know your payment succeeded.",
     "Envoie maintenant la confirmation à EasyCodey avec ce bouton. Ainsi nous savons que ton paiement a réussi."
+  ],
+  "Wij ontvangen je bevestiging automatisch. Je hoeft niets te doen.": [
+    "We receive your confirmation automatically. You don't need to do anything.",
+    "Nous recevons ta confirmation automatiquement. Tu n'as rien à faire."
+  ],
+  "We sturen je bevestiging automatisch. Je hoeft niets te doen.": [
+    "We send your confirmation automatically. You don't need to do anything.",
+    "Nous envoyons ta confirmation automatiquement. Tu n'as rien à faire."
+  ],
+  "Bevestiging wordt automatisch verstuurd…": [
+    "Confirmation is being sent automatically…",
+    "La confirmation est envoyée automatiquement…"
+  ],
+  "Bevestiging automatisch verstuurd. Je hoeft niets te doen.": [
+    "Confirmation sent automatically. You don't need to do anything.",
+    "Confirmation envoyée automatiquement. Tu n'as rien à faire."
+  ],
+  "Automatisch versturen lukte niet. Je code is wel actief.": [
+    "Automatic sending failed. Your code is still active.",
+    "L'envoi automatique a échoué. Ton code reste actif."
+  ],
+  "Mail ons als de bevestiging niet aankomt": [
+    "Email us if the confirmation doesn't arrive",
+    "Écris-nous si la confirmation n'arrive pas"
+  ],
+  "Betaling gelukt. Je code staat klaar en we sturen de bevestiging automatisch.": [
+    "Payment successful. Your code is ready and we send the confirmation automatically.",
+    "Paiement réussi. Ton code est prêt et nous envoyons la confirmation automatiquement."
+  ],
+  "Bij een Pro-aankoop sturen we je code, plan, datum en e-mailadres automatisch naar de eigenaar om de betaling te controleren en je code te sturen. Je voortgang wordt niet meegestuurd.": [
+    "For a Pro purchase we automatically send your code, plan, date and email address to the owner to check the payment and send your code. Your progress is not included.",
+    "Lors d'un achat Pro, nous envoyons automatiquement ton code, le plan, la date et ton adresse e-mail au propriétaire pour vérifier le paiement et t'envoyer ton code. Ta progression n'est pas transmise."
+  ],
+  "Betaal hieronder met de QR. Je code komt per e-mail na controle.": [
+    "Pay below with the QR code. Your code arrives by email after verification.",
+    "Paie ci-dessous avec le QR. Ton code arrive par e-mail après vérification."
+  ],
+  "Kies dit plan en betaal met de QR. Je code komt per e-mail na controle.": [
+    "Choose this plan and pay with the QR code. Your code arrives by email after verification.",
+    "Choisis ce plan et paie avec le QR. Ton code arrive par e-mail après vérification."
+  ],
+  "Scan de QR, betaal en vraag daarna je code aan. Je code komt per e-mail zodra we de betaling zien.": [
+    "Scan the QR code, pay and then request your code. Your code arrives by email as soon as we see the payment.",
+    "Scanne le QR, paie puis demande ton code. Ton code arrive par e-mail dès que nous voyons le paiement."
+  ],
+  "Kom terug, vul je e-mailadres in en klik op Ik heb betaald.": [
+    "Come back, enter your email address and click I have paid.",
+    "Reviens, saisis ton adresse e-mail et clique sur J'ai payé."
+  ],
+  "Wij controleren je betaling en sturen je code per e-mail.": [
+    "We check your payment and send your code by email.",
+    "Nous vérifions ton paiement et t'envoyons ton code par e-mail."
+  ],
+  "Heb je je code al? Vul hem bovenaan in bij Ik heb een code.": [
+    "Already have your code? Enter it at the top under I have a code.",
+    "Tu as déjà ton code ? Saisis-le en haut sous J'ai un code."
+  ],
+  "Je e-mailadres (voor je code)": [
+    "Your email address (for your code)",
+    "Ton adresse e-mail (pour ton code)"
+  ],
+  "Ik heb betaald — vraag mijn code": [
+    "I have paid — request my code",
+    "J'ai payé — demander mon code"
+  ],
+  "Je code komt per e-mail zodra we je betaling zien. Er wordt niets automatisch verlengd.": [
+    "Your code arrives by email as soon as we see your payment. Nothing renews automatically.",
+    "Ton code arrive par e-mail dès que nous voyons ton paiement. Rien ne se renouvelle automatiquement."
+  ],
+  "Vul je e-mailadres in, dan sturen we je code.": [
+    "Enter your email address and we will send you the code.",
+    "Saisis ton adresse e-mail et nous t'enverrons le code."
+  ],
+  "Je aanvraag wordt verstuurd…": [
+    "Sending your request…",
+    "Envoi de ta demande…"
+  ],
+  "Bedankt! We controleren je betaling en sturen je code naar": [
+    "Thank you! We check your payment and send your code to",
+    "Merci ! Nous vérifions ton paiement et envoyons ton code à"
+  ],
+  "Aanvraag verstuurd. Je code komt per e-mail.": [
+    "Request sent. Your code arrives by email.",
+    "Demande envoyée. Ton code arrive par e-mail."
+  ],
+  "Versturen lukte niet. Probeer het opnieuw of mail ons.": [
+    "Sending failed. Try again or email us.",
+    "L'envoi a échoué. Réessaie ou écris-nous."
+  ],
+  "Mail ons met mijn betaling": [
+    "Email us with my payment",
+    "Écris-nous avec mon paiement"
+  ],
+  "Deze code is nog niet gebruikt. Je kunt hem nu activeren.": [
+    "This code has not been used yet. You can activate it now.",
+    "Ce code n'a pas encore été utilisé. Tu peux l'activer maintenant."
+  ],
+  "Deze code is al op 3 profielen gebruikt. Vraag een nieuwe code.": [
+    "This code is already used on 3 profiles. Request a new code.",
+    "Ce code est déjà utilisé sur 3 profils. Demande un nouveau code."
+  ],
+  "Heb je net betaald? Vraag je code aan bij Betalen. Je code komt per e-mail en werkt op maximaal 3 profielen.": [
+    "Just paid? Request your code under Pay. Your code arrives by email and works on up to 3 profiles.",
+    "Tu viens de payer ? Demande ton code sous Payer. Ton code arrive par e-mail et fonctionne sur 3 profils maximum."
   ],
   "Stuur betaalbevestiging": ["Send payment confirmation", "Envoyer la confirmation de paiement"],
   "De QR kon niet geladen worden. Herlaad de pagina of mail ons.": [
@@ -1500,7 +1612,9 @@ const PATTERNS = [
   { re: /^(\d+) projecten geïndexeerd$/, en: "$1 projects indexed", fr: "$1 projets indexés" },
   { re: /^Er staat een (.+) zonder bijpassend openingshaakje\. Controleer je haakjes\.$/, en: "There is a $1 without a matching opening bracket. Check your brackets.", fr: "Il y a un $1 sans parenthèse d'ouverture correspondante. Vérifiez vos parenthèses." },
   { re: /^Dit haakje \((.+)\) wordt niet meer gesloten\. Tel je haakjes per regel\.$/, en: "This bracket ($1) is never closed. Count your brackets per line.", fr: "Cette parenthèse ($1) n'est jamais fermée. Comptez vos parenthèses par ligne." },
-  { re: /^Na (.+) hoort een dubbele punt aan het einde van de regel\.$/, en: "After $1 there should be a colon at the end of the line.", fr: "Après $1, il faut un deux-points à la fin de la ligne." }
+  { re: /^Na (.+) hoort een dubbele punt aan het einde van de regel\.$/, en: "After $1 there should be a colon at the end of the line.", fr: "Après $1, il faut un deux-points à la fin de la ligne." },
+  { re: /^Deze code is al gebruikt op (\d+) van (\d+) profielen op dit toestel\.$/, en: "This code is already used on $1 of $2 profiles on this device.", fr: "Ce code est déjà utilisé sur $1 profils sur $2 sur cet appareil." },
+  { re: /^Nog (\d+) plek\(ken\) vrij op dit toestel\.$/, en: "$1 more profile(s) allowed on this device.", fr: "Encore $1 profil(s) autorisé(s) sur cet appareil." }
 ];
 
 let locale = detectLocale();

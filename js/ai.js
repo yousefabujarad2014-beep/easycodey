@@ -194,7 +194,8 @@ function normalizeConfig(data) {
     proMonthCheckoutUrl: String(data.proMonthCheckoutUrl || ""),
     proCheckoutUrl: String(data.proCheckoutUrl || ""),
     proLifetimeCheckoutUrl: String(data.proLifetimeCheckoutUrl || ""),
-    proContactEmail: String(data.proContactEmail || "yousefabujarad2014@gmail.com")
+    proContactEmail: String(data.proContactEmail || "yousefabujarad2014@gmail.com"),
+    proConfirmEndpoint: String(data.proConfirmEndpoint || "")
   };
 }
 
@@ -214,7 +215,8 @@ const EMPTY_CONFIG = {
   proMonthCheckoutUrl: "",
   proCheckoutUrl: "",
   proLifetimeCheckoutUrl: "",
-  proContactEmail: "yousefabujarad2014@gmail.com"
+  proContactEmail: "yousefabujarad2014@gmail.com",
+  proConfirmEndpoint: ""
 };
 
 async function fetchJsonConfig(url) {

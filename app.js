@@ -96,7 +96,7 @@ function showCodeFallback(root) {
 }
 
 const LIVE_URL = "https://yousefabujarad2014-beep.github.io/easycodey/";
-const APP_VERSION = "v30";
+const APP_VERSION = "v31";
 const VOICE_KEY = "easycodey.ai.voice.v1";
 const OWNER_CODE_HASH = "j0qwup";
 const OWNER_SESSION_KEY = "easycodey.owner.unlocked.v1";
@@ -152,7 +152,8 @@ let serverConfig = {
   proMonthCheckoutUrl: "",
   proCheckoutUrl: "",
   proLifetimeCheckoutUrl: "",
-  proContactEmail: "yousefabujarad2014@gmail.com"
+  proContactEmail: "yousefabujarad2014@gmail.com",
+  proConfirmEndpoint: ""
 };
 let aiMessages = [];
 let aiStreaming = false;
@@ -167,6 +168,7 @@ let homeBound = false;
 let searchTyped = false;
 let searchFeedback = { scores: new Map(), fuzzy: [], suggestions: [] };
 let toastTimer = null;
+let donateAmount = 5;
 let roadCategory = "Alle";
 let lastPythonError = null;
 let pendingRunContext = null;
@@ -178,7 +180,6 @@ let duelSession = null;
 let duelTimerId = null;
 /* Code die na een betaling meteen op het scherm verschijnt. Wordt tijdens het
    renderen van de Pro-pagina gebruikt en daarna weer leeggemaakt. */
-let proRevealCode = "";
 let pythonOfflineReady = false;
 let lastFocusedElement = null;
 let networkTimer = null;
@@ -3941,21 +3942,45 @@ function epcPaymentPayload(plan) {
   ].join("\n");
 }
 
-/* Bevestigingsmail die de gebruiker na de betaling kan sturen. De code staat
-   erin, zodat de eigenaar de betaling kan controleren. */
-function paymentConfirmHref(code) {
+/* Na een betaling vraagt de koper een code aan. EasyCodey stuurt die aanvraag
+   automatisch naar de eigenaar; de koper hoeft dus geen mailtje meer te sturen.
+   De code wordt pas na controle verstuurd, zodat niemand gratis Pro krijgt. */
+async function sendPaymentConfirmation({ reference, email, plan }) {
+  const endpoint = String(serverConfig.proConfirmEndpoint || "").trim();
+  if (!/^https:\/\//i.test(endpoint)) return { ok: false, skipped: true };
+  const payload = {
+    _subject: `EasyCodey Pro betaling — ${t(plan.name)}`,
+    _template: "table",
+    _captcha: "false",
+    reference,
+    email,
+    plan: t(plan.name),
+    price: `EUR ${pro.formatPrice(plan.price)}`,
+    date: new Date().toLocaleString(localeTag()),
+    site: "EasyCodey",
+    message: `Nieuwe Pro-aanvraag. Codeaanvraag ${reference} voor ${t(plan.name)}.`
+  };
+  try {
+    const response = await fetch(endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify(payload)
+    });
+    return { ok: response.ok, status: response.status };
+  } catch {
+    return { ok: false };
+  }
+}
+
+function mailProHref(plan, email, reference) {
   const contact = serverConfig.proContactEmail || "yousefabujarad2014@gmail.com";
-  const info = pro.validateProCode(code);
-  const plan =
-    pro.PRO_PLANS.find((item) => item.id === (info.ok ? info.plan : "jaar")) || pro.PRO_PLANS[0];
-  const date = new Date().toLocaleDateString(localeTag(), {
-    day: "numeric",
-    month: "long",
-    year: "numeric"
-  });
-  const subject = encodeURIComponent(`Betaling gelukt — EasyCodey Pro ${t(plan.name)}`);
+  const subject = encodeURIComponent(`EasyCodey Pro — codeaanvraag ${reference}`);
   const body = encodeURIComponent(
-    `Hallo,\n\nIk heb zojuist EasyCodey Pro (${t(plan.name)}, € ${pro.formatPrice(plan.price)}) betaald via de QR-code.\n\nMijn code: ${code}\nDatum: ${date}\n\nKunnen jullie mijn betaling controleren? Bedankt!`
+    `Hallo,\n\nIk heb betaald voor EasyCodey Pro (${t(plan.name)}, € ${pro.formatPrice(
+      plan.price
+    )}).\n\nMijn e-mailadres: ${email}\nReferentie: ${reference}\nDatum: ${new Date().toLocaleString(
+      localeTag()
+    )}\n\nKunnen jullie mijn code sturen? Bedankt!`
   );
   return `mailto:${contact}?subject=${subject}&body=${body}`;
 }
@@ -4011,9 +4036,8 @@ function renderPro(params = new URLSearchParams()) {
   const yearUrl = serverConfig.proCheckoutUrl || "";
   const lifeUrl = serverConfig.proLifetimeCheckoutUrl || "";
   const hasCheckout = Boolean(monthUrl || yearUrl || lifeUrl);
-  const reveal = proRevealCode;
-  proRevealCode = "";
   const donateSvg = donationQrSvg(5);
+  const activeUsage = status.code ? pro.proCodeUsage(status.code) : null;
   const expiry = status.expiresAt
     ? new Date(status.expiresAt).toLocaleDateString(localeTag(), {
         day: "numeric",
@@ -4041,10 +4065,10 @@ function renderPro(params = new URLSearchParams()) {
         ? `<a class="btn ${plan.id === "levenslang" ? "brand" : "ghost"}" href="${e(
             payableHref(`${t(plan.name)} — € ${pro.formatPrice(plan.price)}`, url)
           )}" target="_blank" rel="noopener">${e(label)}</a>`
-        : `<button class="btn ${plan.id === "levenslang" ? "brand" : "ghost"}" type="button" data-action="pro-paid" data-plan="${e(
+        : `<button class="btn ${plan.id === "levenslang" ? "brand" : "ghost"}" type="button" data-action="pro-choose-plan" data-plan="${e(
             plan.id
           )}">${e(label)}</button>
-           <span class="pro-price-fallback">${t("Betaal hieronder met de QR en toon daarna meteen je code.")}</span>`}
+           <span class="pro-price-fallback">${t("Kies dit plan en betaal met de QR. Je code komt per e-mail na controle.")}</span>`}
     </article>`;
   }).join("");
 
@@ -4066,7 +4090,14 @@ function renderPro(params = new URLSearchParams()) {
               : `${t("AI-coach vandaag:")} ${quota.used} / ${quota.limit}`
           }</p>
           ${!status.owner && status.code
-            ? `<p class="pro-status-code">${t("Jouw code:")} <code>${e(status.code)}</code></p>`
+            ? `<p class="pro-status-code">${t("Jouw code:")} <code>${e(status.code)}</code></p>
+               ${
+                 activeUsage?.used
+                   ? `<p class="pro-status-usage">${t(
+                       `Deze code is al gebruikt op ${activeUsage.uses} van ${activeUsage.maxUses} profielen op dit toestel.`
+                     )}</p>`
+                   : ""
+               }`
             : ""}
         </div>
         <a class="btn ghost" href="#/diploma">${t("Bekijk je Pro-certificaat")} →</a>
@@ -4102,12 +4133,12 @@ function renderPro(params = new URLSearchParams()) {
       <div class="pro-feature-grid">
         <div class="pro-feature"><span>📚</span><strong>${t("Alle 161 projecten")}</strong><p>${t("Ook de projecten na de eerste 50, met alle uitleg, code en stappen.")}</p></div>
         <div class="pro-feature"><span>✦</span><strong>${t("100 AI-vragen per dag")}</strong><p>${t("Stel meer vragen aan EasyCoach. De offline coach blijft altijd gratis.")}</p></div>
-        <div class="pro-feature"><span>👥</span><strong>${t("Voor 3 personen")}</strong><p>${t("Gebruik dezelfde toegangscode op maximaal 3 toestellen.")}</p></div>
+        <div class="pro-feature"><span>👥</span><strong>${t("Voor 3 personen")}</strong><p>${t("Gebruik dezelfde toegangscode op maximaal 3 profielen. De app toont of je code al gebruikt is.")}</p></div>
         <div class="pro-feature"><span>🎓</span><strong>${t("Pro-certificaat")}</strong><p>${t("Een persoonlijk certificaat dat je kunt printen of delen.")}</p></div>
         <div class="pro-feature"><span>⌨</span><strong>${t("Offline editor")}</strong><p>${t("De editor en Python in je browser blijven gratis, ook zonder Pro.")}</p></div>
       </div>
       <div class="pro-price-row">${priceCards}</div>
-      ${hasCheckout ? "" : `<p class="pro-payment-note">${t("Scan de QR, betaal en klik daarna op Ik heb betaald. Je code verschijnt meteen.")}</p>`}
+      ${hasCheckout ? "" : `<p class="pro-payment-note">${t("Scan de QR, betaal en vraag daarna je code aan. Je code komt per e-mail zodra we de betaling zien.")}</p>`}
       <p class="pro-friends-cta">
         👥 ${t("Pro is voor 3 personen.")} <a href="#/vrienden">${t("Nodig je vrienden uit")} →</a>
       </p>
@@ -4120,26 +4151,18 @@ function renderPro(params = new URLSearchParams()) {
       </div>
       <ol class="pro-pay-steps">
         <li>${t("Scan de QR en betaal het juiste bedrag in je bankapp.")}</li>
-        <li>${t("Kom terug naar deze pagina en klik op Ik heb betaald.")}</li>
-        <li>${t("Je code verschijnt meteen op je scherm en Pro is direct open.")}</li>
-        <li>${t("Stuur de bevestigingsmail die op je scherm verschijnt, zodat we je betaling kunnen controleren.")}</li>
+        <li>${t("Kom terug, vul je e-mailadres in en klik op Ik heb betaald.")}</li>
+        <li>${t("Wij controleren je betaling en sturen je code per e-mail.")}</li>
+        <li>${t("Heb je je code al? Vul hem bovenaan in bij Ik heb een code.")}</li>
       </ol>
-      <div class="pro-reveal" id="pro-reveal"${reveal ? "" : " hidden"}>
-        ${reveal
-          ? `<h3>${t("Betaling gelukt 🎉")}</h3>
-             <p>${t("Je code staat hieronder en Pro is meteen actief. Bewaar de code goed: je kunt hem later opnieuw invoeren.")}</p>
-             <div class="pro-reveal-row">
-               <code id="pro-reveal-code">${e(reveal)}</code>
-               <button class="btn ghost tiny" type="button" data-action="pro-copy-reveal" data-code="${e(
-                 reveal
-               )}">${t("Kopieer code")}</button>
-             </div>
-             <p class="pro-reveal-note">${t("Stuur nu de bevestiging naar EasyCodey met deze knop. Dan weten we dat je betaling gelukt is.")}</p>
-             <a class="btn brand pro-reveal-send" href="${e(
-               paymentConfirmHref(reveal)
-             )}">${t("Stuur betaalbevestiging")}</a>`
-          : ""}
-      </div>
+      <label class="field pro-pay-email">
+        <span>${t("Je e-mailadres (voor je code)")}</span>
+        <input id="pro-pay-email" type="email" maxlength="160" autocomplete="email" placeholder="jij@voorbeeld.be" value="${e(
+          store.getActiveProfile()?.email || ""
+        )}" />
+      </label>
+      <div class="pro-request-status" id="pro-request-status" role="status" hidden></div>
+      <p class="pro-request-fallback" id="pro-request-fallback" hidden></p>
       <p class="pro-pay-help">
         ${t("Liever eerst uitleg of een vraag? Mail ons op")}
         <a href="mailto:${e(serverConfig.proContactEmail || "yousefabujarad2014@gmail.com")}">${e(
@@ -4163,11 +4186,11 @@ function renderPro(params = new URLSearchParams()) {
             </dl>
             <button class="btn brand pro-pay-mail" type="button" data-action="pro-paid" data-plan="${e(
               plan.id
-            )}">${t("Ik heb betaald — toon mijn code")}</button>
+            )}">${t("Ik heb betaald — vraag mijn code")}</button>
           </article>`;
         }).join("")}
       </div>
-      <p class="pro-pay-note">${t("Je code verschijnt meteen na het klikken. Er wordt niets automatisch verlengd.")}</p>
+      <p class="pro-pay-note">${t("Je code komt per e-mail zodra we je betaling zien. Er wordt niets automatisch verlengd.")}</p>
     </section>
 
     <section class="pro-school" id="scholen">
@@ -4224,7 +4247,8 @@ function renderPro(params = new URLSearchParams()) {
         <input id="pro-code" class="field-input pro-code-input" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ECY-XXXX-XXXX-XXXX" aria-label="Toegangscode"${wantsCode ? " autofocus" : ""} />
         <button class="btn brand" type="button" data-action="activate-pro">${t("Activeer")}</button>
       </div>
-      <p class="pro-code-help">${t("Heb je net betaald? Klik bij Betalen op Ik heb betaald — toon mijn code. De code verschijnt meteen op je scherm.")}</p>
+      <p class="pro-code-status" id="pro-code-status" role="status" hidden></p>
+      <p class="pro-code-help">${t("Heb je net betaald? Vraag je code aan bij Betalen. Je code komt per e-mail en werkt op maximaal 3 profielen.")}</p>
     </section>
 
     <section class="panel pro-faq">
@@ -4232,7 +4256,7 @@ function renderPro(params = new URLSearchParams()) {
       <details><summary>${t("Verandert er iets aan mijn voortgang?")}</summary><p>${t("Nee. Je voortgang, eigen projecten en editor-code blijven precies waar ze zijn.")}</p></details>
       <details><summary>${t("Werkt Pro ook offline?")}</summary><p>${t("Ja. Na de eerste keer laden werkt de app offline. De AI-coach heeft internet nodig, de projecten niet.")}</p></details>
       <details><summary>${t("Is dit een abonnement dat automatisch verlengt?")}</summary><p>${t("Nee. Je kiest een jaar of levenslang. Er wordt niets automatisch afgeschreven.")}</p></details>
-      <details><summary>${t("Met hoeveel personen kan ik Pro gebruiken?")}</summary><p>${t("Met maximaal 3 personen. Je gebruikt dezelfde toegangscode op maximaal 3 toestellen.")}</p></details>
+      <details><summary>${t("Met hoeveel personen kan ik Pro gebruiken?")}</summary><p>${t("Met maximaal 3 personen. De app telt hoeveel profielen je code al gebruiken en toont meteen of je code al gebruikt is.")}</p></details>
       <details><summary>${t("Kan ik Pro delen met mijn klas?")}</summary><p>${t("Ja. Voor scholen is er een schoolpakket van € 299,99 voor 2 schooljaren en een onbeperkt aantal leerlingen. Mail ons voor een offerte op maat.")}</p></details>
     </section>
   </div>`;
@@ -4247,6 +4271,42 @@ function renderPro(params = new URLSearchParams()) {
       activateProFromForm();
     }
   });
+  document.querySelector("#pro-code")?.addEventListener("input", updateProCodeStatus);
+  document.querySelector("#pro-code")?.addEventListener("blur", updateProCodeStatus);
+  updateProCodeStatus();
+}
+
+function updateProCodeStatus() {
+  const input = document.querySelector("#pro-code");
+  const box = document.querySelector("#pro-code-status");
+  if (!input || !box) return;
+  const raw = input.value.trim();
+  if (!raw) {
+    box.hidden = true;
+    box.textContent = "";
+    box.className = "pro-code-status";
+    return;
+  }
+  const usage = pro.proCodeUsage(raw);
+  box.hidden = false;
+  box.className = "pro-code-status";
+  if (!usage.ok) {
+    box.classList.add("is-error");
+    box.textContent = t(usage.error);
+    return;
+  }
+  if (!usage.used) {
+    box.classList.add("is-ok");
+    box.textContent = t("Deze code is nog niet gebruikt. Je kunt hem nu activeren.");
+  } else if (usage.remaining > 0) {
+    box.classList.add("is-warn");
+    box.textContent = `${t(
+      `Deze code is al gebruikt op ${usage.uses} van ${usage.maxUses} profielen op dit toestel.`
+    )} ${t(`Nog ${usage.remaining} plek(ken) vrij op dit toestel.`)}`;
+  } else {
+    box.classList.add("is-error");
+    box.textContent = t("Deze code is al op 3 profielen gebruikt. Vraag een nieuwe code.");
+  }
 }
 
 function activateProFromForm() {
@@ -4271,24 +4331,55 @@ function activateProFromForm() {
   renderPro(new URLSearchParams());
 }
 
-/* Na de betaling: meteen een code genereren, tonen en activeren. Zo hoeft er
-   geen e-mail heen en weer. Zonder server kan de app de betaling niet echt
-   controleren; dit is de eenvoudige, lokale route. */
-function showPaidCode(planId) {
+/* Na de betaling vraagt de koper een code aan. EasyCodey verstuurt die aanvraag
+   automatisch en pas daarna (na controle) komt de code per e-mail. Zo kan
+   niemand met één klik gratis Pro krijgen. */
+async function requestProCode(planId) {
   const plan = pro.PRO_PLANS.find((item) => item.id === planId);
   if (!plan) return;
-  const code = pro.generateProCode(plan.id);
-  const result = pro.activateProCode(code);
-  if (!result.ok) {
-    toast(t(result.error));
+  const input = document.querySelector("#pro-pay-email");
+  const email = String(input?.value || "").trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+    toast(t("Vul je e-mailadres in, dan sturen we je code."));
+    input?.focus();
     return;
   }
-  proRevealCode = code;
-  renderPro(new URLSearchParams());
-  celebrate();
-  toast(t("Betaling gelukt. Stuur nu de bevestiging en bewaar je code."));
+  const reference = `PAY-${Date.now().toString(36).toUpperCase()}`;
+  const status = document.querySelector("#pro-request-status");
+  const fallback = document.querySelector("#pro-request-fallback");
+  const buttons = [...document.querySelectorAll('[data-action="pro-paid"]')];
+  buttons.forEach((button) => {
+    button.disabled = true;
+  });
+  if (status) {
+    status.hidden = false;
+    status.className = "pro-request-status is-sending";
+    status.textContent = t("Je aanvraag wordt verstuurd…");
+  }
+  if (fallback) fallback.hidden = true;
+  const result = await sendPaymentConfirmation({ reference, email, plan });
+  if (!status) return;
+  if (result.ok) {
+    status.className = "pro-request-status is-ok";
+    status.textContent = `${t("Bedankt! We controleren je betaling en sturen je code naar")} ${email}.`;
+    const clicked = buttons.find((button) => button.dataset.plan === planId);
+    if (clicked) clicked.textContent = t("Aanvraag verstuurd");
+    toast(t("Aanvraag verstuurd. Je code komt per e-mail."));
+  } else {
+    status.className = "pro-request-status is-error";
+    status.textContent = t("Versturen lukte niet. Probeer het opnieuw of mail ons.");
+    if (fallback) {
+      fallback.innerHTML = `<a class="btn ghost tiny" href="${e(
+        mailProHref(plan, email, reference)
+      )}">${t("Mail ons met mijn betaling")}</a>`;
+      fallback.hidden = false;
+    }
+    buttons.forEach((button) => {
+      button.disabled = false;
+    });
+  }
   window.setTimeout(
-    () => document.querySelector("#pro-reveal")?.scrollIntoView({ behavior: "smooth", block: "center" }),
+    () => status.scrollIntoView({ behavior: "smooth", block: "center" }),
     80
   );
 }
@@ -5867,6 +5958,45 @@ async function copyIban() {
   toast("IBAN gekopieerd.");
 }
 
+function syncDonateAmounts() {
+  document.querySelectorAll("[data-action='donate-amount']").forEach((chip) => {
+    const active = Number(chip.dataset.amount) === donateAmount;
+    chip.classList.toggle("is-active", active);
+    chip.setAttribute("aria-pressed", active ? "true" : "false");
+  });
+}
+
+function renderDonationQr() {
+  const box = document.querySelector("#donate-qr");
+  if (!box) return;
+  const svg = donationQrSvg(donateAmount);
+  box.innerHTML = svg;
+  box.hidden = !svg;
+  const hint = document.querySelector("#donate-qr-hint");
+  if (hint) hint.hidden = !svg;
+}
+
+function donationDetailsText() {
+  const name = String(serverConfig.donateName || "Yousef Abujarad (EasyCodey)").trim();
+  return [
+    `IBAN: ${formatIban(serverConfig.donateIban)}`,
+    `Naam: ${name}`,
+    `Bedrag: € ${donateAmount},00`,
+    "Mededeling: EasyCodey donatie"
+  ].join("\n");
+}
+
+async function copyDonationDetails() {
+  if (await writeClipboard(donationDetailsText())) toast("Betaalgegevens gekopieerd.");
+  else toast("Kopiëren lukte niet. Selecteer de gegevens en kopieer ze zelf.");
+}
+
+function setDonateAmount(amount) {
+  donateAmount = Math.min(500, Math.max(1, Number(amount) || 5));
+  syncDonateAmounts();
+  renderDonationQr();
+}
+
 function applyDonateConfig() {
   const url = String(serverConfig.donateUrl || "").trim();
   const label = String(serverConfig.donateLabel || "").trim() || "Doneer";
@@ -5924,6 +6054,8 @@ function applyDonateConfig() {
     bank.textContent = [bankName, holder].filter(Boolean).join(" · ");
     bank.hidden = !bank.textContent;
     ibanBlock.hidden = false;
+    syncDonateAmounts();
+    renderDonationQr();
   } else {
     ibanBlock.hidden = true;
   }
@@ -7178,11 +7310,23 @@ document.addEventListener("click", async (event) => {
     if (action === "open-donate") openDonate();
     if (action === "close-donate") closeDonate();
     if (action === "copy-iban") copyIban();
+    if (action === "copy-donation") copyDonationDetails();
+    if (action === "donate-amount") {
+      setDonateAmount(actionEl.dataset.amount);
+      return;
+    }
     if (action === "activate-pro") activateProFromForm();
-    if (action === "pro-paid") showPaidCode(actionEl.dataset.plan || "jaar");
-    if (action === "pro-copy-reveal") {
-      if (await writeClipboard(actionEl.dataset.code || "")) toast(t("Code gekopieerd."));
-      else toast(t("Kopiëren lukte niet. Selecteer de code en kopieer hem zelf."));
+    if (action === "pro-paid") requestProCode(actionEl.dataset.plan || "jaar");
+    if (action === "pro-choose-plan") {
+      const planId = actionEl.dataset.plan || "jaar";
+      const target = document.querySelector(
+        `.pro-pay-card [data-action="pro-paid"][data-plan="${planId}"]`
+      );
+      const card = target?.closest(".pro-pay-card");
+      document.querySelectorAll(".pro-pay-card.is-highlight").forEach((el) => el.classList.remove("is-highlight"));
+      card?.classList.add("is-highlight");
+      document.querySelector("#betalen")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      window.setTimeout(() => document.querySelector("#pro-pay-email")?.focus({ preventScroll: true }), 450);
       return;
     }
     if (action === "quiz-submit") submitQuiz();

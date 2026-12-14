@@ -123,6 +123,30 @@ export function lockedCount() {
 /* Toegangscode: ECY-XXXX-XXXX-XXXX.
    Het eerste teken na ECY is Y (jaar) of L (levenslang). Het laatste teken is
    een checksum van de 11 tekens daarvoor. Zo herkent de app typfouten meteen. */
+export const PRO_CODE_MAX_USES = 3;
+
+/* Laat zien of een code al gebruikt is op dit toestel en hoeveel profielen
+   hem al gebruiken. Zo kan één code niet stilletjes door tien mensen worden
+   gebruikt: na drie profielen op dit toestel stopt de activatie. */
+export function proCodeUsage(input) {
+  const result = validateProCode(input);
+  if (!result.ok) {
+    return { ...result, used: false, uses: 0, remaining: 0, maxUses: PRO_CODE_MAX_USES, profiles: [] };
+  }
+  const entry = store.getProCodeUsage(result.code);
+  const profiles = Array.isArray(entry?.profiles) ? entry.profiles : [];
+  const uses = profiles.length;
+  return {
+    ...result,
+    used: uses > 0,
+    uses,
+    remaining: Math.max(0, PRO_CODE_MAX_USES - uses),
+    maxUses: PRO_CODE_MAX_USES,
+    firstUsedAt: Number(entry?.firstUsedAt) || 0,
+    profiles
+  };
+}
+
 export function validateProCode(input) {
   const raw = String(input || "")
     .toUpperCase()
@@ -159,9 +183,22 @@ export function activateProCode(input) {
   const result = validateProCode(input);
   if (!result.ok) return result;
 
+  const usage = proCodeUsage(result.code);
+  const active = store.getActiveProfile();
+  const activeId = active?.id || "gast";
+  const alreadyOnProfile = usage.profiles.some((profile) => profile.id === activeId);
+  if (usage.used && usage.remaining <= 0 && !alreadyOnProfile) {
+    return {
+      ok: false,
+      used: true,
+      error: "Deze code is al op 3 profielen gebruikt. Vraag een nieuwe code."
+    };
+  }
+
   const current = proStatus();
   if (current.active && current.lifetime) {
     store.savePro({ code: result.code });
+    store.markProCodeUsed(result.code, "levenslang");
     return { ok: true, plan: "levenslang", extended: false, already: true };
   }
 
@@ -173,6 +210,7 @@ export function activateProCode(input) {
       activatedAt: now,
       lifetime: true
     });
+    store.markProCodeUsed(result.code, "levenslang");
     return { ok: true, plan: "levenslang", extended: current.active };
   }
 
@@ -185,6 +223,7 @@ export function activateProCode(input) {
     activatedAt: start,
     lifetime: false
   });
+  store.markProCodeUsed(result.code, result.plan);
   return { ok: true, plan: result.plan, extended: current.active };
 }
 

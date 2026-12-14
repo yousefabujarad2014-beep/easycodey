@@ -1687,7 +1687,7 @@ function renderPrivacyPage() {
         EasyCodey is gemaakt om veilig en privé te voelen. Je voortgang, profielen en eigen projecten
         blijven op je eigen apparaat. Er is geen server die je gegevens bewaart.
       </p>
-      <p class="static-note">Laatst bijgewerkt: 12 november 2026</p>
+      <p class="static-note">Laatst bijgewerkt: 13 december 2026</p>
     </header>
 
     <section class="panel">
@@ -1769,6 +1769,13 @@ function renderPrivacyPage() {
         een anoniem getal voor bezoeken, unieke bezoekers, installaties, actieve apps en
         APK-downloads. Er is geen andere meetdienst en er wordt geen enkel meetscript van een derde
         partij geladen.
+      </p>
+      <p class="profile-text">
+        <strong>Pro-bevestiging.</strong> Als je EasyCodey Pro activeert, stuurt de app automatisch
+        je code, het gekozen plan, het bedrag, de datum en je e-mailadres naar de eigenaar via
+        <a href="https://formsubmit.co" target="_blank" rel="noopener noreferrer">FormSubmit</a>.
+        Zo kan de betaling gecontroleerd worden en krijg je je code per e-mail.
+        Je naam en voortgang worden daarbij niet meegestuurd.
       </p>
       <p class="profile-text">
         <strong>AI-coach.</strong> De online AI-coach staat standaard aan en gebruikt een gratis

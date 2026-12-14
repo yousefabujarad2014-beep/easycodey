@@ -58,6 +58,9 @@ const PRO_LIFETIME_CHECKOUT_URL = String(
 const PRO_CONTACT_EMAIL = String(
   process.env.PRO_CONTACT_EMAIL || siteConfig.proContactEmail || "yousefabujarad2014@gmail.com"
 ).trim();
+const PRO_CONFIRM_ENDPOINT = String(
+  process.env.PRO_CONFIRM_ENDPOINT || siteConfig.proConfirmEndpoint || ""
+).trim();
 const SITE_URL = String(process.env.SITE_URL || "https://yousefabujarad2014-beep.github.io/easycodey").replace(/\/+$/, "");
 
 // Optionele echte accounts. Uit = de app werkt alleen met lokale profielen.
@@ -407,7 +410,8 @@ const server = http.createServer(async (req, res) => {
       proMonthCheckoutUrl: PRO_MONTH_CHECKOUT_URL,
       proCheckoutUrl: PRO_CHECKOUT_URL,
       proLifetimeCheckoutUrl: PRO_LIFETIME_CHECKOUT_URL,
-      proContactEmail: PRO_CONTACT_EMAIL
+      proContactEmail: PRO_CONTACT_EMAIL,
+      proConfirmEndpoint: PRO_CONFIRM_ENDPOINT
     });
   }
 
