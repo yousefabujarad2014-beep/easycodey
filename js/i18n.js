@@ -51,6 +51,7 @@ const PAIRS = {
   "Bankapp": ["Bank app", "Application bancaire"],
   "Betaalmethode": ["Payment method", "Moyen de paiement"],
   "Gekozen": ["Selected", "Sélectionné"],
+  "Stap 1: kies je plan": ["Step 1: choose your plan", "Étape 1 : choisis ta formule"],
   "Stap 2: betalen": ["Step 2: payment", "Étape 2 : paiement"],
   "Stap 3: je code": ["Step 3: your code", "Étape 3 : ton code"],
   "Hoe wil je betalen?": ["How do you want to pay?", "Comment veux-tu payer ?"],

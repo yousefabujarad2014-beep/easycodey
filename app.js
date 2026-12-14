@@ -96,7 +96,7 @@ function showCodeFallback(root) {
 }
 
 const LIVE_URL = "https://yousefabujarad2014-beep.github.io/easycodey/";
-const APP_VERSION = "v36";
+const APP_VERSION = "v37";
 const VOICE_KEY = "easycodey.ai.voice.v1";
 const OWNER_CODE_HASH = "j0qwup";
 const OWNER_SESSION_KEY = "easycodey.owner.unlocked.v1";
@@ -4257,6 +4257,7 @@ function renderPro(params = new URLSearchParams()) {
 
     <section class="pro-compare">
       <div class="pro-compare-head">
+        <p class="eyebrow">${t("Stap 1: kies je plan")}</p>
         <h2>${t("Wat krijg je met Pro?")}</h2>
         <p>${t("Eén keer kiezen. Geen advertenties, geen verplicht abonnement en je gegevens blijven van jou.")}</p>
       </div>
