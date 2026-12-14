@@ -96,7 +96,7 @@ function showCodeFallback(root) {
 }
 
 const LIVE_URL = "https://yousefabujarad2014-beep.github.io/easycodey/";
-const APP_VERSION = "v35";
+const APP_VERSION = "v36";
 const VOICE_KEY = "easycodey.ai.voice.v1";
 const OWNER_CODE_HASH = "j0qwup";
 const OWNER_SESSION_KEY = "easycodey.owner.unlocked.v1";
@@ -183,8 +183,7 @@ let quizSession = null;
 let bugHuntResult = null;
 let duelSession = null;
 let duelTimerId = null;
-/* Code die na een betaling meteen op het scherm verschijnt. Wordt tijdens het
-   renderen van de Pro-pagina gebruikt en daarna weer leeggemaakt. */
+/* Python in de browser wordt pas bij gebruik geladen; daarna werkt hij offline. */
 let pythonOfflineReady = false;
 let lastFocusedElement = null;
 let networkTimer = null;

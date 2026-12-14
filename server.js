@@ -463,6 +463,7 @@ server.listen(PORT, HOST, () => {
   console.log("  Toegangscode:       " + (ACCESS_CODE ? "aan" : "uit"));
   console.log("  Serveraccounts:     " + (ACCOUNTS_ENABLED ? "aan" : "uit (alleen lokale profielen)"));
   console.log("  Rate limit:         " + RATE_LIMIT + " AI-verzoeken per uur per IP");
-  console.log("  Doneren:            " + (DONATE_URL ? "aan" : "uit (stel DONATE_URL in)"));
+  const donationOn = Boolean(DONATE_URL || PAYPAL_DONATE_BUTTON_ID || DONATE_IBAN);
+  console.log("  Doneren:            " + (donationOn ? "aan" : "uit (stel een doneeroptie in)"));
   console.log("");
 });

@@ -42,5 +42,15 @@ services:
         sync: false
       - key: DONATE_BANK
         value: Belfius
+      - key: PAYPAL_CLIENT_ID
+        sync: false
+      - key: PAYPAL_MONTH_BUTTON_ID
+        sync: false
+      - key: PAYPAL_YEAR_BUTTON_ID
+        sync: false
+      - key: PAYPAL_LIFETIME_BUTTON_ID
+        sync: false
+      - key: PAYPAL_DONATE_BUTTON_ID
+        sync: false
       - key: SITE_URL
         value: https://yousefabujarad2014-beep.github.io/easycodey
