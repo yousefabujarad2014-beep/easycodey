@@ -11334,3 +11334,13 @@ select.pv-input option {
 .hero-quick-link:hover{transform:translateY(-1px);border-color:#d7d1c8;text-decoration:none}
 [data-theme="dark"] .hero-quick-link{background:rgba(35,33,30,.9)}
 @media (max-width:640px){.hero-quick-link{padding:9px 12px;font-size:.86rem}}
+
+/* v39 duel turn-based */
+.duel-name-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:10px}
+.duel-setup{margin:16px 0;padding:16px}
+.duel-turn-badge{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.85);border:1px solid var(--line);font-weight:700}
+.duel-handoff-card{text-align:center}
+.duel-score-grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.duel-score-grid .is-winner,.duel-score-grid .is-next{outline:2px solid var(--green);border-radius:14px}
+.duel-score-grid small{display:block;font-size:.8rem;color:var(--ink-soft);margin-top:4px}
+@media (max-width:640px){.duel-score-grid-2{grid-template-columns:1fr 1fr}}

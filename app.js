@@ -96,7 +96,7 @@ function showCodeFallback(root) {
 }
 
 const LIVE_URL = "https://yousefabujarad2014-beep.github.io/easycodey/";
-const APP_VERSION = "v38";
+const APP_VERSION = "v39";
 const VOICE_KEY = "easycodey.ai.voice.v1";
 const OWNER_CODE_HASH = "j0qwup";
 const OWNER_SESSION_KEY = "easycodey.owner.unlocked.v1";
@@ -2166,9 +2166,11 @@ function renderHome(params) {
         </div>
         <div class="hero-quick-links" aria-label="${t("Snel starten")}">
           <a class="hero-quick-link" href="#/leerpad"><span aria-hidden="true">??</span><span>${t("Leerpad")}</span></a>
+          <a class="hero-quick-link" href="#/voortgang"><span aria-hidden="true">??</span><span>${t("Voortgang")}</span></a>
+          <a class="hero-quick-link" href="#/mijn-ideeen"><span aria-hidden="true">??</span><span>${t("Mijn idee?n")}</span></a>
           <a class="hero-quick-link" href="#/bugjacht"><span aria-hidden="true">??</span><span>${t("Bug-jacht")}</span></a>
           <a class="hero-quick-link" href="#/vrienden"><span aria-hidden="true">??</span><span>${t("Vrienden")}</span></a>
-          <a class="hero-quick-link" href="#/programmeren"><span aria-hidden="true">?</span><span>${t("Programmeren")}</span></a>
+          <button class="hero-quick-link" type="button" data-action="open-donate"><span aria-hidden="true">??</span><span>${t("Doneren")}</span></button>
         </div>
         <p class="search-hint">Typ een titel, vaardigheid of onderwerp — kleine typfouten zijn geen probleem. Snel zoeken met <kbd>/</kbd> · kies met <kbd>↓</kbd> <kbd>↑</kbd> en open met <kbd>Enter</kbd>.</p>
         <p class="search-note" id="search-note" role="status" aria-live="polite" hidden></p>
@@ -3876,9 +3878,9 @@ function printDiploma(button) {
 function renderMyIdeas() {
   const ideas = store.getCustomIdeas().sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
   app.innerHTML = `<div class="road-hero">
-    <p class="eyebrow">EasyCodey · eigen projecten</p>
-    <h1>Mijn ideeën</h1>
-    <p>Projecten die je met de AI-generator hebt gemaakt. Ze worden alleen in deze browser opgeslagen.</p>
+    <p class="eyebrow">EasyCodey ? ${t("Mijn projecten")}</p>
+    <h1>${t("Mijn idee?n")}</h1>
+    <p>${ideas.length ? (ideas.length + " " + t("eigen projecten. Ze staan lokaal op dit toestel bewaard.")) : t("Maak je eigen project met de AI-generator. Het wordt lokaal op dit toestel bewaard.")}</p>
     <div class="hero-actions">
       <button class="btn" type="button" data-action="open-generator">✦ AI-idee maken</button>
       <button class="btn ghost" type="button" data-action="export-ideas" ${ideas.length ? "" : "disabled"}>Exporteren</button>
@@ -5145,115 +5147,88 @@ function acceptFriend(code, name) {
 /* ------------------------------ snelheidsduel ------------------------------ */
 
 function stopDuelTimer() {
-  if (duelTimerId) {
-    window.clearInterval(duelTimerId);
-    duelTimerId = null;
-  }
+  if (duelTimerId) { window.clearInterval(duelTimerId); duelTimerId = null; }
 }
-
 function startDuelTimer() {
   stopDuelTimer();
   const tick = () => {
     const clock = document.querySelector("#duel-clock");
-    if (!clock || !duelSession?.startedAt) return;
-    clock.textContent = friends.formatDuration(performance.now() - duelSession.startedAt);
+    if (!clock || !duelSession?.questionStartedAt) return;
+    clock.textContent = friends.formatDuration(performance.now() - duelSession.questionStartedAt);
   };
   tick();
   duelTimerId = window.setInterval(tick, 100);
 }
+function duelCurrentPlayer() { if (!duelSession) return null; return duelSession.players[duelSession.turnIndex] || null; }
+function duelOtherPlayer() { if (!duelSession) return null; return duelSession.players[duelSession.turnIndex === 0 ? 1 : 0] || null; }
 
 function renderDuel(params = new URLSearchParams()) {
   const { segments } = parseRoute();
   const seed = friends.normalizeDuelSeed(segments[1] || params.get("seed") || "");
   if (!seed) {
-    app.innerHTML = emptyState(
-      t("Deze uitdaging bestaat niet"),
-      t("Vraag je vriend om de link opnieuw te delen."),
-      '<a class="btn" href="#/vrienden">' + t("Naar vrienden") + "</a>"
-    );
-    document.title = t("Duel — EasyCodey");
+    app.innerHTML = emptyState(t("Deze uitdaging bestaat niet"), t("Vraag je vriend om de link opnieuw te delen."), '<a class="btn" href="#/vrienden">' + t("Naar vrienden") + "</a>");
+    document.title = t("Duel - EasyCodey");
     return;
   }
-
   const questions = friends.buildDuel(seed);
-  if (!questions.length) {
-    app.innerHTML = emptyState(t("Deze uitdaging bestaat niet"), t("Probeer het opnieuw."), '<a class="btn" href="#/vrienden">' + t("Naar vrienden") + "</a>");
-    return;
-  }
-
+  if (!questions.length) { app.innerHTML = emptyState(t("Deze uitdaging bestaat niet"), t("Probeer het opnieuw."), '<a class="btn" href="#/vrienden">' + t("Naar vrienden") + "</a>"); return; }
   if (duelSession && duelSession.seed === seed && duelSession.questions?.length) {
     if (duelSession.finished) renderDuelResult();
+    else if (duelSession.phase === "handoff") renderDuelHandoff();
     else renderDuelQuestion();
     return;
   }
-
   duelSession = null;
   const vsName = String(params.get("vs") || "").slice(0, 40);
-  const opponent = opponentFromParam(params.get("r"), seed);
   const previous = friends.getDuel(seed);
-  const opponentText = opponent
-    ? `<div class="duel-opponent">
-        <span class="duel-opponent-icon" aria-hidden="true">⚔️</span>
-        <div>
-          <strong>${e(vsName || t("Je vriend"))}</strong>
-          <p>${e(tFull("Deed deze uitdaging in {time} en haalde {score} punten.", {
-            time: friends.formatDuration(opponent.ms),
-            score: opponent.score
-          }))}</p>
-          ${previous ? `<p class="duel-compare-line">${
-            friends.compareResults(previous, opponent) < 0
-              ? t("Jij won deze ronde.")
-              : friends.compareResults(previous, opponent) > 0
-                ? t("Je vriend won deze ronde.")
-                : t("Gelijkspel.")
-          }</p>` : `<p class="duel-compare-line">${t("Speel nu zelf en vergelijk.")}</p>`}
-        </div>
-      </div>`
-    : "";
-
   app.innerHTML = `<div class="duel-page">
     <a class="back-link" href="#/vrienden">← ${t("Vrienden")}</a>
     <section class="duel-intro">
       <p class="eyebrow">EasyCodey · ${t("Snelheidsduel")}</p>
       <h1>${t("Wie vindt de fout het eerst?")}</h1>
-      <p>${t("Jullie krijgen dezelfde drie bugs. Klik telkens de juiste fout aan. Hoe sneller je antwoordt, hoe meer punten je krijgt.")}</p>
-      ${opponentText}
+      <p>${t("Speel om de beurt op hetzelfde toestel. Jullie krijgen dezelfde bugs, maar iedereen antwoordt op zijn eigen beurt.")}</p>
       <div class="duel-rules">
-        <span>⚡ ${t("Snel antwoorden = bonuspunten")}</span>
-        <span>🎯 ${t("Eerste klik telt")}</span>
-        <span>🏁 ${t("Hoogste score wint, daarna de snelste tijd")}</span>
+        <span>🔁 ${t("Om de beurt: eerst speler 1, dan speler 2")}</span>
+        <span>⚡ ${t("Snel en juist = meer punten")}</span>
+        <span>🏆 ${t("Hoogste score wint")}</span>
       </div>
-      ${previous && !opponent ? `<p class="duel-previous">${t("Jouw vorige uitslag:")} <strong>${previous.score}</strong> ${t("punten")} · ${friends.formatDuration(previous.ms)}</p>` : ""}
+      <div class="panel duel-setup">
+        <h2>${t("Wie spelen er?")}</h2>
+        <div class="duel-name-grid">
+          <label class="field"><span>${t("Speler 1")}</span><input id="duel-name-1" type="text" maxlength="24" value="${e(store.getActiveProfile()?.name || t("Speler 1"))}" /></label>
+          <label class="field"><span>${t("Speler 2")}</span><input id="duel-name-2" type="text" maxlength="24" value="${e(vsName || t("Speler 2"))}" /></label>
+        </div>
+        <p class="static-note">${t("Tip: speel op één toestel en geef het toestel door na elke beurt.")}</p>
+      </div>
+      ${previous ? `<p class="duel-previous">${t("Jouw vorige uitslag:")} <strong>${previous.score}</strong> ${t("punten")} · ${friends.formatDuration(previous.ms)}</p>` : ""}
       <div class="profile-actions">
-        <button class="btn brand" type="button" data-action="duel-start" data-seed="${e(seed)}">⚔️ ${previous ? t("Speel opnieuw") : t("Start het duel")}</button>
+        <button class="btn brand" type="button" data-action="duel-start" data-seed="${e(seed)}">⚔️ ${t("Start om de beurt")}</button>
         <button class="btn ghost" type="button" data-action="duel-share-challenge" data-seed="${e(seed)}" data-name="${e(vsName)}">${t("Deel de uitdaging")}</button>
       </div>
-      <p class="static-note">${t("Je vriend opent dezelfde link en speelt exact dezelfde drie bugs.")}</p>
     </section>
   </div>`;
-  document.title = t("Snelheidsduel — EasyCodey");
+  document.title = t("Snelheidsduel - EasyCodey");
 }
 
 function renderDuelQuestion() {
-  const session = duelSession;
-  if (!session) return;
-  const question = session.questions[session.index];
-  if (!question) {
-    finishDuel();
-    return;
-  }
+  const session = duelSession; if (!session) return;
+  const question = session.questions[session.questionIndex];
+  const player = duelCurrentPlayer();
+  if (!question || !player) { finishDuel(); return; }
   const total = session.questions.length;
-
+  const turnNum = session.questionIndex * 2 + session.turnIndex + 1;
+  const turnTotal = total * 2;
   app.innerHTML = `<div class="duel-page duel-playing">
     <div class="duel-topbar">
       <a class="back-link" href="#/vrienden">← ${t("Stop")}</a>
+      <span class="duel-turn-badge">🔁 ${t("Beurt:")} <strong>${e(player.name)}</strong></span>
       <span class="duel-clock" id="duel-clock">0,0 s</span>
     </div>
-    <div class="duel-progress"><i style="width:${Math.round((session.index / total) * 100)}%"></i></div>
+    <div class="duel-progress"><i style="width:${Math.round((turnNum - 1) / turnTotal * 100)}%"></i></div>
     <section class="duel-card">
-      <p class="eyebrow">${t("Vraag")} ${session.index + 1} / ${total}</p>
+      <p class="eyebrow">${t("Vraag")} ${session.questionIndex + 1} / ${total} · ${t("Speler")} ${session.turnIndex + 1}/2</p>
       <h1>${e(t(question.question))}</h1>
-      <p class="duel-vs">${session.vsName ? `${t("Tegen")} <strong>${e(session.vsName)}</strong>` : t("Vind de fout zo snel als je kunt.")}</p>
+      <p class="duel-vs"><strong>${e(player.name)}</strong>, ${t("jij bent aan de beurt. Kies de fout.")}</p>
       <pre class="bug-code duel-code"><code>${e(question.bug.broken)}</code></pre>
       <div class="duel-options" role="group" aria-label="${t("Kies de fout")}">
         ${question.options.map((option, index) => `<button class="duel-option" type="button" data-action="duel-answer" data-index="${index}">${e(t(option))}</button>`).join("")}
@@ -5261,158 +5236,101 @@ function renderDuelQuestion() {
       <p class="duel-feedback" id="duel-feedback" role="status"></p>
     </section>
   </div>`;
-
   session.questionStartedAt = performance.now();
   startDuelTimer();
 }
 
+function renderDuelHandoff() {
+  const session = duelSession; if (!session) return;
+  const next = duelCurrentPlayer(); if (!next) { finishDuel(); return; }
+  const prev = duelOtherPlayer();
+  const total = session.questions.length; const turnNum = session.questionIndex * 2 + session.turnIndex + 1; const turnTotal = total * 2;
+  app.innerHTML = `<div class="duel-page">
+    <div class="duel-topbar"><a class="back-link" href="#/vrienden">← ${t("Stop")}</a><span class="duel-turn-badge">🔁 ${t("Beurt wisselt")}</span></div>
+    <div class="duel-progress"><i style="width:${Math.round((turnNum - 1) / turnTotal * 100)}%"></i></div>
+    <section class="duel-card duel-handoff-card">
+      <span class="duel-result-icon" aria-hidden="true">📱</span>
+      <p class="eyebrow">${t("Geef het toestel door")}</p>
+      <h1>${t("Nu is")} ${e(next.name)} ${t("aan de beurt")}</h1>
+      <p class="duel-vs">${prev ? `${e(prev.name)} ${t("is klaar.")}` : ""} ${t("Geef het toestel aan")} <strong>${e(next.name)}</strong>.</p>
+      <div class="duel-score-grid duel-score-grid-2">${session.players.map((p,i)=>`<div class="${i===session.turnIndex?'is-next':''}"><strong>${p.score}</strong><span>${e(p.name)}</span></div>`).join("")}</div>
+      <div class="profile-actions"><button class="btn brand" type="button" data-action="duel-continue">✅ ${t("Ik ben")} ${e(next.name)} — ${t("start mijn beurt")}</button></div>
+    </section>
+  </div>`;
+  document.title = t("Beurt wisselen - EasyCodey");
+}
+
 function startDuel(seed) {
   const { params } = parseRoute();
-  const questions = friends.buildDuel(seed);
-  if (!questions.length) return;
-  duelSession = {
-    seed,
-    questions,
-    vsName: String(params.get("vs") || "").slice(0, 40),
-    opponent: opponentFromParam(params.get("r"), seed),
-    index: 0,
-    score: 0,
-    correct: 0,
-    answers: [],
-    startedAt: performance.now(),
-    questionStartedAt: performance.now(),
-    finished: false,
-    locked: false,
-    result: null
-  };
+  const questions = friends.buildDuel(seed); if (!questions.length) return;
+  const name1 = String(document.querySelector("#duel-name-1")?.value || store.getActiveProfile()?.name || t("Speler 1")).trim().slice(0, 24) || t("Speler 1");
+  let name2 = String(document.querySelector("#duel-name-2")?.value || params.get("vs") || t("Speler 2")).trim().slice(0, 24) || t("Speler 2");
+  if (name2.toLowerCase() === name1.toLowerCase()) name2 = name2 + " (2)";
+  duelSession = { seed, questions, players:[{name:name1,score:0,correct:0,totalMs:0},{name:name2,score:0,correct:0,totalMs:0}], turnIndex:0, questionIndex:0, questionStartedAt:performance.now(), finished:false, locked:false, phase:"answer", result:null };
   renderDuelQuestion();
 }
 
 async function answerDuel(index) {
-  const session = duelSession;
-  if (!session || session.locked) return;
-  const question = session.questions[session.index];
-  if (!question) return;
-  session.locked = true;
+  const session = duelSession; if (!session || session.locked || session.phase !== "answer") return;
+  const question = session.questions[session.questionIndex]; const player = duelCurrentPlayer(); if (!question || !player) return;
+  session.locked = true; stopDuelTimer();
   const elapsed = Math.max(0, performance.now() - session.questionStartedAt);
   const correct = Number(index) === question.correctIndex;
-  if (correct) {
-    session.score += 100 + Math.max(0, 100 - Math.floor(elapsed / 100));
-    session.correct += 1;
-  }
-  session.answers.push({ correct, elapsed });
-
-  document.querySelectorAll(".duel-option").forEach((button, optionIndex) => {
-    button.disabled = true;
-    if (optionIndex === question.correctIndex) button.classList.add("is-correct");
-    if (optionIndex === Number(index) && !correct) button.classList.add("is-wrong");
-  });
+  if (correct) { const points = 100 + Math.max(0, 100 - Math.floor(elapsed / 100)); player.score += points; player.correct += 1; }
+  player.totalMs += elapsed;
+  document.querySelectorAll(".duel-option").forEach((button, optionIndex) => { button.disabled = true; if (optionIndex === question.correctIndex) button.classList.add("is-correct"); if (optionIndex === Number(index) && !correct) button.classList.add("is-wrong"); });
   const feedback = document.querySelector("#duel-feedback");
-  if (feedback) {
-    feedback.className = `duel-feedback ${correct ? "is-ok" : "is-fail"}`;
-    feedback.textContent = correct
-      ? `✓ ${t("Goed!")}`
-      : `✕ ${t("De fout:")} ${t(question.bug.duel.options[0])}`;
-  }
-
-  await new Promise((resolve) => window.setTimeout(resolve, correct ? 420 : 950));
+  if (feedback) { feedback.className = "duel-feedback " + (correct ? "is-ok" : "is-fail"); feedback.textContent = correct ? ("✓ " + t("Goed!")) : ("✕ " + t("De fout:") + " " + t(question.bug.duel.options[0])); }
+  await new Promise((resolve) => window.setTimeout(resolve, correct ? 700 : 1100));
   session.locked = false;
-  session.index += 1;
-  if (session.index >= session.questions.length) finishDuel();
-  else renderDuelQuestion();
+  if (session.turnIndex === 0) { session.turnIndex = 1; session.phase = "handoff"; renderDuelHandoff(); }
+  else { session.turnIndex = 0; session.questionIndex += 1; if (session.questionIndex >= session.questions.length) finishDuel(); else { session.phase = "handoff"; renderDuelHandoff(); } }
 }
 
 function finishDuel() {
-  stopDuelTimer();
-  const session = duelSession;
-  if (!session || session.finished) return;
-  const result = {
-    score: session.score,
-    correct: session.correct,
-    total: session.questions.length,
-    ms: Math.max(1, Math.round(performance.now() - session.startedAt))
-  };
-  session.result = result;
-  session.finished = true;
-  friends.recordDuel(session.seed, result);
-  renderDuelResult();
-  celebrate();
-  toast(t("Duel klaar! Deel je uitslag."));
+  stopDuelTimer(); const session = duelSession; if (!session || session.finished) return; session.finished = true;
+  const [p1,p2] = session.players;
+  const winner = p1.score > p2.score ? p1 : p2.score > p1.score ? p2 : (p1.totalMs < p2.totalMs ? p1 : p2.totalMs < p1.totalMs ? p2 : null);
+  session.result = { score:p1.score, correct:p1.correct, total:session.questions.length, ms:Math.max(1,Math.round(p1.totalMs)), p1:{...p1}, p2:{...p2}, winnerName:winner?.name||"" };
+  friends.recordDuel(session.seed, { score:p1.score, correct:p1.correct, total:session.questions.length, ms:Math.max(1,Math.round(p1.totalMs)) });
+  renderDuelResult(); celebrate(); toast(t("Duel klaar!"));
 }
 
 function renderDuelResult() {
-  const session = duelSession;
-  if (!session?.result) {
-    renderDuel(new URLSearchParams());
-    return;
-  }
-  const { result, seed, opponent, vsName } = session;
-  const code = friends.resultCode(seed, result);
-  const comparison = opponent
-    ? friends.compareResults(result, opponent) < 0
-      ? t("Jij wint! 🎉")
-      : friends.compareResults(result, opponent) > 0
-        ? t("Je vriend was sneller of nauwkeuriger.")
-        : t("Gelijkspel!")
-    : "";
-
+  const session = duelSession; if (!session?.result) { renderDuel(new URLSearchParams()); return; }
+  const { result, seed, players } = session; const [p1,p2] = players || [result.p1,result.p2];
+  const code = friends.resultCode(seed, { score:p1.score, correct:p1.correct, total:result.total, ms:Math.max(1,Math.round(p1.totalMs)) });
+  const winner = p1.score > p2.score ? p1 : p2.score > p1.score ? p2 : (p1.totalMs < p2.totalMs ? p1 : p2.totalMs < p1.totalMs ? p2 : null);
+  const title = winner ? `${winner.name} ${t("wint!")} 🏆` : t("Gelijkspel!");
   app.innerHTML = `<div class="duel-page duel-result-page">
     <a class="back-link" href="#/vrienden">← ${t("Vrienden")}</a>
     <section class="duel-result-card">
-      <span class="duel-result-icon" aria-hidden="true">🏁</span>
-      <p class="eyebrow">${t("Uitslag")}</p>
-      <h1>${e(comparison || t("Goed gespeeld!"))}</h1>
-      <div class="duel-score-grid">
-        <div><strong>${result.score}</strong><span>${t("punten")}</span></div>
-        <div><strong>${result.correct}/${result.total}</strong><span>${t("juist")}</span></div>
-        <div><strong>${friends.formatDuration(result.ms)}</strong><span>${t("tijd")}</span></div>
+      <span class="duel-result-icon" aria-hidden="true">⚔️</span>
+      <p class="eyebrow">${t("Uitslag")} · ${t("om de beurt gespeeld")}</p>
+      <h1>${e(title)}</h1>
+      <div class="duel-score-grid duel-score-grid-2">
+        <div class="${winner===p1?'is-winner':''}"><strong>${p1.score}</strong><span>${e(p1.name)}</span><small>${p1.correct}/${result.total} ${t("juist")} · ${friends.formatDuration(p1.totalMs)}</small></div>
+        <div class="${winner===p2?'is-winner':''}"><strong>${p2.score}</strong><span>${e(p2.name)}</span><small>${p2.correct}/${result.total} ${t("juist")} · ${friends.formatDuration(p2.totalMs)}</small></div>
       </div>
-      ${opponent ? `<p class="duel-vs-line">${e(vsName || t("Je vriend"))}: <strong>${opponent.score}</strong> ${t("punten")} · ${friends.formatDuration(opponent.ms)}</p>` : ""}
-      <div class="duel-code-box">
-        <span>${t("Jouw uitslagcode")}</span>
-        <code>${e(code)}</code>
-      </div>
+      <div class="duel-code-box"><span>${t("Uitslagcode")}</span><code>${e(code)}</code></div>
       <div class="profile-actions">
-        <button class="btn brand" type="button" data-action="duel-share-result" data-seed="${e(seed)}" data-code="${e(code)}">${t("Deel mijn uitslag")}</button>
-        <button class="btn ghost" type="button" data-action="duel-copy-result" data-code="${e(code)}">${t("Kopieer code")}</button>
-        <button class="btn ghost" type="button" data-action="duel-restart" data-seed="${e(seed)}">${t("Speel opnieuw")}</button>
+        <button class="btn brand" type="button" data-action="duel-restart" data-seed="${e(seed)}">${t("Speel opnieuw")}</button>
+        <button class="btn ghost" type="button" data-action="duel-share-challenge" data-seed="${e(seed)}">${t("Deel de uitdaging")}</button>
       </div>
-      <p class="static-note">${t("Stuur je uitslag naar je vriend. Die opent de link, speelt dezelfde drie bugs en ziet meteen wie won.")}</p>
-    </section>
-
-    <section class="panel duel-compare">
-      <h2>${t("Vergelijk met je vriend")}</h2>
-      <p class="profile-text">${t("Plak de uitslagcode of de link van je vriend.")}</p>
-      <form id="duel-compare-form" class="duel-compare-form">
-        <input id="duel-result-input" type="text" autocomplete="off" spellcheck="false" placeholder="ECY-D-XXXXXX-000-00000" aria-label="${t("Uitslagcode van je vriend")}" />
-        <button class="btn ghost" type="submit">${t("Vergelijk")}</button>
-      </form>
-      <p class="duel-compare-output" id="duel-compare-output" role="status"></p>
+      <p class="static-note">${t("Elke speler kreeg om de beurt dezelfde vraag. Zo is het eerlijk.")}</p>
     </section>
   </div>`;
-  document.title = t("Uitslag — EasyCodey");
+  document.title = t("Uitslag - EasyCodey");
 }
 
 function compareDuelResult() {
   const input = document.querySelector("#duel-result-input");
   const output = document.querySelector("#duel-compare-output");
   const parsed = friends.parseResult(input?.value || "");
-  if (!parsed || !duelSession?.result || parsed.seed !== duelSession.seed) {
-    if (output) {
-      output.className = "duel-compare-output is-fail";
-      output.textContent = t("Die uitslagcode hoort niet bij dit duel.");
-    }
-    return;
-  }
-  const outcome = friends.compareResults(duelSession.result, parsed);
-  if (output) {
-    output.className = `duel-compare-output ${outcome < 0 ? "is-ok" : outcome > 0 ? "is-fail" : ""}`;
-    output.textContent = outcome < 0
-      ? t("Jij wint! 🎉")
-      : outcome > 0
-        ? t("Je vriend wint deze ronde.")
-        : t("Gelijkspel!");
-  }
+  if (!parsed || !duelSession?.result || parsed.seed !== duelSession.seed) { if (output) { output.className = "duel-compare-output is-fail"; output.textContent = t("Die uitslagcode hoort niet bij dit duel."); } return; }
+  const mine = { score: duelSession.players?.[0]?.score ?? duelSession.result.score, correct: duelSession.players?.[0]?.correct ?? duelSession.result.correct, total: duelSession.result.total, ms: duelSession.players?.[0]?.totalMs ?? duelSession.result.ms };
+  const outcome = friends.compareResults(mine, parsed);
+  if (output) { output.className = "duel-compare-output " + (outcome < 0 ? "is-ok" : outcome > 0 ? "is-fail" : ""); output.textContent = outcome < 0 ? t("Jij wint! 🏆") : outcome > 0 ? t("Je vriend wint deze ronde.") : t("Gelijkspel!"); }
 }
 
 /* ------------------------------ AI-paneel ------------------------------ */
@@ -7635,6 +7553,13 @@ document.addEventListener("click", async (event) => {
     }
     if (action === "duel-answer") {
       answerDuel(Number(actionEl.dataset.index));
+      return;
+    }
+    if (action === "duel-continue") {
+      if (duelSession && duelSession.phase === "handoff") {
+        duelSession.phase = "answer";
+        renderDuelQuestion();
+      }
       return;
     }
     if (action === "duel-share-challenge") {
