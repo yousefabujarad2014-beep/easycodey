@@ -96,7 +96,7 @@ function showCodeFallback(root) {
 }
 
 const LIVE_URL = "https://yousefabujarad2014-beep.github.io/easycodey/";
-const APP_VERSION = "v39";
+const APP_VERSION = "v40";
 const VOICE_KEY = "easycodey.ai.voice.v1";
 const OWNER_CODE_HASH = "j0qwup";
 const OWNER_SESSION_KEY = "easycodey.owner.unlocked.v1";
@@ -896,7 +896,7 @@ function renderProfile() {
           </div>
         </div>
         <p class="profile-text">
-          Voeg vrienden toe met een korte code en daag ze uit voor een snelheidsduel.
+          Voeg vrienden toe met een korte code en daag ze uit voor een duel om de beurt.
           Jullie krijgen dezelfde drie bugs; wie vindt de fout het eerst?
         </p>
         <p class="profile-friends-meta">
