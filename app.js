@@ -2199,6 +2199,18 @@ function renderHome(params) {
     ${renderContinueCard()}
     ${renderDailyCard()}
 
+    <section class="home-donate-card panel" aria-label="${t("Steun EasyCodey")}">
+      <div>
+        <p class="eyebrow">❤️ ${t("Steun EasyCodey")}</p>
+        <h2>${t("Help EasyCodey gratis te blijven")}</h2>
+        <p class="muted">${t("Met een kleine donatie help je de site online te houden en nieuwe projecten toe te voegen.")}</p>
+      </div>
+      <div class="home-donate-actions">
+        <button class="btn brand" type="button" data-action="open-donate">${t("Doneren")}</button>
+        <a class="btn ghost" href="#/pro">${t("Bekijk Pro")}</a>
+      </div>
+    </section>
+
     <section class="projects-block" id="projecten" aria-labelledby="projects-title">
       <div class="projects-head">
         <div>

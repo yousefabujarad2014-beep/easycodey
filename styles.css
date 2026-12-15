@@ -11344,3 +11344,9 @@ select.pv-input option {
 .duel-score-grid .is-winner,.duel-score-grid .is-next{outline:2px solid var(--green);border-radius:14px}
 .duel-score-grid small{display:block;font-size:.8rem;color:var(--ink-soft);margin-top:4px}
 @media (max-width:640px){.duel-score-grid-2{grid-template-columns:1fr 1fr}}
+
+/* v39 home donate */
+.home-donate-card{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:18px 0;padding:20px 22px}
+.home-donate-card h2{margin:4px 0 6px;font-size:1.3rem}
+.home-donate-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+@media (max-width:700px){.home-donate-card{flex-direction:column;align-items:flex-start}}
