@@ -977,7 +977,7 @@ function renderDownloadPage() {
         <summary>Is dit veilig?</summary>
         <p>
           Ja. De APK is ondertekend met de eigen uploadsleutel van EasyCodey en opent alleen
-          <strong>https://yousefabujarad2014-beep.github.io/easycodey/</strong>. Er zit geen reclame,
+          <strong>https://easycodey.com/</strong>. Er zit geen reclame,
           geen tracker en geen verborgen code in. Je kunt de hash controleren.
         </p>
       </details>
@@ -1177,7 +1177,7 @@ function renderInstallPage() {
             "@type": "HowToStep",
             position: 1,
             name: "Open EasyCodey",
-            text: "Open https://yousefabujarad2014-beep.github.io/easycodey/ in Chrome of Safari."
+            text: "Open https://easycodey.com/ in Chrome of Safari."
           },
           {
             "@type": "HowToStep",
@@ -1233,7 +1233,7 @@ function renderInstallPage() {
         <h2>Scan met je telefoon</h2>
         <img src="${prefix}assets/qr/easycodey-install.svg" width="220" height="220" alt="QR-code die naar EasyCodey wijst" />
         <p>Open de camera of Google Lens, scan de code en open de link in Chrome of Safari.</p>
-        <code>yousefabujarad2014-beep.github.io/easycodey</code>
+        <code>easycodey.com</code>
       </section>
       <section class="panel install-highlights">
         <h2>Waarom als app?</h2>
@@ -1421,7 +1421,7 @@ function renderInstallPage() {
       <ul class="tips">
         <li>Gebruik Chrome, Edge of Safari. Firefox en Safari op de computer kunnen geen webapp installeren; in-app browsers zoals WhatsApp ook niet.</li>
         <li>Sluit incognito en open de site in een normaal tabblad.</li>
-        <li>Installeer altijd via de beveiligde link <strong>https://yousefabujarad2014-beep.github.io/easycodey/</strong>, niet via een lokaal bestand of een oude snelkoppeling.</li>
+        <li>Installeer altijd via de beveiligde link <strong>https://easycodey.com/</strong>, niet via een lokaal bestand of een oude snelkoppeling.</li>
         <li>EasyCodey controleert zelf op updates en werkt zich automatisch bij zodra je online bent. Je hoeft niets te doen.</li>
         <li>Bezoek de site één keer online en wacht een paar seconden, zodat de service worker klaar is.</li>
         <li>Werk je browser bij via de Play Store of App Store en herstart hem.</li>
@@ -1453,7 +1453,7 @@ function renderInstallPage() {
         </li>
         <li>
           <strong>Open de beveiligde link</strong>
-          Ga naar <strong>https://yousefabujarad2014-beep.github.io/easycodey/</strong> en controleer dat
+          Ga naar <strong>https://easycodey.com/</strong> en controleer dat
           je een slotje ziet.
         </li>
         <li>
@@ -1761,7 +1761,7 @@ function renderPrivacyPage() {
     <section class="panel">
       <h2>Externe diensten</h2>
       <p class="profile-text">
-        De website wordt gehost via GitHub Pages. De lettertypen worden met de site meegeleverd en
+        De website staat online op easycodey.com. De lettertypen worden met de site meegeleverd en
         komen dus niet van een externe dienst. Python wordt geladen via jsDelivr (Pyodide). Daarbij
         kunnen technische gegevens zoals je IP-adres en browsergegevens bij die aanbieder
         terechtkomen. EasyCodey verstuurt zelf geen inhoud van
@@ -2003,7 +2003,7 @@ ${monthlySection}
           <tr><th>Doel</th><th>Uitleg</th></tr>
         </thead>
         <tbody>
-          <tr><td>Website online houden</td><td>GitHub Pages host de site gratis. Donaties betalen dus geen dure servers.</td></tr>
+          <tr><td>Website online houden</td><td>De hosting wordt zo goedkoop mogelijk gehouden. Donaties helpen de site online te houden.</td></tr>
           <tr><td>Eigen domein</td><td>Optioneel: <strong>easycodey.com</strong>, zodat je alleen "EasyCodey" hoeft te typen.</td></tr>
           <tr><td>Ontwikkeling</td><td>Nieuwe projecten, uitleg, tests en onderhoud van de code.</td></tr>
           <tr><td>App en offline werking</td><td>Iconen, service worker en lokale opslag blijven gratis voor iedereen.</td></tr>
