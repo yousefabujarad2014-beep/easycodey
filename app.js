@@ -96,7 +96,7 @@ function showCodeFallback(root) {
 }
 
 const LIVE_URL = "https://easycodey.com/";
-const APP_VERSION = "v46.2";
+const APP_VERSION = "v47";
 const VOICE_KEY = "easycodey.ai.voice.v1";
 const OWNER_CODE_HASH = "j0qwup";
 const OWNER_SESSION_KEY = "easycodey.owner.unlocked.v1";
@@ -2208,6 +2208,18 @@ function renderHome(params) {
       <div class="home-donate-actions">
         <button class="btn brand" type="button" data-action="open-donate">${t("Doneren")}</button>
         <a class="btn ghost" href="#/pro">${t("Bekijk Pro")}</a>
+      </div>
+    </section>
+
+    <section class="panel home-pro-card" aria-label="${t("Gratis en Pro")}">
+      <div>
+        <p class="eyebrow">? ${t("Gratis & Pro")}</p>
+        <h2>${t("Gratis starten, upgraden wanneer jij wil")}</h2>
+        <p class="muted">${t("Gratis: eerste 50 projecten + offline editor. Pro: alle 161 projecten, meer AI-hulp en Pro-certificaat.")}</p>
+      </div>
+      <div class="home-donate-actions">
+        <a class="btn brand" href="#/pro">${t("Bekijk Pro")}</a>
+        <a class="btn ghost" href="projecten/">${t("Alle projecten")}</a>
       </div>
     </section>
 

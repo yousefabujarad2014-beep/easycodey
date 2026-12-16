@@ -97,6 +97,9 @@ function head({ title, description, canonical, image, prefix, extraLd }) {
   return `<meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <script>
+    if (location.hostname === "yousefabujarad2014-beep.github.io") {
+      location.replace("https://easycodey.com/" + location.pathname.replace(/^\/easycodey\/?/, "/") + location.search + location.hash);
+    }
     if (location.protocol === "http:" && !/^(localhost|127\\.0\\.0\\.1)$/.test(location.hostname)) {
       location.replace("https://" + location.host + location.pathname + location.search + location.hash);
     }

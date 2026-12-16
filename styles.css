@@ -11354,3 +11354,8 @@ select.pv-input option {
 /* v45 pay methods */
 .pro-pay-switch{display:flex;flex-wrap:wrap;gap:10px}
 .pro-digital-note{margin:0 0 10px}
+
+/* v47 home pro card */
+.home-pro-card{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:18px 0;padding:20px 22px}
+.home-pro-card h2{margin:4px 0 6px;font-size:1.3rem}
+@media (max-width:700px){.home-pro-card{flex-direction:column;align-items:flex-start}}

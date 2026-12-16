@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <script>
+    if (location.hostname === "yousefabujarad2014-beep.github.io") {
+      location.replace("https://easycodey.com/" + location.search + location.hash);
+    }
     if (location.protocol === "http:" && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
       location.replace("https://" + location.host + location.pathname + location.search + location.hash);
     }
@@ -789,10 +792,21 @@
 
       window.__easycodeyBoot = function () {
         window.__easycodeyBooted = true;
+        try { sessionStorage.removeItem("easycodey.boot.retry"); } catch (e) {}
         if (timer) clearTimeout(timer);
       };
-      window.__easycodeyBootFail = showFallback;
-      timer = window.setTimeout(showFallback, 8000);
+      window.__easycodeyBootFail = function () {
+        try {
+          var key = "easycodey.boot.retry";
+          if (!sessionStorage.getItem(key)) {
+            sessionStorage.setItem(key, "1");
+            window.location.reload();
+            return;
+          }
+        } catch (e) {}
+        showFallback();
+      };
+      timer = window.setTimeout(showFallback, 15000);
     })();
   </script>
   <script>
