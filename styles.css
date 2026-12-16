@@ -11350,3 +11350,7 @@ select.pv-input option {
 .home-donate-card h2{margin:4px 0 6px;font-size:1.3rem}
 .home-donate-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 @media (max-width:700px){.home-donate-card{flex-direction:column;align-items:flex-start}}
+
+/* v45 pay methods */
+.pro-pay-switch{display:flex;flex-wrap:wrap;gap:10px}
+.pro-digital-note{margin:0 0 10px}

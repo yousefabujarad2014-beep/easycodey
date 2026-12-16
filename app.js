@@ -96,7 +96,7 @@ function showCodeFallback(root) {
 }
 
 const LIVE_URL = "https://easycodey.com/";
-const APP_VERSION = "v45";
+const APP_VERSION = "v46";
 const VOICE_KEY = "easycodey.ai.voice.v1";
 const OWNER_CODE_HASH = "j0qwup";
 const OWNER_SESSION_KEY = "easycodey.owner.unlocked.v1";
@@ -4312,10 +4312,10 @@ function renderPro(params = new URLSearchParams()) {
         )}</p>
       </div>
       <div class="pro-pay-switch" role="group" aria-label="${t("Betaalmethode")}">
-        <button type="button" class="pay-method${method === "paypal" ? " is-active" : ""}" data-action="pro-pay-method" data-method="paypal" aria-pressed="${method === "paypal"}">PayPal</button>
-        <button type="button" class="pay-method${method === "googlepay" ? " is-active" : ""}" data-action="pro-pay-method" data-method="googlepay" aria-pressed="${method === "googlepay"}">Google Pay</button>
-        <button type="button" class="pay-method${method === "applepay" ? " is-active" : ""}" data-action="pro-pay-method" data-method="applepay" aria-pressed="${method === "applepay"}">Apple Pay</button>
-        <button type="button" class="pay-method${method === "bank" ? " is-active" : ""}" data-action="pro-pay-method" data-method="bank" aria-pressed="${method === "bank"}">${t("Bankapp")}</button>
+        <button type="button" class="pay-method${method === "paypal" ? " is-active" : ""}" data-action="pro-pay-method" data-method="paypal" aria-pressed="${method === "paypal"}">??? PayPal</button>
+        <button type="button" class="pay-method${method === "googlepay" ? " is-active" : ""}" data-action="pro-pay-method" data-method="googlepay" aria-pressed="${method === "googlepay"}">G Pay</button>
+        <button type="button" class="pay-method${method === "applepay" ? " is-active" : ""}" data-action="pro-pay-method" data-method="applepay" aria-pressed="${method === "applepay"}">? Apple Pay</button>
+        <button type="button" class="pay-method${method === "bank" ? " is-active" : ""}" data-action="pro-pay-method" data-method="bank" aria-pressed="${method === "bank"}">?? ${t("Bankapp / QR")}</button>
       </div>
       <div class="pro-pay-method-body">
         ${usesPaypal
