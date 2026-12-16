@@ -96,7 +96,7 @@ function showCodeFallback(root) {
 }
 
 const LIVE_URL = "https://easycodey.com/";
-const APP_VERSION = "v46";
+const APP_VERSION = "v46.1";
 const VOICE_KEY = "easycodey.ai.voice.v1";
 const OWNER_CODE_HASH = "j0qwup";
 const OWNER_SESSION_KEY = "easycodey.owner.unlocked.v1";
@@ -4321,7 +4321,7 @@ function renderPro(params = new URLSearchParams()) {
         ${usesPaypal
           ? (canPaypal
             ? `<div class="pro-digital-pay">
-                <p class="muted pro-digital-note">${method === "googlepay" ? t("Kies Google Pay in de veilige checkout (als het op jouw toestel beschikbaar is).") : method === "applepay" ? t("Kies Apple Pay in de veilige checkout (op Apple-toestellen waar dit beschikbaar is).") : t("Betaal veilig online.")}</p>
+                <p class="muted pro-digital-note">${method === "googlepay" ? t("Kies Google Pay in de veilige checkout. Dat kan met dezelfde kaart via Google Pay (als het beschikbaar is).") : method === "applepay" ? t("Kies Apple Pay in de veilige checkout (op Apple-toestellen waar dit beschikbaar is).") : t("Betaal veilig online.")}</p>
                 ${paypalSlot("paypal-pro", method === "googlepay" ? "Betaal met Google Pay" : method === "applepay" ? "Betaal met Apple Pay" : "Betaal met PayPal", "Na je betaling vraag je hieronder je code aan.")}
               </div>`
             : `<p class="paypal-fallback">${t("Online betalen is nu niet beschikbaar. Kies Bankapp of mail ons.")}</p>`)
