@@ -96,7 +96,7 @@ function showCodeFallback(root) {
 }
 
 const LIVE_URL = "https://easycodey.com/";
-const APP_VERSION = "v46.1";
+const APP_VERSION = "v46.2";
 const VOICE_KEY = "easycodey.ai.voice.v1";
 const OWNER_CODE_HASH = "j0qwup";
 const OWNER_SESSION_KEY = "easycodey.owner.unlocked.v1";
@@ -4362,7 +4362,7 @@ function renderPro(params = new URLSearchParams()) {
         <div class="pro-request-status" id="pro-request-status" role="status" hidden></div>
         <p class="pro-request-fallback" id="pro-request-fallback" hidden></p>
         <p class="pro-pay-note">${t(
-          "Je code komt per e-mail zodra we je betaling zien. Er wordt niets automatisch verlengd."
+          "Je code komt per e-mail zodra we je betaling zien. Er wordt niets automatisch verlengd. Heb je al een code? Vul hem bovenaan in via “Ik heb een code”."
         )}</p>
       </div>
       <p class="pro-pay-help">
