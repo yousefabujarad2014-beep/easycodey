@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: https://yousefabujarad2014-beep.github.io/easycodey/sitemap.xml
+Sitemap: https://easycodey.com/sitemap.xml

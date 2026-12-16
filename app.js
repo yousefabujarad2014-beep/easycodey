@@ -95,8 +95,8 @@ function showCodeFallback(root) {
   }
 }
 
-const LIVE_URL = "https://yousefabujarad2014-beep.github.io/easycodey/";
-const APP_VERSION = "v40";
+const LIVE_URL = "https://easycodey.com/";
+const APP_VERSION = "v41";
 const VOICE_KEY = "easycodey.ai.voice.v1";
 const OWNER_CODE_HASH = "j0qwup";
 const OWNER_SESSION_KEY = "easycodey.owner.unlocked.v1";

@@ -15,7 +15,7 @@ import { fileURLToPath } from "node:url";
 import { IDEAS, CATEGORY_META, coverFor, minutesOf } from "../data/index.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const SITE = "https://yousefabujarad2014-beep.github.io/easycodey";
+const SITE = "https://easycodey.com";
 const CONTACT_PHONE_DISPLAY = "+32 466 47 66 52";
 const CONTACT_PHONE_TEL = "+32466476652";
 const CONTACT_WHATSAPP = "https://wa.me/32466476652";

@@ -11,7 +11,7 @@ import {
 } from "../data/index.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const SITE = "https://yousefabujarad2014-beep.github.io/easycodey";
+const SITE = "https://easycodey.com";
 const errors = [];
 const warnings = [];
 
