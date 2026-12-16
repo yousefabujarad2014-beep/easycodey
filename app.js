@@ -96,7 +96,7 @@ function showCodeFallback(root) {
 }
 
 const LIVE_URL = "https://easycodey.com/";
-const APP_VERSION = "v44";
+const APP_VERSION = "v45";
 const VOICE_KEY = "easycodey.ai.voice.v1";
 const OWNER_CODE_HASH = "j0qwup";
 const OWNER_SESSION_KEY = "easycodey.owner.unlocked.v1";
@@ -4212,7 +4212,8 @@ function renderPro(params = new URLSearchParams()) {
   const chosenPlan = pro.PRO_PLANS.find((item) => item.id === selectedProPlan) || pro.PRO_PLANS[1];
   selectedProPlan = chosenPlan.id;
   const canPaypal = Boolean(paypalPlanButtonId(chosenPlan.id));
-  const method = canPaypal && selectedPayMethod !== "bank" ? "paypal" : "bank";
+  const method = !canPaypal ? "bank" : (["paypal","googlepay","applepay","bank"].includes(selectedPayMethod) ? selectedPayMethod : "paypal");
+  const usesPaypal = method !== "bank";
   const bankQr = paymentQrSvg(chosenPlan);
   const paymentRef = chosenPlan.id === "levenslang"
     ? "EasyCodey Pro levenslang"
@@ -4310,50 +4311,40 @@ function renderPro(params = new URLSearchParams()) {
           "Daarna vraag je je code aan."
         )}</p>
       </div>
-      ${
-        canPaypal
-          ? `<div class="pro-pay-switch" role="group" aria-label="${t("Betaalmethode")}">
-              <button type="button" class="pay-method${
-                method === "paypal" ? " is-active" : ""
-              }" data-action="pro-pay-method" data-method="paypal" aria-pressed="${
-                method === "paypal"
-              }">💳 ${t("PayPal")}</button>
-              <button type="button" class="pay-method${
-                method === "bank" ? " is-active" : ""
-              }" data-action="pro-pay-method" data-method="bank" aria-pressed="${
-                method === "bank"
-              }">🏦 ${t("Bankapp")}</button>
-            </div>`
-          : ""
-      }
+      <div class="pro-pay-switch" role="group" aria-label="${t("Betaalmethode")}">
+        <button type="button" class="pay-method${method === "paypal" ? " is-active" : ""}" data-action="pro-pay-method" data-method="paypal" aria-pressed="${method === "paypal"}">PayPal</button>
+        <button type="button" class="pay-method${method === "googlepay" ? " is-active" : ""}" data-action="pro-pay-method" data-method="googlepay" aria-pressed="${method === "googlepay"}">Google Pay</button>
+        <button type="button" class="pay-method${method === "applepay" ? " is-active" : ""}" data-action="pro-pay-method" data-method="applepay" aria-pressed="${method === "applepay"}">Apple Pay</button>
+        <button type="button" class="pay-method${method === "bank" ? " is-active" : ""}" data-action="pro-pay-method" data-method="bank" aria-pressed="${method === "bank"}">${t("Bankapp")}</button>
+      </div>
       <div class="pro-pay-method-body">
-        ${
-          method === "paypal"
-            ? paypalSlot(
-                "paypal-pro",
-                "Betaal direct met PayPal",
-                "Na je betaling vraag je hieronder je code aan."
-              )
-            : `<div class="pro-bank-pay">
-                ${
-                  bankQr
-                    ? `<div class="pro-pay-qr" role="img" aria-label="${t(
-                        "Betaal-QR voor EasyCodey Pro"
-                      )} ${e(t(chosenPlan.name))}">${bankQr}</div>`
-                    : `<p class="pro-pay-error">${t("De QR kon niet geladen worden. Herlaad de pagina of mail ons.")}</p>`
-                }
-                <div class="pro-bank-details">
-                  <dl class="pro-pay-details">
-                    <div><dt>${t("Naam")}</dt><dd>${e(payName())}</dd></div>
-                    <div><dt>${t("IBAN")}</dt><dd>${e(formatIban(payIban()))}</dd></div>
-                    <div><dt>${t("Bedrag")}</dt><dd>€ ${pro.formatPrice(chosenPlan.price)}</dd></div>
-                    <div><dt>${t("Mededeling")}</dt><dd>${t(paymentRef)}</dd></div>
-                  </dl>
-                  <button class="btn ghost tiny" type="button" data-action="copy-pro-payment" data-summary="${e(
-                    bankSummary
-                  )}">${t("Kopieer betaalgegevens")}</button>
-                </div>
+        ${usesPaypal
+          ? (canPaypal
+            ? `<div class="pro-digital-pay">
+                <p class="muted pro-digital-note">${method === "googlepay" ? t("Kies Google Pay in de veilige checkout (als het op jouw toestel beschikbaar is).") : method === "applepay" ? t("Kies Apple Pay in de veilige checkout (op Apple-toestellen waar dit beschikbaar is).") : t("Betaal veilig online.")}</p>
+                ${paypalSlot("paypal-pro", method === "googlepay" ? "Betaal met Google Pay" : method === "applepay" ? "Betaal met Apple Pay" : "Betaal met PayPal", "Na je betaling vraag je hieronder je code aan.")}
               </div>`
+            : `<p class="paypal-fallback">${t("Online betalen is nu niet beschikbaar. Kies Bankapp of mail ons.")}</p>`)
+          : `<div class="pro-bank-pay">
+              ${
+                bankQr
+                  ? `<div class="pro-pay-qr" role="img" aria-label="${t(
+                      "Betaal-QR voor EasyCodey Pro"
+                    )} ${e(t(chosenPlan.name))}">${bankQr}</div>`
+                  : `<p class="pro-pay-error">${t("De QR kon niet geladen worden. Herlaad de pagina of mail ons.")}</p>`
+              }
+              <div class="pro-bank-details">
+                <dl class="pro-pay-details">
+                  <div><dt>${t("Naam")}</dt><dd>${e(payName())}</dd></div>
+                  <div><dt>${t("IBAN")}</dt><dd>${e(formatIban(payIban()))}</dd></div>
+                  <div><dt>${t("Bedrag")}</dt><dd>? ${pro.formatPrice(chosenPlan.price)}</dd></div>
+                  <div><dt>${t("Mededeling")}</dt><dd>${t(paymentRef)}</dd></div>
+                </dl>
+                <button class="btn ghost tiny" type="button" data-action="copy-pro-payment" data-summary="${e(
+                  bankSummary
+                )}">${t("Kopieer betaalgegevens")}</button>
+              </div>
+            </div>`
         }
       </div>
       <div class="pro-pay-request">
@@ -7467,7 +7458,8 @@ document.addEventListener("click", async (event) => {
     if (action === "activate-pro") activateProFromForm();
     if (action === "pro-paid") requestProCode(actionEl.dataset.plan || selectedProPlan);
     if (action === "pro-pay-method") {
-      selectedPayMethod = actionEl.dataset.method === "bank" ? "bank" : "paypal";
+      const m = actionEl.dataset.method || "paypal";
+      selectedPayMethod = ["bank","paypal","googlepay","applepay"].includes(m) ? m : "paypal";
       renderPro(new URLSearchParams(location.hash.split("?")[1] || ""));
       window.setTimeout(
         () => document.querySelector("#betalen")?.scrollIntoView({ behavior: "smooth", block: "start" }),
