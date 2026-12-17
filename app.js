@@ -96,7 +96,7 @@ function showCodeFallback(root) {
 }
 
 const LIVE_URL = "https://easycodey.com/";
-const APP_VERSION = "v47";
+const APP_VERSION = "v47.1";
 const VOICE_KEY = "easycodey.ai.voice.v1";
 const OWNER_CODE_HASH = "j0qwup";
 const OWNER_SESSION_KEY = "easycodey.owner.unlocked.v1";
@@ -2149,7 +2149,7 @@ function renderHome(params) {
         <h1>Kies een project.<br /><span class="grad">Bouw het echt.</span></h1>
         <p class="hero-sub">
           ${ideas.length} Python-projecten met uitleg, code en een stappenplan.
-          Bewaar je voortgang, programmeer zelf in de browser en vraag de AI-coach om hulp.
+          De eerste 50 zijn gratis. Bewaar je voortgang en programmeer zelf in de browser.
         </p>
         ${renderStreakChip()}
         ${renderXpChip()}
