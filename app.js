@@ -96,7 +96,7 @@ function showCodeFallback(root) {
 }
 
 const LIVE_URL = "https://easycodey.com/";
-const APP_VERSION = "v47.1";
+const APP_VERSION = "v48";
 const VOICE_KEY = "easycodey.ai.voice.v1";
 const OWNER_CODE_HASH = "j0qwup";
 const OWNER_SESSION_KEY = "easycodey.owner.unlocked.v1";
@@ -6320,6 +6320,40 @@ async function prepareOfflinePython(button) {
     }
     toast("Python kon niet worden gedownload. Probeer het later opnieuw.");
   }
+}
+
+const PYTHON_LOAD_FACTS = [
+  "Wist je dat? Python is genoemd naar Monty Python, niet naar de slang.",
+  "Wist je dat? Python wordt gebruikt door NASA, Google en Spotify.",
+  "Wist je dat? Met print() toon je tekst op het scherm.",
+  "Wist je dat? In Python is inspringen (spaties) heel belangrijk.",
+  "Wist je dat? Variabelen zijn doosjes waar je een waarde in bewaart.",
+  "Wist je dat? Met een for-lus kun je iets meerdere keren herhalen."
+];
+let pythonLoadTimer = null;
+function startPythonLoadUI(statusEl) {
+  if (!statusEl || pyodideLoaded) return;
+  const fact = PYTHON_LOAD_FACTS[Math.floor(Math.random() * PYTHON_LOAD_FACTS.length)];
+  let pct = 8;
+  statusEl.className = "playground-status busy";
+  statusEl.innerHTML = `<span class="py-load"><span class="py-load-top"><strong>Python laden...</strong><span class="py-load-pct">8%</span></span><span class="py-load-bar" aria-hidden="true"><i style="width:8%"></i></span><span class="py-load-fact">${fact}</span></span>`;
+  clearInterval(pythonLoadTimer);
+  pythonLoadTimer = setInterval(() => {
+    pct = Math.min(92, pct + Math.max(1, Math.round((95 - pct) / 8)));
+    const pctEl = statusEl.querySelector('.py-load-pct');
+    const bar = statusEl.querySelector('.py-load-bar i');
+    if (pctEl) pctEl.textContent = pct + '%';
+    if (bar) bar.style.width = pct + '%';
+  }, 700);
+}
+function finishPythonLoadUI(statusEl, ok = true) {
+  clearInterval(pythonLoadTimer);
+  pythonLoadTimer = null;
+  if (!statusEl) return;
+  const bar = statusEl.querySelector('.py-load-bar i');
+  const pctEl = statusEl.querySelector('.py-load-pct');
+  if (bar) bar.style.width = '100%';
+  if (pctEl) pctEl.textContent = '100%';
 }
 
 function loadPyodideRuntime() {
