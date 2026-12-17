@@ -96,7 +96,7 @@ function showCodeFallback(root) {
 }
 
 const LIVE_URL = "https://easycodey.com/";
-const APP_VERSION = "v48";
+const APP_VERSION = "v48.1";
 const VOICE_KEY = "easycodey.ai.voice.v1";
 const OWNER_CODE_HASH = "j0qwup";
 const OWNER_SESSION_KEY = "easycodey.owner.unlocked.v1";
@@ -1823,7 +1823,7 @@ function cleanUsernameFromAddress() {
     const url = new URL(location.href);
     let changed = false;
     for (const key of keys) {
-      if (isProfileName(url.searchParams.get(key))) {
+      if (isAutofillJunk(url.searchParams.get(key))) {
         url.searchParams.delete(key);
         changed = true;
       }
@@ -1860,7 +1860,7 @@ function resetHomeState(params) {
   const query = params.get("q") || "";
   // Sommige browsers vullen het zoekveld met de opgeslagen gebruikersnaam.
   // Dat is geen echte zoekopdracht: laat hem dan weg.
-  homeState.q = isProfileName(query) ? "" : query;
+  homeState.q = isAutofillJunk(query) ? "" : query;
   homeState.category = CATEGORIES.includes(params.get("categorie")) ? params.get("categorie") : "Alle";
   homeState.level = LEVELS.includes(params.get("niveau")) ? params.get("niveau") : "Alle";
   homeState.duration = DURATION_FILTERS.some((item) => item.id === params.get("duur"))
@@ -2161,7 +2161,7 @@ function renderHome(params) {
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
               <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path>
             </svg>
-            <input id="home-search" name="zoek" type="search" placeholder="${t("Zoek op titel, vaardigheid of onderwerp?")}" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="${t("Zoek een project")}" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other" />
+            <input id="home-search" name="easycodey-project-search" type="search" placeholder="${t("Zoek op titel, vaardigheid of onderwerp?")}" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="${t("Zoek een project")}" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other" />
           </label>
         </div>
         <div class="hero-quick-links" aria-label="${t("Snel starten")}">
@@ -4374,7 +4374,7 @@ function renderPro(params = new URLSearchParams()) {
         <div class="pro-request-status" id="pro-request-status" role="status" hidden></div>
         <p class="pro-request-fallback" id="pro-request-fallback" hidden></p>
         <p class="pro-pay-note">${t(
-          "Je code komt per e-mail zodra we je betaling zien. Er wordt niets automatisch verlengd. Heb je al een code? Vul hem bovenaan in via “Ik heb een code”."
+          "Je code komt per e-mail zodra we je betaling zien. Er wordt niets automatisch verlengd."
         )}</p>
       </div>
       <p class="pro-pay-help">
