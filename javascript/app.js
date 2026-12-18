@@ -191,7 +191,36 @@ const PROJECTS = [
       { title: "Winnaar bepalen", text: "Vergelijk keuzes.", code: "function winnaar(jij, cpu){\n  if(jij===cpu) return 'gelijk';\n  if((jij==='steen'&&cpu==='schaar')||(jij==='papier'&&cpu==='steen')||(jij==='schaar'&&cpu==='papier')) return 'jij wint';\n  return 'computer wint';\n}\nconsole.log(winnaar('steen','schaar'));" }
     ],
     starter: "const opties = ['steen','papier','schaar'];\nfunction speel(jij){\n  const cpu = opties[Math.floor(Math.random()*opties.length)];\n  let uitkomst='computer wint';\n  if(jij===cpu) uitkomst='gelijk';\n  else if((jij==='steen'&&cpu==='schaar')||(jij==='papier'&&cpu==='steen')||(jij==='schaar'&&cpu==='papier')) uitkomst='jij wint';\n  console.log('Jij: ' + jij + ' | Computer: ' + cpu + ' => ' + uitkomst);\n}\nspeel('steen');\nspeel('papier');\nspeel('schaar');\n"
+  },
+  {
+    id:"tafels", title:"Tafels oefenen", level:"Beginner", minutes:15, tag:"Educatie",
+    summary:"Print de tafels van een getal.",
+    learn:["loops","rekenen","functies"],
+    steps:[{title:"Een tafel",text:"Gebruik een for-lus.",code:"for(let i=1;i<=10;i++){ console.log('3 x '+i+' = '+(3*i)); }"}],
+    starter:"function tafel(van){\n  for(let i=1;i<=10;i++) console.log(van + ' x ' + i + ' = ' + (van*i));\n}\ntafel(7);\n"
+  },
+  {
+    id:"namen-lijst", title:"Namen sorteren", level:"Beginner", minutes:15, tag:"Basis",
+    summary:"Sorteer een lijst namen alfabetisch.",
+    learn:["arrays","sort"],
+    steps:[{title:"Sorteren",text:"Arrays hebben een sort() functie.",code:"const namen=['Sam','Amina','Bo','Lina'];\nnamen.sort();\nconsole.log(namen);"}],
+    starter:"const namen = ['Noor','Ali','Zara','Ben','Mila'];\nnamen.sort();\nconsole.log('Gesorteerd:');\nfor(const n of namen) console.log('- ' + n);\n"
+  },
+  {
+    id:"kleur-mixer", title:"Kleur mixer", level:"Gemiddeld", minutes:20, tag:"Web",
+    summary:"Meng RGB-kleuren met sliders.",
+    learn:["DOM","inputs","stijl"], mode:"web",
+    steps:[{title:"Sliders",text:"Gebruik input type range voor R, G en B.",code:"<input type='range' min='0' max='255'>"}],
+    starter:"<!DOCTYPE html>\n<html><body style='font-family:system-ui;padding:30px;background:#faf8f3'>\n  <h1>Kleur mixer</h1>\n  <label>R <input id='r' type='range' min='0' max='255' value='31'></label><br>\n  <label>G <input id='g' type='range' min='0' max='255' value='106'></label><br>\n  <label>B <input id='b' type='range' min='0' max='255' value='69'></label>\n  <div id='box' style='width:180px;height:120px;border-radius:16px;margin-top:16px;border:1px solid #ccc'></div>\n  <p id='val'></p>\n<script>\nfunction upd(){const r=rEl.value,g=gEl.value,b=bEl.value;const c='rgb('+r+','+g+','+b+')';box.style.background=c;val.textContent=c;}\nconst rEl=document.getElementById('r'),gEl=document.getElementById('g'),bEl=document.getElementById('b'),box=document.getElementById('box'),val=document.getElementById('val');\n[rEl,gEl,bEl].forEach(e=>e.addEventListener('input',upd));upd();\n</script>\n</body></html>"
+  },
+  {
+    id:"klok-tekst", title:"Groet op tijd", level:"Beginner", minutes:10, tag:"Basis",
+    summary:"Geef een groet op basis van het uur.",
+    learn:["Date","if/else","functies"],
+    steps:[{title:"Uur ophalen",text:"Gebruik new Date().getHours().",code:"const uur = new Date().getHours();\nconsole.log(uur);"},{title:"Beslissen",text:"Kies een groet met if/else.",code:"const uur = new Date().getHours();\nif(uur < 12) console.log('Goedemorgen');\nelse if(uur < 18) console.log('Goedemiddag');\nelse console.log('Goedenavond');"}],
+    starter:"function groet(){\n  const uur = new Date().getHours();\n  if(uur < 12) return 'Goedemorgen!';\n  if(uur < 18) return 'Goedemiddag!';\n  return 'Goedenavond!';\n}\nconsole.log(groet());\nconsole.log('Het is nu uur: ' + new Date().getHours());\n"
   }
+
 ];
 
 const store = {

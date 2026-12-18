@@ -138,6 +138,46 @@ const PROJECTS = [
       {title:"Botsing", text:"Als asteroïde schip raakt: stop spel.", blocks:["als <raak ik [schip]?> dan","zeg [Game over]","stop alle"]},
       {title:"Score", text:"Tel punten hoe langer je overleeft.", blocks:["verander [score] met 1","wacht 1 sec"]}
     ]
+  },
+  {
+    id:"klikker", title:"Klikker-spel", level:"Beginner", minutes:15, tag:"Games",
+    summary:"Klik op de sprite om punten te scoren.",
+    learn:["variabelen","gebeurtenissen"],
+    steps:[
+      {title:"Score variabele", text:"Maak variabele 'score'.", blocks:["maak variabele [score]","maak [score] 0"]},
+      {title:"Klikken", text:"Wanneer op sprite geklikt: verander score met 1.", blocks:["wanneer op deze sprite wordt geklikt","verander [score] met 1"]},
+      {title:"Beweeg", text:"Laat de sprite naar een willekeurige plek gaan na elke klik.", blocks:["ga naar willekeurige positie"]}
+    ]
+  },
+  {
+    id:"weer-verhaal", title:"Weer-verhaal", level:"Beginner", minutes:15, tag:"Creatief",
+    summary:"Verander achtergrond en tekst op basis van een keuze.",
+    learn:["uiterlijken","berichten","als/dan"],
+    steps:[
+      {title:"Vraag", text:"Vraag 'Wat voor weer is het? (zon/regen)'", blocks:["vraag [Wat voor weer is het? zon/regen] en wacht"]},
+      {title:"Kies", text:"Als antwoord = zon: verander achtergrond naar strand. Als regen: naar regen.", blocks:["als <(antwoord) = [zon]> dan","verander achtergrond naar [strand]"]},
+      {title:"Reageer", text:"Laat de sprite iets zeggen passend bij het weer.", blocks:["zeg [Fijne zonnige dag!] 2 sec"]}
+    ]
+  },
+  {
+    id:"naam-animatie", title:"Naam-animatie", level:"Beginner", minutes:10, tag:"Creatief",
+    summary:"Animeer de letters van je naam.",
+    learn:["uiterlijken","gebeurtenissen","lussen"],
+    steps:[
+      {title:"Letters", text:"Maak sprites voor elke letter van je naam.", blocks:["Kies letter-sprites"]},
+      {title:"Effect", text:"Wanneer op letter geklikt: verander kleureffect en draai.", blocks:["wanneer op deze sprite wordt geklikt","verander [kleur] effect met 25","draai ↻ 15 graden"]},
+      {title:"Herhaal", text:"Gebruik een herhaal-lus voor een dans-effect.", blocks:["herhaal 10","verander kleureffect met 25","wacht 0.1 sec"]}
+    ]
+  },
+  {
+    id:"rekenquiz", title:"Rekenquiz", level:"Beginner", minutes:20, tag:"Educatie",
+    summary:"Maak een simpele rekensom-quiz.",
+    learn:["variabelen","vraag","als/dan"],
+    steps:[
+      {title:"Som maken", text:"Maak variabelen a en b met willekeurige getallen.", blocks:["maak [a] (willekeurig getal tussen 1 en 10)","maak [b] (willekeurig getal tussen 1 en 10)"]},
+      {title:"Vraag", text:"Vraag naar de som (a + b).", blocks:["vraag (voeg (a) en (voeg [ + ] en (b)) samen) en wacht"]},
+      {title:"Controle", text:"Als antwoord juist is: zeg Goed! en geef punt.", blocks:["als <(antwoord) = ((a) + (b))> dan","verander [score] met 1"]}
+    ]
   }
 ];
 
