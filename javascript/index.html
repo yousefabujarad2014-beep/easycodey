@@ -3,140 +3,51 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EasyJavaScripty - Leer JavaScript</title>
-  <meta name="description" content="Leer JavaScript met simpele projecten en een werkende editor in je browser." />
+  <title>EasyJavaScripty - Leer JavaScript met projecten</title>
+  <meta name="description" content="EasyJavaScripty: leer JavaScript door echte projecten te bouwen. Stap voor stap, met een werkende editor in je browser." />
+  <meta name="theme-color" content="#1f6a45" />
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="../assets/fonts/fonts.css" />
-  <style>
-    body{margin:0;background:#f7f5ef;color:#1d1b16;font-family:Plus Jakarta Sans,system-ui,sans-serif}
-    .wrap{max-width:1000px;margin:0 auto;padding:24px}
-    .top{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:20px}
-    .brand{font-size:1.4rem;font-weight:800;text-decoration:none;color:inherit}
-    .switch{display:flex;gap:8px;flex-wrap:wrap}
-    .pill{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;border:1px solid #d9d2c3;background:#fff;text-decoration:none;color:inherit;font-weight:700}
-    .pill.active{background:#1f6a45;color:#fff;border-color:#1f6a45}
-    .hero,.panel,.card{background:#fff;border:1px solid #e5ddd0;border-radius:20px}
-    .hero{padding:28px;box-shadow:0 8px 24px rgba(0,0,0,.04)}
-    .eyebrow{font-weight:800;color:#1f6a45;margin:0 0 8px}
-    h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.05;margin:0 0 12px}
-    .lead{font-size:1.05rem;line-height:1.6;max-width:720px;color:#4f4a40}
-    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:18px}
-    .card{padding:18px}
-    .card h3{margin:0 0 8px}.muted{color:#5a564d}
-    .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
-    .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 16px;border-radius:12px;border:1px solid #d9d2c3;background:#fff;color:inherit;text-decoration:none;font-weight:700;cursor:pointer;font:inherit}
-    .btn.brand{background:#1f6a45;color:#fff;border-color:#1f6a45}
-    .panel{padding:20px;margin-top:18px}
-    .editor{width:100%;min-height:180px;border:1px solid #d9d2c3;border-radius:14px;padding:14px;font:14px/1.5 ui-monospace,SFMono-Regular,monospace;resize:vertical}
-    .out{background:#1d1b16;color:#f4f1ea;border-radius:14px;padding:14px;min-height:90px;white-space:pre-wrap;font:14px/1.5 ui-monospace,SFMono-Regular,monospace}
-    .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-    @media (max-width:800px){.row{grid-template-columns:1fr}}
-    .lesson{border:1px solid #e5ddd0;border-radius:14px;padding:14px;background:#fcfaf6}
-    .lesson h4{margin:0 0 6px}
-  </style>
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="./styles-extra.css" />
 </head>
 <body>
-  <div class="wrap">
-    <div class="top">
-      <a class="brand" href="./">🟨 EasyJavaScripty</a>
-      <div class="switch" aria-label="Kies leerroute">
-        <a class="pill" href="../">🐍 Python</a>
-        <a class="pill active" href="./">🟨 JavaScript</a>
-        <a class="pill" href="../scratch/">🐱 Scratch</a>
-      </div>
-    </div>
-
-    <section class="hero">
-      <p class="eyebrow">Werkende JavaScript-versie</p>
-      <h1>Leer <span style="color:#d19a00">JavaScript</span> door te proberen.</h1>
-      <p class="lead">JavaScript maakt websites interactief. Hieronder kun je meteen code aanpassen en uitvoeren in je browser.</p>
-      <div class="actions">
-        <a class="btn brand" href="../">← Terug naar EasyCodey (Python)</a>
-        <a class="btn" href="../scratch/">🐱 Naar Scratch</a>
-      </div>
-    </section>
-
-    <div class="grid">
-      <div class="card"><h3>🌐 Voor websites</h3><p class="muted">Knoppen, formulieren, animaties en spelletjes in de browser.</p></div>
-      <div class="card"><h3>⚡ Werkt meteen</h3><p class="muted">Geen installatie nodig: JavaScript draait in je browser.</p></div>
-      <div class="card"><h3>🧠 Zelfde denkwerk</h3><p class="muted">Variabelen, functies, lussen en if/else lijken op Python.</p></div>
-    </div>
-
-    <section class="panel">
-      <h2 style="margin:0 0 8px">Probeer JavaScript</h2>
-      <p class="muted" style="margin:0 0 12px">Pas de code aan en klik op Uitvoeren.</p>
-      <div class="row">
-        <div>
-          <textarea id="code" class="editor" spellcheck="false">let naam = "EasyCodey";
-let punten = 3;
-
-console.log("Hallo " + naam + "!");
-console.log("Je hebt " + punten + " punten.");
-
-if (punten >= 3) {
-  console.log("Goed bezig!");
-}</textarea>
-          <div class="actions">
-            <button class="btn brand" id="run" type="button">▶ Uitvoeren</button>
-            <button class="btn" id="reset" type="button">Reset</button>
-          </div>
-        </div>
-        <div>
-          <div class="out" id="out">Uitvoer verschijnt hier.</div>
-        </div>
-      </div>
-    </section>
-
-    <section class="panel">
-      <h2 style="margin:0 0 10px">Starterprojecten</h2>
-      <div class="grid">
-        <div class="lesson"><h4>1. Hallo knop</h4><p class="muted">Toon een bericht bij een klik.</p><button class="btn" onclick="loadExample(0)">Laad voorbeeld</button></div>
-        <div class="lesson"><h4>2. Teller</h4><p class="muted">Tel omhoog met een variabele.</p><button class="btn" onclick="loadExample(1)">Laad voorbeeld</button></div>
-        <div class="lesson"><h4>3. Raad het getal</h4><p class="muted">Gebruik if/else en random.</p><button class="btn" onclick="loadExample(2)">Laad voorbeeld</button></div>
-        <div class="lesson"><h4>4. Naam groeter</h4><p class="muted">Maak een bericht met een naam.</p><button class="btn" onclick="loadExample(3)">Laad voorbeeld</button></div>
-      </div>
-    </section>
+  <a class="skip-link" href="#main">Ga naar de inhoud</a>
+  <div class="page-bg" aria-hidden="true">
+    <span class="orb orb-a"></span>
+    <span class="orb orb-b"></span>
+    <span class="grid-lines"></span>
   </div>
-<script>
-const examples = [
-`let kliks = 0;
-kliks = kliks + 1;
-console.log("Je klikte " + kliks + " keer.");
-console.log("Tip: verander de code en voer opnieuw uit.");`,
-`let teller = 0;
-for (let i = 0; i < 5; i++) {
-  teller++;
-  console.log("Teller is nu: " + teller);
-}`,
-`let geheim = Math.floor(Math.random() * 5) + 1;
-let gok = 3;
-console.log("Geheim getal (demo): " + geheim);
-console.log("Jouw gok: " + gok);
-if (gok === geheim) console.log("Goed geraden!");
-else console.log("Probeer opnieuw!");`,
-`function groet(naam) {
-  return "Hallo " + naam + "!";
-}
-console.log(groet("Sam"));
-console.log(groet("Amina"));`
-];
-const code = document.getElementById('code');
-const out = document.getElementById('out');
-document.getElementById('run').addEventListener('click', () => {
-  const logs = [];
-  const fakeConsole = { log: (...args) => logs.push(args.join(' ')) };
-  try {
-    const fn = new Function('console', code.value);
-    fn(fakeConsole);
-    out.textContent = logs.length ? logs.join('\n') : '(geen uitvoer)';
-  } catch (e) {
-    out.textContent = 'Fout: ' + e.message;
-  }
-});
-document.getElementById('reset').addEventListener('click', () => {
-  code.value = examples[0];
-  out.textContent = 'Uitvoer verschijnt hier.';
-});
-window.loadExample = (i) => { code.value = examples[i]; out.textContent = 'Voorbeeld geladen. Klik op Uitvoeren.'; window.scrollTo({top:0,behavior:'smooth'}); };
-</script>
+  <div class="site-shell">
+    <header class="site-header">
+      <a class="brand" href="#/" aria-label="EasyJavaScripty home">
+        <span class="brand-mark" aria-hidden="true">JS</span>
+        <span class="brand-name">EasyJavaScripty</span>
+      </a>
+      <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="site-nav">
+        <span></span><span></span><span></span>
+        <span class="sr-only">Menu</span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Hoofdmenu">
+        <a class="nav-link" data-route href="#/">Home</a>
+        <a class="nav-link" data-route href="#/projects">Projecten</a>
+        <a class="nav-link" data-route href="#/editor">Speelplaats</a>
+        <div class="track-switch" aria-label="Wissel leerroute">
+          <a class="track-pill" href="../">🐍 Python</a>
+          <a class="track-pill active" href="./">🟨 JavaScript</a>
+          <a class="track-pill" href="../scratch/">🐱 Scratch</a>
+        </div>
+      </nav>
+    </header>
+    <main id="main" class="site-main" tabindex="-1"></main>
+    <footer class="site-footer">
+      <p><span class="brand-name">EasyJavaScripty</span> — leer JavaScript door te bouwen.</p>
+      <p class="footer-links">
+        <a href="../">EasyCodey (Python)</a>
+        <a href="../scratch/">EasyScratchy</a>
+      </p>
+    </footer>
+  </div>
+  <script type="module" src="./app.js"></script>
 </body>
 </html>

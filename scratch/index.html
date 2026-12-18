@@ -4,70 +4,49 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>EasyScratchy - Leer programmeren met Scratch</title>
-  <meta name="description" content="EasyScratchy: leer programmeren met Scratch-blokken. Een simpele startpagina voor beginners." />
+  <meta name="description" content="EasyScratchy: leer programmeren met Scratch door echte projecten te bouwen. Stap voor stap, met blokken." />
+  <meta name="theme-color" content="#1f6a45" />
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="../assets/fonts/fonts.css" />
   <link rel="stylesheet" href="../styles.css" />
-  <style>
-    body{margin:0;background:var(--bg,#f7f5ef);color:var(--ink,#1d1b16);font-family:Plus Jakarta Sans,system-ui,sans-serif}
-    .wrap{max-width:980px;margin:0 auto;padding:24px}
-    .top{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:20px}
-    .brand{font-size:1.4rem;font-weight:800;text-decoration:none;color:inherit}
-    .switch{display:flex;gap:8px;flex-wrap:wrap}
-    .pill{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;border:1px solid #d9d2c3;background:#fff;text-decoration:none;color:inherit;font-weight:700}
-    .pill.active{background:#1f6a45;color:#fff;border-color:#1f6a45}
-    .hero{background:#fff;border:1px solid #e5ddd0;border-radius:24px;padding:28px;box-shadow:0 8px 24px rgba(0,0,0,.04)}
-    .eyebrow{font-weight:800;color:#1f6a45;margin:0 0 8px}
-    h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;margin:0 0 12px}
-    .lead{font-size:1.1rem;line-height:1.6;max-width:700px}
-    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:22px}
-    .card{background:#fff;border:1px solid #e5ddd0;border-radius:18px;padding:18px}
-    .card h3{margin:0 0 8px}
-    .muted{color:#5a564d}
-    .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
-    .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 16px;border-radius:12px;border:1px solid #d9d2c3;background:#fff;color:inherit;text-decoration:none;font-weight:700}
-    .btn.brand{background:#1f6a45;color:#fff;border-color:#1f6a45}
-    .note{margin-top:18px;padding:14px 16px;border-radius:14px;background:#f2ede3}
-  </style>
+  <link rel="stylesheet" href="./styles-extra.css" />
 </head>
 <body>
-  <div class="wrap">
-    <div class="top">
-      <a class="brand" href="./">🐱 EasyScratchy</a>
-      <div class="switch" aria-label="Kies leerroute">
-        <a class="pill" href="../">🐍 Python</a>
-        <a class="pill" href="../javascript/">🟨 JavaScript</a>
-        <a class="pill active" href="./">🐱 Scratch</a>
-      </div>
-    </div>
-    <section class="hero">
-      <p class="eyebrow">Aparte EasyScratchy-versie</p>
-      <h1>Leer programmeren met <span style="color:#f08a24">Scratch</span>.</h1>
-      <p class="lead">Scratch is perfect om te starten: je bouwt met blokken in plaats van typen. Zo leer je logisch denken, stappen plannen en fouten oplossen.</p>
-      <div class="actions">
-        <a class="btn brand" href="../">← Terug naar EasyCodey (Python)</a>
-        <a class="btn" href="https://scratch.mit.edu/" target="_blank" rel="noopener">Open Scratch ↗</a>
-      </div>
-      <div class="note"><strong>Binnenkort hier:</strong> EasyScratchy-projecten met stap-voor-stap uitleg, net zoals EasyCodey. Wil je nu al starten? Gebruik de knop “Open Scratch”.</div>
-    </section>
-    <div class="grid">
-      <div class="card"><h3>🧩 Blokken in plaats van typen</h3><p class="muted">Je sleept blokken. Geen typefouten, wel echte programmeerlogica.</p></div>
-      <div class="card"><h3>🎮 Snel iets maken</h3><p class="muted">Maak een spel, animatie of verhaal en zie meteen het resultaat.</p></div>
-      <div class="card"><h3>🧠 Goede basis</h3><p class="muted">Wat je leert in Scratch (loops, als-dan, variabelen) gebruik je later ook in Python/JavaScript.</p></div>
-    </div>
-    <div class="grid" style="margin-top:14px">
-      <div class="card"><h3>Verschil met Python</h3><p class="muted"><strong>Scratch:</strong> blokken, visueel, snel starten.<br><strong>Python:</strong> echte code typen, handig voor apps, tools, data en AI.</p></div>
-      <div class="card"><h3>Verschil met JavaScript</h3><p class="muted"><strong>Scratch:</strong> leren door blokken.<br><strong>JavaScript:</strong> code voor websites en interactieve pagina’s.</p></div>
-    </div>
-
-    <h2 style="margin:28px 0 10px">Starterprojecten</h2>
-    <div class="grid">
-      <div class="card"><h3>1. Bewegende kat</h3><p class="muted">Laat de kat bewegen met pijltjestoetsen.</p><p><strong>Blokken:</strong> wanneer groene vlag, herhaal, als toets ingedrukt.</p></div>
-      <div class="card"><h3>2. Dansfeest</h3><p class="muted">Laat twee sprites dansen met muziek.</p><p><strong>Blokken:</strong> volgende uiterlijk, speel geluid, wacht.</p></div>
-      <div class="card"><h3>3. Raad het getal</h3><p class="muted">De computer kiest een getal en jij raadt.</p><p><strong>Blokken:</strong> vraag, als/dan, variabele.</p></div>
-      <div class="card"><h3>4. Pong</h3><p class="muted">Stuiter een bal met een paddle.</p><p><strong>Blokken:</strong> keer om aan rand, raak ik, verander score.</p></div>
-      <div class="card"><h3>5. Animatieverhaal</h3><p class="muted">Maak een kort verhaal met twee personages.</p><p><strong>Blokken:</strong> zeg, wacht, wissel achtergrond.</p></div>
-      <div class="card"><h3>6. Vangspel</h3><p class="muted">Vang vallende objecten en tel punten.</p><p><strong>Blokken:</strong> ga naar willekeurige plek, verander y, score.</p></div>
-    </div>
+  <a class="skip-link" href="#main">Ga naar de inhoud</a>
+  <div class="page-bg" aria-hidden="true">
+    <span class="orb orb-a"></span>
+    <span class="orb orb-b"></span>
+    <span class="grid-lines"></span>
   </div>
+  <div class="site-shell">
+    <header class="site-header">
+      <a class="brand" href="#/" aria-label="EasyScratchy home">
+        <span class="brand-mark" aria-hidden="true" style="background:#f08a24">S</span>
+        <span class="brand-name">EasyScratchy</span>
+      </a>
+      <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="site-nav">
+        <span></span><span></span><span></span>
+        <span class="sr-only">Menu</span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Hoofdmenu">
+        <a class="nav-link" data-route href="#/">Home</a>
+        <a class="nav-link" data-route href="#/projects">Projecten</a>
+        <div class="track-switch" aria-label="Wissel leerroute">
+          <a class="track-pill" href="../">🐍 Python</a>
+          <a class="track-pill" href="../javascript/">🟨 JavaScript</a>
+          <a class="track-pill active" href="./">🐱 Scratch</a>
+        </div>
+      </nav>
+    </header>
+    <main id="main" class="site-main" tabindex="-1"></main>
+    <footer class="site-footer">
+      <p><span class="brand-name">EasyScratchy</span> — leer programmeren door te bouwen.</p>
+      <p class="footer-links">
+        <a href="../">EasyCodey (Python)</a>
+        <a href="../javascript/">EasyJavaScripty</a>
+      </p>
+    </footer>
+  </div>
+  <script type="module" src="./app.js"></script>
 </body>
 </html>

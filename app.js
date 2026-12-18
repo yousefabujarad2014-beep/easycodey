@@ -96,7 +96,7 @@ function showCodeFallback(root) {
 }
 
 const LIVE_URL = "https://easycodey.com/";
-const APP_VERSION = "v49.1";
+const APP_VERSION = "v50";
 const VOICE_KEY = "easycodey.ai.voice.v1";
 const OWNER_CODE_HASH = "j0qwup";
 const OWNER_SESSION_KEY = "easycodey.owner.unlocked.v1";
@@ -2227,12 +2227,12 @@ function renderHome(params) {
         <a class="track-choice" href="scratch/">
           <strong>?? Scratch</strong>
           <span>${t("Bouwen met blokken. Goed om logisch denken te leren zonder typen.")}</span>
-          <small>${t("Aparte EasyScratchy startpagina")}</small>
+          <small>${t("Aparte versie — werkt nu")}</small>
         </a>
         <a class="track-choice" href="javascript/">
           <strong>?? JavaScript</strong>
           <span>${t("Code voor websites en interactieve apps.")}</span>
-          <small>${t("Binnenkort")}</small>
+          <small>${t("Aparte versie — werkt nu")}</small>
         </a>
       </div>
     </section>

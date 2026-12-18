@@ -11378,3 +11378,10 @@ select.pv-input option {
 .track-choice small{font-weight:700;color:var(--green)}
 .track-choice.is-active{outline:2px solid rgba(31,106,69,.18);background:#f3fbf6}
 .dark .track-choice{background:rgba(255,255,255,.04)}
+
+/* v50 nav track switch */
+.nav-track-switch{display:inline-flex;gap:6px;align-items:center;margin-left:8px;padding-left:10px;border-left:1px solid rgba(0,0,0,.08)}
+.nav-track-link{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:10px;text-decoration:none;font-size:16px;border:1px solid transparent}
+.nav-track-link:hover{background:rgba(0,0,0,.04)}
+.nav-track-link.is-active{background:#eef7f1;border-color:#cfe3d6}
+@media(max-width:900px){.nav-track-switch{margin-left:0;padding-left:0;border-left:0}}
