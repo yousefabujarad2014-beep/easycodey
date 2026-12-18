@@ -105,6 +105,39 @@ const PROJECTS = [
       {title:"Aftellen", text:"Herhaal tot tijd = 0: wacht 1 sec, verander tijd met -1.", blocks:["herhaal tot <(tijd) = (0)>","wacht 1 sec","verander [tijd] met -1"]},
       {title:"Klaar", text:"Na de lus: zeg 'Tijd is om!' en speel een geluid.", blocks:["zeg [Tijd is om!]","start geluid [gong]"]}
     ]
+  },
+  {
+    id:"doolhof", title:"Doolhof", level:"Gemiddeld", minutes:30, tag:"Games",
+    summary:"Beweeg door een doolhof zonder de muur te raken.",
+    learn:["aanraken","besturing","als/dan"],
+    steps:[
+      {title:"Teken doolhof", text:"Maak een achtergrond met muren (één kleur).", blocks:["Kies/teken achtergrond met muren"]},
+      {title:"Speler bewegen", text:"Bestuur de speler met pijltjestoetsen.", blocks:["wanneer ⚑ aangeklikt","herhaal: als toets pijl rechts? verander x met 5 (enz.)"]},
+      {title:"Muur detecteren", text:"Als de speler de muurkleur raakt: ga terug naar start.", blocks:["als <raak ik kleur [muur]?> dan","ga naar x: -180 y: -120"]},
+      {title:"Finish", text:"Als je het doel raakt: zeg 'Gewonnen!'.", blocks:["als <raak ik [doel]?> dan","zeg [Gewonnen!] 2 sec"]}
+    ]
+  },
+  {
+    id:"virtueel-huisdier", title:"Virtueel huisdier", level:"Beginner", minutes:20, tag:"Creatief",
+    summary:"Maak een huisdier dat reageert op klikken.",
+    learn:["gebeurtenissen","uiterlijken","geluid"],
+    steps:[
+      {title:"Kies een dier", text:"Kies een sprite zoals een kat of hond.", blocks:["Kies een sprite"]},
+      {title:"Reageer op klik", text:"Wanneer op deze sprite wordt geklikt: zeg 'Hallo!' en speel geluid.", blocks:["Gebeurtenissen: wanneer op deze sprite wordt geklikt","zeg [Hallo!] 2 sec","start geluid [meow]"]},
+      {title:"Verander uiterlijk", text:"Laat het dier van uiterlijk veranderen.", blocks:["volgend uiterlijk","wacht 0.3 sec"]},
+      {title:"Honger variabele", text:"Maak variabele 'honger' en laat die oplopen/afnemen met knoppen.", blocks:["maak variabele [honger]","wanneer toets [h] ingedrukt: verander [honger] met -1"]}
+    ]
+  },
+  {
+    id:"ruimte-ontwijker", title:"Ruimte-ontwijker", level:"Gemiddeld", minutes:30, tag:"Games",
+    summary:"Ontwijk vallende asteroïden met je ruimteschip.",
+    learn:["klonen","random","botsing"],
+    steps:[
+      {title:"Ruimteschip", text:"Beweeg het schip links/rechts met pijltjestoetsen.", blocks:["als toets pijl links: verander x met -10"]},
+      {title:"Asteroïde", text:"Laat een asteroïde van boven naar beneden vallen op een willekeurige x.", blocks:["ga naar x: (willekeurig -200 tot 200) y: 180","herhaal: verander y met -5"]},
+      {title:"Botsing", text:"Als asteroïde schip raakt: stop spel.", blocks:["als <raak ik [schip]?> dan","zeg [Game over]","stop alle"]},
+      {title:"Score", text:"Tel punten hoe langer je overleeft.", blocks:["verander [score] met 1","wacht 1 sec"]}
+    ]
   }
 ];
 
@@ -119,6 +152,12 @@ const store = {
 
 function esc(s){ return String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'); }
 function byId(id){ return PROJECTS.find(p=>p.id===id); }
+function nextProjectLink(id){
+  const i = PROJECTS.findIndex(p=>p.id===id);
+  const next = PROJECTS[i+1];
+  if(!next) return '<a class="btn" href="#/projects">🎉 Je bent bij het einde</a>';
+  return `<a class="btn" href="#/project/${next.id}">Volgende: ${esc(next.title)} →</a>`;
+}
 
 function projectCard(p){
   const done = store.isDone(p.id);
@@ -186,6 +225,7 @@ function renderProject(id){
       <button class="btn brand" id="toggle-done">${done ? '✅ Klaar (klik om ongedaan te maken)' : 'Markeer als klaar'}</button>
       <a class="btn" href="https://scratch.mit.edu/projects/editor/" target="_blank" rel="noopener">Open Scratch editor ↗</a>
       <a class="btn" href="#/projects">Alle projecten</a>
+      ${nextProjectLink(p.id)}
     </div>
   </section>
   <section style="margin-top:18px"><h2>Stappen</h2>${steps}</section>

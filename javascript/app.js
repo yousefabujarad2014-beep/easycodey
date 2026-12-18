@@ -151,6 +151,46 @@ const PROJECTS = [
       { title: "Vragen bewaren", text: "Gebruik een array van objecten.", code: "const vragen = [\n  { v: 'Wat is 2+2?', opties: ['3','4','5'], goed: 1 }\n];" }
     ],
     starter: "<!DOCTYPE html>\n<html><body style=\"font-family:system-ui;padding:30px;max-width:560px;margin:0 auto;background:#faf8f3\">\n  <h1>Mini quiz</h1>\n  <p id=\"vraag\"></p>\n  <div id=\"opties\"></div>\n  <p id=\"score\"></p>\n<script>\nconst vragen=[\n  {v:'Wat doet console.log()?',o:['Toont tekst','Maakt een variabele','Stopt het programma'],g:0},\n  {v:'Welke waarde is een getal?',o:[\"'5'\",'5','vijf'],g:1},\n  {v:'Wat betekent === ?',o:['Is gelijk aan','Is groter dan','Plus'],g:0}\n];\nlet i=0,score=0;\nfunction toon(){\n  if(i>=vragen.length){ document.getElementById('vraag').textContent='Klaar!';\n    document.getElementById('opties').innerHTML='';\n    document.getElementById('score').textContent='Score: '+score+' / '+vragen.length; return; }\n  const q=vragen[i]; document.getElementById('vraag').textContent=q.v;\n  const box=document.getElementById('opties'); box.innerHTML='';\n  q.o.forEach((opt,idx)=>{ const b=document.createElement('button'); b.textContent=opt; b.style.display='block'; b.style.margin='8px 0'; b.style.padding='10px 14px';\n    b.onclick=()=>{ if(idx===q.g) score++; i++; toon(); }; box.appendChild(b); });\n  document.getElementById('score').textContent='Score: '+score+' / '+vragen.length;\n}\ntoon();\n</script>\n</body></html>"
+  },
+  {
+    id: "temperatuur", title: "Temperatuur omrekenen", level: "Beginner", minutes: 15, tag: "Tools",
+    summary: "Zet Celsius om naar Fahrenheit.",
+    learn: ["functies", "rekenen", "return"],
+    steps: [
+      { title: "Formule", text: "Fahrenheit = Celsius * 9/5 + 32.", code: "const c = 20;\nconst f = c * 9/5 + 32;\nconsole.log(f);" },
+      { title: "Functie maken", text: "Maak een herbruikbare functie.", code: "function naarF(c){ return c * 9/5 + 32; }\nconsole.log(naarF(0));\nconsole.log(naarF(20));\nconsole.log(naarF(100));" }
+    ],
+    starter: "function naarF(celsius) {\n  return celsius * 9/5 + 32;\n}\nconsole.log('0°C =', naarF(0), '°F');\nconsole.log('25°C =', naarF(25), '°F');\n"
+  },
+  {
+    id: "wachtwoord-maker", title: "Wachtwoord maker", level: "Gemiddeld", minutes: 20, tag: "Tools",
+    summary: "Genereer een willekeurig wachtwoord.",
+    learn: ["strings", "random", "loops"],
+    steps: [
+      { title: "Kies tekens", text: "Maak een string met mogelijke tekens.", code: "const tekens = 'abcABC123!?';\nconsole.log(tekens.length);" },
+      { title: "Bouw wachtwoord", text: "Kies steeds een willekeurig teken en plak aan elkaar.", code: "function maakWachtwoord(lengte){\n  const tekens='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!?';\n  let out='';\n  for(let i=0;i<lengte;i++) out += tekens[Math.floor(Math.random()*tekens.length)];\n  return out;\n}\nconsole.log(maakWachtwoord(12));" }
+    ],
+    starter: "function maakWachtwoord(lengte=12){\n  const tekens='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!?-';\n  let out='';\n  for(let i=0;i<lengte;i++) out += tekens[Math.floor(Math.random()*tekens.length)];\n  return out;\n}\nconsole.log(maakWachtwoord(10));\nconsole.log(maakWachtwoord(16));\n"
+  },
+  {
+    id: "woorden-tellen", title: "Woorden tellen", level: "Beginner", minutes: 15, tag: "Tekst",
+    summary: "Tel hoeveel woorden in een zin zitten.",
+    learn: ["strings", "split", "length"],
+    steps: [
+      { title: "Split een zin", text: "split maakt een lijst van woorden.", code: "const zin = 'Ik leer JavaScript';\nconsole.log(zin.split(' '));" },
+      { title: "Tel", text: "Gebruik length.", code: "const zin = 'Ik leer JavaScript met EasyJavaScripty';\nconst woorden = zin.trim().split(/\\s+/);\nconsole.log('Aantal woorden:', woorden.length);" }
+    ],
+    starter: "function telWoorden(zin){\n  return zin.trim().split(/\\s+/).filter(Boolean).length;\n}\nconsole.log(telWoorden('Hallo wereld'));\nconsole.log(telWoorden('JavaScript is leuk om te leren'));\n"
+  },
+  {
+    id: "steen-papier-schaar", title: "Steen papier schaar", level: "Gemiddeld", minutes: 20, tag: "Games",
+    summary: "Speel steen-papier-schaar tegen de computer.",
+    learn: ["random", "if/else", "functies"],
+    steps: [
+      { title: "Computerkeuze", text: "Kies willekeurig uit een lijst.", code: "const opties = ['steen','papier','schaar'];\nconst cpu = opties[Math.floor(Math.random()*opties.length)];\nconsole.log(cpu);" },
+      { title: "Winnaar bepalen", text: "Vergelijk keuzes.", code: "function winnaar(jij, cpu){\n  if(jij===cpu) return 'gelijk';\n  if((jij==='steen'&&cpu==='schaar')||(jij==='papier'&&cpu==='steen')||(jij==='schaar'&&cpu==='papier')) return 'jij wint';\n  return 'computer wint';\n}\nconsole.log(winnaar('steen','schaar'));" }
+    ],
+    starter: "const opties = ['steen','papier','schaar'];\nfunction speel(jij){\n  const cpu = opties[Math.floor(Math.random()*opties.length)];\n  let uitkomst='computer wint';\n  if(jij===cpu) uitkomst='gelijk';\n  else if((jij==='steen'&&cpu==='schaar')||(jij==='papier'&&cpu==='steen')||(jij==='schaar'&&cpu==='papier')) uitkomst='jij wint';\n  console.log('Jij: ' + jij + ' | Computer: ' + cpu + ' => ' + uitkomst);\n}\nspeel('steen');\nspeel('papier');\nspeel('schaar');\n"
   }
 ];
 
@@ -165,6 +205,12 @@ const store = {
 
 function esc(s){ return String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'); }
 function byId(id){ return PROJECTS.find(p=>p.id===id); }
+function nextProjectLink(id){
+  const i = PROJECTS.findIndex(p=>p.id===id);
+  const next = PROJECTS[i+1];
+  if(!next) return '<a class="btn" href="#/projects">🎉 Je bent bij het einde</a>';
+  return `<a class="btn" href="#/project/${next.id}">Volgende: ${esc(next.title)} →</a>`;
+}
 
 function renderHome(){
   const done = store.count();
@@ -232,6 +278,7 @@ function renderProject(id){
     <div class="toolbar">
       <button class="btn brand" id="toggle-done">${done ? '✅ Klaar (klik om ongedaan te maken)' : 'Markeer als klaar'}</button>
       <a class="btn" href="#/projects">Alle projecten</a>
+      ${nextProjectLink(p.id)}
     </div>
   </section>
   <section style="margin-top:18px"><h2>Stappen</h2>${steps}</section>
