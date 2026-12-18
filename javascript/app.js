@@ -247,7 +247,7 @@ function renderProject(id){
         </div>
       </div>
       <div>
-        ${web ? `<iframe id="out-frame" title="Resultaat" style="width:100%;min-height:260px;border:1px solid #d9d2c3;border-radius:14px;background:#fff"></iframe>` : `<div class="out" id="out">Uitvoer verschijnt hier.</div>`}
+        ${web ? `<iframe id="out-frame" title="Resultaat" sandbox="allow-scripts" style="width:100%;min-height:320px;border:1px solid #d9d2c3;border-radius:14px;background:#fff"></iframe>` : `<div class="out" id="out">Uitvoer verschijnt hier.</div>`}
       </div>
     </div>
     <div class="note">${web ? 'Dit is een webproject: de HTML wordt rechts getoond.' : 'Tip: verander iets, voer opnieuw uit, en kijk wat er verandert.'}</div>
