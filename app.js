@@ -96,7 +96,7 @@ function showCodeFallback(root) {
 }
 
 const LIVE_URL = "https://easycodey.com/";
-const APP_VERSION = "v49";
+const APP_VERSION = "v49.1";
 const VOICE_KEY = "easycodey.ai.voice.v1";
 const OWNER_CODE_HASH = "j0qwup";
 const OWNER_SESSION_KEY = "easycodey.owner.unlocked.v1";
@@ -1817,6 +1817,19 @@ function isProfileName(value) {
 
 /* Haalt een gebruikersnaam ook uit het echte adres (vóór de #) en uit de
    query achter de #. Zo blijft een naam nooit in de adresbalk staan. */
+function isAutofillJunk(value) {
+  try {
+    const clean = String(value || "").replace(/\u00a0/g, " ").trim();
+    if (!clean) return false;
+    if (/@/.test(clean)) return true;
+    if (isProfileName(clean)) return true;
+    const active = typeof store?.getActiveProfile === "function" ? store.getActiveProfile() : null;
+    const email = String(active?.email || "").trim().toLowerCase();
+    if (email && clean.toLowerCase() === email) return true;
+  } catch {}
+  return false;
+}
+
 function cleanUsernameFromAddress() {
   const keys = ["q", "zoek", "search", "naam", "name", "username", "gebruiker"];
   try {
