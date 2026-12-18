@@ -96,7 +96,7 @@ function showCodeFallback(root) {
 }
 
 const LIVE_URL = "https://easycodey.com/";
-const APP_VERSION = "v48.4";
+const APP_VERSION = "v49";
 const VOICE_KEY = "easycodey.ai.voice.v1";
 const OWNER_CODE_HASH = "j0qwup";
 const OWNER_SESSION_KEY = "easycodey.owner.unlocked.v1";
@@ -2198,6 +2198,31 @@ function renderHome(params) {
     ${renderStartCard(stats)}
     ${renderContinueCard()}
     ${renderDailyCard()}
+
+    <section class="panel home-track-card" aria-label="${t("Kies je leerroute")}">
+      <div>
+        <p class="eyebrow">?? ${t("Kies je route")}</p>
+        <h2>${t("Python, JavaScript of Scratch?")}</h2>
+        <p class="muted">${t("Kies de route die bij jou past. Je kan altijd wisselen.")}</p>
+      </div>
+      <div class="track-grid">
+        <a class="track-choice is-active" href="#/">
+          <strong>?? Python</strong>
+          <span>${t("Schrijven met code. Goed voor echte programma's, games en tools.")}</span>
+          <small>${t("Nu beschikbaar")}</small>
+        </a>
+        <a class="track-choice" href="scratch/">
+          <strong>?? Scratch</strong>
+          <span>${t("Bouwen met blokken. Goed om logisch denken te leren zonder typen.")}</span>
+          <small>${t("Aparte EasyScratchy startpagina")}</small>
+        </a>
+        <a class="track-choice" href="javascript/">
+          <strong>?? JavaScript</strong>
+          <span>${t("Code voor websites en interactieve apps.")}</span>
+          <small>${t("Binnenkort")}</small>
+        </a>
+      </div>
+    </section>
 
     <section class="home-donate-card panel" aria-label="${t("Steun EasyCodey")}">
       <div>
