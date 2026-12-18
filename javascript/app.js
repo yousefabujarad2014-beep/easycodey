@@ -185,8 +185,8 @@ function renderHome(){
       <h2 style="margin:0 0 8px">Ook de andere versies</h2>
       <p class="muted">Zelfde idee, andere taal. Je kan altijd wisselen.</p>
       <div style="display:grid;gap:10px;margin-top:12px">
-        <a class="project-card" href="../"><strong>🐍 EasyCodey (Python)</strong><p>Schrijven met code. Voor echte programma's, tools en AI.</p></a>
-        <a class="project-card" href="../scratch/"><strong>🐱 EasyScratchy</strong><p>Bouwen met blokken. Perfect om logisch te leren denken.</p></a>
+        <a class="project-card" href="../python/" target="_blank" rel="noopener"><strong>🐍 EasyCodey (Python)</strong><p>Schrijven met code. Voor echte programma's, tools en AI.</p></a>
+        <a class="project-card" href="../scratch/" target="_blank" rel="noopener"><strong>🐱 EasyScratchy</strong><p>Bouwen met blokken. Perfect om logisch te leren denken.</p></a>
       </div>
     </div>
   </section>

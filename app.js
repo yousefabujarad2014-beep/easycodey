@@ -96,7 +96,7 @@ function showCodeFallback(root) {
 }
 
 const LIVE_URL = "https://easycodey.com/";
-const APP_VERSION = "v50";
+const APP_VERSION = "v51";
 const VOICE_KEY = "easycodey.ai.voice.v1";
 const OWNER_CODE_HASH = "j0qwup";
 const OWNER_SESSION_KEY = "easycodey.owner.unlocked.v1";
@@ -2219,19 +2219,19 @@ function renderHome(params) {
         <p class="muted">${t("Kies de route die bij jou past. Je kan altijd wisselen.")}</p>
       </div>
       <div class="track-grid">
-        <a class="track-choice is-active" href="#/">
-          <strong>?? Python</strong>
+        <a class="track-choice is-active" href="python/" target="_blank" rel="noopener">
+          <strong>🐍 Python</strong>
           <span>${t("Schrijven met code. Goed voor echte programma's, games en tools.")}</span>
-          <small>${t("Nu beschikbaar")}</small>
-        </a>
-        <a class="track-choice" href="scratch/">
-          <strong>?? Scratch</strong>
-          <span>${t("Bouwen met blokken. Goed om logisch denken te leren zonder typen.")}</span>
           <small>${t("Aparte versie — werkt nu")}</small>
         </a>
-        <a class="track-choice" href="javascript/">
-          <strong>?? JavaScript</strong>
+        <a class="track-choice" href="javascript/" target="_blank" rel="noopener">
+          <strong>🟨 JavaScript</strong>
           <span>${t("Code voor websites en interactieve apps.")}</span>
+          <small>${t("Aparte versie — werkt nu")}</small>
+        </a>
+        <a class="track-choice" href="scratch/" target="_blank" rel="noopener">
+          <strong>🐱 Scratch</strong>
+          <span>${t("Bouwen met blokken. Goed om logisch denken te leren zonder typen.")}</span>
           <small>${t("Aparte versie — werkt nu")}</small>
         </a>
       </div>
