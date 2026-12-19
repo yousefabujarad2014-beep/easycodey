@@ -20,27 +20,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Laat Scratch een geheim getal kiezen",
         "text": "Met de module random laat je Scratch willekeurig kiezen. Print het getal één keer tijdens het testen, zodat je weet of je code klopt. Daarna haal je die regel weer weg.",
-        "code": "# maak variabele [geheim]"
+        "code": "# Stap 1: Laat Scratch een geheim getal kiezen\nwanneer op groene vlag wordt geklikt\nzeg [Ik denk aan een getal van 1 tot 100.] 2 sec\nmaak variabele [geheim]"
       },
       {
         "title": "Vraag de speler om een gok",
         "text": "prompt() geeft altijd tekst terug. Met int() maak je er een heel getal van. Test wat er gebeurt als je letters intypt — daar komen we later op terug.",
-        "code": "# maak [geheim] (willekeurig getal tussen 1 en 100)"
+        "code": "# Stap 2: Vraag de speler om een gok\nwanneer op groene vlag wordt geklikt\nzeg [Ik denk aan een getal van 1 tot 100.] 2 sec\nmaak variabele [geheim]\nzet [geheim] op (willekeurig getal tussen 1 en 100)\nmaak variabele [pogingen] en zet op 0\nvraag [Raad het getal:] en wacht"
       },
       {
         "title": "Vergelijk en geef een hint",
         "text": "Vergelijk de gok met het geheime getal. Gebruik elif voor de tweede controle: zo wordt alleen de juiste tak uitgevoerd.",
-        "code": "# vraag [Raad het getal:] en wacht"
+        "code": "# Stap 3: Vergelijk en geef een hint\nwanneer op groene vlag wordt geklikt\nzeg [Ik denk aan een getal van 1 tot 100.] 2 sec\nmaak variabele [geheim]\nzet [geheim] op (willekeurig getal tussen 1 en 100)\nmaak variabele [pogingen] en zet op 0\nvraag [Raad het getal:] en wacht\nherhaal tot <(antwoord) = (geheim)>\n  verander [pogingen] met 1\n  als <(antwoord) < (geheim)> dan"
       },
       {
         "title": "Blijf herhalen tot het goed is",
         "text": "Een while-loop blijft vragen stellen tot de speler wint. De teller pogingen houdt bij hoeveel gokken je nodig had. Met break stop je de loop.",
-        "code": "# als <(antwoord) < (geheim)> dan: zeg [Te laag!]"
+        "code": "# Stap 4: Blijf herhalen tot het goed is\nwanneer op groene vlag wordt geklikt\nzeg [Ik denk aan een getal van 1 tot 100.] 2 sec\nmaak variabele [geheim]\nzet [geheim] op (willekeurig getal tussen 1 en 100)\nmaak variabele [pogingen] en zet op 0\nvraag [Raad het getal:] en wacht\nherhaal tot <(antwoord) = (geheim)>\n  verander [pogingen] met 1\n  als <(antwoord) < (geheim)> dan\n    zeg [Te laag! Probeer opnieuw.] 1 sec\n  anders\n    zeg [Te hoog! Probeer opnieuw.] 1 sec"
       },
       {
         "title": "Vang foute invoer op",
         "text": "Als iemand 'abc' typt, crasht int(). Met try en except vang je die fout op en vraag je opnieuw. Zo werkt je spel pas echt goed.",
-        "code": "# herhaal tot <(antwoord) = (geheim)>"
+        "code": "# Stap 5: Vang foute invoer op\nwanneer op groene vlag wordt geklikt\nzeg [Ik denk aan een getal van 1 tot 100.] 2 sec\nmaak variabele [geheim]\nzet [geheim] op (willekeurig getal tussen 1 en 100)\nmaak variabele [pogingen] en zet op 0\nvraag [Raad het getal:] en wacht\nherhaal tot <(antwoord) = (geheim)>\n  verander [pogingen] met 1\n  als <(antwoord) < (geheim)> dan\n    zeg [Te laag! Probeer opnieuw.] 1 sec\n  anders\n    zeg [Te hoog! Probeer opnieuw.] 1 sec\n  vraag [Raad opnieuw:] en wacht\nverander [pogingen] met 1\nzeg (voeg [Goed! Pogingen: ] en (pogingen) samen) 2 sec"
       }
     ],
     "tips": [
@@ -75,27 +75,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Laat de computer kiezen",
         "text": "Zet de drie opties in een lijst en laat random.choice() eentje kiezen. Zo hoef je geen lange if-keten te schrijven.",
-        "code": "# maak lijst [keuzes] met steen, papier, schaar"
+        "code": "# Stap 1: Laat de computer kiezen\nwanneer op groene vlag wordt geklikt\nmaak lijst [opties]\nvoeg [steen] toe aan [opties]"
       },
       {
         "title": "Vraag de speler om een keuze",
         "text": "lower() maakt van 'Steen' netjes 'steen'. Controleer daarna of de invoer echt in de lijst staat, anders kan de speler vals spelen.",
-        "code": "# maak [computer] (item (willekeurig 1 t/m 3) van [keuzes])"
+        "code": "# Stap 2: Vraag de speler om een keuze\nwanneer op groene vlag wordt geklikt\nmaak lijst [opties]\nvoeg [steen] toe aan [opties]\nvoeg [papier] toe aan [opties]\nvoeg [schaar] toe aan [opties]\nvraag [Kies: steen, papier of schaar] en wacht"
       },
       {
         "title": "Bepaal wie wint",
         "text": "Een woordenboek legt vast wat wat verslaat. Zo is de spelregel één regel code in plaats van zes losse vergelijkingen.",
-        "code": "# vraag [Jouw keuze?] en wacht"
+        "code": "# Stap 3: Bepaal wie wint\nwanneer op groene vlag wordt geklikt\nmaak lijst [opties]\nvoeg [steen] toe aan [opties]\nvoeg [papier] toe aan [opties]\nvoeg [schaar] toe aan [opties]\nvraag [Kies: steen, papier of schaar] en wacht\nmaak variabele [computer]\nzet [computer] op (item (willekeurig getal tussen 1 en 3) van [opties])"
       },
       {
         "title": "Vijf rondes met een score",
         "text": "Stop de spelronde in een functie en roep die vijf keer aan. De scores houd je bij in een woordenboek buiten de functie.",
-        "code": "# als <(antwoord) = (computer)> dan: zeg [Gelijk!]"
+        "code": "# Stap 4: Vijf rondes met een score\nwanneer op groene vlag wordt geklikt\nmaak lijst [opties]\nvoeg [steen] toe aan [opties]\nvoeg [papier] toe aan [opties]\nvoeg [schaar] toe aan [opties]\nvraag [Kies: steen, papier of schaar] en wacht\nmaak variabele [computer]\nzet [computer] op (item (willekeurig getal tussen 1 en 3) van [opties])\nzeg (voeg [Computer koos: ] en (computer) samen) 2 sec\nals <(antwoord) = (computer)> dan\n  zeg [Gelijkspel!] 2 sec"
       },
       {
         "title": "Maak de uitslag af",
         "text": "Na de loop vergelijk je de scores en print je de winnaar. Dit is ook een mooi moment om de tussenstand na elke ronde te tonen.",
-        "code": "# zeg [Jij wint!] of [Computer wint!]"
+        "code": "# Stap 5: Maak de uitslag af\nwanneer op groene vlag wordt geklikt\nmaak lijst [opties]\nvoeg [steen] toe aan [opties]\nvoeg [papier] toe aan [opties]\nvoeg [schaar] toe aan [opties]\nvraag [Kies: steen, papier of schaar] en wacht\nmaak variabele [computer]\nzet [computer] op (item (willekeurig getal tussen 1 en 3) van [opties])\nzeg (voeg [Computer koos: ] en (computer) samen) 2 sec\nals <(antwoord) = (computer)> dan\n  zeg [Gelijkspel!] 2 sec\nanders\n  zeg [Ronde klaar! Speel nog eens.] 2 sec"
       }
     ],
     "tips": [
@@ -130,27 +130,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak een menu dat blijft draaien",
         "text": "Een while True-loop toont steeds hetzelfde menu. Met break stop je het programma. Zo werkt bijna elke terminal-app.",
-        "code": "# maak lijst [taken]"
+        "code": "# Stap 1: Maak een menu dat blijft draaien\nwanneer op groene vlag wordt geklikt\nmaak lijst [taken]\nzeg [To-do lijst klaar. Voeg taken toe.] 2 sec"
       },
       {
         "title": "Toon de taken met een nummer",
         "text": "enumerate() geeft bij elk item ook een nummer. Met start=1 begin je bij 1 in plaats van 0, dat leest prettiger.",
-        "code": "# vraag [Welke taak wil je toevoegen?] en wacht"
+        "code": "# Stap 2: Toon de taken met een nummer\nwanneer op groene vlag wordt geklikt\nmaak lijst [taken]\nzeg [To-do lijst klaar. Voeg taken toe.] 2 sec\nwanneer op toets [t] wordt gedrukt"
       },
       {
         "title": "Voeg een taak toe",
         "text": "Vraag om de tekst en voeg die toe met append(). Een lege invoer sla je over, anders krijg je lege regels in je lijst.",
-        "code": "# voeg [antwoord] aan [taken] toe"
+        "code": "# Stap 3: Voeg een taak toe\nwanneer op groene vlag wordt geklikt\nmaak lijst [taken]\nzeg [To-do lijst klaar. Voeg taken toe.] 2 sec\nwanneer op toets [t] wordt gedrukt\nvraag [Welke taak wil je toevoegen?] en wacht\nvoeg (antwoord) toe aan [taken]"
       },
       {
         "title": "Verwijder een taak",
         "text": "De speler kiest een nummer. In Scratch begint een lijst bij 0, dus trek je 1 af. Controleer eerst of het nummer wel bestaat.",
-        "code": "# herhaal (aantal items van [taken]): zeg [item]"
+        "code": "# Stap 4: Verwijder een taak\nwanneer op groene vlag wordt geklikt\nmaak lijst [taken]\nzeg [To-do lijst klaar. Voeg taken toe.] 2 sec\nwanneer op toets [t] wordt gedrukt\nvraag [Welke taak wil je toevoegen?] en wacht\nvoeg (antwoord) toe aan [taken]\nzeg (voeg [Toegevoegd: ] en (antwoord) samen) 1 sec\nwanneer op toets [l] wordt gedrukt"
       },
       {
         "title": "Bewaar de taken in een bestand",
         "text": "Met json.dump() schrijf je de lijst naar een bestand en met json.load() lees je hem terug. Bij de start van je programma laad je de lijst, zodat je verder kunt waar je gebleven was.",
-        "code": "# klik op een taak om hem te verwijderen"
+        "code": "# Stap 5: Bewaar de taken in een bestand\nwanneer op groene vlag wordt geklikt\nmaak lijst [taken]\nzeg [To-do lijst klaar. Voeg taken toe.] 2 sec\nwanneer op toets [t] wordt gedrukt\nvraag [Welke taak wil je toevoegen?] en wacht\nvoeg (antwoord) toe aan [taken]\nzeg (voeg [Toegevoegd: ] en (antwoord) samen) 1 sec\nwanneer op toets [l] wordt gedrukt\nzeg [Dit zijn je taken:] 1 sec\nzeg (taken) 3 sec"
       }
     ],
     "tips": [
@@ -185,22 +185,22 @@ export const IDEAS_PART_1 = [
       {
         "title": "Genereer je eerste wachtwoord",
         "text": "Gebruik secrets in plaats van random: secrets is gemaakt voor wachtwoorden en is niet voorspelbaar. join() plakt de losse tekens aan elkaar.",
-        "code": "# maak variabele [wachtwoord]"
+        "code": "# Stap 1: Genereer je eerste wachtwoord\nwanneer op groene vlag wordt geklikt\nmaak lijst [tekens]\nvoeg [a] toe aan [tekens]  // voeg meer tekens/letters/cijfers toe"
       },
       {
         "title": "Zorg dat elk type teken voorkomt",
         "text": "Als je alleen willekeurig kiest, kan het gebeuren dat er geen cijfer in zit. Plaats daarom eerst één teken van elk type en vul de rest willekeurig aan.",
-        "code": "# maak [wachtwoord] [ ]"
+        "code": "# Stap 2: Zorg dat elk type teken voorkomt\nwanneer op groene vlag wordt geklikt\nmaak lijst [tekens]\nvoeg [a] toe aan [tekens]  // voeg meer tekens/letters/cijfers toe\nmaak variabele [wachtwoord] en zet op []"
       },
       {
         "title": "Maak een passzin",
         "text": "Een passzin van vier willekeurige woorden is sterk én te onthouden. Dit is vaak beter dan een kort wachtwoord met veel symbolen.",
-        "code": "# herhaal (16): voeg willekeurige letter toe"
+        "code": "# Stap 3: Maak een passzin\nwanneer op groene vlag wordt geklikt\nmaak lijst [tekens]\nvoeg [a] toe aan [tekens]  // voeg meer tekens/letters/cijfers toe\nmaak variabele [wachtwoord] en zet op []\nmaak variabele [lengte] en zet op 8\nherhaal (lengte)"
       },
       {
         "title": "Kies zelf het soort wachtwoord",
         "text": "Met een klein menu laat je de gebruiker kiezen. Zo oefen je met functies en if-statements tegelijk.",
-        "code": "# zeg [wachtwoord] 3 sec"
+        "code": "# Stap 4: Kies zelf het soort wachtwoord\nwanneer op groene vlag wordt geklikt\nmaak lijst [tekens]\nvoeg [a] toe aan [tekens]  // voeg meer tekens/letters/cijfers toe\nmaak variabele [wachtwoord] en zet op []\nmaak variabele [lengte] en zet op 8\nherhaal (lengte)\n  zet [wachtwoord] op (voeg (wachtwoord) en (item (willekeurig getal tussen 1 en (lengte van [tekens])) van [tekens]) samen)\nzeg (voeg [Nieuw wachtwoord: ] en (wachtwoord) samen) 4 sec"
       }
     ],
     "tips": [
@@ -234,22 +234,22 @@ export const IDEAS_PART_1 = [
       {
         "title": "Kies een geheim woord",
         "text": "Zet een paar woorden in een lijst en kies er willekeurig één. Houd de geraden letters bij in een set: elk teken komt daar maar één keer in voor.",
-        "code": "# maak lijst [woorden]"
+        "code": "# Stap 1: Kies een geheim woord\nwanneer op groene vlag wordt geklikt\nmaak variabele [woord] en zet op [javascript]\nmaak variabele [levens] en zet op 6"
       },
       {
         "title": "Toon het woord met streepjes",
         "text": "Met een generator-expressie maak je per letter een streepje of de letter zelf. join() zet er spaties tussen.",
-        "code": "# kies een willekeurig woord"
+        "code": "# Stap 2: Toon het woord met streepjes\nwanneer op groene vlag wordt geklikt\nmaak variabele [woord] en zet op [javascript]\nmaak variabele [levens] en zet op 6\nmaak variabele [geraden] en zet op []\nherhaal tot <(levens) = 0>\n  vraag [Raad een letter:] en wacht"
       },
       {
         "title": "Vraag om een letter",
         "text": "Controleer of de letter al geraden is. Zo verspil je geen levens aan dezelfde letter. Voeg de letter daarna toe aan de set.",
-        "code": "# maak variabele [levens] en zet op 6"
+        "code": "# Stap 3: Vraag om een letter\nwanneer op groene vlag wordt geklikt\nmaak variabele [woord] en zet op [javascript]\nmaak variabele [levens] en zet op 6\nmaak variabele [geraden] en zet op []\nherhaal tot <(levens) = 0>\n  vraag [Raad een letter:] en wacht\n  als <(woord) bevat (antwoord)?> dan\n    zeg [Goed!] 1 sec\n  anders"
       },
       {
         "title": "Werk met levens",
         "text": "Elke foute letter kost een leven. De loop stopt als de levens op zijn of als alle letters geraden zijn. all() controleert of elke letter in de set zit.",
-        "code": "# vraag [Gok een letter:] en wacht"
+        "code": "# Stap 4: Werk met levens\nwanneer op groene vlag wordt geklikt\nmaak variabele [woord] en zet op [javascript]\nmaak variabele [levens] en zet op 6\nmaak variabele [geraden] en zet op []\nherhaal tot <(levens) = 0>\n  vraag [Raad een letter:] en wacht\n  als <(woord) bevat (antwoord)?> dan\n    zeg [Goed!] 1 sec\n  anders\n    verander [levens] met -1\n    zeg (voeg [Fout. Levens: ] en (levens) samen) 1 sec"
       }
     ],
     "tips": [
@@ -284,27 +284,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak het bord en de weergave",
         "text": "Een lijst van negen spaties is genoeg voor het bord. De functie toon_bord() print het in een 3x3-rooster.",
-        "code": "# maak lijst [bord] met 9 lege vakjes"
+        "code": "# Stap 1: Maak het bord en de weergave\nwanneer op groene vlag wordt geklikt\nzeg [Project: Boter-kaas-en-eieren] 2 sec\nzeg [Het 3x3-spel met twee spelers of een computertegenstander.] 2 sec"
       },
       {
         "title": "Laat een speler een zet doen",
         "text": "De speler kiest 1 tot 9 en jij rekent dat om naar een index van 0 tot 8. Controleer of het vakje nog leeg is.",
-        "code": "# maak variabele [speler]"
+        "code": "# Stap 2: Laat een speler een zet doen\nwanneer op groene vlag wordt geklikt\nzeg [Project: Boter-kaas-en-eieren] 2 sec\nzeg [Het 3x3-spel met twee spelers of een computertegenstander.] 2 sec\nmaak variabele [stap] en zet op 0"
       },
       {
         "title": "Controleer of iemand wint",
         "text": "Er zijn acht winnende lijnen: drie rijen, drie kolommen en twee diagonalen. Loop ze allemaal langs en kijk of de drie vakjes gelijk zijn.",
-        "code": "# wanneer op vakje geklikt: zet X of O"
+        "code": "# Stap 3: Controleer of iemand wint\nwanneer op groene vlag wordt geklikt\nzeg [Project: Boter-kaas-en-eieren] 2 sec\nzeg [Het 3x3-spel met twee spelers of een computertegenstander.] 2 sec\nmaak variabele [stap] en zet op 0\nmaak variabele [score] en zet op 0\nverander [stap] met 1"
       },
       {
         "title": "Wissel beurten af",
         "text": "Gebruik een for-loop van negen beurten. Na elke zet controleer je op winst. De for-else wordt uitgevoerd als de loop niet is gestopt: dan is het gelijkspel.",
-        "code": "# als <drie op een rij> dan: zeg [Gewonnen!]"
+        "code": "# Stap 4: Wissel beurten af\nwanneer op groene vlag wordt geklikt\nzeg [Project: Boter-kaas-en-eieren] 2 sec\nzeg [Het 3x3-spel met twee spelers of een computertegenstander.] 2 sec\nmaak variabele [stap] en zet op 0\nmaak variabele [score] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Score: ] en (score) samen) 2 sec"
       },
       {
         "title": "Voeg een computer toe",
         "text": "Laat de computer willekeurig een vrij vakje kiezen. Dat is nog niet slim, maar wel een goede eerste stap. Later kun je hem laten blokkeren of winnen.",
-        "code": "# wis het bord voor een nieuwe ronde"
+        "code": "# Stap 5: Voeg een computer toe\nwanneer op groene vlag wordt geklikt\nzeg [Project: Boter-kaas-en-eieren] 2 sec\nzeg [Het 3x3-spel met twee spelers of een computertegenstander.] 2 sec\nmaak variabele [stap] en zet op 0\nmaak variabele [score] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Score: ] en (score) samen) 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -339,27 +339,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Zet je vragen in een lijst",
         "text": "Elke vraag is een woordenboek met de vraag, de opties en het juiste antwoord. Het juiste antwoord is de index van de optie, beginnend bij 0.",
-        "code": "# maak variabele [score] en zet op 0"
+        "code": "# Stap 1: Zet je vragen in een lijst\nwanneer op groene vlag wordt geklikt\nmaak variabele [score] en zet op 0\nvraag [Welke taal draait in de browser?] en wacht"
       },
       {
         "title": "Toon een vraag met genummerde opties",
         "text": "Met enumerate() zet je een nummer voor elke optie. De gebruiker kiest 1, 2 of 3.",
-        "code": "# maak lijst [vragen]"
+        "code": "# Stap 2: Toon een vraag met genummerde opties\nwanneer op groene vlag wordt geklikt\nmaak variabele [score] en zet op 0\nvraag [Welke taal draait in de browser?] en wacht"
       },
       {
         "title": "Controleer het antwoord en tel de score",
         "text": "Vergelijk de keuze met de opgeslagen index. Geef bij een fout antwoord meteen het juiste antwoord, dat leert het meest.",
-        "code": "# herhaal (aantal vragen): vraag de vraag"
+        "code": "# Stap 3: Controleer het antwoord en tel de score\nwanneer op groene vlag wordt geklikt\nmaak variabele [score] en zet op 0\nvraag [Welke taal draait in de browser?] en wacht\nals <(antwoord) = [javascript]> dan verander [score] met 1\nvraag [Hoeveel is 7 * 8?] en wacht"
       },
       {
         "title": "Toon de eindscore",
         "text": "Bereken het percentage en sluit af met een passende boodschap. Door de score te delen door het aantal vragen krijg je een cijfer.",
-        "code": "# als <antwoord juist> dan: verander [score] met 1"
+        "code": "# Stap 4: Toon de eindscore\nwanneer op groene vlag wordt geklikt\nmaak variabele [score] en zet op 0\nvraag [Welke taal draait in de browser?] en wacht\nals <(antwoord) = [javascript]> dan verander [score] met 1\nvraag [Hoeveel is 7 * 8?] en wacht\nals <(antwoord) = [56]> dan verander [score] met 1"
       },
       {
         "title": "Hussel de vragen en breid uit",
         "text": "Met random.shuffle() krijgt elke speler een andere volgorde. Voeg daarna je eigen vragen toe; de code verandert niet mee.",
-        "code": "# zeg [Jouw score: ...]"
+        "code": "# Stap 5: Hussel de vragen en breid uit\nwanneer op groene vlag wordt geklikt\nmaak variabele [score] en zet op 0\nvraag [Welke taal draait in de browser?] en wacht\nals <(antwoord) = [javascript]> dan verander [score] met 1\nvraag [Hoeveel is 7 * 8?] en wacht\nals <(antwoord) = [56]> dan verander [score] met 1\nzeg (voeg [Je score: ] en (score) samen) 2 sec"
       }
     ],
     "tips": [
@@ -394,22 +394,22 @@ export const IDEAS_PART_1 = [
       {
         "title": "Beschrijf je scènes als data",
         "text": "Elke scène heeft een tekst en keuzes die naar een andere scène verwijzen. De sleutels van de keuzes zijn de woorden die de speler typt.",
-        "code": "# maak variabele [kamer] en zet op [hal]"
+        "code": "# Stap 1: Beschrijf je scènes als data\nwanneer op groene vlag wordt geklikt\nzeg [Project: Tekst-avontuur] 2 sec\nzeg [Bouw een verhaal waarin de speler zelf kiest wat er gebeurt.] 2 sec"
       },
       {
         "title": "Toon de huidige scène",
         "text": "De variabele huidige onthoudt waar de speler is. Elke ronde zoek je die scène op in het woordenboek en print je de tekst en opties.",
-        "code": "# zeg [Je staat in de hal.]"
+        "code": "# Stap 2: Toon de huidige scène\nwanneer op groene vlag wordt geklikt\nzeg [Project: Tekst-avontuur] 2 sec\nzeg [Bouw een verhaal waarin de speler zelf kiest wat er gebeurt.] 2 sec\nmaak variabele [stap] en zet op 0\nmaak variabele [score] en zet op 0"
       },
       {
         "title": "Voeg levens en voorwerpen toe",
         "text": "Een avontuur wordt spannender met gevolgen. Houd levens en een inventory bij buiten de loop. Een verkeerde keuze kost bijvoorbeeld een leven.",
-        "code": "# vraag [Ga je links of rechts?] en wacht"
+        "code": "# Stap 3: Voeg levens en voorwerpen toe\nwanneer op groene vlag wordt geklikt\nzeg [Project: Tekst-avontuur] 2 sec\nzeg [Bouw een verhaal waarin de speler zelf kiest wat er gebeurt.] 2 sec\nmaak variabele [stap] en zet op 0\nmaak variabele [score] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec"
       },
       {
         "title": "Maak je eigen verhaal",
         "text": "Kopieer het patroon en voeg drie nieuwe scènes toe. Zorg dat elke scène minstens één uitweg heeft, anders zit de speler vast.",
-        "code": "# als <antwoord = links> dan: verander [kamer] naar [links]"
+        "code": "# Stap 4: Maak je eigen verhaal\nwanneer op groene vlag wordt geklikt\nzeg [Project: Tekst-avontuur] 2 sec\nzeg [Bouw een verhaal waarin de speler zelf kiest wat er gebeurt.] 2 sec\nmaak variabele [stap] en zet op 0\nmaak variabele [score] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Score: ] en (score) samen) 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -444,27 +444,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Zoek de coördinaten van een stad",
         "text": "Open-Meteo heeft een aparte zoek-API. Stuur de stadsnaam mee als parameter en bekijk wat er terugkomt. Print de JSON eerst volledig, dan zie je de structuur.",
-        "code": "# Zoek de coördinaten van een stad\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# zeg [Welkom bij Weer-app]\n# vraag [Wat wil je doen?] en wacht\n# als <(antwoord) = [start]> dan: zeg [Je bent gestart!]\n# verander [score] met 1"
+        "code": "# Stap 1: Zoek de coördinaten van een stad\nwanneer op groene vlag wordt geklikt\nzeg [Project: Weer-app] 2 sec\nzeg [Vraag het actuele weer op voor elke stad — zonder API-sleutel.] 2 sec"
       },
       {
         "title": "Haal de juiste gegevens eruit",
         "text": "De API geeft een lijst results terug. Als die leeg is, bestaat de stad niet. Anders pak je het eerste resultaat met naam, land en coördinaten.",
-        "code": "# Haal de juiste gegevens eruit\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# zeg [Welkom bij Weer-app]\n# vraag [Wat wil je doen?] en wacht\n# als <(antwoord) = [start]> dan: zeg [Je bent gestart!]\n# verander [score] met 1"
+        "code": "# Stap 2: Haal de juiste gegevens eruit\nwanneer op groene vlag wordt geklikt\nzeg [Project: Weer-app] 2 sec\nzeg [Vraag het actuele weer op voor elke stad — zonder API-sleutel.] 2 sec"
       },
       {
         "title": "Vraag het weer op",
         "text": "Met de coördinaten vraag je het actuele weer op. De parameter current bepaalt welke velden je terugkrijgt.",
-        "code": "# Vraag het weer op\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# zeg [Welkom bij Weer-app]\n# vraag [Wat wil je doen?] en wacht\n# als <(antwoord) = [start]> dan: zeg [Je bent gestart!]\n# verander [score] met 1"
+        "code": "# Stap 3: Vraag het weer op\nwanneer op groene vlag wordt geklikt\nzeg [Project: Weer-app] 2 sec\nzeg [Vraag het actuele weer op voor elke stad — zonder API-sleutel.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1"
       },
       {
         "title": "Maak de uitvoer leesbaar",
         "text": "De weercode is een getal. Met een kleine functie zet je die om naar gewone taal. Daarna print je één nette zin.",
-        "code": "# Maak de uitvoer leesbaar\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# zeg [Welkom bij Weer-app]\n# vraag [Wat wil je doen?] en wacht\n# als <(antwoord) = [start]> dan: zeg [Je bent gestart!]\n# verander [score] met 1"
+        "code": "# Stap 4: Maak de uitvoer leesbaar\nwanneer op groene vlag wordt geklikt\nzeg [Project: Weer-app] 2 sec\nzeg [Vraag het actuele weer op voor elke stad — zonder API-sleutel.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec"
       },
       {
         "title": "Vang netwerkfouten op",
         "text": "Een API kan traag zijn of offline. Met try/except voorkom je dat je programma crasht. Geef een duidelijke melding en stop netjes.",
-        "code": "# Vang netwerkfouten op\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# zeg [Welkom bij Weer-app]\n# vraag [Wat wil je doen?] en wacht\n# als <(antwoord) = [start]> dan: zeg [Je bent gestart!]\n# verander [score] met 1"
+        "code": "# Stap 5: Vang netwerkfouten op\nwanneer op groene vlag wordt geklikt\nzeg [Project: Weer-app] 2 sec\nzeg [Vraag het actuele weer op voor elke stad — zonder API-sleutel.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -498,27 +498,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak je eerste venster",
         "text": "knoppen en sprites zit standaard bij Scratch, je hoeft niets te installeren. Elk programma begint met een hoofdvenster en eindigt met de herhaal-lus, dat het venster openhoudt.",
-        "code": "# Maak je eerste venster\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een knop-sprite\n# wanneer op deze sprite geklikt\n#   verander [score] met 1\n# zeg [Geklikt!] 2 sec"
+        "code": "# Stap 1: Maak je eerste venster\nwanneer op groene vlag wordt geklikt\nzeg [Project: Pomodoro-timer] 2 sec\nzeg [Een echte desktop-app met een aftellende klok en start- en stopknop.] 2 sec"
       },
       {
         "title": "Laat de klok aftellen",
         "text": "after(1000, tick) vraagt knoppen en sprites om tick() over één seconde opnieuw aan te roepen. Zo blijft het venster reageren tijdens het aftellen.",
-        "code": "# Laat de klok aftellen\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een knop-sprite\n# wanneer op deze sprite geklikt\n#   verander [score] met 1\n# zeg [Geklikt!] 2 sec"
+        "code": "# Stap 2: Laat de klok aftellen\nwanneer op groene vlag wordt geklikt\nzeg [Project: Pomodoro-timer] 2 sec\nzeg [Een echte desktop-app met een aftellende klok en start- en stopknop.] 2 sec"
       },
       {
         "title": "Voeg start- en stopknoppen toe",
         "text": "De knoppen roepen functies aan. Met de variabele loopt voorkom je dat er twee timers tegelijk lopen als je twee keer op start klikt.",
-        "code": "# Voeg start- en stopknoppen toe\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een knop-sprite\n# wanneer op deze sprite geklikt\n#   verander [score] met 1\n# zeg [Geklikt!] 2 sec"
+        "code": "# Stap 3: Voeg start- en stopknoppen toe\nwanneer op groene vlag wordt geklikt\nzeg [Project: Pomodoro-timer] 2 sec\nzeg [Een echte desktop-app met een aftellende klok en start- en stopknop.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1"
       },
       {
         "title": "Wissel werk en pauze af",
         "text": "Na 25 minuten werken volgt 5 minuten pauze. Houd bij in welke fase je zit en reset de seconden als de fase voorbij is. Zo wordt het een echte pomodoro.",
-        "code": "# Wissel werk en pauze af\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een knop-sprite\n# wanneer op deze sprite geklikt\n#   verander [score] met 1\n# zeg [Geklikt!] 2 sec"
+        "code": "# Stap 4: Wissel werk en pauze af\nwanneer op groene vlag wordt geklikt\nzeg [Project: Pomodoro-timer] 2 sec\nzeg [Een echte desktop-app met een aftellende klok en start- en stopknop.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec"
       },
       {
         "title": "Maak het af met een melding",
         "text": "Een venster dat piept of van kleur verandert voelt pas af. Je kunt een geluid laten afspelen met een geluidsblok.",
-        "code": "# Maak het af met een melding\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een knop-sprite\n# wanneer op deze sprite geklikt\n#   verander [score] met 1\n# zeg [Geklikt!] 2 sec"
+        "code": "# Stap 5: Maak het af met een melding\nwanneer op groene vlag wordt geklikt\nzeg [Project: Pomodoro-timer] 2 sec\nzeg [Een echte desktop-app met een aftellende klok en start- en stopknop.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -552,27 +552,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Zet het spelvenster op",
         "text": "Je hoeft niets te installeren; Scratch werkt direct in je browser. Daarna maak je een venster met een vaste celgrootte, zodat je slang en eten op een raster passen.",
-        "code": "# maak een slang-sprite en een eten-sprite"
+        "code": "# Stap 1: Zet het spelvenster op\nwanneer op groene vlag wordt geklikt\nzeg [Project: Snake in de browser] 2 sec\nzeg [Het slangenspel: eet, groei en bots niet tegen de muur of jezelf.] 2 sec"
       },
       {
         "title": "Maak de slang en het eten",
         "text": "De slang is een lijst met coördinaten. Het eerste element is het hoofd. Het eten staat op een willekeurige cel.",
-        "code": "# wanneer groene vlag: ga naar startpositie"
+        "code": "# Stap 2: Maak de slang en het eten\nwanneer op groene vlag wordt geklikt\nzeg [Project: Snake in de browser] 2 sec\nzeg [Het slangenspel: eet, groei en bots niet tegen de muur of jezelf.] 2 sec\nmaak variabele [stap] en zet op 0"
       },
       {
         "title": "Lees de toetsen",
         "text": "Met de pijltjestoetsen lees je alle toetsen tegelijk. De slang mag niet direct omkeren, anders botst hij meteen tegen zichzelf.",
-        "code": "# herhaal altijd: als <pijltje ingedrukt> dan: verander richting"
+        "code": "# Stap 3: Lees de toetsen\nwanneer op groene vlag wordt geklikt\nzeg [Project: Snake in de browser] 2 sec\nzeg [Het slangenspel: eet, groei en bots niet tegen de muur of jezelf.] 2 sec\nmaak variabele [stap] en zet op 0\nmaak variabele [score] en zet op 0\nverander [stap] met 1"
       },
       {
         "title": "Beweeg, eet en groei",
         "text": "Bereken eerst de nieuwe kop en controleer botsingen. Daarna schuif je de slang door: een nieuwe kop vooraan en het laatste stukje eraf. Alleen bij eten laat je het staartje staan.",
-        "code": "# neem 10 stappen"
+        "code": "# Stap 4: Beweeg, eet en groei\nwanneer op groene vlag wordt geklikt\nzeg [Project: Snake in de browser] 2 sec\nzeg [Het slangenspel: eet, groei en bots niet tegen de muur of jezelf.] 2 sec\nmaak variabele [stap] en zet op 0\nmaak variabele [score] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Score: ] en (score) samen) 2 sec"
       },
       {
         "title": "Teken alles en houd de snelheid vast",
         "text": "Vul het scherm, teken het eten en daarna elk stuk van de slang. Met klok.tick(10) loopt het spel tien stappen per seconde.",
-        "code": "# als <raak ik [eten]?> dan: verander [score] met 1 en maak nieuw eten"
+        "code": "# Stap 5: Teken alles en houd de snelheid vast\nwanneer op groene vlag wordt geklikt\nzeg [Project: Snake in de browser] 2 sec\nzeg [Het slangenspel: eet, groei en bots niet tegen de muur of jezelf.] 2 sec\nmaak variabele [stap] en zet op 0\nmaak variabele [score] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Score: ] en (score) samen) 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -606,27 +606,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Zet het bord klaar",
         "text": "Met een rechthoek-sprite maak je rechthoeken voor de twee peddels en de bal. Een Rect heeft handige eigenschappen zoals top, bottom en colliderect().",
-        "code": "# maak een bal-sprite en twee paddle-sprites"
+        "code": "# Stap 1: Zet het bord klaar\nwanneer op groene vlag wordt geklikt\nzeg [Project: Pong in de browser] 2 sec\nzeg [De retro tennisklassieker met een computertegenstander.] 2 sec"
       },
       {
         "title": "Beweeg je peddel",
         "text": "Met W en S bestuur je de linkse peddel. Controleer de randen zodat de peddel niet uit het scherm verdwijnt.",
-        "code": "# wanneer groene vlag: zet bal in het midden"
+        "code": "# Stap 2: Beweeg je peddel\nwanneer op groene vlag wordt geklikt\nzeg [Project: Pong in de browser] 2 sec\nzeg [De retro tennisklassieker met een computertegenstander.] 2 sec\nmaak variabele [stap] en zet op 0"
       },
       {
         "title": "Laat de bal stuiteren",
         "text": "De bal beweegt elke frame met zijn snelheid. Tegen de boven- of onderkant klapt de verticale snelheid om. Raakt hij een peddel, dan klapt de horizontale snelheid om.",
-        "code": "# herhaal altijd: neem stappen"
+        "code": "# Stap 3: Laat de bal stuiteren\nwanneer op groene vlag wordt geklikt\nzeg [Project: Pong in de browser] 2 sec\nzeg [De retro tennisklassieker met een computertegenstander.] 2 sec\nmaak variabele [stap] en zet op 0\nmaak variabele [score] en zet op 0\nverander [stap] met 1"
       },
       {
         "title": "Tel punten en reset de bal",
         "text": "Als de bal links of rechts uit het scherm gaat, krijgt de ander een punt. Zet de bal daarna weer in het midden.",
-        "code": "# als <raak ik [rand]?> dan: wijzig richting"
+        "code": "# Stap 4: Tel punten en reset de bal\nwanneer op groene vlag wordt geklikt\nzeg [Project: Pong in de browser] 2 sec\nzeg [De retro tennisklassieker met een computertegenstander.] 2 sec\nmaak variabele [stap] en zet op 0\nmaak variabele [score] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Score: ] en (score) samen) 2 sec"
       },
       {
         "title": "Laat de computer spelen",
         "text": "De computerpeddel volgt de bal met een vaste snelheid. Zo is hij niet onverslaanbaar, maar doet hij wel mee.",
-        "code": "# als <raak ik [paddle]?> dan: keer om en verander [score] met 1"
+        "code": "# Stap 5: Laat de computer spelen\nwanneer op groene vlag wordt geklikt\nzeg [Project: Pong in de browser] 2 sec\nzeg [De retro tennisklassieker met een computertegenstander.] 2 sec\nmaak variabele [stap] en zet op 0\nmaak variabele [score] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Score: ] en (score) samen) 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -660,27 +660,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Haal een pagina op",
         "text": "Je hoeft niets te installeren; Scratch werkt direct in je browser. Vraag de pagina op met een herkenbare User-Agent en een timeout.",
-        "code": "# Haal een pagina op\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# zeg [Welkom bij Webscraper voor nieuwskoppen]\n# vraag [Wat wil je doen?] en wacht\n# als <(antwoord) = [start]> dan: zeg [Je bent gestart!]\n# verander [score] met 1"
+        "code": "# Stap 1: Haal een pagina op\nwanneer op groene vlag wordt geklikt\nzeg [Project: Webscraper voor nieuwskoppen] 2 sec\nzeg [Haal automatisch de nieuwste koppen van een website en bewaar ze als C] 2 sec"
       },
       {
         "title": "Zoek de juiste elementen",
         "text": "Open de pagina in je browser en bekijk de HTML. De koppen staan in een span met class titleline. Met select() zoek je op CSS-selector.",
-        "code": "# Zoek de juiste elementen\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# zeg [Welkom bij Webscraper voor nieuwskoppen]\n# vraag [Wat wil je doen?] en wacht\n# als <(antwoord) = [start]> dan: zeg [Je bent gestart!]\n# verander [score] met 1"
+        "code": "# Stap 2: Zoek de juiste elementen\nwanneer op groene vlag wordt geklikt\nzeg [Project: Webscraper voor nieuwskoppen] 2 sec\nzeg [Haal automatisch de nieuwste koppen van een website en bewaar ze als C] 2 sec"
       },
       {
         "title": "Bewaar titel en link",
         "text": "Elke titel bevat een link. Met find('a') pak je die link en met ['href'] lees je het adres. Zet de resultaten in een lijst met woordenboeken.",
-        "code": "# Bewaar titel en link\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# zeg [Welkom bij Webscraper voor nieuwskoppen]\n# vraag [Wat wil je doen?] en wacht\n# als <(antwoord) = [start]> dan: zeg [Je bent gestart!]\n# verander [score] met 1"
+        "code": "# Stap 3: Bewaar titel en link\nwanneer op groene vlag wordt geklikt\nzeg [Project: Webscraper voor nieuwskoppen] 2 sec\nzeg [Haal automatisch de nieuwste koppen van een website en bewaar ze als C] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1"
       },
       {
         "title": "Schrijf de resultaten naar CSV",
         "text": "Met de csv-module maak je een bestand dat je in Excel of Google Sheets kunt openen. newline='' voorkomt lege regels op Windows.",
-        "code": "# Schrijf de resultaten naar CSV\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# zeg [Welkom bij Webscraper voor nieuwskoppen]\n# vraag [Wat wil je doen?] en wacht\n# als <(antwoord) = [start]> dan: zeg [Je bent gestart!]\n# verander [score] met 1"
+        "code": "# Stap 4: Schrijf de resultaten naar CSV\nwanneer op groene vlag wordt geklikt\nzeg [Project: Webscraper voor nieuwskoppen] 2 sec\nzeg [Haal automatisch de nieuwste koppen van een website en bewaar ze als C] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec"
       },
       {
         "title": "Respecteer de regels",
         "text": "Niet elke site wil dat je hem automatisch uitleest. Kijk altijd naar robots.txt en de gebruiksvoorwaarden. Doe rustig aan met verzoeken en zet geen persoonlijke gegevens in je User-Agent.",
-        "code": "# Respecteer de regels\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# zeg [Welkom bij Webscraper voor nieuwskoppen]\n# vraag [Wat wil je doen?] en wacht\n# als <(antwoord) = [start]> dan: zeg [Je bent gestart!]\n# verander [score] met 1"
+        "code": "# Stap 5: Respecteer de regels\nwanneer op groene vlag wordt geklikt\nzeg [Project: Webscraper voor nieuwskoppen] 2 sec\nzeg [Haal automatisch de nieuwste koppen van een website en bewaar ze als C] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -714,27 +714,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Start een minimale Scratch-project",
         "text": "Je hoeft niets te installeren; Scratch werkt direct in je browser. Elke route is een functie die teruggeeft wat de browser moet tonen. In Scratch zie je fouten meteen.",
-        "code": "# Start een minimale Scratch-project\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# zeg [Welkom bij Blog]\n# vraag [Wat wil je doen?] en wacht\n# als <(antwoord) = [start]> dan: zeg [Je bent gestart!]\n# verander [score] met 1"
+        "code": "# Stap 1: Start een minimale Scratch-project\nwanneer op groene vlag wordt geklikt\nzeg [Project: Blog] 2 sec\nzeg [Je eerste echte website met routes, templates en een formulier.] 2 sec"
       },
       {
         "title": "Gebruik templates in plaats van HTML-strings",
         "text": "Plaats een bestand index.html in de map templates. Met render_template() geef je Scratch-data door aan de HTML. Jinja regelt de rest.",
-        "code": "# Gebruik templates in plaats van HTML-strings\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# zeg [Welkom bij Blog]\n# vraag [Wat wil je doen?] en wacht\n# als <(antwoord) = [start]> dan: zeg [Je bent gestart!]\n# verander [score] met 1"
+        "code": "# Stap 2: Gebruik templates in plaats van HTML-strings\nwanneer op groene vlag wordt geklikt\nzeg [Project: Blog] 2 sec\nzeg [Je eerste echte website met routes, templates en een formulier.] 2 sec"
       },
       {
         "title": "Toon de posts met een loop",
         "text": "In Jinja gebruik je {% for %} en {{ }}. Dit is de index.html in de map templates. De opmaak mag je zo uitgebreid maken als je wilt.",
-        "code": "# Toon de posts met een loop\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# zeg [Welkom bij Blog]\n# vraag [Wat wil je doen?] en wacht\n# als <(antwoord) = [start]> dan: zeg [Je bent gestart!]\n# verander [score] met 1"
+        "code": "# Stap 3: Toon de posts met een loop\nwanneer op groene vlag wordt geklikt\nzeg [Project: Blog] 2 sec\nzeg [Je eerste echte website met routes, templates en een formulier.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1"
       },
       {
         "title": "Maak een detailpagina",
         "text": "Een route met een variabele noemt de post op. Door <int:nummer> accepteert Scratch-project alleen getallen. Zo krijg je nette URL's zoals /post/1.",
-        "code": "# Maak een detailpagina\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# zeg [Welkom bij Blog]\n# vraag [Wat wil je doen?] en wacht\n# als <(antwoord) = [start]> dan: zeg [Je bent gestart!]\n# verander [score] met 1"
+        "code": "# Stap 4: Maak een detailpagina\nwanneer op groene vlag wordt geklikt\nzeg [Project: Blog] 2 sec\nzeg [Je eerste echte website met routes, templates en een formulier.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec"
       },
       {
         "title": "Voeg een formulier toe",
         "text": "Bij GET toon je het formulier, bij POST verwerk je de invoer. Daarna stuur je de bezoeker terug naar de homepagina met redirect().",
-        "code": "# Voeg een formulier toe\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# zeg [Welkom bij Blog]\n# vraag [Wat wil je doen?] en wacht\n# als <(antwoord) = [start]> dan: zeg [Je bent gestart!]\n# verander [score] met 1"
+        "code": "# Stap 5: Voeg een formulier toe\nwanneer op groene vlag wordt geklikt\nzeg [Project: Blog] 2 sec\nzeg [Je eerste echte website met routes, templates en een formulier.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -768,27 +768,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak een CSV met uitgaven",
         "text": "Een CSV-bestand is platte tekst met komma's. De eerste regel bevat de kolomnamen. Maak dit bestand met de hand of met een kort script.",
-        "code": "# Maak een CSV met uitgaven\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [gegevens] met 12, 18, 7, 25, 14\n# maak [totaal] 0\n# herhaal (aantal items van [gegevens])\n#   verander [totaal] met [item]\n# zeg [Gemiddelde: ...]"
+        "code": "# Stap 1: Maak een CSV met uitgaven\nwanneer op groene vlag wordt geklikt\nzeg [Project: Budget-tracker] 2 sec\nzeg [Houd uitgaven bij in CSV en maak een staafdiagram per categorie.] 2 sec"
       },
       {
         "title": "Lees de uitgaven in",
         "text": "DictReader maakt van elke rij een woordenboek met de kolomnamen als sleutels. Zo hoef je geen indexen te onthouden.",
-        "code": "# Lees de uitgaven in\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [gegevens] met 12, 18, 7, 25, 14\n# maak [totaal] 0\n# herhaal (aantal items van [gegevens])\n#   verander [totaal] met [item]\n# zeg [Gemiddelde: ...]"
+        "code": "# Stap 2: Lees de uitgaven in\nwanneer op groene vlag wordt geklikt\nzeg [Project: Budget-tracker] 2 sec\nzeg [Houd uitgaven bij in CSV en maak een staafdiagram per categorie.] 2 sec\nmaak variabele [stap] en zet op 0"
       },
       {
         "title": "Bereken het totaal per categorie",
         "text": "Met een woordenboek tel je bedragen op. get() geeft 0 als de categorie nog niet bestaat, zodat je veilig kunt optellen.",
-        "code": "# Bereken het totaal per categorie\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [gegevens] met 12, 18, 7, 25, 14\n# maak [totaal] 0\n# herhaal (aantal items van [gegevens])\n#   verander [totaal] met [item]\n# zeg [Gemiddelde: ...]"
+        "code": "# Stap 3: Bereken het totaal per categorie\nwanneer op groene vlag wordt geklikt\nzeg [Project: Budget-tracker] 2 sec\nzeg [Houd uitgaven bij in CSV en maak een staafdiagram per categorie.] 2 sec\nmaak variabele [stap] en zet op 0\nmaak lijst [data]\nvoeg [10] toe aan [data]"
       },
       {
         "title": "Teken een staafdiagram",
         "text": "Je hoeft niets te installeren; Scratch werkt direct in je browser. Daarna maak je in drie regels een grafiek. plt.show() opent een venster met de grafiek.",
-        "code": "# Teken een staafdiagram\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [gegevens] met 12, 18, 7, 25, 14\n# maak [totaal] 0\n# herhaal (aantal items van [gegevens])\n#   verander [totaal] met [item]\n# zeg [Gemiddelde: ...]"
+        "code": "# Stap 4: Teken een staafdiagram\nwanneer op groene vlag wordt geklikt\nzeg [Project: Budget-tracker] 2 sec\nzeg [Houd uitgaven bij in CSV en maak een staafdiagram per categorie.] 2 sec\nmaak variabele [stap] en zet op 0\nmaak lijst [data]\nvoeg [10] toe aan [data]\nvoeg [20] toe aan [data]\nverander [stap] met 1"
       },
       {
         "title": "Voeg een nieuwe uitgave toe",
         "text": "Vraag de gegevens met prompt() en schrijf één regel bij aan het bestand. Met mode 'a' voeg je toe in plaats van te overschrijven.",
-        "code": "# Voeg een nieuwe uitgave toe\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [gegevens] met 12, 18, 7, 25, 14\n# maak [totaal] 0\n# herhaal (aantal items van [gegevens])\n#   verander [totaal] met [item]\n# zeg [Gemiddelde: ...]"
+        "code": "# Stap 5: Voeg een nieuwe uitgave toe\nwanneer op groene vlag wordt geklikt\nzeg [Project: Budget-tracker] 2 sec\nzeg [Houd uitgaven bij in CSV en maak een staafdiagram per categorie.] 2 sec\nmaak variabele [stap] en zet op 0\nmaak lijst [data]\nvoeg [10] toe aan [data]\nvoeg [20] toe aan [data]\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -822,27 +822,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Bekijk wat er in de map staat",
         "text": "Path.home() geeft je gebruikersmap. Met iterdir() loop je door de inhoud. Print eerst alleen de namen: nog niets verplaatsen.",
-        "code": "# Bekijk wat er in de map staat\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Typ een tekst:] en wacht\n# maak [aantal woorden] (aantal woorden in [antwoord])\n# zeg [Je tekst heeft ... woorden]"
+        "code": "# Stap 1: Bekijk wat er in de map staat\nwanneer op groene vlag wordt geklikt\nzeg [Project: Organiseer je Downloads-map] 2 sec\nzeg [Sorteer bestanden automatisch in mappen op basis van hun extensie.] 2 sec"
       },
       {
         "title": "Bepaal de doelmap per extensie",
         "text": "Een woordenboek koppelt elke extensie aan een mapnaam. Bestanden met een onbekende extensie laat je staan.",
-        "code": "# Bepaal de doelmap per extensie\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Typ een tekst:] en wacht\n# maak [aantal woorden] (aantal woorden in [antwoord])\n# zeg [Je tekst heeft ... woorden]"
+        "code": "# Stap 2: Bepaal de doelmap per extensie\nwanneer op groene vlag wordt geklikt\nzeg [Project: Organiseer je Downloads-map] 2 sec\nzeg [Sorteer bestanden automatisch in mappen op basis van hun extensie.] 2 sec"
       },
       {
         "title": "Doe eerst een droge run",
         "text": "Print wat je zou verplaatsen zonder het echt te doen. Controleer de lijst goed. Dit voorkomt dat je per ongeluk bestanden kwijtraakt.",
-        "code": "# Doe eerst een droge run\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Typ een tekst:] en wacht\n# maak [aantal woorden] (aantal woorden in [antwoord])\n# zeg [Je tekst heeft ... woorden]"
+        "code": "# Stap 3: Doe eerst een droge run\nwanneer op groene vlag wordt geklikt\nzeg [Project: Organiseer je Downloads-map] 2 sec\nzeg [Sorteer bestanden automatisch in mappen op basis van hun extensie.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1"
       },
       {
         "title": "Verplaats de bestanden",
         "text": "Maak de doelmap aan met mkdir(exist_ok=True) en verplaats daarna elk bestand met rename(). Test dit eerst op een kopie van je map.",
-        "code": "# Verplaats de bestanden\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Typ een tekst:] en wacht\n# maak [aantal woorden] (aantal woorden in [antwoord])\n# zeg [Je tekst heeft ... woorden]"
+        "code": "# Stap 4: Verplaats de bestanden\nwanneer op groene vlag wordt geklikt\nzeg [Project: Organiseer je Downloads-map] 2 sec\nzeg [Sorteer bestanden automatisch in mappen op basis van hun extensie.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec"
       },
       {
         "title": "Maak een logboek",
         "text": "Schrijf voor elk verplaatst bestand de oude en nieuwe locatie naar een CSV. Zo kun je later terugzoeken waar iets naartoe is gegaan.",
-        "code": "# Maak een logboek\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Typ een tekst:] en wacht\n# maak [aantal woorden] (aantal woorden in [antwoord])\n# zeg [Je tekst heeft ... woorden]"
+        "code": "# Stap 5: Maak een logboek\nwanneer op groene vlag wordt geklikt\nzeg [Project: Organiseer je Downloads-map] 2 sec\nzeg [Sorteer bestanden automatisch in mappen op basis van hun extensie.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -876,27 +876,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Lees een Markdown-bestand",
         "text": "Maak een bestand notitie.md met een paar regels tekst. Path leest het bestand in één keer als string.",
-        "code": "# Lees een Markdown-bestand\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Typ een tekst:] en wacht\n# maak [aantal woorden] (aantal woorden in [antwoord])\n# zeg [Je tekst heeft ... woorden]"
+        "code": "# Stap 1: Lees een Markdown-bestand\nwanneer op groene vlag wordt geklikt\nzeg [Project: Markdown naar HTML] 2 sec\nzeg [Zet een eenvoudig Markdown-bestand om naar een webpagina.] 2 sec"
       },
       {
         "title": "Vervang koppen",
         "text": "Met re.sub() vervang je een patroon. De vlag re.MULTILINE zorgt dat ^ aan het begin van elke regel matcht. De \\1 in de vervanging is de tekst tussen haakjes.",
-        "code": "# Vervang koppen\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Typ een tekst:] en wacht\n# maak [aantal woorden] (aantal woorden in [antwoord])\n# zeg [Je tekst heeft ... woorden]"
+        "code": "# Stap 2: Vervang koppen\nwanneer op groene vlag wordt geklikt\nzeg [Project: Markdown naar HTML] 2 sec\nzeg [Zet een eenvoudig Markdown-bestand om naar een webpagina.] 2 sec"
       },
       {
         "title": "Maak tekst vet",
         "text": "Twee sterretjes rond tekst wordt <strong>. Het vraagteken in (.+?) zorgt dat de match zo kort mogelijk is, zodat twee vetgedrukte stukken op één regel niet samensmelten.",
-        "code": "# Maak tekst vet\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Typ een tekst:] en wacht\n# maak [aantal woorden] (aantal woorden in [antwoord])\n# zeg [Je tekst heeft ... woorden]"
+        "code": "# Stap 3: Maak tekst vet\nwanneer op groene vlag wordt geklikt\nzeg [Project: Markdown naar HTML] 2 sec\nzeg [Zet een eenvoudig Markdown-bestand om naar een webpagina.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1"
       },
       {
         "title": "Maak er een complete pagina van",
         "text": "Plak de omgezette tekst tussen HTML-tags en schrijf het resultaat naar een .html-bestand. Open dat bestand daarna in je browser.",
-        "code": "# Maak er een complete pagina van\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Typ een tekst:] en wacht\n# maak [aantal woorden] (aantal woorden in [antwoord])\n# zeg [Je tekst heeft ... woorden]"
+        "code": "# Stap 4: Maak er een complete pagina van\nwanneer op groene vlag wordt geklikt\nzeg [Project: Markdown naar HTML] 2 sec\nzeg [Zet een eenvoudig Markdown-bestand om naar een webpagina.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec"
       },
       {
         "title": "Test met lastige tekst",
         "text": "Probeer koppen, vetgedrukte woorden en lege regels door elkaar. Reguliere expressies zijn krachtig, maar je moet randgevallen testen. Voor serieus werk gebruik je de markdown-bibliotheek.",
-        "code": "# Test met lastige tekst\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Typ een tekst:] en wacht\n# maak [aantal woorden] (aantal woorden in [antwoord])\n# zeg [Je tekst heeft ... woorden]"
+        "code": "# Stap 5: Test met lastige tekst\nwanneer op groene vlag wordt geklikt\nzeg [Project: Markdown naar HTML] 2 sec\nzeg [Zet een eenvoudig Markdown-bestand om naar een webpagina.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -931,27 +931,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Zet de sudoku in een 2D-lijst",
         "text": "Een sudoku is een lijst van negen rijen, elk met negen getallen. Nul betekent een leeg vakje. Print het bord in een leesbaar rooster.",
-        "code": "# Zet de sudoku in een 2D-lijst\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [gegevens] met 12, 18, 7, 25, 14\n# maak [totaal] 0\n# herhaal (aantal items van [gegevens])\n#   verander [totaal] met [item]\n# zeg [Gemiddelde: ...]"
+        "code": "# Stap 1: Zet de sudoku in een 2D-lijst\nwanneer op groene vlag wordt geklikt\nzeg [Project: Sudoku-oplosser] 2 sec\nzeg [Laat Scratch elke sudoku oplossen met backtracking.] 2 sec"
       },
       {
         "title": "Controleer of een getal mag",
         "text": "Een getal mag niet twee keer in dezelfde rij, kolom of 3x3-box staan. Bereken eerst waar de box begint en loop die daarna door.",
-        "code": "# Controleer of een getal mag\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [gegevens] met 12, 18, 7, 25, 14\n# maak [totaal] 0\n# herhaal (aantal items van [gegevens])\n#   verander [totaal] met [item]\n# zeg [Gemiddelde: ...]"
+        "code": "# Stap 2: Controleer of een getal mag\nwanneer op groene vlag wordt geklikt\nzeg [Project: Sudoku-oplosser] 2 sec\nzeg [Laat Scratch elke sudoku oplossen met backtracking.] 2 sec\nmaak variabele [stap] en zet op 0"
       },
       {
         "title": "Schrijf de backtracking-oplosser",
         "text": "Zoek een leeg vakje. Probeer de getallen 1 tot 9. Als een getal mag, zet je het neer en roep je de functie opnieuw aan. Loopt dat vast, dan zet je het vakje terug op 0. Dat is backtracking.",
-        "code": "# Schrijf de backtracking-oplosser\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [gegevens] met 12, 18, 7, 25, 14\n# maak [totaal] 0\n# herhaal (aantal items van [gegevens])\n#   verander [totaal] met [item]\n# zeg [Gemiddelde: ...]"
+        "code": "# Stap 3: Schrijf de backtracking-oplosser\nwanneer op groene vlag wordt geklikt\nzeg [Project: Sudoku-oplosser] 2 sec\nzeg [Laat Scratch elke sudoku oplossen met backtracking.] 2 sec\nmaak variabele [stap] en zet op 0\nmaak lijst [data]\nvoeg [10] toe aan [data]"
       },
       {
         "title": "Los het bord op",
         "text": "Roep de functie aan en print het resultaat. Als er geen oplossing is, krijg je False terug. Probeer daarna een leeg bord of een moeilijkere sudoku.",
-        "code": "# Los het bord op\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [gegevens] met 12, 18, 7, 25, 14\n# maak [totaal] 0\n# herhaal (aantal items van [gegevens])\n#   verander [totaal] met [item]\n# zeg [Gemiddelde: ...]"
+        "code": "# Stap 4: Los het bord op\nwanneer op groene vlag wordt geklikt\nzeg [Project: Sudoku-oplosser] 2 sec\nzeg [Laat Scratch elke sudoku oplossen met backtracking.] 2 sec\nmaak variabele [stap] en zet op 0\nmaak lijst [data]\nvoeg [10] toe aan [data]\nvoeg [20] toe aan [data]\nverander [stap] met 1"
       },
       {
         "title": "Maak een sudoku-generator",
         "text": "Als bonus kun je een sudoku maken: vul een leeg bord met de oplosser en haal daarna willekeurig cijfers weg. Controleer dat er nog steeds precies één oplossing is.",
-        "code": "# Maak een sudoku-generator\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [gegevens] met 12, 18, 7, 25, 14\n# maak [totaal] 0\n# herhaal (aantal items van [gegevens])\n#   verander [totaal] met [item]\n# zeg [Gemiddelde: ...]"
+        "code": "# Stap 5: Maak een sudoku-generator\nwanneer op groene vlag wordt geklikt\nzeg [Project: Sudoku-oplosser] 2 sec\nzeg [Laat Scratch elke sudoku oplossen met backtracking.] 2 sec\nmaak variabele [stap] en zet op 0\nmaak lijst [data]\nvoeg [10] toe aan [data]\nvoeg [20] toe aan [data]\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -984,17 +984,17 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak een geschudde stapel",
         "text": "Bouw een lijst met elk symbool twee keer en schud hem. Zo liggen de paren willekeurig door elkaar.",
-        "code": "# maak 8 kaart-sprites"
+        "code": "# Stap 1: Maak een geschudde stapel\nwanneer op groene vlag wordt geklikt\nzeg [Project: Memorie] 2 sec\nzeg [Draai kaartjes om en vind alle paren.] 2 sec"
       },
       {
         "title": "Draai twee kaarten om",
         "text": "Vraag de speler om twee posities. Controleer daarna of de symbolen gelijk zijn.",
-        "code": "# verdeel 4 paren afbeeldingen"
+        "code": "# Stap 2: Draai twee kaarten om\nwanneer op groene vlag wordt geklikt\nzeg [Project: Memorie] 2 sec\nzeg [Draai kaartjes om en vind alle paren.] 2 sec\nmaak variabele [stap] en zet op 0\nmaak variabele [score] en zet op 0\nverander [stap] met 1"
       },
       {
         "title": "Ga door tot alle paren gevonden zijn",
         "text": "Houd bij welke paren al gevonden zijn en stop wanneer alles open is.",
-        "code": "# wanneer op kaart geklikt: toon afbeelding"
+        "code": "# Stap 3: Ga door tot alle paren gevonden zijn\nwanneer op groene vlag wordt geklikt\nzeg [Project: Memorie] 2 sec\nzeg [Draai kaartjes om en vind alle paren.] 2 sec\nmaak variabele [stap] en zet op 0\nmaak variabele [score] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Score: ] en (score) samen) 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -1026,17 +1026,17 @@ export const IDEAS_PART_1 = [
       {
         "title": "Kies een woord en maak het geheim",
         "text": "Vervang nog niet geraden letters door streepjes. Dat maakt de voortgang zichtbaar.",
-        "code": "# maak variabele [levens] en zet op 6"
+        "code": "# Stap 1: Kies een woord en maak het geheim\nwanneer op groene vlag wordt geklikt\nzeg [Project: Woord raden] 2 sec\nzeg [Raad een geheim woord letter voor letter.] 2 sec"
       },
       {
         "title": "Verwerk een letter",
         "text": "Voeg de letter toe aan de set en controleer of hij in het woord zit.",
-        "code": "# kies een geheim woord"
+        "code": "# Stap 2: Verwerk een letter\nwanneer op groene vlag wordt geklikt\nzeg [Project: Woord raden] 2 sec\nzeg [Raad een geheim woord letter voor letter.] 2 sec\nmaak variabele [stap] en zet op 0\nmaak variabele [score] en zet op 0\nverander [stap] met 1"
       },
       {
         "title": "Stop als het woord compleet is",
         "text": "Blijf vragen tot elke letter geraden is. Tel ook de fouten mee.",
-        "code": "# vraag [Gok een woord:] en wacht"
+        "code": "# Stap 3: Stop als het woord compleet is\nwanneer op groene vlag wordt geklikt\nzeg [Project: Woord raden] 2 sec\nzeg [Raad een geheim woord letter voor letter.] 2 sec\nmaak variabele [stap] en zet op 0\nmaak variabele [score] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Score: ] en (score) samen) 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -1068,17 +1068,17 @@ export const IDEAS_PART_1 = [
       {
         "title": "Gooi één dobbelsteen",
         "text": "een willekeurig getal(1, 6) geeft een geheel getal van 1 tot en met 6.",
-        "code": "# Gooi één dobbelsteen\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een sprite voor de speler\n# herhaal tot <levens = 0>\n#   als <pijltje rechts ingedrukt> dan: neem (10) stappen\n#   als <raak ik [doel]?> dan: verander [score] met 1\n# zeg [Game over]"
+        "code": "# Stap 1: Gooi één dobbelsteen\nwanneer op groene vlag wordt geklikt\nzeg [Project: Dobbelsteen-simulator] 2 sec\nzeg [Gooi virtuele dobbelstenen en bekijk de verdeling.] 2 sec"
       },
       {
         "title": "Simuleer duizend worpen",
         "text": "Gebruik een dictionary om per uitkomst te tellen hoe vaak die voorkomt.",
-        "code": "# Simuleer duizend worpen\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een sprite voor de speler\n# herhaal tot <levens = 0>\n#   als <pijltje rechts ingedrukt> dan: neem (10) stappen\n#   als <raak ik [doel]?> dan: verander [score] met 1\n# zeg [Game over]"
+        "code": "# Stap 2: Simuleer duizend worpen\nwanneer op groene vlag wordt geklikt\nzeg [Project: Dobbelsteen-simulator] 2 sec\nzeg [Gooi virtuele dobbelstenen en bekijk de verdeling.] 2 sec\nmaak variabele [stap] en zet op 0\nmaak variabele [score] en zet op 0\nverander [stap] met 1"
       },
       {
         "title": "Toon de verdeling",
         "text": "Print per getal een eenvoudige balk. Zo zie je meteen of de verdeling ongeveer gelijk is.",
-        "code": "# Toon de verdeling\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een sprite voor de speler\n# herhaal tot <levens = 0>\n#   als <pijltje rechts ingedrukt> dan: neem (10) stappen\n#   als <raak ik [doel]?> dan: verander [score] met 1\n# zeg [Game over]"
+        "code": "# Stap 3: Toon de verdeling\nwanneer op groene vlag wordt geklikt\nzeg [Project: Dobbelsteen-simulator] 2 sec\nzeg [Gooi virtuele dobbelstenen en bekijk de verdeling.] 2 sec\nmaak variabele [stap] en zet op 0\nmaak variabele [score] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Score: ] en (score) samen) 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -1110,17 +1110,17 @@ export const IDEAS_PART_1 = [
       {
         "title": "Trek een kaart",
         "text": "Simuleer een kaart met een getal van 1 tot en met 13.",
-        "code": "# Trek een kaart\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een sprite voor de speler\n# herhaal tot <levens = 0>\n#   als <pijltje rechts ingedrukt> dan: neem (10) stappen\n#   als <raak ik [doel]?> dan: verander [score] met 1\n# zeg [Game over]"
+        "code": "# Stap 1: Trek een kaart\nwanneer op groene vlag wordt geklikt\nzeg [Project: Hoger of lager] 2 sec\nzeg [Raad of de volgende kaart hoger of lager is.] 2 sec"
       },
       {
         "title": "Vraag hoger of lager",
         "text": "Lees de keuze en trek daarna de volgende kaart.",
-        "code": "# Vraag hoger of lager\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een sprite voor de speler\n# herhaal tot <levens = 0>\n#   als <pijltje rechts ingedrukt> dan: neem (10) stappen\n#   als <raak ik [doel]?> dan: verander [score] met 1\n# zeg [Game over]"
+        "code": "# Stap 2: Vraag hoger of lager\nwanneer op groene vlag wordt geklikt\nzeg [Project: Hoger of lager] 2 sec\nzeg [Raad of de volgende kaart hoger of lager is.] 2 sec\nmaak variabele [stap] en zet op 0\nmaak variabele [score] en zet op 0\nverander [stap] met 1"
       },
       {
         "title": "Houd de score bij",
         "text": "Vergelijk de kaarten en ga door zolang de speler goed raadt.",
-        "code": "# Houd de score bij\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een sprite voor de speler\n# herhaal tot <levens = 0>\n#   als <pijltje rechts ingedrukt> dan: neem (10) stappen\n#   als <raak ik [doel]?> dan: verander [score] met 1\n# zeg [Game over]"
+        "code": "# Stap 3: Houd de score bij\nwanneer op groene vlag wordt geklikt\nzeg [Project: Hoger of lager] 2 sec\nzeg [Raad of de volgende kaart hoger of lager is.] 2 sec\nmaak variabele [stap] en zet op 0\nmaak variabele [score] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Score: ] en (score) samen) 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -1152,17 +1152,17 @@ export const IDEAS_PART_1 = [
       {
         "title": "Bouw een tekstgrid",
         "text": "Een lijst met lijsten is een simpel bord. Zet de slang en het voedsel erin.",
-        "code": "# Bouw een tekstgrid\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een sprite voor de speler\n# herhaal tot <levens = 0>\n#   als <pijltje rechts ingedrukt> dan: neem (10) stappen\n#   als <raak ik [doel]?> dan: verander [score] met 1\n# zeg [Game over]"
+        "code": "# Stap 1: Bouw een tekstgrid\nwanneer op groene vlag wordt geklikt\nzeg [Project: Snake met een computertegenstander] 2 sec\nzeg [Laat een simpele AI Snake spelen.] 2 sec"
       },
       {
         "title": "Beweeg de slang",
         "text": "Voeg een nieuwe kop toe en verwijder de staart. Zo groeit de slang alleen als hij eet.",
-        "code": "# Beweeg de slang\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een sprite voor de speler\n# herhaal tot <levens = 0>\n#   als <pijltje rechts ingedrukt> dan: neem (10) stappen\n#   als <raak ik [doel]?> dan: verander [score] met 1\n# zeg [Game over]"
+        "code": "# Stap 2: Beweeg de slang\nwanneer op groene vlag wordt geklikt\nzeg [Project: Snake met een computertegenstander] 2 sec\nzeg [Laat een simpele AI Snake spelen.] 2 sec\nmaak variabele [stap] en zet op 0\nmaak variabele [score] en zet op 0\nverander [stap] met 1"
       },
       {
         "title": "Kies een eenvoudige AI-richting",
         "text": "Bereken het verschil tussen de kop en het voedsel. De AI kiest eerst de horizontale richting en daarna de verticale.",
-        "code": "# Kies een eenvoudige AI-richting\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een sprite voor de speler\n# herhaal tot <levens = 0>\n#   als <pijltje rechts ingedrukt> dan: neem (10) stappen\n#   als <raak ik [doel]?> dan: verander [score] met 1\n# zeg [Game over]"
+        "code": "# Stap 3: Kies een eenvoudige AI-richting\nwanneer op groene vlag wordt geklikt\nzeg [Project: Snake met een computertegenstander] 2 sec\nzeg [Laat een simpele AI Snake spelen.] 2 sec\nmaak variabele [stap] en zet op 0\nmaak variabele [score] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Score: ] en (score) samen) 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -1194,17 +1194,17 @@ export const IDEAS_PART_1 = [
       {
         "title": "Start een speelveld",
         "text": "sprites en blokken tekent alles in een loop. De klok houdt de snelheid stabiel.",
-        "code": "# Start een speelveld\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een sprite voor de speler\n# herhaal tot <levens = 0>\n#   als <pijltje rechts ingedrukt> dan: neem (10) stappen\n#   als <raak ik [doel]?> dan: verander [score] met 1\n# zeg [Game over]"
+        "code": "# Stap 1: Start een speelveld\nwanneer op groene vlag wordt geklikt\nzeg [Project: Asteroïden] 2 sec\nzeg [Beweeg een schip tussen vallende rotsen.] 2 sec"
       },
       {
         "title": "Teken en bestuur het schip",
         "text": "Houd de positie bij en pas die aan op basis van ingedrukte toetsen.",
-        "code": "# Teken en bestuur het schip\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een sprite voor de speler\n# herhaal tot <levens = 0>\n#   als <pijltje rechts ingedrukt> dan: neem (10) stappen\n#   als <raak ik [doel]?> dan: verander [score] met 1\n# zeg [Game over]"
+        "code": "# Stap 2: Teken en bestuur het schip\nwanneer op groene vlag wordt geklikt\nzeg [Project: Asteroïden] 2 sec\nzeg [Beweeg een schip tussen vallende rotsen.] 2 sec\nmaak variabele [stap] en zet op 0\nmaak variabele [score] en zet op 0\nverander [stap] met 1"
       },
       {
         "title": "Laat rotsen vallen en test botsingen",
         "text": "Beweeg de rotsen naar beneden en vergelijk de afstand met het schip.",
-        "code": "# Laat rotsen vallen en test botsingen\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een sprite voor de speler\n# herhaal tot <levens = 0>\n#   als <pijltje rechts ingedrukt> dan: neem (10) stappen\n#   als <raak ik [doel]?> dan: verander [score] met 1\n# zeg [Game over]"
+        "code": "# Stap 3: Laat rotsen vallen en test botsingen\nwanneer op groene vlag wordt geklikt\nzeg [Project: Asteroïden] 2 sec\nzeg [Beweeg een schip tussen vallende rotsen.] 2 sec\nmaak variabele [stap] en zet op 0\nmaak variabele [score] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Score: ] en (score) samen) 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -1236,17 +1236,17 @@ export const IDEAS_PART_1 = [
       {
         "title": "Teken de bal en paddle",
         "text": "Begin met een bal en een paddle onderaan het scherm.",
-        "code": "# Teken de bal en paddle\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een sprite voor de speler\n# herhaal tot <levens = 0>\n#   als <pijltje rechts ingedrukt> dan: neem (10) stappen\n#   als <raak ik [doel]?> dan: verander [score] met 1\n# zeg [Game over]"
+        "code": "# Stap 1: Teken de bal en paddle\nwanneer op groene vlag wordt geklikt\nzeg [Project: Breakout] 2 sec\nzeg [Kaats een bal en breek alle blokken.] 2 sec"
       },
       {
         "title": "Beweeg en laat de bal stuiteren",
         "text": "De bal kaatst tegen de randen en tegen de paddle.",
-        "code": "# Beweeg en laat de bal stuiteren\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een sprite voor de speler\n# herhaal tot <levens = 0>\n#   als <pijltje rechts ingedrukt> dan: neem (10) stappen\n#   als <raak ik [doel]?> dan: verander [score] met 1\n# zeg [Game over]"
+        "code": "# Stap 2: Beweeg en laat de bal stuiteren\nwanneer op groene vlag wordt geklikt\nzeg [Project: Breakout] 2 sec\nzeg [Kaats een bal en breek alle blokken.] 2 sec\nmaak variabele [stap] en zet op 0\nmaak variabele [score] en zet op 0\nverander [stap] met 1"
       },
       {
         "title": "Maak blokken die verdwijnen",
         "text": "Bewaar de blokken in een lijst en verwijder een blok bij een botsing.",
-        "code": "# Maak blokken die verdwijnen\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een sprite voor de speler\n# herhaal tot <levens = 0>\n#   als <pijltje rechts ingedrukt> dan: neem (10) stappen\n#   als <raak ik [doel]?> dan: verander [score] met 1\n# zeg [Game over]"
+        "code": "# Stap 3: Maak blokken die verdwijnen\nwanneer op groene vlag wordt geklikt\nzeg [Project: Breakout] 2 sec\nzeg [Kaats een bal en breek alle blokken.] 2 sec\nmaak variabele [stap] en zet op 0\nmaak variabele [score] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Score: ] en (score) samen) 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -1278,17 +1278,17 @@ export const IDEAS_PART_1 = [
       {
         "title": "Laat de vogel vallen",
         "text": "Zwaartekracht verhoogt de valsnelheid. Een sprong zet de snelheid omlaag.",
-        "code": "# Laat de vogel vallen\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een sprite voor de speler\n# herhaal tot <levens = 0>\n#   als <pijltje rechts ingedrukt> dan: neem (10) stappen\n#   als <raak ik [doel]?> dan: verander [score] met 1\n# zeg [Game over]"
+        "code": "# Stap 1: Laat de vogel vallen\nwanneer op groene vlag wordt geklikt\nzeg [Project: Flappy Bird] 2 sec\nzeg [Laat een vogel door buizen vliegen.] 2 sec"
       },
       {
         "title": "Spring met de spatiebalk",
         "text": "Bij een toetsaanslag krijgt de vogel een negatieve snelheid.",
-        "code": "# Spring met de spatiebalk\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een sprite voor de speler\n# herhaal tot <levens = 0>\n#   als <pijltje rechts ingedrukt> dan: neem (10) stappen\n#   als <raak ik [doel]?> dan: verander [score] met 1\n# zeg [Game over]"
+        "code": "# Stap 2: Spring met de spatiebalk\nwanneer op groene vlag wordt geklikt\nzeg [Project: Flappy Bird] 2 sec\nzeg [Laat een vogel door buizen vliegen.] 2 sec\nmaak variabele [stap] en zet op 0\nmaak variabele [score] en zet op 0\nverander [stap] met 1"
       },
       {
         "title": "Voeg buizen en een score toe",
         "text": "Beweeg buizen naar links en tel een punt als de vogel er langs komt.",
-        "code": "# Voeg buizen en een score toe\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een sprite voor de speler\n# herhaal tot <levens = 0>\n#   als <pijltje rechts ingedrukt> dan: neem (10) stappen\n#   als <raak ik [doel]?> dan: verander [score] met 1\n# zeg [Game over]"
+        "code": "# Stap 3: Voeg buizen en een score toe\nwanneer op groene vlag wordt geklikt\nzeg [Project: Flappy Bird] 2 sec\nzeg [Laat een vogel door buizen vliegen.] 2 sec\nmaak variabele [stap] en zet op 0\nmaak variabele [score] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Score: ] en (score) samen) 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -1320,17 +1320,17 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak een leeg bord",
         "text": "Een lijst met rijen vormt het bord. 0 betekent leeg.",
-        "code": "# Maak een leeg bord\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een sprite voor de speler\n# herhaal tot <levens = 0>\n#   als <pijltje rechts ingedrukt> dan: neem (10) stappen\n#   als <raak ik [doel]?> dan: verander [score] met 1\n# zeg [Game over]"
+        "code": "# Stap 1: Maak een leeg bord\nwanneer op groene vlag wordt geklikt\nzeg [Project: Tetris] 2 sec\nzeg [Laat blokken vallen en maak volledige rijen.] 2 sec"
       },
       {
         "title": "Plaats een vallend blok",
         "text": "Een T-vorm bestaat uit vier coördinaten. Teken ze in het bord.",
-        "code": "# Plaats een vallend blok\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een sprite voor de speler\n# herhaal tot <levens = 0>\n#   als <pijltje rechts ingedrukt> dan: neem (10) stappen\n#   als <raak ik [doel]?> dan: verander [score] met 1\n# zeg [Game over]"
+        "code": "# Stap 2: Plaats een vallend blok\nwanneer op groene vlag wordt geklikt\nzeg [Project: Tetris] 2 sec\nzeg [Laat blokken vallen en maak volledige rijen.] 2 sec\nmaak variabele [stap] en zet op 0\nmaak variabele [score] en zet op 0\nverander [stap] met 1"
       },
       {
         "title": "Laat het blok zakken en wis rijen",
         "text": "Verschuif het blok omlaag tot het ergens op stuit. Daarna verwijder je volledige rijen.",
-        "code": "# Laat het blok zakken en wis rijen\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een sprite voor de speler\n# herhaal tot <levens = 0>\n#   als <pijltje rechts ingedrukt> dan: neem (10) stappen\n#   als <raak ik [doel]?> dan: verander [score] met 1\n# zeg [Game over]"
+        "code": "# Stap 3: Laat het blok zakken en wis rijen\nwanneer op groene vlag wordt geklikt\nzeg [Project: Tetris] 2 sec\nzeg [Laat blokken vallen en maak volledige rijen.] 2 sec\nmaak variabele [stap] en zet op 0\nmaak variabele [score] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Score: ] en (score) samen) 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -1362,17 +1362,17 @@ export const IDEAS_PART_1 = [
       {
         "title": "Plaats mijnen",
         "text": "Kies willekeurige posities en bewaar ze in een set.",
-        "code": "# Plaats mijnen\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een sprite voor de speler\n# herhaal tot <levens = 0>\n#   als <pijltje rechts ingedrukt> dan: neem (10) stappen\n#   als <raak ik [doel]?> dan: verander [score] met 1\n# zeg [Game over]"
+        "code": "# Stap 1: Plaats mijnen\nwanneer op groene vlag wordt geklikt\nzeg [Project: Mijnenveger] 2 sec\nzeg [Ontdek veilige vakjes zonder op een mijn te klikken.] 2 sec"
       },
       {
         "title": "Tel de mijnen rond een vakje",
         "text": "Loop over de acht buren en tel hoeveel mijnen er staan.",
-        "code": "# Tel de mijnen rond een vakje\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een sprite voor de speler\n# herhaal tot <levens = 0>\n#   als <pijltje rechts ingedrukt> dan: neem (10) stappen\n#   als <raak ik [doel]?> dan: verander [score] met 1\n# zeg [Game over]"
+        "code": "# Stap 2: Tel de mijnen rond een vakje\nwanneer op groene vlag wordt geklikt\nzeg [Project: Mijnenveger] 2 sec\nzeg [Ontdek veilige vakjes zonder op een mijn te klikken.] 2 sec\nmaak variabele [stap] en zet op 0\nmaak variabele [score] en zet op 0\nverander [stap] met 1"
       },
       {
         "title": "Voer het spel uit",
         "text": "Vraag om een vakje en stop bij een mijn. Houd gevonden veilige vakjes bij.",
-        "code": "# Voer het spel uit\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een sprite voor de speler\n# herhaal tot <levens = 0>\n#   als <pijltje rechts ingedrukt> dan: neem (10) stappen\n#   als <raak ik [doel]?> dan: verander [score] met 1\n# zeg [Game over]"
+        "code": "# Stap 3: Voer het spel uit\nwanneer op groene vlag wordt geklikt\nzeg [Project: Mijnenveger] 2 sec\nzeg [Ontdek veilige vakjes zonder op een mijn te klikken.] 2 sec\nmaak variabele [stap] en zet op 0\nmaak variabele [score] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Score: ] en (score) samen) 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -1404,17 +1404,17 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak een beginkleur",
         "text": "Kies willekeurig uit vier kleuren en toon de reeks.",
-        "code": "# Maak een beginkleur\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een sprite voor de speler\n# herhaal tot <levens = 0>\n#   als <pijltje rechts ingedrukt> dan: neem (10) stappen\n#   als <raak ik [doel]?> dan: verander [score] met 1\n# zeg [Game over]"
+        "code": "# Stap 1: Maak een beginkleur\nwanneer op groene vlag wordt geklikt\nzeg [Project: Simon Says] 2 sec\nzeg [Onthoud en herhaal een steeds langere reeks.] 2 sec"
       },
       {
         "title": "Laat de speler herhalen",
         "text": "Vraag de speler om de kleuren in de juiste volgorde te typen.",
-        "code": "# Laat de speler herhalen\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een sprite voor de speler\n# herhaal tot <levens = 0>\n#   als <pijltje rechts ingedrukt> dan: neem (10) stappen\n#   als <raak ik [doel]?> dan: verander [score] met 1\n# zeg [Game over]"
+        "code": "# Stap 2: Laat de speler herhalen\nwanneer op groene vlag wordt geklikt\nzeg [Project: Simon Says] 2 sec\nzeg [Onthoud en herhaal een steeds langere reeks.] 2 sec\nmaak variabele [stap] en zet op 0\nmaak variabele [score] en zet op 0\nverander [stap] met 1"
       },
       {
         "title": "Maak de reeks langer",
         "text": "Bij een goed antwoord voeg je een kleur toe en ga je door.",
-        "code": "# Maak de reeks langer\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een sprite voor de speler\n# herhaal tot <levens = 0>\n#   als <pijltje rechts ingedrukt> dan: neem (10) stappen\n#   als <raak ik [doel]?> dan: verander [score] met 1\n# zeg [Game over]"
+        "code": "# Stap 3: Maak de reeks langer\nwanneer op groene vlag wordt geklikt\nzeg [Project: Simon Says] 2 sec\nzeg [Onthoud en herhaal een steeds langere reeks.] 2 sec\nmaak variabele [stap] en zet op 0\nmaak variabele [score] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Score: ] en (score) samen) 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -1446,17 +1446,17 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak een quizvragenlijst",
         "text": "Koppel elke emoji-hint aan het juiste antwoord.",
-        "code": "# Maak een quizvragenlijst\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een sprite voor de speler\n# herhaal tot <levens = 0>\n#   als <pijltje rechts ingedrukt> dan: neem (10) stappen\n#   als <raak ik [doel]?> dan: verander [score] met 1\n# zeg [Game over]"
+        "code": "# Stap 1: Maak een quizvragenlijst\nwanneer op groene vlag wordt geklikt\nzeg [Project: Emoji raden] 2 sec\nzeg [Raad welk woord bij een reeks emoji's hoort.] 2 sec"
       },
       {
         "title": "Stel één vraag",
         "text": "Kies een willekeurige vraag en vergelijk het antwoord.",
-        "code": "# Stel één vraag\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een sprite voor de speler\n# herhaal tot <levens = 0>\n#   als <pijltje rechts ingedrukt> dan: neem (10) stappen\n#   als <raak ik [doel]?> dan: verander [score] met 1\n# zeg [Game over]"
+        "code": "# Stap 2: Stel één vraag\nwanneer op groene vlag wordt geklikt\nzeg [Project: Emoji raden] 2 sec\nzeg [Raad welk woord bij een reeks emoji's hoort.] 2 sec\nmaak variabele [stap] en zet op 0\nmaak variabele [score] en zet op 0\nverander [stap] met 1"
       },
       {
         "title": "Doorloop meerdere rondes",
         "text": "Houd de score bij en stop na vijf vragen.",
-        "code": "# Doorloop meerdere rondes\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een sprite voor de speler\n# herhaal tot <levens = 0>\n#   als <pijltje rechts ingedrukt> dan: neem (10) stappen\n#   als <raak ik [doel]?> dan: verander [score] met 1\n# zeg [Game over]"
+        "code": "# Stap 3: Doorloop meerdere rondes\nwanneer op groene vlag wordt geklikt\nzeg [Project: Emoji raden] 2 sec\nzeg [Raad welk woord bij een reeks emoji's hoort.] 2 sec\nmaak variabele [stap] en zet op 0\nmaak variabele [score] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Score: ] en (score) samen) 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -1488,17 +1488,17 @@ export const IDEAS_PART_1 = [
       {
         "title": "Controleer de laatste letter",
         "text": "Met [-1] pak je de laatste letter van een woord.",
-        "code": "# Controleer de laatste letter\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een sprite voor de speler\n# herhaal tot <levens = 0>\n#   als <pijltje rechts ingedrukt> dan: neem (10) stappen\n#   als <raak ik [doel]?> dan: verander [score] met 1\n# zeg [Game over]"
+        "code": "# Stap 1: Controleer de laatste letter\nwanneer op groene vlag wordt geklikt\nzeg [Project: Woordketting] 2 sec\nzeg [Maak een ketting van woorden die op elkaar aansluiten.] 2 sec"
       },
       {
         "title": "Controleer of een woord geldig is",
         "text": "Het nieuwe woord moet met de juiste letter beginnen en nog niet gebruikt zijn.",
-        "code": "# Controleer of een woord geldig is\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een sprite voor de speler\n# herhaal tot <levens = 0>\n#   als <pijltje rechts ingedrukt> dan: neem (10) stappen\n#   als <raak ik [doel]?> dan: verander [score] met 1\n# zeg [Game over]"
+        "code": "# Stap 2: Controleer of een woord geldig is\nwanneer op groene vlag wordt geklikt\nzeg [Project: Woordketting] 2 sec\nzeg [Maak een ketting van woorden die op elkaar aansluiten.] 2 sec\nmaak variabele [stap] en zet op 0\nmaak variabele [score] en zet op 0\nverander [stap] met 1"
       },
       {
         "title": "Laat de computer meedoen",
         "text": "Kies een woord uit een lijst dat met de juiste letter begint.",
-        "code": "# Laat de computer meedoen\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een sprite voor de speler\n# herhaal tot <levens = 0>\n#   als <pijltje rechts ingedrukt> dan: neem (10) stappen\n#   als <raak ik [doel]?> dan: verander [score] met 1\n# zeg [Game over]"
+        "code": "# Stap 3: Laat de computer meedoen\nwanneer op groene vlag wordt geklikt\nzeg [Project: Woordketting] 2 sec\nzeg [Maak een ketting van woorden die op elkaar aansluiten.] 2 sec\nmaak variabele [stap] en zet op 0\nmaak variabele [score] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Score: ] en (score) samen) 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -1530,17 +1530,17 @@ export const IDEAS_PART_1 = [
       {
         "title": "Trek een kaart",
         "text": "Gebruik een lijst met kaartwaarden en trek willekeurig.",
-        "code": "# Trek een kaart\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een sprite voor de speler\n# herhaal tot <levens = 0>\n#   als <pijltje rechts ingedrukt> dan: neem (10) stappen\n#   als <raak ik [doel]?> dan: verander [score] met 1\n# zeg [Game over]"
+        "code": "# Stap 1: Trek een kaart\nwanneer op groene vlag wordt geklikt\nzeg [Project: Eenentwintigen] 2 sec\nzeg [Probeer 21 tegen de computer te winnen.] 2 sec"
       },
       {
         "title": "Bereken de score",
         "text": "Tel de kaarten op en verlaag een aas van 11 naar 1 als de score boven 21 komt.",
-        "code": "# Bereken de score\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een sprite voor de speler\n# herhaal tot <levens = 0>\n#   als <pijltje rechts ingedrukt> dan: neem (10) stappen\n#   als <raak ik [doel]?> dan: verander [score] met 1\n# zeg [Game over]"
+        "code": "# Stap 2: Bereken de score\nwanneer op groene vlag wordt geklikt\nzeg [Project: Eenentwintigen] 2 sec\nzeg [Probeer 21 tegen de computer te winnen.] 2 sec\nmaak variabele [stap] en zet op 0\nmaak variabele [score] en zet op 0\nverander [stap] met 1"
       },
       {
         "title": "Voer een ronde uit",
         "text": "De speler mag kaarten blijven trekken. Daarna is de dealer aan de beurt.",
-        "code": "# Voer een ronde uit\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een sprite voor de speler\n# herhaal tot <levens = 0>\n#   als <pijltje rechts ingedrukt> dan: neem (10) stappen\n#   als <raak ik [doel]?> dan: verander [score] met 1\n# zeg [Game over]"
+        "code": "# Stap 3: Voer een ronde uit\nwanneer op groene vlag wordt geklikt\nzeg [Project: Eenentwintigen] 2 sec\nzeg [Probeer 21 tegen de computer te winnen.] 2 sec\nmaak variabele [stap] en zet op 0\nmaak variabele [score] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Score: ] en (score) samen) 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -1572,17 +1572,17 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak een bingokaart",
         "text": "Kies 25 unieke nummers voor een 5x5-kaart.",
-        "code": "# Maak een bingokaart\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een sprite voor de speler\n# herhaal tot <levens = 0>\n#   als <pijltje rechts ingedrukt> dan: neem (10) stappen\n#   als <raak ik [doel]?> dan: verander [score] met 1\n# zeg [Game over]"
+        "code": "# Stap 1: Maak een bingokaart\nwanneer op groene vlag wordt geklikt\nzeg [Project: Bingo] 2 sec\nzeg [Trek nummers en controleer je kaart.] 2 sec"
       },
       {
         "title": "Trek een nummer",
         "text": "Houd getrokken nummers bij in een set.",
-        "code": "# Trek een nummer\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een sprite voor de speler\n# herhaal tot <levens = 0>\n#   als <pijltje rechts ingedrukt> dan: neem (10) stappen\n#   als <raak ik [doel]?> dan: verander [score] met 1\n# zeg [Game over]"
+        "code": "# Stap 2: Trek een nummer\nwanneer op groene vlag wordt geklikt\nzeg [Project: Bingo] 2 sec\nzeg [Trek nummers en controleer je kaart.] 2 sec\nmaak variabele [stap] en zet op 0\nmaak variabele [score] en zet op 0\nverander [stap] met 1"
       },
       {
         "title": "Controleer of je bingo hebt",
         "text": "Kijk of een hele rij van de kaart in de getrokken set zit.",
-        "code": "# Controleer of je bingo hebt\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een sprite voor de speler\n# herhaal tot <levens = 0>\n#   als <pijltje rechts ingedrukt> dan: neem (10) stappen\n#   als <raak ik [doel]?> dan: verander [score] met 1\n# zeg [Game over]"
+        "code": "# Stap 3: Controleer of je bingo hebt\nwanneer op groene vlag wordt geklikt\nzeg [Project: Bingo] 2 sec\nzeg [Trek nummers en controleer je kaart.] 2 sec\nmaak variabele [stap] en zet op 0\nmaak variabele [score] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Score: ] en (score) samen) 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -1614,17 +1614,17 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak een doolhof",
         "text": "Een # is een muur en een punt is een vrije plek.",
-        "code": "# Maak een doolhof\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een sprite voor de speler\n# herhaal tot <levens = 0>\n#   als <pijltje rechts ingedrukt> dan: neem (10) stappen\n#   als <raak ik [doel]?> dan: verander [score] met 1\n# zeg [Game over]"
+        "code": "# Stap 1: Maak een doolhof\nwanneer op groene vlag wordt geklikt\nzeg [Project: Doolhof oplossen] 2 sec\nzeg [Zoek de uitgang in een doolhof.] 2 sec"
       },
       {
         "title": "Zoek de buurvakjes",
         "text": "Vanuit een positie kun je naar boven, onder, links en rechts.",
-        "code": "# Zoek de buurvakjes\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een sprite voor de speler\n# herhaal tot <levens = 0>\n#   als <pijltje rechts ingedrukt> dan: neem (10) stappen\n#   als <raak ik [doel]?> dan: verander [score] met 1\n# zeg [Game over]"
+        "code": "# Stap 2: Zoek de buurvakjes\nwanneer op groene vlag wordt geklikt\nzeg [Project: Doolhof oplossen] 2 sec\nzeg [Zoek de uitgang in een doolhof.] 2 sec\nmaak variabele [stap] en zet op 0\nmaak variabele [score] en zet op 0\nverander [stap] met 1"
       },
       {
         "title": "Zoek met een stack",
         "text": "Depth-first search probeert steeds een nieuwe buur. Houd bezochte vakjes bij.",
-        "code": "# Zoek met een stack\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een sprite voor de speler\n# herhaal tot <levens = 0>\n#   als <pijltje rechts ingedrukt> dan: neem (10) stappen\n#   als <raak ik [doel]?> dan: verander [score] met 1\n# zeg [Game over]"
+        "code": "# Stap 3: Zoek met een stack\nwanneer op groene vlag wordt geklikt\nzeg [Project: Doolhof oplossen] 2 sec\nzeg [Zoek de uitgang in een doolhof.] 2 sec\nmaak variabele [stap] en zet op 0\nmaak variabele [score] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Score: ] en (score) samen) 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -1656,17 +1656,17 @@ export const IDEAS_PART_1 = [
       {
         "title": "Beweeg de speler",
         "text": "Met pijltjes verander je de horizontale snelheid.",
-        "code": "# Beweeg de speler\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een sprite voor de speler\n# herhaal tot <levens = 0>\n#   als <pijltje rechts ingedrukt> dan: neem (10) stappen\n#   als <raak ik [doel]?> dan: verander [score] met 1\n# zeg [Game over]"
+        "code": "# Stap 1: Beweeg de speler\nwanneer op groene vlag wordt geklikt\nzeg [Project: Platformspel] 2 sec\nzeg [Spring over platforms naar de finish.] 2 sec"
       },
       {
         "title": "Voeg zwaartekracht toe",
         "text": "De speler valt omlaag tot hij op een platform staat.",
-        "code": "# Voeg zwaartekracht toe\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een sprite voor de speler\n# herhaal tot <levens = 0>\n#   als <pijltje rechts ingedrukt> dan: neem (10) stappen\n#   als <raak ik [doel]?> dan: verander [score] met 1\n# zeg [Game over]"
+        "code": "# Stap 2: Voeg zwaartekracht toe\nwanneer op groene vlag wordt geklikt\nzeg [Project: Platformspel] 2 sec\nzeg [Spring over platforms naar de finish.] 2 sec\nmaak variabele [stap] en zet op 0\nmaak variabele [score] en zet op 0\nverander [stap] met 1"
       },
       {
         "title": "Laat de speler springen",
         "text": "Een sprong mag alleen als de speler op de grond staat.",
-        "code": "# Laat de speler springen\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een sprite voor de speler\n# herhaal tot <levens = 0>\n#   als <pijltje rechts ingedrukt> dan: neem (10) stappen\n#   als <raak ik [doel]?> dan: verander [score] met 1\n# zeg [Game over]"
+        "code": "# Stap 3: Laat de speler springen\nwanneer op groene vlag wordt geklikt\nzeg [Project: Platformspel] 2 sec\nzeg [Spring over platforms naar de finish.] 2 sec\nmaak variabele [stap] en zet op 0\nmaak variabele [score] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Score: ] en (score) samen) 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -1698,17 +1698,17 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak vragen met antwoorden",
         "text": "Bewaar de vraag, opties en het juiste antwoord in een dictionary.",
-        "code": "# Maak vragen met antwoorden\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een sprite voor de speler\n# herhaal tot <levens = 0>\n#   als <pijltje rechts ingedrukt> dan: neem (10) stappen\n#   als <raak ik [doel]?> dan: verander [score] met 1\n# zeg [Game over]"
+        "code": "# Stap 1: Maak vragen met antwoorden\nwanneer op groene vlag wordt geklikt\nzeg [Project: Quizduel] 2 sec\nzeg [Neem het op tegen de computer in een quiz.] 2 sec"
       },
       {
         "title": "Stel een vraag aan de speler",
         "text": "Toon de vraag en vergelijk het antwoord.",
-        "code": "# Stel een vraag aan de speler\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een sprite voor de speler\n# herhaal tot <levens = 0>\n#   als <pijltje rechts ingedrukt> dan: neem (10) stappen\n#   als <raak ik [doel]?> dan: verander [score] met 1\n# zeg [Game over]"
+        "code": "# Stap 2: Stel een vraag aan de speler\nwanneer op groene vlag wordt geklikt\nzeg [Project: Quizduel] 2 sec\nzeg [Neem het op tegen de computer in een quiz.] 2 sec\nmaak variabele [stap] en zet op 0\nmaak variabele [score] en zet op 0\nverander [stap] met 1"
       },
       {
         "title": "Doorloop meerdere rondes",
         "text": "Houd de scores bij en stop na vijf vragen.",
-        "code": "# Doorloop meerdere rondes\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een sprite voor de speler\n# herhaal tot <levens = 0>\n#   als <pijltje rechts ingedrukt> dan: neem (10) stappen\n#   als <raak ik [doel]?> dan: verander [score] met 1\n# zeg [Game over]"
+        "code": "# Stap 3: Doorloop meerdere rondes\nwanneer op groene vlag wordt geklikt\nzeg [Project: Quizduel] 2 sec\nzeg [Neem het op tegen de computer in een quiz.] 2 sec\nmaak variabele [stap] en zet op 0\nmaak variabele [score] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Score: ] en (score) samen) 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -1740,17 +1740,17 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak een startgrid",
         "text": "Een paar levende cellen is genoeg om te beginnen.",
-        "code": "# Maak een startgrid\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een sprite voor de speler\n# herhaal tot <levens = 0>\n#   als <pijltje rechts ingedrukt> dan: neem (10) stappen\n#   als <raak ik [doel]?> dan: verander [score] met 1\n# zeg [Game over]"
+        "code": "# Stap 1: Maak een startgrid\nwanneer op groene vlag wordt geklikt\nzeg [Project: Game of Life] 2 sec\nzeg [Simuleer cellen die leven, sterven en geboren worden.] 2 sec"
       },
       {
         "title": "Tel de levende buren",
         "text": "Elke cel kijkt naar de acht omliggende cellen.",
-        "code": "# Tel de levende buren\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een sprite voor de speler\n# herhaal tot <levens = 0>\n#   als <pijltje rechts ingedrukt> dan: neem (10) stappen\n#   als <raak ik [doel]?> dan: verander [score] met 1\n# zeg [Game over]"
+        "code": "# Stap 2: Tel de levende buren\nwanneer op groene vlag wordt geklikt\nzeg [Project: Game of Life] 2 sec\nzeg [Simuleer cellen die leven, sterven en geboren worden.] 2 sec\nmaak variabele [stap] en zet op 0\nmaak variabele [score] en zet op 0\nverander [stap] met 1"
       },
       {
         "title": "Bereken de volgende generatie",
         "text": "Pas de drie regels toe en print het nieuwe grid.",
-        "code": "# Bereken de volgende generatie\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een sprite voor de speler\n# herhaal tot <levens = 0>\n#   als <pijltje rechts ingedrukt> dan: neem (10) stappen\n#   als <raak ik [doel]?> dan: verander [score] met 1\n# zeg [Game over]"
+        "code": "# Stap 3: Bereken de volgende generatie\nwanneer op groene vlag wordt geklikt\nzeg [Project: Game of Life] 2 sec\nzeg [Simuleer cellen die leven, sterven en geboren worden.] 2 sec\nmaak variabele [stap] en zet op 0\nmaak variabele [score] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Score: ] en (score) samen) 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -1782,17 +1782,17 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak het bord en de wincheck",
         "text": "Een 3x3-grid en een functie die kijkt of iemand drie op een rij heeft.",
-        "code": "# Maak het bord en de wincheck\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een sprite voor de speler\n# herhaal tot <levens = 0>\n#   als <pijltje rechts ingedrukt> dan: neem (10) stappen\n#   als <raak ik [doel]?> dan: verander [score] met 1\n# zeg [Game over]"
+        "code": "# Stap 1: Maak het bord en de wincheck\nwanneer op groene vlag wordt geklikt\nzeg [Project: Slimme boter-kaas-eieren] 2 sec\nzeg [Laat de computer nooit verliezen.] 2 sec"
       },
       {
         "title": "Zoek een winnende zet",
         "text": "Probeer elke lege plek en kijk of de computer daarmee wint.",
-        "code": "# Zoek een winnende zet\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een sprite voor de speler\n# herhaal tot <levens = 0>\n#   als <pijltje rechts ingedrukt> dan: neem (10) stappen\n#   als <raak ik [doel]?> dan: verander [score] met 1\n# zeg [Game over]"
+        "code": "# Stap 2: Zoek een winnende zet\nwanneer op groene vlag wordt geklikt\nzeg [Project: Slimme boter-kaas-eieren] 2 sec\nzeg [Laat de computer nooit verliezen.] 2 sec\nmaak variabele [stap] en zet op 0\nmaak variabele [score] en zet op 0\nverander [stap] met 1"
       },
       {
         "title": "Blokkeer de tegenstander",
         "text": "Als de computer niet kan winnen, kijk dan of de speler dreigt te winnen.",
-        "code": "# Blokkeer de tegenstander\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een sprite voor de speler\n# herhaal tot <levens = 0>\n#   als <pijltje rechts ingedrukt> dan: neem (10) stappen\n#   als <raak ik [doel]?> dan: verander [score] met 1\n# zeg [Game over]"
+        "code": "# Stap 3: Blokkeer de tegenstander\nwanneer op groene vlag wordt geklikt\nzeg [Project: Slimme boter-kaas-eieren] 2 sec\nzeg [Laat de computer nooit verliezen.] 2 sec\nmaak variabele [stap] en zet op 0\nmaak variabele [score] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Score: ] en (score) samen) 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -1824,17 +1824,17 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak een lijst met kandidaten",
         "text": "Begin met alle getallen van 2 tot en met de grens.",
-        "code": "# maak variabele [getal] = 2"
+        "code": "# Stap 1: Maak een lijst met kandidaten\nwanneer op groene vlag wordt geklikt\nzeg [Project: Priemgetallen zoeken] 2 sec\nzeg [Vind alle priemgetallen tot een grens.] 2 sec"
       },
       {
         "title": "Streep veelvouden weg",
         "text": "Voor elk priemgetal streep je alle veelvouden weg.",
-        "code": "# herhaal tot <getal > 50>"
+        "code": "# Stap 2: Streep veelvouden weg\nwanneer op groene vlag wordt geklikt\nzeg [Project: Priemgetallen zoeken] 2 sec\nzeg [Vind alle priemgetallen tot een grens.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1"
       },
       {
         "title": "Tel en print de priemgetallen",
         "text": "Toon hoeveel priemgetallen je hebt gevonden.",
-        "code": "# maak variabele [deel] = 2"
+        "code": "# Stap 3: Tel en print de priemgetallen\nwanneer op groene vlag wordt geklikt\nzeg [Project: Priemgetallen zoeken] 2 sec\nzeg [Vind alle priemgetallen tot een grens.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -1866,17 +1866,17 @@ export const IDEAS_PART_1 = [
       {
         "title": "Genereer de reeks",
         "text": "Elk getal is de som van de twee vorige.",
-        "code": "# maak variabele [a] = 0 en [b] = 1"
+        "code": "# Stap 1: Genereer de reeks\nwanneer op groene vlag wordt geklikt\nzeg [Project: Fibonacci en de gulden snede] 2 sec\nzeg [Genereer de Fibonacci-reeks en onderzoek de verhouding.] 2 sec"
       },
       {
         "title": "Bereken de verhouding",
         "text": "Deel elk getal door het vorige en print het resultaat.",
-        "code": "# herhaal (10): zeg [a]"
+        "code": "# Stap 2: Bereken de verhouding\nwanneer op groene vlag wordt geklikt\nzeg [Project: Fibonacci en de gulden snede] 2 sec\nzeg [Genereer de Fibonacci-reeks en onderzoek de verhouding.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1"
       },
       {
         "title": "Vergelijk met de gulden snede",
         "text": "De verhouding nadert 1,6180339887.",
-        "code": "# maak [tijd] = (a + b)"
+        "code": "# Stap 3: Vergelijk met de gulden snede\nwanneer op groene vlag wordt geklikt\nzeg [Project: Fibonacci en de gulden snede] 2 sec\nzeg [Genereer de Fibonacci-reeks en onderzoek de verhouding.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -1908,17 +1908,17 @@ export const IDEAS_PART_1 = [
       {
         "title": "Bereken één punt",
         "text": "Herhaal de formule z = z*z + c en kijk of z ontsnapt.",
-        "code": "# Bereken één punt\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak [meting] 1.2\n# herhaal (5)\n#   zeg [Meting: ...]\n#   verander [meting] met 0.5"
+        "code": "# Stap 1: Bereken één punt\nwanneer op groene vlag wordt geklikt\nzeg [Project: Mandelbrot-verkenner] 2 sec\nzeg [Teken een fractal met tekst of pixels.] 2 sec"
       },
       {
         "title": "Teken een tekstfractal",
         "text": "Loop over een rooster en print een teken voor elk punt.",
-        "code": "# Teken een tekstfractal\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak [meting] 1.2\n# herhaal (5)\n#   zeg [Meting: ...]\n#   verander [meting] met 0.5"
+        "code": "# Stap 2: Teken een tekstfractal\nwanneer op groene vlag wordt geklikt\nzeg [Project: Mandelbrot-verkenner] 2 sec\nzeg [Teken een fractal met tekst of pixels.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1"
       },
       {
         "title": "Maak het fijner",
         "text": "Vergroot het aantal iteraties en het bereik voor meer detail.",
-        "code": "# Maak het fijner\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak [meting] 1.2\n# herhaal (5)\n#   zeg [Meting: ...]\n#   verander [meting] met 0.5"
+        "code": "# Stap 3: Maak het fijner\nwanneer op groene vlag wordt geklikt\nzeg [Project: Mandelbrot-verkenner] 2 sec\nzeg [Teken een fractal met tekst of pixels.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -1950,17 +1950,17 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak een planeet",
         "text": "Een planeet heeft een positie, snelheid en massa.",
-        "code": "# Maak een planeet\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak [meting] 1.2\n# herhaal (5)\n#   zeg [Meting: ...]\n#   verander [meting] met 0.5"
+        "code": "# Stap 1: Maak een planeet\nwanneer op groene vlag wordt geklikt\nzeg [Project: Planeten-simulatie] 2 sec\nzeg [Laat planeten rond een ster bewegen.] 2 sec"
       },
       {
         "title": "Bereken de zwaartekracht",
         "text": "De kracht wijst naar de ster en wordt sterker als de afstand kleiner is.",
-        "code": "# Bereken de zwaartekracht\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak [meting] 1.2\n# herhaal (5)\n#   zeg [Meting: ...]\n#   verander [meting] met 0.5"
+        "code": "# Stap 2: Bereken de zwaartekracht\nwanneer op groene vlag wordt geklikt\nzeg [Project: Planeten-simulatie] 2 sec\nzeg [Laat planeten rond een ster bewegen.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1"
       },
       {
         "title": "Laat de planeet bewegen",
         "text": "Werk de positie bij en print de baan als tekst.",
-        "code": "# Laat de planeet bewegen\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak [meting] 1.2\n# herhaal (5)\n#   zeg [Meting: ...]\n#   verander [meting] met 0.5"
+        "code": "# Stap 3: Laat de planeet bewegen\nwanneer op groene vlag wordt geklikt\nzeg [Project: Planeten-simulatie] 2 sec\nzeg [Laat planeten rond een ster bewegen.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -1992,17 +1992,17 @@ export const IDEAS_PART_1 = [
       {
         "title": "Tel de basen",
         "text": "Met count() tel je hoe vaak A, C, G en T voorkomen.",
-        "code": "# Tel de basen\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak [meting] 1.2\n# herhaal (5)\n#   zeg [Meting: ...]\n#   verander [meting] met 0.5"
+        "code": "# Stap 1: Tel de basen\nwanneer op groene vlag wordt geklikt\nzeg [Project: DNA-analyse] 2 sec\nzeg [Tel basen en zoek patronen in een DNA-string.] 2 sec"
       },
       {
         "title": "Zoek een patroon",
         "text": "Met find() vind je de eerste positie van een stukje DNA.",
-        "code": "# Zoek een patroon\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak [meting] 1.2\n# herhaal (5)\n#   zeg [Meting: ...]\n#   verander [meting] met 0.5"
+        "code": "# Stap 2: Zoek een patroon\nwanneer op groene vlag wordt geklikt\nzeg [Project: DNA-analyse] 2 sec\nzeg [Tel basen en zoek patronen in een DNA-string.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1"
       },
       {
         "title": "Bereken de GC-inhoud",
         "text": "Het percentage G en C zegt iets over de stabiliteit van DNA.",
-        "code": "# Bereken de GC-inhoud\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak [meting] 1.2\n# herhaal (5)\n#   zeg [Meting: ...]\n#   verander [meting] met 0.5"
+        "code": "# Stap 3: Bereken de GC-inhoud\nwanneer op groene vlag wordt geklikt\nzeg [Project: DNA-analyse] 2 sec\nzeg [Tel basen en zoek patronen in een DNA-string.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -2034,17 +2034,17 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak meetgegevens",
         "text": "Begin met een lijst met dagen en temperaturen.",
-        "code": "# Maak meetgegevens\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak [meting] 1.2\n# herhaal (5)\n#   zeg [Meting: ...]\n#   verander [meting] met 0.5"
+        "code": "# Stap 1: Maak meetgegevens\nwanneer op groene vlag wordt geklikt\nzeg [Project: Temperatuurgrafiek] 2 sec\nzeg [Lees temperatuurmetingen in en maak een grafiek.] 2 sec"
       },
       {
         "title": "Teken de grafiek",
         "text": "tekenblokken maakt van de lijsten een lijngrafiek.",
-        "code": "# Teken de grafiek\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak [meting] 1.2\n# herhaal (5)\n#   zeg [Meting: ...]\n#   verander [meting] met 0.5"
+        "code": "# Stap 2: Teken de grafiek\nwanneer op groene vlag wordt geklikt\nzeg [Project: Temperatuurgrafiek] 2 sec\nzeg [Lees temperatuurmetingen in en maak een grafiek.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1"
       },
       {
         "title": "Bereken het gemiddelde",
         "text": "Gebruik sum() en len() voor het gemiddelde en print de extremen.",
-        "code": "# Bereken het gemiddelde\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak [meting] 1.2\n# herhaal (5)\n#   zeg [Meting: ...]\n#   verander [meting] met 0.5"
+        "code": "# Stap 3: Bereken het gemiddelde\nwanneer op groene vlag wordt geklikt\nzeg [Project: Temperatuurgrafiek] 2 sec\nzeg [Lees temperatuurmetingen in en maak een grafiek.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -2076,17 +2076,17 @@ export const IDEAS_PART_1 = [
       {
         "title": "Start de simulatie",
         "text": "De bal begint hoog met snelheid nul.",
-        "code": "# Start de simulatie\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak [meting] 1.2\n# herhaal (5)\n#   zeg [Meting: ...]\n#   verander [meting] met 0.5"
+        "code": "# Stap 1: Start de simulatie\nwanneer op groene vlag wordt geklikt\nzeg [Project: Vallende bal] 2 sec\nzeg [Simuleer een stuiterende bal met zwaartekracht.] 2 sec"
       },
       {
         "title": "Werk de beweging bij",
         "text": "Elke stap verandert de snelheid en daarna de hoogte.",
-        "code": "# Werk de beweging bij\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak [meting] 1.2\n# herhaal (5)\n#   zeg [Meting: ...]\n#   verander [meting] met 0.5"
+        "code": "# Stap 2: Werk de beweging bij\nwanneer op groene vlag wordt geklikt\nzeg [Project: Vallende bal] 2 sec\nzeg [Simuleer een stuiterende bal met zwaartekracht.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1"
       },
       {
         "title": "Laat de bal stuiteren",
         "text": "Keer de snelheid om bij de grond en verlies een beetje energie.",
-        "code": "# Laat de bal stuiteren\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak [meting] 1.2\n# herhaal (5)\n#   zeg [Meting: ...]\n#   verander [meting] met 0.5"
+        "code": "# Stap 3: Laat de bal stuiteren\nwanneer op groene vlag wordt geklikt\nzeg [Project: Vallende bal] 2 sec\nzeg [Simuleer een stuiterende bal met zwaartekracht.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -2118,17 +2118,17 @@ export const IDEAS_PART_1 = [
       {
         "title": "Lees getallen in",
         "text": "Gebruik split() om meerdere getallen in één keer te lezen.",
-        "code": "# Lees getallen in\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak [meting] 1.2\n# herhaal (5)\n#   zeg [Meting: ...]\n#   verander [meting] met 0.5"
+        "code": "# Stap 1: Lees getallen in\nwanneer op groene vlag wordt geklikt\nzeg [Project: Statistiek-tool] 2 sec\nzeg [Bereken gemiddelde, mediaan en spreiding.] 2 sec"
       },
       {
         "title": "Bereken gemiddelde en mediaan",
         "text": "Sorteer de lijst en pak het middelste element.",
-        "code": "# Bereken gemiddelde en mediaan\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak [meting] 1.2\n# herhaal (5)\n#   zeg [Meting: ...]\n#   verander [meting] met 0.5"
+        "code": "# Stap 2: Bereken gemiddelde en mediaan\nwanneer op groene vlag wordt geklikt\nzeg [Project: Statistiek-tool] 2 sec\nzeg [Bereken gemiddelde, mediaan en spreiding.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1"
       },
       {
         "title": "Bereken de standaardafwijking",
         "text": "De spreiding laat zien hoe ver de getallen van het gemiddelde liggen.",
-        "code": "# Bereken de standaardafwijking\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak [meting] 1.2\n# herhaal (5)\n#   zeg [Meting: ...]\n#   verander [meting] met 0.5"
+        "code": "# Stap 3: Bereken de standaardafwijking\nwanneer op groene vlag wordt geklikt\nzeg [Project: Statistiek-tool] 2 sec\nzeg [Bereken gemiddelde, mediaan en spreiding.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -2160,17 +2160,17 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak stergegevens",
         "text": "Elke ster heeft een x-, y- en helderheidswaarde.",
-        "code": "# Maak stergegevens\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak [meting] 1.2\n# herhaal (5)\n#   zeg [Meting: ...]\n#   verander [meting] met 0.5"
+        "code": "# Stap 1: Maak stergegevens\nwanneer op groene vlag wordt geklikt\nzeg [Project: Sterrenkaart] 2 sec\nzeg [Teken sterren op basis van helderheid en positie.] 2 sec"
       },
       {
         "title": "Teken de sterren",
         "text": "Gebruik een scatterplot met de helderheid als grootte.",
-        "code": "# Teken de sterren\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak [meting] 1.2\n# herhaal (5)\n#   zeg [Meting: ...]\n#   verander [meting] met 0.5"
+        "code": "# Stap 2: Teken de sterren\nwanneer op groene vlag wordt geklikt\nzeg [Project: Sterrenkaart] 2 sec\nzeg [Teken sterren op basis van helderheid en positie.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1"
       },
       {
         "title": "Maak het mooier",
         "text": "Voeg een titel en een donkere achtergrond toe en verberg de assen.",
-        "code": "# Maak het mooier\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak [meting] 1.2\n# herhaal (5)\n#   zeg [Meting: ...]\n#   verander [meting] met 0.5"
+        "code": "# Stap 3: Maak het mooier\nwanneer op groene vlag wordt geklikt\nzeg [Project: Sterrenkaart] 2 sec\nzeg [Teken sterren op basis van helderheid en positie.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -2202,17 +2202,17 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak een elementendatabase",
         "text": "Koppel elk symbool aan naam en atoomnummer.",
-        "code": "# Maak een elementendatabase\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak [meting] 1.2\n# herhaal (5)\n#   zeg [Meting: ...]\n#   verander [meting] met 0.5"
+        "code": "# Stap 1: Maak een elementendatabase\nwanneer op groene vlag wordt geklikt\nzeg [Project: Periodiek systeem] 2 sec\nzeg [Zoek elementen op in een dictionary.] 2 sec"
       },
       {
         "title": "Zoek een element",
         "text": "Vraag om een symbool en toon de gegevens.",
-        "code": "# Zoek een element\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak [meting] 1.2\n# herhaal (5)\n#   zeg [Meting: ...]\n#   verander [meting] met 0.5"
+        "code": "# Stap 2: Zoek een element\nwanneer op groene vlag wordt geklikt\nzeg [Project: Periodiek systeem] 2 sec\nzeg [Zoek elementen op in een dictionary.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1"
       },
       {
         "title": "Bereken de molaire massa",
         "text": "Tel de atoommassa's van de elementen in een formule.",
-        "code": "# Bereken de molaire massa\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak [meting] 1.2\n# herhaal (5)\n#   zeg [Meting: ...]\n#   verander [meting] met 0.5"
+        "code": "# Stap 3: Bereken de molaire massa\nwanneer op groene vlag wordt geklikt\nzeg [Project: Periodiek systeem] 2 sec\nzeg [Zoek elementen op in een dictionary.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -2244,17 +2244,17 @@ export const IDEAS_PART_1 = [
       {
         "title": "Start een Scratch-project",
         "text": "Je maakt een interactief project met sprites en blokken. Deze route geeft een eenvoudige pagina terug.",
-        "code": "# Start een Scratch-project\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# zeg [Welkom bij Weer-dashboard]\n# vraag [Wat wil je doen?] en wacht\n# als <(antwoord) = [start]> dan: zeg [Je bent gestart!]\n# verander [score] met 1"
+        "code": "# Stap 1: Start een Scratch-project\nwanneer op groene vlag wordt geklikt\nzeg [Project: Weer-dashboard] 2 sec\nzeg [Bouw een kleine website die het actuele weer toont.] 2 sec"
       },
       {
         "title": "Haal de temperatuur op",
         "text": "Open-Meteo is gratis en vraagt geen sleutel. Met requests haal je JSON op.",
-        "code": "# Haal de temperatuur op\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# zeg [Welkom bij Weer-dashboard]\n# vraag [Wat wil je doen?] en wacht\n# als <(antwoord) = [start]> dan: zeg [Je bent gestart!]\n# verander [score] met 1"
+        "code": "# Stap 2: Haal de temperatuur op\nwanneer op groene vlag wordt geklikt\nzeg [Project: Weer-dashboard] 2 sec\nzeg [Bouw een kleine website die het actuele weer toont.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1"
       },
       {
         "title": "Toon het weer op de pagina",
         "text": "Combineer de route en de API. Vang netwerkfouten op zodat je site niet crasht.",
-        "code": "# Toon het weer op de pagina\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# zeg [Welkom bij Weer-dashboard]\n# vraag [Wat wil je doen?] en wacht\n# als <(antwoord) = [start]> dan: zeg [Je bent gestart!]\n# verander [score] met 1"
+        "code": "# Stap 3: Toon het weer op de pagina\nwanneer op groene vlag wordt geklikt\nzeg [Project: Weer-dashboard] 2 sec\nzeg [Bouw een kleine website die het actuele weer toont.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -2286,17 +2286,17 @@ export const IDEAS_PART_1 = [
       {
         "title": "Toon de takenlijst",
         "text": "Bewaar de taken in een lijst en render ze met een eenvoudige HTML-string.",
-        "code": "# Toon de takenlijst\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# zeg [Welkom bij Online takenlijst]\n# vraag [Wat wil je doen?] en wacht\n# als <(antwoord) = [start]> dan: zeg [Je bent gestart!]\n# verander [score] met 1"
+        "code": "# Stap 1: Toon de takenlijst\nwanneer op groene vlag wordt geklikt\nzeg [Project: Online takenlijst] 2 sec\nzeg [Maak een takenlijst die je in de browser kunt bijwerken.] 2 sec"
       },
       {
         "title": "Voeg een formulier toe",
         "text": "Een POST-formulier stuurt de invoer naar dezelfde route.",
-        "code": "# Voeg een formulier toe\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# zeg [Welkom bij Online takenlijst]\n# vraag [Wat wil je doen?] en wacht\n# als <(antwoord) = [start]> dan: zeg [Je bent gestart!]\n# verander [score] met 1"
+        "code": "# Stap 2: Voeg een formulier toe\nwanneer op groene vlag wordt geklikt\nzeg [Project: Online takenlijst] 2 sec\nzeg [Maak een takenlijst die je in de browser kunt bijwerken.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1"
       },
       {
         "title": "Verwijder een taak",
         "text": "Geef elke taak een nummer en laat de gebruiker dat nummer verwijderen.",
-        "code": "# Verwijder een taak\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# zeg [Welkom bij Online takenlijst]\n# vraag [Wat wil je doen?] en wacht\n# als <(antwoord) = [start]> dan: zeg [Je bent gestart!]\n# verander [score] met 1"
+        "code": "# Stap 3: Verwijder een taak\nwanneer op groene vlag wordt geklikt\nzeg [Project: Online takenlijst] 2 sec\nzeg [Maak een takenlijst die je in de browser kunt bijwerken.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -2328,27 +2328,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak een korte code",
         "text": "Gebruik letters en cijfers om een unieke code te maken.",
-        "code": "# Maak een korte code\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# zeg [Welkom bij Linkverkorter]\n# vraag [Wat wil je doen?] en wacht\n# als <(antwoord) = [start]> dan: zeg [Je bent gestart!]\n# verander [score] met 1"
+        "code": "# Stap 1: Maak een korte code\nwanneer op groene vlag wordt geklikt\nzeg [Project: Linkverkorter] 2 sec\nzeg [Maak korte links die doorverwijzen naar een lange URL.] 2 sec"
       },
       {
         "title": "Bewaar de link",
         "text": "Een dictionary koppelt de korte code aan de lange URL.",
-        "code": "# Bewaar de link\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# zeg [Welkom bij Linkverkorter]\n# vraag [Wat wil je doen?] en wacht\n# als <(antwoord) = [start]> dan: zeg [Je bent gestart!]\n# verander [score] met 1"
+        "code": "# Stap 2: Bewaar de link\nwanneer op groene vlag wordt geklikt\nzeg [Project: Linkverkorter] 2 sec\nzeg [Maak korte links die doorverwijzen naar een lange URL.] 2 sec"
       },
       {
         "title": "Verwijs door",
         "text": "De route leest de code en stuurt de browser naar de opgeslagen URL.",
-        "code": "# Verwijs door\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# zeg [Welkom bij Linkverkorter]\n# vraag [Wat wil je doen?] en wacht\n# als <(antwoord) = [start]> dan: zeg [Je bent gestart!]\n# verander [score] met 1"
+        "code": "# Stap 3: Verwijs door\nwanneer op groene vlag wordt geklikt\nzeg [Project: Linkverkorter] 2 sec\nzeg [Maak korte links die doorverwijzen naar een lange URL.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1"
       },
       {
         "title": "Valideer de URL",
         "text": "Controleer of de invoer met http:// of https:// begint voordat je hem opslaat.",
-        "code": "# Valideer de URL\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# zeg [Welkom bij Linkverkorter]\n# vraag [Wat wil je doen?] en wacht\n# als <(antwoord) = [start]> dan: zeg [Je bent gestart!]\n# verander [score] met 1"
+        "code": "# Stap 4: Valideer de URL\nwanneer op groene vlag wordt geklikt\nzeg [Project: Linkverkorter] 2 sec\nzeg [Maak korte links die doorverwijzen naar een lange URL.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec"
       },
       {
         "title": "Laat de dictionary zien",
         "text": "Een beheerpagina maakt je project makkelijker te testen.",
-        "code": "# Laat de dictionary zien\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# zeg [Welkom bij Linkverkorter]\n# vraag [Wat wil je doen?] en wacht\n# als <(antwoord) = [start]> dan: zeg [Je bent gestart!]\n# verander [score] met 1"
+        "code": "# Stap 5: Laat de dictionary zien\nwanneer op groene vlag wordt geklikt\nzeg [Project: Linkverkorter] 2 sec\nzeg [Maak korte links die doorverwijzen naar een lange URL.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -2380,27 +2380,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Bewaar een blogpost",
         "text": "Maak een map posts en zet daarin een bestand zoals hallo.md met een titel en tekst.",
-        "code": "# Bewaar een blogpost\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# zeg [Welkom bij Markdown-blog]\n# vraag [Wat wil je doen?] en wacht\n# als <(antwoord) = [start]> dan: zeg [Je bent gestart!]\n# verander [score] met 1"
+        "code": "# Stap 1: Bewaar een blogpost\nwanneer op groene vlag wordt geklikt\nzeg [Project: Markdown-blog] 2 sec\nzeg [Toon je eigen teksten als een eenvoudige blog.] 2 sec"
       },
       {
         "title": "Lees de bestanden",
         "text": "Glob vindt alle Markdown-bestanden in een map.",
-        "code": "# Lees de bestanden\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# zeg [Welkom bij Markdown-blog]\n# vraag [Wat wil je doen?] en wacht\n# als <(antwoord) = [start]> dan: zeg [Je bent gestart!]\n# verander [score] met 1"
+        "code": "# Stap 2: Lees de bestanden\nwanneer op groene vlag wordt geklikt\nzeg [Project: Markdown-blog] 2 sec\nzeg [Toon je eigen teksten als een eenvoudige blog.] 2 sec"
       },
       {
         "title": "Zet Markdown om naar HTML",
         "text": "Voor een simpele blog vervang je koppen, vet en regels zelf.",
-        "code": "# Zet Markdown om naar HTML\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# zeg [Welkom bij Markdown-blog]\n# vraag [Wat wil je doen?] en wacht\n# als <(antwoord) = [start]> dan: zeg [Je bent gestart!]\n# verander [score] met 1"
+        "code": "# Stap 3: Zet Markdown om naar HTML\nwanneer op groene vlag wordt geklikt\nzeg [Project: Markdown-blog] 2 sec\nzeg [Toon je eigen teksten als een eenvoudige blog.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1"
       },
       {
         "title": "Maak een postroute",
         "text": "De slug uit de URL bepaalt welk bestand je opent.",
-        "code": "# Maak een postroute\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# zeg [Welkom bij Markdown-blog]\n# vraag [Wat wil je doen?] en wacht\n# als <(antwoord) = [start]> dan: zeg [Je bent gestart!]\n# verander [score] met 1"
+        "code": "# Stap 4: Maak een postroute\nwanneer op groene vlag wordt geklikt\nzeg [Project: Markdown-blog] 2 sec\nzeg [Toon je eigen teksten als een eenvoudige blog.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec"
       },
       {
         "title": "Toon een index",
         "text": "Een overzichtspagina linkt naar alle posts.",
-        "code": "# Toon een index\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# zeg [Welkom bij Markdown-blog]\n# vraag [Wat wil je doen?] en wacht\n# als <(antwoord) = [start]> dan: zeg [Je bent gestart!]\n# verander [score] met 1"
+        "code": "# Stap 5: Toon een index\nwanneer op groene vlag wordt geklikt\nzeg [Project: Markdown-blog] 2 sec\nzeg [Toon je eigen teksten als een eenvoudige blog.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -2432,22 +2432,22 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak de opties",
         "text": "Bewaar de stemmen in een dictionary met een beginwaarde.",
-        "code": "# Maak de opties\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# zeg [Welkom bij Stem-app]\n# vraag [Wat wil je doen?] en wacht\n# als <(antwoord) = [start]> dan: zeg [Je bent gestart!]\n# verander [score] met 1"
+        "code": "# Stap 1: Maak de opties\nwanneer op groene vlag wordt geklikt\nzeg [Project: Stem-app] 2 sec\nzeg [Laat bezoekers stemmen en toon de resultaten.] 2 sec"
       },
       {
         "title": "Toon het formulier",
         "text": "Elke optie wordt een knop met dezelfde naam.",
-        "code": "# Toon het formulier\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# zeg [Welkom bij Stem-app]\n# vraag [Wat wil je doen?] en wacht\n# als <(antwoord) = [start]> dan: zeg [Je bent gestart!]\n# verander [score] met 1"
+        "code": "# Stap 2: Toon het formulier\nwanneer op groene vlag wordt geklikt\nzeg [Project: Stem-app] 2 sec\nzeg [Laat bezoekers stemmen en toon de resultaten.] 2 sec\nmaak variabele [stap] en zet op 0"
       },
       {
         "title": "Tel de stem",
         "text": "Lees de keuze uit het formulier en verhoog de teller.",
-        "code": "# Tel de stem\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# zeg [Welkom bij Stem-app]\n# vraag [Wat wil je doen?] en wacht\n# als <(antwoord) = [start]> dan: zeg [Je bent gestart!]\n# verander [score] met 1"
+        "code": "# Stap 3: Tel de stem\nwanneer op groene vlag wordt geklikt\nzeg [Project: Stem-app] 2 sec\nzeg [Laat bezoekers stemmen en toon de resultaten.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec"
       },
       {
         "title": "Toon de resultaten",
         "text": "Bereken het totaal en toon percentages.",
-        "code": "# Toon de resultaten\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# zeg [Welkom bij Stem-app]\n# vraag [Wat wil je doen?] en wacht\n# als <(antwoord) = [start]> dan: zeg [Je bent gestart!]\n# verander [score] met 1"
+        "code": "# Stap 4: Toon de resultaten\nwanneer op groene vlag wordt geklikt\nzeg [Project: Stem-app] 2 sec\nzeg [Laat bezoekers stemmen en toon de resultaten.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -2479,22 +2479,22 @@ export const IDEAS_PART_1 = [
       {
         "title": "Bouw het formulier",
         "text": "Gebruik namen en een verplicht e-mailveld.",
-        "code": "# Bouw het formulier\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# zeg [Welkom bij Contactformulier]\n# vraag [Wat wil je doen?] en wacht\n# als <(antwoord) = [start]> dan: zeg [Je bent gestart!]\n# verander [score] met 1"
+        "code": "# Stap 1: Bouw het formulier\nwanneer op groene vlag wordt geklikt\nzeg [Project: Contactformulier] 2 sec\nzeg [Ontvang een bericht via een formulier en toon een bevestiging.] 2 sec"
       },
       {
         "title": "Lees en controleer de invoer",
         "text": "Verwijder spaties en controleer of alle velden gevuld zijn.",
-        "code": "# Lees en controleer de invoer\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# zeg [Welkom bij Contactformulier]\n# vraag [Wat wil je doen?] en wacht\n# als <(antwoord) = [start]> dan: zeg [Je bent gestart!]\n# verander [score] met 1"
+        "code": "# Stap 2: Lees en controleer de invoer\nwanneer op groene vlag wordt geklikt\nzeg [Project: Contactformulier] 2 sec\nzeg [Ontvang een bericht via een formulier en toon een bevestiging.] 2 sec\nmaak variabele [stap] en zet op 0"
       },
       {
         "title": "Toon een nette bevestiging",
         "text": "Escape de invoer voordat je hem in HTML zet.",
-        "code": "# Toon een nette bevestiging\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# zeg [Welkom bij Contactformulier]\n# vraag [Wat wil je doen?] en wacht\n# als <(antwoord) = [start]> dan: zeg [Je bent gestart!]\n# verander [score] met 1"
+        "code": "# Stap 3: Toon een nette bevestiging\nwanneer op groene vlag wordt geklikt\nzeg [Project: Contactformulier] 2 sec\nzeg [Ontvang een bericht via een formulier en toon een bevestiging.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec"
       },
       {
         "title": "Beperk de lengte",
         "text": "Lange berichten kunnen je opslag of e-mail vol maken.",
-        "code": "# Beperk de lengte\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# zeg [Welkom bij Contactformulier]\n# vraag [Wat wil je doen?] en wacht\n# als <(antwoord) = [start]> dan: zeg [Je bent gestart!]\n# verander [score] met 1"
+        "code": "# Stap 4: Beperk de lengte\nwanneer op groene vlag wordt geklikt\nzeg [Project: Contactformulier] 2 sec\nzeg [Ontvang een bericht via een formulier en toon een bevestiging.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -2526,27 +2526,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak een JSON-endpoint",
         "text": "Scratch-project zet een dictionary automatisch om naar JSON.",
-        "code": "# Maak een JSON-endpoint\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# zeg [Welkom bij REST API voor taken]\n# vraag [Wat wil je doen?] en wacht\n# als <(antwoord) = [start]> dan: zeg [Je bent gestart!]\n# verander [score] met 1"
+        "code": "# Stap 1: Maak een JSON-endpoint\nwanneer op groene vlag wordt geklikt\nzeg [Project: REST API voor taken] 2 sec\nzeg [Bouw een JSON-API die je met fetch kunt gebruiken.] 2 sec"
       },
       {
         "title": "Voeg een taak toe",
         "text": "Lees JSON uit het verzoek en geef een 201-status terug.",
-        "code": "# Voeg een taak toe\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# zeg [Welkom bij REST API voor taken]\n# vraag [Wat wil je doen?] en wacht\n# als <(antwoord) = [start]> dan: zeg [Je bent gestart!]\n# verander [score] met 1"
+        "code": "# Stap 2: Voeg een taak toe\nwanneer op groene vlag wordt geklikt\nzeg [Project: REST API voor taken] 2 sec\nzeg [Bouw een JSON-API die je met fetch kunt gebruiken.] 2 sec"
       },
       {
         "title": "Werk een taak bij",
         "text": "Met PUT vervang je de velden van een bestaande taak.",
-        "code": "# Werk een taak bij\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# zeg [Welkom bij REST API voor taken]\n# vraag [Wat wil je doen?] en wacht\n# als <(antwoord) = [start]> dan: zeg [Je bent gestart!]\n# verander [score] met 1"
+        "code": "# Stap 3: Werk een taak bij\nwanneer op groene vlag wordt geklikt\nzeg [Project: REST API voor taken] 2 sec\nzeg [Bouw een JSON-API die je met fetch kunt gebruiken.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1"
       },
       {
         "title": "Verwijder een taak",
         "text": "DELETE geeft vaak 204 terug: gelukt, maar geen inhoud.",
-        "code": "# Verwijder een taak\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# zeg [Welkom bij REST API voor taken]\n# vraag [Wat wil je doen?] en wacht\n# als <(antwoord) = [start]> dan: zeg [Je bent gestart!]\n# verander [score] met 1"
+        "code": "# Stap 4: Verwijder een taak\nwanneer op groene vlag wordt geklikt\nzeg [Project: REST API voor taken] 2 sec\nzeg [Bouw een JSON-API die je met fetch kunt gebruiken.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec"
       },
       {
         "title": "Test met fetch",
         "text": "Vanuit de browser kun je de API testen zonder extra tool.",
-        "code": "# Test met fetch\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# zeg [Welkom bij REST API voor taken]\n# vraag [Wat wil je doen?] en wacht\n# als <(antwoord) = [start]> dan: zeg [Je bent gestart!]\n# verander [score] met 1"
+        "code": "# Stap 5: Test met fetch\nwanneer op groene vlag wordt geklikt\nzeg [Project: REST API voor taken] 2 sec\nzeg [Bouw een JSON-API die je met fetch kunt gebruiken.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -2578,27 +2578,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Hash een wachtwoord",
         "text": "Een salt maakt elke hash uniek, ook bij hetzelfde wachtwoord.",
-        "code": "# Hash een wachtwoord\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# zeg [Welkom bij Login-systeem]\n# vraag [Wat wil je doen?] en wacht\n# als <(antwoord) = [start]> dan: zeg [Je bent gestart!]\n# verander [score] met 1"
+        "code": "# Stap 1: Hash een wachtwoord\nwanneer op groene vlag wordt geklikt\nzeg [Project: Login-systeem] 2 sec\nzeg [Bouw een veilige login met gehashte wachtwoorden.] 2 sec"
       },
       {
         "title": "Controleer een wachtwoord",
         "text": "Hash de invoer opnieuw met de opgeslagen salt en vergelijk.",
-        "code": "# Controleer een wachtwoord\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# zeg [Welkom bij Login-systeem]\n# vraag [Wat wil je doen?] en wacht\n# als <(antwoord) = [start]> dan: zeg [Je bent gestart!]\n# verander [score] met 1"
+        "code": "# Stap 2: Controleer een wachtwoord\nwanneer op groene vlag wordt geklikt\nzeg [Project: Login-systeem] 2 sec\nzeg [Bouw een veilige login met gehashte wachtwoorden.] 2 sec"
       },
       {
         "title": "Log de gebruiker in",
         "text": "Bewaar alleen een gebruikersnaam in de sessie, nooit het wachtwoord.",
-        "code": "# Log de gebruiker in\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# zeg [Welkom bij Login-systeem]\n# vraag [Wat wil je doen?] en wacht\n# als <(antwoord) = [start]> dan: zeg [Je bent gestart!]\n# verander [score] met 1"
+        "code": "# Stap 3: Log de gebruiker in\nwanneer op groene vlag wordt geklikt\nzeg [Project: Login-systeem] 2 sec\nzeg [Bouw een veilige login met gehashte wachtwoorden.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1"
       },
       {
         "title": "Bescherm een pagina",
         "text": "Controleer de sessie voordat je privé-inhoud toont.",
-        "code": "# Bescherm een pagina\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# zeg [Welkom bij Login-systeem]\n# vraag [Wat wil je doen?] en wacht\n# als <(antwoord) = [start]> dan: zeg [Je bent gestart!]\n# verander [score] met 1"
+        "code": "# Stap 4: Bescherm een pagina\nwanneer op groene vlag wordt geklikt\nzeg [Project: Login-systeem] 2 sec\nzeg [Bouw een veilige login met gehashte wachtwoorden.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec"
       },
       {
         "title": "Stel een geheime sleutel in",
         "text": "Zonder geheime sleutel kan Scratch-project sessies niet veilig ondertekenen.",
-        "code": "# Stel een geheime sleutel in\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# zeg [Welkom bij Login-systeem]\n# vraag [Wat wil je doen?] en wacht\n# als <(antwoord) = [start]> dan: zeg [Je bent gestart!]\n# verander [score] met 1"
+        "code": "# Stap 5: Stel een geheime sleutel in\nwanneer op groene vlag wordt geklikt\nzeg [Project: Login-systeem] 2 sec\nzeg [Bouw een veilige login met gehashte wachtwoorden.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -2630,27 +2630,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Beschrijf je projecten",
         "text": "Een lijst met dictionaries is makkelijk aan te passen.",
-        "code": "# Beschrijf je projecten\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# zeg [Welkom bij Portfolio-generator]\n# vraag [Wat wil je doen?] en wacht\n# als <(antwoord) = [start]> dan: zeg [Je bent gestart!]\n# verander [score] met 1"
+        "code": "# Stap 1: Beschrijf je projecten\nwanneer op groene vlag wordt geklikt\nzeg [Project: Portfolio-generator] 2 sec\nzeg [Maak een portfolio-website uit een JSON-bestand.] 2 sec"
       },
       {
         "title": "Bouw de HTML",
         "text": "Genereer per project een kaart met een link en tags.",
-        "code": "# Bouw de HTML\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# zeg [Welkom bij Portfolio-generator]\n# vraag [Wat wil je doen?] en wacht\n# als <(antwoord) = [start]> dan: zeg [Je bent gestart!]\n# verander [score] met 1"
+        "code": "# Stap 2: Bouw de HTML\nwanneer op groene vlag wordt geklikt\nzeg [Project: Portfolio-generator] 2 sec\nzeg [Maak een portfolio-website uit een JSON-bestand.] 2 sec"
       },
       {
         "title": "Schrijf de pagina",
         "text": "Met een volledige HTML-wrapper schrijf je alles naar index.html.",
-        "code": "# Schrijf de pagina\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# zeg [Welkom bij Portfolio-generator]\n# vraag [Wat wil je doen?] en wacht\n# als <(antwoord) = [start]> dan: zeg [Je bent gestart!]\n# verander [score] met 1"
+        "code": "# Stap 3: Schrijf de pagina\nwanneer op groene vlag wordt geklikt\nzeg [Project: Portfolio-generator] 2 sec\nzeg [Maak een portfolio-website uit een JSON-bestand.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1"
       },
       {
         "title": "Escape de invoer",
         "text": "Gebruik html.escape zodat een titel met < of > de pagina niet breekt.",
-        "code": "# Escape de invoer\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# zeg [Welkom bij Portfolio-generator]\n# vraag [Wat wil je doen?] en wacht\n# als <(antwoord) = [start]> dan: zeg [Je bent gestart!]\n# verander [score] met 1"
+        "code": "# Stap 4: Escape de invoer\nwanneer op groene vlag wordt geklikt\nzeg [Project: Portfolio-generator] 2 sec\nzeg [Maak een portfolio-website uit een JSON-bestand.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec"
       },
       {
         "title": "Lees uit JSON",
         "text": "Zo kun je de inhoud aanpassen zonder Scratch te wijzigen.",
-        "code": "# Lees uit JSON\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# zeg [Welkom bij Portfolio-generator]\n# vraag [Wat wil je doen?] en wacht\n# als <(antwoord) = [start]> dan: zeg [Je bent gestart!]\n# verander [score] met 1"
+        "code": "# Stap 5: Lees uit JSON\nwanneer op groene vlag wordt geklikt\nzeg [Project: Portfolio-generator] 2 sec\nzeg [Maak een portfolio-website uit een JSON-bestand.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -2682,27 +2682,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak een uploadformulier",
         "text": "Een formulier met enctype multipart verstuurt bestanden.",
-        "code": "# Maak een uploadformulier\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# zeg [Welkom bij Fotogalerij]\n# vraag [Wat wil je doen?] en wacht\n# als <(antwoord) = [start]> dan: zeg [Je bent gestart!]\n# verander [score] met 1"
+        "code": "# Stap 1: Maak een uploadformulier\nwanneer op groene vlag wordt geklikt\nzeg [Project: Fotogalerij] 2 sec\nzeg [Upload foto's en toon ze in een galerij.] 2 sec"
       },
       {
         "title": "Ontvang het bestand",
         "text": "Controleer de extensie en sla het op in een uploads-map.",
-        "code": "# Ontvang het bestand\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# zeg [Welkom bij Fotogalerij]\n# vraag [Wat wil je doen?] en wacht\n# als <(antwoord) = [start]> dan: zeg [Je bent gestart!]\n# verander [score] met 1"
+        "code": "# Stap 2: Ontvang het bestand\nwanneer op groene vlag wordt geklikt\nzeg [Project: Fotogalerij] 2 sec\nzeg [Upload foto's en toon ze in een galerij.] 2 sec"
       },
       {
         "title": "Toon de galerij",
         "text": "Loop over de map en maak een img-tag per bestand.",
-        "code": "# Toon de galerij\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# zeg [Welkom bij Fotogalerij]\n# vraag [Wat wil je doen?] en wacht\n# als <(antwoord) = [start]> dan: zeg [Je bent gestart!]\n# verander [score] met 1"
+        "code": "# Stap 3: Toon de galerij\nwanneer op groene vlag wordt geklikt\nzeg [Project: Fotogalerij] 2 sec\nzeg [Upload foto's en toon ze in een galerij.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1"
       },
       {
         "title": "Serveer de afbeeldingen",
         "text": "Scratch-project kan een map met statische bestanden serveren.",
-        "code": "# Serveer de afbeeldingen\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# zeg [Welkom bij Fotogalerij]\n# vraag [Wat wil je doen?] en wacht\n# als <(antwoord) = [start]> dan: zeg [Je bent gestart!]\n# verander [score] met 1"
+        "code": "# Stap 4: Serveer de afbeeldingen\nwanneer op groene vlag wordt geklikt\nzeg [Project: Fotogalerij] 2 sec\nzeg [Upload foto's en toon ze in een galerij.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec"
       },
       {
         "title": "Beperk de bestandsgrootte",
         "text": "Grote uploads kunnen je schijf vullen.",
-        "code": "# Beperk de bestandsgrootte\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# zeg [Welkom bij Fotogalerij]\n# vraag [Wat wil je doen?] en wacht\n# als <(antwoord) = [start]> dan: zeg [Je bent gestart!]\n# verander [score] met 1"
+        "code": "# Stap 5: Beperk de bestandsgrootte\nwanneer op groene vlag wordt geklikt\nzeg [Project: Fotogalerij] 2 sec\nzeg [Upload foto's en toon ze in een galerij.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -2734,22 +2734,22 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak de vragen",
         "text": "Bewaar vraag, opties en het juiste antwoord.",
-        "code": "# Maak de vragen\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# zeg [Welkom bij Online quiz]\n# vraag [Wat wil je doen?] en wacht\n# als <(antwoord) = [start]> dan: zeg [Je bent gestart!]\n# verander [score] met 1"
+        "code": "# Stap 1: Maak de vragen\nwanneer op groene vlag wordt geklikt\nzeg [Project: Online quiz] 2 sec\nzeg [Stel vragen via de browser en houd de score bij.] 2 sec"
       },
       {
         "title": "Toon één vraag",
         "text": "Gebruik de sessie om de huidige vraag bij te houden.",
-        "code": "# Toon één vraag\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# zeg [Welkom bij Online quiz]\n# vraag [Wat wil je doen?] en wacht\n# als <(antwoord) = [start]> dan: zeg [Je bent gestart!]\n# verander [score] met 1"
+        "code": "# Stap 2: Toon één vraag\nwanneer op groene vlag wordt geklikt\nzeg [Project: Online quiz] 2 sec\nzeg [Stel vragen via de browser en houd de score bij.] 2 sec\nmaak variabele [stap] en zet op 0"
       },
       {
         "title": "Controleer het antwoord",
         "text": "Vergelijk zonder hoofdletters en spaties en werk de score bij.",
-        "code": "# Controleer het antwoord\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# zeg [Welkom bij Online quiz]\n# vraag [Wat wil je doen?] en wacht\n# als <(antwoord) = [start]> dan: zeg [Je bent gestart!]\n# verander [score] met 1"
+        "code": "# Stap 3: Controleer het antwoord\nwanneer op groene vlag wordt geklikt\nzeg [Project: Online quiz] 2 sec\nzeg [Stel vragen via de browser en houd de score bij.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec"
       },
       {
         "title": "Start opnieuw",
         "text": "Een reset-route maakt de quiz opnieuw bruikbaar voor de volgende gebruiker.",
-        "code": "# Start opnieuw\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# zeg [Welkom bij Online quiz]\n# vraag [Wat wil je doen?] en wacht\n# als <(antwoord) = [start]> dan: zeg [Je bent gestart!]\n# verander [score] met 1"
+        "code": "# Stap 4: Start opnieuw\nwanneer op groene vlag wordt geklikt\nzeg [Project: Online quiz] 2 sec\nzeg [Stel vragen via de browser en houd de score bij.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -2781,27 +2781,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Laad de recepten",
         "text": "Lees bij het starten een JSON-bestand of begin met een lege lijst.",
-        "code": "# Laad de recepten\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# zeg [Welkom bij Recepten-app]\n# vraag [Wat wil je doen?] en wacht\n# als <(antwoord) = [start]> dan: zeg [Je bent gestart!]\n# verander [score] met 1"
+        "code": "# Stap 1: Laad de recepten\nwanneer op groene vlag wordt geklikt\nzeg [Project: Recepten-app] 2 sec\nzeg [Bewaar en bekijk recepten in een kleine webapp.] 2 sec"
       },
       {
         "title": "Toon het overzicht",
         "text": "Maak een lijst met links naar elk recept.",
-        "code": "# Toon het overzicht\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# zeg [Welkom bij Recepten-app]\n# vraag [Wat wil je doen?] en wacht\n# als <(antwoord) = [start]> dan: zeg [Je bent gestart!]\n# verander [score] met 1"
+        "code": "# Stap 2: Toon het overzicht\nwanneer op groene vlag wordt geklikt\nzeg [Project: Recepten-app] 2 sec\nzeg [Bewaar en bekijk recepten in een kleine webapp.] 2 sec"
       },
       {
         "title": "Voeg een recept toe",
         "text": "Lees de velden en voeg een dictionary toe aan de lijst.",
-        "code": "# Voeg een recept toe\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# zeg [Welkom bij Recepten-app]\n# vraag [Wat wil je doen?] en wacht\n# als <(antwoord) = [start]> dan: zeg [Je bent gestart!]\n# verander [score] met 1"
+        "code": "# Stap 3: Voeg een recept toe\nwanneer op groene vlag wordt geklikt\nzeg [Project: Recepten-app] 2 sec\nzeg [Bewaar en bekijk recepten in een kleine webapp.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1"
       },
       {
         "title": "Toon een detailpagina",
         "text": "Controleer de index voordat je een recept opzoekt.",
-        "code": "# Toon een detailpagina\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# zeg [Welkom bij Recepten-app]\n# vraag [Wat wil je doen?] en wacht\n# als <(antwoord) = [start]> dan: zeg [Je bent gestart!]\n# verander [score] met 1"
+        "code": "# Stap 4: Toon een detailpagina\nwanneer op groene vlag wordt geklikt\nzeg [Project: Recepten-app] 2 sec\nzeg [Bewaar en bekijk recepten in een kleine webapp.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec"
       },
       {
         "title": "Maak een formulier",
         "text": "Een klein formulier op de homepage maakt toevoegen mogelijk.",
-        "code": "# Maak een formulier\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# zeg [Welkom bij Recepten-app]\n# vraag [Wat wil je doen?] en wacht\n# als <(antwoord) = [start]> dan: zeg [Je bent gestart!]\n# verander [score] met 1"
+        "code": "# Stap 5: Maak een formulier\nwanneer op groene vlag wordt geklikt\nzeg [Project: Recepten-app] 2 sec\nzeg [Bewaar en bekijk recepten in een kleine webapp.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -2833,22 +2833,22 @@ export const IDEAS_PART_1 = [
       {
         "title": "Zet een teller in de sessie",
         "text": "Bij het eerste bezoek bestaat de teller nog niet.",
-        "code": "# Zet een teller in de sessie\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# zeg [Welkom bij Bezoekers-teller]\n# vraag [Wat wil je doen?] en wacht\n# als <(antwoord) = [start]> dan: zeg [Je bent gestart!]\n# verander [score] met 1"
+        "code": "# Stap 1: Zet een teller in de sessie\nwanneer op groene vlag wordt geklikt\nzeg [Project: Bezoekers-teller] 2 sec\nzeg [Tel hoe vaak een pagina in deze sessie is bekeken.] 2 sec"
       },
       {
         "title": "Voeg een reset toe",
         "text": "Met een aparte route wis je de sessie.",
-        "code": "# Voeg een reset toe\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# zeg [Welkom bij Bezoekers-teller]\n# vraag [Wat wil je doen?] en wacht\n# als <(antwoord) = [start]> dan: zeg [Je bent gestart!]\n# verander [score] met 1"
+        "code": "# Stap 2: Voeg een reset toe\nwanneer op groene vlag wordt geklikt\nzeg [Project: Bezoekers-teller] 2 sec\nzeg [Tel hoe vaak een pagina in deze sessie is bekeken.] 2 sec\nmaak variabele [stap] en zet op 0"
       },
       {
         "title": "Toon een unieke bezoeker",
         "text": "Een willekeurig id in de sessie laat zien dat cookies per browser werken.",
-        "code": "# Toon een unieke bezoeker\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# zeg [Welkom bij Bezoekers-teller]\n# vraag [Wat wil je doen?] en wacht\n# als <(antwoord) = [start]> dan: zeg [Je bent gestart!]\n# verander [score] met 1"
+        "code": "# Stap 3: Toon een unieke bezoeker\nwanneer op groene vlag wordt geklikt\nzeg [Project: Bezoekers-teller] 2 sec\nzeg [Tel hoe vaak een pagina in deze sessie is bekeken.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec"
       },
       {
         "title": "Leg het verschil uit",
         "text": "Een serverteller voor alle bezoekers vraagt gedeelde opslag, zoals een database.",
-        "code": "# Leg het verschil uit\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# zeg [Welkom bij Bezoekers-teller]\n# vraag [Wat wil je doen?] en wacht\n# als <(antwoord) = [start]> dan: zeg [Je bent gestart!]\n# verander [score] met 1"
+        "code": "# Stap 4: Leg het verschil uit\nwanneer op groene vlag wordt geklikt\nzeg [Project: Bezoekers-teller] 2 sec\nzeg [Tel hoe vaak een pagina in deze sessie is bekeken.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -2880,27 +2880,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Controleer de lengte",
         "text": "Lengte is de belangrijkste factor, maar niet de enige.",
-        "code": "# Controleer de lengte\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Kies een wachtwoord:] en wacht\n# als <lengte van [antwoord] > 8> dan: zeg [Sterk wachtwoord]\n# anders: zeg [Maak je wachtwoord langer]"
+        "code": "# Stap 1: Controleer de lengte\nwanneer op groene vlag wordt geklikt\nzeg [Project: Wachtwoordsterkte meten] 2 sec\nzeg [Beoordeel hoe sterk een wachtwoord is.] 2 sec"
       },
       {
         "title": "Controleer de tekens",
         "text": "Gebruik any() om te kijken of er cijfers, hoofdletters en symbolen zijn.",
-        "code": "# Controleer de tekens\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Kies een wachtwoord:] en wacht\n# als <lengte van [antwoord] > 8> dan: zeg [Sterk wachtwoord]\n# anders: zeg [Maak je wachtwoord langer]"
+        "code": "# Stap 2: Controleer de tekens\nwanneer op groene vlag wordt geklikt\nzeg [Project: Wachtwoordsterkte meten] 2 sec\nzeg [Beoordeel hoe sterk een wachtwoord is.] 2 sec"
       },
       {
         "title": "Maak een eindscore",
         "text": "Tel de soorten tekens op en geef een label terug.",
-        "code": "# Maak een eindscore\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Kies een wachtwoord:] en wacht\n# als <lengte van [antwoord] > 8> dan: zeg [Sterk wachtwoord]\n# anders: zeg [Maak je wachtwoord langer]"
+        "code": "# Stap 3: Maak een eindscore\nwanneer op groene vlag wordt geklikt\nzeg [Project: Wachtwoordsterkte meten] 2 sec\nzeg [Beoordeel hoe sterk een wachtwoord is.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1"
       },
       {
         "title": "Herken veelgebruikte wachtwoorden",
         "text": "Een lang wachtwoord kan alsnog in een lijst met bekende wachtwoorden staan.",
-        "code": "# Herken veelgebruikte wachtwoorden\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Kies een wachtwoord:] en wacht\n# als <lengte van [antwoord] > 8> dan: zeg [Sterk wachtwoord]\n# anders: zeg [Maak je wachtwoord langer]"
+        "code": "# Stap 4: Herken veelgebruikte wachtwoorden\nwanneer op groene vlag wordt geklikt\nzeg [Project: Wachtwoordsterkte meten] 2 sec\nzeg [Beoordeel hoe sterk een wachtwoord is.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec"
       },
       {
         "title": "Toon advies",
         "text": "Geef concrete tips in plaats van alleen een cijfer.",
-        "code": "# Toon advies\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Kies een wachtwoord:] en wacht\n# als <lengte van [antwoord] > 8> dan: zeg [Sterk wachtwoord]\n# anders: zeg [Maak je wachtwoord langer]"
+        "code": "# Stap 5: Toon advies\nwanneer op groene vlag wordt geklikt\nzeg [Project: Wachtwoordsterkte meten] 2 sec\nzeg [Beoordeel hoe sterk een wachtwoord is.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -2932,27 +2932,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Verschuif één letter",
         "text": "ord() geeft de lettercode en chr() maakt er weer een letter van.",
-        "code": "# Verschuif één letter\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Kies een wachtwoord:] en wacht\n# als <lengte van [antwoord] > 8> dan: zeg [Sterk wachtwoord]\n# anders: zeg [Maak je wachtwoord langer]"
+        "code": "# Stap 1: Verschuif één letter\nwanneer op groene vlag wordt geklikt\nzeg [Project: Caesar-vercijfering] 2 sec\nzeg [Vercijfer en ontsleutel tekst met een verschuiving.] 2 sec"
       },
       {
         "title": "Vercijfer een hele tekst",
         "text": "Pas de verschuiving toe op elke letter.",
-        "code": "# Vercijfer een hele tekst\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Kies een wachtwoord:] en wacht\n# als <lengte van [antwoord] > 8> dan: zeg [Sterk wachtwoord]\n# anders: zeg [Maak je wachtwoord langer]"
+        "code": "# Stap 2: Vercijfer een hele tekst\nwanneer op groene vlag wordt geklikt\nzeg [Project: Caesar-vercijfering] 2 sec\nzeg [Vercijfer en ontsleutel tekst met een verschuiving.] 2 sec"
       },
       {
         "title": "Ontsleutel met dezelfde functie",
         "text": "Terugdraaien is verschuiven met het tegenovergestelde aantal.",
-        "code": "# Ontsleutel met dezelfde functie\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Kies een wachtwoord:] en wacht\n# als <lengte van [antwoord] > 8> dan: zeg [Sterk wachtwoord]\n# anders: zeg [Maak je wachtwoord langer]"
+        "code": "# Stap 3: Ontsleutel met dezelfde functie\nwanneer op groene vlag wordt geklikt\nzeg [Project: Caesar-vercijfering] 2 sec\nzeg [Vercijfer en ontsleutel tekst met een verschuiving.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1"
       },
       {
         "title": "Probeer alle sleutels",
         "text": "Met 26 mogelijkheden kun je een onbekende tekst brute-forcen.",
-        "code": "# Probeer alle sleutels\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Kies een wachtwoord:] en wacht\n# als <lengte van [antwoord] > 8> dan: zeg [Sterk wachtwoord]\n# anders: zeg [Maak je wachtwoord langer]"
+        "code": "# Stap 4: Probeer alle sleutels\nwanneer op groene vlag wordt geklikt\nzeg [Project: Caesar-vercijfering] 2 sec\nzeg [Vercijfer en ontsleutel tekst met een verschuiving.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec"
       },
       {
         "title": "Voeg cijfers en leestekens toe",
         "text": "Alleen letters verschuiven; de rest blijft staan.",
-        "code": "# Voeg cijfers en leestekens toe\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Kies een wachtwoord:] en wacht\n# als <lengte van [antwoord] > 8> dan: zeg [Sterk wachtwoord]\n# anders: zeg [Maak je wachtwoord langer]"
+        "code": "# Stap 5: Voeg cijfers en leestekens toe\nwanneer op groene vlag wordt geklikt\nzeg [Project: Caesar-vercijfering] 2 sec\nzeg [Vercijfer en ontsleutel tekst met een verschuiving.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -2984,27 +2984,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Hash een tekst",
         "text": "Een hash is een vaste vingerafdruk van je invoer.",
-        "code": "# Hash een tekst\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Kies een wachtwoord:] en wacht\n# als <lengte van [antwoord] > 8> dan: zeg [Sterk wachtwoord]\n# anders: zeg [Maak je wachtwoord langer]"
+        "code": "# Stap 1: Hash een tekst\nwanneer op groene vlag wordt geklikt\nzeg [Project: Hashes vergelijken] 2 sec\nzeg [Ontdek hoe hashing werkt en waarom een salt nodig is.] 2 sec"
       },
       {
         "title": "Vergelijk twee invoeren",
         "text": "Kleine verschillen geven een compleet andere hash.",
-        "code": "# Vergelijk twee invoeren\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Kies een wachtwoord:] en wacht\n# als <lengte van [antwoord] > 8> dan: zeg [Sterk wachtwoord]\n# anders: zeg [Maak je wachtwoord langer]"
+        "code": "# Stap 2: Vergelijk twee invoeren\nwanneer op groene vlag wordt geklikt\nzeg [Project: Hashes vergelijken] 2 sec\nzeg [Ontdek hoe hashing werkt en waarom een salt nodig is.] 2 sec"
       },
       {
         "title": "Voeg een salt toe",
         "text": "Door een willekeurige salt toe te voegen wordt elke hash anders.",
-        "code": "# Voeg een salt toe\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Kies een wachtwoord:] en wacht\n# als <lengte van [antwoord] > 8> dan: zeg [Sterk wachtwoord]\n# anders: zeg [Maak je wachtwoord langer]"
+        "code": "# Stap 3: Voeg een salt toe\nwanneer op groene vlag wordt geklikt\nzeg [Project: Hashes vergelijken] 2 sec\nzeg [Ontdek hoe hashing werkt en waarom een salt nodig is.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1"
       },
       {
         "title": "Controleer een wachtwoord",
         "text": "Bewaar de salt en hash samen en vergelijk opnieuw.",
-        "code": "# Controleer een wachtwoord\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Kies een wachtwoord:] en wacht\n# als <lengte van [antwoord] > 8> dan: zeg [Sterk wachtwoord]\n# anders: zeg [Maak je wachtwoord langer]"
+        "code": "# Stap 4: Controleer een wachtwoord\nwanneer op groene vlag wordt geklikt\nzeg [Project: Hashes vergelijken] 2 sec\nzeg [Ontdek hoe hashing werkt en waarom een salt nodig is.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec"
       },
       {
         "title": "Gebruik PBKDF2",
         "text": "Voor wachtwoorden is een langzame hash met veel iteraties beter.",
-        "code": "# Gebruik PBKDF2\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Kies een wachtwoord:] en wacht\n# als <lengte van [antwoord] > 8> dan: zeg [Sterk wachtwoord]\n# anders: zeg [Maak je wachtwoord langer]"
+        "code": "# Stap 5: Gebruik PBKDF2\nwanneer op groene vlag wordt geklikt\nzeg [Project: Hashes vergelijken] 2 sec\nzeg [Ontdek hoe hashing werkt en waarom een salt nodig is.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -3036,32 +3036,32 @@ export const IDEAS_PART_1 = [
       {
         "title": "Leid een sleutel af",
         "text": "De master password wordt nooit opgeslagen; alleen de salt.",
-        "code": "# Leid een sleutel af\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Kies een wachtwoord:] en wacht\n# als <lengte van [antwoord] > 8> dan: zeg [Sterk wachtwoord]\n# anders: zeg [Maak je wachtwoord langer]"
+        "code": "# Stap 1: Leid een sleutel af\nwanneer op groene vlag wordt geklikt\nzeg [Project: Lokale wachtwoordkluis] 2 sec\nzeg [Bewaar geheimen versleuteld in een lokaal bestand.] 2 sec"
       },
       {
         "title": "Maak een keystream",
         "text": "Voor een leerproject kun je een eenvoudige XOR-keystream gebruiken.",
-        "code": "# Maak een keystream\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Kies een wachtwoord:] en wacht\n# als <lengte van [antwoord] > 8> dan: zeg [Sterk wachtwoord]\n# anders: zeg [Maak je wachtwoord langer]"
+        "code": "# Stap 2: Maak een keystream\nwanneer op groene vlag wordt geklikt\nzeg [Project: Lokale wachtwoordkluis] 2 sec\nzeg [Bewaar geheimen versleuteld in een lokaal bestand.] 2 sec"
       },
       {
         "title": "Versleutel tekst",
         "text": "XOR de bytes van de tekst met de keystream.",
-        "code": "# Versleutel tekst\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Kies een wachtwoord:] en wacht\n# als <lengte van [antwoord] > 8> dan: zeg [Sterk wachtwoord]\n# anders: zeg [Maak je wachtwoord langer]"
+        "code": "# Stap 3: Versleutel tekst\nwanneer op groene vlag wordt geklikt\nzeg [Project: Lokale wachtwoordkluis] 2 sec\nzeg [Bewaar geheimen versleuteld in een lokaal bestand.] 2 sec\nmaak variabele [stap] en zet op 0"
       },
       {
         "title": "Ontsleutel tekst",
         "text": "Dezelfde bewerking draait XOR weer terug.",
-        "code": "# Ontsleutel tekst\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Kies een wachtwoord:] en wacht\n# als <lengte van [antwoord] > 8> dan: zeg [Sterk wachtwoord]\n# anders: zeg [Maak je wachtwoord langer]"
+        "code": "# Stap 4: Ontsleutel tekst\nwanneer op groene vlag wordt geklikt\nzeg [Project: Lokale wachtwoordkluis] 2 sec\nzeg [Bewaar geheimen versleuteld in een lokaal bestand.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1"
       },
       {
         "title": "Sla de kluis op",
         "text": "Bewaar alleen salt en versleutelde gegevens in JSON.",
-        "code": "# Sla de kluis op\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Kies een wachtwoord:] en wacht\n# als <lengte van [antwoord] > 8> dan: zeg [Sterk wachtwoord]\n# anders: zeg [Maak je wachtwoord langer]"
+        "code": "# Stap 5: Sla de kluis op\nwanneer op groene vlag wordt geklikt\nzeg [Project: Lokale wachtwoordkluis] 2 sec\nzeg [Bewaar geheimen versleuteld in een lokaal bestand.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec"
       },
       {
         "title": "Waarschuw de gebruiker",
         "text": "XOR met een zelfgemaakte keystream is niet bestand tegen echte aanvallen.",
-        "code": "# Waarschuw de gebruiker\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Kies een wachtwoord:] en wacht\n# als <lengte van [antwoord] > 8> dan: zeg [Sterk wachtwoord]\n# anders: zeg [Maak je wachtwoord langer]"
+        "code": "# Stap 6: Waarschuw de gebruiker\nwanneer op groene vlag wordt geklikt\nzeg [Project: Lokale wachtwoordkluis] 2 sec\nzeg [Bewaar geheimen versleuteld in een lokaal bestand.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -3093,27 +3093,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Test één poort",
         "text": "connect_ex geeft 0 als de verbinding lukt.",
-        "code": "# Test één poort\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Kies een wachtwoord:] en wacht\n# als <lengte van [antwoord] > 8> dan: zeg [Sterk wachtwoord]\n# anders: zeg [Maak je wachtwoord langer]"
+        "code": "# Stap 1: Test één poort\nwanneer op groene vlag wordt geklikt\nzeg [Project: Lokale poortscanner] 2 sec\nzeg [Ontdek welke poorten op je eigen computer openstaan.] 2 sec"
       },
       {
         "title": "Scan een kleine lijst",
         "text": "Beperk het aantal poorten zodat je niet onbedoeld veel verkeer maakt.",
-        "code": "# Scan een kleine lijst\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Kies een wachtwoord:] en wacht\n# als <lengte van [antwoord] > 8> dan: zeg [Sterk wachtwoord]\n# anders: zeg [Maak je wachtwoord langer]"
+        "code": "# Stap 2: Scan een kleine lijst\nwanneer op groene vlag wordt geklikt\nzeg [Project: Lokale poortscanner] 2 sec\nzeg [Ontdek welke poorten op je eigen computer openstaan.] 2 sec"
       },
       {
         "title": "Gebruik een time-out",
         "text": "Zonder time-out kan een scan lang blijven hangen.",
-        "code": "# Gebruik een time-out\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Kies een wachtwoord:] en wacht\n# als <lengte van [antwoord] > 8> dan: zeg [Sterk wachtwoord]\n# anders: zeg [Maak je wachtwoord langer]"
+        "code": "# Stap 3: Gebruik een time-out\nwanneer op groene vlag wordt geklikt\nzeg [Project: Lokale poortscanner] 2 sec\nzeg [Ontdek welke poorten op je eigen computer openstaan.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1"
       },
       {
         "title": "Maak een rapport",
         "text": "Sla de resultaten overzichtelijk op.",
-        "code": "# Maak een rapport\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Kies een wachtwoord:] en wacht\n# als <lengte van [antwoord] > 8> dan: zeg [Sterk wachtwoord]\n# anders: zeg [Maak je wachtwoord langer]"
+        "code": "# Stap 4: Maak een rapport\nwanneer op groene vlag wordt geklikt\nzeg [Project: Lokale poortscanner] 2 sec\nzeg [Ontdek welke poorten op je eigen computer openstaan.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec"
       },
       {
         "title": "Voeg een waarschuwing toe",
         "text": "Scannen mag alleen op systemen die je bezit of waarvoor je toestemming hebt.",
-        "code": "# Voeg een waarschuwing toe\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Kies een wachtwoord:] en wacht\n# als <lengte van [antwoord] > 8> dan: zeg [Sterk wachtwoord]\n# anders: zeg [Maak je wachtwoord langer]"
+        "code": "# Stap 5: Voeg een waarschuwing toe\nwanneer op groene vlag wordt geklikt\nzeg [Project: Lokale poortscanner] 2 sec\nzeg [Ontdek welke poorten op je eigen computer openstaan.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -3145,27 +3145,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Hash een bestand",
         "text": "Lees het bestand in blokken, zodat grote bestanden niet in één keer in het geheugen passen.",
-        "code": "# Hash een bestand\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Kies een wachtwoord:] en wacht\n# als <lengte van [antwoord] > 8> dan: zeg [Sterk wachtwoord]\n# anders: zeg [Maak je wachtwoord langer]"
+        "code": "# Stap 1: Hash een bestand\nwanneer op groene vlag wordt geklikt\nzeg [Project: Bestandsintegriteit] 2 sec\nzeg [Controleer of een bestand ongewijzigd is met een hash.] 2 sec"
       },
       {
         "title": "Bewaar de hash",
         "text": "Sla de hash op naast de download.",
-        "code": "# Bewaar de hash\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Kies een wachtwoord:] en wacht\n# als <lengte van [antwoord] > 8> dan: zeg [Sterk wachtwoord]\n# anders: zeg [Maak je wachtwoord langer]"
+        "code": "# Stap 2: Bewaar de hash\nwanneer op groene vlag wordt geklikt\nzeg [Project: Bestandsintegriteit] 2 sec\nzeg [Controleer of een bestand ongewijzigd is met een hash.] 2 sec"
       },
       {
         "title": "Controleer later",
         "text": "Vergelijk de nieuwe hash met de opgeslagen waarde.",
-        "code": "# Controleer later\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Kies een wachtwoord:] en wacht\n# als <lengte van [antwoord] > 8> dan: zeg [Sterk wachtwoord]\n# anders: zeg [Maak je wachtwoord langer]"
+        "code": "# Stap 3: Controleer later\nwanneer op groene vlag wordt geklikt\nzeg [Project: Bestandsintegriteit] 2 sec\nzeg [Controleer of een bestand ongewijzigd is met een hash.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1"
       },
       {
         "title": "Maak een rapport",
         "text": "Toon een duidelijke melding bij een verschil.",
-        "code": "# Maak een rapport\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Kies een wachtwoord:] en wacht\n# als <lengte van [antwoord] > 8> dan: zeg [Sterk wachtwoord]\n# anders: zeg [Maak je wachtwoord langer]"
+        "code": "# Stap 4: Maak een rapport\nwanneer op groene vlag wordt geklikt\nzeg [Project: Bestandsintegriteit] 2 sec\nzeg [Controleer of een bestand ongewijzigd is met een hash.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec"
       },
       {
         "title": "Test met een wijziging",
         "text": "Pas een kopie aan en kijk of de controle faalt.",
-        "code": "# Test met een wijziging\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Kies een wachtwoord:] en wacht\n# als <lengte van [antwoord] > 8> dan: zeg [Sterk wachtwoord]\n# anders: zeg [Maak je wachtwoord langer]"
+        "code": "# Stap 5: Test met een wijziging\nwanneer op groene vlag wordt geklikt\nzeg [Project: Bestandsintegriteit] 2 sec\nzeg [Controleer of een bestand ongewijzigd is met een hash.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -3197,27 +3197,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Verzamel voorbeelden",
         "text": "Gebruik verzonnen berichten, nooit echte slachtoffers.",
-        "code": "# Verzamel voorbeelden\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Kies een wachtwoord:] en wacht\n# als <lengte van [antwoord] > 8> dan: zeg [Sterk wachtwoord]\n# anders: zeg [Maak je wachtwoord langer]"
+        "code": "# Stap 1: Verzamel voorbeelden\nwanneer op groene vlag wordt geklikt\nzeg [Project: Phishing-quiz] 2 sec\nzeg [Leer phishingberichten herkennen met een quiz.] 2 sec"
       },
       {
         "title": "Stel een vraag",
         "text": "Toon het bericht en vraag of het phishing is.",
-        "code": "# Stel een vraag\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Kies een wachtwoord:] en wacht\n# als <lengte van [antwoord] > 8> dan: zeg [Sterk wachtwoord]\n# anders: zeg [Maak je wachtwoord langer]"
+        "code": "# Stap 2: Stel een vraag\nwanneer op groene vlag wordt geklikt\nzeg [Project: Phishing-quiz] 2 sec\nzeg [Leer phishingberichten herkennen met een quiz.] 2 sec"
       },
       {
         "title": "Toon uitleg",
         "text": "Uitleg is belangrijker dan de score.",
-        "code": "# Toon uitleg\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Kies een wachtwoord:] en wacht\n# als <lengte van [antwoord] > 8> dan: zeg [Sterk wachtwoord]\n# anders: zeg [Maak je wachtwoord langer]"
+        "code": "# Stap 3: Toon uitleg\nwanneer op groene vlag wordt geklikt\nzeg [Project: Phishing-quiz] 2 sec\nzeg [Leer phishingberichten herkennen met een quiz.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1"
       },
       {
         "title": "Houd de score bij",
         "text": "Tel goede antwoorden en toon een eindscore.",
-        "code": "# Houd de score bij\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Kies een wachtwoord:] en wacht\n# als <lengte van [antwoord] > 8> dan: zeg [Sterk wachtwoord]\n# anders: zeg [Maak je wachtwoord langer]"
+        "code": "# Stap 4: Houd de score bij\nwanneer op groene vlag wordt geklikt\nzeg [Project: Phishing-quiz] 2 sec\nzeg [Leer phishingberichten herkennen met een quiz.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec"
       },
       {
         "title": "Voeg een leermoment toe",
         "text": "Bespreek één regel die altijd helpt.",
-        "code": "# Voeg een leermoment toe\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Kies een wachtwoord:] en wacht\n# als <lengte van [antwoord] > 8> dan: zeg [Sterk wachtwoord]\n# anders: zeg [Maak je wachtwoord langer]"
+        "code": "# Stap 5: Voeg een leermoment toe\nwanneer op groene vlag wordt geklikt\nzeg [Project: Phishing-quiz] 2 sec\nzeg [Leer phishingberichten herkennen met een quiz.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -3249,27 +3249,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Definieer het beleid",
         "text": "Maak de regels expliciet en testbaar.",
-        "code": "# Definieer het beleid\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Kies een wachtwoord:] en wacht\n# als <lengte van [antwoord] > 8> dan: zeg [Sterk wachtwoord]\n# anders: zeg [Maak je wachtwoord langer]"
+        "code": "# Stap 1: Definieer het beleid\nwanneer op groene vlag wordt geklikt\nzeg [Project: Wachtwoordbeleid controleren] 2 sec\nzeg [Controleer een lijst wachtwoorden tegen een beleid.] 2 sec"
       },
       {
         "title": "Controleer één wachtwoord",
         "text": "Toon welke regels niet kloppen.",
-        "code": "# Controleer één wachtwoord\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Kies een wachtwoord:] en wacht\n# als <lengte van [antwoord] > 8> dan: zeg [Sterk wachtwoord]\n# anders: zeg [Maak je wachtwoord langer]"
+        "code": "# Stap 2: Controleer één wachtwoord\nwanneer op groene vlag wordt geklikt\nzeg [Project: Wachtwoordbeleid controleren] 2 sec\nzeg [Controleer een lijst wachtwoorden tegen een beleid.] 2 sec"
       },
       {
         "title": "Verwerk een lijst",
         "text": "Lees nooit wachtwoorden uit een bestand dat je gaat delen.",
-        "code": "# Verwerk een lijst\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Kies een wachtwoord:] en wacht\n# als <lengte van [antwoord] > 8> dan: zeg [Sterk wachtwoord]\n# anders: zeg [Maak je wachtwoord langer]"
+        "code": "# Stap 3: Verwerk een lijst\nwanneer op groene vlag wordt geklikt\nzeg [Project: Wachtwoordbeleid controleren] 2 sec\nzeg [Controleer een lijst wachtwoorden tegen een beleid.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1"
       },
       {
         "title": "Tel de resultaten",
         "text": "Een samenvatting maakt het rapport bruikbaar.",
-        "code": "# Tel de resultaten\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Kies een wachtwoord:] en wacht\n# als <lengte van [antwoord] > 8> dan: zeg [Sterk wachtwoord]\n# anders: zeg [Maak je wachtwoord langer]"
+        "code": "# Stap 4: Tel de resultaten\nwanneer op groene vlag wordt geklikt\nzeg [Project: Wachtwoordbeleid controleren] 2 sec\nzeg [Controleer een lijst wachtwoorden tegen een beleid.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec"
       },
       {
         "title": "Geef geen wachtwoord terug",
         "text": "Print nooit het wachtwoord zelf in een log.",
-        "code": "# Geef geen wachtwoord terug\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Kies een wachtwoord:] en wacht\n# als <lengte van [antwoord] > 8> dan: zeg [Sterk wachtwoord]\n# anders: zeg [Maak je wachtwoord langer]"
+        "code": "# Stap 5: Geef geen wachtwoord terug\nwanneer op groene vlag wordt geklikt\nzeg [Project: Wachtwoordbeleid controleren] 2 sec\nzeg [Controleer een lijst wachtwoorden tegen een beleid.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -3301,27 +3301,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Kies publieke waarden",
         "text": "Een priemgetal en een grondtal mogen openbaar zijn.",
-        "code": "# Kies publieke waarden\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Kies een wachtwoord:] en wacht\n# als <lengte van [antwoord] > 8> dan: zeg [Sterk wachtwoord]\n# anders: zeg [Maak je wachtwoord langer]"
+        "code": "# Stap 1: Kies publieke waarden\nwanneer op groene vlag wordt geklikt\nzeg [Project: Sleutel uitwisselen] 2 sec\nzeg [Simuleer Diffie-Hellman met kleine getallen.] 2 sec"
       },
       {
         "title": "Kies privésleutels",
         "text": "Alice en Bob houden hun eigen getal geheim.",
-        "code": "# Kies privésleutels\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Kies een wachtwoord:] en wacht\n# als <lengte van [antwoord] > 8> dan: zeg [Sterk wachtwoord]\n# anders: zeg [Maak je wachtwoord langer]"
+        "code": "# Stap 2: Kies privésleutels\nwanneer op groene vlag wordt geklikt\nzeg [Project: Sleutel uitwisselen] 2 sec\nzeg [Simuleer Diffie-Hellman met kleine getallen.] 2 sec"
       },
       {
         "title": "Bereken de publieke sleutels",
         "text": "Stuur alleen deze waarden over het netwerk.",
-        "code": "# Bereken de publieke sleutels\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Kies een wachtwoord:] en wacht\n# als <lengte van [antwoord] > 8> dan: zeg [Sterk wachtwoord]\n# anders: zeg [Maak je wachtwoord langer]"
+        "code": "# Stap 3: Bereken de publieke sleutels\nwanneer op groene vlag wordt geklikt\nzeg [Project: Sleutel uitwisselen] 2 sec\nzeg [Simuleer Diffie-Hellman met kleine getallen.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1"
       },
       {
         "title": "Bereken de gedeelde sleutel",
         "text": "Beide partijen komen op hetzelfde getal uit.",
-        "code": "# Bereken de gedeelde sleutel\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Kies een wachtwoord:] en wacht\n# als <lengte van [antwoord] > 8> dan: zeg [Sterk wachtwoord]\n# anders: zeg [Maak je wachtwoord langer]"
+        "code": "# Stap 4: Bereken de gedeelde sleutel\nwanneer op groene vlag wordt geklikt\nzeg [Project: Sleutel uitwisselen] 2 sec\nzeg [Simuleer Diffie-Hellman met kleine getallen.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec"
       },
       {
         "title": "Maak het groter",
         "text": "Kleine getallen zijn makkelijk te kraken; echte systemen gebruiken enorme priemgetallen.",
-        "code": "# Maak het groter\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Kies een wachtwoord:] en wacht\n# als <lengte van [antwoord] > 8> dan: zeg [Sterk wachtwoord]\n# anders: zeg [Maak je wachtwoord langer]"
+        "code": "# Stap 5: Maak het groter\nwanneer op groene vlag wordt geklikt\nzeg [Project: Sleutel uitwisselen] 2 sec\nzeg [Simuleer Diffie-Hellman met kleine getallen.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -3353,27 +3353,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak testlogregels",
         "text": "Gebruik verzonnen regels met tijd, IP en resultaat.",
-        "code": "# Maak testlogregels\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Kies een wachtwoord:] en wacht\n# als <lengte van [antwoord] > 8> dan: zeg [Sterk wachtwoord]\n# anders: zeg [Maak je wachtwoord langer]"
+        "code": "# Stap 1: Maak testlogregels\nwanneer op groene vlag wordt geklikt\nzeg [Project: Verdachte logins vinden] 2 sec\nzeg [Analyseer een logbestand op mislukte inlogpogingen.] 2 sec"
       },
       {
         "title": "Tel mislukte pogingen per IP",
         "text": "Splits de regel en gebruik een dictionary als teller.",
-        "code": "# Tel mislukte pogingen per IP\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Kies een wachtwoord:] en wacht\n# als <lengte van [antwoord] > 8> dan: zeg [Sterk wachtwoord]\n# anders: zeg [Maak je wachtwoord langer]"
+        "code": "# Stap 2: Tel mislukte pogingen per IP\nwanneer op groene vlag wordt geklikt\nzeg [Project: Verdachte logins vinden] 2 sec\nzeg [Analyseer een logbestand op mislukte inlogpogingen.] 2 sec"
       },
       {
         "title": "Stel een drempel in",
         "text": "Meld alleen IP's met drie of meer mislukte pogingen.",
-        "code": "# Stel een drempel in\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Kies een wachtwoord:] en wacht\n# als <lengte van [antwoord] > 8> dan: zeg [Sterk wachtwoord]\n# anders: zeg [Maak je wachtwoord langer]"
+        "code": "# Stap 3: Stel een drempel in\nwanneer op groene vlag wordt geklikt\nzeg [Project: Verdachte logins vinden] 2 sec\nzeg [Analyseer een logbestand op mislukte inlogpogingen.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1"
       },
       {
         "title": "Lees een echt bestand",
         "text": "Gebruik foutenafhandeling voor regels die niet het verwachte formaat hebben.",
-        "code": "# Lees een echt bestand\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Kies een wachtwoord:] en wacht\n# als <lengte van [antwoord] > 8> dan: zeg [Sterk wachtwoord]\n# anders: zeg [Maak je wachtwoord langer]"
+        "code": "# Stap 4: Lees een echt bestand\nwanneer op groene vlag wordt geklikt\nzeg [Project: Verdachte logins vinden] 2 sec\nzeg [Analyseer een logbestand op mislukte inlogpogingen.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec"
       },
       {
         "title": "Maak een rapport",
         "text": "Sorteer op aantal pogingen en toon de top.",
-        "code": "# Maak een rapport\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Kies een wachtwoord:] en wacht\n# als <lengte van [antwoord] > 8> dan: zeg [Sterk wachtwoord]\n# anders: zeg [Maak je wachtwoord langer]"
+        "code": "# Stap 5: Maak een rapport\nwanneer op groene vlag wordt geklikt\nzeg [Project: Verdachte logins vinden] 2 sec\nzeg [Analyseer een logbestand op mislukte inlogpogingen.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -3405,27 +3405,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak het venster",
         "text": "knoppen en sprites zit standaard bij Scratch. Maak eerst een venster met een titel en een invoerveld.",
-        "code": "# Maak het venster\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een knop-sprite\n# wanneer op deze sprite geklikt\n#   verander [score] met 1\n# zeg [Geklikt!] 2 sec"
+        "code": "# Stap 1: Maak het venster\nwanneer op groene vlag wordt geklikt\nzeg [Project: Rekenmachine] 2 sec\nzeg [Bouw een echte rekenmachine met knoppen en een scherm.] 2 sec"
       },
       {
         "title": "Voeg knoppen toe",
         "text": "Een grid met rijen en kolommen houdt de knoppen netjes uitgelijnd.",
-        "code": "# Voeg knoppen toe\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een knop-sprite\n# wanneer op deze sprite geklikt\n#   verander [score] met 1\n# zeg [Geklikt!] 2 sec"
+        "code": "# Stap 2: Voeg knoppen toe\nwanneer op groene vlag wordt geklikt\nzeg [Project: Rekenmachine] 2 sec\nzeg [Bouw een echte rekenmachine met knoppen en een scherm.] 2 sec"
       },
       {
         "title": "Bereken het resultaat",
         "text": "eval is hier alleen veilig omdat je zelf de invoer via knoppen beperkt. Controleer de tekens extra.",
-        "code": "# Bereken het resultaat\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een knop-sprite\n# wanneer op deze sprite geklikt\n#   verander [score] met 1\n# zeg [Geklikt!] 2 sec"
+        "code": "# Stap 3: Bereken het resultaat\nwanneer op groene vlag wordt geklikt\nzeg [Project: Rekenmachine] 2 sec\nzeg [Bouw een echte rekenmachine met knoppen en een scherm.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1"
       },
       {
         "title": "Maak het venster schaalbaar",
         "text": "Met weight krijgen rijen en kolommen dezelfde ruimte.",
-        "code": "# Maak het venster schaalbaar\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een knop-sprite\n# wanneer op deze sprite geklikt\n#   verander [score] met 1\n# zeg [Geklikt!] 2 sec"
+        "code": "# Stap 4: Maak het venster schaalbaar\nwanneer op groene vlag wordt geklikt\nzeg [Project: Rekenmachine] 2 sec\nzeg [Bouw een echte rekenmachine met knoppen en een scherm.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec"
       },
       {
         "title": "Voeg een wis-knop toe",
         "text": "Een extra knop maakt de rekenmachine bruikbaar.",
-        "code": "# Voeg een wis-knop toe\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een knop-sprite\n# wanneer op deze sprite geklikt\n#   verander [score] met 1\n# zeg [Geklikt!] 2 sec"
+        "code": "# Stap 5: Voeg een wis-knop toe\nwanneer op groene vlag wordt geklikt\nzeg [Project: Rekenmachine] 2 sec\nzeg [Bouw een echte rekenmachine met knoppen en een scherm.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -3457,27 +3457,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Bouw de basis",
         "text": "Een invoerveld, een lijst en drie knoppen vormen de hele app.",
-        "code": "# Bouw de basis\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een knop-sprite\n# wanneer op deze sprite geklikt\n#   verander [score] met 1\n# zeg [Geklikt!] 2 sec"
+        "code": "# Stap 1: Bouw de basis\nwanneer op groene vlag wordt geklikt\nzeg [Project: Takenlijst] 2 sec\nzeg [Maak een takenlijst die je met knoppen beheert.] 2 sec"
       },
       {
         "title": "Voeg een taak toe",
         "text": "Lees de invoer, controleer op lege tekst en wis daarna het veld.",
-        "code": "# Voeg een taak toe\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een knop-sprite\n# wanneer op deze sprite geklikt\n#   verander [score] met 1\n# zeg [Geklikt!] 2 sec"
+        "code": "# Stap 2: Voeg een taak toe\nwanneer op groene vlag wordt geklikt\nzeg [Project: Takenlijst] 2 sec\nzeg [Maak een takenlijst die je met knoppen beheert.] 2 sec"
       },
       {
         "title": "Verwijder de selectie",
         "text": "Met curselection weet je welk item geselecteerd is.",
-        "code": "# Verwijder de selectie\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een knop-sprite\n# wanneer op deze sprite geklikt\n#   verander [score] met 1\n# zeg [Geklikt!] 2 sec"
+        "code": "# Stap 3: Verwijder de selectie\nwanneer op groene vlag wordt geklikt\nzeg [Project: Takenlijst] 2 sec\nzeg [Maak een takenlijst die je met knoppen beheert.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1"
       },
       {
         "title": "Markeer als klaar",
         "text": "Een prefix in de lijst is genoeg voor een eerste versie.",
-        "code": "# Markeer als klaar\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een knop-sprite\n# wanneer op deze sprite geklikt\n#   verander [score] met 1\n# zeg [Geklikt!] 2 sec"
+        "code": "# Stap 4: Markeer als klaar\nwanneer op groene vlag wordt geklikt\nzeg [Project: Takenlijst] 2 sec\nzeg [Maak een takenlijst die je met knoppen beheert.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec"
       },
       {
         "title": "Bewaar de taken",
         "text": "Sla de lijst op in een tekstbestand en lees hem bij het starten.",
-        "code": "# Bewaar de taken\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een knop-sprite\n# wanneer op deze sprite geklikt\n#   verander [score] met 1\n# zeg [Geklikt!] 2 sec"
+        "code": "# Stap 5: Bewaar de taken\nwanneer op groene vlag wordt geklikt\nzeg [Project: Takenlijst] 2 sec\nzeg [Maak een takenlijst die je met knoppen beheert.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -3509,27 +3509,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak een groot label",
         "text": "Een Label met een groot lettertype is het hele scherm.",
-        "code": "# Maak een groot label\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een knop-sprite\n# wanneer op deze sprite geklikt\n#   verander [score] met 1\n# zeg [Geklikt!] 2 sec"
+        "code": "# Stap 1: Maak een groot label\nwanneer op groene vlag wordt geklikt\nzeg [Project: Digitale klok] 2 sec\nzeg [Toon de live tijd in een eigen venster.] 2 sec"
       },
       {
         "title": "Toon de tijd",
         "text": "strftime maakt een nette tijdsnotatie.",
-        "code": "# Toon de tijd\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een knop-sprite\n# wanneer op deze sprite geklikt\n#   verander [score] met 1\n# zeg [Geklikt!] 2 sec"
+        "code": "# Stap 2: Toon de tijd\nwanneer op groene vlag wordt geklikt\nzeg [Project: Digitale klok] 2 sec\nzeg [Toon de live tijd in een eigen venster.] 2 sec"
       },
       {
         "title": "Voeg de datum toe",
         "text": "Een tweede label toont de datum in het Nederlands.",
-        "code": "# Voeg de datum toe\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een knop-sprite\n# wanneer op deze sprite geklikt\n#   verander [score] met 1\n# zeg [Geklikt!] 2 sec"
+        "code": "# Stap 3: Voeg de datum toe\nwanneer op groene vlag wordt geklikt\nzeg [Project: Digitale klok] 2 sec\nzeg [Toon de live tijd in een eigen venster.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1"
       },
       {
         "title": "Maak het scherm altijd bovenaan",
         "text": "Een optionele instelling die handig is tijdens het leren.",
-        "code": "# Maak het scherm altijd bovenaan\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een knop-sprite\n# wanneer op deze sprite geklikt\n#   verander [score] met 1\n# zeg [Geklikt!] 2 sec"
+        "code": "# Stap 4: Maak het scherm altijd bovenaan\nwanneer op groene vlag wordt geklikt\nzeg [Project: Digitale klok] 2 sec\nzeg [Toon de live tijd in een eigen venster.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec"
       },
       {
         "title": "Voeg een stopknop toe",
         "text": "Met een vlag kun je de updates netjes stoppen.",
-        "code": "# Voeg een stopknop toe\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een knop-sprite\n# wanneer op deze sprite geklikt\n#   verander [score] met 1\n# zeg [Geklikt!] 2 sec"
+        "code": "# Stap 5: Voeg een stopknop toe\nwanneer op groene vlag wordt geklikt\nzeg [Project: Digitale klok] 2 sec\nzeg [Toon de live tijd in een eigen venster.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -3561,27 +3561,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Bouw het venster",
         "text": "Een titel, een knop en een tekstvak zijn genoeg.",
-        "code": "# Bouw het venster\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een knop-sprite\n# wanneer op deze sprite geklikt\n#   verander [score] met 1\n# zeg [Geklikt!] 2 sec"
+        "code": "# Stap 1: Bouw het venster\nwanneer op groene vlag wordt geklikt\nzeg [Project: Weervenster] 2 sec\nzeg [Haal het weer op en toon het in een eigen venster.] 2 sec"
       },
       {
         "title": "Haal de gegevens op",
         "text": "Open-Meteo heeft geen sleutel nodig. Gebruik een korte time-out.",
-        "code": "# Haal de gegevens op\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een knop-sprite\n# wanneer op deze sprite geklikt\n#   verander [score] met 1\n# zeg [Geklikt!] 2 sec"
+        "code": "# Stap 2: Haal de gegevens op\nwanneer op groene vlag wordt geklikt\nzeg [Project: Weervenster] 2 sec\nzeg [Haal het weer op en toon het in een eigen venster.] 2 sec"
       },
       {
         "title": "Werk de labels bij",
         "text": "Doe het netwerkverzoek in een thread, anders bevriest het venster.",
-        "code": "# Werk de labels bij\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een knop-sprite\n# wanneer op deze sprite geklikt\n#   verander [score] met 1\n# zeg [Geklikt!] 2 sec"
+        "code": "# Stap 3: Werk de labels bij\nwanneer op groene vlag wordt geklikt\nzeg [Project: Weervenster] 2 sec\nzeg [Haal het weer op en toon het in een eigen venster.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1"
       },
       {
         "title": "Koppel de knop",
         "text": "Een knop start het vernieuwen.",
-        "code": "# Koppel de knop\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een knop-sprite\n# wanneer op deze sprite geklikt\n#   verander [score] met 1\n# zeg [Geklikt!] 2 sec"
+        "code": "# Stap 4: Koppel de knop\nwanneer op groene vlag wordt geklikt\nzeg [Project: Weervenster] 2 sec\nzeg [Haal het weer op en toon het in een eigen venster.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec"
       },
       {
         "title": "Toon de laatste update",
         "text": "Een tijdstempel maakt de gegevens betrouwbaarder.",
-        "code": "# Toon de laatste update\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een knop-sprite\n# wanneer op deze sprite geklikt\n#   verander [score] met 1\n# zeg [Geklikt!] 2 sec"
+        "code": "# Stap 5: Toon de laatste update\nwanneer op groene vlag wordt geklikt\nzeg [Project: Weervenster] 2 sec\nzeg [Haal het weer op en toon het in een eigen venster.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -3613,27 +3613,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak het tekstvak",
         "text": "Een Text-widget vult het venster en groeit mee.",
-        "code": "# Maak het tekstvak\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een knop-sprite\n# wanneer op deze sprite geklikt\n#   verander [score] met 1\n# zeg [Geklikt!] 2 sec"
+        "code": "# Stap 1: Maak het tekstvak\nwanneer op groene vlag wordt geklikt\nzeg [Project: Kleine tekstverwerker] 2 sec\nzeg [Maak een editor met openen, opslaan en een menubalk.] 2 sec"
       },
       {
         "title": "Open een bestand",
         "text": "filedialog vraagt de gebruiker om een bestand.",
-        "code": "# Open een bestand\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een knop-sprite\n# wanneer op deze sprite geklikt\n#   verander [score] met 1\n# zeg [Geklikt!] 2 sec"
+        "code": "# Stap 2: Open een bestand\nwanneer op groene vlag wordt geklikt\nzeg [Project: Kleine tekstverwerker] 2 sec\nzeg [Maak een editor met openen, opslaan en een menubalk.] 2 sec"
       },
       {
         "title": "Sla het bestand op",
         "text": "Vraag een pad en schrijf de inhoud weg.",
-        "code": "# Sla het bestand op\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een knop-sprite\n# wanneer op deze sprite geklikt\n#   verander [score] met 1\n# zeg [Geklikt!] 2 sec"
+        "code": "# Stap 3: Sla het bestand op\nwanneer op groene vlag wordt geklikt\nzeg [Project: Kleine tekstverwerker] 2 sec\nzeg [Maak een editor met openen, opslaan en een menubalk.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1"
       },
       {
         "title": "Voeg een menubalk toe",
         "text": "Menu's houden de app overzichtelijk.",
-        "code": "# Voeg een menubalk toe\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een knop-sprite\n# wanneer op deze sprite geklikt\n#   verander [score] met 1\n# zeg [Geklikt!] 2 sec"
+        "code": "# Stap 4: Voeg een menubalk toe\nwanneer op groene vlag wordt geklikt\nzeg [Project: Kleine tekstverwerker] 2 sec\nzeg [Maak een editor met openen, opslaan en een menubalk.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec"
       },
       {
         "title": "Waarschuw bij sluiten",
         "text": "Voorkom dat iemand per ongeluk werk verliest.",
-        "code": "# Waarschuw bij sluiten\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een knop-sprite\n# wanneer op deze sprite geklikt\n#   verander [score] met 1\n# zeg [Geklikt!] 2 sec"
+        "code": "# Stap 5: Waarschuw bij sluiten\nwanneer op groene vlag wordt geklikt\nzeg [Project: Kleine tekstverwerker] 2 sec\nzeg [Maak een editor met openen, opslaan en een menubalk.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -3665,27 +3665,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Installeer het uiterlijk",
         "text": "het uiterlijk is de standaardbibliotheek voor afbeeldingen in Scratch.",
-        "code": "# Installeer het uiterlijk\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een knop-sprite\n# wanneer op deze sprite geklikt\n#   verander [score] met 1\n# zeg [Geklikt!] 2 sec"
+        "code": "# Stap 1: Installeer het uiterlijk\nwanneer op groene vlag wordt geklikt\nzeg [Project: Fotoviewer] 2 sec\nzeg [Bekijk afbeeldingen uit een map met een volgende-knop.] 2 sec"
       },
       {
         "title": "Laad een afbeelding",
         "text": "ImageTk maakt van een afbeelding een widget die knoppen en sprites begrijpt.",
-        "code": "# Laad een afbeelding\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een knop-sprite\n# wanneer op deze sprite geklikt\n#   verander [score] met 1\n# zeg [Geklikt!] 2 sec"
+        "code": "# Stap 2: Laad een afbeelding\nwanneer op groene vlag wordt geklikt\nzeg [Project: Fotoviewer] 2 sec\nzeg [Bekijk afbeeldingen uit een map met een volgende-knop.] 2 sec"
       },
       {
         "title": "Lees een hele map",
         "text": "Sorteer de bestanden zodat de volgorde voorspelbaar is.",
-        "code": "# Lees een hele map\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een knop-sprite\n# wanneer op deze sprite geklikt\n#   verander [score] met 1\n# zeg [Geklikt!] 2 sec"
+        "code": "# Stap 3: Lees een hele map\nwanneer op groene vlag wordt geklikt\nzeg [Project: Fotoviewer] 2 sec\nzeg [Bekijk afbeeldingen uit een map met een volgende-knop.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1"
       },
       {
         "title": "Toon de volgende foto",
         "text": "Verhoog de index en houd hem binnen de lijst.",
-        "code": "# Toon de volgende foto\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een knop-sprite\n# wanneer op deze sprite geklikt\n#   verander [score] met 1\n# zeg [Geklikt!] 2 sec"
+        "code": "# Stap 4: Toon de volgende foto\nwanneer op groene vlag wordt geklikt\nzeg [Project: Fotoviewer] 2 sec\nzeg [Bekijk afbeeldingen uit een map met een volgende-knop.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec"
       },
       {
         "title": "Toon de bestandsnaam",
         "text": "Een label met de naam maakt de viewer af.",
-        "code": "# Toon de bestandsnaam\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een knop-sprite\n# wanneer op deze sprite geklikt\n#   verander [score] met 1\n# zeg [Geklikt!] 2 sec"
+        "code": "# Stap 5: Toon de bestandsnaam\nwanneer op groene vlag wordt geklikt\nzeg [Project: Fotoviewer] 2 sec\nzeg [Bekijk afbeeldingen uit een map met een volgende-knop.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -3717,27 +3717,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak de velden",
         "text": "Naam, aantal en prijs krijgen elk een eigen invoerveld.",
-        "code": "# Maak de velden\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een knop-sprite\n# wanneer op deze sprite geklikt\n#   verander [score] met 1\n# zeg [Geklikt!] 2 sec"
+        "code": "# Stap 1: Maak de velden\nwanneer op groene vlag wordt geklikt\nzeg [Project: Boodschappenlijst] 2 sec\nzeg [Maak een boodschappenlijst met aantallen en een totaal.] 2 sec"
       },
       {
         "title": "Voeg een product toe",
         "text": "Zet de invoer om naar een getal en toon een regel.",
-        "code": "# Voeg een product toe\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een knop-sprite\n# wanneer op deze sprite geklikt\n#   verander [score] met 1\n# zeg [Geklikt!] 2 sec"
+        "code": "# Stap 2: Voeg een product toe\nwanneer op groene vlag wordt geklikt\nzeg [Project: Boodschappenlijst] 2 sec\nzeg [Maak een boodschappenlijst met aantallen en een totaal.] 2 sec"
       },
       {
         "title": "Bereken het totaal",
         "text": "Loop door de regels en tel de bedragen op.",
-        "code": "# Bereken het totaal\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een knop-sprite\n# wanneer op deze sprite geklikt\n#   verander [score] met 1\n# zeg [Geklikt!] 2 sec"
+        "code": "# Stap 3: Bereken het totaal\nwanneer op groene vlag wordt geklikt\nzeg [Project: Boodschappenlijst] 2 sec\nzeg [Maak een boodschappenlijst met aantallen en een totaal.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1"
       },
       {
         "title": "Maak het overzicht af",
         "text": "Een totaal-label en een wis-knop ronden de app af.",
-        "code": "# Maak het overzicht af\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een knop-sprite\n# wanneer op deze sprite geklikt\n#   verander [score] met 1\n# zeg [Geklikt!] 2 sec"
+        "code": "# Stap 4: Maak het overzicht af\nwanneer op groene vlag wordt geklikt\nzeg [Project: Boodschappenlijst] 2 sec\nzeg [Maak een boodschappenlijst met aantallen en een totaal.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec"
       },
       {
         "title": "Valideer de prijs",
         "text": "Ondersteun zowel 1,50 als 1.50.",
-        "code": "# Valideer de prijs\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een knop-sprite\n# wanneer op deze sprite geklikt\n#   verander [score] met 1\n# zeg [Geklikt!] 2 sec"
+        "code": "# Stap 5: Valideer de prijs\nwanneer op groene vlag wordt geklikt\nzeg [Project: Boodschappenlijst] 2 sec\nzeg [Maak een boodschappenlijst met aantallen en een totaal.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -3769,27 +3769,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Zet de vragen klaar",
         "text": "Elke vraag heeft tekst, opties en het juiste antwoord.",
-        "code": "# Zet de vragen klaar\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een knop-sprite\n# wanneer op deze sprite geklikt\n#   verander [score] met 1\n# zeg [Geklikt!] 2 sec"
+        "code": "# Stap 1: Zet de vragen klaar\nwanneer op groene vlag wordt geklikt\nzeg [Project: Quiz] 2 sec\nzeg [Bouw een quiz met meerkeuzevragen in een venster.] 2 sec"
       },
       {
         "title": "Toon een vraag",
         "text": "Verwijder oude knoppen en maak nieuwe knoppen per optie.",
-        "code": "# Toon een vraag\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een knop-sprite\n# wanneer op deze sprite geklikt\n#   verander [score] met 1\n# zeg [Geklikt!] 2 sec"
+        "code": "# Stap 2: Toon een vraag\nwanneer op groene vlag wordt geklikt\nzeg [Project: Quiz] 2 sec\nzeg [Bouw een quiz met meerkeuzevragen in een venster.] 2 sec"
       },
       {
         "title": "Controleer het antwoord",
         "text": "Vergelijk de gekozen optie en ga verder.",
-        "code": "# Controleer het antwoord\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een knop-sprite\n# wanneer op deze sprite geklikt\n#   verander [score] met 1\n# zeg [Geklikt!] 2 sec"
+        "code": "# Stap 3: Controleer het antwoord\nwanneer op groene vlag wordt geklikt\nzeg [Project: Quiz] 2 sec\nzeg [Bouw een quiz met meerkeuzevragen in een venster.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1"
       },
       {
         "title": "Toon het einde",
         "text": "Laat de score zien en bied opnieuw beginnen aan.",
-        "code": "# Toon het einde\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een knop-sprite\n# wanneer op deze sprite geklikt\n#   verander [score] met 1\n# zeg [Geklikt!] 2 sec"
+        "code": "# Stap 4: Toon het einde\nwanneer op groene vlag wordt geklikt\nzeg [Project: Quiz] 2 sec\nzeg [Bouw een quiz met meerkeuzevragen in een venster.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec"
       },
       {
         "title": "Start de quiz",
         "text": "Roep de eerste vraag aan voordat mainloop begint.",
-        "code": "# Start de quiz\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een knop-sprite\n# wanneer op deze sprite geklikt\n#   verander [score] met 1\n# zeg [Geklikt!] 2 sec"
+        "code": "# Stap 5: Start de quiz\nwanneer op groene vlag wordt geklikt\nzeg [Project: Quiz] 2 sec\nzeg [Bouw een quiz met meerkeuzevragen in een venster.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -3821,27 +3821,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak een raster",
         "text": "Teken een grid van vierkanten op een Canvas.",
-        "code": "# Maak een raster\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een knop-sprite\n# wanneer op deze sprite geklikt\n#   verander [score] met 1\n# zeg [Geklikt!] 2 sec"
+        "code": "# Stap 1: Maak een raster\nwanneer op groene vlag wordt geklikt\nzeg [Project: Pixel-tekenprogramma] 2 sec\nzeg [Teken pixel voor pixel op een raster.] 2 sec"
       },
       {
         "title": "Kleur een vakje",
         "text": "Bereken het vakje op basis van de muispositie.",
-        "code": "# Kleur een vakje\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een knop-sprite\n# wanneer op deze sprite geklikt\n#   verander [score] met 1\n# zeg [Geklikt!] 2 sec"
+        "code": "# Stap 2: Kleur een vakje\nwanneer op groene vlag wordt geklikt\nzeg [Project: Pixel-tekenprogramma] 2 sec\nzeg [Teken pixel voor pixel op een raster.] 2 sec"
       },
       {
         "title": "Sleep om te tekenen",
         "text": "Koppel ook de muisbeweging terwijl de knop ingedrukt is.",
-        "code": "# Sleep om te tekenen\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een knop-sprite\n# wanneer op deze sprite geklikt\n#   verander [score] met 1\n# zeg [Geklikt!] 2 sec"
+        "code": "# Stap 3: Sleep om te tekenen\nwanneer op groene vlag wordt geklikt\nzeg [Project: Pixel-tekenprogramma] 2 sec\nzeg [Teken pixel voor pixel op een raster.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1"
       },
       {
         "title": "Voeg een palet toe",
         "text": "Knoppen kiezen een kleur uit een kleine lijst.",
-        "code": "# Voeg een palet toe\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een knop-sprite\n# wanneer op deze sprite geklikt\n#   verander [score] met 1\n# zeg [Geklikt!] 2 sec"
+        "code": "# Stap 4: Voeg een palet toe\nwanneer op groene vlag wordt geklikt\nzeg [Project: Pixel-tekenprogramma] 2 sec\nzeg [Teken pixel voor pixel op een raster.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec"
       },
       {
         "title": "Wis het canvas",
         "text": "Een wis-knop maakt opnieuw beginnen mogelijk.",
-        "code": "# Wis het canvas\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een knop-sprite\n# wanneer op deze sprite geklikt\n#   verander [score] met 1\n# zeg [Geklikt!] 2 sec"
+        "code": "# Stap 5: Wis het canvas\nwanneer op groene vlag wordt geklikt\nzeg [Project: Pixel-tekenprogramma] 2 sec\nzeg [Teken pixel voor pixel op een raster.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -3873,27 +3873,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Installeer psutil",
         "text": "psutil leest systeeminformatie op Windows, macOS en Linux.",
-        "code": "# Installeer psutil\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een knop-sprite\n# wanneer op deze sprite geklikt\n#   verander [score] met 1\n# zeg [Geklikt!] 2 sec"
+        "code": "# Stap 1: Installeer psutil\nwanneer op groene vlag wordt geklikt\nzeg [Project: Systeemdashboard] 2 sec\nzeg [Toon live je CPU, geheugen en schijfgebruik.] 2 sec"
       },
       {
         "title": "Lees de metingen",
         "text": "Vraag CPU en geheugen op en maak ze leesbaar.",
-        "code": "# Lees de metingen\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een knop-sprite\n# wanneer op deze sprite geklikt\n#   verander [score] met 1\n# zeg [Geklikt!] 2 sec"
+        "code": "# Stap 2: Lees de metingen\nwanneer op groene vlag wordt geklikt\nzeg [Project: Systeemdashboard] 2 sec\nzeg [Toon live je CPU, geheugen en schijfgebruik.] 2 sec"
       },
       {
         "title": "Bouw de labels",
         "text": "Elke meting krijgt een label en een voortgangsbalk.",
-        "code": "# Bouw de labels\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een knop-sprite\n# wanneer op deze sprite geklikt\n#   verander [score] met 1\n# zeg [Geklikt!] 2 sec"
+        "code": "# Stap 3: Bouw de labels\nwanneer op groene vlag wordt geklikt\nzeg [Project: Systeemdashboard] 2 sec\nzeg [Toon live je CPU, geheugen en schijfgebruik.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1"
       },
       {
         "title": "Ververs elke seconde",
         "text": "het wacht-blok houdt de GUI responsief.",
-        "code": "# Ververs elke seconde\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een knop-sprite\n# wanneer op deze sprite geklikt\n#   verander [score] met 1\n# zeg [Geklikt!] 2 sec"
+        "code": "# Stap 4: Ververs elke seconde\nwanneer op groene vlag wordt geklikt\nzeg [Project: Systeemdashboard] 2 sec\nzeg [Toon live je CPU, geheugen en schijfgebruik.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec"
       },
       {
         "title": "Maak een waarschuwing",
         "text": "Kleur rood boven 85 procent.",
-        "code": "# Maak een waarschuwing\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een knop-sprite\n# wanneer op deze sprite geklikt\n#   verander [score] met 1\n# zeg [Geklikt!] 2 sec"
+        "code": "# Stap 5: Maak een waarschuwing\nwanneer op groene vlag wordt geklikt\nzeg [Project: Systeemdashboard] 2 sec\nzeg [Toon live je CPU, geheugen en schijfgebruik.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -3925,27 +3925,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Start turtle",
         "text": "Turtle opent een tekenvenster en tekent met een pen.",
-        "code": "# Start turtle\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# kies een willekeurige kleur\n# verander [kleur] effect met (25)\n# teken een figuur met de pen\n# herhaal (10): draai (36) graden"
+        "code": "# Stap 1: Start turtle\nwanneer op groene vlag wordt geklikt\nzeg [Project: Turtle-schilderij] 2 sec\nzeg [Laat een schildpad een kleurrijk kunstwerk tekenen.] 2 sec"
       },
       {
         "title": "Teken een spiraal",
         "text": "Een lus met een steeds grotere stap maakt een spiraal.",
-        "code": "# Teken een spiraal\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# kies een willekeurige kleur\n# verander [kleur] effect met (25)\n# teken een figuur met de pen\n# herhaal (10): draai (36) graden"
+        "code": "# Stap 2: Teken een spiraal\nwanneer op groene vlag wordt geklikt\nzeg [Project: Turtle-schilderij] 2 sec\nzeg [Laat een schildpad een kleurrijk kunstwerk tekenen.] 2 sec\nmaak variabele [stap] en zet op 0"
       },
       {
         "title": "Voeg willekeur toe",
         "text": "Random maakt elk kunstwerk uniek.",
-        "code": "# Voeg willekeur toe\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# kies een willekeurige kleur\n# verander [kleur] effect met (25)\n# teken een figuur met de pen\n# herhaal (10): draai (36) graden"
+        "code": "# Stap 3: Voeg willekeur toe\nwanneer op groene vlag wordt geklikt\nzeg [Project: Turtle-schilderij] 2 sec\nzeg [Laat een schildpad een kleurrijk kunstwerk tekenen.] 2 sec\nmaak variabele [stap] en zet op 0\nwis alles\nzet pen neer"
       },
       {
         "title": "Bewaar het resultaat",
         "text": "Sla je kunstwerk op als afbeelding.",
-        "code": "# Bewaar het resultaat\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# kies een willekeurige kleur\n# verander [kleur] effect met (25)\n# teken een figuur met de pen\n# herhaal (10): draai (36) graden"
+        "code": "# Stap 4: Bewaar het resultaat\nwanneer op groene vlag wordt geklikt\nzeg [Project: Turtle-schilderij] 2 sec\nzeg [Laat een schildpad een kleurrijk kunstwerk tekenen.] 2 sec\nmaak variabele [stap] en zet op 0\nwis alles\nzet pen neer\nverander [stap] met 1\nzeg [Project draait!] 2 sec"
       },
       {
         "title": "Experimenteer met kleuren",
         "text": "Gebruik een eigen palet in plaats van de standaardkleuren.",
-        "code": "# Experimenteer met kleuren\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# kies een willekeurige kleur\n# verander [kleur] effect met (25)\n# teken een figuur met de pen\n# herhaal (10): draai (36) graden"
+        "code": "# Stap 5: Experimenteer met kleuren\nwanneer op groene vlag wordt geklikt\nzeg [Project: Turtle-schilderij] 2 sec\nzeg [Laat een schildpad een kleurrijk kunstwerk tekenen.] 2 sec\nmaak variabele [stap] en zet op 0\nwis alles\nzet pen neer\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -3977,27 +3977,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Teken een driehoek",
         "text": "Een lus met een groeiend aantal sterren maakt een driehoek.",
-        "code": "# Teken een driehoek\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# kies een willekeurige kleur\n# verander [kleur] effect met (25)\n# teken een figuur met de pen\n# herhaal (10): draai (36) graden"
+        "code": "# Stap 1: Teken een driehoek\nwanneer op groene vlag wordt geklikt\nzeg [Project: ASCII-kunst] 2 sec\nzeg [Maak letters en patronen met alleen teksttekens.] 2 sec"
       },
       {
         "title": "Maak een tekstbanner",
         "text": "Herhaal elk teken en voeg een rand toe.",
-        "code": "# Maak een tekstbanner\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# kies een willekeurige kleur\n# verander [kleur] effect met (25)\n# teken een figuur met de pen\n# herhaal (10): draai (36) graden"
+        "code": "# Stap 2: Maak een tekstbanner\nwanneer op groene vlag wordt geklikt\nzeg [Project: ASCII-kunst] 2 sec\nzeg [Maak letters en patronen met alleen teksttekens.] 2 sec\nmaak variabele [stap] en zet op 0"
       },
       {
         "title": "Lees tekst van de gebruiker",
         "text": "Gebruik een korte vraag en val terug op een standaardtekst.",
-        "code": "# Lees tekst van de gebruiker\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# kies een willekeurige kleur\n# verander [kleur] effect met (25)\n# teken een figuur met de pen\n# herhaal (10): draai (36) graden"
+        "code": "# Stap 3: Lees tekst van de gebruiker\nwanneer op groene vlag wordt geklikt\nzeg [Project: ASCII-kunst] 2 sec\nzeg [Maak letters en patronen met alleen teksttekens.] 2 sec\nmaak variabele [stap] en zet op 0\nwis alles\nzet pen neer"
       },
       {
         "title": "Maak een patroon",
         "text": "Combineer meerdere tekens tot een herhaalbaar motief.",
-        "code": "# Maak een patroon\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# kies een willekeurige kleur\n# verander [kleur] effect met (25)\n# teken een figuur met de pen\n# herhaal (10): draai (36) graden"
+        "code": "# Stap 4: Maak een patroon\nwanneer op groene vlag wordt geklikt\nzeg [Project: ASCII-kunst] 2 sec\nzeg [Maak letters en patronen met alleen teksttekens.] 2 sec\nmaak variabele [stap] en zet op 0\nwis alles\nzet pen neer\nverander [stap] met 1\nzeg [Project draait!] 2 sec"
       },
       {
         "title": "Bewaar je kunst",
         "text": "Schrijf de uitvoer naar een tekstbestand.",
-        "code": "# Bewaar je kunst\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# kies een willekeurige kleur\n# verander [kleur] effect met (25)\n# teken een figuur met de pen\n# herhaal (10): draai (36) graden"
+        "code": "# Stap 5: Bewaar je kunst\nwanneer op groene vlag wordt geklikt\nzeg [Project: ASCII-kunst] 2 sec\nzeg [Maak letters en patronen met alleen teksttekens.] 2 sec\nmaak variabele [stap] en zet op 0\nwis alles\nzet pen neer\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -4029,27 +4029,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak een hexkleur",
         "text": "Een hexcode bestaat uit drie paren: rood, groen en blauw.",
-        "code": "# Maak een hexkleur\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# kies een willekeurige kleur\n# verander [kleur] effect met (25)\n# teken een figuur met de pen\n# herhaal (10): draai (36) graden"
+        "code": "# Stap 1: Maak een hexkleur\nwanneer op groene vlag wordt geklikt\nzeg [Project: Kleurenpalet-generator] 2 sec\nzeg [Genereer mooie kleurenpaletten met hexcodes.] 2 sec"
       },
       {
         "title": "Genereer een basiskleur",
         "text": "Kies willekeurige waarden tussen 0 en 255.",
-        "code": "# Genereer een basiskleur\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# kies een willekeurige kleur\n# verander [kleur] effect met (25)\n# teken een figuur met de pen\n# herhaal (10): draai (36) graden"
+        "code": "# Stap 2: Genereer een basiskleur\nwanneer op groene vlag wordt geklikt\nzeg [Project: Kleurenpalet-generator] 2 sec\nzeg [Genereer mooie kleurenpaletten met hexcodes.] 2 sec\nmaak variabele [stap] en zet op 0"
       },
       {
         "title": "Maak een palet",
         "text": "Verschuif de basiskleur per stap en houd de waarden binnen bereik.",
-        "code": "# Maak een palet\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# kies een willekeurige kleur\n# verander [kleur] effect met (25)\n# teken een figuur met de pen\n# herhaal (10): draai (36) graden"
+        "code": "# Stap 3: Maak een palet\nwanneer op groene vlag wordt geklikt\nzeg [Project: Kleurenpalet-generator] 2 sec\nzeg [Genereer mooie kleurenpaletten met hexcodes.] 2 sec\nmaak variabele [stap] en zet op 0\nwis alles\nzet pen neer"
       },
       {
         "title": "Toon het palet",
         "text": "Een blok met blokjes maakt het resultaat zichtbaar in de terminal.",
-        "code": "# Toon het palet\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# kies een willekeurige kleur\n# verander [kleur] effect met (25)\n# teken een figuur met de pen\n# herhaal (10): draai (36) graden"
+        "code": "# Stap 4: Toon het palet\nwanneer op groene vlag wordt geklikt\nzeg [Project: Kleurenpalet-generator] 2 sec\nzeg [Genereer mooie kleurenpaletten met hexcodes.] 2 sec\nmaak variabele [stap] en zet op 0\nwis alles\nzet pen neer\nverander [stap] met 1\nzeg [Project draait!] 2 sec"
       },
       {
         "title": "Sla het palet op",
         "text": "Bewaar de hexcodes in een tekstbestand.",
-        "code": "# Sla het palet op\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# kies een willekeurige kleur\n# verander [kleur] effect met (25)\n# teken een figuur met de pen\n# herhaal (10): draai (36) graden"
+        "code": "# Stap 5: Sla het palet op\nwanneer op groene vlag wordt geklikt\nzeg [Project: Kleurenpalet-generator] 2 sec\nzeg [Genereer mooie kleurenpaletten met hexcodes.] 2 sec\nmaak variabele [stap] en zet op 0\nwis alles\nzet pen neer\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -4081,27 +4081,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Kies een patroon",
         "text": "Een eenvoudige functie bepaalt de kleur per vakje.",
-        "code": "# Kies een patroon\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# kies een willekeurige kleur\n# verander [kleur] effect met (25)\n# teken een figuur met de pen\n# herhaal (10): draai (36) graden"
+        "code": "# Stap 1: Kies een patroon\nwanneer op groene vlag wordt geklikt\nzeg [Project: Mozaïek-maker] 2 sec\nzeg [Maak een mozaïek van gekleurde vierkantjes.] 2 sec"
       },
       {
         "title": "Bouw de SVG",
         "text": "SVG is tekst en werkt in elke browser.",
-        "code": "# Bouw de SVG\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# kies een willekeurige kleur\n# verander [kleur] effect met (25)\n# teken een figuur met de pen\n# herhaal (10): draai (36) graden"
+        "code": "# Stap 2: Bouw de SVG\nwanneer op groene vlag wordt geklikt\nzeg [Project: Mozaïek-maker] 2 sec\nzeg [Maak een mozaïek van gekleurde vierkantjes.] 2 sec\nmaak variabele [stap] en zet op 0"
       },
       {
         "title": "Schrijf het bestand",
         "text": "Open het resultaat daarna in je browser.",
-        "code": "# Schrijf het bestand\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# kies een willekeurige kleur\n# verander [kleur] effect met (25)\n# teken een figuur met de pen\n# herhaal (10): draai (36) graden"
+        "code": "# Stap 3: Schrijf het bestand\nwanneer op groene vlag wordt geklikt\nzeg [Project: Mozaïek-maker] 2 sec\nzeg [Maak een mozaïek van gekleurde vierkantjes.] 2 sec\nmaak variabele [stap] en zet op 0\nwis alles\nzet pen neer"
       },
       {
         "title": "Maak het interessanter",
         "text": "Gebruik diagonalen en afstand tot het midden.",
-        "code": "# Maak het interessanter\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# kies een willekeurige kleur\n# verander [kleur] effect met (25)\n# teken een figuur met de pen\n# herhaal (10): draai (36) graden"
+        "code": "# Stap 4: Maak het interessanter\nwanneer op groene vlag wordt geklikt\nzeg [Project: Mozaïek-maker] 2 sec\nzeg [Maak een mozaïek van gekleurde vierkantjes.] 2 sec\nmaak variabele [stap] en zet op 0\nwis alles\nzet pen neer\nverander [stap] met 1\nzeg [Project draait!] 2 sec"
       },
       {
         "title": "Voeg een titel toe",
         "text": "Met tekst in de SVG maak je er een poster van.",
-        "code": "# Voeg een titel toe\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# kies een willekeurige kleur\n# verander [kleur] effect met (25)\n# teken een figuur met de pen\n# herhaal (10): draai (36) graden"
+        "code": "# Stap 5: Voeg een titel toe\nwanneer op groene vlag wordt geklikt\nzeg [Project: Mozaïek-maker] 2 sec\nzeg [Maak een mozaïek van gekleurde vierkantjes.] 2 sec\nmaak variabele [stap] en zet op 0\nwis alles\nzet pen neer\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -4133,27 +4133,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Test één punt",
         "text": "De Mandelbrot-set herhaalt z = z² + c en kijkt of z ontsnapt.",
-        "code": "# Test één punt\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# kies een willekeurige kleur\n# verander [kleur] effect met (25)\n# teken een figuur met de pen\n# herhaal (10): draai (36) graden"
+        "code": "# Stap 1: Test één punt\nwanneer op groene vlag wordt geklikt\nzeg [Project: Fractal-kunst] 2 sec\nzeg [Teken de Mandelbrot-set als kleurrijke afbeelding.] 2 sec"
       },
       {
         "title": "Maak een kleur",
         "text": "Koppel het aantal iteraties aan een kleur.",
-        "code": "# Maak een kleur\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# kies een willekeurige kleur\n# verander [kleur] effect met (25)\n# teken een figuur met de pen\n# herhaal (10): draai (36) graden"
+        "code": "# Stap 2: Maak een kleur\nwanneer op groene vlag wordt geklikt\nzeg [Project: Fractal-kunst] 2 sec\nzeg [Teken de Mandelbrot-set als kleurrijke afbeelding.] 2 sec\nmaak variabele [stap] en zet op 0"
       },
       {
         "title": "Bereken een klein beeld",
         "text": "Een lus over pixels is genoeg voor een eerste versie.",
-        "code": "# Bereken een klein beeld\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# kies een willekeurige kleur\n# verander [kleur] effect met (25)\n# teken een figuur met de pen\n# herhaal (10): draai (36) graden"
+        "code": "# Stap 3: Bereken een klein beeld\nwanneer op groene vlag wordt geklikt\nzeg [Project: Fractal-kunst] 2 sec\nzeg [Teken de Mandelbrot-set als kleurrijke afbeelding.] 2 sec\nmaak variabele [stap] en zet op 0\nwis alles\nzet pen neer"
       },
       {
         "title": "Schrijf een PPM-bestand",
         "text": "PPM is een simpel tekstformaat dat veel viewers openen.",
-        "code": "# Schrijf een PPM-bestand\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# kies een willekeurige kleur\n# verander [kleur] effect met (25)\n# teken een figuur met de pen\n# herhaal (10): draai (36) graden"
+        "code": "# Stap 4: Schrijf een PPM-bestand\nwanneer op groene vlag wordt geklikt\nzeg [Project: Fractal-kunst] 2 sec\nzeg [Teken de Mandelbrot-set als kleurrijke afbeelding.] 2 sec\nmaak variabele [stap] en zet op 0\nwis alles\nzet pen neer\nverander [stap] met 1\nzeg [Project draait!] 2 sec"
       },
       {
         "title": "Zoom in",
         "text": "Verklein het bereik rond een interessant punt.",
-        "code": "# Zoom in\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# kies een willekeurige kleur\n# verander [kleur] effect met (25)\n# teken een figuur met de pen\n# herhaal (10): draai (36) graden"
+        "code": "# Stap 5: Zoom in\nwanneer op groene vlag wordt geklikt\nzeg [Project: Fractal-kunst] 2 sec\nzeg [Teken de Mandelbrot-set als kleurrijke afbeelding.] 2 sec\nmaak variabele [stap] en zet op 0\nwis alles\nzet pen neer\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -4185,27 +4185,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Open de foto",
         "text": "het uiterlijk leest bijna elk beeldformaat.",
-        "code": "# Open de foto\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# kies een willekeurige kleur\n# verander [kleur] effect met (25)\n# teken een figuur met de pen\n# herhaal (10): draai (36) graden"
+        "code": "# Stap 1: Open de foto\nwanneer op groene vlag wordt geklikt\nzeg [Project: Pixel-art converter] 2 sec\nzeg [Zet een foto om naar pixel-art.] 2 sec"
       },
       {
         "title": "Verklein en vergroot",
         "text": "Eerst verkleinen en daarna met nearest-neighbor vergroten geeft harde pixels.",
-        "code": "# Verklein en vergroot\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# kies een willekeurige kleur\n# verander [kleur] effect met (25)\n# teken een figuur met de pen\n# herhaal (10): draai (36) graden"
+        "code": "# Stap 2: Verklein en vergroot\nwanneer op groene vlag wordt geklikt\nzeg [Project: Pixel-art converter] 2 sec\nzeg [Zet een foto om naar pixel-art.] 2 sec\nmaak variabele [stap] en zet op 0"
       },
       {
         "title": "Beperk het aantal kleuren",
         "text": "Minder kleuren maken het resultaat grafischer.",
-        "code": "# Beperk het aantal kleuren\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# kies een willekeurige kleur\n# verander [kleur] effect met (25)\n# teken een figuur met de pen\n# herhaal (10): draai (36) graden"
+        "code": "# Stap 3: Beperk het aantal kleuren\nwanneer op groene vlag wordt geklikt\nzeg [Project: Pixel-art converter] 2 sec\nzeg [Zet een foto om naar pixel-art.] 2 sec\nmaak variabele [stap] en zet op 0\nwis alles\nzet pen neer"
       },
       {
         "title": "Maak een poster",
         "text": "Voeg een achtergrond en rand toe met ImageOps.",
-        "code": "# Maak een poster\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# kies een willekeurige kleur\n# verander [kleur] effect met (25)\n# teken een figuur met de pen\n# herhaal (10): draai (36) graden"
+        "code": "# Stap 4: Maak een poster\nwanneer op groene vlag wordt geklikt\nzeg [Project: Pixel-art converter] 2 sec\nzeg [Zet een foto om naar pixel-art.] 2 sec\nmaak variabele [stap] en zet op 0\nwis alles\nzet pen neer\nverander [stap] met 1\nzeg [Project draait!] 2 sec"
       },
       {
         "title": "Test verschillende groottes",
         "text": "Kleinere tussenstappen geven grovere pixels.",
-        "code": "# Test verschillende groottes\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# kies een willekeurige kleur\n# verander [kleur] effect met (25)\n# teken een figuur met de pen\n# herhaal (10): draai (36) graden"
+        "code": "# Stap 5: Test verschillende groottes\nwanneer op groene vlag wordt geklikt\nzeg [Project: Pixel-art converter] 2 sec\nzeg [Zet een foto om naar pixel-art.] 2 sec\nmaak variabele [stap] en zet op 0\nwis alles\nzet pen neer\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -4237,27 +4237,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Verzamel woorden",
         "text": "Gebruik drie lijsten met zelfstandige naamwoorden, werkwoorden en bijvoeglijke naamwoorden.",
-        "code": "# Verzamel woorden\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# kies een willekeurige kleur\n# verander [kleur] effect met (25)\n# teken een figuur met de pen\n# herhaal (10): draai (36) graden"
+        "code": "# Stap 1: Verzamel woorden\nwanneer op groene vlag wordt geklikt\nzeg [Project: Gedichtengenerator] 2 sec\nzeg [Laat Scratch grappige of mooie gedichten maken.] 2 sec"
       },
       {
         "title": "Maak een regel",
         "text": "Kies één woord uit elke lijst.",
-        "code": "# Maak een regel\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# kies een willekeurige kleur\n# verander [kleur] effect met (25)\n# teken een figuur met de pen\n# herhaal (10): draai (36) graden"
+        "code": "# Stap 2: Maak een regel\nwanneer op groene vlag wordt geklikt\nzeg [Project: Gedichtengenerator] 2 sec\nzeg [Laat Scratch grappige of mooie gedichten maken.] 2 sec\nmaak variabele [stap] en zet op 0"
       },
       {
         "title": "Maak een gedicht",
         "text": "Combineer vier regels en houd ruimte voor een titel.",
-        "code": "# Maak een gedicht\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# kies een willekeurige kleur\n# verander [kleur] effect met (25)\n# teken een figuur met de pen\n# herhaal (10): draai (36) graden"
+        "code": "# Stap 3: Maak een gedicht\nwanneer op groene vlag wordt geklikt\nzeg [Project: Gedichtengenerator] 2 sec\nzeg [Laat Scratch grappige of mooie gedichten maken.] 2 sec\nmaak variabele [stap] en zet op 0\nwis alles\nzet pen neer"
       },
       {
         "title": "Bewaar je gedicht",
         "text": "Schrijf het resultaat naar een bestand.",
-        "code": "# Bewaar je gedicht\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# kies een willekeurige kleur\n# verander [kleur] effect met (25)\n# teken een figuur met de pen\n# herhaal (10): draai (36) graden"
+        "code": "# Stap 4: Bewaar je gedicht\nwanneer op groene vlag wordt geklikt\nzeg [Project: Gedichtengenerator] 2 sec\nzeg [Laat Scratch grappige of mooie gedichten maken.] 2 sec\nmaak variabele [stap] en zet op 0\nwis alles\nzet pen neer\nverander [stap] met 1\nzeg [Project draait!] 2 sec"
       },
       {
         "title": "Maak het persoonlijk",
         "text": "Vraag de gebruiker om een thema en filter de woorden.",
-        "code": "# Maak het persoonlijk\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# kies een willekeurige kleur\n# verander [kleur] effect met (25)\n# teken een figuur met de pen\n# herhaal (10): draai (36) graden"
+        "code": "# Stap 5: Maak het persoonlijk\nwanneer op groene vlag wordt geklikt\nzeg [Project: Gedichtengenerator] 2 sec\nzeg [Laat Scratch grappige of mooie gedichten maken.] 2 sec\nmaak variabele [stap] en zet op 0\nwis alles\nzet pen neer\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -4289,27 +4289,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak een canvas",
         "text": "Een leeg beeld met een achtergrondkleur is je poster.",
-        "code": "# Maak een canvas\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# kies een willekeurige kleur\n# verander [kleur] effect met (25)\n# teken een figuur met de pen\n# herhaal (10): draai (36) graden"
+        "code": "# Stap 1: Maak een canvas\nwanneer op groene vlag wordt geklikt\nzeg [Project: Poster-generator] 2 sec\nzeg [Maak een poster met tekst en vormen als PNG.] 2 sec"
       },
       {
         "title": "Teken vormen",
         "text": "Rechthoeken en cirkels geven de poster ritme.",
-        "code": "# Teken vormen\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# kies een willekeurige kleur\n# verander [kleur] effect met (25)\n# teken een figuur met de pen\n# herhaal (10): draai (36) graden"
+        "code": "# Stap 2: Teken vormen\nwanneer op groene vlag wordt geklikt\nzeg [Project: Poster-generator] 2 sec\nzeg [Maak een poster met tekst en vormen als PNG.] 2 sec\nmaak variabele [stap] en zet op 0"
       },
       {
         "title": "Voeg tekst toe",
         "text": "Gebruik een systeemfont of een eigen TTF-bestand.",
-        "code": "# Voeg tekst toe\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# kies een willekeurige kleur\n# verander [kleur] effect met (25)\n# teken een figuur met de pen\n# herhaal (10): draai (36) graden"
+        "code": "# Stap 3: Voeg tekst toe\nwanneer op groene vlag wordt geklikt\nzeg [Project: Poster-generator] 2 sec\nzeg [Maak een poster met tekst en vormen als PNG.] 2 sec\nmaak variabele [stap] en zet op 0\nwis alles\nzet pen neer"
       },
       {
         "title": "Sla de poster op",
         "text": "PNG is scherp en ondersteunt veel kleuren.",
-        "code": "# Sla de poster op\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# kies een willekeurige kleur\n# verander [kleur] effect met (25)\n# teken een figuur met de pen\n# herhaal (10): draai (36) graden"
+        "code": "# Stap 4: Sla de poster op\nwanneer op groene vlag wordt geklikt\nzeg [Project: Poster-generator] 2 sec\nzeg [Maak een poster met tekst en vormen als PNG.] 2 sec\nmaak variabele [stap] en zet op 0\nwis alles\nzet pen neer\nverander [stap] met 1\nzeg [Project draait!] 2 sec"
       },
       {
         "title": "Maak varianten",
         "text": "Verander de kleuren en tekst per run.",
-        "code": "# Maak varianten\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# kies een willekeurige kleur\n# verander [kleur] effect met (25)\n# teken een figuur met de pen\n# herhaal (10): draai (36) graden"
+        "code": "# Stap 5: Maak varianten\nwanneer op groene vlag wordt geklikt\nzeg [Project: Poster-generator] 2 sec\nzeg [Maak een poster met tekst en vormen als PNG.] 2 sec\nmaak variabele [stap] en zet op 0\nwis alles\nzet pen neer\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -4341,27 +4341,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak één toon",
         "text": "Een sinusgolf met een vaste frequentie klinkt als een toon.",
-        "code": "# Maak één toon\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# kies een willekeurige kleur\n# verander [kleur] effect met (25)\n# teken een figuur met de pen\n# herhaal (10): draai (36) graden"
+        "code": "# Stap 1: Maak één toon\nwanneer op groene vlag wordt geklikt\nzeg [Project: Muziek-generator] 2 sec\nzeg [Schrijf een kort muziekstuk als WAV-bestand.] 2 sec"
       },
       {
         "title": "Schrijf een WAV-bestand",
         "text": "De wave-module schrijft de header en de samples.",
-        "code": "# Schrijf een WAV-bestand\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# kies een willekeurige kleur\n# verander [kleur] effect met (25)\n# teken een figuur met de pen\n# herhaal (10): draai (36) graden"
+        "code": "# Stap 2: Schrijf een WAV-bestand\nwanneer op groene vlag wordt geklikt\nzeg [Project: Muziek-generator] 2 sec\nzeg [Schrijf een kort muziekstuk als WAV-bestand.] 2 sec\nmaak variabele [stap] en zet op 0"
       },
       {
         "title": "Maak een melodie",
         "text": "Zet meerdere noten achter elkaar.",
-        "code": "# Maak een melodie\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# kies een willekeurige kleur\n# verander [kleur] effect met (25)\n# teken een figuur met de pen\n# herhaal (10): draai (36) graden"
+        "code": "# Stap 3: Maak een melodie\nwanneer op groene vlag wordt geklikt\nzeg [Project: Muziek-generator] 2 sec\nzeg [Schrijf een kort muziekstuk als WAV-bestand.] 2 sec\nmaak variabele [stap] en zet op 0\nwis alles\nzet pen neer"
       },
       {
         "title": "Voeg een fade toe",
         "text": "Een fade voorkomt klikken aan het begin en einde.",
-        "code": "# Voeg een fade toe\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# kies een willekeurige kleur\n# verander [kleur] effect met (25)\n# teken een figuur met de pen\n# herhaal (10): draai (36) graden"
+        "code": "# Stap 4: Voeg een fade toe\nwanneer op groene vlag wordt geklikt\nzeg [Project: Muziek-generator] 2 sec\nzeg [Schrijf een kort muziekstuk als WAV-bestand.] 2 sec\nmaak variabele [stap] en zet op 0\nwis alles\nzet pen neer\nverander [stap] met 1\nzeg [Project draait!] 2 sec"
       },
       {
         "title": "Experimenteer met akkoorden",
         "text": "Tel twee frequenties op voor een rijkere klank.",
-        "code": "# Experimenteer met akkoorden\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# kies een willekeurige kleur\n# verander [kleur] effect met (25)\n# teken een figuur met de pen\n# herhaal (10): draai (36) graden"
+        "code": "# Stap 5: Experimenteer met akkoorden\nwanneer op groene vlag wordt geklikt\nzeg [Project: Muziek-generator] 2 sec\nzeg [Schrijf een kort muziekstuk als WAV-bestand.] 2 sec\nmaak variabele [stap] en zet op 0\nwis alles\nzet pen neer\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -4393,27 +4393,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak één frame",
         "text": "Teken een cirkel op een canvas.",
-        "code": "# Maak één frame\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# kies een willekeurige kleur\n# verander [kleur] effect met (25)\n# teken een figuur met de pen\n# herhaal (10): draai (36) graden"
+        "code": "# Stap 1: Maak één frame\nwanneer op groene vlag wordt geklikt\nzeg [Project: Frame-animatie] 2 sec\nzeg [Maak een bewegende animatie uit losse frames.] 2 sec"
       },
       {
         "title": "Genereer een reeks",
         "text": "Verschuif de cirkel met een sinus voor een vloeiende beweging.",
-        "code": "# Genereer een reeks\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# kies een willekeurige kleur\n# verander [kleur] effect met (25)\n# teken een figuur met de pen\n# herhaal (10): draai (36) graden"
+        "code": "# Stap 2: Genereer een reeks\nwanneer op groene vlag wordt geklikt\nzeg [Project: Frame-animatie] 2 sec\nzeg [Maak een bewegende animatie uit losse frames.] 2 sec\nmaak variabele [stap] en zet op 0"
       },
       {
         "title": "Maak een GIF",
         "text": "het uiterlijk kan frames samenvoegen tot een animatie.",
-        "code": "# Maak een GIF\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# kies een willekeurige kleur\n# verander [kleur] effect met (25)\n# teken een figuur met de pen\n# herhaal (10): draai (36) graden"
+        "code": "# Stap 3: Maak een GIF\nwanneer op groene vlag wordt geklikt\nzeg [Project: Frame-animatie] 2 sec\nzeg [Maak een bewegende animatie uit losse frames.] 2 sec\nmaak variabele [stap] en zet op 0\nwis alles\nzet pen neer"
       },
       {
         "title": "Voeg kleur toe",
         "text": "Laat de kleur meebewegen met de positie.",
-        "code": "# Voeg kleur toe\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# kies een willekeurige kleur\n# verander [kleur] effect met (25)\n# teken een figuur met de pen\n# herhaal (10): draai (36) graden"
+        "code": "# Stap 4: Voeg kleur toe\nwanneer op groene vlag wordt geklikt\nzeg [Project: Frame-animatie] 2 sec\nzeg [Maak een bewegende animatie uit losse frames.] 2 sec\nmaak variabele [stap] en zet op 0\nwis alles\nzet pen neer\nverander [stap] met 1\nzeg [Project draait!] 2 sec"
       },
       {
         "title": "Test de animatie",
         "text": "Open de GIF in je browser of in een image viewer.",
-        "code": "# Test de animatie\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# kies een willekeurige kleur\n# verander [kleur] effect met (25)\n# teken een figuur met de pen\n# herhaal (10): draai (36) graden"
+        "code": "# Stap 5: Test de animatie\nwanneer op groene vlag wordt geklikt\nzeg [Project: Frame-animatie] 2 sec\nzeg [Maak een bewegende animatie uit losse frames.] 2 sec\nmaak variabele [stap] en zet op 0\nwis alles\nzet pen neer\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -4445,27 +4445,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Stel een vraag",
         "text": "Kies twee getallen en bereken het juiste antwoord.",
-        "code": "# Stel een vraag\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [vragen]\n# herhaal (aantal vragen)\n#   vraag [Wat is het antwoord?] en wacht\n#   als <antwoord juist> dan: verander [score] met 1\n# zeg [Score: ...]"
+        "code": "# Stap 1: Stel een vraag\nwanneer op groene vlag wordt geklikt\nzeg [Project: Tafels oefenen] 2 sec\nzeg [Oefen de tafels met willekeurige vragen en feedback.] 2 sec"
       },
       {
         "title": "Controleer het antwoord",
         "text": "Geef uitleg bij een fout antwoord.",
-        "code": "# Controleer het antwoord\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [vragen]\n# herhaal (aantal vragen)\n#   vraag [Wat is het antwoord?] en wacht\n#   als <antwoord juist> dan: verander [score] met 1\n# zeg [Score: ...]"
+        "code": "# Stap 2: Controleer het antwoord\nwanneer op groene vlag wordt geklikt\nzeg [Project: Tafels oefenen] 2 sec\nzeg [Oefen de tafels met willekeurige vragen en feedback.] 2 sec"
       },
       {
         "title": "Maak een oefenreeks",
         "text": "Herhaal tien vragen en houd de score bij.",
-        "code": "# Maak een oefenreeks\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [vragen]\n# herhaal (aantal vragen)\n#   vraag [Wat is het antwoord?] en wacht\n#   als <antwoord juist> dan: verander [score] met 1\n# zeg [Score: ...]"
+        "code": "# Stap 3: Maak een oefenreeks\nwanneer op groene vlag wordt geklikt\nzeg [Project: Tafels oefenen] 2 sec\nzeg [Oefen de tafels met willekeurige vragen en feedback.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1"
       },
       {
         "title": "Valideer de invoer",
         "text": "Vang fouten op als iemand letters typt.",
-        "code": "# Valideer de invoer\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [vragen]\n# herhaal (aantal vragen)\n#   vraag [Wat is het antwoord?] en wacht\n#   als <antwoord juist> dan: verander [score] met 1\n# zeg [Score: ...]"
+        "code": "# Stap 4: Valideer de invoer\nwanneer op groene vlag wordt geklikt\nzeg [Project: Tafels oefenen] 2 sec\nzeg [Oefen de tafels met willekeurige vragen en feedback.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec"
       },
       {
         "title": "Kies een moeilijkheidsgraad",
         "text": "Beperk de getallen voor beginners.",
-        "code": "# Kies een moeilijkheidsgraad\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [vragen]\n# herhaal (aantal vragen)\n#   vraag [Wat is het antwoord?] en wacht\n#   als <antwoord juist> dan: verander [score] met 1\n# zeg [Score: ...]"
+        "code": "# Stap 5: Kies een moeilijkheidsgraad\nwanneer op groene vlag wordt geklikt\nzeg [Project: Tafels oefenen] 2 sec\nzeg [Oefen de tafels met willekeurige vragen en feedback.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -4497,27 +4497,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak de vragen",
         "text": "Bewaar het juiste woord en twee afleiders.",
-        "code": "# Maak de vragen\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [vragen]\n# herhaal (aantal vragen)\n#   vraag [Wat is het antwoord?] en wacht\n#   als <antwoord juist> dan: verander [score] met 1\n# zeg [Score: ...]"
+        "code": "# Stap 1: Maak de vragen\nwanneer op groene vlag wordt geklikt\nzeg [Project: Spellingquiz] 2 sec\nzeg [Oefen spelling met meerkeuzevragen.] 2 sec"
       },
       {
         "title": "Stel de vraag",
         "text": "Schud de opties en toon ze met letters.",
-        "code": "# Stel de vraag\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [vragen]\n# herhaal (aantal vragen)\n#   vraag [Wat is het antwoord?] en wacht\n#   als <antwoord juist> dan: verander [score] met 1\n# zeg [Score: ...]"
+        "code": "# Stap 2: Stel de vraag\nwanneer op groene vlag wordt geklikt\nzeg [Project: Spellingquiz] 2 sec\nzeg [Oefen spelling met meerkeuzevragen.] 2 sec"
       },
       {
         "title": "Controleer het antwoord",
         "text": "Vergelijk de gekozen letter met het juiste woord.",
-        "code": "# Controleer het antwoord\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [vragen]\n# herhaal (aantal vragen)\n#   vraag [Wat is het antwoord?] en wacht\n#   als <antwoord juist> dan: verander [score] met 1\n# zeg [Score: ...]"
+        "code": "# Stap 3: Controleer het antwoord\nwanneer op groene vlag wordt geklikt\nzeg [Project: Spellingquiz] 2 sec\nzeg [Oefen spelling met meerkeuzevragen.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1"
       },
       {
         "title": "Houd de score bij",
         "text": "Tel de juiste antwoorden en toon een eindscore.",
-        "code": "# Houd de score bij\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [vragen]\n# herhaal (aantal vragen)\n#   vraag [Wat is het antwoord?] en wacht\n#   als <antwoord juist> dan: verander [score] met 1\n# zeg [Score: ...]"
+        "code": "# Stap 4: Houd de score bij\nwanneer op groene vlag wordt geklikt\nzeg [Project: Spellingquiz] 2 sec\nzeg [Oefen spelling met meerkeuzevragen.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec"
       },
       {
         "title": "Lees vragen uit een bestand",
         "text": "Zo kun je de quiz uitbreiden zonder code te wijzigen.",
-        "code": "# Lees vragen uit een bestand\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [vragen]\n# herhaal (aantal vragen)\n#   vraag [Wat is het antwoord?] en wacht\n#   als <antwoord juist> dan: verander [score] met 1\n# zeg [Score: ...]"
+        "code": "# Stap 5: Lees vragen uit een bestand\nwanneer op groene vlag wordt geklikt\nzeg [Project: Spellingquiz] 2 sec\nzeg [Oefen spelling met meerkeuzevragen.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -4549,27 +4549,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Start de timer",
         "text": "Onthoud de starttijd en bereken de resterende seconden.",
-        "code": "# Start de timer\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [vragen]\n# herhaal (aantal vragen)\n#   vraag [Wat is het antwoord?] en wacht\n#   als <antwoord juist> dan: verander [score] met 1\n# zeg [Score: ...]"
+        "code": "# Stap 1: Start de timer\nwanneer op groene vlag wordt geklikt\nzeg [Project: Rekenracer] 2 sec\nzeg [Los zoveel mogelijk sommen op binnen 60 seconden.] 2 sec"
       },
       {
         "title": "Stel sommen",
         "text": "Kies een bewerking en twee getallen.",
-        "code": "# Stel sommen\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [vragen]\n# herhaal (aantal vragen)\n#   vraag [Wat is het antwoord?] en wacht\n#   als <antwoord juist> dan: verander [score] met 1\n# zeg [Score: ...]"
+        "code": "# Stap 2: Stel sommen\nwanneer op groene vlag wordt geklikt\nzeg [Project: Rekenracer] 2 sec\nzeg [Los zoveel mogelijk sommen op binnen 60 seconden.] 2 sec"
       },
       {
         "title": "Blijf vragen tot de tijd om is",
         "text": "Controleer de tijd aan het begin van elke ronde.",
-        "code": "# Blijf vragen tot de tijd om is\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [vragen]\n# herhaal (aantal vragen)\n#   vraag [Wat is het antwoord?] en wacht\n#   als <antwoord juist> dan: verander [score] met 1\n# zeg [Score: ...]"
+        "code": "# Stap 3: Blijf vragen tot de tijd om is\nwanneer op groene vlag wordt geklikt\nzeg [Project: Rekenracer] 2 sec\nzeg [Los zoveel mogelijk sommen op binnen 60 seconden.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1"
       },
       {
         "title": "Maak het eerlijker",
         "text": "Gebruik een korte time-out per vraag in plaats van een harde stop.",
-        "code": "# Maak het eerlijker\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [vragen]\n# herhaal (aantal vragen)\n#   vraag [Wat is het antwoord?] en wacht\n#   als <antwoord juist> dan: verander [score] met 1\n# zeg [Score: ...]"
+        "code": "# Stap 4: Maak het eerlijker\nwanneer op groene vlag wordt geklikt\nzeg [Project: Rekenracer] 2 sec\nzeg [Los zoveel mogelijk sommen op binnen 60 seconden.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec"
       },
       {
         "title": "Bewaar je highscore",
         "text": "Sla de beste score op in een bestand.",
-        "code": "# Bewaar je highscore\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [vragen]\n# herhaal (aantal vragen)\n#   vraag [Wat is het antwoord?] en wacht\n#   als <antwoord juist> dan: verander [score] met 1\n# zeg [Score: ...]"
+        "code": "# Stap 5: Bewaar je highscore\nwanneer op groene vlag wordt geklikt\nzeg [Project: Rekenracer] 2 sec\nzeg [Los zoveel mogelijk sommen op binnen 60 seconden.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -4601,27 +4601,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak kaarten",
         "text": "Een dictionary koppelt een vraag aan een antwoord.",
-        "code": "# Maak kaarten\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [vragen]\n# herhaal (aantal vragen)\n#   vraag [Wat is het antwoord?] en wacht\n#   als <antwoord juist> dan: verander [score] met 1\n# zeg [Score: ...]"
+        "code": "# Stap 1: Maak kaarten\nwanneer op groene vlag wordt geklikt\nzeg [Project: Flashcards] 2 sec\nzeg [Overhoor jezelf met digitale flashcards.] 2 sec"
       },
       {
         "title": "Overhoor één kaart",
         "text": "Toon de vraag en wacht op de gebruiker.",
-        "code": "# Overhoor één kaart\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [vragen]\n# herhaal (aantal vragen)\n#   vraag [Wat is het antwoord?] en wacht\n#   als <antwoord juist> dan: verander [score] met 1\n# zeg [Score: ...]"
+        "code": "# Stap 2: Overhoor één kaart\nwanneer op groene vlag wordt geklikt\nzeg [Project: Flashcards] 2 sec\nzeg [Overhoor jezelf met digitale flashcards.] 2 sec"
       },
       {
         "title": "Loop door alle kaarten",
         "text": "Gebruik items() om vraag en antwoord samen te nemen.",
-        "code": "# Loop door alle kaarten\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [vragen]\n# herhaal (aantal vragen)\n#   vraag [Wat is het antwoord?] en wacht\n#   als <antwoord juist> dan: verander [score] met 1\n# zeg [Score: ...]"
+        "code": "# Stap 3: Loop door alle kaarten\nwanneer op groene vlag wordt geklikt\nzeg [Project: Flashcards] 2 sec\nzeg [Overhoor jezelf met digitale flashcards.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1"
       },
       {
         "title": "Herhaal moeilijke kaarten",
         "text": "Bewaar lastige kaarten in een nieuwe lijst.",
-        "code": "# Herhaal moeilijke kaarten\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [vragen]\n# herhaal (aantal vragen)\n#   vraag [Wat is het antwoord?] en wacht\n#   als <antwoord juist> dan: verander [score] met 1\n# zeg [Score: ...]"
+        "code": "# Stap 4: Herhaal moeilijke kaarten\nwanneer op groene vlag wordt geklikt\nzeg [Project: Flashcards] 2 sec\nzeg [Overhoor jezelf met digitale flashcards.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec"
       },
       {
         "title": "Laad kaarten uit JSON",
         "text": "Zo kun je je eigen set aanpassen.",
-        "code": "# Laad kaarten uit JSON\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [vragen]\n# herhaal (aantal vragen)\n#   vraag [Wat is het antwoord?] en wacht\n#   als <antwoord juist> dan: verander [score] met 1\n# zeg [Score: ...]"
+        "code": "# Stap 5: Laad kaarten uit JSON\nwanneer op groene vlag wordt geklikt\nzeg [Project: Flashcards] 2 sec\nzeg [Overhoor jezelf met digitale flashcards.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -4653,27 +4653,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak een woordenlijst",
         "text": "Bewaar Nederlandse en Engelse woorden als paren.",
-        "code": "# Maak een woordenlijst\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [vragen]\n# herhaal (aantal vragen)\n#   vraag [Wat is het antwoord?] en wacht\n#   als <antwoord juist> dan: verander [score] met 1\n# zeg [Score: ...]"
+        "code": "# Stap 1: Maak een woordenlijst\nwanneer op groene vlag wordt geklikt\nzeg [Project: Woordjes overhoren] 2 sec\nzeg [Overhoor Nederlandse en Engelse woordjes.] 2 sec"
       },
       {
         "title": "Stel een vraag",
         "text": "Kies een willekeurig woord en vraag de vertaling.",
-        "code": "# Stel een vraag\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [vragen]\n# herhaal (aantal vragen)\n#   vraag [Wat is het antwoord?] en wacht\n#   als <antwoord juist> dan: verander [score] met 1\n# zeg [Score: ...]"
+        "code": "# Stap 2: Stel een vraag\nwanneer op groene vlag wordt geklikt\nzeg [Project: Woordjes overhoren] 2 sec\nzeg [Overhoor Nederlandse en Engelse woordjes.] 2 sec"
       },
       {
         "title": "Vergelijk het antwoord",
         "text": "Negeer hoofdletters en extra spaties.",
-        "code": "# Vergelijk het antwoord\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [vragen]\n# herhaal (aantal vragen)\n#   vraag [Wat is het antwoord?] en wacht\n#   als <antwoord juist> dan: verander [score] met 1\n# zeg [Score: ...]"
+        "code": "# Stap 3: Vergelijk het antwoord\nwanneer op groene vlag wordt geklikt\nzeg [Project: Woordjes overhoren] 2 sec\nzeg [Overhoor Nederlandse en Engelse woordjes.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1"
       },
       {
         "title": "Maak een ronde",
         "text": "Herhaal alle woorden en houd de score bij.",
-        "code": "# Maak een ronde\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [vragen]\n# herhaal (aantal vragen)\n#   vraag [Wat is het antwoord?] en wacht\n#   als <antwoord juist> dan: verander [score] met 1\n# zeg [Score: ...]"
+        "code": "# Stap 4: Maak een ronde\nwanneer op groene vlag wordt geklikt\nzeg [Project: Woordjes overhoren] 2 sec\nzeg [Overhoor Nederlandse en Engelse woordjes.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec"
       },
       {
         "title": "Oefen beide richtingen",
         "text": "Wissel Nederlands en Engels af.",
-        "code": "# Oefen beide richtingen\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [vragen]\n# herhaal (aantal vragen)\n#   vraag [Wat is het antwoord?] en wacht\n#   als <antwoord juist> dan: verander [score] met 1\n# zeg [Score: ...]"
+        "code": "# Stap 5: Oefen beide richtingen\nwanneer op groene vlag wordt geklikt\nzeg [Project: Woordjes overhoren] 2 sec\nzeg [Overhoor Nederlandse en Engelse woordjes.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -4705,27 +4705,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Bewaar cijfers en wegingen",
         "text": "Gebruik een lijst met tuples.",
-        "code": "# Bewaar cijfers en wegingen\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [vragen]\n# herhaal (aantal vragen)\n#   vraag [Wat is het antwoord?] en wacht\n#   als <antwoord juist> dan: verander [score] met 1\n# zeg [Score: ...]"
+        "code": "# Stap 1: Bewaar cijfers en wegingen\nwanneer op groene vlag wordt geklikt\nzeg [Project: Cijfer-checker] 2 sec\nzeg [Bereken je gemiddelde cijfer en wat je nog nodig hebt.] 2 sec"
       },
       {
         "title": "Bereken het gewogen gemiddelde",
         "text": "Deel de som van cijfer maal weging door de totale weging.",
-        "code": "# Bereken het gewogen gemiddelde\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [vragen]\n# herhaal (aantal vragen)\n#   vraag [Wat is het antwoord?] en wacht\n#   als <antwoord juist> dan: verander [score] met 1\n# zeg [Score: ...]"
+        "code": "# Stap 2: Bereken het gewogen gemiddelde\nwanneer op groene vlag wordt geklikt\nzeg [Project: Cijfer-checker] 2 sec\nzeg [Bereken je gemiddelde cijfer en wat je nog nodig hebt.] 2 sec"
       },
       {
         "title": "Bereken wat je nodig hebt",
         "text": "Voor een doelcijfer kun je het benodigde cijfer oplossen.",
-        "code": "# Bereken wat je nodig hebt\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [vragen]\n# herhaal (aantal vragen)\n#   vraag [Wat is het antwoord?] en wacht\n#   als <antwoord juist> dan: verander [score] met 1\n# zeg [Score: ...]"
+        "code": "# Stap 3: Bereken wat je nodig hebt\nwanneer op groene vlag wordt geklikt\nzeg [Project: Cijfer-checker] 2 sec\nzeg [Bereken je gemiddelde cijfer en wat je nog nodig hebt.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1"
       },
       {
         "title": "Valideer invoer",
         "text": "Controleer of cijfers tussen 1 en 10 liggen.",
-        "code": "# Valideer invoer\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [vragen]\n# herhaal (aantal vragen)\n#   vraag [Wat is het antwoord?] en wacht\n#   als <antwoord juist> dan: verander [score] met 1\n# zeg [Score: ...]"
+        "code": "# Stap 4: Valideer invoer\nwanneer op groene vlag wordt geklikt\nzeg [Project: Cijfer-checker] 2 sec\nzeg [Bereken je gemiddelde cijfer en wat je nog nodig hebt.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec"
       },
       {
         "title": "Maak een rapport",
         "text": "Toon per vak en het eindresultaat.",
-        "code": "# Maak een rapport\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [vragen]\n# herhaal (aantal vragen)\n#   vraag [Wat is het antwoord?] en wacht\n#   als <antwoord juist> dan: verander [score] met 1\n# zeg [Score: ...]"
+        "code": "# Stap 5: Maak een rapport\nwanneer op groene vlag wordt geklikt\nzeg [Project: Cijfer-checker] 2 sec\nzeg [Bereken je gemiddelde cijfer en wat je nog nodig hebt.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -4757,27 +4757,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Tel woorden en zinnen",
         "text": "Splits op spaties en op zinseinden.",
-        "code": "# Tel woorden en zinnen\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [vragen]\n# herhaal (aantal vragen)\n#   vraag [Wat is het antwoord?] en wacht\n#   als <antwoord juist> dan: verander [score] met 1\n# zeg [Score: ...]"
+        "code": "# Stap 1: Tel woorden en zinnen\nwanneer op groene vlag wordt geklikt\nzeg [Project: Leesbaarheid checken] 2 sec\nzeg [Meet hoe moeilijk een tekst is om te lezen.] 2 sec"
       },
       {
         "title": "Tel lettergrepen",
         "text": "Een ruwe schatting telt klinkergroepen.",
-        "code": "# Tel lettergrepen\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [vragen]\n# herhaal (aantal vragen)\n#   vraag [Wat is het antwoord?] en wacht\n#   als <antwoord juist> dan: verander [score] met 1\n# zeg [Score: ...]"
+        "code": "# Stap 2: Tel lettergrepen\nwanneer op groene vlag wordt geklikt\nzeg [Project: Leesbaarheid checken] 2 sec\nzeg [Meet hoe moeilijk een tekst is om te lezen.] 2 sec"
       },
       {
         "title": "Bereken een score",
         "text": "De Flesch-Douma-score werkt met gemiddelde woorden en lettergrepen per zin.",
-        "code": "# Bereken een score\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [vragen]\n# herhaal (aantal vragen)\n#   vraag [Wat is het antwoord?] en wacht\n#   als <antwoord juist> dan: verander [score] met 1\n# zeg [Score: ...]"
+        "code": "# Stap 3: Bereken een score\nwanneer op groene vlag wordt geklikt\nzeg [Project: Leesbaarheid checken] 2 sec\nzeg [Meet hoe moeilijk een tekst is om te lezen.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1"
       },
       {
         "title": "Geef een label",
         "text": "Een score alleen zegt niet veel; voeg een interpretatie toe.",
-        "code": "# Geef een label\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [vragen]\n# herhaal (aantal vragen)\n#   vraag [Wat is het antwoord?] en wacht\n#   als <antwoord juist> dan: verander [score] met 1\n# zeg [Score: ...]"
+        "code": "# Stap 4: Geef een label\nwanneer op groene vlag wordt geklikt\nzeg [Project: Leesbaarheid checken] 2 sec\nzeg [Meet hoe moeilijk een tekst is om te lezen.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec"
       },
       {
         "title": "Test met twee teksten",
         "text": "Vergelijk een kinderboek met een krantenartikel.",
-        "code": "# Test met twee teksten\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [vragen]\n# herhaal (aantal vragen)\n#   vraag [Wat is het antwoord?] en wacht\n#   als <antwoord juist> dan: verander [score] met 1\n# zeg [Score: ...]"
+        "code": "# Stap 5: Test met twee teksten\nwanneer op groene vlag wordt geklikt\nzeg [Project: Leesbaarheid checken] 2 sec\nzeg [Meet hoe moeilijk een tekst is om te lezen.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -4809,27 +4809,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Verzamel gebeurtenissen",
         "text": "Elke gebeurtenis heeft een jaar en een beschrijving.",
-        "code": "# Verzamel gebeurtenissen\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [vragen]\n# herhaal (aantal vragen)\n#   vraag [Wat is het antwoord?] en wacht\n#   als <antwoord juist> dan: verander [score] met 1\n# zeg [Score: ...]"
+        "code": "# Stap 1: Verzamel gebeurtenissen\nwanneer op groene vlag wordt geklikt\nzeg [Project: Tijdlijn-quiz] 2 sec\nzeg [Zet historische gebeurtenissen in de juiste volgorde.] 2 sec"
       },
       {
         "title": "Sorteer op jaar",
         "text": "Sorted met een key sorteert tuples op de tweede waarde.",
-        "code": "# Sorteer op jaar\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [vragen]\n# herhaal (aantal vragen)\n#   vraag [Wat is het antwoord?] en wacht\n#   als <antwoord juist> dan: verander [score] met 1\n# zeg [Score: ...]"
+        "code": "# Stap 2: Sorteer op jaar\nwanneer op groene vlag wordt geklikt\nzeg [Project: Tijdlijn-quiz] 2 sec\nzeg [Zet historische gebeurtenissen in de juiste volgorde.] 2 sec"
       },
       {
         "title": "Maak een sleepvraag",
         "text": "Toon de gebeurtenissen in willekeurige volgorde.",
-        "code": "# Maak een sleepvraag\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [vragen]\n# herhaal (aantal vragen)\n#   vraag [Wat is het antwoord?] en wacht\n#   als <antwoord juist> dan: verander [score] met 1\n# zeg [Score: ...]"
+        "code": "# Stap 3: Maak een sleepvraag\nwanneer op groene vlag wordt geklikt\nzeg [Project: Tijdlijn-quiz] 2 sec\nzeg [Zet historische gebeurtenissen in de juiste volgorde.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1"
       },
       {
         "title": "Controleer de volgorde",
         "text": "Vraag de gebruiker om de nummers in de juiste volgorde.",
-        "code": "# Controleer de volgorde\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [vragen]\n# herhaal (aantal vragen)\n#   vraag [Wat is het antwoord?] en wacht\n#   als <antwoord juist> dan: verander [score] met 1\n# zeg [Score: ...]"
+        "code": "# Stap 4: Controleer de volgorde\nwanneer op groene vlag wordt geklikt\nzeg [Project: Tijdlijn-quiz] 2 sec\nzeg [Zet historische gebeurtenissen in de juiste volgorde.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec"
       },
       {
         "title": "Voeg uitleg toe",
         "text": "Bij elke gebeurtenis hoort een korte context.",
-        "code": "# Voeg uitleg toe\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [vragen]\n# herhaal (aantal vragen)\n#   vraag [Wat is het antwoord?] en wacht\n#   als <antwoord juist> dan: verander [score] met 1\n# zeg [Score: ...]"
+        "code": "# Stap 5: Voeg uitleg toe\nwanneer op groene vlag wordt geklikt\nzeg [Project: Tijdlijn-quiz] 2 sec\nzeg [Zet historische gebeurtenissen in de juiste volgorde.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -4861,27 +4861,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Lees een zin voor",
         "text": "Op Windows kan PowerShell een zin uitspreken.",
-        "code": "# Lees een zin voor\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [vragen]\n# herhaal (aantal vragen)\n#   vraag [Wat is het antwoord?] en wacht\n#   als <antwoord juist> dan: verander [score] met 1\n# zeg [Score: ...]"
+        "code": "# Stap 1: Lees een zin voor\nwanneer op groene vlag wordt geklikt\nzeg [Project: Dictee-generator] 2 sec\nzeg [Laat Scratch zinnen voorlezen en controleer de spelling.] 2 sec"
       },
       {
         "title": "Maak een dictee",
         "text": "Gebruik lastige woorden uit je eigen lijst.",
-        "code": "# Maak een dictee\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [vragen]\n# herhaal (aantal vragen)\n#   vraag [Wat is het antwoord?] en wacht\n#   als <antwoord juist> dan: verander [score] met 1\n# zeg [Score: ...]"
+        "code": "# Stap 2: Maak een dictee\nwanneer op groene vlag wordt geklikt\nzeg [Project: Dictee-generator] 2 sec\nzeg [Laat Scratch zinnen voorlezen en controleer de spelling.] 2 sec"
       },
       {
         "title": "Spreek voor en controleer",
         "text": "Vergelijk zonder hoofdletters en leestekens.",
-        "code": "# Spreek voor en controleer\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [vragen]\n# herhaal (aantal vragen)\n#   vraag [Wat is het antwoord?] en wacht\n#   als <antwoord juist> dan: verander [score] met 1\n# zeg [Score: ...]"
+        "code": "# Stap 3: Spreek voor en controleer\nwanneer op groene vlag wordt geklikt\nzeg [Project: Dictee-generator] 2 sec\nzeg [Laat Scratch zinnen voorlezen en controleer de spelling.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1"
       },
       {
         "title": "Werk ook op andere systemen",
         "text": "Op macOS bestaat say; op Linux kun je espeak gebruiken.",
-        "code": "# Werk ook op andere systemen\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [vragen]\n# herhaal (aantal vragen)\n#   vraag [Wat is het antwoord?] en wacht\n#   als <antwoord juist> dan: verander [score] met 1\n# zeg [Score: ...]"
+        "code": "# Stap 4: Werk ook op andere systemen\nwanneer op groene vlag wordt geklikt\nzeg [Project: Dictee-generator] 2 sec\nzeg [Laat Scratch zinnen voorlezen en controleer de spelling.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec"
       },
       {
         "title": "Bewaar de score",
         "text": "Houd bij welke zinnen je nog moet oefenen.",
-        "code": "# Bewaar de score\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [vragen]\n# herhaal (aantal vragen)\n#   vraag [Wat is het antwoord?] en wacht\n#   als <antwoord juist> dan: verander [score] met 1\n# zeg [Score: ...]"
+        "code": "# Stap 5: Bewaar de score\nwanneer op groene vlag wordt geklikt\nzeg [Project: Dictee-generator] 2 sec\nzeg [Laat Scratch zinnen voorlezen en controleer de spelling.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -4913,27 +4913,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak taken",
         "text": "Elke taak heeft een vak, deadline en geschatte duur.",
-        "code": "# Maak taken\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [vragen]\n# herhaal (aantal vragen)\n#   vraag [Wat is het antwoord?] en wacht\n#   als <antwoord juist> dan: verander [score] met 1\n# zeg [Score: ...]"
+        "code": "# Stap 1: Maak taken\nwanneer op groene vlag wordt geklikt\nzeg [Project: Huiswerkplanner] 2 sec\nzeg [Plan je huiswerk op basis van deadline en moeilijkheid.] 2 sec"
       },
       {
         "title": "Sorteer op urgentie",
         "text": "Eerst de dichtstbijzijnde deadline, daarna de moeilijkste taak.",
-        "code": "# Sorteer op urgentie\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [vragen]\n# herhaal (aantal vragen)\n#   vraag [Wat is het antwoord?] en wacht\n#   als <antwoord juist> dan: verander [score] met 1\n# zeg [Score: ...]"
+        "code": "# Stap 2: Sorteer op urgentie\nwanneer op groene vlag wordt geklikt\nzeg [Project: Huiswerkplanner] 2 sec\nzeg [Plan je huiswerk op basis van deadline en moeilijkheid.] 2 sec"
       },
       {
         "title": "Verdeel over dagen",
         "text": "Plan taken tot je dagbudget vol is.",
-        "code": "# Verdeel over dagen\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [vragen]\n# herhaal (aantal vragen)\n#   vraag [Wat is het antwoord?] en wacht\n#   als <antwoord juist> dan: verander [score] met 1\n# zeg [Score: ...]"
+        "code": "# Stap 3: Verdeel over dagen\nwanneer op groene vlag wordt geklikt\nzeg [Project: Huiswerkplanner] 2 sec\nzeg [Plan je huiswerk op basis van deadline en moeilijkheid.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1"
       },
       {
         "title": "Toon de planning",
         "text": "Maak een leesbare lijst per dag.",
-        "code": "# Toon de planning\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [vragen]\n# herhaal (aantal vragen)\n#   vraag [Wat is het antwoord?] en wacht\n#   als <antwoord juist> dan: verander [score] met 1\n# zeg [Score: ...]"
+        "code": "# Stap 4: Toon de planning\nwanneer op groene vlag wordt geklikt\nzeg [Project: Huiswerkplanner] 2 sec\nzeg [Plan je huiswerk op basis van deadline en moeilijkheid.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec"
       },
       {
         "title": "Waarschuw bij te weinig tijd",
         "text": "Tel de benodigde minuten en vergelijk met je budget.",
-        "code": "# Waarschuw bij te weinig tijd\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [vragen]\n# herhaal (aantal vragen)\n#   vraag [Wat is het antwoord?] en wacht\n#   als <antwoord juist> dan: verander [score] met 1\n# zeg [Score: ...]"
+        "code": "# Stap 5: Waarschuw bij te weinig tijd\nwanneer op groene vlag wordt geklikt\nzeg [Project: Huiswerkplanner] 2 sec\nzeg [Plan je huiswerk op basis van deadline en moeilijkheid.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -4965,27 +4965,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Bepaal de doelmap",
         "text": "Een dictionary koppelt extensies aan mapnamen.",
-        "code": "# Bepaal de doelmap\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [taken]\n# herhaal (aantal items van [taken])\n#   zeg [Bezig met: ...]\n# verander [score] met 1"
+        "code": "# Stap 1: Bepaal de doelmap\nwanneer op groene vlag wordt geklikt\nzeg [Project: Downloads automatisch sorteren] 2 sec\nzeg [Sorteer je downloadmap in nette submappen.] 2 sec"
       },
       {
         "title": "Lees de bestanden",
         "text": "Itereer over de map en sla alleen bestanden over.",
-        "code": "# Lees de bestanden\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [taken]\n# herhaal (aantal items van [taken])\n#   zeg [Bezig met: ...]\n# verander [score] met 1"
+        "code": "# Stap 2: Lees de bestanden\nwanneer op groene vlag wordt geklikt\nzeg [Project: Downloads automatisch sorteren] 2 sec\nzeg [Sorteer je downloadmap in nette submappen.] 2 sec"
       },
       {
         "title": "Maak een dry-run",
         "text": "Print wat je zou doen zonder iets te verplaatsen.",
-        "code": "# Maak een dry-run\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [taken]\n# herhaal (aantal items van [taken])\n#   zeg [Bezig met: ...]\n# verander [score] met 1"
+        "code": "# Stap 3: Maak een dry-run\nwanneer op groene vlag wordt geklikt\nzeg [Project: Downloads automatisch sorteren] 2 sec\nzeg [Sorteer je downloadmap in nette submappen.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1"
       },
       {
         "title": "Verplaats echt",
         "text": "Maak de doelmap aan en verplaats het bestand.",
-        "code": "# Verplaats echt\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [taken]\n# herhaal (aantal items van [taken])\n#   zeg [Bezig met: ...]\n# verander [score] met 1"
+        "code": "# Stap 4: Verplaats echt\nwanneer op groene vlag wordt geklikt\nzeg [Project: Downloads automatisch sorteren] 2 sec\nzeg [Sorteer je downloadmap in nette submappen.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec"
       },
       {
         "title": "Beveilig tegen dubbele namen",
         "text": "Voeg een nummer toe als de naam al bestaat.",
-        "code": "# Beveilig tegen dubbele namen\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [taken]\n# herhaal (aantal items van [taken])\n#   zeg [Bezig met: ...]\n# verander [score] met 1"
+        "code": "# Stap 5: Beveilig tegen dubbele namen\nwanneer op groene vlag wordt geklikt\nzeg [Project: Downloads automatisch sorteren] 2 sec\nzeg [Sorteer je downloadmap in nette submappen.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -5017,27 +5017,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Bekijk de bestanden",
         "text": "Sorteer eerst, zodat de volgorde voorspelbaar is.",
-        "code": "# Bekijk de bestanden\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [taken]\n# herhaal (aantal items van [taken])\n#   zeg [Bezig met: ...]\n# verander [score] met 1"
+        "code": "# Stap 1: Bekijk de bestanden\nwanneer op groene vlag wordt geklikt\nzeg [Project: Bestanden in bulk hernoemen] 2 sec\nzeg [Geef een hele map bestanden een nette naam.] 2 sec"
       },
       {
         "title": "Maak een nieuwe naam",
         "text": "Vervang spaties en voeg een volgnummer toe.",
-        "code": "# Maak een nieuwe naam\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [taken]\n# herhaal (aantal items van [taken])\n#   zeg [Bezig met: ...]\n# verander [score] met 1"
+        "code": "# Stap 2: Maak een nieuwe naam\nwanneer op groene vlag wordt geklikt\nzeg [Project: Bestanden in bulk hernoemen] 2 sec\nzeg [Geef een hele map bestanden een nette naam.] 2 sec"
       },
       {
         "title": "Hernoem voorzichtig",
         "text": "Controleer of de nieuwe naam al bestaat.",
-        "code": "# Hernoem voorzichtig\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [taken]\n# herhaal (aantal items van [taken])\n#   zeg [Bezig met: ...]\n# verander [score] met 1"
+        "code": "# Stap 3: Hernoem voorzichtig\nwanneer op groene vlag wordt geklikt\nzeg [Project: Bestanden in bulk hernoemen] 2 sec\nzeg [Geef een hele map bestanden een nette naam.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1"
       },
       {
         "title": "Maak een logbestand",
         "text": "Bewaar wat je hebt gedaan, zodat je terug kunt kijken.",
-        "code": "# Maak een logbestand\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [taken]\n# herhaal (aantal items van [taken])\n#   zeg [Bezig met: ...]\n# verander [score] met 1"
+        "code": "# Stap 4: Maak een logbestand\nwanneer op groene vlag wordt geklikt\nzeg [Project: Bestanden in bulk hernoemen] 2 sec\nzeg [Geef een hele map bestanden een nette naam.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec"
       },
       {
         "title": "Test op een kopie",
         "text": "Maak eerst een kopie van de map.",
-        "code": "# Test op een kopie\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [taken]\n# herhaal (aantal items van [taken])\n#   zeg [Bezig met: ...]\n# verander [score] met 1"
+        "code": "# Stap 5: Test op een kopie\nwanneer op groene vlag wordt geklikt\nzeg [Project: Bestanden in bulk hernoemen] 2 sec\nzeg [Geef een hele map bestanden een nette naam.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -5069,27 +5069,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak een zip",
         "text": "ZipFile schrijft een archief met alle bestanden uit een map.",
-        "code": "# Maak een zip\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [taken]\n# herhaal (aantal items van [taken])\n#   zeg [Bezig met: ...]\n# verander [score] met 1"
+        "code": "# Stap 1: Maak een zip\nwanneer op groene vlag wordt geklikt\nzeg [Project: Back-up-script] 2 sec\nzeg [Maak automatisch een zip-back-up van een map.] 2 sec"
       },
       {
         "title": "Voeg een datum toe",
         "text": "Zo overschrijf je nooit per ongeluk een oude back-up.",
-        "code": "# Voeg een datum toe\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [taken]\n# herhaal (aantal items van [taken])\n#   zeg [Bezig met: ...]\n# verander [score] met 1"
+        "code": "# Stap 2: Voeg een datum toe\nwanneer op groene vlag wordt geklikt\nzeg [Project: Back-up-script] 2 sec\nzeg [Maak automatisch een zip-back-up van een map.] 2 sec"
       },
       {
         "title": "Sla lege mappen over",
         "text": "Een zip bevat alleen bestanden, dus controleer je invoer.",
-        "code": "# Sla lege mappen over\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [taken]\n# herhaal (aantal items van [taken])\n#   zeg [Bezig met: ...]\n# verander [score] met 1"
+        "code": "# Stap 3: Sla lege mappen over\nwanneer op groene vlag wordt geklikt\nzeg [Project: Back-up-script] 2 sec\nzeg [Maak automatisch een zip-back-up van een map.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1"
       },
       {
         "title": "Ruim oude back-ups op",
         "text": "Bewaar bijvoorbeeld de laatste tien archieven.",
-        "code": "# Ruim oude back-ups op\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [taken]\n# herhaal (aantal items van [taken])\n#   zeg [Bezig met: ...]\n# verander [score] met 1"
+        "code": "# Stap 4: Ruim oude back-ups op\nwanneer op groene vlag wordt geklikt\nzeg [Project: Back-up-script] 2 sec\nzeg [Maak automatisch een zip-back-up van een map.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec"
       },
       {
         "title": "Maak een restore-test",
         "text": "Controleer of je een bestand uit de zip kunt lezen.",
-        "code": "# Maak een restore-test\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [taken]\n# herhaal (aantal items van [taken])\n#   zeg [Bezig met: ...]\n# verander [score] met 1"
+        "code": "# Stap 5: Maak een restore-test\nwanneer op groene vlag wordt geklikt\nzeg [Project: Back-up-script] 2 sec\nzeg [Maak automatisch een zip-back-up van een map.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -5121,27 +5121,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Bepaal de datum",
         "text": "Gebruik een ISO-datum in de bestandsnaam.",
-        "code": "# Bepaal de datum\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [taken]\n# herhaal (aantal items van [taken])\n#   zeg [Bezig met: ...]\n# verander [score] met 1"
+        "code": "# Stap 1: Bepaal de datum\nwanneer op groene vlag wordt geklikt\nzeg [Project: Dagelijkse rapportage] 2 sec\nzeg [Maak elke dag automatisch een tekstbestand met je notities.] 2 sec"
       },
       {
         "title": "Maak een sjabloon",
         "text": "Een vaste kop met datum en drie vragen.",
-        "code": "# Maak een sjabloon\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [taken]\n# herhaal (aantal items van [taken])\n#   zeg [Bezig met: ...]\n# verander [score] met 1"
+        "code": "# Stap 2: Maak een sjabloon\nwanneer op groene vlag wordt geklikt\nzeg [Project: Dagelijkse rapportage] 2 sec\nzeg [Maak elke dag automatisch een tekstbestand met je notities.] 2 sec"
       },
       {
         "title": "Maak het bestand alleen als het nog niet bestaat",
         "text": "Zo overschrijf je nooit je eigen notities.",
-        "code": "# Maak het bestand alleen als het nog niet bestaat\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [taken]\n# herhaal (aantal items van [taken])\n#   zeg [Bezig met: ...]\n# verander [score] met 1"
+        "code": "# Stap 3: Maak het bestand alleen als het nog niet bestaat\nwanneer op groene vlag wordt geklikt\nzeg [Project: Dagelijkse rapportage] 2 sec\nzeg [Maak elke dag automatisch een tekstbestand met je notities.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1"
       },
       {
         "title": "Toon een overzicht",
         "text": "Tel hoeveel dagen je al hebt geschreven.",
-        "code": "# Toon een overzicht\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [taken]\n# herhaal (aantal items van [taken])\n#   zeg [Bezig met: ...]\n# verander [score] met 1"
+        "code": "# Stap 4: Toon een overzicht\nwanneer op groene vlag wordt geklikt\nzeg [Project: Dagelijkse rapportage] 2 sec\nzeg [Maak elke dag automatisch een tekstbestand met je notities.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec"
       },
       {
         "title": "Maak een weekoverzicht",
         "text": "Combineer de laatste zeven bestanden.",
-        "code": "# Maak een weekoverzicht\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [taken]\n# herhaal (aantal items van [taken])\n#   zeg [Bezig met: ...]\n# verander [score] met 1"
+        "code": "# Stap 5: Maak een weekoverzicht\nwanneer op groene vlag wordt geklikt\nzeg [Project: Dagelijkse rapportage] 2 sec\nzeg [Maak elke dag automatisch een tekstbestand met je notities.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -5173,27 +5173,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Lees instellingen uit de omgeving",
         "text": "Gebruik os.environ, niet een hardcoded wachtwoord.",
-        "code": "# Lees instellingen uit de omgeving\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [taken]\n# herhaal (aantal items van [taken])\n#   zeg [Bezig met: ...]\n# verander [score] met 1"
+        "code": "# Stap 1: Lees instellingen uit de omgeving\nwanneer op groene vlag wordt geklikt\nzeg [Project: E-mailherinnering] 2 sec\nzeg [Verstuur een herinnering via e-mail zonder sleutels in je code.] 2 sec"
       },
       {
         "title": "Bouw het bericht",
         "text": "EmailMessage maakt een nette e-mail met onderwerp en tekst.",
-        "code": "# Bouw het bericht\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [taken]\n# herhaal (aantal items van [taken])\n#   zeg [Bezig met: ...]\n# verander [score] met 1"
+        "code": "# Stap 2: Bouw het bericht\nwanneer op groene vlag wordt geklikt\nzeg [Project: E-mailherinnering] 2 sec\nzeg [Verstuur een herinnering via e-mail zonder sleutels in je code.] 2 sec"
       },
       {
         "title": "Verstuur via SMTP",
         "text": "Start TLS en log in met je app-wachtwoord.",
-        "code": "# Verstuur via SMTP\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [taken]\n# herhaal (aantal items van [taken])\n#   zeg [Bezig met: ...]\n# verander [score] met 1"
+        "code": "# Stap 3: Verstuur via SMTP\nwanneer op groene vlag wordt geklikt\nzeg [Project: E-mailherinnering] 2 sec\nzeg [Verstuur een herinnering via e-mail zonder sleutels in je code.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1"
       },
       {
         "title": "Test zonder echt te versturen",
         "text": "Print het bericht eerst en controleer alle velden.",
-        "code": "# Test zonder echt te versturen\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [taken]\n# herhaal (aantal items van [taken])\n#   zeg [Bezig met: ...]\n# verander [score] met 1"
+        "code": "# Stap 4: Test zonder echt te versturen\nwanneer op groene vlag wordt geklikt\nzeg [Project: E-mailherinnering] 2 sec\nzeg [Verstuur een herinnering via e-mail zonder sleutels in je code.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec"
       },
       {
         "title": "Vang fouten op",
         "text": "Een mislukte verbinding mag je programma niet laten crashen.",
-        "code": "# Vang fouten op\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [taken]\n# herhaal (aantal items van [taken])\n#   zeg [Bezig met: ...]\n# verander [score] met 1"
+        "code": "# Stap 5: Vang fouten op\nwanneer op groene vlag wordt geklikt\nzeg [Project: E-mailherinnering] 2 sec\nzeg [Verstuur een herinnering via e-mail zonder sleutels in je code.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -5225,27 +5225,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Installeer pyautogui",
         "text": "De bibliotheek werkt op Windows, macOS en Linux met een scherm.",
-        "code": "# Installeer pyautogui\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [taken]\n# herhaal (aantal items van [taken])\n#   zeg [Bezig met: ...]\n# verander [score] met 1"
+        "code": "# Stap 1: Installeer pyautogui\nwanneer op groene vlag wordt geklikt\nzeg [Project: Screenshot maken] 2 sec\nzeg [Maak automatisch een screenshot van je scherm.] 2 sec"
       },
       {
         "title": "Maak een screenshot",
         "text": "pyautogui.screenshot geeft een afbeelding terug.",
-        "code": "# Maak een screenshot\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [taken]\n# herhaal (aantal items van [taken])\n#   zeg [Bezig met: ...]\n# verander [score] met 1"
+        "code": "# Stap 2: Maak een screenshot\nwanneer op groene vlag wordt geklikt\nzeg [Project: Screenshot maken] 2 sec\nzeg [Maak automatisch een screenshot van je scherm.] 2 sec"
       },
       {
         "title": "Voeg een tijdstempel toe",
         "text": "Zo krijgt elk screenshot een unieke naam.",
-        "code": "# Voeg een tijdstempel toe\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [taken]\n# herhaal (aantal items van [taken])\n#   zeg [Bezig met: ...]\n# verander [score] met 1"
+        "code": "# Stap 3: Voeg een tijdstempel toe\nwanneer op groene vlag wordt geklikt\nzeg [Project: Screenshot maken] 2 sec\nzeg [Maak automatisch een screenshot van je scherm.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1"
       },
       {
         "title": "Maak een reeks",
         "text": "Wacht tussen de opnames en maak een map aan.",
-        "code": "# Maak een reeks\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [taken]\n# herhaal (aantal items van [taken])\n#   zeg [Bezig met: ...]\n# verander [score] met 1"
+        "code": "# Stap 4: Maak een reeks\nwanneer op groene vlag wordt geklikt\nzeg [Project: Screenshot maken] 2 sec\nzeg [Maak automatisch een screenshot van je scherm.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec"
       },
       {
         "title": "Beperk de regio",
         "text": "Je kunt alleen een deel van het scherm vastleggen.",
-        "code": "# Beperk de regio\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [taken]\n# herhaal (aantal items van [taken])\n#   zeg [Bezig met: ...]\n# verander [score] met 1"
+        "code": "# Stap 5: Beperk de regio\nwanneer op groene vlag wordt geklikt\nzeg [Project: Screenshot maken] 2 sec\nzeg [Maak automatisch een screenshot van je scherm.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -5277,27 +5277,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Bouw een afspraak",
         "text": "Een ICS-bestand heeft BEGIN en END en regels met eigenschappen.",
-        "code": "# Bouw een afspraak\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [taken]\n# herhaal (aantal items van [taken])\n#   zeg [Bezig met: ...]\n# verander [score] met 1"
+        "code": "# Stap 1: Bouw een afspraak\nwanneer op groene vlag wordt geklikt\nzeg [Project: Agenda-bestand maken] 2 sec\nzeg [Genereer een ICS-bestand dat je in je agenda importeert.] 2 sec"
       },
       {
         "title": "Schrijf het bestand",
         "text": "Gebruik regeleinden met \\r\\n zoals de standaard voorschrijft.",
-        "code": "# Schrijf het bestand\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [taken]\n# herhaal (aantal items van [taken])\n#   zeg [Bezig met: ...]\n# verander [score] met 1"
+        "code": "# Stap 2: Schrijf het bestand\nwanneer op groene vlag wordt geklikt\nzeg [Project: Agenda-bestand maken] 2 sec\nzeg [Genereer een ICS-bestand dat je in je agenda importeert.] 2 sec"
       },
       {
         "title": "Voeg meerdere afspraken toe",
         "text": "Herhaal het VEVENT-blok voor elke afspraak.",
-        "code": "# Voeg meerdere afspraken toe\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [taken]\n# herhaal (aantal items van [taken])\n#   zeg [Bezig met: ...]\n# verander [score] met 1"
+        "code": "# Stap 3: Voeg meerdere afspraken toe\nwanneer op groene vlag wordt geklikt\nzeg [Project: Agenda-bestand maken] 2 sec\nzeg [Genereer een ICS-bestand dat je in je agenda importeert.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1"
       },
       {
         "title": "Importeer en test",
         "text": "Open het bestand in je agenda-app en controleer tijd en titel.",
-        "code": "# Importeer en test\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [taken]\n# herhaal (aantal items van [taken])\n#   zeg [Bezig met: ...]\n# verander [score] met 1"
+        "code": "# Stap 4: Importeer en test\nwanneer op groene vlag wordt geklikt\nzeg [Project: Agenda-bestand maken] 2 sec\nzeg [Genereer een ICS-bestand dat je in je agenda importeert.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec"
       },
       {
         "title": "Voeg een beschrijving toe",
         "text": "Met DESCRIPTION en LOCATION krijgt de afspraak meer context.",
-        "code": "# Voeg een beschrijving toe\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [taken]\n# herhaal (aantal items van [taken])\n#   zeg [Bezig met: ...]\n# verander [score] met 1"
+        "code": "# Stap 5: Voeg een beschrijving toe\nwanneer op groene vlag wordt geklikt\nzeg [Project: Agenda-bestand maken] 2 sec\nzeg [Genereer een ICS-bestand dat je in je agenda importeert.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -5329,27 +5329,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Haal de pagina op",
         "text": "Gebruik een user-agent en een time-out.",
-        "code": "# Haal de pagina op\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [taken]\n# herhaal (aantal items van [taken])\n#   zeg [Bezig met: ...]\n# verander [score] met 1"
+        "code": "# Stap 1: Haal de pagina op\nwanneer op groene vlag wordt geklikt\nzeg [Project: Website-monitor] 2 sec\nzeg [Meld wanneer de inhoud van een webpagina verandert.] 2 sec"
       },
       {
         "title": "Maak een vingerafdruk",
         "text": "Een hash maakt vergelijken makkelijk en compact.",
-        "code": "# Maak een vingerafdruk\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [taken]\n# herhaal (aantal items van [taken])\n#   zeg [Bezig met: ...]\n# verander [score] met 1"
+        "code": "# Stap 2: Maak een vingerafdruk\nwanneer op groene vlag wordt geklikt\nzeg [Project: Website-monitor] 2 sec\nzeg [Meld wanneer de inhoud van een webpagina verandert.] 2 sec"
       },
       {
         "title": "Vergelijk met de vorige meting",
         "text": "Bewaar de laatste hash in een bestand.",
-        "code": "# Vergelijk met de vorige meting\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [taken]\n# herhaal (aantal items van [taken])\n#   zeg [Bezig met: ...]\n# verander [score] met 1"
+        "code": "# Stap 3: Vergelijk met de vorige meting\nwanneer op groene vlag wordt geklikt\nzeg [Project: Website-monitor] 2 sec\nzeg [Meld wanneer de inhoud van een webpagina verandert.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1"
       },
       {
         "title": "Maak een melding",
         "text": "Print een duidelijke regel met tijdstip.",
-        "code": "# Maak een melding\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [taken]\n# herhaal (aantal items van [taken])\n#   zeg [Bezig met: ...]\n# verander [score] met 1"
+        "code": "# Stap 4: Maak een melding\nwanneer op groene vlag wordt geklikt\nzeg [Project: Website-monitor] 2 sec\nzeg [Meld wanneer de inhoud van een webpagina verandert.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec"
       },
       {
         "title": "Herhaal met een interval",
         "text": "Gebruik time.sleep tussen controles.",
-        "code": "# Herhaal met een interval\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [taken]\n# herhaal (aantal items van [taken])\n#   zeg [Bezig met: ...]\n# verander [score] met 1"
+        "code": "# Stap 5: Herhaal met een interval\nwanneer op groene vlag wordt geklikt\nzeg [Project: Website-monitor] 2 sec\nzeg [Meld wanneer de inhoud van een webpagina verandert.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -5381,27 +5381,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Lees het laatste nummer",
         "text": "Begin bij 1 als het bestand nog niet bestaat.",
-        "code": "# Lees het laatste nummer\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [taken]\n# herhaal (aantal items van [taken])\n#   zeg [Bezig met: ...]\n# verander [score] met 1"
+        "code": "# Stap 1: Lees het laatste nummer\nwanneer op groene vlag wordt geklikt\nzeg [Project: Factuurnummers maken] 2 sec\nzeg [Genereer oplopende factuurnummers zonder dubbele nummers.] 2 sec"
       },
       {
         "title": "Maak een nieuw nummer",
         "text": "Verhoog de teller en schrijf hem direct terug.",
-        "code": "# Maak een nieuw nummer\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [taken]\n# herhaal (aantal items van [taken])\n#   zeg [Bezig met: ...]\n# verander [score] met 1"
+        "code": "# Stap 2: Maak een nieuw nummer\nwanneer op groene vlag wordt geklikt\nzeg [Project: Factuurnummers maken] 2 sec\nzeg [Genereer oplopende factuurnummers zonder dubbele nummers.] 2 sec"
       },
       {
         "title": "Toon het resultaat",
         "text": "Test of de nummers netjes oplopen.",
-        "code": "# Toon het resultaat\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [taken]\n# herhaal (aantal items van [taken])\n#   zeg [Bezig met: ...]\n# verander [score] met 1"
+        "code": "# Stap 3: Toon het resultaat\nwanneer op groene vlag wordt geklikt\nzeg [Project: Factuurnummers maken] 2 sec\nzeg [Genereer oplopende factuurnummers zonder dubbele nummers.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1"
       },
       {
         "title": "Voeg een jaartal toe",
         "text": "Veel administraties gebruiken een jaartal in het nummer.",
-        "code": "# Voeg een jaartal toe\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [taken]\n# herhaal (aantal items van [taken])\n#   zeg [Bezig met: ...]\n# verander [score] met 1"
+        "code": "# Stap 4: Voeg een jaartal toe\nwanneer op groene vlag wordt geklikt\nzeg [Project: Factuurnummers maken] 2 sec\nzeg [Genereer oplopende factuurnummers zonder dubbele nummers.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec"
       },
       {
         "title": "Maak een back-up",
         "text": "Kopieer de teller voordat je hem voor echt gebruikt.",
-        "code": "# Maak een back-up\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [taken]\n# herhaal (aantal items van [taken])\n#   zeg [Bezig met: ...]\n# verander [score] met 1"
+        "code": "# Stap 5: Maak een back-up\nwanneer op groene vlag wordt geklikt\nzeg [Project: Factuurnummers maken] 2 sec\nzeg [Genereer oplopende factuurnummers zonder dubbele nummers.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -5433,27 +5433,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Groepeer op grootte",
         "text": "Bestanden met een andere grootte kunnen nooit identiek zijn.",
-        "code": "# Groepeer op grootte\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [taken]\n# herhaal (aantal items van [taken])\n#   zeg [Bezig met: ...]\n# verander [score] met 1"
+        "code": "# Stap 1: Groepeer op grootte\nwanneer op groene vlag wordt geklikt\nzeg [Project: Dubbele bestanden vinden] 2 sec\nzeg [Vind dubbele bestanden met hashes en verwijder ze veilig.] 2 sec"
       },
       {
         "title": "Hash alleen kansrijke groepen",
         "text": "Dit bespaart tijd bij grote mappen.",
-        "code": "# Hash alleen kansrijke groepen\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [taken]\n# herhaal (aantal items van [taken])\n#   zeg [Bezig met: ...]\n# verander [score] met 1"
+        "code": "# Stap 2: Hash alleen kansrijke groepen\nwanneer op groene vlag wordt geklikt\nzeg [Project: Dubbele bestanden vinden] 2 sec\nzeg [Vind dubbele bestanden met hashes en verwijder ze veilig.] 2 sec"
       },
       {
         "title": "Toon de dubbelen",
         "text": "Print elke groep met dezelfde inhoud.",
-        "code": "# Toon de dubbelen\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [taken]\n# herhaal (aantal items van [taken])\n#   zeg [Bezig met: ...]\n# verander [score] met 1"
+        "code": "# Stap 3: Toon de dubbelen\nwanneer op groene vlag wordt geklikt\nzeg [Project: Dubbele bestanden vinden] 2 sec\nzeg [Vind dubbele bestanden met hashes en verwijder ze veilig.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1"
       },
       {
         "title": "Verwijder alleen na bevestiging",
         "text": "Houd altijd één bestand per groep.",
-        "code": "# Verwijder alleen na bevestiging\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [taken]\n# herhaal (aantal items van [taken])\n#   zeg [Bezig met: ...]\n# verander [score] met 1"
+        "code": "# Stap 4: Verwijder alleen na bevestiging\nwanneer op groene vlag wordt geklikt\nzeg [Project: Dubbele bestanden vinden] 2 sec\nzeg [Vind dubbele bestanden met hashes en verwijder ze veilig.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec"
       },
       {
         "title": "Maak een log",
         "text": "Bewaar wat je hebt verwijderd.",
-        "code": "# Maak een log\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [taken]\n# herhaal (aantal items van [taken])\n#   zeg [Bezig met: ...]\n# verander [score] met 1"
+        "code": "# Stap 5: Maak een log\nwanneer op groene vlag wordt geklikt\nzeg [Project: Dubbele bestanden vinden] 2 sec\nzeg [Vind dubbele bestanden met hashes en verwijder ze veilig.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -5485,27 +5485,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Installeer qrcode",
         "text": "De bibliotheek genereert de code; het uiterlijk slaat hem op.",
-        "code": "# Installeer qrcode\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Typ een tekst:] en wacht\n# maak [aantal woorden] (aantal woorden in [antwoord])\n# zeg [Je tekst heeft ... woorden]"
+        "code": "# Stap 1: Installeer qrcode\nwanneer op groene vlag wordt geklikt\nzeg [Project: QR-code maken] 2 sec\nzeg [Zet een link of tekst om in een QR-code.] 2 sec"
       },
       {
         "title": "Maak een QR-code",
         "text": "De tekst mag een URL of een korte boodschap zijn.",
-        "code": "# Maak een QR-code\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Typ een tekst:] en wacht\n# maak [aantal woorden] (aantal woorden in [antwoord])\n# zeg [Je tekst heeft ... woorden]"
+        "code": "# Stap 2: Maak een QR-code\nwanneer op groene vlag wordt geklikt\nzeg [Project: QR-code maken] 2 sec\nzeg [Zet een link of tekst om in een QR-code.] 2 sec"
       },
       {
         "title": "Pas de kleuren aan",
         "text": "Met een QRCode-object stel je kleuren en foutcorrectie in.",
-        "code": "# Pas de kleuren aan\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Typ een tekst:] en wacht\n# maak [aantal woorden] (aantal woorden in [antwoord])\n# zeg [Je tekst heeft ... woorden]"
+        "code": "# Stap 3: Pas de kleuren aan\nwanneer op groene vlag wordt geklikt\nzeg [Project: QR-code maken] 2 sec\nzeg [Zet een link of tekst om in een QR-code.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1"
       },
       {
         "title": "Test de code",
         "text": "Scan hem met je telefoon voordat je hem op een poster zet.",
-        "code": "# Test de code\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Typ een tekst:] en wacht\n# maak [aantal woorden] (aantal woorden in [antwoord])\n# zeg [Je tekst heeft ... woorden]"
+        "code": "# Stap 4: Test de code\nwanneer op groene vlag wordt geklikt\nzeg [Project: QR-code maken] 2 sec\nzeg [Zet een link of tekst om in een QR-code.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec"
       },
       {
         "title": "Maak een set",
         "text": "Genereer meerdere codes uit een lijst.",
-        "code": "# Maak een set\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Typ een tekst:] en wacht\n# maak [aantal woorden] (aantal woorden in [antwoord])\n# zeg [Je tekst heeft ... woorden]"
+        "code": "# Stap 5: Maak een set\nwanneer op groene vlag wordt geklikt\nzeg [Project: QR-code maken] 2 sec\nzeg [Zet een link of tekst om in een QR-code.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -5537,27 +5537,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Bepaal de factoren",
         "text": "Alles wordt eerst omgerekend naar de basiseenheid.",
-        "code": "# Bepaal de factoren\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Typ een tekst:] en wacht\n# maak [aantal woorden] (aantal woorden in [antwoord])\n# zeg [Je tekst heeft ... woorden]"
+        "code": "# Stap 1: Bepaal de factoren\nwanneer op groene vlag wordt geklikt\nzeg [Project: Eenheden omrekenen] 2 sec\nzeg [Reken kilometers, kilo's en liters om.] 2 sec"
       },
       {
         "title": "Reken om",
         "text": "Van bron naar basis en daarna naar doel.",
-        "code": "# Reken om\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Typ een tekst:] en wacht\n# maak [aantal woorden] (aantal woorden in [antwoord])\n# zeg [Je tekst heeft ... woorden]"
+        "code": "# Stap 2: Reken om\nwanneer op groene vlag wordt geklikt\nzeg [Project: Eenheden omrekenen] 2 sec\nzeg [Reken kilometers, kilo's en liters om.] 2 sec"
       },
       {
         "title": "Vraag de gebruiker om invoer",
         "text": "Vang fouten op en toon een duidelijke melding.",
-        "code": "# Vraag de gebruiker om invoer\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Typ een tekst:] en wacht\n# maak [aantal woorden] (aantal woorden in [antwoord])\n# zeg [Je tekst heeft ... woorden]"
+        "code": "# Stap 3: Vraag de gebruiker om invoer\nwanneer op groene vlag wordt geklikt\nzeg [Project: Eenheden omrekenen] 2 sec\nzeg [Reken kilometers, kilo's en liters om.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1"
       },
       {
         "title": "Voeg gewicht toe",
         "text": "Gebruik een tweede dictionary of een voorvoegsel.",
-        "code": "# Voeg gewicht toe\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Typ een tekst:] en wacht\n# maak [aantal woorden] (aantal woorden in [antwoord])\n# zeg [Je tekst heeft ... woorden]"
+        "code": "# Stap 4: Voeg gewicht toe\nwanneer op groene vlag wordt geklikt\nzeg [Project: Eenheden omrekenen] 2 sec\nzeg [Reken kilometers, kilo's en liters om.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec"
       },
       {
         "title": "Maak een tabel",
         "text": "Toon meerdere conversies in één keer.",
-        "code": "# Maak een tabel\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Typ een tekst:] en wacht\n# maak [aantal woorden] (aantal woorden in [antwoord])\n# zeg [Je tekst heeft ... woorden]"
+        "code": "# Stap 5: Maak een tabel\nwanneer op groene vlag wordt geklikt\nzeg [Project: Eenheden omrekenen] 2 sec\nzeg [Reken kilometers, kilo's en liters om.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -5589,27 +5589,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Lees de tekst",
         "text": "Vraag om een tekst of lees een bestand.",
-        "code": "# Lees de tekst\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Typ een tekst:] en wacht\n# maak [aantal woorden] (aantal woorden in [antwoord])\n# zeg [Je tekst heeft ... woorden]"
+        "code": "# Stap 1: Lees de tekst\nwanneer op groene vlag wordt geklikt\nzeg [Project: Tekst-teller] 2 sec\nzeg [Tel woorden, tekens en zinnen in een tekst.] 2 sec"
       },
       {
         "title": "Tel woorden en tekens",
         "text": "Split op witruimte en gebruik len().",
-        "code": "# Tel woorden en tekens\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Typ een tekst:] en wacht\n# maak [aantal woorden] (aantal woorden in [antwoord])\n# zeg [Je tekst heeft ... woorden]"
+        "code": "# Stap 2: Tel woorden en tekens\nwanneer op groene vlag wordt geklikt\nzeg [Project: Tekst-teller] 2 sec\nzeg [Tel woorden, tekens en zinnen in een tekst.] 2 sec"
       },
       {
         "title": "Tel zinnen",
         "text": "Splits op leestekens en filter lege stukken.",
-        "code": "# Tel zinnen\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Typ een tekst:] en wacht\n# maak [aantal woorden] (aantal woorden in [antwoord])\n# zeg [Je tekst heeft ... woorden]"
+        "code": "# Stap 3: Tel zinnen\nwanneer op groene vlag wordt geklikt\nzeg [Project: Tekst-teller] 2 sec\nzeg [Tel woorden, tekens en zinnen in een tekst.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1"
       },
       {
         "title": "Tel het vaakst voorkomende woord",
         "text": "Een dictionary met tellers maakt dit eenvoudig.",
-        "code": "# Tel het vaakst voorkomende woord\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Typ een tekst:] en wacht\n# maak [aantal woorden] (aantal woorden in [antwoord])\n# zeg [Je tekst heeft ... woorden]"
+        "code": "# Stap 4: Tel het vaakst voorkomende woord\nwanneer op groene vlag wordt geklikt\nzeg [Project: Tekst-teller] 2 sec\nzeg [Tel woorden, tekens en zinnen in een tekst.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec"
       },
       {
         "title": "Waarschuw bij een limiet",
         "text": "Bij een opdracht met maximaal 500 woorden is dat direct bruikbaar.",
-        "code": "# Waarschuw bij een limiet\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Typ een tekst:] en wacht\n# maak [aantal woorden] (aantal woorden in [antwoord])\n# zeg [Je tekst heeft ... woorden]"
+        "code": "# Stap 5: Waarschuw bij een limiet\nwanneer op groene vlag wordt geklikt\nzeg [Project: Tekst-teller] 2 sec\nzeg [Tel woorden, tekens en zinnen in een tekst.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -5641,27 +5641,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Installeer pypdf",
         "text": "De bibliotheek leest en schrijft PDF-pagina's.",
-        "code": "# Installeer pypdf\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Typ een tekst:] en wacht\n# maak [aantal woorden] (aantal woorden in [antwoord])\n# zeg [Je tekst heeft ... woorden]"
+        "code": "# Stap 1: Installeer pypdf\nwanneer op groene vlag wordt geklikt\nzeg [Project: PDF's samenvoegen] 2 sec\nzeg [Voeg meerdere PDF-bestanden tot één document samen.] 2 sec"
       },
       {
         "title": "Maak een writer",
         "text": "Voeg pagina's uit elk bestand toe.",
-        "code": "# Maak een writer\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Typ een tekst:] en wacht\n# maak [aantal woorden] (aantal woorden in [antwoord])\n# zeg [Je tekst heeft ... woorden]"
+        "code": "# Stap 2: Maak een writer\nwanneer op groene vlag wordt geklikt\nzeg [Project: PDF's samenvoegen] 2 sec\nzeg [Voeg meerdere PDF-bestanden tot één document samen.] 2 sec"
       },
       {
         "title": "Schrijf het resultaat",
         "text": "Sla het samengevoegde document op.",
-        "code": "# Schrijf het resultaat\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Typ een tekst:] en wacht\n# maak [aantal woorden] (aantal woorden in [antwoord])\n# zeg [Je tekst heeft ... woorden]"
+        "code": "# Stap 3: Schrijf het resultaat\nwanneer op groene vlag wordt geklikt\nzeg [Project: PDF's samenvoegen] 2 sec\nzeg [Voeg meerdere PDF-bestanden tot één document samen.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1"
       },
       {
         "title": "Selecteer pagina's",
         "text": "Je kunt ook maar een deel van een PDF toevoegen.",
-        "code": "# Selecteer pagina's\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Typ een tekst:] en wacht\n# maak [aantal woorden] (aantal woorden in [antwoord])\n# zeg [Je tekst heeft ... woorden]"
+        "code": "# Stap 4: Selecteer pagina's\nwanneer op groene vlag wordt geklikt\nzeg [Project: PDF's samenvoegen] 2 sec\nzeg [Voeg meerdere PDF-bestanden tot één document samen.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec"
       },
       {
         "title": "Controleer het aantal pagina's",
         "text": "Lees het resultaat terug en tel de pagina's.",
-        "code": "# Controleer het aantal pagina's\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Typ een tekst:] en wacht\n# maak [aantal woorden] (aantal woorden in [antwoord])\n# zeg [Je tekst heeft ... woorden]"
+        "code": "# Stap 5: Controleer het aantal pagina's\nwanneer op groene vlag wordt geklikt\nzeg [Project: PDF's samenvoegen] 2 sec\nzeg [Voeg meerdere PDF-bestanden tot één document samen.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -5693,27 +5693,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak een werkboek",
         "text": "Een nieuw werkboek heeft standaard één werkblad.",
-        "code": "# Maak een werkboek\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Typ een tekst:] en wacht\n# maak [aantal woorden] (aantal woorden in [antwoord])\n# zeg [Je tekst heeft ... woorden]"
+        "code": "# Stap 1: Maak een werkboek\nwanneer op groene vlag wordt geklikt\nzeg [Project: Excel-rapport maken] 2 sec\nzeg [Schrijf data naar een Excel-bestand met opmaak.] 2 sec"
       },
       {
         "title": "Vul de koppen",
         "text": "Maak de eerste rij vet en breed.",
-        "code": "# Vul de koppen\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Typ een tekst:] en wacht\n# maak [aantal woorden] (aantal woorden in [antwoord])\n# zeg [Je tekst heeft ... woorden]"
+        "code": "# Stap 2: Vul de koppen\nwanneer op groene vlag wordt geklikt\nzeg [Project: Excel-rapport maken] 2 sec\nzeg [Schrijf data naar een Excel-bestand met opmaak.] 2 sec"
       },
       {
         "title": "Voeg rijen toe",
         "text": "Schrijf de data regel voor regel.",
-        "code": "# Voeg rijen toe\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Typ een tekst:] en wacht\n# maak [aantal woorden] (aantal woorden in [antwoord])\n# zeg [Je tekst heeft ... woorden]"
+        "code": "# Stap 3: Voeg rijen toe\nwanneer op groene vlag wordt geklikt\nzeg [Project: Excel-rapport maken] 2 sec\nzeg [Schrijf data naar een Excel-bestand met opmaak.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1"
       },
       {
         "title": "Maak kolommen leesbaar",
         "text": "Stel de breedte in op basis van de inhoud.",
-        "code": "# Maak kolommen leesbaar\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Typ een tekst:] en wacht\n# maak [aantal woorden] (aantal woorden in [antwoord])\n# zeg [Je tekst heeft ... woorden]"
+        "code": "# Stap 4: Maak kolommen leesbaar\nwanneer op groene vlag wordt geklikt\nzeg [Project: Excel-rapport maken] 2 sec\nzeg [Schrijf data naar een Excel-bestand met opmaak.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec"
       },
       {
         "title": "Sla het bestand op",
         "text": "Open het daarna in Excel of LibreOffice.",
-        "code": "# Sla het bestand op\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Typ een tekst:] en wacht\n# maak [aantal woorden] (aantal woorden in [antwoord])\n# zeg [Je tekst heeft ... woorden]"
+        "code": "# Stap 5: Sla het bestand op\nwanneer op groene vlag wordt geklikt\nzeg [Project: Excel-rapport maken] 2 sec\nzeg [Schrijf data naar een Excel-bestand met opmaak.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -5745,27 +5745,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Lees het klembord",
         "text": "knoppen en sprites kan tekst van het systeemklembord lezen.",
-        "code": "# Lees het klembord\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Typ een tekst:] en wacht\n# maak [aantal woorden] (aantal woorden in [antwoord])\n# zeg [Je tekst heeft ... woorden]"
+        "code": "# Stap 1: Lees het klembord\nwanneer op groene vlag wordt geklikt\nzeg [Project: Klembord-tool] 2 sec\nzeg [Bewaar meerdere stukjes tekst en plak ze terug.] 2 sec"
       },
       {
         "title": "Schrijf naar het klembord",
         "text": "Met clipboard_clear en clipboard_append zet je nieuwe tekst.",
-        "code": "# Schrijf naar het klembord\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Typ een tekst:] en wacht\n# maak [aantal woorden] (aantal woorden in [antwoord])\n# zeg [Je tekst heeft ... woorden]"
+        "code": "# Stap 2: Schrijf naar het klembord\nwanneer op groene vlag wordt geklikt\nzeg [Project: Klembord-tool] 2 sec\nzeg [Bewaar meerdere stukjes tekst en plak ze terug.] 2 sec"
       },
       {
         "title": "Maak een opslag",
         "text": "Bewaar favorieten in een lijst en toon ze als knoppen.",
-        "code": "# Maak een opslag\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Typ een tekst:] en wacht\n# maak [aantal woorden] (aantal woorden in [antwoord])\n# zeg [Je tekst heeft ... woorden]"
+        "code": "# Stap 3: Maak een opslag\nwanneer op groene vlag wordt geklikt\nzeg [Project: Klembord-tool] 2 sec\nzeg [Bewaar meerdere stukjes tekst en plak ze terug.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1"
       },
       {
         "title": "Bewaar favorieten",
         "text": "Sla ze op in een JSON-bestand.",
-        "code": "# Bewaar favorieten\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Typ een tekst:] en wacht\n# maak [aantal woorden] (aantal woorden in [antwoord])\n# zeg [Je tekst heeft ... woorden]"
+        "code": "# Stap 4: Bewaar favorieten\nwanneer op groene vlag wordt geklikt\nzeg [Project: Klembord-tool] 2 sec\nzeg [Bewaar meerdere stukjes tekst en plak ze terug.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec"
       },
       {
         "title": "Toon het venster",
         "text": "Bij een klembordtool is een klein venster genoeg.",
-        "code": "# Toon het venster\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Typ een tekst:] en wacht\n# maak [aantal woorden] (aantal woorden in [antwoord])\n# zeg [Je tekst heeft ... woorden]"
+        "code": "# Stap 5: Toon het venster\nwanneer op groene vlag wordt geklikt\nzeg [Project: Klembord-tool] 2 sec\nzeg [Bewaar meerdere stukjes tekst en plak ze terug.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -5797,27 +5797,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Zoek op naam",
         "text": "rglob zoekt in alle submappen.",
-        "code": "# Zoek op naam\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Typ een tekst:] en wacht\n# maak [aantal woorden] (aantal woorden in [antwoord])\n# zeg [Je tekst heeft ... woorden]"
+        "code": "# Stap 1: Zoek op naam\nwanneer op groene vlag wordt geklikt\nzeg [Project: Bestandszoeker] 2 sec\nzeg [Zoek bestanden op naam of extensie in een map.] 2 sec"
       },
       {
         "title": "Zoek op extensie",
         "text": "Filter op suffix en negeer hoofdletters.",
-        "code": "# Zoek op extensie\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Typ een tekst:] en wacht\n# maak [aantal woorden] (aantal woorden in [antwoord])\n# zeg [Je tekst heeft ... woorden]"
+        "code": "# Stap 2: Zoek op extensie\nwanneer op groene vlag wordt geklikt\nzeg [Project: Bestandszoeker] 2 sec\nzeg [Zoek bestanden op naam of extensie in een map.] 2 sec"
       },
       {
         "title": "Beperk de resultaten",
         "text": "Gebruik een teller en stop na 20 resultaten.",
-        "code": "# Beperk de resultaten\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Typ een tekst:] en wacht\n# maak [aantal woorden] (aantal woorden in [antwoord])\n# zeg [Je tekst heeft ... woorden]"
+        "code": "# Stap 3: Beperk de resultaten\nwanneer op groene vlag wordt geklikt\nzeg [Project: Bestandszoeker] 2 sec\nzeg [Zoek bestanden op naam of extensie in een map.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1"
       },
       {
         "title": "Toon de nieuwste bestanden",
         "text": "Sorteer op wijzigingsdatum.",
-        "code": "# Toon de nieuwste bestanden\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Typ een tekst:] en wacht\n# maak [aantal woorden] (aantal woorden in [antwoord])\n# zeg [Je tekst heeft ... woorden]"
+        "code": "# Stap 4: Toon de nieuwste bestanden\nwanneer op groene vlag wordt geklikt\nzeg [Project: Bestandszoeker] 2 sec\nzeg [Zoek bestanden op naam of extensie in een map.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec"
       },
       {
         "title": "Maak een invoerveld",
         "text": "Met knoppen en sprites kun je de zoekterm en map kiezen.",
-        "code": "# Maak een invoerveld\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Typ een tekst:] en wacht\n# maak [aantal woorden] (aantal woorden in [antwoord])\n# zeg [Je tekst heeft ... woorden]"
+        "code": "# Stap 5: Maak een invoerveld\nwanneer op groene vlag wordt geklikt\nzeg [Project: Bestandszoeker] 2 sec\nzeg [Zoek bestanden op naam of extensie in een map.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -5849,27 +5849,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Kies de tekens",
         "text": "Gebruik een brede set tekens.",
-        "code": "# Kies de tekens\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Typ een tekst:] en wacht\n# maak [aantal woorden] (aantal woorden in [antwoord])\n# zeg [Je tekst heeft ... woorden]"
+        "code": "# Stap 1: Kies de tekens\nwanneer op groene vlag wordt geklikt\nzeg [Project: Sterke wachtwoorden maken] 2 sec\nzeg [Genereer veilige wachtwoorden met de secrets-module.] 2 sec"
       },
       {
         "title": "Genereer een wachtwoord",
         "text": "secrets.choice is gemaakt voor beveiliging.",
-        "code": "# Genereer een wachtwoord\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Typ een tekst:] en wacht\n# maak [aantal woorden] (aantal woorden in [antwoord])\n# zeg [Je tekst heeft ... woorden]"
+        "code": "# Stap 2: Genereer een wachtwoord\nwanneer op groene vlag wordt geklikt\nzeg [Project: Sterke wachtwoorden maken] 2 sec\nzeg [Genereer veilige wachtwoorden met de secrets-module.] 2 sec"
       },
       {
         "title": "Garandeer variatie",
         "text": "Zorg dat elk type teken minstens één keer voorkomt.",
-        "code": "# Garandeer variatie\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Typ een tekst:] en wacht\n# maak [aantal woorden] (aantal woorden in [antwoord])\n# zeg [Je tekst heeft ... woorden]"
+        "code": "# Stap 3: Garandeer variatie\nwanneer op groene vlag wordt geklikt\nzeg [Project: Sterke wachtwoorden maken] 2 sec\nzeg [Genereer veilige wachtwoorden met de secrets-module.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1"
       },
       {
         "title": "Toon de sterkte",
         "text": "Geef een ruwe indicatie op basis van lengte en variatie.",
-        "code": "# Toon de sterkte\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Typ een tekst:] en wacht\n# maak [aantal woorden] (aantal woorden in [antwoord])\n# zeg [Je tekst heeft ... woorden]"
+        "code": "# Stap 4: Toon de sterkte\nwanneer op groene vlag wordt geklikt\nzeg [Project: Sterke wachtwoorden maken] 2 sec\nzeg [Genereer veilige wachtwoorden met de secrets-module.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec"
       },
       {
         "title": "Maak meerdere wachtwoorden",
         "text": "Genereer een lijst voor meerdere accounts.",
-        "code": "# Maak meerdere wachtwoorden\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Typ een tekst:] en wacht\n# maak [aantal woorden] (aantal woorden in [antwoord])\n# zeg [Je tekst heeft ... woorden]"
+        "code": "# Stap 5: Maak meerdere wachtwoorden\nwanneer op groene vlag wordt geklikt\nzeg [Project: Sterke wachtwoorden maken] 2 sec\nzeg [Genereer veilige wachtwoorden met de secrets-module.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -5901,27 +5901,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Lees JSON",
         "text": "json.loads zet tekst om naar Scratch-dictionaries en lijsten.",
-        "code": "# Lees JSON\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Typ een tekst:] en wacht\n# maak [aantal woorden] (aantal woorden in [antwoord])\n# zeg [Je tekst heeft ... woorden]"
+        "code": "# Stap 1: Lees JSON\nwanneer op groene vlag wordt geklikt\nzeg [Project: JSON netjes formatteren] 2 sec\nzeg [Maak rommelige JSON leesbaar en controleer fouten.] 2 sec"
       },
       {
         "title": "Formatteer netjes",
         "text": "Met indent en ensure_ascii krijg je leesbare Nederlandse tekst.",
-        "code": "# Formatteer netjes\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Typ een tekst:] en wacht\n# maak [aantal woorden] (aantal woorden in [antwoord])\n# zeg [Je tekst heeft ... woorden]"
+        "code": "# Stap 2: Formatteer netjes\nwanneer op groene vlag wordt geklikt\nzeg [Project: JSON netjes formatteren] 2 sec\nzeg [Maak rommelige JSON leesbaar en controleer fouten.] 2 sec"
       },
       {
         "title": "Vang fouten op",
         "text": "JSONDecodeError vertelt waar het misgaat.",
-        "code": "# Vang fouten op\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Typ een tekst:] en wacht\n# maak [aantal woorden] (aantal woorden in [antwoord])\n# zeg [Je tekst heeft ... woorden]"
+        "code": "# Stap 3: Vang fouten op\nwanneer op groene vlag wordt geklikt\nzeg [Project: JSON netjes formatteren] 2 sec\nzeg [Maak rommelige JSON leesbaar en controleer fouten.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1"
       },
       {
         "title": "Lees een bestand",
         "text": "Gebruik utf-8 en schrijf het resultaat naar een nieuw bestand.",
-        "code": "# Lees een bestand\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Typ een tekst:] en wacht\n# maak [aantal woorden] (aantal woorden in [antwoord])\n# zeg [Je tekst heeft ... woorden]"
+        "code": "# Stap 4: Lees een bestand\nwanneer op groene vlag wordt geklikt\nzeg [Project: JSON netjes formatteren] 2 sec\nzeg [Maak rommelige JSON leesbaar en controleer fouten.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec"
       },
       {
         "title": "Test met een fout",
         "text": "Verwijder een komma of haakje en kijk naar de melding.",
-        "code": "# Test met een fout\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Typ een tekst:] en wacht\n# maak [aantal woorden] (aantal woorden in [antwoord])\n# zeg [Je tekst heeft ... woorden]"
+        "code": "# Stap 5: Test met een fout\nwanneer op groene vlag wordt geklikt\nzeg [Project: JSON netjes formatteren] 2 sec\nzeg [Maak rommelige JSON leesbaar en controleer fouten.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -5953,27 +5953,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Kies een map",
         "text": "Lees alleen afbeeldingen en maak een uitvoermap.",
-        "code": "# Kies een map\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Typ een tekst:] en wacht\n# maak [aantal woorden] (aantal woorden in [antwoord])\n# zeg [Je tekst heeft ... woorden]"
+        "code": "# Stap 1: Kies een map\nwanneer op groene vlag wordt geklikt\nzeg [Project: Afbeeldingen verkleinen] 2 sec\nzeg [Verklein een hele map foto's in één keer.] 2 sec"
       },
       {
         "title": "Verklein één afbeelding",
         "text": "thumbnail houdt de verhouding intact.",
-        "code": "# Verklein één afbeelding\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Typ een tekst:] en wacht\n# maak [aantal woorden] (aantal woorden in [antwoord])\n# zeg [Je tekst heeft ... woorden]"
+        "code": "# Stap 2: Verklein één afbeelding\nwanneer op groene vlag wordt geklikt\nzeg [Project: Afbeeldingen verkleinen] 2 sec\nzeg [Verklein een hele map foto's in één keer.] 2 sec"
       },
       {
         "title": "Verwerk de hele map",
         "text": "Sla fouten per bestand over.",
-        "code": "# Verwerk de hele map\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Typ een tekst:] en wacht\n# maak [aantal woorden] (aantal woorden in [antwoord])\n# zeg [Je tekst heeft ... woorden]"
+        "code": "# Stap 3: Verwerk de hele map\nwanneer op groene vlag wordt geklikt\nzeg [Project: Afbeeldingen verkleinen] 2 sec\nzeg [Verklein een hele map foto's in één keer.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1"
       },
       {
         "title": "Behoud de bestandsnaam",
         "text": "Gebruik dezelfde naam in de uitvoermap.",
-        "code": "# Behoud de bestandsnaam\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Typ een tekst:] en wacht\n# maak [aantal woorden] (aantal woorden in [antwoord])\n# zeg [Je tekst heeft ... woorden]"
+        "code": "# Stap 4: Behoud de bestandsnaam\nwanneer op groene vlag wordt geklikt\nzeg [Project: Afbeeldingen verkleinen] 2 sec\nzeg [Verklein een hele map foto's in één keer.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec"
       },
       {
         "title": "Toon de besparing",
         "text": "Vergelijk de bestandsgroottes.",
-        "code": "# Toon de besparing\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Typ een tekst:] en wacht\n# maak [aantal woorden] (aantal woorden in [antwoord])\n# zeg [Je tekst heeft ... woorden]"
+        "code": "# Stap 5: Toon de besparing\nwanneer op groene vlag wordt geklikt\nzeg [Project: Afbeeldingen verkleinen] 2 sec\nzeg [Verklein een hele map foto's in één keer.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -6005,27 +6005,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Lees de CSV",
         "text": "DictReader maakt van elke rij een dictionary.",
-        "code": "# Lees de CSV\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [gegevens] met 12, 18, 7, 25, 14\n# maak [totaal] 0\n# herhaal (aantal items van [gegevens])\n#   verander [totaal] met [item]\n# zeg [Gemiddelde: ...]"
+        "code": "# Stap 1: Lees de CSV\nwanneer op groene vlag wordt geklikt\nzeg [Project: CSV-analyse] 2 sec\nzeg [Lees een CSV en bereken gemiddelden per groep.] 2 sec"
       },
       {
         "title": "Groepeer per vak",
         "text": "Bewaar de cijfers per vak in een dictionary.",
-        "code": "# Groepeer per vak\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [gegevens] met 12, 18, 7, 25, 14\n# maak [totaal] 0\n# herhaal (aantal items van [gegevens])\n#   verander [totaal] met [item]\n# zeg [Gemiddelde: ...]"
+        "code": "# Stap 2: Groepeer per vak\nwanneer op groene vlag wordt geklikt\nzeg [Project: CSV-analyse] 2 sec\nzeg [Lees een CSV en bereken gemiddelden per groep.] 2 sec\nmaak variabele [stap] en zet op 0"
       },
       {
         "title": "Bereken het gemiddelde",
         "text": "Deel de som door het aantal.",
-        "code": "# Bereken het gemiddelde\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [gegevens] met 12, 18, 7, 25, 14\n# maak [totaal] 0\n# herhaal (aantal items van [gegevens])\n#   verander [totaal] met [item]\n# zeg [Gemiddelde: ...]"
+        "code": "# Stap 3: Bereken het gemiddelde\nwanneer op groene vlag wordt geklikt\nzeg [Project: CSV-analyse] 2 sec\nzeg [Lees een CSV en bereken gemiddelden per groep.] 2 sec\nmaak variabele [stap] en zet op 0\nmaak lijst [data]\nvoeg [10] toe aan [data]"
       },
       {
         "title": "Sorteer het rapport",
         "text": "Toon het hoogste gemiddelde eerst.",
-        "code": "# Sorteer het rapport\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [gegevens] met 12, 18, 7, 25, 14\n# maak [totaal] 0\n# herhaal (aantal items van [gegevens])\n#   verander [totaal] met [item]\n# zeg [Gemiddelde: ...]"
+        "code": "# Stap 4: Sorteer het rapport\nwanneer op groene vlag wordt geklikt\nzeg [Project: CSV-analyse] 2 sec\nzeg [Lees een CSV en bereken gemiddelden per groep.] 2 sec\nmaak variabele [stap] en zet op 0\nmaak lijst [data]\nvoeg [10] toe aan [data]\nvoeg [20] toe aan [data]\nverander [stap] met 1"
       },
       {
         "title": "Valideer de invoer",
         "text": "Sla rijen met een ongeldig cijfer over.",
-        "code": "# Valideer de invoer\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [gegevens] met 12, 18, 7, 25, 14\n# maak [totaal] 0\n# herhaal (aantal items van [gegevens])\n#   verander [totaal] met [item]\n# zeg [Gemiddelde: ...]"
+        "code": "# Stap 5: Valideer de invoer\nwanneer op groene vlag wordt geklikt\nzeg [Project: CSV-analyse] 2 sec\nzeg [Lees een CSV en bereken gemiddelden per groep.] 2 sec\nmaak variabele [stap] en zet op 0\nmaak lijst [data]\nvoeg [10] toe aan [data]\nvoeg [20] toe aan [data]\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -6057,27 +6057,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak de data",
         "text": "Gebruik een lijst met dictionaries als eenvoudige dataset.",
-        "code": "# Maak de data\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [gegevens] met 12, 18, 7, 25, 14\n# maak [totaal] 0\n# herhaal (aantal items van [gegevens])\n#   verander [totaal] met [item]\n# zeg [Gemiddelde: ...]"
+        "code": "# Stap 1: Maak de data\nwanneer op groene vlag wordt geklikt\nzeg [Project: Verkoopdashboard] 2 sec\nzeg [Analyseer verkopen per product en maand.] 2 sec"
       },
       {
         "title": "Bereken omzet per product",
         "text": "Vermenigvuldig aantal met prijs.",
-        "code": "# Bereken omzet per product\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [gegevens] met 12, 18, 7, 25, 14\n# maak [totaal] 0\n# herhaal (aantal items van [gegevens])\n#   verander [totaal] met [item]\n# zeg [Gemiddelde: ...]"
+        "code": "# Stap 2: Bereken omzet per product\nwanneer op groene vlag wordt geklikt\nzeg [Project: Verkoopdashboard] 2 sec\nzeg [Analyseer verkopen per product en maand.] 2 sec\nmaak variabele [stap] en zet op 0"
       },
       {
         "title": "Groepeer per maand",
         "text": "Een tweede dictionary laat de trend zien.",
-        "code": "# Groepeer per maand\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [gegevens] met 12, 18, 7, 25, 14\n# maak [totaal] 0\n# herhaal (aantal items van [gegevens])\n#   verander [totaal] met [item]\n# zeg [Gemiddelde: ...]"
+        "code": "# Stap 3: Groepeer per maand\nwanneer op groene vlag wordt geklikt\nzeg [Project: Verkoopdashboard] 2 sec\nzeg [Analyseer verkopen per product en maand.] 2 sec\nmaak variabele [stap] en zet op 0\nmaak lijst [data]\nvoeg [10] toe aan [data]"
       },
       {
         "title": "Maak een ranglijst",
         "text": "Sorteer producten op omzet.",
-        "code": "# Maak een ranglijst\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [gegevens] met 12, 18, 7, 25, 14\n# maak [totaal] 0\n# herhaal (aantal items van [gegevens])\n#   verander [totaal] met [item]\n# zeg [Gemiddelde: ...]"
+        "code": "# Stap 4: Maak een ranglijst\nwanneer op groene vlag wordt geklikt\nzeg [Project: Verkoopdashboard] 2 sec\nzeg [Analyseer verkopen per product en maand.] 2 sec\nmaak variabele [stap] en zet op 0\nmaak lijst [data]\nvoeg [10] toe aan [data]\nvoeg [20] toe aan [data]\nverander [stap] met 1"
       },
       {
         "title": "Voeg een totaal toe",
         "text": "Tel alle omzet op en toon de beste maand.",
-        "code": "# Voeg een totaal toe\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [gegevens] met 12, 18, 7, 25, 14\n# maak [totaal] 0\n# herhaal (aantal items van [gegevens])\n#   verander [totaal] met [item]\n# zeg [Gemiddelde: ...]"
+        "code": "# Stap 5: Voeg een totaal toe\nwanneer op groene vlag wordt geklikt\nzeg [Project: Verkoopdashboard] 2 sec\nzeg [Analyseer verkopen per product en maand.] 2 sec\nmaak variabele [stap] en zet op 0\nmaak lijst [data]\nvoeg [10] toe aan [data]\nvoeg [20] toe aan [data]\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -6109,27 +6109,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak woordlijsten",
         "text": "Positieve en negatieve woorden krijgen een gewicht.",
-        "code": "# Maak woordlijsten\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [gegevens] met 12, 18, 7, 25, 14\n# maak [totaal] 0\n# herhaal (aantal items van [gegevens])\n#   verander [totaal] met [item]\n# zeg [Gemiddelde: ...]"
+        "code": "# Stap 1: Maak woordlijsten\nwanneer op groene vlag wordt geklikt\nzeg [Project: Sentiment-analyse] 2 sec\nzeg [Bepaal of een recensie positief of negatief is.] 2 sec"
       },
       {
         "title": "Verdeel de tekst in woorden",
         "text": "Verwijder leestekens en zet alles op kleine letters.",
-        "code": "# Verdeel de tekst in woorden\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [gegevens] met 12, 18, 7, 25, 14\n# maak [totaal] 0\n# herhaal (aantal items van [gegevens])\n#   verander [totaal] met [item]\n# zeg [Gemiddelde: ...]"
+        "code": "# Stap 2: Verdeel de tekst in woorden\nwanneer op groene vlag wordt geklikt\nzeg [Project: Sentiment-analyse] 2 sec\nzeg [Bepaal of een recensie positief of negatief is.] 2 sec\nmaak variabele [stap] en zet op 0"
       },
       {
         "title": "Bereken de score",
         "text": "Tel positieve en negatieve gewichten op.",
-        "code": "# Bereken de score\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [gegevens] met 12, 18, 7, 25, 14\n# maak [totaal] 0\n# herhaal (aantal items van [gegevens])\n#   verander [totaal] met [item]\n# zeg [Gemiddelde: ...]"
+        "code": "# Stap 3: Bereken de score\nwanneer op groene vlag wordt geklikt\nzeg [Project: Sentiment-analyse] 2 sec\nzeg [Bepaal of een recensie positief of negatief is.] 2 sec\nmaak variabele [stap] en zet op 0\nmaak lijst [data]\nvoeg [10] toe aan [data]"
       },
       {
         "title": "Geef een label",
         "text": "Bij nul is de tekst neutraal.",
-        "code": "# Geef een label\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [gegevens] met 12, 18, 7, 25, 14\n# maak [totaal] 0\n# herhaal (aantal items van [gegevens])\n#   verander [totaal] met [item]\n# zeg [Gemiddelde: ...]"
+        "code": "# Stap 4: Geef een label\nwanneer op groene vlag wordt geklikt\nzeg [Project: Sentiment-analyse] 2 sec\nzeg [Bepaal of een recensie positief of negatief is.] 2 sec\nmaak variabele [stap] en zet op 0\nmaak lijst [data]\nvoeg [10] toe aan [data]\nvoeg [20] toe aan [data]\nverander [stap] met 1"
       },
       {
         "title": "Test meerdere teksten",
         "text": "Vergelijk korte en lange recensies.",
-        "code": "# Test meerdere teksten\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [gegevens] met 12, 18, 7, 25, 14\n# maak [totaal] 0\n# herhaal (aantal items van [gegevens])\n#   verander [totaal] met [item]\n# zeg [Gemiddelde: ...]"
+        "code": "# Stap 5: Test meerdere teksten\nwanneer op groene vlag wordt geklikt\nzeg [Project: Sentiment-analyse] 2 sec\nzeg [Bepaal of een recensie positief of negatief is.] 2 sec\nmaak variabele [stap] en zet op 0\nmaak lijst [data]\nvoeg [10] toe aan [data]\nvoeg [20] toe aan [data]\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -6161,27 +6161,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Lees de pixels",
         "text": "Verklein de foto zodat het algoritme snel blijft.",
-        "code": "# Lees de pixels\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [gegevens] met 12, 18, 7, 25, 14\n# maak [totaal] 0\n# herhaal (aantal items van [gegevens])\n#   verander [totaal] met [item]\n# zeg [Gemiddelde: ...]"
+        "code": "# Stap 1: Lees de pixels\nwanneer op groene vlag wordt geklikt\nzeg [Project: Kleuren groeperen met k-means] 2 sec\nzeg [Haal de belangrijkste kleuren uit een foto.] 2 sec"
       },
       {
         "title": "Kies startpunten",
         "text": "Kies willekeurige pixels als beginnende clusters.",
-        "code": "# Kies startpunten\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [gegevens] met 12, 18, 7, 25, 14\n# maak [totaal] 0\n# herhaal (aantal items van [gegevens])\n#   verander [totaal] met [item]\n# zeg [Gemiddelde: ...]"
+        "code": "# Stap 2: Kies startpunten\nwanneer op groene vlag wordt geklikt\nzeg [Project: Kleuren groeperen met k-means] 2 sec\nzeg [Haal de belangrijkste kleuren uit een foto.] 2 sec\nmaak variabele [stap] en zet op 0"
       },
       {
         "title": "Wijs pixels toe",
         "text": "Elke pixel hoort bij het dichtstbijzijnde centrum.",
-        "code": "# Wijs pixels toe\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [gegevens] met 12, 18, 7, 25, 14\n# maak [totaal] 0\n# herhaal (aantal items van [gegevens])\n#   verander [totaal] met [item]\n# zeg [Gemiddelde: ...]"
+        "code": "# Stap 3: Wijs pixels toe\nwanneer op groene vlag wordt geklikt\nzeg [Project: Kleuren groeperen met k-means] 2 sec\nzeg [Haal de belangrijkste kleuren uit een foto.] 2 sec\nmaak variabele [stap] en zet op 0\nmaak lijst [data]\nvoeg [10] toe aan [data]"
       },
       {
         "title": "Bereken nieuwe centra",
         "text": "Het gemiddelde van een groep wordt het nieuwe centrum.",
-        "code": "# Bereken nieuwe centra\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [gegevens] met 12, 18, 7, 25, 14\n# maak [totaal] 0\n# herhaal (aantal items van [gegevens])\n#   verander [totaal] met [item]\n# zeg [Gemiddelde: ...]"
+        "code": "# Stap 4: Bereken nieuwe centra\nwanneer op groene vlag wordt geklikt\nzeg [Project: Kleuren groeperen met k-means] 2 sec\nzeg [Haal de belangrijkste kleuren uit een foto.] 2 sec\nmaak variabele [stap] en zet op 0\nmaak lijst [data]\nvoeg [10] toe aan [data]\nvoeg [20] toe aan [data]\nverander [stap] met 1"
       },
       {
         "title": "Herhaal en toon",
         "text": "Na enkele rondes krijg je de dominante kleuren.",
-        "code": "# Herhaal en toon\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [gegevens] met 12, 18, 7, 25, 14\n# maak [totaal] 0\n# herhaal (aantal items van [gegevens])\n#   verander [totaal] met [item]\n# zeg [Gemiddelde: ...]"
+        "code": "# Stap 5: Herhaal en toon\nwanneer op groene vlag wordt geklikt\nzeg [Project: Kleuren groeperen met k-means] 2 sec\nzeg [Haal de belangrijkste kleuren uit een foto.] 2 sec\nmaak variabele [stap] en zet op 0\nmaak lijst [data]\nvoeg [10] toe aan [data]\nvoeg [20] toe aan [data]\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -6213,27 +6213,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak meetpunten",
         "text": "Gebruik uren studie en het behaalde cijfer.",
-        "code": "# Maak meetpunten\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [gegevens] met 12, 18, 7, 25, 14\n# maak [totaal] 0\n# herhaal (aantal items van [gegevens])\n#   verander [totaal] met [item]\n# zeg [Gemiddelde: ...]"
+        "code": "# Stap 1: Maak meetpunten\nwanneer op groene vlag wordt geklikt\nzeg [Project: Lineaire regressie] 2 sec\nzeg [Voorspel een waarde met een rechte lijn.] 2 sec"
       },
       {
         "title": "Bereken het gemiddelde",
         "text": "Je hebt de gemiddelden van x en y nodig.",
-        "code": "# Bereken het gemiddelde\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [gegevens] met 12, 18, 7, 25, 14\n# maak [totaal] 0\n# herhaal (aantal items van [gegevens])\n#   verander [totaal] met [item]\n# zeg [Gemiddelde: ...]"
+        "code": "# Stap 2: Bereken het gemiddelde\nwanneer op groene vlag wordt geklikt\nzeg [Project: Lineaire regressie] 2 sec\nzeg [Voorspel een waarde met een rechte lijn.] 2 sec\nmaak variabele [stap] en zet op 0"
       },
       {
         "title": "Bereken de lijn",
         "text": "De formule voor de helling gebruikt covariante en variantie.",
-        "code": "# Bereken de lijn\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [gegevens] met 12, 18, 7, 25, 14\n# maak [totaal] 0\n# herhaal (aantal items van [gegevens])\n#   verander [totaal] met [item]\n# zeg [Gemiddelde: ...]"
+        "code": "# Stap 3: Bereken de lijn\nwanneer op groene vlag wordt geklikt\nzeg [Project: Lineaire regressie] 2 sec\nzeg [Voorspel een waarde met een rechte lijn.] 2 sec\nmaak variabele [stap] en zet op 0\nmaak lijst [data]\nvoeg [10] toe aan [data]"
       },
       {
         "title": "Voorspel en meet de fout",
         "text": "De gemiddelde absolute fout maakt de kwaliteit zichtbaar.",
-        "code": "# Voorspel en meet de fout\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [gegevens] met 12, 18, 7, 25, 14\n# maak [totaal] 0\n# herhaal (aantal items van [gegevens])\n#   verander [totaal] met [item]\n# zeg [Gemiddelde: ...]"
+        "code": "# Stap 4: Voorspel en meet de fout\nwanneer op groene vlag wordt geklikt\nzeg [Project: Lineaire regressie] 2 sec\nzeg [Voorspel een waarde met een rechte lijn.] 2 sec\nmaak variabele [stap] en zet op 0\nmaak lijst [data]\nvoeg [10] toe aan [data]\nvoeg [20] toe aan [data]\nverander [stap] met 1"
       },
       {
         "title": "Voeg een voorspelling toe",
         "text": "Gebruik de lijn voor een nieuwe waarde.",
-        "code": "# Voeg een voorspelling toe\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [gegevens] met 12, 18, 7, 25, 14\n# maak [totaal] 0\n# herhaal (aantal items van [gegevens])\n#   verander [totaal] met [item]\n# zeg [Gemiddelde: ...]"
+        "code": "# Stap 5: Voeg een voorspelling toe\nwanneer op groene vlag wordt geklikt\nzeg [Project: Lineaire regressie] 2 sec\nzeg [Voorspel een waarde met een rechte lijn.] 2 sec\nmaak variabele [stap] en zet op 0\nmaak lijst [data]\nvoeg [10] toe aan [data]\nvoeg [20] toe aan [data]\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -6265,27 +6265,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak een dataset",
         "text": "Twee klassen die lineair te scheiden zijn.",
-        "code": "# Maak een dataset\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [gegevens] met 12, 18, 7, 25, 14\n# maak [totaal] 0\n# herhaal (aantal items van [gegevens])\n#   verander [totaal] met [item]\n# zeg [Gemiddelde: ...]"
+        "code": "# Stap 1: Maak een dataset\nwanneer op groene vlag wordt geklikt\nzeg [Project: Een perceptron bouwen] 2 sec\nzeg [Leer een computer om punten te classificeren.] 2 sec"
       },
       {
         "title": "Initialiseer gewichten",
         "text": "Begin met kleine willekeurige waarden.",
-        "code": "# Initialiseer gewichten\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [gegevens] met 12, 18, 7, 25, 14\n# maak [totaal] 0\n# herhaal (aantal items van [gegevens])\n#   verander [totaal] met [item]\n# zeg [Gemiddelde: ...]"
+        "code": "# Stap 2: Initialiseer gewichten\nwanneer op groene vlag wordt geklikt\nzeg [Project: Een perceptron bouwen] 2 sec\nzeg [Leer een computer om punten te classificeren.] 2 sec\nmaak variabele [stap] en zet op 0"
       },
       {
         "title": "Voorspel",
         "text": "Een stapfunctie bepaalt de klasse.",
-        "code": "# Voorspel\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [gegevens] met 12, 18, 7, 25, 14\n# maak [totaal] 0\n# herhaal (aantal items van [gegevens])\n#   verander [totaal] met [item]\n# zeg [Gemiddelde: ...]"
+        "code": "# Stap 3: Voorspel\nwanneer op groene vlag wordt geklikt\nzeg [Project: Een perceptron bouwen] 2 sec\nzeg [Leer een computer om punten te classificeren.] 2 sec\nmaak variabele [stap] en zet op 0\nmaak lijst [data]\nvoeg [10] toe aan [data]"
       },
       {
         "title": "Train het model",
         "text": "Pas gewichten aan bij elke fout.",
-        "code": "# Train het model\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [gegevens] met 12, 18, 7, 25, 14\n# maak [totaal] 0\n# herhaal (aantal items van [gegevens])\n#   verander [totaal] met [item]\n# zeg [Gemiddelde: ...]"
+        "code": "# Stap 4: Train het model\nwanneer op groene vlag wordt geklikt\nzeg [Project: Een perceptron bouwen] 2 sec\nzeg [Leer een computer om punten te classificeren.] 2 sec\nmaak variabele [stap] en zet op 0\nmaak lijst [data]\nvoeg [10] toe aan [data]\nvoeg [20] toe aan [data]\nverander [stap] met 1"
       },
       {
         "title": "Test het model",
         "text": "Controleer alle voorbeelden na het trainen.",
-        "code": "# Test het model\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [gegevens] met 12, 18, 7, 25, 14\n# maak [totaal] 0\n# herhaal (aantal items van [gegevens])\n#   verander [totaal] met [item]\n# zeg [Gemiddelde: ...]"
+        "code": "# Stap 5: Test het model\nwanneer op groene vlag wordt geklikt\nzeg [Project: Een perceptron bouwen] 2 sec\nzeg [Leer een computer om punten te classificeren.] 2 sec\nmaak variabele [stap] en zet op 0\nmaak lijst [data]\nvoeg [10] toe aan [data]\nvoeg [20] toe aan [data]\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -6317,27 +6317,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak beoordelingen",
         "text": "Elke gebruiker geeft cijfers aan een paar films.",
-        "code": "# Maak beoordelingen\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [gegevens] met 12, 18, 7, 25, 14\n# maak [totaal] 0\n# herhaal (aantal items van [gegevens])\n#   verander [totaal] met [item]\n# zeg [Gemiddelde: ...]"
+        "code": "# Stap 1: Maak beoordelingen\nwanneer op groene vlag wordt geklikt\nzeg [Project: Aanbevelingen maken] 2 sec\nzeg [Raad een film aan op basis van beoordelingen.] 2 sec"
       },
       {
         "title": "Bereken gelijkenis",
         "text": "Cosinusgelijkenis vergelijkt de richting van twee vectoren.",
-        "code": "# Bereken gelijkenis\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [gegevens] met 12, 18, 7, 25, 14\n# maak [totaal] 0\n# herhaal (aantal items van [gegevens])\n#   verander [totaal] met [item]\n# zeg [Gemiddelde: ...]"
+        "code": "# Stap 2: Bereken gelijkenis\nwanneer op groene vlag wordt geklikt\nzeg [Project: Aanbevelingen maken] 2 sec\nzeg [Raad een film aan op basis van beoordelingen.] 2 sec\nmaak variabele [stap] en zet op 0"
       },
       {
         "title": "Vind gelijkende gebruikers",
         "text": "Sorteer de andere gebruikers op gelijkenis.",
-        "code": "# Vind gelijkende gebruikers\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [gegevens] met 12, 18, 7, 25, 14\n# maak [totaal] 0\n# herhaal (aantal items van [gegevens])\n#   verander [totaal] met [item]\n# zeg [Gemiddelde: ...]"
+        "code": "# Stap 3: Vind gelijkende gebruikers\nwanneer op groene vlag wordt geklikt\nzeg [Project: Aanbevelingen maken] 2 sec\nzeg [Raad een film aan op basis van beoordelingen.] 2 sec\nmaak variabele [stap] en zet op 0\nmaak lijst [data]\nvoeg [10] toe aan [data]"
       },
       {
         "title": "Raad een film aan",
         "text": "Neem films die de doelgebruiker nog niet kent.",
-        "code": "# Raad een film aan\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [gegevens] met 12, 18, 7, 25, 14\n# maak [totaal] 0\n# herhaal (aantal items van [gegevens])\n#   verander [totaal] met [item]\n# zeg [Gemiddelde: ...]"
+        "code": "# Stap 4: Raad een film aan\nwanneer op groene vlag wordt geklikt\nzeg [Project: Aanbevelingen maken] 2 sec\nzeg [Raad een film aan op basis van beoordelingen.] 2 sec\nmaak variabele [stap] en zet op 0\nmaak lijst [data]\nvoeg [10] toe aan [data]\nvoeg [20] toe aan [data]\nverander [stap] met 1"
       },
       {
         "title": "Maak het uitlegbaar",
         "text": "Toon waarom je iets aanbeveelt.",
-        "code": "# Maak het uitlegbaar\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [gegevens] met 12, 18, 7, 25, 14\n# maak [totaal] 0\n# herhaal (aantal items van [gegevens])\n#   verander [totaal] met [item]\n# zeg [Gemiddelde: ...]"
+        "code": "# Stap 5: Maak het uitlegbaar\nwanneer op groene vlag wordt geklikt\nzeg [Project: Aanbevelingen maken] 2 sec\nzeg [Raad een film aan op basis van beoordelingen.] 2 sec\nmaak variabele [stap] en zet op 0\nmaak lijst [data]\nvoeg [10] toe aan [data]\nvoeg [20] toe aan [data]\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -6369,27 +6369,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Laad de data",
         "text": "Lees een CSV direct in een DataFrame.",
-        "code": "# Laad de data\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [gegevens] met 12, 18, 7, 25, 14\n# maak [totaal] 0\n# herhaal (aantal items van [gegevens])\n#   verander [totaal] met [item]\n# zeg [Gemiddelde: ...]"
+        "code": "# Stap 1: Laad de data\nwanneer op groene vlag wordt geklikt\nzeg [Project: Dataframe-rapport] 2 sec\nzeg [Analyseer een dataset met lijsten.] 2 sec"
       },
       {
         "title": "Bekijk de structuur",
         "text": "Controleer kolommen, types en ontbrekende waarden.",
-        "code": "# Bekijk de structuur\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [gegevens] met 12, 18, 7, 25, 14\n# maak [totaal] 0\n# herhaal (aantal items van [gegevens])\n#   verander [totaal] met [item]\n# zeg [Gemiddelde: ...]"
+        "code": "# Stap 2: Bekijk de structuur\nwanneer op groene vlag wordt geklikt\nzeg [Project: Dataframe-rapport] 2 sec\nzeg [Analyseer een dataset met lijsten.] 2 sec\nmaak variabele [stap] en zet op 0"
       },
       {
         "title": "Maak een nieuwe kolom",
         "text": "Bereken omzet uit aantal en prijs.",
-        "code": "# Maak een nieuwe kolom\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [gegevens] met 12, 18, 7, 25, 14\n# maak [totaal] 0\n# herhaal (aantal items van [gegevens])\n#   verander [totaal] met [item]\n# zeg [Gemiddelde: ...]"
+        "code": "# Stap 3: Maak een nieuwe kolom\nwanneer op groene vlag wordt geklikt\nzeg [Project: Dataframe-rapport] 2 sec\nzeg [Analyseer een dataset met lijsten.] 2 sec\nmaak variabele [stap] en zet op 0\nmaak lijst [data]\nvoeg [10] toe aan [data]"
       },
       {
         "title": "Groepeer en sorteer",
         "text": "Een groupby geeft totalen per product.",
-        "code": "# Groepeer en sorteer\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [gegevens] met 12, 18, 7, 25, 14\n# maak [totaal] 0\n# herhaal (aantal items van [gegevens])\n#   verander [totaal] met [item]\n# zeg [Gemiddelde: ...]"
+        "code": "# Stap 4: Groepeer en sorteer\nwanneer op groene vlag wordt geklikt\nzeg [Project: Dataframe-rapport] 2 sec\nzeg [Analyseer een dataset met lijsten.] 2 sec\nmaak variabele [stap] en zet op 0\nmaak lijst [data]\nvoeg [10] toe aan [data]\nvoeg [20] toe aan [data]\nverander [stap] met 1"
       },
       {
         "title": "Schrijf een rapport",
         "text": "Sla het resultaat op als CSV.",
-        "code": "# Schrijf een rapport\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [gegevens] met 12, 18, 7, 25, 14\n# maak [totaal] 0\n# herhaal (aantal items van [gegevens])\n#   verander [totaal] met [item]\n# zeg [Gemiddelde: ...]"
+        "code": "# Stap 5: Schrijf een rapport\nwanneer op groene vlag wordt geklikt\nzeg [Project: Dataframe-rapport] 2 sec\nzeg [Analyseer een dataset met lijsten.] 2 sec\nmaak variabele [stap] en zet op 0\nmaak lijst [data]\nvoeg [10] toe aan [data]\nvoeg [20] toe aan [data]\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -6421,27 +6421,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak intenties",
         "text": "Elke intentie heeft trefwoorden en een antwoord.",
-        "code": "# Maak intenties\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [gegevens] met 12, 18, 7, 25, 14\n# maak [totaal] 0\n# herhaal (aantal items van [gegevens])\n#   verander [totaal] met [item]\n# zeg [Gemiddelde: ...]"
+        "code": "# Stap 1: Maak intenties\nwanneer op groene vlag wordt geklikt\nzeg [Project: Regelgebaseerde chatbot] 2 sec\nzeg [Bouw een chatbot die vragen herkent zonder AI-model.] 2 sec"
       },
       {
         "title": "Herken een intentie",
         "text": "Tel hoeveel trefwoorden in de zin voorkomen.",
-        "code": "# Herken een intentie\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [gegevens] met 12, 18, 7, 25, 14\n# maak [totaal] 0\n# herhaal (aantal items van [gegevens])\n#   verander [totaal] met [item]\n# zeg [Gemiddelde: ...]"
+        "code": "# Stap 2: Herken een intentie\nwanneer op groene vlag wordt geklikt\nzeg [Project: Regelgebaseerde chatbot] 2 sec\nzeg [Bouw een chatbot die vragen herkent zonder AI-model.] 2 sec\nmaak variabele [stap] en zet op 0"
       },
       {
         "title": "Antwoord",
         "text": "Val terug op een hulpvaardig standaardantwoord.",
-        "code": "# Antwoord\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [gegevens] met 12, 18, 7, 25, 14\n# maak [totaal] 0\n# herhaal (aantal items van [gegevens])\n#   verander [totaal] met [item]\n# zeg [Gemiddelde: ...]"
+        "code": "# Stap 3: Antwoord\nwanneer op groene vlag wordt geklikt\nzeg [Project: Regelgebaseerde chatbot] 2 sec\nzeg [Bouw een chatbot die vragen herkent zonder AI-model.] 2 sec\nmaak variabele [stap] en zet op 0\nmaak lijst [data]\nvoeg [10] toe aan [data]"
       },
       {
         "title": "Maak een gesprek",
         "text": "Blijf vragen tot de gebruiker stopt.",
-        "code": "# Maak een gesprek\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [gegevens] met 12, 18, 7, 25, 14\n# maak [totaal] 0\n# herhaal (aantal items van [gegevens])\n#   verander [totaal] met [item]\n# zeg [Gemiddelde: ...]"
+        "code": "# Stap 4: Maak een gesprek\nwanneer op groene vlag wordt geklikt\nzeg [Project: Regelgebaseerde chatbot] 2 sec\nzeg [Bouw een chatbot die vragen herkent zonder AI-model.] 2 sec\nmaak variabele [stap] en zet op 0\nmaak lijst [data]\nvoeg [10] toe aan [data]\nvoeg [20] toe aan [data]\nverander [stap] met 1"
       },
       {
         "title": "Breid uit",
         "text": "Voeg een onderwerp toe en test of de juiste intentie wint.",
-        "code": "# Breid uit\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [gegevens] met 12, 18, 7, 25, 14\n# maak [totaal] 0\n# herhaal (aantal items van [gegevens])\n#   verander [totaal] met [item]\n# zeg [Gemiddelde: ...]"
+        "code": "# Stap 5: Breid uit\nwanneer op groene vlag wordt geklikt\nzeg [Project: Regelgebaseerde chatbot] 2 sec\nzeg [Bouw een chatbot die vragen herkent zonder AI-model.] 2 sec\nmaak variabele [stap] en zet op 0\nmaak lijst [data]\nvoeg [10] toe aan [data]\nvoeg [20] toe aan [data]\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -6473,27 +6473,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak een dataset",
         "text": "Gebruik uren studie als invoer en cijfer als uitkomst.",
-        "code": "# Maak een dataset\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [gegevens] met 12, 18, 7, 25, 14\n# maak [totaal] 0\n# herhaal (aantal items van [gegevens])\n#   verander [totaal] met [item]\n# zeg [Gemiddelde: ...]"
+        "code": "# Stap 1: Maak een dataset\nwanneer op groene vlag wordt geklikt\nzeg [Project: Cijfervoorspeller] 2 sec\nzeg [Voorspel een cijfer op basis van studiedagen.] 2 sec"
       },
       {
         "title": "Splits train en test",
         "text": "Houd een paar punten apart om eerlijk te meten.",
-        "code": "# Splits train en test\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [gegevens] met 12, 18, 7, 25, 14\n# maak [totaal] 0\n# herhaal (aantal items van [gegevens])\n#   verander [totaal] met [item]\n# zeg [Gemiddelde: ...]"
+        "code": "# Stap 2: Splits train en test\nwanneer op groene vlag wordt geklikt\nzeg [Project: Cijfervoorspeller] 2 sec\nzeg [Voorspel een cijfer op basis van studiedagen.] 2 sec\nmaak variabele [stap] en zet op 0"
       },
       {
         "title": "Train een lijn",
         "text": "Bereken de kleinste-kwadratenlijn op de trainingsdata.",
-        "code": "# Train een lijn\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [gegevens] met 12, 18, 7, 25, 14\n# maak [totaal] 0\n# herhaal (aantal items van [gegevens])\n#   verander [totaal] met [item]\n# zeg [Gemiddelde: ...]"
+        "code": "# Stap 3: Train een lijn\nwanneer op groene vlag wordt geklikt\nzeg [Project: Cijfervoorspeller] 2 sec\nzeg [Voorspel een cijfer op basis van studiedagen.] 2 sec\nmaak variabele [stap] en zet op 0\nmaak lijst [data]\nvoeg [10] toe aan [data]"
       },
       {
         "title": "Test op nieuwe data",
         "text": "Bereken de fout op de testpunten.",
-        "code": "# Test op nieuwe data\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [gegevens] met 12, 18, 7, 25, 14\n# maak [totaal] 0\n# herhaal (aantal items van [gegevens])\n#   verander [totaal] met [item]\n# zeg [Gemiddelde: ...]"
+        "code": "# Stap 4: Test op nieuwe data\nwanneer op groene vlag wordt geklikt\nzeg [Project: Cijfervoorspeller] 2 sec\nzeg [Voorspel een cijfer op basis van studiedagen.] 2 sec\nmaak variabele [stap] en zet op 0\nmaak lijst [data]\nvoeg [10] toe aan [data]\nvoeg [20] toe aan [data]\nverander [stap] met 1"
       },
       {
         "title": "Voorspel voor jezelf",
         "text": "Gebruik het model voor een nieuwe studieweek.",
-        "code": "# Voorspel voor jezelf\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak lijst [gegevens] met 12, 18, 7, 25, 14\n# maak [totaal] 0\n# herhaal (aantal items van [gegevens])\n#   verander [totaal] met [item]\n# zeg [Gemiddelde: ...]"
+        "code": "# Stap 5: Voorspel voor jezelf\nwanneer op groene vlag wordt geklikt\nzeg [Project: Cijfervoorspeller] 2 sec\nzeg [Voorspel een cijfer op basis van studiedagen.] 2 sec\nmaak variabele [stap] en zet op 0\nmaak lijst [data]\nvoeg [10] toe aan [data]\nvoeg [20] toe aan [data]\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -6525,22 +6525,22 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak een wachtvenster",
         "text": "Een groot label wordt later groen.",
-        "code": "# Maak een wachtvenster\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een sprite voor de speler\n# herhaal tot <levens = 0>\n#   als <pijltje rechts ingedrukt> dan: neem (10) stappen\n#   als <raak ik [doel]?> dan: verander [score] met 1\n# zeg [Game over]"
+        "code": "# Stap 1: Maak een wachtvenster\nwanneer op groene vlag wordt geklikt\nzeg [Project: Reactiespel] 2 sec\nzeg [Meet hoe snel je reageert op een kleurwissel.] 2 sec"
       },
       {
         "title": "Start na een willekeurige tijd",
         "text": "het wacht-blok voorkomt dat je precies kunt voorspellen wanneer het groen wordt.",
-        "code": "# Start na een willekeurige tijd\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een sprite voor de speler\n# herhaal tot <levens = 0>\n#   als <pijltje rechts ingedrukt> dan: neem (10) stappen\n#   als <raak ik [doel]?> dan: verander [score] met 1\n# zeg [Game over]"
+        "code": "# Stap 2: Start na een willekeurige tijd\nwanneer op groene vlag wordt geklikt\nzeg [Project: Reactiespel] 2 sec\nzeg [Meet hoe snel je reageert op een kleurwissel.] 2 sec\nmaak variabele [stap] en zet op 0\nmaak variabele [score] en zet op 0"
       },
       {
         "title": "Meet de reactie",
         "text": "Bereken het verschil tussen nu en de starttijd.",
-        "code": "# Meet de reactie\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een sprite voor de speler\n# herhaal tot <levens = 0>\n#   als <pijltje rechts ingedrukt> dan: neem (10) stappen\n#   als <raak ik [doel]?> dan: verander [score] met 1\n# zeg [Game over]"
+        "code": "# Stap 3: Meet de reactie\nwanneer op groene vlag wordt geklikt\nzeg [Project: Reactiespel] 2 sec\nzeg [Meet hoe snel je reageert op een kleurwissel.] 2 sec\nmaak variabele [stap] en zet op 0\nmaak variabele [score] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec"
       },
       {
         "title": "Begin opnieuw",
         "text": "Reset de starttijd en plan een nieuwe ronde.",
-        "code": "# Begin opnieuw\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een sprite voor de speler\n# herhaal tot <levens = 0>\n#   als <pijltje rechts ingedrukt> dan: neem (10) stappen\n#   als <raak ik [doel]?> dan: verander [score] met 1\n# zeg [Game over]"
+        "code": "# Stap 4: Begin opnieuw\nwanneer op groene vlag wordt geklikt\nzeg [Project: Reactiespel] 2 sec\nzeg [Meet hoe snel je reageert op een kleurwissel.] 2 sec\nmaak variabele [stap] en zet op 0\nmaak variabele [score] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Score: ] en (score) samen) 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -6572,22 +6572,22 @@ export const IDEAS_PART_1 = [
       {
         "title": "Gooi de stenen",
         "text": "Genereer vijf waarden tussen 1 en 6.",
-        "code": "# Gooi de stenen\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een sprite voor de speler\n# herhaal tot <levens = 0>\n#   als <pijltje rechts ingedrukt> dan: neem (10) stappen\n#   als <raak ik [doel]?> dan: verander [score] met 1\n# zeg [Game over]"
+        "code": "# Stap 1: Gooi de stenen\nwanneer op groene vlag wordt geklikt\nzeg [Project: Dobbelpuzzel] 2 sec\nzeg [Gooi vijf dobbelstenen en zoek de beste combinatie.] 2 sec"
       },
       {
         "title": "Bereken de score",
         "text": "Tel dubbele waarden en kleine straten.",
-        "code": "# Bereken de score\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een sprite voor de speler\n# herhaal tot <levens = 0>\n#   als <pijltje rechts ingedrukt> dan: neem (10) stappen\n#   als <raak ik [doel]?> dan: verander [score] met 1\n# zeg [Game over]"
+        "code": "# Stap 2: Bereken de score\nwanneer op groene vlag wordt geklikt\nzeg [Project: Dobbelpuzzel] 2 sec\nzeg [Gooi vijf dobbelstenen en zoek de beste combinatie.] 2 sec\nmaak variabele [stap] en zet op 0\nmaak variabele [score] en zet op 0"
       },
       {
         "title": "Laat de speler kiezen",
         "text": "Eén worp per ronde houdt het simpel.",
-        "code": "# Laat de speler kiezen\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een sprite voor de speler\n# herhaal tot <levens = 0>\n#   als <pijltje rechts ingedrukt> dan: neem (10) stappen\n#   als <raak ik [doel]?> dan: verander [score] met 1\n# zeg [Game over]"
+        "code": "# Stap 3: Laat de speler kiezen\nwanneer op groene vlag wordt geklikt\nzeg [Project: Dobbelpuzzel] 2 sec\nzeg [Gooi vijf dobbelstenen en zoek de beste combinatie.] 2 sec\nmaak variabele [stap] en zet op 0\nmaak variabele [score] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec"
       },
       {
         "title": "Bewaar de hoogste score",
         "text": "Houd de beste worp bij.",
-        "code": "# Bewaar de hoogste score\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een sprite voor de speler\n# herhaal tot <levens = 0>\n#   als <pijltje rechts ingedrukt> dan: neem (10) stappen\n#   als <raak ik [doel]?> dan: verander [score] met 1\n# zeg [Game over]"
+        "code": "# Stap 4: Bewaar de hoogste score\nwanneer op groene vlag wordt geklikt\nzeg [Project: Dobbelpuzzel] 2 sec\nzeg [Gooi vijf dobbelstenen en zoek de beste combinatie.] 2 sec\nmaak variabele [stap] en zet op 0\nmaak variabele [score] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Score: ] en (score) samen) 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -6619,22 +6619,22 @@ export const IDEAS_PART_1 = [
       {
         "title": "Kies een geheim woord",
         "text": "Gebruik een vaste lijst met woorden van vijf letters.",
-        "code": "# Kies een geheim woord\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een sprite voor de speler\n# herhaal tot <levens = 0>\n#   als <pijltje rechts ingedrukt> dan: neem (10) stappen\n#   als <raak ik [doel]?> dan: verander [score] met 1\n# zeg [Game over]"
+        "code": "# Stap 1: Kies een geheim woord\nwanneer op groene vlag wordt geklikt\nzeg [Project: Woordpuzzel] 2 sec\nzeg [Raad een woord met letters op de juiste plek.] 2 sec"
       },
       {
         "title": "Geef feedback per letter",
         "text": "Groen is goed op de juiste plek, geel bestaat maar staat elders.",
-        "code": "# Geef feedback per letter\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een sprite voor de speler\n# herhaal tot <levens = 0>\n#   als <pijltje rechts ingedrukt> dan: neem (10) stappen\n#   als <raak ik [doel]?> dan: verander [score] met 1\n# zeg [Game over]"
+        "code": "# Stap 2: Geef feedback per letter\nwanneer op groene vlag wordt geklikt\nzeg [Project: Woordpuzzel] 2 sec\nzeg [Raad een woord met letters op de juiste plek.] 2 sec\nmaak variabele [stap] en zet op 0\nmaak variabele [score] en zet op 0"
       },
       {
         "title": "Voer het spel uit",
         "text": "Geef de speler zes pogingen.",
-        "code": "# Voer het spel uit\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een sprite voor de speler\n# herhaal tot <levens = 0>\n#   als <pijltje rechts ingedrukt> dan: neem (10) stappen\n#   als <raak ik [doel]?> dan: verander [score] met 1\n# zeg [Game over]"
+        "code": "# Stap 3: Voer het spel uit\nwanneer op groene vlag wordt geklikt\nzeg [Project: Woordpuzzel] 2 sec\nzeg [Raad een woord met letters op de juiste plek.] 2 sec\nmaak variabele [stap] en zet op 0\nmaak variabele [score] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec"
       },
       {
         "title": "Verbeter dubbele letters",
         "text": "Tel eerst hoeveel keer een letter voorkomt voordat je geel geeft.",
-        "code": "# Verbeter dubbele letters\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een sprite voor de speler\n# herhaal tot <levens = 0>\n#   als <pijltje rechts ingedrukt> dan: neem (10) stappen\n#   als <raak ik [doel]?> dan: verander [score] met 1\n# zeg [Game over]"
+        "code": "# Stap 4: Verbeter dubbele letters\nwanneer op groene vlag wordt geklikt\nzeg [Project: Woordpuzzel] 2 sec\nzeg [Raad een woord met letters op de juiste plek.] 2 sec\nmaak variabele [stap] en zet op 0\nmaak variabele [score] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Score: ] en (score) samen) 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -6666,27 +6666,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak een level",
         "text": "Een string met tekens is makkelijk aan te passen.",
-        "code": "# Maak een level\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een sprite voor de speler\n# herhaal tot <levens = 0>\n#   als <pijltje rechts ingedrukt> dan: neem (10) stappen\n#   als <raak ik [doel]?> dan: verander [score] met 1\n# zeg [Game over]"
+        "code": "# Stap 1: Maak een level\nwanneer op groene vlag wordt geklikt\nzeg [Project: Sokoban] 2 sec\nzeg [Duw kisten naar de juiste plek in een doolhof.] 2 sec"
       },
       {
         "title": "Zoek de speler",
         "text": "Bewaar de positie als rij en kolom.",
-        "code": "# Zoek de speler\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een sprite voor de speler\n# herhaal tot <levens = 0>\n#   als <pijltje rechts ingedrukt> dan: neem (10) stappen\n#   als <raak ik [doel]?> dan: verander [score] met 1\n# zeg [Game over]"
+        "code": "# Stap 2: Zoek de speler\nwanneer op groene vlag wordt geklikt\nzeg [Project: Sokoban] 2 sec\nzeg [Duw kisten naar de juiste plek in een doolhof.] 2 sec\nmaak variabele [stap] en zet op 0"
       },
       {
         "title": "Beweeg de speler",
         "text": "Controleer muren en kisten voordat je verplaatst.",
-        "code": "# Beweeg de speler\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een sprite voor de speler\n# herhaal tot <levens = 0>\n#   als <pijltje rechts ingedrukt> dan: neem (10) stappen\n#   als <raak ik [doel]?> dan: verander [score] met 1\n# zeg [Game over]"
+        "code": "# Stap 3: Beweeg de speler\nwanneer op groene vlag wordt geklikt\nzeg [Project: Sokoban] 2 sec\nzeg [Duw kisten naar de juiste plek in een doolhof.] 2 sec\nmaak variabele [stap] en zet op 0\nmaak variabele [score] en zet op 0\nverander [stap] met 1"
       },
       {
         "title": "Controleer de winst",
         "text": "Alle kisten moeten op een doel staan.",
-        "code": "# Controleer de winst\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een sprite voor de speler\n# herhaal tot <levens = 0>\n#   als <pijltje rechts ingedrukt> dan: neem (10) stappen\n#   als <raak ik [doel]?> dan: verander [score] met 1\n# zeg [Game over]"
+        "code": "# Stap 4: Controleer de winst\nwanneer op groene vlag wordt geklikt\nzeg [Project: Sokoban] 2 sec\nzeg [Duw kisten naar de juiste plek in een doolhof.] 2 sec\nmaak variabele [stap] en zet op 0\nmaak variabele [score] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Score: ] en (score) samen) 2 sec"
       },
       {
         "title": "Teken het bord",
         "text": "Print het bord na elke zet.",
-        "code": "# Teken het bord\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een sprite voor de speler\n# herhaal tot <levens = 0>\n#   als <pijltje rechts ingedrukt> dan: neem (10) stappen\n#   als <raak ik [doel]?> dan: verander [score] met 1\n# zeg [Game over]"
+        "code": "# Stap 5: Teken het bord\nwanneer op groene vlag wordt geklikt\nzeg [Project: Sokoban] 2 sec\nzeg [Duw kisten naar de juiste plek in een doolhof.] 2 sec\nmaak variabele [stap] en zet op 0\nmaak variabele [score] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Score: ] en (score) samen) 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -6718,27 +6718,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak een bord",
         "text": "Een 4x4-raster met nullen en twee startwaarden.",
-        "code": "# Maak een bord\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een sprite voor de speler\n# herhaal tot <levens = 0>\n#   als <pijltje rechts ingedrukt> dan: neem (10) stappen\n#   als <raak ik [doel]?> dan: verander [score] met 1\n# zeg [Game over]"
+        "code": "# Stap 1: Maak een bord\nwanneer op groene vlag wordt geklikt\nzeg [Project: 2048] 2 sec\nzeg [Schuif getallen en maak vakjes van 2048.] 2 sec"
       },
       {
         "title": "Compress een rij",
         "text": "Schuif nullen weg en voeg gelijke buren samen.",
-        "code": "# Compress een rij\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een sprite voor de speler\n# herhaal tot <levens = 0>\n#   als <pijltje rechts ingedrukt> dan: neem (10) stappen\n#   als <raak ik [doel]?> dan: verander [score] met 1\n# zeg [Game over]"
+        "code": "# Stap 2: Compress een rij\nwanneer op groene vlag wordt geklikt\nzeg [Project: 2048] 2 sec\nzeg [Schuif getallen en maak vakjes van 2048.] 2 sec\nmaak variabele [stap] en zet op 0"
       },
       {
         "title": "Schuif naar links",
         "text": "Pas comprimeren toe op elke rij.",
-        "code": "# Schuif naar links\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een sprite voor de speler\n# herhaal tot <levens = 0>\n#   als <pijltje rechts ingedrukt> dan: neem (10) stappen\n#   als <raak ik [doel]?> dan: verander [score] met 1\n# zeg [Game over]"
+        "code": "# Stap 3: Schuif naar links\nwanneer op groene vlag wordt geklikt\nzeg [Project: 2048] 2 sec\nzeg [Schuif getallen en maak vakjes van 2048.] 2 sec\nmaak variabele [stap] en zet op 0\nmaak variabele [score] en zet op 0\nverander [stap] met 1"
       },
       {
         "title": "Draai het bord",
         "text": "Met draaien kun je dezelfde functie voor alle richtingen gebruiken.",
-        "code": "# Draai het bord\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een sprite voor de speler\n# herhaal tot <levens = 0>\n#   als <pijltje rechts ingedrukt> dan: neem (10) stappen\n#   als <raak ik [doel]?> dan: verander [score] met 1\n# zeg [Game over]"
+        "code": "# Stap 4: Draai het bord\nwanneer op groene vlag wordt geklikt\nzeg [Project: 2048] 2 sec\nzeg [Schuif getallen en maak vakjes van 2048.] 2 sec\nmaak variabele [stap] en zet op 0\nmaak variabele [score] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Score: ] en (score) samen) 2 sec"
       },
       {
         "title": "Toon het bord",
         "text": "Print het resultaat na elke zet.",
-        "code": "# Toon het bord\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een sprite voor de speler\n# herhaal tot <levens = 0>\n#   als <pijltje rechts ingedrukt> dan: neem (10) stappen\n#   als <raak ik [doel]?> dan: verander [score] met 1\n# zeg [Game over]"
+        "code": "# Stap 5: Toon het bord\nwanneer op groene vlag wordt geklikt\nzeg [Project: 2048] 2 sec\nzeg [Schuif getallen en maak vakjes van 2048.] 2 sec\nmaak variabele [stap] en zet op 0\nmaak variabele [score] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Score: ] en (score) samen) 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -6770,22 +6770,22 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak drie torens",
         "text": "De eerste toren bevat alle schijven.",
-        "code": "# Maak drie torens\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een sprite voor de speler\n# herhaal tot <levens = 0>\n#   als <pijltje rechts ingedrukt> dan: neem (10) stappen\n#   als <raak ik [doel]?> dan: verander [score] met 1\n# zeg [Game over]"
+        "code": "# Stap 1: Maak drie torens\nwanneer op groene vlag wordt geklikt\nzeg [Project: Torens van Hanoi] 2 sec\nzeg [Verplaats een stapel schijven volgens de regels.] 2 sec"
       },
       {
         "title": "Controleer een zet",
         "text": "Je mag alleen een kleinere schijf op een grotere leggen.",
-        "code": "# Controleer een zet\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een sprite voor de speler\n# herhaal tot <levens = 0>\n#   als <pijltje rechts ingedrukt> dan: neem (10) stappen\n#   als <raak ik [doel]?> dan: verander [score] met 1\n# zeg [Game over]"
+        "code": "# Stap 2: Controleer een zet\nwanneer op groene vlag wordt geklikt\nzeg [Project: Torens van Hanoi] 2 sec\nzeg [Verplaats een stapel schijven volgens de regels.] 2 sec\nmaak variabele [stap] en zet op 0\nmaak variabele [score] en zet op 0"
       },
       {
         "title": "Los recursief op",
         "text": "Verplaats n-1 schijven, dan de grootste, dan weer n-1.",
-        "code": "# Los recursief op\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een sprite voor de speler\n# herhaal tot <levens = 0>\n#   als <pijltje rechts ingedrukt> dan: neem (10) stappen\n#   als <raak ik [doel]?> dan: verander [score] met 1\n# zeg [Game over]"
+        "code": "# Stap 3: Los recursief op\nwanneer op groene vlag wordt geklikt\nzeg [Project: Torens van Hanoi] 2 sec\nzeg [Verplaats een stapel schijven volgens de regels.] 2 sec\nmaak variabele [stap] en zet op 0\nmaak variabele [score] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec"
       },
       {
         "title": "Tel de zetten",
         "text": "Het minimum aantal zetten is 2^n - 1.",
-        "code": "# Tel de zetten\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een sprite voor de speler\n# herhaal tot <levens = 0>\n#   als <pijltje rechts ingedrukt> dan: neem (10) stappen\n#   als <raak ik [doel]?> dan: verander [score] met 1\n# zeg [Game over]"
+        "code": "# Stap 4: Tel de zetten\nwanneer op groene vlag wordt geklikt\nzeg [Project: Torens van Hanoi] 2 sec\nzeg [Verplaats een stapel schijven volgens de regels.] 2 sec\nmaak variabele [stap] en zet op 0\nmaak variabele [score] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Score: ] en (score) samen) 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -6817,27 +6817,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Start sprites en blokken",
         "text": "Maak een venster en een klok voor een vaste framerate.",
-        "code": "# Start sprites en blokken\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een sprite voor de speler\n# herhaal tot <levens = 0>\n#   als <pijltje rechts ingedrukt> dan: neem (10) stappen\n#   als <raak ik [doel]?> dan: verander [score] met 1\n# zeg [Game over]"
+        "code": "# Stap 1: Start sprites en blokken\nwanneer op groene vlag wordt geklikt\nzeg [Project: Ruimteschietspel] 2 sec\nzeg [Beweeg een schip en schiet op vallende vijanden.] 2 sec"
       },
       {
         "title": "Beweeg het schip",
         "text": "Lees de toetsen en houd het schip binnen het scherm.",
-        "code": "# Beweeg het schip\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een sprite voor de speler\n# herhaal tot <levens = 0>\n#   als <pijltje rechts ingedrukt> dan: neem (10) stappen\n#   als <raak ik [doel]?> dan: verander [score] met 1\n# zeg [Game over]"
+        "code": "# Stap 2: Beweeg het schip\nwanneer op groene vlag wordt geklikt\nzeg [Project: Ruimteschietspel] 2 sec\nzeg [Beweeg een schip en schiet op vallende vijanden.] 2 sec\nmaak variabele [stap] en zet op 0"
       },
       {
         "title": "Schiet kogels",
         "text": "Een lijst met rechthoeken houdt alle kogels bij.",
-        "code": "# Schiet kogels\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een sprite voor de speler\n# herhaal tot <levens = 0>\n#   als <pijltje rechts ingedrukt> dan: neem (10) stappen\n#   als <raak ik [doel]?> dan: verander [score] met 1\n# zeg [Game over]"
+        "code": "# Stap 3: Schiet kogels\nwanneer op groene vlag wordt geklikt\nzeg [Project: Ruimteschietspel] 2 sec\nzeg [Beweeg een schip en schiet op vallende vijanden.] 2 sec\nmaak variabele [stap] en zet op 0\nmaak variabele [score] en zet op 0\nverander [stap] met 1"
       },
       {
         "title": "Laat vijanden vallen",
         "text": "Beweeg vijanden en verwijder ze onderaan.",
-        "code": "# Laat vijanden vallen\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een sprite voor de speler\n# herhaal tot <levens = 0>\n#   als <pijltje rechts ingedrukt> dan: neem (10) stappen\n#   als <raak ik [doel]?> dan: verander [score] met 1\n# zeg [Game over]"
+        "code": "# Stap 4: Laat vijanden vallen\nwanneer op groene vlag wordt geklikt\nzeg [Project: Ruimteschietspel] 2 sec\nzeg [Beweeg een schip en schiet op vallende vijanden.] 2 sec\nmaak variabele [stap] en zet op 0\nmaak variabele [score] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Score: ] en (score) samen) 2 sec"
       },
       {
         "title": "Tel de score",
         "text": "Verhoog de score bij een botsing.",
-        "code": "# Tel de score\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een sprite voor de speler\n# herhaal tot <levens = 0>\n#   als <pijltje rechts ingedrukt> dan: neem (10) stappen\n#   als <raak ik [doel]?> dan: verander [score] met 1\n# zeg [Game over]"
+        "code": "# Stap 5: Tel de score\nwanneer op groene vlag wordt geklikt\nzeg [Project: Ruimteschietspel] 2 sec\nzeg [Beweeg een schip en schiet op vallende vijanden.] 2 sec\nmaak variabele [stap] en zet op 0\nmaak variabele [score] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Score: ] en (score) samen) 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -6869,27 +6869,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak de speler",
         "text": "Een rechthoek met een y-snelheid is genoeg.",
-        "code": "# Maak de speler\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een sprite voor de speler\n# herhaal tot <levens = 0>\n#   als <pijltje rechts ingedrukt> dan: neem (10) stappen\n#   als <raak ik [doel]?> dan: verander [score] met 1\n# zeg [Game over]"
+        "code": "# Stap 1: Maak de speler\nwanneer op groene vlag wordt geklikt\nzeg [Project: Eindeloze renner] 2 sec\nzeg [Laat een kat springen over obstakels.] 2 sec"
       },
       {
         "title": "Voeg zwaartekracht toe",
         "text": "De speler valt tot hij de grond raakt.",
-        "code": "# Voeg zwaartekracht toe\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een sprite voor de speler\n# herhaal tot <levens = 0>\n#   als <pijltje rechts ingedrukt> dan: neem (10) stappen\n#   als <raak ik [doel]?> dan: verander [score] met 1\n# zeg [Game over]"
+        "code": "# Stap 2: Voeg zwaartekracht toe\nwanneer op groene vlag wordt geklikt\nzeg [Project: Eindeloze renner] 2 sec\nzeg [Laat een kat springen over obstakels.] 2 sec\nmaak variabele [stap] en zet op 0"
       },
       {
         "title": "Beweeg de kat",
         "text": "Werk de positie bij en stop op de grond.",
-        "code": "# Beweeg de kat\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een sprite voor de speler\n# herhaal tot <levens = 0>\n#   als <pijltje rechts ingedrukt> dan: neem (10) stappen\n#   als <raak ik [doel]?> dan: verander [score] met 1\n# zeg [Game over]"
+        "code": "# Stap 3: Beweeg de kat\nwanneer op groene vlag wordt geklikt\nzeg [Project: Eindeloze renner] 2 sec\nzeg [Laat een kat springen over obstakels.] 2 sec\nmaak variabele [stap] en zet op 0\nmaak variabele [score] en zet op 0\nverander [stap] met 1"
       },
       {
         "title": "Laat obstakels komen",
         "text": "Beweeg een blok naar links en reset het voorbij de rand.",
-        "code": "# Laat obstakels komen\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een sprite voor de speler\n# herhaal tot <levens = 0>\n#   als <pijltje rechts ingedrukt> dan: neem (10) stappen\n#   als <raak ik [doel]?> dan: verander [score] met 1\n# zeg [Game over]"
+        "code": "# Stap 4: Laat obstakels komen\nwanneer op groene vlag wordt geklikt\nzeg [Project: Eindeloze renner] 2 sec\nzeg [Laat een kat springen over obstakels.] 2 sec\nmaak variabele [stap] en zet op 0\nmaak variabele [score] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Score: ] en (score) samen) 2 sec"
       },
       {
         "title": "Tel de score en herstart",
         "text": "Stop bij een botsing en toon de score.",
-        "code": "# Tel de score en herstart\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een sprite voor de speler\n# herhaal tot <levens = 0>\n#   als <pijltje rechts ingedrukt> dan: neem (10) stappen\n#   als <raak ik [doel]?> dan: verander [score] met 1\n# zeg [Game over]"
+        "code": "# Stap 5: Tel de score en herstart\nwanneer op groene vlag wordt geklikt\nzeg [Project: Eindeloze renner] 2 sec\nzeg [Laat een kat springen over obstakels.] 2 sec\nmaak variabele [stap] en zet op 0\nmaak variabele [score] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Score: ] en (score) samen) 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -6921,22 +6921,22 @@ export const IDEAS_PART_1 = [
       {
         "title": "Stel de beginwaarden in",
         "text": "Hoogte, snelheid en tijd beginnen bij nul.",
-        "code": "# Stel de beginwaarden in\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak [meting] 1.2\n# herhaal (5)\n#   zeg [Meting: ...]\n#   verander [meting] met 0.5"
+        "code": "# Stap 1: Stel de beginwaarden in\nwanneer op groene vlag wordt geklikt\nzeg [Project: Zwaartekracht-simulatie] 2 sec\nzeg [Simuleer vallende objecten met echte natuurkunde.] 2 sec"
       },
       {
         "title": "Simuleer de val",
         "text": "Versnel en werk de positie bij.",
-        "code": "# Simuleer de val\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak [meting] 1.2\n# herhaal (5)\n#   zeg [Meting: ...]\n#   verander [meting] met 0.5"
+        "code": "# Stap 2: Simuleer de val\nwanneer op groene vlag wordt geklikt\nzeg [Project: Zwaartekracht-simulatie] 2 sec\nzeg [Simuleer vallende objecten met echte natuurkunde.] 2 sec\nmaak variabele [stap] en zet op 0"
       },
       {
         "title": "Vergelijk met de formule",
         "text": "De theoretische valtijd is wortel van 2h/g.",
-        "code": "# Vergelijk met de formule\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak [meting] 1.2\n# herhaal (5)\n#   zeg [Meting: ...]\n#   verander [meting] met 0.5"
+        "code": "# Stap 3: Vergelijk met de formule\nwanneer op groene vlag wordt geklikt\nzeg [Project: Zwaartekracht-simulatie] 2 sec\nzeg [Simuleer vallende objecten met echte natuurkunde.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec"
       },
       {
         "title": "Maak een grafiek",
         "text": "Print een eenvoudige tekstgrafiek of gebruik tekenblokken.",
-        "code": "# Maak een grafiek\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak [meting] 1.2\n# herhaal (5)\n#   zeg [Meting: ...]\n#   verander [meting] met 0.5"
+        "code": "# Stap 4: Maak een grafiek\nwanneer op groene vlag wordt geklikt\nzeg [Project: Zwaartekracht-simulatie] 2 sec\nzeg [Simuleer vallende objecten met echte natuurkunde.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -6968,22 +6968,22 @@ export const IDEAS_PART_1 = [
       {
         "title": "Kies de groeivoet",
         "text": "Een plant groeit sneller als er meer bladeren zijn.",
-        "code": "# Kies de groeivoet\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak [meting] 1.2\n# herhaal (5)\n#   zeg [Meting: ...]\n#   verander [meting] met 0.5"
+        "code": "# Stap 1: Kies de groeivoet\nwanneer op groene vlag wordt geklikt\nzeg [Project: Plantengroei simuleren] 2 sec\nzeg [Modelleer hoe een plant groeit met licht en water.] 2 sec"
       },
       {
         "title": "Simuleer per dag",
         "text": "Beperk de groei door de kleinste factor.",
-        "code": "# Simuleer per dag\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak [meting] 1.2\n# herhaal (5)\n#   zeg [Meting: ...]\n#   verander [meting] met 0.5"
+        "code": "# Stap 2: Simuleer per dag\nwanneer op groene vlag wordt geklikt\nzeg [Project: Plantengroei simuleren] 2 sec\nzeg [Modelleer hoe een plant groeit met licht en water.] 2 sec\nmaak variabele [stap] en zet op 0"
       },
       {
         "title": "Voeg een maximum toe",
         "text": "Planten groeien niet eindeloos.",
-        "code": "# Voeg een maximum toe\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak [meting] 1.2\n# herhaal (5)\n#   zeg [Meting: ...]\n#   verander [meting] met 0.5"
+        "code": "# Stap 3: Voeg een maximum toe\nwanneer op groene vlag wordt geklikt\nzeg [Project: Plantengroei simuleren] 2 sec\nzeg [Modelleer hoe een plant groeit met licht en water.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec"
       },
       {
         "title": "Vergelijk omstandigheden",
         "text": "Test weinig water versus veel licht.",
-        "code": "# Vergelijk omstandigheden\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak [meting] 1.2\n# herhaal (5)\n#   zeg [Meting: ...]\n#   verander [meting] met 0.5"
+        "code": "# Stap 4: Vergelijk omstandigheden\nwanneer op groene vlag wordt geklikt\nzeg [Project: Plantengroei simuleren] 2 sec\nzeg [Modelleer hoe een plant groeit met licht en water.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -7015,22 +7015,22 @@ export const IDEAS_PART_1 = [
       {
         "title": "Modelleer de ster",
         "text": "De helderheid is bijna constant.",
-        "code": "# Modelleer de ster\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak [meting] 1.2\n# herhaal (5)\n#   zeg [Meting: ...]\n#   verander [meting] met 0.5"
+        "code": "# Stap 1: Modelleer de ster\nwanneer op groene vlag wordt geklikt\nzeg [Project: Exoplaneet-transit] 2 sec\nzeg [Simuleer een dip in het licht van een ster.] 2 sec"
       },
       {
         "title": "Voeg een transit toe",
         "text": "Als de planeet voor de ster langs gaat, daalt de helderheid.",
-        "code": "# Voeg een transit toe\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak [meting] 1.2\n# herhaal (5)\n#   zeg [Meting: ...]\n#   verander [meting] met 0.5"
+        "code": "# Stap 2: Voeg een transit toe\nwanneer op groene vlag wordt geklikt\nzeg [Project: Exoplaneet-transit] 2 sec\nzeg [Simuleer een dip in het licht van een ster.] 2 sec\nmaak variabele [stap] en zet op 0"
       },
       {
         "title": "Maak een lichtcurve",
         "text": "Print de waarden als een grafiek in de terminal.",
-        "code": "# Maak een lichtcurve\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak [meting] 1.2\n# herhaal (5)\n#   zeg [Meting: ...]\n#   verander [meting] met 0.5"
+        "code": "# Stap 3: Maak een lichtcurve\nwanneer op groene vlag wordt geklikt\nzeg [Project: Exoplaneet-transit] 2 sec\nzeg [Simuleer een dip in het licht van een ster.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec"
       },
       {
         "title": "Bereken de periode",
         "text": "Herhaal de dip en meet de afstand tussen twee dips.",
-        "code": "# Bereken de periode\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak [meting] 1.2\n# herhaal (5)\n#   zeg [Meting: ...]\n#   verander [meting] met 0.5"
+        "code": "# Stap 4: Bereken de periode\nwanneer op groene vlag wordt geklikt\nzeg [Project: Exoplaneet-transit] 2 sec\nzeg [Simuleer een dip in het licht van een ster.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -7062,22 +7062,22 @@ export const IDEAS_PART_1 = [
       {
         "title": "Bereken de pH",
         "text": "pH is het negatieve logaritme van de concentratie H+.",
-        "code": "# Bereken de pH\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak [meting] 1.2\n# herhaal (5)\n#   zeg [Meting: ...]\n#   verander [meting] met 0.5"
+        "code": "# Stap 1: Bereken de pH\nwanneer op groene vlag wordt geklikt\nzeg [Project: pH-simulator] 2 sec\nzeg [Bereken de pH van een oplossing en toon de kleur.] 2 sec"
       },
       {
         "title": "Kies een kleur",
         "text": "Elk pH-bereik krijgt een eigen kleur.",
-        "code": "# Kies een kleur\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak [meting] 1.2\n# herhaal (5)\n#   zeg [Meting: ...]\n#   verander [meting] met 0.5"
+        "code": "# Stap 2: Kies een kleur\nwanneer op groene vlag wordt geklikt\nzeg [Project: pH-simulator] 2 sec\nzeg [Bereken de pH van een oplossing en toon de kleur.] 2 sec\nmaak variabele [stap] en zet op 0"
       },
       {
         "title": "Test bekende waarden",
         "text": "Maagzuur, water en zeep hebben verschillende pH's.",
-        "code": "# Test bekende waarden\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak [meting] 1.2\n# herhaal (5)\n#   zeg [Meting: ...]\n#   verander [meting] met 0.5"
+        "code": "# Stap 3: Test bekende waarden\nwanneer op groene vlag wordt geklikt\nzeg [Project: pH-simulator] 2 sec\nzeg [Bereken de pH van een oplossing en toon de kleur.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec"
       },
       {
         "title": "Maak een schaal",
         "text": "Toon de volledige pH-schaal van 0 tot 14.",
-        "code": "# Maak een schaal\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak [meting] 1.2\n# herhaal (5)\n#   zeg [Meting: ...]\n#   verander [meting] met 0.5"
+        "code": "# Stap 4: Maak een schaal\nwanneer op groene vlag wordt geklikt\nzeg [Project: pH-simulator] 2 sec\nzeg [Bereken de pH van een oplossing en toon de kleur.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -7109,22 +7109,22 @@ export const IDEAS_PART_1 = [
       {
         "title": "Stel de beginsnelheid in",
         "text": "Splits de snelheid in horizontaal en verticaal.",
-        "code": "# Stel de beginsnelheid in\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak [meting] 1.2\n# herhaal (5)\n#   zeg [Meting: ...]\n#   verander [meting] met 0.5"
+        "code": "# Stap 1: Stel de beginsnelheid in\nwanneer op groene vlag wordt geklikt\nzeg [Project: Projectielbaan] 2 sec\nzeg [Bereken waar een bal landt bij een schuine worp.] 2 sec"
       },
       {
         "title": "Simuleer de baan",
         "text": "De horizontale snelheid blijft gelijk; de verticale verandert.",
-        "code": "# Simuleer de baan\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak [meting] 1.2\n# herhaal (5)\n#   zeg [Meting: ...]\n#   verander [meting] met 0.5"
+        "code": "# Stap 2: Simuleer de baan\nwanneer op groene vlag wordt geklikt\nzeg [Project: Projectielbaan] 2 sec\nzeg [Bereken waar een bal landt bij een schuine worp.] 2 sec\nmaak variabele [stap] en zet op 0"
       },
       {
         "title": "Vergelijk met de formule",
         "text": "De theoretische afstand is v² sin(2θ) / g.",
-        "code": "# Vergelijk met de formule\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak [meting] 1.2\n# herhaal (5)\n#   zeg [Meting: ...]\n#   verander [meting] met 0.5"
+        "code": "# Stap 3: Vergelijk met de formule\nwanneer op groene vlag wordt geklikt\nzeg [Project: Projectielbaan] 2 sec\nzeg [Bereken waar een bal landt bij een schuine worp.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec"
       },
       {
         "title": "Maak een baan",
         "text": "Print de baan als tekstgrafiek.",
-        "code": "# Maak een baan\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak [meting] 1.2\n# herhaal (5)\n#   zeg [Meting: ...]\n#   verander [meting] met 0.5"
+        "code": "# Stap 4: Maak een baan\nwanneer op groene vlag wordt geklikt\nzeg [Project: Projectielbaan] 2 sec\nzeg [Bereken waar een bal landt bij een schuine worp.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -7156,22 +7156,22 @@ export const IDEAS_PART_1 = [
       {
         "title": "Kies de parameters",
         "text": "Prooien groeien; roofdieren eten prooien.",
-        "code": "# Kies de parameters\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak [meting] 1.2\n# herhaal (5)\n#   zeg [Meting: ...]\n#   verander [meting] met 0.5"
+        "code": "# Stap 1: Kies de parameters\nwanneer op groene vlag wordt geklikt\nzeg [Project: Ecosysteem simuleren] 2 sec\nzeg [Simuleer prooien en roofdieren in een eenvoudig ecosysteem.] 2 sec"
       },
       {
         "title": "Werk één stap bij",
         "text": "De Lotka-Volterra-vergelijkingen beschrijven de verandering.",
-        "code": "# Werk één stap bij\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak [meting] 1.2\n# herhaal (5)\n#   zeg [Meting: ...]\n#   verander [meting] met 0.5"
+        "code": "# Stap 2: Werk één stap bij\nwanneer op groene vlag wordt geklikt\nzeg [Project: Ecosysteem simuleren] 2 sec\nzeg [Simuleer prooien en roofdieren in een eenvoudig ecosysteem.] 2 sec\nmaak variabele [stap] en zet op 0"
       },
       {
         "title": "Voeg een ondergrens toe",
         "text": "Populaties kunnen niet negatief worden.",
-        "code": "# Voeg een ondergrens toe\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak [meting] 1.2\n# herhaal (5)\n#   zeg [Meting: ...]\n#   verander [meting] met 0.5"
+        "code": "# Stap 3: Voeg een ondergrens toe\nwanneer op groene vlag wordt geklikt\nzeg [Project: Ecosysteem simuleren] 2 sec\nzeg [Simuleer prooien en roofdieren in een eenvoudig ecosysteem.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec"
       },
       {
         "title": "Test een andere startwaarde",
         "text": "Kleine veranderingen kunnen grote gevolgen hebben.",
-        "code": "# Test een andere startwaarde\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak [meting] 1.2\n# herhaal (5)\n#   zeg [Meting: ...]\n#   verander [meting] met 0.5"
+        "code": "# Stap 4: Test een andere startwaarde\nwanneer op groene vlag wordt geklikt\nzeg [Project: Ecosysteem simuleren] 2 sec\nzeg [Simuleer prooien en roofdieren in een eenvoudig ecosysteem.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -7203,22 +7203,22 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak een atoomtabel",
         "text": "De waarden zijn afgeronde atoommassa's.",
-        "code": "# Maak een atoomtabel\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak [meting] 1.2\n# herhaal (5)\n#   zeg [Meting: ...]\n#   verander [meting] met 0.5"
+        "code": "# Stap 1: Maak een atoomtabel\nwanneer op groene vlag wordt geklikt\nzeg [Project: Molecuulmassa berekenen] 2 sec\nzeg [Bereken de massa van een molecuul uit een formule.] 2 sec"
       },
       {
         "title": "Lees een formule",
         "text": "Ondersteun letters en kleine getallen.",
-        "code": "# Lees een formule\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak [meting] 1.2\n# herhaal (5)\n#   zeg [Meting: ...]\n#   verander [meting] met 0.5"
+        "code": "# Stap 2: Lees een formule\nwanneer op groene vlag wordt geklikt\nzeg [Project: Molecuulmassa berekenen] 2 sec\nzeg [Bereken de massa van een molecuul uit een formule.] 2 sec\nmaak variabele [stap] en zet op 0"
       },
       {
         "title": "Bereken de massa",
         "text": "Vermenigvuldig elk atoom met zijn aantal.",
-        "code": "# Bereken de massa\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak [meting] 1.2\n# herhaal (5)\n#   zeg [Meting: ...]\n#   verander [meting] met 0.5"
+        "code": "# Stap 3: Bereken de massa\nwanneer op groene vlag wordt geklikt\nzeg [Project: Molecuulmassa berekenen] 2 sec\nzeg [Bereken de massa van een molecuul uit een formule.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec"
       },
       {
         "title": "Test meerdere stoffen",
         "text": "Controleer of de uitkomsten kloppen.",
-        "code": "# Test meerdere stoffen\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak [meting] 1.2\n# herhaal (5)\n#   zeg [Meting: ...]\n#   verander [meting] met 0.5"
+        "code": "# Stap 4: Test meerdere stoffen\nwanneer op groene vlag wordt geklikt\nzeg [Project: Molecuulmassa berekenen] 2 sec\nzeg [Bereken de massa van een molecuul uit een formule.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -7250,22 +7250,22 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak een raster",
         "text": "Een lijst met rijen bevat temperaturen.",
-        "code": "# Maak een raster\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak [meting] 1.2\n# herhaal (5)\n#   zeg [Meting: ...]\n#   verander [meting] met 0.5"
+        "code": "# Stap 1: Maak een raster\nwanneer op groene vlag wordt geklikt\nzeg [Project: Warmteverspreiding] 2 sec\nzeg [Simuleer hoe warmte zich verspreidt door een plaat.] 2 sec"
       },
       {
         "title": "Werk één stap bij",
         "text": "Elke cel wordt het gemiddelde van zijn buren.",
-        "code": "# Werk één stap bij\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak [meting] 1.2\n# herhaal (5)\n#   zeg [Meting: ...]\n#   verander [meting] met 0.5"
+        "code": "# Stap 2: Werk één stap bij\nwanneer op groene vlag wordt geklikt\nzeg [Project: Warmteverspreiding] 2 sec\nzeg [Simuleer hoe warmte zich verspreidt door een plaat.] 2 sec\nmaak variabele [stap] en zet op 0"
       },
       {
         "title": "Herhaal en toon",
         "text": "Na veel stappen is de warmte verdeeld.",
-        "code": "# Herhaal en toon\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak [meting] 1.2\n# herhaal (5)\n#   zeg [Meting: ...]\n#   verander [meting] met 0.5"
+        "code": "# Stap 3: Herhaal en toon\nwanneer op groene vlag wordt geklikt\nzeg [Project: Warmteverspreiding] 2 sec\nzeg [Simuleer hoe warmte zich verspreidt door een plaat.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec"
       },
       {
         "title": "Voeg een warmtebron toe",
         "text": "Houd één cel op een vaste temperatuur.",
-        "code": "# Voeg een warmtebron toe\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak [meting] 1.2\n# herhaal (5)\n#   zeg [Meting: ...]\n#   verander [meting] met 0.5"
+        "code": "# Stap 4: Voeg een warmtebron toe\nwanneer op groene vlag wordt geklikt\nzeg [Project: Warmteverspreiding] 2 sec\nzeg [Simuleer hoe warmte zich verspreidt door een plaat.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -7297,22 +7297,22 @@ export const IDEAS_PART_1 = [
       {
         "title": "Toon het formulier",
         "text": "Een eenvoudig formulier met een e-mailveld.",
-        "code": "# Toon het formulier\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# zeg [Welkom bij Nieuwsbrief-aanmelding]\n# vraag [Wat wil je doen?] en wacht\n# als <(antwoord) = [start]> dan: zeg [Je bent gestart!]\n# verander [score] met 1"
+        "code": "# Stap 1: Toon het formulier\nwanneer op groene vlag wordt geklikt\nzeg [Project: Nieuwsbrief-aanmelding] 2 sec\nzeg [Verzamel e-mailadressen via een Scratch-project-formulier.] 2 sec"
       },
       {
         "title": "Controleer het adres",
         "text": "Een simpele controle op een apenstaart en een punt.",
-        "code": "# Controleer het adres\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# zeg [Welkom bij Nieuwsbrief-aanmelding]\n# vraag [Wat wil je doen?] en wacht\n# als <(antwoord) = [start]> dan: zeg [Je bent gestart!]\n# verander [score] met 1"
+        "code": "# Stap 2: Controleer het adres\nwanneer op groene vlag wordt geklikt\nzeg [Project: Nieuwsbrief-aanmelding] 2 sec\nzeg [Verzamel e-mailadressen via een Scratch-project-formulier.] 2 sec\nmaak variabele [stap] en zet op 0"
       },
       {
         "title": "Sla de aanmelding op",
         "text": "Voorkom dubbele adressen.",
-        "code": "# Sla de aanmelding op\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# zeg [Welkom bij Nieuwsbrief-aanmelding]\n# vraag [Wat wil je doen?] en wacht\n# als <(antwoord) = [start]> dan: zeg [Je bent gestart!]\n# verander [score] met 1"
+        "code": "# Stap 3: Sla de aanmelding op\nwanneer op groene vlag wordt geklikt\nzeg [Project: Nieuwsbrief-aanmelding] 2 sec\nzeg [Verzamel e-mailadressen via een Scratch-project-formulier.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec"
       },
       {
         "title": "Toon het aantal aanmeldingen",
         "text": "Een beheerroute geeft inzicht.",
-        "code": "# Toon het aantal aanmeldingen\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# zeg [Welkom bij Nieuwsbrief-aanmelding]\n# vraag [Wat wil je doen?] en wacht\n# als <(antwoord) = [start]> dan: zeg [Je bent gestart!]\n# verander [score] met 1"
+        "code": "# Stap 4: Toon het aantal aanmeldingen\nwanneer op groene vlag wordt geklikt\nzeg [Project: Nieuwsbrief-aanmelding] 2 sec\nzeg [Verzamel e-mailadressen via een Scratch-project-formulier.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -7344,22 +7344,22 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak een itemlijst",
         "text": "Een paar voorbeelditems met een id.",
-        "code": "# Maak een itemlijst\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# zeg [Welkom bij Favorieten bewaren]\n# vraag [Wat wil je doen?] en wacht\n# als <(antwoord) = [start]> dan: zeg [Je bent gestart!]\n# verander [score] met 1"
+        "code": "# Stap 1: Maak een itemlijst\nwanneer op groene vlag wordt geklikt\nzeg [Project: Favorieten bewaren] 2 sec\nzeg [Laat bezoekers favorieten opslaan in een cookie.] 2 sec"
       },
       {
         "title": "Toon de items",
         "text": "Elk item krijgt een knop om te favorieten.",
-        "code": "# Toon de items\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# zeg [Welkom bij Favorieten bewaren]\n# vraag [Wat wil je doen?] en wacht\n# als <(antwoord) = [start]> dan: zeg [Je bent gestart!]\n# verander [score] met 1"
+        "code": "# Stap 2: Toon de items\nwanneer op groene vlag wordt geklikt\nzeg [Project: Favorieten bewaren] 2 sec\nzeg [Laat bezoekers favorieten opslaan in een cookie.] 2 sec\nmaak variabele [stap] en zet op 0"
       },
       {
         "title": "Wissel de favoriet",
         "text": "Voeg toe of verwijder uit de sessielijst.",
-        "code": "# Wissel de favoriet\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# zeg [Welkom bij Favorieten bewaren]\n# vraag [Wat wil je doen?] en wacht\n# als <(antwoord) = [start]> dan: zeg [Je bent gestart!]\n# verander [score] met 1"
+        "code": "# Stap 3: Wissel de favoriet\nwanneer op groene vlag wordt geklikt\nzeg [Project: Favorieten bewaren] 2 sec\nzeg [Laat bezoekers favorieten opslaan in een cookie.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec"
       },
       {
         "title": "Toon alleen favorieten",
         "text": "Een filterroute maakt de lijst bruikbaar.",
-        "code": "# Toon alleen favorieten\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# zeg [Welkom bij Favorieten bewaren]\n# vraag [Wat wil je doen?] en wacht\n# als <(antwoord) = [start]> dan: zeg [Je bent gestart!]\n# verander [score] met 1"
+        "code": "# Stap 4: Toon alleen favorieten\nwanneer op groene vlag wordt geklikt\nzeg [Project: Favorieten bewaren] 2 sec\nzeg [Laat bezoekers favorieten opslaan in een cookie.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -7391,22 +7391,22 @@ export const IDEAS_PART_1 = [
       {
         "title": "Verzamel je pagina's",
         "text": "Een lijst met paden is genoeg.",
-        "code": "# Verzamel je pagina's\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# zeg [Welkom bij Sitemap maken]\n# vraag [Wat wil je doen?] en wacht\n# als <(antwoord) = [start]> dan: zeg [Je bent gestart!]\n# verander [score] met 1"
+        "code": "# Stap 1: Verzamel je pagina's\nwanneer op groene vlag wordt geklikt\nzeg [Project: Sitemap maken] 2 sec\nzeg [Genereer een sitemap.xml voor je website.] 2 sec"
       },
       {
         "title": "Bouw de XML",
         "text": "Elke URL krijgt een loc en een prioriteit.",
-        "code": "# Bouw de XML\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# zeg [Welkom bij Sitemap maken]\n# vraag [Wat wil je doen?] en wacht\n# als <(antwoord) = [start]> dan: zeg [Je bent gestart!]\n# verander [score] met 1"
+        "code": "# Stap 2: Bouw de XML\nwanneer op groene vlag wordt geklikt\nzeg [Project: Sitemap maken] 2 sec\nzeg [Genereer een sitemap.xml voor je website.] 2 sec\nmaak variabele [stap] en zet op 0"
       },
       {
         "title": "Schrijf het bestand",
         "text": "Sla de sitemap op in je webmap.",
-        "code": "# Schrijf het bestand\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# zeg [Welkom bij Sitemap maken]\n# vraag [Wat wil je doen?] en wacht\n# als <(antwoord) = [start]> dan: zeg [Je bent gestart!]\n# verander [score] met 1"
+        "code": "# Stap 3: Schrijf het bestand\nwanneer op groene vlag wordt geklikt\nzeg [Project: Sitemap maken] 2 sec\nzeg [Genereer een sitemap.xml voor je website.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec"
       },
       {
         "title": "Valideer de XML",
         "text": "Gebruik een parser om te controleren of het bestand klopt.",
-        "code": "# Valideer de XML\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# zeg [Welkom bij Sitemap maken]\n# vraag [Wat wil je doen?] en wacht\n# als <(antwoord) = [start]> dan: zeg [Je bent gestart!]\n# verander [score] met 1"
+        "code": "# Stap 4: Valideer de XML\nwanneer op groene vlag wordt geklikt\nzeg [Project: Sitemap maken] 2 sec\nzeg [Genereer een sitemap.xml voor je website.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -7438,22 +7438,22 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak een endpoint",
         "text": "Accepteer alleen POST met JSON.",
-        "code": "# Maak een endpoint\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# zeg [Welkom bij Webhook-ontvanger]\n# vraag [Wat wil je doen?] en wacht\n# als <(antwoord) = [start]> dan: zeg [Je bent gestart!]\n# verander [score] met 1"
+        "code": "# Stap 1: Maak een endpoint\nwanneer op groene vlag wordt geklikt\nzeg [Project: Webhook-ontvanger] 2 sec\nzeg [Ontvang JSON-berichten van een andere dienst.] 2 sec"
       },
       {
         "title": "Controleer een geheim",
         "text": "Een gedeeld token in de header voorkomt misbruik.",
-        "code": "# Controleer een geheim\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# zeg [Welkom bij Webhook-ontvanger]\n# vraag [Wat wil je doen?] en wacht\n# als <(antwoord) = [start]> dan: zeg [Je bent gestart!]\n# verander [score] met 1"
+        "code": "# Stap 2: Controleer een geheim\nwanneer op groene vlag wordt geklikt\nzeg [Project: Webhook-ontvanger] 2 sec\nzeg [Ontvang JSON-berichten van een andere dienst.] 2 sec\nmaak variabele [stap] en zet op 0"
       },
       {
         "title": "Log het bericht",
         "text": "Schrijf een paar veilige velden naar een logbestand.",
-        "code": "# Log het bericht\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# zeg [Welkom bij Webhook-ontvanger]\n# vraag [Wat wil je doen?] en wacht\n# als <(antwoord) = [start]> dan: zeg [Je bent gestart!]\n# verander [score] met 1"
+        "code": "# Stap 3: Log het bericht\nwanneer op groene vlag wordt geklikt\nzeg [Project: Webhook-ontvanger] 2 sec\nzeg [Ontvang JSON-berichten van een andere dienst.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec"
       },
       {
         "title": "Test lokaal",
         "text": "Gebruik curl of fetch om een bericht te sturen.",
-        "code": "# Test lokaal\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# zeg [Welkom bij Webhook-ontvanger]\n# vraag [Wat wil je doen?] en wacht\n# als <(antwoord) = [start]> dan: zeg [Je bent gestart!]\n# verander [score] met 1"
+        "code": "# Stap 4: Test lokaal\nwanneer op groene vlag wordt geklikt\nzeg [Project: Webhook-ontvanger] 2 sec\nzeg [Ontvang JSON-berichten van een andere dienst.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -7485,22 +7485,22 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak een uploadformulier",
         "text": "Gebruik multipart en beperk de bestandstypes.",
-        "code": "# Maak een uploadformulier\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# zeg [Welkom bij CSV uploaden]\n# vraag [Wat wil je doen?] en wacht\n# als <(antwoord) = [start]> dan: zeg [Je bent gestart!]\n# verander [score] met 1"
+        "code": "# Stap 1: Maak een uploadformulier\nwanneer op groene vlag wordt geklikt\nzeg [Project: CSV uploaden] 2 sec\nzeg [Laat een gebruiker een CSV uploaden en toon een samenvatting.] 2 sec"
       },
       {
         "title": "Lees de CSV",
         "text": "Decodeer als utf-8 en gebruik DictReader.",
-        "code": "# Lees de CSV\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# zeg [Welkom bij CSV uploaden]\n# vraag [Wat wil je doen?] en wacht\n# als <(antwoord) = [start]> dan: zeg [Je bent gestart!]\n# verander [score] met 1"
+        "code": "# Stap 2: Lees de CSV\nwanneer op groene vlag wordt geklikt\nzeg [Project: CSV uploaden] 2 sec\nzeg [Laat een gebruiker een CSV uploaden en toon een samenvatting.] 2 sec\nmaak variabele [stap] en zet op 0"
       },
       {
         "title": "Toon een voorbeeld",
         "text": "Laat de eerste regels zien in een tabel.",
-        "code": "# Toon een voorbeeld\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# zeg [Welkom bij CSV uploaden]\n# vraag [Wat wil je doen?] en wacht\n# als <(antwoord) = [start]> dan: zeg [Je bent gestart!]\n# verander [score] met 1"
+        "code": "# Stap 3: Toon een voorbeeld\nwanneer op groene vlag wordt geklikt\nzeg [Project: CSV uploaden] 2 sec\nzeg [Laat een gebruiker een CSV uploaden en toon een samenvatting.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec"
       },
       {
         "title": "Beperk de grootte",
         "text": "Voorkom dat iemand een enorm bestand uploadt.",
-        "code": "# Beperk de grootte\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# zeg [Welkom bij CSV uploaden]\n# vraag [Wat wil je doen?] en wacht\n# als <(antwoord) = [start]> dan: zeg [Je bent gestart!]\n# verander [score] met 1"
+        "code": "# Stap 4: Beperk de grootte\nwanneer op groene vlag wordt geklikt\nzeg [Project: CSV uploaden] 2 sec\nzeg [Laat een gebruiker een CSV uploaden en toon een samenvatting.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -7532,22 +7532,22 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak een 404-pagina",
         "text": "Registreer een handler voor not found.",
-        "code": "# Maak een 404-pagina\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# zeg [Welkom bij Eigen foutpagina's]\n# vraag [Wat wil je doen?] en wacht\n# als <(antwoord) = [start]> dan: zeg [Je bent gestart!]\n# verander [score] met 1"
+        "code": "# Stap 1: Maak een 404-pagina\nwanneer op groene vlag wordt geklikt\nzeg [Project: Eigen foutpagina's] 2 sec\nzeg [Maak vriendelijke 404- en 500-pagina's.] 2 sec"
       },
       {
         "title": "Maak de template",
         "text": "Een korte uitleg en een link terug naar huis.",
-        "code": "# Maak de template\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# zeg [Welkom bij Eigen foutpagina's]\n# vraag [Wat wil je doen?] en wacht\n# als <(antwoord) = [start]> dan: zeg [Je bent gestart!]\n# verander [score] met 1"
+        "code": "# Stap 2: Maak de template\nwanneer op groene vlag wordt geklikt\nzeg [Project: Eigen foutpagina's] 2 sec\nzeg [Maak vriendelijke 404- en 500-pagina's.] 2 sec\nmaak variabele [stap] en zet op 0"
       },
       {
         "title": "Vang serverfouten op",
         "text": "Toon nooit interne foutdetails aan bezoekers.",
-        "code": "# Vang serverfouten op\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# zeg [Welkom bij Eigen foutpagina's]\n# vraag [Wat wil je doen?] en wacht\n# als <(antwoord) = [start]> dan: zeg [Je bent gestart!]\n# verander [score] met 1"
+        "code": "# Stap 3: Vang serverfouten op\nwanneer op groene vlag wordt geklikt\nzeg [Project: Eigen foutpagina's] 2 sec\nzeg [Maak vriendelijke 404- en 500-pagina's.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec"
       },
       {
         "title": "Test de routes",
         "text": "Vraag een onbekend pad op en controleer de statuscode.",
-        "code": "# Test de routes\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# zeg [Welkom bij Eigen foutpagina's]\n# vraag [Wat wil je doen?] en wacht\n# als <(antwoord) = [start]> dan: zeg [Je bent gestart!]\n# verander [score] met 1"
+        "code": "# Stap 4: Test de routes\nwanneer op groene vlag wordt geklikt\nzeg [Project: Eigen foutpagina's] 2 sec\nzeg [Maak vriendelijke 404- en 500-pagina's.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -7579,22 +7579,22 @@ export const IDEAS_PART_1 = [
       {
         "title": "Zie het gevaar",
         "text": "Een naam met .. kan buiten de bedoelde map wijzen.",
-        "code": "# Zie het gevaar\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Kies een wachtwoord:] en wacht\n# als <lengte van [antwoord] > 8> dan: zeg [Sterk wachtwoord]\n# anders: zeg [Maak je wachtwoord langer]"
+        "code": "# Stap 1: Zie het gevaar\nwanneer op groene vlag wordt geklikt\nzeg [Project: Veilige bestandsnamen] 2 sec\nzeg [Maak gebruikersinvoer veilig voor bestandsnamen.] 2 sec"
       },
       {
         "title": "Schoon de naam op",
         "text": "Behoud alleen letters, cijfers, punt, streep en underscore.",
-        "code": "# Schoon de naam op\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Kies een wachtwoord:] en wacht\n# als <lengte van [antwoord] > 8> dan: zeg [Sterk wachtwoord]\n# anders: zeg [Maak je wachtwoord langer]"
+        "code": "# Stap 2: Schoon de naam op\nwanneer op groene vlag wordt geklikt\nzeg [Project: Veilige bestandsnamen] 2 sec\nzeg [Maak gebruikersinvoer veilig voor bestandsnamen.] 2 sec\nmaak variabele [stap] en zet op 0"
       },
       {
         "title": "Controleer de eindmap",
         "text": "De opgeloste locatie moet binnen de uploadmap blijven.",
-        "code": "# Controleer de eindmap\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Kies een wachtwoord:] en wacht\n# als <lengte van [antwoord] > 8> dan: zeg [Sterk wachtwoord]\n# anders: zeg [Maak je wachtwoord langer]"
+        "code": "# Stap 3: Controleer de eindmap\nwanneer op groene vlag wordt geklikt\nzeg [Project: Veilige bestandsnamen] 2 sec\nzeg [Maak gebruikersinvoer veilig voor bestandsnamen.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec"
       },
       {
         "title": "Test aanvallen",
         "text": "Probeer paden met .. en met schuine strepen.",
-        "code": "# Test aanvallen\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Kies een wachtwoord:] en wacht\n# als <lengte van [antwoord] > 8> dan: zeg [Sterk wachtwoord]\n# anders: zeg [Maak je wachtwoord langer]"
+        "code": "# Stap 4: Test aanvallen\nwanneer op groene vlag wordt geklikt\nzeg [Project: Veilige bestandsnamen] 2 sec\nzeg [Maak gebruikersinvoer veilig voor bestandsnamen.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -7626,27 +7626,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak testregels",
         "text": "Gebruik verzonnen gegevens.",
-        "code": "# Maak testregels\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Kies een wachtwoord:] en wacht\n# als <lengte van [antwoord] > 8> dan: zeg [Sterk wachtwoord]\n# anders: zeg [Maak je wachtwoord langer]"
+        "code": "# Stap 1: Maak testregels\nwanneer op groene vlag wordt geklikt\nzeg [Project: Gevoelige data maskeren] 2 sec\nzeg [Verwijder e-mailadressen en tokens uit logregels.] 2 sec"
       },
       {
         "title": "Maskeer e-mailadressen",
         "text": "Vervang het deel voor de apenstaart.",
-        "code": "# Maskeer e-mailadressen\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Kies een wachtwoord:] en wacht\n# als <lengte van [antwoord] > 8> dan: zeg [Sterk wachtwoord]\n# anders: zeg [Maak je wachtwoord langer]"
+        "code": "# Stap 2: Maskeer e-mailadressen\nwanneer op groene vlag wordt geklikt\nzeg [Project: Gevoelige data maskeren] 2 sec\nzeg [Verwijder e-mailadressen en tokens uit logregels.] 2 sec"
       },
       {
         "title": "Maskeer tokens",
         "text": "Vervang waarden achter token= of password=.",
-        "code": "# Maskeer tokens\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Kies een wachtwoord:] en wacht\n# als <lengte van [antwoord] > 8> dan: zeg [Sterk wachtwoord]\n# anders: zeg [Maak je wachtwoord langer]"
+        "code": "# Stap 3: Maskeer tokens\nwanneer op groene vlag wordt geklikt\nzeg [Project: Gevoelige data maskeren] 2 sec\nzeg [Verwijder e-mailadressen en tokens uit logregels.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1"
       },
       {
         "title": "Verwerk het log",
         "text": "Pas beide filters toe en schrijf een schoner bestand.",
-        "code": "# Verwerk het log\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Kies een wachtwoord:] en wacht\n# als <lengte van [antwoord] > 8> dan: zeg [Sterk wachtwoord]\n# anders: zeg [Maak je wachtwoord langer]"
+        "code": "# Stap 4: Verwerk het log\nwanneer op groene vlag wordt geklikt\nzeg [Project: Gevoelige data maskeren] 2 sec\nzeg [Verwijder e-mailadressen en tokens uit logregels.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec"
       },
       {
         "title": "Controleer het resultaat",
         "text": "Zoek naar apenstaarten en tokenwaarden.",
-        "code": "# Controleer het resultaat\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Kies een wachtwoord:] en wacht\n# als <lengte van [antwoord] > 8> dan: zeg [Sterk wachtwoord]\n# anders: zeg [Maak je wachtwoord langer]"
+        "code": "# Stap 5: Controleer het resultaat\nwanneer op groene vlag wordt geklikt\nzeg [Project: Gevoelige data maskeren] 2 sec\nzeg [Verwijder e-mailadressen en tokens uit logregels.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -7678,22 +7678,22 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak een doelhash",
         "text": "Hash een zwak testwachtwoord.",
-        "code": "# Maak een doelhash\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Kies een wachtwoord:] en wacht\n# als <lengte van [antwoord] > 8> dan: zeg [Sterk wachtwoord]\n# anders: zeg [Maak je wachtwoord langer]"
+        "code": "# Stap 1: Maak een doelhash\nwanneer op groene vlag wordt geklikt\nzeg [Project: Hash kraken (demo)] 2 sec\nzeg [Laat zien waarom korte wachtwoorden onveilig zijn.] 2 sec"
       },
       {
         "title": "Probeer woorden",
         "text": "Hash elk woord uit een kleine lijst en vergelijk.",
-        "code": "# Probeer woorden\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Kies een wachtwoord:] en wacht\n# als <lengte van [antwoord] > 8> dan: zeg [Sterk wachtwoord]\n# anders: zeg [Maak je wachtwoord langer]"
+        "code": "# Stap 2: Probeer woorden\nwanneer op groene vlag wordt geklikt\nzeg [Project: Hash kraken (demo)] 2 sec\nzeg [Laat zien waarom korte wachtwoorden onveilig zijn.] 2 sec\nmaak variabele [stap] en zet op 0"
       },
       {
         "title": "Voeg cijfers toe",
         "text": "Echte aanvallers proberen ook varianten.",
-        "code": "# Voeg cijfers toe\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Kies een wachtwoord:] en wacht\n# als <lengte van [antwoord] > 8> dan: zeg [Sterk wachtwoord]\n# anders: zeg [Maak je wachtwoord langer]"
+        "code": "# Stap 3: Voeg cijfers toe\nwanneer op groene vlag wordt geklikt\nzeg [Project: Hash kraken (demo)] 2 sec\nzeg [Laat zien waarom korte wachtwoorden onveilig zijn.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec"
       },
       {
         "title": "Trek de les",
         "text": "Lange wachtwoorden en een salt maken dit veel moeilijker.",
-        "code": "# Trek de les\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Kies een wachtwoord:] en wacht\n# als <lengte van [antwoord] > 8> dan: zeg [Sterk wachtwoord]\n# anders: zeg [Maak je wachtwoord langer]"
+        "code": "# Stap 4: Trek de les\nwanneer op groene vlag wordt geklikt\nzeg [Project: Hash kraken (demo)] 2 sec\nzeg [Laat zien waarom korte wachtwoorden onveilig zijn.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -7725,22 +7725,22 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak een geheim",
         "text": "De sleutel blijft op de server en in de authenticator-app.",
-        "code": "# Maak een geheim\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Kies een wachtwoord:] en wacht\n# als <lengte van [antwoord] > 8> dan: zeg [Sterk wachtwoord]\n# anders: zeg [Maak je wachtwoord langer]"
+        "code": "# Stap 1: Maak een geheim\nwanneer op groene vlag wordt geklikt\nzeg [Project: Twee-factor demo] 2 sec\nzeg [Simuleer een tijdelijke code met HMAC.] 2 sec"
       },
       {
         "title": "Bereken een code",
         "text": "Gebruik een tijdvak van 30 seconden.",
-        "code": "# Bereken een code\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Kies een wachtwoord:] en wacht\n# als <lengte van [antwoord] > 8> dan: zeg [Sterk wachtwoord]\n# anders: zeg [Maak je wachtwoord langer]"
+        "code": "# Stap 2: Bereken een code\nwanneer op groene vlag wordt geklikt\nzeg [Project: Twee-factor demo] 2 sec\nzeg [Simuleer een tijdelijke code met HMAC.] 2 sec\nmaak variabele [stap] en zet op 0"
       },
       {
         "title": "Controleer de code",
         "text": "Vergelijk in constante tijd en accepteer één tijdvak speling.",
-        "code": "# Controleer de code\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Kies een wachtwoord:] en wacht\n# als <lengte van [antwoord] > 8> dan: zeg [Sterk wachtwoord]\n# anders: zeg [Maak je wachtwoord langer]"
+        "code": "# Stap 3: Controleer de code\nwanneer op groene vlag wordt geklikt\nzeg [Project: Twee-factor demo] 2 sec\nzeg [Simuleer een tijdelijke code met HMAC.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec"
       },
       {
         "title": "Test de demo",
         "text": "Print de code en controleer hem direct.",
-        "code": "# Test de demo\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# vraag [Kies een wachtwoord:] en wacht\n# als <lengte van [antwoord] > 8> dan: zeg [Sterk wachtwoord]\n# anders: zeg [Maak je wachtwoord langer]"
+        "code": "# Stap 4: Test de demo\nwanneer op groene vlag wordt geklikt\nzeg [Project: Twee-factor demo] 2 sec\nzeg [Simuleer een tijdelijke code met HMAC.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -7772,22 +7772,22 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak drie schuifjes",
         "text": "Rood, groen en blauw lopen van 0 tot 255.",
-        "code": "# Maak drie schuifjes\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een knop-sprite\n# wanneer op deze sprite geklikt\n#   verander [score] met 1\n# zeg [Geklikt!] 2 sec"
+        "code": "# Stap 1: Maak drie schuifjes\nwanneer op groene vlag wordt geklikt\nzeg [Project: Kleurenkiezer] 2 sec\nzeg [Kies een kleur en kopieer de hexcode.] 2 sec"
       },
       {
         "title": "Toon de kleur",
         "text": "Een label met een achtergrondkleur laat het resultaat zien.",
-        "code": "# Toon de kleur\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een knop-sprite\n# wanneer op deze sprite geklikt\n#   verander [score] met 1\n# zeg [Geklikt!] 2 sec"
+        "code": "# Stap 2: Toon de kleur\nwanneer op groene vlag wordt geklikt\nzeg [Project: Kleurenkiezer] 2 sec\nzeg [Kies een kleur en kopieer de hexcode.] 2 sec\nmaak variabele [stap] en zet op 0"
       },
       {
         "title": "Werk de hexcode bij",
         "text": "Maak een hexcode en toon die.",
-        "code": "# Werk de hexcode bij\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een knop-sprite\n# wanneer op deze sprite geklikt\n#   verander [score] met 1\n# zeg [Geklikt!] 2 sec"
+        "code": "# Stap 3: Werk de hexcode bij\nwanneer op groene vlag wordt geklikt\nzeg [Project: Kleurenkiezer] 2 sec\nzeg [Kies een kleur en kopieer de hexcode.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec"
       },
       {
         "title": "Kopieer de code",
         "text": "Een knop zet de hexcode op het klembord.",
-        "code": "# Kopieer de code\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een knop-sprite\n# wanneer op deze sprite geklikt\n#   verander [score] met 1\n# zeg [Geklikt!] 2 sec"
+        "code": "# Stap 4: Kopieer de code\nwanneer op groene vlag wordt geklikt\nzeg [Project: Kleurenkiezer] 2 sec\nzeg [Kies een kleur en kopieer de hexcode.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -7819,22 +7819,22 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak het scherm",
         "text": "Een groot label toont de tijd.",
-        "code": "# Maak het scherm\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een knop-sprite\n# wanneer op deze sprite geklikt\n#   verander [score] met 1\n# zeg [Geklikt!] 2 sec"
+        "code": "# Stap 1: Maak het scherm\nwanneer op groene vlag wordt geklikt\nzeg [Project: Stopwatch] 2 sec\nzeg [Bouw een stopwatch met start, stop en reset.] 2 sec"
       },
       {
         "title": "Start de timer",
         "text": "Bewaar de starttijd en een vlag.",
-        "code": "# Start de timer\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een knop-sprite\n# wanneer op deze sprite geklikt\n#   verander [score] met 1\n# zeg [Geklikt!] 2 sec"
+        "code": "# Stap 2: Start de timer\nwanneer op groene vlag wordt geklikt\nzeg [Project: Stopwatch] 2 sec\nzeg [Bouw een stopwatch met start, stop en reset.] 2 sec\nmaak variabele [stap] en zet op 0"
       },
       {
         "title": "Werk de weergave bij",
         "text": "Bereken de verstreken tijd elke 100 ms.",
-        "code": "# Werk de weergave bij\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een knop-sprite\n# wanneer op deze sprite geklikt\n#   verander [score] met 1\n# zeg [Geklikt!] 2 sec"
+        "code": "# Stap 3: Werk de weergave bij\nwanneer op groene vlag wordt geklikt\nzeg [Project: Stopwatch] 2 sec\nzeg [Bouw een stopwatch met start, stop en reset.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec"
       },
       {
         "title": "Stop en reset",
         "text": "Stop de lus en zet de tijd terug.",
-        "code": "# Stop en reset\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een knop-sprite\n# wanneer op deze sprite geklikt\n#   verander [score] met 1\n# zeg [Geklikt!] 2 sec"
+        "code": "# Stap 4: Stop en reset\nwanneer op groene vlag wordt geklikt\nzeg [Project: Stopwatch] 2 sec\nzeg [Bouw een stopwatch met start, stop en reset.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -7866,27 +7866,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Start de mixer",
         "text": "sprites en blokken.mixer kan mp3 en ogg afspelen.",
-        "code": "# Start de mixer\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een knop-sprite\n# wanneer op deze sprite geklikt\n#   verander [score] met 1\n# zeg [Geklikt!] 2 sec"
+        "code": "# Stap 1: Start de mixer\nwanneer op groene vlag wordt geklikt\nzeg [Project: Muziekspeler] 2 sec\nzeg [Beluister een lokaal muziekbestand met knoppen.] 2 sec"
       },
       {
         "title": "Laad een bestand",
         "text": "Vraag de gebruiker om een muziekbestand.",
-        "code": "# Laad een bestand\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een knop-sprite\n# wanneer op deze sprite geklikt\n#   verander [score] met 1\n# zeg [Geklikt!] 2 sec"
+        "code": "# Stap 2: Laad een bestand\nwanneer op groene vlag wordt geklikt\nzeg [Project: Muziekspeler] 2 sec\nzeg [Beluister een lokaal muziekbestand met knoppen.] 2 sec"
       },
       {
         "title": "Voeg bediening toe",
         "text": "Stop, pauze en hervat met knoppen.",
-        "code": "# Voeg bediening toe\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een knop-sprite\n# wanneer op deze sprite geklikt\n#   verander [score] met 1\n# zeg [Geklikt!] 2 sec"
+        "code": "# Stap 3: Voeg bediening toe\nwanneer op groene vlag wordt geklikt\nzeg [Project: Muziekspeler] 2 sec\nzeg [Beluister een lokaal muziekbestand met knoppen.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1"
       },
       {
         "title": "Stel het volume in",
         "text": "Het volume loopt van 0.0 tot 1.0.",
-        "code": "# Stel het volume in\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een knop-sprite\n# wanneer op deze sprite geklikt\n#   verander [score] met 1\n# zeg [Geklikt!] 2 sec"
+        "code": "# Stap 4: Stel het volume in\nwanneer op groene vlag wordt geklikt\nzeg [Project: Muziekspeler] 2 sec\nzeg [Beluister een lokaal muziekbestand met knoppen.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec"
       },
       {
         "title": "Start de app",
         "text": "Houd het venster open.",
-        "code": "# Start de app\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een knop-sprite\n# wanneer op deze sprite geklikt\n#   verander [score] met 1\n# zeg [Geklikt!] 2 sec"
+        "code": "# Stap 5: Start de app\nwanneer op groene vlag wordt geklikt\nzeg [Project: Muziekspeler] 2 sec\nzeg [Beluister een lokaal muziekbestand met knoppen.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [
@@ -7918,22 +7918,22 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak de invoervelden",
         "text": "Vraag lengte in centimeters en gewicht in kilo's.",
-        "code": "# Maak de invoervelden\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een knop-sprite\n# wanneer op deze sprite geklikt\n#   verander [score] met 1\n# zeg [Geklikt!] 2 sec"
+        "code": "# Stap 1: Maak de invoervelden\nwanneer op groene vlag wordt geklikt\nzeg [Project: BMI-app] 2 sec\nzeg [Bereken je BMI en toon een categorie.] 2 sec"
       },
       {
         "title": "Bereken de BMI",
         "text": "Deel gewicht door lengte in meters in het kwadraat.",
-        "code": "# Bereken de BMI\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een knop-sprite\n# wanneer op deze sprite geklikt\n#   verander [score] met 1\n# zeg [Geklikt!] 2 sec"
+        "code": "# Stap 2: Bereken de BMI\nwanneer op groene vlag wordt geklikt\nzeg [Project: BMI-app] 2 sec\nzeg [Bereken je BMI en toon een categorie.] 2 sec\nmaak variabele [stap] en zet op 0"
       },
       {
         "title": "Voeg een categorie toe",
         "text": "Gebruik de officiële grenzen als ruwe indicatie.",
-        "code": "# Voeg een categorie toe\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een knop-sprite\n# wanneer op deze sprite geklikt\n#   verander [score] met 1\n# zeg [Geklikt!] 2 sec"
+        "code": "# Stap 3: Voeg een categorie toe\nwanneer op groene vlag wordt geklikt\nzeg [Project: BMI-app] 2 sec\nzeg [Bereken je BMI en toon een categorie.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec"
       },
       {
         "title": "Toon een waarschuwing",
         "text": "BMI houdt geen rekening met spier massa of leeftijd.",
-        "code": "# Toon een waarschuwing\n# wanneer op groene vlag wordt geklikt\n# maak variabele [score] en zet op 0\n# maak een knop-sprite\n# wanneer op deze sprite geklikt\n#   verander [score] met 1\n# zeg [Geklikt!] 2 sec"
+        "code": "# Stap 4: Toon een waarschuwing\nwanneer op groene vlag wordt geklikt\nzeg [Project: BMI-app] 2 sec\nzeg [Bereken je BMI en toon een categorie.] 2 sec\nmaak variabele [stap] en zet op 0\nverander [stap] met 1\nzeg [Project draait!] 2 sec\nzeg (voeg [Klaar! Stappen gedaan: ] en (stap) samen) 2 sec"
       }
     ],
     "tips": [

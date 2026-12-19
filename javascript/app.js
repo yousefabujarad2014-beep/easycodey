@@ -2191,7 +2191,7 @@ function renderHome(params) {
       <div class="hero-side">
         <div class="hero-aside">
           <div class="hero-aside-head"><i></i><i></i><i></i></div>
-          <pre><span class="cm"># easycodey.py</span>
+          <pre><span class="cm">// easycodey.js</span>
 <span class="kw">def</span> <span class="fn">kies_project</span>():
     <span class="kw">return</span> <span class="st">"raad-het-getal"</span>
 
@@ -2214,23 +2214,23 @@ function renderHome(params) {
 
     <section class="panel home-track-card" aria-label="${t("Kies je leerroute")}">
       <div>
-        <p class="eyebrow">?? ${t("Kies je route")}</p>
+        <p class="eyebrow">🧭 ${t("Kies je route")}</p>
         <h2>${t("Python, JavaScript of Scratch?")}</h2>
         <p class="muted">${t("Kies de route die bij jou past. Je kan altijd wisselen.")}</p>
       </div>
       <div class="track-grid">
         <a class="track-choice " href="../python/" target="_blank" rel="noopener">
-          <strong>?? Python</strong>
+          <strong>🐍 Python</strong>
           <span>${t("Schrijven met code. Goed voor echte programma's, games en tools.")}</span>
           <small>${t("Aparte versie - werkt nu")}</small>
         </a>
         <a class="track-choice is-active" href="./" >
-          <strong>?? JavaScript</strong>
+          <strong>🌐 JavaScript</strong>
           <span>${t("Code voor websites en interactieve apps.")}</span>
           <small>${t("Aparte versie - werkt nu")}</small>
         </a>
         <a class="track-choice " href="../scratch/" target="_blank" rel="noopener">
-          <strong>?? Scratch</strong>
+          <strong>🧩 Scratch</strong>
           <span>${t("Bouwen met blokken. Goed om logisch denken te leren zonder typen.")}</span>
           <small>${t("Aparte versie - werkt nu")}</small>
         </a>
@@ -2962,7 +2962,7 @@ function renderDetail(id) {
           )}">⌨ Programmeer zelf</button>
           <button class="btn ghost" type="button" data-action="download-idea" data-idea-id="${e(
             idea.id
-          )}">⤓ Download .py</button>
+          )}">⤓ Download .js</button>
           <a class="btn ghost" href="#/oefen?idee=${encodeURIComponent(idea.id)}&van=1&tot=${idea.steps.length}">🎯 Oefen dit project</a>
           <button class="btn ghost" type="button" data-action="copy-idea-code" data-idea-id="${e(
             idea.id
@@ -6784,7 +6784,7 @@ function renderEditor(params) {
       <div class="editor-hero-actions">
         <button class="btn brand" type="button" data-action="editor-run">▶ Uitvoeren</button>
         <button class="btn ghost" type="button" data-action="editor-explain">🧠 Leg uit</button>
-        <button class="btn ghost" type="button" data-action="editor-download">⤓ Download .py</button>
+        <button class="btn ghost" type="button" data-action="editor-download">⤓ Download .js</button>
         <button class="btn ghost" type="button" data-action="editor-copy">Kopieer</button>
       </div>
     </header>
@@ -7107,7 +7107,7 @@ function downloadEditorCode() {
 
   const projectId = new URLSearchParams(location.hash.split("?")[1] || "").get("project");
   const idea = projectId ? findIdea(projectId) : null;
-  downloadText(idea ? `${slugify(idea.title)}.py` : "easycodey-programma.py", textarea.value, "text/x-javascript");
+  downloadText(idea ? `${slugify(idea.title)}.js` : "easycodey-programma.js", textarea.value, "text/x-javascript");
   toast("Je code is opgeslagen.");
 }
 
@@ -7178,7 +7178,7 @@ function reloadEditorProject(ideaId) {
 function downloadIdeaCode(ideaId) {
   const idea = findIdea(ideaId);
   if (!idea) return;
-  downloadText(`${slugify(idea.title)}.py`, combinedIdeaCode(idea), "text/x-javascript");
+  downloadText(`${slugify(idea.title)}.js`, combinedIdeaCode(idea), "text/x-javascript");
   toast("Projectcode opgeslagen.");
 }
 

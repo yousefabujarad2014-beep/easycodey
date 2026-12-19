@@ -20,27 +20,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Laat JavaScript een geheim getal kiezen",
         "text": "Met de module random laat je JavaScript willekeurig kiezen. Print het getal één keer tijdens het testen, zodat je weet of je code klopt. Daarna haal je die regel weer weg.",
-        "code": "// Laat JavaScript een geheim getal kiezen\nconst project = 'Raad het getal';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Laat JavaScript een geheim getal kiezen\n// Raad het getal - speelbaar in de browser/console\nconst geheim = Math.floor(Math.random() * 100) + 1;\nlet pogingen = 0;\nconsole.log('Ik heb een getal tussen 1 en 100 gekozen.');\nfunction raad(gok) {\n  pogingen++;\n  if (gok < geheim) { console.log(gok + ' is te laag.'); return false; }\n  if (gok > geheim) { console.log(gok + ' is te hoog.'); return false; }\n  console.log('Goed! ' + gok + ' was het getal. Pogingen: ' + pogingen);\n  return true;\n}\n// Demo: vervang dit door prompt() als je interactief wilt spelen\nfor (const gok of [50, 25, 75, 63, 69, 66, 67, 68]) {\n  if (raad(gok)) break;\n}"
       },
       {
         "title": "Vraag de speler om een gok",
         "text": "prompt() geeft altijd tekst terug. Met int() maak je er een heel getal van. Test wat er gebeurt als je letters intypt — daar komen we later op terug.",
-        "code": "// Vraag de speler om een gok\nconst voorbeeldData = [3, 7, 12, 5, 9];\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Vraag de speler om een gok\n// Raad het getal - speelbaar in de browser/console\nconst geheim = Math.floor(Math.random() * 100) + 1;\nlet pogingen = 0;\nconsole.log('Ik heb een getal tussen 1 en 100 gekozen.');\nfunction raad(gok) {\n  pogingen++;\n  if (gok < geheim) { console.log(gok + ' is te laag.'); return false; }\n  if (gok > geheim) { console.log(gok + ' is te hoog.'); return false; }\n  console.log('Goed! ' + gok + ' was het getal. Pogingen: ' + pogingen);\n  return true;\n}\n// Demo: vervang dit door prompt() als je interactief wilt spelen\nfor (const gok of [50, 25, 75, 63, 69, 66, 67, 68]) {\n  if (raad(gok)) break;\n}"
       },
       {
         "title": "Vergelijk en geef een hint",
         "text": "Vergelijk de gok met het geheime getal. Gebruik elif voor de tweede controle: zo wordt alleen de juiste tak uitgevoerd.",
-        "code": "// Vergelijk en geef een hint\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 3: Vergelijk en geef een hint\n// Raad het getal - speelbaar in de browser/console\nconst geheim = Math.floor(Math.random() * 100) + 1;\nlet pogingen = 0;\nconsole.log('Ik heb een getal tussen 1 en 100 gekozen.');\nfunction raad(gok) {\n  pogingen++;\n  if (gok < geheim) { console.log(gok + ' is te laag.'); return false; }\n  if (gok > geheim) { console.log(gok + ' is te hoog.'); return false; }\n  console.log('Goed! ' + gok + ' was het getal. Pogingen: ' + pogingen);\n  return true;\n}\n// Demo: vervang dit door prompt() als je interactief wilt spelen\nfor (const gok of [50, 25, 75, 63, 69, 66, 67, 68]) {\n  if (raad(gok)) break;\n}"
       },
       {
         "title": "Blijf herhalen tot het goed is",
         "text": "Een while-loop blijft vragen stellen tot de speler wint. De teller pogingen houdt bij hoeveel gokken je nodig had. Met break stop je de loop.",
-        "code": "// Blijf herhalen tot het goed is\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 4: Blijf herhalen tot het goed is\n// Raad het getal - speelbaar in de browser/console\nconst geheim = Math.floor(Math.random() * 100) + 1;\nlet pogingen = 0;\nconsole.log('Ik heb een getal tussen 1 en 100 gekozen.');\nfunction raad(gok) {\n  pogingen++;\n  if (gok < geheim) { console.log(gok + ' is te laag.'); return false; }\n  if (gok > geheim) { console.log(gok + ' is te hoog.'); return false; }\n  console.log('Goed! ' + gok + ' was het getal. Pogingen: ' + pogingen);\n  return true;\n}\n// Demo: vervang dit door prompt() als je interactief wilt spelen\nfor (const gok of [50, 25, 75, 63, 69, 66, 67, 68]) {\n  if (raad(gok)) break;\n}"
       },
       {
         "title": "Vang foute invoer op",
         "text": "Als iemand 'abc' typt, crasht int(). Met try en except vang je die fout op en vraag je opnieuw. Zo werkt je spel pas echt goed.",
-        "code": "// Vang foute invoer op\nconst geheim = Math.floor(Math.random() * 100) + 1;\nlet pogingen = 0;\nwhile (true) {\n  const gok = Number(prompt('Raad het getal tussen 1 en 100:'));\n  pogingen++;\n  if (gok < geheim) console.log('Te laag!');\n  else if (gok > geheim) console.log('Te hoog!');\n  else { console.log(`Goed! Je had ${pogingen} pogingen.`); break; }\n}"
+        "code": "// Stap 5: Vang foute invoer op\n// Raad het getal - speelbaar in de browser/console\nconst geheim = Math.floor(Math.random() * 100) + 1;\nlet pogingen = 0;\nconsole.log('Ik heb een getal tussen 1 en 100 gekozen.');\nfunction raad(gok) {\n  pogingen++;\n  if (gok < geheim) { console.log(gok + ' is te laag.'); return false; }\n  if (gok > geheim) { console.log(gok + ' is te hoog.'); return false; }\n  console.log('Goed! ' + gok + ' was het getal. Pogingen: ' + pogingen);\n  return true;\n}\n// Demo: vervang dit door prompt() als je interactief wilt spelen\nfor (const gok of [50, 25, 75, 63, 69, 66, 67, 68]) {\n  if (raad(gok)) break;\n}"
       }
     ],
     "tips": [
@@ -75,27 +75,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Laat de computer kiezen",
         "text": "Zet de drie opties in een lijst en laat random.choice() eentje kiezen. Zo hoef je geen lange if-keten te schrijven.",
-        "code": "// Laat de computer kiezen\nconst project = 'Steen, papier, schaar';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Laat de computer kiezen\n// Steen, papier, schaar\nconst opties = ['steen', 'papier', 'schaar'];\nfunction kiesComputer() { return opties[Math.floor(Math.random() * opties.length)]; }\nfunction winnaar(jij, computer) {\n  if (jij === computer) return 'gelijkspel';\n  const wint =\n    (jij === 'steen' && computer === 'schaar') ||\n    (jij === 'papier' && computer === 'steen') ||\n    (jij === 'schaar' && computer === 'papier');\n  return wint ? 'jij wint' : 'computer wint';\n}\nfunction speel(jij) {\n  const computer = kiesComputer();\n  const uitslag = winnaar(jij, computer);\n  console.log(jij + ' tegen ' + computer + ' => ' + uitslag);\n  return uitslag;\n}\nconst rondes = ['steen', 'papier', 'schaar', 'steen'];\nlet score = 0;\nfor (const keuze of rondes) { if (speel(keuze) === 'jij wint') score++; }\nconsole.log('Jouw winst-rondes: ' + score + '/' + rondes.length);"
       },
       {
         "title": "Vraag de speler om een keuze",
         "text": "lower() maakt van 'Steen' netjes 'steen'. Controleer daarna of de invoer echt in de lijst staat, anders kan de speler vals spelen.",
-        "code": "// Vraag de speler om een keuze\nconst voorbeeldData = [3, 7, 12, 5, 9];\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Vraag de speler om een keuze\n// Steen, papier, schaar\nconst opties = ['steen', 'papier', 'schaar'];\nfunction kiesComputer() { return opties[Math.floor(Math.random() * opties.length)]; }\nfunction winnaar(jij, computer) {\n  if (jij === computer) return 'gelijkspel';\n  const wint =\n    (jij === 'steen' && computer === 'schaar') ||\n    (jij === 'papier' && computer === 'steen') ||\n    (jij === 'schaar' && computer === 'papier');\n  return wint ? 'jij wint' : 'computer wint';\n}\nfunction speel(jij) {\n  const computer = kiesComputer();\n  const uitslag = winnaar(jij, computer);\n  console.log(jij + ' tegen ' + computer + ' => ' + uitslag);\n  return uitslag;\n}\nconst rondes = ['steen', 'papier', 'schaar', 'steen'];\nlet score = 0;\nfor (const keuze of rondes) { if (speel(keuze) === 'jij wint') score++; }\nconsole.log('Jouw winst-rondes: ' + score + '/' + rondes.length);"
       },
       {
         "title": "Bepaal wie wint",
         "text": "Een woordenboek legt vast wat wat verslaat. Zo is de spelregel één regel code in plaats van zes losse vergelijkingen.",
-        "code": "// Bepaal wie wint\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 3: Bepaal wie wint\n// Steen, papier, schaar\nconst opties = ['steen', 'papier', 'schaar'];\nfunction kiesComputer() { return opties[Math.floor(Math.random() * opties.length)]; }\nfunction winnaar(jij, computer) {\n  if (jij === computer) return 'gelijkspel';\n  const wint =\n    (jij === 'steen' && computer === 'schaar') ||\n    (jij === 'papier' && computer === 'steen') ||\n    (jij === 'schaar' && computer === 'papier');\n  return wint ? 'jij wint' : 'computer wint';\n}\nfunction speel(jij) {\n  const computer = kiesComputer();\n  const uitslag = winnaar(jij, computer);\n  console.log(jij + ' tegen ' + computer + ' => ' + uitslag);\n  return uitslag;\n}\nconst rondes = ['steen', 'papier', 'schaar', 'steen'];\nlet score = 0;\nfor (const keuze of rondes) { if (speel(keuze) === 'jij wint') score++; }\nconsole.log('Jouw winst-rondes: ' + score + '/' + rondes.length);"
       },
       {
         "title": "Vijf rondes met een score",
         "text": "Stop de spelronde in een functie en roep die vijf keer aan. De scores houd je bij in een woordenboek buiten de functie.",
-        "code": "// Vijf rondes met een score\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 4: Vijf rondes met een score\n// Steen, papier, schaar\nconst opties = ['steen', 'papier', 'schaar'];\nfunction kiesComputer() { return opties[Math.floor(Math.random() * opties.length)]; }\nfunction winnaar(jij, computer) {\n  if (jij === computer) return 'gelijkspel';\n  const wint =\n    (jij === 'steen' && computer === 'schaar') ||\n    (jij === 'papier' && computer === 'steen') ||\n    (jij === 'schaar' && computer === 'papier');\n  return wint ? 'jij wint' : 'computer wint';\n}\nfunction speel(jij) {\n  const computer = kiesComputer();\n  const uitslag = winnaar(jij, computer);\n  console.log(jij + ' tegen ' + computer + ' => ' + uitslag);\n  return uitslag;\n}\nconst rondes = ['steen', 'papier', 'schaar', 'steen'];\nlet score = 0;\nfor (const keuze of rondes) { if (speel(keuze) === 'jij wint') score++; }\nconsole.log('Jouw winst-rondes: ' + score + '/' + rondes.length);"
       },
       {
         "title": "Maak de uitslag af",
         "text": "Na de loop vergelijk je de scores en print je de winnaar. Dit is ook een mooi moment om de tussenstand na elke ronde te tonen.",
-        "code": "// Maak de uitslag af\nconst opties = ['steen', 'papier', 'schaar'];\nfunction speel(jij) {\n  const cpu = opties[Math.floor(Math.random() * opties.length)];\n  let uitkomst = 'computer wint';\n  if (jij === cpu) uitkomst = 'gelijk';\n  else if ((jij === 'steen' && cpu === 'schaar') || (jij === 'papier' && cpu === 'steen') || (jij === 'schaar' && cpu === 'papier')) uitkomst = 'jij wint';\n  console.log(`Jij: ${jij} | Computer: ${cpu} => ${uitkomst}`);\n}\n['steen', 'papier', 'schaar'].forEach(speel);"
+        "code": "// Stap 5: Maak de uitslag af\n// Steen, papier, schaar\nconst opties = ['steen', 'papier', 'schaar'];\nfunction kiesComputer() { return opties[Math.floor(Math.random() * opties.length)]; }\nfunction winnaar(jij, computer) {\n  if (jij === computer) return 'gelijkspel';\n  const wint =\n    (jij === 'steen' && computer === 'schaar') ||\n    (jij === 'papier' && computer === 'steen') ||\n    (jij === 'schaar' && computer === 'papier');\n  return wint ? 'jij wint' : 'computer wint';\n}\nfunction speel(jij) {\n  const computer = kiesComputer();\n  const uitslag = winnaar(jij, computer);\n  console.log(jij + ' tegen ' + computer + ' => ' + uitslag);\n  return uitslag;\n}\nconst rondes = ['steen', 'papier', 'schaar', 'steen'];\nlet score = 0;\nfor (const keuze of rondes) { if (speel(keuze) === 'jij wint') score++; }\nconsole.log('Jouw winst-rondes: ' + score + '/' + rondes.length);"
       }
     ],
     "tips": [
@@ -130,27 +130,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak een menu dat blijft draaien",
         "text": "Een while True-loop toont steeds hetzelfde menu. Met break stop je het programma. Zo werkt bijna elke terminal-app.",
-        "code": "// Maak een menu dat blijft draaien\nconst project = 'To-do lijst in de browser';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Maak een menu dat blijft draaien\n// To-do lijst\nconst taken = [];\nfunction voegToe(tekst) {\n  const taak = { id: taken.length + 1, tekst, klaar: false };\n  taken.push(taak);\n  console.log('Toegevoegd: ' + tekst);\n}\nfunction maakKlaar(id) {\n  const taak = taken.find(t => t.id === id);\n  if (taak) { taak.klaar = true; console.log('Klaar: ' + taak.tekst); }\n}\nfunction toon() {\n  console.log('--- Mijn taken ---');\n  taken.forEach(t => console.log((t.klaar ? '[x]' : '[ ]') + ' ' + t.id + '. ' + t.tekst));\n  const open = taken.filter(t => !t.klaar).length;\n  console.log('Open: ' + open + '/' + taken.length);\n}\nvoegToe('JavaScript oefenen');\nvoegToe('Project afmaken');\nvoegToe('Code testen');\nmaakKlaar(1);\ntoon();"
       },
       {
         "title": "Toon de taken met een nummer",
         "text": "enumerate() geeft bij elk item ook een nummer. Met start=1 begin je bij 1 in plaats van 0, dat leest prettiger.",
-        "code": "// Toon de taken met een nummer\nconst voorbeeldData = 'Dit is een voorbeeldzin';\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Toon de taken met een nummer\n// To-do lijst\nconst taken = [];\nfunction voegToe(tekst) {\n  const taak = { id: taken.length + 1, tekst, klaar: false };\n  taken.push(taak);\n  console.log('Toegevoegd: ' + tekst);\n}\nfunction maakKlaar(id) {\n  const taak = taken.find(t => t.id === id);\n  if (taak) { taak.klaar = true; console.log('Klaar: ' + taak.tekst); }\n}\nfunction toon() {\n  console.log('--- Mijn taken ---');\n  taken.forEach(t => console.log((t.klaar ? '[x]' : '[ ]') + ' ' + t.id + '. ' + t.tekst));\n  const open = taken.filter(t => !t.klaar).length;\n  console.log('Open: ' + open + '/' + taken.length);\n}\nvoegToe('JavaScript oefenen');\nvoegToe('Project afmaken');\nvoegToe('Code testen');\nmaakKlaar(1);\ntoon();"
       },
       {
         "title": "Voeg een taak toe",
         "text": "Vraag om de tekst en voeg die toe met append(). Een lege invoer sla je over, anders krijg je lege regels in je lijst.",
-        "code": "// Voeg een taak toe\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 3: Voeg een taak toe\n// To-do lijst\nconst taken = [];\nfunction voegToe(tekst) {\n  const taak = { id: taken.length + 1, tekst, klaar: false };\n  taken.push(taak);\n  console.log('Toegevoegd: ' + tekst);\n}\nfunction maakKlaar(id) {\n  const taak = taken.find(t => t.id === id);\n  if (taak) { taak.klaar = true; console.log('Klaar: ' + taak.tekst); }\n}\nfunction toon() {\n  console.log('--- Mijn taken ---');\n  taken.forEach(t => console.log((t.klaar ? '[x]' : '[ ]') + ' ' + t.id + '. ' + t.tekst));\n  const open = taken.filter(t => !t.klaar).length;\n  console.log('Open: ' + open + '/' + taken.length);\n}\nvoegToe('JavaScript oefenen');\nvoegToe('Project afmaken');\nvoegToe('Code testen');\nmaakKlaar(1);\ntoon();"
       },
       {
         "title": "Verwijder een taak",
         "text": "De speler kiest een nummer. In JavaScript begint een lijst bij 0, dus trek je 1 af. Controleer eerst of het nummer wel bestaat.",
-        "code": "// Verwijder een taak\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 4: Verwijder een taak\n// To-do lijst\nconst taken = [];\nfunction voegToe(tekst) {\n  const taak = { id: taken.length + 1, tekst, klaar: false };\n  taken.push(taak);\n  console.log('Toegevoegd: ' + tekst);\n}\nfunction maakKlaar(id) {\n  const taak = taken.find(t => t.id === id);\n  if (taak) { taak.klaar = true; console.log('Klaar: ' + taak.tekst); }\n}\nfunction toon() {\n  console.log('--- Mijn taken ---');\n  taken.forEach(t => console.log((t.klaar ? '[x]' : '[ ]') + ' ' + t.id + '. ' + t.tekst));\n  const open = taken.filter(t => !t.klaar).length;\n  console.log('Open: ' + open + '/' + taken.length);\n}\nvoegToe('JavaScript oefenen');\nvoegToe('Project afmaken');\nvoegToe('Code testen');\nmaakKlaar(1);\ntoon();"
       },
       {
         "title": "Bewaar de taken in een bestand",
         "text": "Met json.dump() schrijf je de lijst naar een bestand en met json.load() lees je hem terug. Bij de start van je programma laad je de lijst, zodat je verder kunt waar je gebleven was.",
-        "code": "// Bewaar de taken in een bestand\nconst taken = [];\nwhile (true) {\nconsole.log('1. Taken bekijken | 2. Taak toevoegen | 3. Stoppen');\n  const keuze = prompt('Kies 1, 2 of 3:');\nif (keuze === '1') console.log(taken.length ? taken.join('\\n') : '(geen taken)');\n  else if (keuze === '2') { const taak = prompt('Nieuwe taak:'); if (taak) taken.push(taak); }\nelse break;\n}\n// Stap 5"
+        "code": "// Stap 5: Bewaar de taken in een bestand\n// To-do lijst\nconst taken = [];\nfunction voegToe(tekst) {\n  const taak = { id: taken.length + 1, tekst, klaar: false };\n  taken.push(taak);\n  console.log('Toegevoegd: ' + tekst);\n}\nfunction maakKlaar(id) {\n  const taak = taken.find(t => t.id === id);\n  if (taak) { taak.klaar = true; console.log('Klaar: ' + taak.tekst); }\n}\nfunction toon() {\n  console.log('--- Mijn taken ---');\n  taken.forEach(t => console.log((t.klaar ? '[x]' : '[ ]') + ' ' + t.id + '. ' + t.tekst));\n  const open = taken.filter(t => !t.klaar).length;\n  console.log('Open: ' + open + '/' + taken.length);\n}\nvoegToe('JavaScript oefenen');\nvoegToe('Project afmaken');\nvoegToe('Code testen');\nmaakKlaar(1);\ntoon();"
       }
     ],
     "tips": [
@@ -185,22 +185,22 @@ export const IDEAS_PART_1 = [
       {
         "title": "Genereer je eerste wachtwoord",
         "text": "Gebruik secrets in plaats van random: secrets is gemaakt voor wachtwoorden en is niet voorspelbaar. join() plakt de losse tekens aan elkaar.",
-        "code": "// Genereer je eerste wachtwoord\nconst project = 'Wachtwoord-generator';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Genereer je eerste wachtwoord\n// Wachtwoord generator\nconst letters = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';\nconst cijfers = '0123456789';\nconst symbolen = '!@#$%&*?';\nfunction maakWachtwoord(lengte = 14) {\n  const alles = letters + cijfers + symbolen;\n  let wachtwoord = '';\n  for (let i = 0; i < lengte; i++) {\n    wachtwoord += alles[Math.floor(Math.random() * alles.length)];\n  }\n  return wachtwoord;\n}\nfunction isSterk(w) {\n  return w.length >= 12 && /[A-Z]/.test(w) && /[0-9]/.test(w) && /[^A-Za-z0-9]/.test(w);\n}\nconsole.log('Wachtwoord generator');\nfor (let i = 0; i < 5; i++) {\n  const w = maakWachtwoord(14);\n  console.log((i + 1) + '. ' + w + (isSterk(w) ? ' (sterk)' : ' (zwak)'));\n}"
       },
       {
         "title": "Zorg dat elk type teken voorkomt",
         "text": "Als je alleen willekeurig kiest, kan het gebeuren dat er geen cijfer in zit. Plaats daarom eerst één teken van elk type en vul de rest willekeurig aan.",
-        "code": "// Zorg dat elk type teken voorkomt\nconst voorbeeldData = 'Dit is een voorbeeldzin';\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Zorg dat elk type teken voorkomt\n// Wachtwoord generator\nconst letters = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';\nconst cijfers = '0123456789';\nconst symbolen = '!@#$%&*?';\nfunction maakWachtwoord(lengte = 14) {\n  const alles = letters + cijfers + symbolen;\n  let wachtwoord = '';\n  for (let i = 0; i < lengte; i++) {\n    wachtwoord += alles[Math.floor(Math.random() * alles.length)];\n  }\n  return wachtwoord;\n}\nfunction isSterk(w) {\n  return w.length >= 12 && /[A-Z]/.test(w) && /[0-9]/.test(w) && /[^A-Za-z0-9]/.test(w);\n}\nconsole.log('Wachtwoord generator');\nfor (let i = 0; i < 5; i++) {\n  const w = maakWachtwoord(14);\n  console.log((i + 1) + '. ' + w + (isSterk(w) ? ' (sterk)' : ' (zwak)'));\n}"
       },
       {
         "title": "Maak een passzin",
         "text": "Een passzin van vier willekeurige woorden is sterk én te onthouden. Dit is vaak beter dan een kort wachtwoord met veel symbolen.",
-        "code": "// Kies zelf het soort wachtwoord\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 3: Maak een passzin\n// Wachtwoord generator\nconst letters = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';\nconst cijfers = '0123456789';\nconst symbolen = '!@#$%&*?';\nfunction maakWachtwoord(lengte = 14) {\n  const alles = letters + cijfers + symbolen;\n  let wachtwoord = '';\n  for (let i = 0; i < lengte; i++) {\n    wachtwoord += alles[Math.floor(Math.random() * alles.length)];\n  }\n  return wachtwoord;\n}\nfunction isSterk(w) {\n  return w.length >= 12 && /[A-Z]/.test(w) && /[0-9]/.test(w) && /[^A-Za-z0-9]/.test(w);\n}\nconsole.log('Wachtwoord generator');\nfor (let i = 0; i < 5; i++) {\n  const w = maakWachtwoord(14);\n  console.log((i + 1) + '. ' + w + (isSterk(w) ? ' (sterk)' : ' (zwak)'));\n}"
       },
       {
         "title": "Kies zelf het soort wachtwoord",
         "text": "Met een klein menu laat je de gebruiker kiezen. Zo oefen je met functies en if-statements tegelijk.",
-        "code": "// Kies zelf het soort wachtwoord\nconst tekens = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$';\nfunction wachtwoord(lengte) {\n  return Array.from({ length }, () => tekens[Math.floor(Math.random() * tekens.length)]).join('');\n}\nconsole.log(wachtwoord(16));\n// 4"
+        "code": "// Stap 4: Kies zelf het soort wachtwoord\n// Wachtwoord generator\nconst letters = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';\nconst cijfers = '0123456789';\nconst symbolen = '!@#$%&*?';\nfunction maakWachtwoord(lengte = 14) {\n  const alles = letters + cijfers + symbolen;\n  let wachtwoord = '';\n  for (let i = 0; i < lengte; i++) {\n    wachtwoord += alles[Math.floor(Math.random() * alles.length)];\n  }\n  return wachtwoord;\n}\nfunction isSterk(w) {\n  return w.length >= 12 && /[A-Z]/.test(w) && /[0-9]/.test(w) && /[^A-Za-z0-9]/.test(w);\n}\nconsole.log('Wachtwoord generator');\nfor (let i = 0; i < 5; i++) {\n  const w = maakWachtwoord(14);\n  console.log((i + 1) + '. ' + w + (isSterk(w) ? ' (sterk)' : ' (zwak)'));\n}"
       }
     ],
     "tips": [
@@ -234,22 +234,22 @@ export const IDEAS_PART_1 = [
       {
         "title": "Kies een geheim woord",
         "text": "Zet een paar woorden in een lijst en kies er willekeurig één. Houd de geraden letters bij in een set: elk teken komt daar maar één keer in voor.",
-        "code": "// Kies een geheim woord\nconst project = 'Galgje';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Kies een geheim woord\n// Galgje\nconst woord = 'javascript';\nconst geraden = new Set();\nlet levens = 6;\nfunction toonWoord() {\n  return [...woord].map(letter => geraden.has(letter) ? letter : '_').join(' ');\n}\nfunction gok(letter) {\n  letter = letter.toLowerCase();\n  if (woord.includes(letter)) {\n    geraden.add(letter);\n    console.log('Goed: ' + toonWoord());\n  } else {\n    levens--;\n    console.log('Fout! Levens over: ' + levens + ' | ' + toonWoord());\n  }\n  if ([...woord].every(l => geraden.has(l))) console.log('Je hebt gewonnen!');\n  else if (levens <= 0) console.log('Verloren. Het woord was: ' + woord);\n}\nconsole.log('Galgje: ' + toonWoord());\n['a','e','o','j','v','s','c','r','i','p','t'].forEach(gok);"
       },
       {
         "title": "Toon het woord met streepjes",
         "text": "Met een generator-expressie maak je per letter een streepje of de letter zelf. join() zet er spaties tussen.",
-        "code": "// Toon het woord met streepjes\nconst voorbeeldData = [3, 7, 12, 5, 9];\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Toon het woord met streepjes\n// Galgje\nconst woord = 'javascript';\nconst geraden = new Set();\nlet levens = 6;\nfunction toonWoord() {\n  return [...woord].map(letter => geraden.has(letter) ? letter : '_').join(' ');\n}\nfunction gok(letter) {\n  letter = letter.toLowerCase();\n  if (woord.includes(letter)) {\n    geraden.add(letter);\n    console.log('Goed: ' + toonWoord());\n  } else {\n    levens--;\n    console.log('Fout! Levens over: ' + levens + ' | ' + toonWoord());\n  }\n  if ([...woord].every(l => geraden.has(l))) console.log('Je hebt gewonnen!');\n  else if (levens <= 0) console.log('Verloren. Het woord was: ' + woord);\n}\nconsole.log('Galgje: ' + toonWoord());\n['a','e','o','j','v','s','c','r','i','p','t'].forEach(gok);"
       },
       {
         "title": "Vraag om een letter",
         "text": "Controleer of de letter al geraden is. Zo verspil je geen levens aan dezelfde letter. Voeg de letter daarna toe aan de set.",
-        "code": "// Werk met levens\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 3: Vraag om een letter\n// Galgje\nconst woord = 'javascript';\nconst geraden = new Set();\nlet levens = 6;\nfunction toonWoord() {\n  return [...woord].map(letter => geraden.has(letter) ? letter : '_').join(' ');\n}\nfunction gok(letter) {\n  letter = letter.toLowerCase();\n  if (woord.includes(letter)) {\n    geraden.add(letter);\n    console.log('Goed: ' + toonWoord());\n  } else {\n    levens--;\n    console.log('Fout! Levens over: ' + levens + ' | ' + toonWoord());\n  }\n  if ([...woord].every(l => geraden.has(l))) console.log('Je hebt gewonnen!');\n  else if (levens <= 0) console.log('Verloren. Het woord was: ' + woord);\n}\nconsole.log('Galgje: ' + toonWoord());\n['a','e','o','j','v','s','c','r','i','p','t'].forEach(gok);"
       },
       {
         "title": "Werk met levens",
         "text": "Elke foute letter kost een leven. De loop stopt als de levens op zijn of als alle letters geraden zijn. all() controleert of elke letter in de set zit.",
-        "code": "// Werk met levens\nconst woord = 'easycodey';\nlet geraden = new Set();\nlet leven = 6;\nwhile (leven > 0) {\n  const letters = [...woord].map(l => geraden.has(l) ? l : '_').join(' ');\n  console.log(letters + ' | leven: ' + leven);\n  const gok = (prompt('Gok een letter:') || '').toLowerCase();\n  if (woord.includes(gok)) geraden.add(gok);\n  else leven--;\n  if ([...woord].every(l => geraden.has(l))) { console.log('Je hebt gewonnen!'); break; }\n}"
+        "code": "// Stap 4: Werk met levens\n// Galgje\nconst woord = 'javascript';\nconst geraden = new Set();\nlet levens = 6;\nfunction toonWoord() {\n  return [...woord].map(letter => geraden.has(letter) ? letter : '_').join(' ');\n}\nfunction gok(letter) {\n  letter = letter.toLowerCase();\n  if (woord.includes(letter)) {\n    geraden.add(letter);\n    console.log('Goed: ' + toonWoord());\n  } else {\n    levens--;\n    console.log('Fout! Levens over: ' + levens + ' | ' + toonWoord());\n  }\n  if ([...woord].every(l => geraden.has(l))) console.log('Je hebt gewonnen!');\n  else if (levens <= 0) console.log('Verloren. Het woord was: ' + woord);\n}\nconsole.log('Galgje: ' + toonWoord());\n['a','e','o','j','v','s','c','r','i','p','t'].forEach(gok);"
       }
     ],
     "tips": [
@@ -284,27 +284,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak het bord en de weergave",
         "text": "Een lijst van negen spaties is genoeg voor het bord. De functie toon_bord() print het in een 3x3-rooster.",
-        "code": "// Maak het bord en de weergave\nconst project = 'Boter-kaas-en-eieren';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Maak het bord en de weergave\n// Boter, kaas en eieren\nconst bord = Array(9).fill(' ');\nfunction toon() {\n  console.log('-------------');\n  for (let r = 0; r < 3; r++) {\n    console.log('| ' + bord.slice(r*3, r*3+3).map(v => v === ' ' ? '.' : v).join(' | ') + ' |');\n  }\n  console.log('-------------');\n}\nfunction zet(plek, speler) {\n  if (plek < 0 || plek > 8 || bord[plek] !== ' ') return false;\n  bord[plek] = speler;\n  return true;\n}\nfunction winnaar() {\n  const lijnen = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];\n  for (const [a,b,c] of lijnen) if (bord[a] !== ' ' && bord[a]===bord[b] && bord[b]===bord[c]) return bord[a];\n  return null;\n}\nconst zetten = [[0,'X'],[4,'O'],[1,'X'],[7,'O'],[2,'X']];\nfor (const [plek, speler] of zetten) { zet(plek, speler); toon(); const w = winnaar(); if (w) { console.log('Winnaar: ' + w); break; } }"
       },
       {
         "title": "Laat een speler een zet doen",
         "text": "De speler kiest 1 tot 9 en jij rekent dat om naar een index van 0 tot 8. Controleer of het vakje nog leeg is.",
-        "code": "// Laat een speler een zet doen\nconst voorbeeldData = [3, 7, 12, 5, 9];\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Laat een speler een zet doen\n// Boter, kaas en eieren\nconst bord = Array(9).fill(' ');\nfunction toon() {\n  console.log('-------------');\n  for (let r = 0; r < 3; r++) {\n    console.log('| ' + bord.slice(r*3, r*3+3).map(v => v === ' ' ? '.' : v).join(' | ') + ' |');\n  }\n  console.log('-------------');\n}\nfunction zet(plek, speler) {\n  if (plek < 0 || plek > 8 || bord[plek] !== ' ') return false;\n  bord[plek] = speler;\n  return true;\n}\nfunction winnaar() {\n  const lijnen = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];\n  for (const [a,b,c] of lijnen) if (bord[a] !== ' ' && bord[a]===bord[b] && bord[b]===bord[c]) return bord[a];\n  return null;\n}\nconst zetten = [[0,'X'],[4,'O'],[1,'X'],[7,'O'],[2,'X']];\nfor (const [plek, speler] of zetten) { zet(plek, speler); toon(); const w = winnaar(); if (w) { console.log('Winnaar: ' + w); break; } }"
       },
       {
         "title": "Controleer of iemand wint",
         "text": "Er zijn acht winnende lijnen: drie rijen, drie kolommen en twee diagonalen. Loop ze allemaal langs en kijk of de drie vakjes gelijk zijn.",
-        "code": "// Controleer of iemand wint\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 3: Controleer of iemand wint\n// Boter, kaas en eieren\nconst bord = Array(9).fill(' ');\nfunction toon() {\n  console.log('-------------');\n  for (let r = 0; r < 3; r++) {\n    console.log('| ' + bord.slice(r*3, r*3+3).map(v => v === ' ' ? '.' : v).join(' | ') + ' |');\n  }\n  console.log('-------------');\n}\nfunction zet(plek, speler) {\n  if (plek < 0 || plek > 8 || bord[plek] !== ' ') return false;\n  bord[plek] = speler;\n  return true;\n}\nfunction winnaar() {\n  const lijnen = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];\n  for (const [a,b,c] of lijnen) if (bord[a] !== ' ' && bord[a]===bord[b] && bord[b]===bord[c]) return bord[a];\n  return null;\n}\nconst zetten = [[0,'X'],[4,'O'],[1,'X'],[7,'O'],[2,'X']];\nfor (const [plek, speler] of zetten) { zet(plek, speler); toon(); const w = winnaar(); if (w) { console.log('Winnaar: ' + w); break; } }"
       },
       {
         "title": "Wissel beurten af",
         "text": "Gebruik een for-loop van negen beurten. Na elke zet controleer je op winst. De for-else wordt uitgevoerd als de loop niet is gestopt: dan is het gelijkspel.",
-        "code": "// Wissel beurten af\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 4: Wissel beurten af\n// Boter, kaas en eieren\nconst bord = Array(9).fill(' ');\nfunction toon() {\n  console.log('-------------');\n  for (let r = 0; r < 3; r++) {\n    console.log('| ' + bord.slice(r*3, r*3+3).map(v => v === ' ' ? '.' : v).join(' | ') + ' |');\n  }\n  console.log('-------------');\n}\nfunction zet(plek, speler) {\n  if (plek < 0 || plek > 8 || bord[plek] !== ' ') return false;\n  bord[plek] = speler;\n  return true;\n}\nfunction winnaar() {\n  const lijnen = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];\n  for (const [a,b,c] of lijnen) if (bord[a] !== ' ' && bord[a]===bord[b] && bord[b]===bord[c]) return bord[a];\n  return null;\n}\nconst zetten = [[0,'X'],[4,'O'],[1,'X'],[7,'O'],[2,'X']];\nfor (const [plek, speler] of zetten) { zet(plek, speler); toon(); const w = winnaar(); if (w) { console.log('Winnaar: ' + w); break; } }"
       },
       {
         "title": "Voeg een computer toe",
         "text": "Laat de computer willekeurig een vrij vakje kiezen. Dat is nog niet slim, maar wel een goede eerste stap. Later kun je hem laten blokkeren of winnen.",
-        "code": "// Voeg een computer toe\nconst bord = Array(9).fill(' ');\nfunction toon() {\nfor (let r = 0; r < 3; r++) console.log(bord.slice(r * 3, r * 3 + 3).join(' | '));\n}\nfunction zet(index, teken) { if (bord[index] === ' ') bord[index] = teken; }\nzet(0, 'X'); toon();\n// Stap 4\n// Stap 5"
+        "code": "// Stap 5: Voeg een computer toe\n// Boter, kaas en eieren\nconst bord = Array(9).fill(' ');\nfunction toon() {\n  console.log('-------------');\n  for (let r = 0; r < 3; r++) {\n    console.log('| ' + bord.slice(r*3, r*3+3).map(v => v === ' ' ? '.' : v).join(' | ') + ' |');\n  }\n  console.log('-------------');\n}\nfunction zet(plek, speler) {\n  if (plek < 0 || plek > 8 || bord[plek] !== ' ') return false;\n  bord[plek] = speler;\n  return true;\n}\nfunction winnaar() {\n  const lijnen = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];\n  for (const [a,b,c] of lijnen) if (bord[a] !== ' ' && bord[a]===bord[b] && bord[b]===bord[c]) return bord[a];\n  return null;\n}\nconst zetten = [[0,'X'],[4,'O'],[1,'X'],[7,'O'],[2,'X']];\nfor (const [plek, speler] of zetten) { zet(plek, speler); toon(); const w = winnaar(); if (w) { console.log('Winnaar: ' + w); break; } }"
       }
     ],
     "tips": [
@@ -339,27 +339,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Zet je vragen in een lijst",
         "text": "Elke vraag is een woordenboek met de vraag, de opties en het juiste antwoord. Het juiste antwoord is de index van de optie, beginnend bij 0.",
-        "code": "// Zet je vragen in een lijst\nconst project = 'Quizspel';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Zet je vragen in een lijst\n// Quiz spel\nconst vragen = [\n  { vraag: 'Welke taal draait in de browser?', antwoord: 'javascript' },\n  { vraag: 'Wat betekent HTML?', antwoord: 'hypertext markup language' },\n  { vraag: 'Hoeveel is 7 * 8?', antwoord: '56' }\n];\nfunction speelQuiz(vragenLijst) {\n  let score = 0;\n  for (const item of vragenLijst) {\n    const gegeven = item.antwoord; // demo: vervang door prompt(item.vraag)\n    const goed = gegeven.toLowerCase().trim() === item.antwoord.toLowerCase().trim();\n    if (goed) { score++; console.log('✅ ' + item.vraag); }\n    else { console.log('❌ ' + item.vraag + ' | Antwoord: ' + item.antwoord); }\n  }\n  console.log('Score: ' + score + '/' + vragenLijst.length);\n  return score;\n}\nspeelQuiz(vragen);"
       },
       {
         "title": "Toon een vraag met genummerde opties",
         "text": "Met enumerate() zet je een nummer voor elke optie. De gebruiker kiest 1, 2 of 3.",
-        "code": "// Toon een vraag met genummerde opties\nconst voorbeeldData = [3, 7, 12, 5, 9];\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Toon een vraag met genummerde opties\n// Quiz spel\nconst vragen = [\n  { vraag: 'Welke taal draait in de browser?', antwoord: 'javascript' },\n  { vraag: 'Wat betekent HTML?', antwoord: 'hypertext markup language' },\n  { vraag: 'Hoeveel is 7 * 8?', antwoord: '56' }\n];\nfunction speelQuiz(vragenLijst) {\n  let score = 0;\n  for (const item of vragenLijst) {\n    const gegeven = item.antwoord; // demo: vervang door prompt(item.vraag)\n    const goed = gegeven.toLowerCase().trim() === item.antwoord.toLowerCase().trim();\n    if (goed) { score++; console.log('✅ ' + item.vraag); }\n    else { console.log('❌ ' + item.vraag + ' | Antwoord: ' + item.antwoord); }\n  }\n  console.log('Score: ' + score + '/' + vragenLijst.length);\n  return score;\n}\nspeelQuiz(vragen);"
       },
       {
         "title": "Controleer het antwoord en tel de score",
         "text": "Vergelijk de keuze met de opgeslagen index. Geef bij een fout antwoord meteen het juiste antwoord, dat leert het meest.",
-        "code": "// Controleer het antwoord en tel de score\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 3: Controleer het antwoord en tel de score\n// Quiz spel\nconst vragen = [\n  { vraag: 'Welke taal draait in de browser?', antwoord: 'javascript' },\n  { vraag: 'Wat betekent HTML?', antwoord: 'hypertext markup language' },\n  { vraag: 'Hoeveel is 7 * 8?', antwoord: '56' }\n];\nfunction speelQuiz(vragenLijst) {\n  let score = 0;\n  for (const item of vragenLijst) {\n    const gegeven = item.antwoord; // demo: vervang door prompt(item.vraag)\n    const goed = gegeven.toLowerCase().trim() === item.antwoord.toLowerCase().trim();\n    if (goed) { score++; console.log('✅ ' + item.vraag); }\n    else { console.log('❌ ' + item.vraag + ' | Antwoord: ' + item.antwoord); }\n  }\n  console.log('Score: ' + score + '/' + vragenLijst.length);\n  return score;\n}\nspeelQuiz(vragen);"
       },
       {
         "title": "Toon de eindscore",
         "text": "Bereken het percentage en sluit af met een passende boodschap. Door de score te delen door het aantal vragen krijg je een cijfer.",
-        "code": "// Toon de eindscore\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 4: Toon de eindscore\n// Quiz spel\nconst vragen = [\n  { vraag: 'Welke taal draait in de browser?', antwoord: 'javascript' },\n  { vraag: 'Wat betekent HTML?', antwoord: 'hypertext markup language' },\n  { vraag: 'Hoeveel is 7 * 8?', antwoord: '56' }\n];\nfunction speelQuiz(vragenLijst) {\n  let score = 0;\n  for (const item of vragenLijst) {\n    const gegeven = item.antwoord; // demo: vervang door prompt(item.vraag)\n    const goed = gegeven.toLowerCase().trim() === item.antwoord.toLowerCase().trim();\n    if (goed) { score++; console.log('✅ ' + item.vraag); }\n    else { console.log('❌ ' + item.vraag + ' | Antwoord: ' + item.antwoord); }\n  }\n  console.log('Score: ' + score + '/' + vragenLijst.length);\n  return score;\n}\nspeelQuiz(vragen);"
       },
       {
         "title": "Hussel de vragen en breid uit",
         "text": "Met random.shuffle() krijgt elke speler een andere volgorde. Voeg daarna je eigen vragen toe; de code verandert niet mee.",
-        "code": "// Hussel de vragen en breid uit\nconst vragen = [\n  { vraag: 'Wat is 2 + 2?', antwoord: '4' },\n  { vraag: 'Welke kleur is de lucht?', antwoord: 'blauw' }\n];\nlet score = 0;\nfor (const v of vragen) {\n  const antwoord = prompt(v.vraag);\n  if ((antwoord || '').trim().toLowerCase() === v.antwoord) { score++; console.log('Goed!'); }\n  else console.log('Helaas, het was ' + v.antwoord);\n}\nconsole.log('Score: ' + score + '/' + vragen.length);\n// 5"
+        "code": "// Stap 5: Hussel de vragen en breid uit\n// Quiz spel\nconst vragen = [\n  { vraag: 'Welke taal draait in de browser?', antwoord: 'javascript' },\n  { vraag: 'Wat betekent HTML?', antwoord: 'hypertext markup language' },\n  { vraag: 'Hoeveel is 7 * 8?', antwoord: '56' }\n];\nfunction speelQuiz(vragenLijst) {\n  let score = 0;\n  for (const item of vragenLijst) {\n    const gegeven = item.antwoord; // demo: vervang door prompt(item.vraag)\n    const goed = gegeven.toLowerCase().trim() === item.antwoord.toLowerCase().trim();\n    if (goed) { score++; console.log('✅ ' + item.vraag); }\n    else { console.log('❌ ' + item.vraag + ' | Antwoord: ' + item.antwoord); }\n  }\n  console.log('Score: ' + score + '/' + vragenLijst.length);\n  return score;\n}\nspeelQuiz(vragen);"
       }
     ],
     "tips": [
@@ -394,22 +394,22 @@ export const IDEAS_PART_1 = [
       {
         "title": "Beschrijf je scènes als data",
         "text": "Elke scène heeft een tekst en keuzes die naar een andere scène verwijzen. De sleutels van de keuzes zijn de woorden die de speler typt.",
-        "code": "// Beschrijf je scènes als data\nconst project = 'Tekst-avontuur';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Beschrijf je scènes als data\n// Tekst avontuur"
       },
       {
         "title": "Toon de huidige scène",
         "text": "De variabele huidige onthoudt waar de speler is. Elke ronde zoek je die scène op in het woordenboek en print je de tekst en opties.",
-        "code": "// Toon de huidige scène\nconst voorbeeldData = [3, 7, 12, 5, 9];\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Toon de huidige scène\n// Tekst avontuur\nconst kamers = {\n  hal: { tekst: 'Je staat in een hal. Er is een deur naar links en rechts.', keuzes: { links: 'keuken', rechts: 'tuin' } },\n  keuken: { tekst: 'Je bent in de keuken. Er ligt een sleutel op tafel.', keuzes: { terug: 'hal' } },\n  tuin: { tekst: 'Je bent in de tuin. Je ziet de uitgang!', keuzes: {} }\n};"
       },
       {
         "title": "Voeg levens en voorwerpen toe",
         "text": "Een avontuur wordt spannender met gevolgen. Houd levens en een inventory bij buiten de loop. Een verkeerde keuze kost bijvoorbeeld een leven.",
-        "code": "// Maak je eigen verhaal\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 3: Voeg levens en voorwerpen toe\n// Tekst avontuur\nconst kamers = {\n  hal: { tekst: 'Je staat in een hal. Er is een deur naar links en rechts.', keuzes: { links: 'keuken', rechts: 'tuin' } },\n  keuken: { tekst: 'Je bent in de keuken. Er ligt een sleutel op tafel.', keuzes: { terug: 'hal' } },\n  tuin: { tekst: 'Je bent in de tuin. Je ziet de uitgang!', keuzes: {} }\n};\nlet kamer = 'hal';"
       },
       {
         "title": "Maak je eigen verhaal",
         "text": "Kopieer het patroon en voeg drie nieuwe scènes toe. Zorg dat elke scène minstens één uitweg heeft, anders zit de speler vast.",
-        "code": "// Maak je eigen verhaal\nlet kamer = 'hal';\nconst kamers = {\n  hal: 'Je staat in een hal. Ga naar links of rechts.',\nlinks: 'Je vindt een sleutel.',\n  rechts: 'Er is een deur.'\n};\nwhile (true) {\n  console.log(kamers[kamer]);\n  const richting = (prompt('Waar ga je heen?') || '').toLowerCase();\nif (richting === 'links' || richting === 'rechts') kamer = richting;\n  else if (richting === 'stop') break;\n}"
+        "code": "// Stap 4: Maak je eigen verhaal\n// Tekst avontuur\nconst kamers = {\n  hal: { tekst: 'Je staat in een hal. Er is een deur naar links en rechts.', keuzes: { links: 'keuken', rechts: 'tuin' } },\n  keuken: { tekst: 'Je bent in de keuken. Er ligt een sleutel op tafel.', keuzes: { terug: 'hal' } },\n  tuin: { tekst: 'Je bent in de tuin. Je ziet de uitgang!', keuzes: {} }\n};\nlet kamer = 'hal';"
       }
     ],
     "tips": [
@@ -444,27 +444,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Zoek de coördinaten van een stad",
         "text": "Open-Meteo heeft een aparte zoek-API. Stuur de stadsnaam mee als parameter en bekijk wat er terugkomt. Print de JSON eerst volledig, dan zie je de structuur.",
-        "code": "// Zoek de coördinaten van een stad\nconst project = 'Weer-app';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Zoek de coördinaten van een stad\n// Weer app (werkt in de browser met internet)\nasync function haalWeer(stad) {\n  const url = 'https://wttr.in/' + encodeURIComponent(stad) + '?format=j1';\n  const res = await fetch(url);\n  if (!res.ok) throw new Error('Netwerkfout: ' + res.status);\n  const data = await res.json();\n  const huidig = data.current_condition[0];\n  return { stad, temp: huidig.temp_C, beschrijving: huidig.weatherDesc[0].value };\n}\nasync function toonWeer(steden) {\n  for (const stad of steden) {\n    try {\n      const weer = await haalWeer(stad);\n      console.log(weer.stad + ': ' + weer.temp + '°C - ' + weer.beschrijving);\n    } catch (e) {\n      console.log(stad + ': kon niet laden (' + e.message + ')');\n    }\n  }\n}\ntoonWeer(['Brussel', 'Amsterdam']);"
       },
       {
         "title": "Haal de juiste gegevens eruit",
         "text": "De API geeft een lijst results terug. Als die leeg is, bestaat de stad niet. Anders pak je het eerste resultaat met naam, land en coördinaten.",
-        "code": "// Haal de juiste gegevens eruit\nconst voorbeeldData = { titel: 'Mijn pagina', bezoekers: 5 };\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Haal de juiste gegevens eruit\n// Weer app (werkt in de browser met internet)\nasync function haalWeer(stad) {\n  const url = 'https://wttr.in/' + encodeURIComponent(stad) + '?format=j1';\n  const res = await fetch(url);\n  if (!res.ok) throw new Error('Netwerkfout: ' + res.status);\n  const data = await res.json();\n  const huidig = data.current_condition[0];\n  return { stad, temp: huidig.temp_C, beschrijving: huidig.weatherDesc[0].value };\n}\nasync function toonWeer(steden) {\n  for (const stad of steden) {\n    try {\n      const weer = await haalWeer(stad);\n      console.log(weer.stad + ': ' + weer.temp + '°C - ' + weer.beschrijving);\n    } catch (e) {\n      console.log(stad + ': kon niet laden (' + e.message + ')');\n    }\n  }\n}\ntoonWeer(['Brussel', 'Amsterdam']);"
       },
       {
         "title": "Vraag het weer op",
         "text": "Met de coördinaten vraag je het actuele weer op. De parameter current bepaalt welke velden je terugkrijgt.",
-        "code": "// Vraag het weer op\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 3: Vraag het weer op\n// Weer app (werkt in de browser met internet)\nasync function haalWeer(stad) {\n  const url = 'https://wttr.in/' + encodeURIComponent(stad) + '?format=j1';\n  const res = await fetch(url);\n  if (!res.ok) throw new Error('Netwerkfout: ' + res.status);\n  const data = await res.json();\n  const huidig = data.current_condition[0];\n  return { stad, temp: huidig.temp_C, beschrijving: huidig.weatherDesc[0].value };\n}\nasync function toonWeer(steden) {\n  for (const stad of steden) {\n    try {\n      const weer = await haalWeer(stad);\n      console.log(weer.stad + ': ' + weer.temp + '°C - ' + weer.beschrijving);\n    } catch (e) {\n      console.log(stad + ': kon niet laden (' + e.message + ')');\n    }\n  }\n}\ntoonWeer(['Brussel', 'Amsterdam']);"
       },
       {
         "title": "Maak de uitvoer leesbaar",
         "text": "De weercode is een getal. Met een kleine functie zet je die om naar gewone taal. Daarna print je één nette zin.",
-        "code": "// Maak de uitvoer leesbaar\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 4: Maak de uitvoer leesbaar\n// Weer app (werkt in de browser met internet)\nasync function haalWeer(stad) {\n  const url = 'https://wttr.in/' + encodeURIComponent(stad) + '?format=j1';\n  const res = await fetch(url);\n  if (!res.ok) throw new Error('Netwerkfout: ' + res.status);\n  const data = await res.json();\n  const huidig = data.current_condition[0];\n  return { stad, temp: huidig.temp_C, beschrijving: huidig.weatherDesc[0].value };\n}\nasync function toonWeer(steden) {\n  for (const stad of steden) {\n    try {\n      const weer = await haalWeer(stad);\n      console.log(weer.stad + ': ' + weer.temp + '°C - ' + weer.beschrijving);\n    } catch (e) {\n      console.log(stad + ': kon niet laden (' + e.message + ')');\n    }\n  }\n}\ntoonWeer(['Brussel', 'Amsterdam']);"
       },
       {
         "title": "Vang netwerkfouten op",
         "text": "Een API kan traag zijn of offline. Met try/except voorkom je dat je programma crasht. Geef een duidelijke melding en stop netjes.",
-        "code": "// Vang netwerkfouten op\nasync function haalWeer(stad) {\n  const url = `https://wttr.in/${encodeURIComponent(stad)}?format=3`;\ntry { const res = await fetch(url); console.log(await res.text()); }\n  catch (e) { console.log('Geen internet: toon een voorbeeldweer.'); }\n}\nhaalWeer('Brussel');\n// Stap 4\n// Stap 5"
+        "code": "// Stap 5: Vang netwerkfouten op\n// Weer app (werkt in de browser met internet)\nasync function haalWeer(stad) {\n  const url = 'https://wttr.in/' + encodeURIComponent(stad) + '?format=j1';\n  const res = await fetch(url);\n  if (!res.ok) throw new Error('Netwerkfout: ' + res.status);\n  const data = await res.json();\n  const huidig = data.current_condition[0];\n  return { stad, temp: huidig.temp_C, beschrijving: huidig.weatherDesc[0].value };\n}\nasync function toonWeer(steden) {\n  for (const stad of steden) {\n    try {\n      const weer = await haalWeer(stad);\n      console.log(weer.stad + ': ' + weer.temp + '°C - ' + weer.beschrijving);\n    } catch (e) {\n      console.log(stad + ': kon niet laden (' + e.message + ')');\n    }\n  }\n}\ntoonWeer(['Brussel', 'Amsterdam']);"
       }
     ],
     "tips": [
@@ -498,27 +498,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak je eerste venster",
         "text": "HTML en JavaScript zit standaard bij JavaScript, je hoeft niets te installeren. Elk programma begint met een hoofdvenster en eindigt met de render-lus, dat het venster openhoudt.",
-        "code": "// Maak je eerste venster\nconst project = 'Pomodoro-timer';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Maak je eerste venster\n// Pomodoro timer\nfunction startTimer(minuten, label = 'Focus') {\n  let resterend = Math.max(1, Math.round(minuten * 60));\n  console.log(label + ' gestart: ' + minuten + ' minuten');\n  const id = setInterval(() => {\n    const m = String(Math.floor(resterend / 60)).padStart(2, '0');\n    const s = String(resterend % 60).padStart(2, '0');\n    console.log(label + ' ' + m + ':' + s);\n    resterend--;\n    if (resterend < 0) { clearInterval(id); console.log(label + ' klaar! Neem pauze.'); }\n  }, 1000);\n  return id;\n}\n// Demo: 5 seconden (gebruik 25 voor echte pomodoro)\nstartTimer(0.1, 'Demo');"
       },
       {
         "title": "Laat de klok aftellen",
         "text": "setTimeout(tick, 1000) vraagt HTML en JavaScript om tick() over één seconde opnieuw aan te roepen. Zo blijft het venster reageren tijdens het aftellen.",
-        "code": "// Laat de klok aftellen\nconst voorbeeldData = { titel: 'Mijn venster', breedte: 400, hoogte: 300 };\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Laat de klok aftellen\n// Pomodoro timer\nfunction startTimer(minuten, label = 'Focus') {\n  let resterend = Math.max(1, Math.round(minuten * 60));\n  console.log(label + ' gestart: ' + minuten + ' minuten');\n  const id = setInterval(() => {\n    const m = String(Math.floor(resterend / 60)).padStart(2, '0');\n    const s = String(resterend % 60).padStart(2, '0');\n    console.log(label + ' ' + m + ':' + s);\n    resterend--;\n    if (resterend < 0) { clearInterval(id); console.log(label + ' klaar! Neem pauze.'); }\n  }, 1000);\n  return id;\n}\n// Demo: 5 seconden (gebruik 25 voor echte pomodoro)\nstartTimer(0.1, 'Demo');"
       },
       {
         "title": "Voeg start- en stopknoppen toe",
         "text": "De knoppen roepen functies aan. Met de variabele loopt voorkom je dat er twee timers tegelijk lopen als je twee keer op start klikt.",
-        "code": "// Voeg start- en stopknoppen toe\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 3: Voeg start- en stopknoppen toe\n// Pomodoro timer\nfunction startTimer(minuten, label = 'Focus') {\n  let resterend = Math.max(1, Math.round(minuten * 60));\n  console.log(label + ' gestart: ' + minuten + ' minuten');\n  const id = setInterval(() => {\n    const m = String(Math.floor(resterend / 60)).padStart(2, '0');\n    const s = String(resterend % 60).padStart(2, '0');\n    console.log(label + ' ' + m + ':' + s);\n    resterend--;\n    if (resterend < 0) { clearInterval(id); console.log(label + ' klaar! Neem pauze.'); }\n  }, 1000);\n  return id;\n}\n// Demo: 5 seconden (gebruik 25 voor echte pomodoro)\nstartTimer(0.1, 'Demo');"
       },
       {
         "title": "Wissel werk en pauze af",
         "text": "Na 25 minuten werken volgt 5 minuten pauze. Houd bij in welke fase je zit en reset de seconden als de fase voorbij is. Zo wordt het een echte pomodoro.",
-        "code": "// Wissel werk en pauze af\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 4: Wissel werk en pauze af\n// Pomodoro timer\nfunction startTimer(minuten, label = 'Focus') {\n  let resterend = Math.max(1, Math.round(minuten * 60));\n  console.log(label + ' gestart: ' + minuten + ' minuten');\n  const id = setInterval(() => {\n    const m = String(Math.floor(resterend / 60)).padStart(2, '0');\n    const s = String(resterend % 60).padStart(2, '0');\n    console.log(label + ' ' + m + ':' + s);\n    resterend--;\n    if (resterend < 0) { clearInterval(id); console.log(label + ' klaar! Neem pauze.'); }\n  }, 1000);\n  return id;\n}\n// Demo: 5 seconden (gebruik 25 voor echte pomodoro)\nstartTimer(0.1, 'Demo');"
       },
       {
         "title": "Maak het af met een melding",
         "text": "Een venster dat piept of van kleur verandert voelt pas af. Je kunt een geluid afspelen met de Audio API.",
-        "code": "// Maak het af met een melding\nlet seconden = 25 * 60;\nconst timer = setInterval(() => {\nconst min = Math.floor(seconden / 60);\n  const sec = seconden % 60;\nconsole.log(`${min}:${String(sec).padStart(2, '0')}`);\n  seconden--;\nif (seconden < 0) clearInterval(timer);\n}, 1000);\n// Stap 5"
+        "code": "// Stap 5: Maak het af met een melding\n// Pomodoro timer\nfunction startTimer(minuten, label = 'Focus') {\n  let resterend = Math.max(1, Math.round(minuten * 60));\n  console.log(label + ' gestart: ' + minuten + ' minuten');\n  const id = setInterval(() => {\n    const m = String(Math.floor(resterend / 60)).padStart(2, '0');\n    const s = String(resterend % 60).padStart(2, '0');\n    console.log(label + ' ' + m + ':' + s);\n    resterend--;\n    if (resterend < 0) { clearInterval(id); console.log(label + ' klaar! Neem pauze.'); }\n  }, 1000);\n  return id;\n}\n// Demo: 5 seconden (gebruik 25 voor echte pomodoro)\nstartTimer(0.1, 'Demo');"
       }
     ],
     "tips": [
@@ -552,27 +552,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Zet het spelvenster op",
         "text": "Je hoeft niets te installeren; alles werkt direct in je browser. Daarna maak je een venster met een vaste celgrootte, zodat je slang en eten op een raster passen.",
-        "code": "// Zet het spelvenster op\nconst project = 'Snake in de browser';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Zet het spelvenster op\n// Snake - spel-logica (console demo)\nconst veld = { breedte: 10, hoogte: 10 };\nlet slang = [{x:4,y:5},{x:3,y:5},{x:2,y:5}];\nlet richting = {x:1,y:0};\nlet eten = {x:7,y:5};\nlet score = 0;\nfunction stap() {\n  const hoofd = { x: slang[0].x + richting.x, y: slang[0].y + richting.y };\n  const botstMuur = hoofd.x < 0 || hoofd.y < 0 || hoofd.x >= veld.breedte || hoofd.y >= veld.hoogte;\n  const botstZichzelf = slang.some(d => d.x === hoofd.x && d.y === hoofd.y);\n  if (botstMuur || botstZichzelf) { console.log('Game over! Score: ' + score); return false; }\n  slang.unshift(hoofd);\n  if (hoofd.x === eten.x && hoofd.y === eten.y) {\n    score++;\n    eten = { x: Math.floor(Math.random()*veld.breedte), y: Math.floor(Math.random()*veld.hoogte) };\n    console.log('Gegeten! Score: ' + score);\n  } else {\n    slang.pop();\n  }\n  console.log('Kop:', hoofd, 'Lengte:', slang.length);\n  return true;\n}\nrichting = {x:1,y:0};\nfor (let i = 0; i < 5; i++) { if (!stap()) break; }"
       },
       {
         "title": "Maak de slang en het eten",
         "text": "De slang is een lijst met coördinaten. Het eerste element is het hoofd. Het eten staat op een willekeurige cel.",
-        "code": "// Maak de slang en het eten\nconst voorbeeldData = [3, 7, 12, 5, 9];\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Maak de slang en het eten\n// Snake - spel-logica (console demo)\nconst veld = { breedte: 10, hoogte: 10 };\nlet slang = [{x:4,y:5},{x:3,y:5},{x:2,y:5}];\nlet richting = {x:1,y:0};\nlet eten = {x:7,y:5};\nlet score = 0;\nfunction stap() {\n  const hoofd = { x: slang[0].x + richting.x, y: slang[0].y + richting.y };\n  const botstMuur = hoofd.x < 0 || hoofd.y < 0 || hoofd.x >= veld.breedte || hoofd.y >= veld.hoogte;\n  const botstZichzelf = slang.some(d => d.x === hoofd.x && d.y === hoofd.y);\n  if (botstMuur || botstZichzelf) { console.log('Game over! Score: ' + score); return false; }\n  slang.unshift(hoofd);\n  if (hoofd.x === eten.x && hoofd.y === eten.y) {\n    score++;\n    eten = { x: Math.floor(Math.random()*veld.breedte), y: Math.floor(Math.random()*veld.hoogte) };\n    console.log('Gegeten! Score: ' + score);\n  } else {\n    slang.pop();\n  }\n  console.log('Kop:', hoofd, 'Lengte:', slang.length);\n  return true;\n}\nrichting = {x:1,y:0};\nfor (let i = 0; i < 5; i++) { if (!stap()) break; }"
       },
       {
         "title": "Lees de toetsen",
         "text": "Met een lijst met ingedrukte toetsen lees je alle toetsen tegelijk. De slang mag niet direct omkeren, anders botst hij meteen tegen zichzelf.",
-        "code": "// Lees de toetsen\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 3: Lees de toetsen\n// Snake - spel-logica (console demo)\nconst veld = { breedte: 10, hoogte: 10 };\nlet slang = [{x:4,y:5},{x:3,y:5},{x:2,y:5}];\nlet richting = {x:1,y:0};\nlet eten = {x:7,y:5};\nlet score = 0;\nfunction stap() {\n  const hoofd = { x: slang[0].x + richting.x, y: slang[0].y + richting.y };\n  const botstMuur = hoofd.x < 0 || hoofd.y < 0 || hoofd.x >= veld.breedte || hoofd.y >= veld.hoogte;\n  const botstZichzelf = slang.some(d => d.x === hoofd.x && d.y === hoofd.y);\n  if (botstMuur || botstZichzelf) { console.log('Game over! Score: ' + score); return false; }\n  slang.unshift(hoofd);\n  if (hoofd.x === eten.x && hoofd.y === eten.y) {\n    score++;\n    eten = { x: Math.floor(Math.random()*veld.breedte), y: Math.floor(Math.random()*veld.hoogte) };\n    console.log('Gegeten! Score: ' + score);\n  } else {\n    slang.pop();\n  }\n  console.log('Kop:', hoofd, 'Lengte:', slang.length);\n  return true;\n}\nrichting = {x:1,y:0};\nfor (let i = 0; i < 5; i++) { if (!stap()) break; }"
       },
       {
         "title": "Beweeg, eet en groei",
         "text": "Bereken eerst de nieuwe kop en controleer botsingen. Daarna schuif je de slang door: een nieuwe kop vooraan en het laatste stukje eraf. Alleen bij eten laat je het staartje staan.",
-        "code": "// Beweeg, eet en groei\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 4: Beweeg, eet en groei\n// Snake - spel-logica (console demo)\nconst veld = { breedte: 10, hoogte: 10 };\nlet slang = [{x:4,y:5},{x:3,y:5},{x:2,y:5}];\nlet richting = {x:1,y:0};\nlet eten = {x:7,y:5};\nlet score = 0;\nfunction stap() {\n  const hoofd = { x: slang[0].x + richting.x, y: slang[0].y + richting.y };\n  const botstMuur = hoofd.x < 0 || hoofd.y < 0 || hoofd.x >= veld.breedte || hoofd.y >= veld.hoogte;\n  const botstZichzelf = slang.some(d => d.x === hoofd.x && d.y === hoofd.y);\n  if (botstMuur || botstZichzelf) { console.log('Game over! Score: ' + score); return false; }\n  slang.unshift(hoofd);\n  if (hoofd.x === eten.x && hoofd.y === eten.y) {\n    score++;\n    eten = { x: Math.floor(Math.random()*veld.breedte), y: Math.floor(Math.random()*veld.hoogte) };\n    console.log('Gegeten! Score: ' + score);\n  } else {\n    slang.pop();\n  }\n  console.log('Kop:', hoofd, 'Lengte:', slang.length);\n  return true;\n}\nrichting = {x:1,y:0};\nfor (let i = 0; i < 5; i++) { if (!stap()) break; }"
       },
       {
         "title": "Teken alles en houd de snelheid vast",
         "text": "Vul het scherm, teken het eten en daarna elk stuk van de slang. Met klok.tick(10) loopt het spel tien stappen per seconde.",
-        "code": "// Teken alles en houd de snelheid vast\nconst COLS = 20, ROWS = 20;\nlet slang = [{ x: 5, y: 5 }];\nlet eten = { x: 10, y: 8 };\nfunction stap(richting) {\n  const hoofd = { x: slang[0].x + richting.x, y: slang[0].y + richting.y };\n  slang.unshift(hoofd);\nif (hoofd.x === eten.x && hoofd.y === eten.y) eten = { x: Math.floor(Math.random()*COLS), y: Math.floor(Math.random()*ROWS) };\n  else slang.pop();\n  console.log('Slanglengte: ' + slang.length);\n}\nstap({ x: 1, y: 0 });\n// Stap 5"
+        "code": "// Stap 5: Teken alles en houd de snelheid vast\n// Snake - spel-logica (console demo)\nconst veld = { breedte: 10, hoogte: 10 };\nlet slang = [{x:4,y:5},{x:3,y:5},{x:2,y:5}];\nlet richting = {x:1,y:0};\nlet eten = {x:7,y:5};\nlet score = 0;\nfunction stap() {\n  const hoofd = { x: slang[0].x + richting.x, y: slang[0].y + richting.y };\n  const botstMuur = hoofd.x < 0 || hoofd.y < 0 || hoofd.x >= veld.breedte || hoofd.y >= veld.hoogte;\n  const botstZichzelf = slang.some(d => d.x === hoofd.x && d.y === hoofd.y);\n  if (botstMuur || botstZichzelf) { console.log('Game over! Score: ' + score); return false; }\n  slang.unshift(hoofd);\n  if (hoofd.x === eten.x && hoofd.y === eten.y) {\n    score++;\n    eten = { x: Math.floor(Math.random()*veld.breedte), y: Math.floor(Math.random()*veld.hoogte) };\n    console.log('Gegeten! Score: ' + score);\n  } else {\n    slang.pop();\n  }\n  console.log('Kop:', hoofd, 'Lengte:', slang.length);\n  return true;\n}\nrichting = {x:1,y:0};\nfor (let i = 0; i < 5; i++) { if (!stap()) break; }"
       }
     ],
     "tips": [
@@ -606,27 +606,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Zet het bord klaar",
         "text": "Met een rechthoek op het canvas maak je rechthoeken voor de twee peddels en de bal. Een Rect heeft handige eigenschappen zoals top, bottom en colliderect().",
-        "code": "// Zet het bord klaar\nconst project = 'Pong in de browser';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Zet het bord klaar\n// Pong - spel-logica (console demo)\nconst veld = { breedte: 80, hoogte: 40 };\nlet bal = { x: 40, y: 20, dx: 2, dy: 1 };\nlet speler = 15;\nlet computer = 15;\nlet score = { speler: 0, computer: 0 };\nfunction stap() {\n  bal.x += bal.dx; bal.y += bal.dy;\n  if (bal.y <= 0 || bal.y >= veld.hoogte) bal.dy *= -1;\n  if (bal.x <= 0) { score.computer++; bal = { x: 40, y: 20, dx: 2, dy: 1 }; console.log('Computer scoort!', score); }\n  if (bal.x >= veld.breedte) { score.speler++; bal = { x: 40, y: 20, dx: -2, dy: 1 }; console.log('Jij scoort!', score); }\n}\nfor (let i = 0; i < 60; i++) stap();\nconsole.log('Eindstand:', score);"
       },
       {
         "title": "Beweeg je peddel",
         "text": "Met W en S bestuur je de linkse peddel. Controleer de randen zodat de peddel niet uit het scherm verdwijnt.",
-        "code": "// Beweeg je peddel\nconst voorbeeldData = [3, 7, 12, 5, 9];\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Beweeg je peddel\n// Pong - spel-logica (console demo)\nconst veld = { breedte: 80, hoogte: 40 };\nlet bal = { x: 40, y: 20, dx: 2, dy: 1 };\nlet speler = 15;\nlet computer = 15;\nlet score = { speler: 0, computer: 0 };\nfunction stap() {\n  bal.x += bal.dx; bal.y += bal.dy;\n  if (bal.y <= 0 || bal.y >= veld.hoogte) bal.dy *= -1;\n  if (bal.x <= 0) { score.computer++; bal = { x: 40, y: 20, dx: 2, dy: 1 }; console.log('Computer scoort!', score); }\n  if (bal.x >= veld.breedte) { score.speler++; bal = { x: 40, y: 20, dx: -2, dy: 1 }; console.log('Jij scoort!', score); }\n}\nfor (let i = 0; i < 60; i++) stap();\nconsole.log('Eindstand:', score);"
       },
       {
         "title": "Laat de bal stuiteren",
         "text": "De bal beweegt elke frame met zijn snelheid. Tegen de boven- of onderkant klapt de verticale snelheid om. Raakt hij een peddel, dan klapt de horizontale snelheid om.",
-        "code": "// Laat de bal stuiteren\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 3: Laat de bal stuiteren\n// Pong - spel-logica (console demo)\nconst veld = { breedte: 80, hoogte: 40 };\nlet bal = { x: 40, y: 20, dx: 2, dy: 1 };\nlet speler = 15;\nlet computer = 15;\nlet score = { speler: 0, computer: 0 };\nfunction stap() {\n  bal.x += bal.dx; bal.y += bal.dy;\n  if (bal.y <= 0 || bal.y >= veld.hoogte) bal.dy *= -1;\n  if (bal.x <= 0) { score.computer++; bal = { x: 40, y: 20, dx: 2, dy: 1 }; console.log('Computer scoort!', score); }\n  if (bal.x >= veld.breedte) { score.speler++; bal = { x: 40, y: 20, dx: -2, dy: 1 }; console.log('Jij scoort!', score); }\n}\nfor (let i = 0; i < 60; i++) stap();\nconsole.log('Eindstand:', score);"
       },
       {
         "title": "Tel punten en reset de bal",
         "text": "Als de bal links of rechts uit het scherm gaat, krijgt de ander een punt. Zet de bal daarna weer in het midden.",
-        "code": "// Tel punten en reset de bal\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 4: Tel punten en reset de bal\n// Pong - spel-logica (console demo)\nconst veld = { breedte: 80, hoogte: 40 };\nlet bal = { x: 40, y: 20, dx: 2, dy: 1 };\nlet speler = 15;\nlet computer = 15;\nlet score = { speler: 0, computer: 0 };\nfunction stap() {\n  bal.x += bal.dx; bal.y += bal.dy;\n  if (bal.y <= 0 || bal.y >= veld.hoogte) bal.dy *= -1;\n  if (bal.x <= 0) { score.computer++; bal = { x: 40, y: 20, dx: 2, dy: 1 }; console.log('Computer scoort!', score); }\n  if (bal.x >= veld.breedte) { score.speler++; bal = { x: 40, y: 20, dx: -2, dy: 1 }; console.log('Jij scoort!', score); }\n}\nfor (let i = 0; i < 60; i++) stap();\nconsole.log('Eindstand:', score);"
       },
       {
         "title": "Laat de computer spelen",
         "text": "De computerpeddel volgt de bal met een vaste snelheid. Zo is hij niet onverslaanbaar, maar doet hij wel mee.",
-        "code": "// Laat de computer spelen\nlet bal = { x: 5, y: 5, dx: 1, dy: 1 };\nlet score = 0;\nfunction beweeg() {\n  bal.x += bal.dx; bal.y += bal.dy;\nif (bal.y <= 0 || bal.y >= 20) bal.dy *= -1;\n  if (bal.x >= 20) { score++; bal.x = 10; }\nconsole.log('Bal: ' + bal.x + ',' + bal.y + ' | Score: ' + score);\n}\nfor (let i = 0; i < 5; i++) beweeg();"
+        "code": "// Stap 5: Laat de computer spelen\n// Pong - spel-logica (console demo)\nconst veld = { breedte: 80, hoogte: 40 };\nlet bal = { x: 40, y: 20, dx: 2, dy: 1 };\nlet speler = 15;\nlet computer = 15;\nlet score = { speler: 0, computer: 0 };\nfunction stap() {\n  bal.x += bal.dx; bal.y += bal.dy;\n  if (bal.y <= 0 || bal.y >= veld.hoogte) bal.dy *= -1;\n  if (bal.x <= 0) { score.computer++; bal = { x: 40, y: 20, dx: 2, dy: 1 }; console.log('Computer scoort!', score); }\n  if (bal.x >= veld.breedte) { score.speler++; bal = { x: 40, y: 20, dx: -2, dy: 1 }; console.log('Jij scoort!', score); }\n}\nfor (let i = 0; i < 60; i++) stap();\nconsole.log('Eindstand:', score);"
       }
     ],
     "tips": [
@@ -660,27 +660,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Haal een pagina op",
         "text": "Je hoeft niets te installeren; alles werkt direct in je browser. Vraag de pagina op met een herkenbare User-Agent en een timeout.",
-        "code": "// Haal een pagina op\nconst project = 'Webscraper voor nieuwskoppen';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Haal een pagina op\n// Web scraper (werkt in browser; sommige sites blokkeren CORS)\nasync function haalTitels(url) {\n  const res = await fetch(url);\n  if (!res.ok) throw new Error('Kon pagina niet laden: ' + res.status);\n  const html = await res.text();\n  const matches = [...html.matchAll(/<h[12][^>]*>(.*?)<\\/h[12]>/gi)];\n  return matches.map(m => m[1].replace(/<[^>]+>/g, '').trim()).filter(Boolean);\n}\nasync function main() {\n  try {\n    const titels = await haalTitels('https://example.com');\n    console.log('Titels gevonden: ' + titels.length);\n    titels.slice(0, 10).forEach((t, i) => console.log((i + 1) + '. ' + t));\n  } catch (e) {\n    console.log('Fout: ' + e.message);\n    console.log('Tip: sommige websites blokkeren fetch vanuit de browser (CORS).');\n  }\n}\nmain();"
       },
       {
         "title": "Zoek de juiste elementen",
         "text": "Open de pagina in je browser en bekijk de HTML. De koppen staan in een span met class titleline. Met select() zoek je op CSS-selector.",
-        "code": "// Zoek de juiste elementen\nconst voorbeeldData = { titel: 'Mijn pagina', bezoekers: 5 };\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Zoek de juiste elementen\n// Web scraper (werkt in browser; sommige sites blokkeren CORS)\nasync function haalTitels(url) {\n  const res = await fetch(url);\n  if (!res.ok) throw new Error('Kon pagina niet laden: ' + res.status);\n  const html = await res.text();\n  const matches = [...html.matchAll(/<h[12][^>]*>(.*?)<\\/h[12]>/gi)];\n  return matches.map(m => m[1].replace(/<[^>]+>/g, '').trim()).filter(Boolean);\n}\nasync function main() {\n  try {\n    const titels = await haalTitels('https://example.com');\n    console.log('Titels gevonden: ' + titels.length);\n    titels.slice(0, 10).forEach((t, i) => console.log((i + 1) + '. ' + t));\n  } catch (e) {\n    console.log('Fout: ' + e.message);\n    console.log('Tip: sommige websites blokkeren fetch vanuit de browser (CORS).');\n  }\n}\nmain();"
       },
       {
         "title": "Bewaar titel en link",
         "text": "Elke titel bevat een link. Met find('a') pak je die link en met ['href'] lees je het adres. Zet de resultaten in een lijst met woordenboeken.",
-        "code": "// Bewaar titel en link\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 3: Bewaar titel en link\n// Web scraper (werkt in browser; sommige sites blokkeren CORS)\nasync function haalTitels(url) {\n  const res = await fetch(url);\n  if (!res.ok) throw new Error('Kon pagina niet laden: ' + res.status);\n  const html = await res.text();\n  const matches = [...html.matchAll(/<h[12][^>]*>(.*?)<\\/h[12]>/gi)];\n  return matches.map(m => m[1].replace(/<[^>]+>/g, '').trim()).filter(Boolean);\n}\nasync function main() {\n  try {\n    const titels = await haalTitels('https://example.com');\n    console.log('Titels gevonden: ' + titels.length);\n    titels.slice(0, 10).forEach((t, i) => console.log((i + 1) + '. ' + t));\n  } catch (e) {\n    console.log('Fout: ' + e.message);\n    console.log('Tip: sommige websites blokkeren fetch vanuit de browser (CORS).');\n  }\n}\nmain();"
       },
       {
         "title": "Schrijf de resultaten naar CSV",
         "text": "Met de csv-module maak je een bestand dat je in Excel of Google Sheets kunt openen. newline='' voorkomt lege regels op Windows.",
-        "code": "// Schrijf de resultaten naar CSV\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 4: Schrijf de resultaten naar CSV\n// Web scraper (werkt in browser; sommige sites blokkeren CORS)\nasync function haalTitels(url) {\n  const res = await fetch(url);\n  if (!res.ok) throw new Error('Kon pagina niet laden: ' + res.status);\n  const html = await res.text();\n  const matches = [...html.matchAll(/<h[12][^>]*>(.*?)<\\/h[12]>/gi)];\n  return matches.map(m => m[1].replace(/<[^>]+>/g, '').trim()).filter(Boolean);\n}\nasync function main() {\n  try {\n    const titels = await haalTitels('https://example.com');\n    console.log('Titels gevonden: ' + titels.length);\n    titels.slice(0, 10).forEach((t, i) => console.log((i + 1) + '. ' + t));\n  } catch (e) {\n    console.log('Fout: ' + e.message);\n    console.log('Tip: sommige websites blokkeren fetch vanuit de browser (CORS).');\n  }\n}\nmain();"
       },
       {
         "title": "Respecteer de regels",
         "text": "Niet elke site wil dat je hem automatisch uitleest. Kijk altijd naar robots.txt en de gebruiksvoorwaarden. Doe rustig aan met verzoeken en zet geen persoonlijke gegevens in je User-Agent.",
-        "code": "// Respecteer de regels\nasync function koppen(url) {\n  const res = await fetch(url);\nconst html = await res.text();\n  const matches = [...html.matchAll(/<h[12][^>]*>(.*?)<\\/h[12]>/gi)];\nreturn matches.map(m => m[1].replace(/<[^>]*>/g, '').trim());\n}\nconsole.log('Gebruik: koppen(\"https://example.com\")');\n// Stap 5"
+        "code": "// Stap 5: Respecteer de regels\n// Web scraper (werkt in browser; sommige sites blokkeren CORS)\nasync function haalTitels(url) {\n  const res = await fetch(url);\n  if (!res.ok) throw new Error('Kon pagina niet laden: ' + res.status);\n  const html = await res.text();\n  const matches = [...html.matchAll(/<h[12][^>]*>(.*?)<\\/h[12]>/gi)];\n  return matches.map(m => m[1].replace(/<[^>]+>/g, '').trim()).filter(Boolean);\n}\nasync function main() {\n  try {\n    const titels = await haalTitels('https://example.com');\n    console.log('Titels gevonden: ' + titels.length);\n    titels.slice(0, 10).forEach((t, i) => console.log((i + 1) + '. ' + t));\n  } catch (e) {\n    console.log('Fout: ' + e.message);\n    console.log('Tip: sommige websites blokkeren fetch vanuit de browser (CORS).');\n  }\n}\nmain();"
       }
     ],
     "tips": [
@@ -714,27 +714,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Start een minimale webpagina",
         "text": "Je hoeft niets te installeren; alles werkt direct in je browser. Elke route is een functie die teruggeeft wat de browser moet tonen. In de browserconsole zie je fouten meteen.",
-        "code": "// Start een minimale webpagina\nconst project = 'Blog';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Start een minimale webpagina\n// Blog-app (JavaScript versie, data in geheugen)\nconst posts = [\n  { id: 1, titel: 'Welkom bij mijn blog', tekst: 'Dit is mijn eerste bericht.', datum: '2026-01-01' },\n  { id: 2, titel: 'JavaScript leren', tekst: 'Vandaag bouwde ik een mini-blog in JS.', datum: '2026-01-02' }\n];\nfunction toonPosts() {\n  console.log('=== Mijn Blog ===');\n  posts.forEach(p => {\n    console.log('\\n# ' + p.titel);\n    console.log(p.datum);\n    console.log(p.tekst);\n  });\n}\nfunction voegPostToe(titel, tekst) {\n  const post = { id: posts.length + 1, titel, tekst, datum: new Date().toISOString().slice(0,10) };\n  posts.push(post);\n  console.log('Post toegevoegd: ' + titel);\n  return post;\n}\nvoegPostToe('Nieuwe post', 'Ik heb een functie toegevoegd om posts te maken.');\ntoonPosts();"
       },
       {
         "title": "Gebruik templates in plaats van HTML-strings",
         "text": "Plaats een bestand index.html in de map templates. Met render_template() geef je JavaScript-data door aan de HTML. Jinja regelt de rest.",
-        "code": "// Gebruik templates in plaats van HTML-strings\nconst voorbeeldData = { titel: 'Mijn pagina', bezoekers: 5 };\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Gebruik templates in plaats van HTML-strings\n// Blog-app (JavaScript versie, data in geheugen)\nconst posts = [\n  { id: 1, titel: 'Welkom bij mijn blog', tekst: 'Dit is mijn eerste bericht.', datum: '2026-01-01' },\n  { id: 2, titel: 'JavaScript leren', tekst: 'Vandaag bouwde ik een mini-blog in JS.', datum: '2026-01-02' }\n];\nfunction toonPosts() {\n  console.log('=== Mijn Blog ===');\n  posts.forEach(p => {\n    console.log('\\n# ' + p.titel);\n    console.log(p.datum);\n    console.log(p.tekst);\n  });\n}\nfunction voegPostToe(titel, tekst) {\n  const post = { id: posts.length + 1, titel, tekst, datum: new Date().toISOString().slice(0,10) };\n  posts.push(post);\n  console.log('Post toegevoegd: ' + titel);\n  return post;\n}\nvoegPostToe('Nieuwe post', 'Ik heb een functie toegevoegd om posts te maken.');\ntoonPosts();"
       },
       {
         "title": "Toon de posts met een loop",
         "text": "In Jinja gebruik je {% for %} en {{ }}. Dit is de index.html in de map templates. De opmaak mag je zo uitgebreid maken als je wilt.",
-        "code": "// Toon de posts met een loop\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 3: Toon de posts met een loop\n// Blog-app (JavaScript versie, data in geheugen)\nconst posts = [\n  { id: 1, titel: 'Welkom bij mijn blog', tekst: 'Dit is mijn eerste bericht.', datum: '2026-01-01' },\n  { id: 2, titel: 'JavaScript leren', tekst: 'Vandaag bouwde ik een mini-blog in JS.', datum: '2026-01-02' }\n];\nfunction toonPosts() {\n  console.log('=== Mijn Blog ===');\n  posts.forEach(p => {\n    console.log('\\n# ' + p.titel);\n    console.log(p.datum);\n    console.log(p.tekst);\n  });\n}\nfunction voegPostToe(titel, tekst) {\n  const post = { id: posts.length + 1, titel, tekst, datum: new Date().toISOString().slice(0,10) };\n  posts.push(post);\n  console.log('Post toegevoegd: ' + titel);\n  return post;\n}\nvoegPostToe('Nieuwe post', 'Ik heb een functie toegevoegd om posts te maken.');\ntoonPosts();"
       },
       {
         "title": "Maak een detailpagina",
         "text": "Een route met een variabele noemt de post op. Door <int:nummer> accepteert webpagina alleen getallen. Zo krijg je nette URL's zoals /post/1.",
-        "code": "// Maak een detailpagina\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 4: Maak een detailpagina\n// Blog-app (JavaScript versie, data in geheugen)\nconst posts = [\n  { id: 1, titel: 'Welkom bij mijn blog', tekst: 'Dit is mijn eerste bericht.', datum: '2026-01-01' },\n  { id: 2, titel: 'JavaScript leren', tekst: 'Vandaag bouwde ik een mini-blog in JS.', datum: '2026-01-02' }\n];\nfunction toonPosts() {\n  console.log('=== Mijn Blog ===');\n  posts.forEach(p => {\n    console.log('\\n# ' + p.titel);\n    console.log(p.datum);\n    console.log(p.tekst);\n  });\n}\nfunction voegPostToe(titel, tekst) {\n  const post = { id: posts.length + 1, titel, tekst, datum: new Date().toISOString().slice(0,10) };\n  posts.push(post);\n  console.log('Post toegevoegd: ' + titel);\n  return post;\n}\nvoegPostToe('Nieuwe post', 'Ik heb een functie toegevoegd om posts te maken.');\ntoonPosts();"
       },
       {
         "title": "Voeg een formulier toe",
         "text": "Bij GET toon je het formulier, bij POST verwerk je de invoer. Daarna stuur je de bezoeker terug naar de homepagina met redirect().",
-        "code": "// Voeg een formulier toe\nconst posts = [\n  { titel: 'Mijn eerste post', tekst: 'Welkom bij mijn blog!' }\n];\nfunction toonBlog() {\nposts.forEach(p => console.log('## ' + p.titel + '\\n' + p.tekst));\n}\ntoonBlog();\n// Stap 5"
+        "code": "// Stap 5: Voeg een formulier toe\n// Blog-app (JavaScript versie, data in geheugen)\nconst posts = [\n  { id: 1, titel: 'Welkom bij mijn blog', tekst: 'Dit is mijn eerste bericht.', datum: '2026-01-01' },\n  { id: 2, titel: 'JavaScript leren', tekst: 'Vandaag bouwde ik een mini-blog in JS.', datum: '2026-01-02' }\n];\nfunction toonPosts() {\n  console.log('=== Mijn Blog ===');\n  posts.forEach(p => {\n    console.log('\\n# ' + p.titel);\n    console.log(p.datum);\n    console.log(p.tekst);\n  });\n}\nfunction voegPostToe(titel, tekst) {\n  const post = { id: posts.length + 1, titel, tekst, datum: new Date().toISOString().slice(0,10) };\n  posts.push(post);\n  console.log('Post toegevoegd: ' + titel);\n  return post;\n}\nvoegPostToe('Nieuwe post', 'Ik heb een functie toegevoegd om posts te maken.');\ntoonPosts();"
       }
     ],
     "tips": [
@@ -768,27 +768,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak een CSV met uitgaven",
         "text": "Een CSV-bestand is platte tekst met komma's. De eerste regel bevat de kolomnamen. Maak dit bestand met de hand of met een kort script.",
-        "code": "// Maak een CSV met uitgaven\nconst project = 'Budget-tracker';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Maak een CSV met uitgaven\n// Budget tracker\nconst uitgaven = [];\nfunction voegUitgave(naam, bedrag, categorie = 'algemeen') {\n  uitgaven.push({ naam, bedrag: Number(bedrag), categorie, datum: new Date().toISOString().slice(0,10) });\n}\nfunction totaal(items = uitgaven) {\n  return items.reduce((som, item) => som + item.bedrag, 0);\n}\nfunction overzicht() {\n  console.log('=== Budget overzicht ===');\n  uitgaven.forEach(u => console.log('- ' + u.naam + ' (' + u.categorie + '): € ' + u.bedrag.toFixed(2)));\n  console.log('Totaal: € ' + totaal().toFixed(2));\n}\nvoegUitgave('Boodschappen', 42.5, 'eten');\nvoegUitgave('Buskaart', 15, 'vervoer');\nvoegUitgave('Snack', 3.8, 'eten');\noverzicht();\nconsole.log('Eten: € ' + totaal(uitgaven.filter(u=>u.categorie==='eten')).toFixed(2));"
       },
       {
         "title": "Lees de uitgaven in",
         "text": "DictReader maakt van elke rij een woordenboek met de kolomnamen als sleutels. Zo hoef je geen indexen te onthouden.",
-        "code": "// Lees de uitgaven in\nconst voorbeeldData = [12, 18, 7, 25, 14];\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Lees de uitgaven in\n// Budget tracker\nconst uitgaven = [];\nfunction voegUitgave(naam, bedrag, categorie = 'algemeen') {\n  uitgaven.push({ naam, bedrag: Number(bedrag), categorie, datum: new Date().toISOString().slice(0,10) });\n}\nfunction totaal(items = uitgaven) {\n  return items.reduce((som, item) => som + item.bedrag, 0);\n}\nfunction overzicht() {\n  console.log('=== Budget overzicht ===');\n  uitgaven.forEach(u => console.log('- ' + u.naam + ' (' + u.categorie + '): € ' + u.bedrag.toFixed(2)));\n  console.log('Totaal: € ' + totaal().toFixed(2));\n}\nvoegUitgave('Boodschappen', 42.5, 'eten');\nvoegUitgave('Buskaart', 15, 'vervoer');\nvoegUitgave('Snack', 3.8, 'eten');\noverzicht();\nconsole.log('Eten: € ' + totaal(uitgaven.filter(u=>u.categorie==='eten')).toFixed(2));"
       },
       {
         "title": "Bereken het totaal per categorie",
         "text": "Met een woordenboek tel je bedragen op. get() geeft 0 als de categorie nog niet bestaat, zodat je veilig kunt optellen.",
-        "code": "// Bereken het totaal per categorie\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 3: Bereken het totaal per categorie\n// Budget tracker\nconst uitgaven = [];\nfunction voegUitgave(naam, bedrag, categorie = 'algemeen') {\n  uitgaven.push({ naam, bedrag: Number(bedrag), categorie, datum: new Date().toISOString().slice(0,10) });\n}\nfunction totaal(items = uitgaven) {\n  return items.reduce((som, item) => som + item.bedrag, 0);\n}\nfunction overzicht() {\n  console.log('=== Budget overzicht ===');\n  uitgaven.forEach(u => console.log('- ' + u.naam + ' (' + u.categorie + '): € ' + u.bedrag.toFixed(2)));\n  console.log('Totaal: € ' + totaal().toFixed(2));\n}\nvoegUitgave('Boodschappen', 42.5, 'eten');\nvoegUitgave('Buskaart', 15, 'vervoer');\nvoegUitgave('Snack', 3.8, 'eten');\noverzicht();\nconsole.log('Eten: € ' + totaal(uitgaven.filter(u=>u.categorie==='eten')).toFixed(2));"
       },
       {
         "title": "Teken een staafdiagram",
         "text": "Je hoeft niets te installeren; alles werkt direct in je browser. Daarna maak je in drie regels een grafiek. plt.show() opent een venster met de grafiek.",
-        "code": "// Teken een staafdiagram\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 4: Teken een staafdiagram\n// Budget tracker\nconst uitgaven = [];\nfunction voegUitgave(naam, bedrag, categorie = 'algemeen') {\n  uitgaven.push({ naam, bedrag: Number(bedrag), categorie, datum: new Date().toISOString().slice(0,10) });\n}\nfunction totaal(items = uitgaven) {\n  return items.reduce((som, item) => som + item.bedrag, 0);\n}\nfunction overzicht() {\n  console.log('=== Budget overzicht ===');\n  uitgaven.forEach(u => console.log('- ' + u.naam + ' (' + u.categorie + '): € ' + u.bedrag.toFixed(2)));\n  console.log('Totaal: € ' + totaal().toFixed(2));\n}\nvoegUitgave('Boodschappen', 42.5, 'eten');\nvoegUitgave('Buskaart', 15, 'vervoer');\nvoegUitgave('Snack', 3.8, 'eten');\noverzicht();\nconsole.log('Eten: € ' + totaal(uitgaven.filter(u=>u.categorie==='eten')).toFixed(2));"
       },
       {
         "title": "Voeg een nieuwe uitgave toe",
         "text": "Vraag de gegevens met prompt() en schrijf één regel bij aan het bestand. Met mode 'a' voeg je toe in plaats van te overschrijven.",
-        "code": "// Voeg een nieuwe uitgave toe\nconst uitgaven = [\n  { naam: 'Huur', bedrag: 600 },\n{ naam: 'Boodschappen', bedrag: 120 },\n  { naam: 'Trein', bedrag: 45 }\n];\nconst totaal = uitgaven.reduce((som, u) => som + u.bedrag, 0);\nconsole.log('Totaal: € ' + totaal);\nuitgaven.forEach(u => console.log(u.naam + ': ' + Math.round(u.bedrag / totaal * 100) + '%'));\n// Stap 5"
+        "code": "// Stap 5: Voeg een nieuwe uitgave toe\n// Budget tracker\nconst uitgaven = [];\nfunction voegUitgave(naam, bedrag, categorie = 'algemeen') {\n  uitgaven.push({ naam, bedrag: Number(bedrag), categorie, datum: new Date().toISOString().slice(0,10) });\n}\nfunction totaal(items = uitgaven) {\n  return items.reduce((som, item) => som + item.bedrag, 0);\n}\nfunction overzicht() {\n  console.log('=== Budget overzicht ===');\n  uitgaven.forEach(u => console.log('- ' + u.naam + ' (' + u.categorie + '): € ' + u.bedrag.toFixed(2)));\n  console.log('Totaal: € ' + totaal().toFixed(2));\n}\nvoegUitgave('Boodschappen', 42.5, 'eten');\nvoegUitgave('Buskaart', 15, 'vervoer');\nvoegUitgave('Snack', 3.8, 'eten');\noverzicht();\nconsole.log('Eten: € ' + totaal(uitgaven.filter(u=>u.categorie==='eten')).toFixed(2));"
       }
     ],
     "tips": [
@@ -822,27 +822,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Bekijk wat er in de map staat",
         "text": "Path.home() geeft je gebruikersmap. Met iterdir() loop je door de inhoud. Print eerst alleen de namen: nog niets verplaatsen.",
-        "code": "// Bekijk wat er in de map staat\nconst project = 'Organiseer je Downloads-map';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Bekijk wat er in de map staat\n// Organiseer je Downloads-map\n// Sorteer bestanden automatisch in mappen op basis van hun extensie.\n// Categorie: Handige tools"
       },
       {
         "title": "Bepaal de doelmap per extensie",
         "text": "Een woordenboek koppelt elke extensie aan een mapnaam. Bestanden met een onbekende extensie laat je staan.",
-        "code": "// Bepaal de doelmap per extensie\nconst voorbeeldData = 'Dit is een voorbeeldzin';\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Bepaal de doelmap per extensie\n// Organiseer je Downloads-map\n// Sorteer bestanden automatisch in mappen op basis van hun extensie.\n// Categorie: Handige tools\n\nconst state = {\n  project: 'Organiseer je Downloads-map',\n  categorie: 'Handige tools',\n  functies: [],\n  log: [],\n  voltooid: 0\n};"
       },
       {
         "title": "Doe eerst een droge run",
         "text": "Print wat je zou verplaatsen zonder het echt te doen. Controleer de lijst goed. Dit voorkomt dat je per ongeluk bestanden kwijtraakt.",
-        "code": "// Doe eerst een droge run\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 3: Doe eerst een droge run\n// Organiseer je Downloads-map\n// Sorteer bestanden automatisch in mappen op basis van hun extensie.\n// Categorie: Handige tools\n\nconst state = {\n  project: 'Organiseer je Downloads-map',\n  categorie: 'Handige tools',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Sorteer bestanden automatisch in mappen op basis van hun extensie.');\n  // Stap 1: Bekijk wat er in de map staat\n  // Stap 2: Bepaal de doelmap per extensie\n  // Stap 3: Doe eerst een droge run\n  // Stap 4: Verplaats de bestanden\n  // Stap 5: Maak een logboek\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Verplaats de bestanden",
         "text": "Maak de doelmap aan met mkdir(exist_ok=True) en verplaats daarna elk bestand met rename(). Test dit eerst op een kopie van je map.",
-        "code": "// Verplaats de bestanden\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 4: Verplaats de bestanden\n// Organiseer je Downloads-map\n// Sorteer bestanden automatisch in mappen op basis van hun extensie.\n// Categorie: Handige tools\n\nconst state = {\n  project: 'Organiseer je Downloads-map',\n  categorie: 'Handige tools',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Sorteer bestanden automatisch in mappen op basis van hun extensie.');\n  // Stap 1: Bekijk wat er in de map staat\n  // Stap 2: Bepaal de doelmap per extensie\n  // Stap 3: Doe eerst een droge run\n  // Stap 4: Verplaats de bestanden\n  // Stap 5: Maak een logboek\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Maak een logboek",
         "text": "Schrijf voor elk verplaatst bestand de oude en nieuwe locatie naar een CSV. Zo kun je later terugzoeken waar iets naartoe is gegaan.",
-        "code": "// Maak een logboek\nconst bestanden = ['a.jpg', 'rapport.pdf', 'foto.png', 'notities.txt'];\nconst mappen = {Afbeeldingen: ['.jpg', '.png'], Documenten: ['.pdf', '.txt']};\nfor (const [map, extensies] of Object.entries(mappen)) {\n  const gevonden = bestanden.filter(f => extensies.some(ext => f.endsWith(ext)));\nconsole.log(map + ': ' + gevonden.join(', '));\n}\n// Stap 4\n// Stap 5"
+        "code": "// Stap 5: Maak een logboek\n// Organiseer je Downloads-map\n// Sorteer bestanden automatisch in mappen op basis van hun extensie.\n// Categorie: Handige tools\n\nconst state = {\n  project: 'Organiseer je Downloads-map',\n  categorie: 'Handige tools',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Sorteer bestanden automatisch in mappen op basis van hun extensie.');\n  // Stap 1: Bekijk wat er in de map staat\n  // Stap 2: Bepaal de doelmap per extensie\n  // Stap 3: Doe eerst een droge run\n  // Stap 4: Verplaats de bestanden\n  // Stap 5: Maak een logboek\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -876,27 +876,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Lees een Markdown-bestand",
         "text": "Maak een bestand notitie.md met een paar regels tekst. Path leest het bestand in één keer als string.",
-        "code": "// Lees een Markdown-bestand\nconst project = 'Markdown naar HTML';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Lees een Markdown-bestand\n// Markdown naar HTML\n// Zet een eenvoudig Markdown-bestand om naar een webpagina.\n// Categorie: Handige tools"
       },
       {
         "title": "Vervang koppen",
         "text": "Met re.sub() vervang je een patroon. De vlag re.MULTILINE zorgt dat ^ aan het begin van elke regel matcht. De \\1 in de vervanging is de tekst tussen haakjes.",
-        "code": "// Vervang koppen\nconst voorbeeldData = 'Dit is een voorbeeldzin';\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Vervang koppen\n// Markdown naar HTML\n// Zet een eenvoudig Markdown-bestand om naar een webpagina.\n// Categorie: Handige tools\n\nconst state = {\n  project: 'Markdown naar HTML',\n  categorie: 'Handige tools',\n  functies: [],\n  log: [],\n  voltooid: 0\n};"
       },
       {
         "title": "Maak tekst vet",
         "text": "Twee sterretjes rond tekst wordt <strong>. Het vraagteken in (.+?) zorgt dat de match zo kort mogelijk is, zodat twee vetgedrukte stukken op één regel niet samensmelten.",
-        "code": "// Maak tekst vet\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 3: Maak tekst vet\n// Markdown naar HTML\n// Zet een eenvoudig Markdown-bestand om naar een webpagina.\n// Categorie: Handige tools\n\nconst state = {\n  project: 'Markdown naar HTML',\n  categorie: 'Handige tools',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Zet een eenvoudig Markdown-bestand om naar een webpagina.');\n  // Stap 1: Lees een Markdown-bestand\n  // Stap 2: Vervang koppen\n  // Stap 3: Maak tekst vet\n  // Stap 4: Maak er een complete pagina van\n  // Stap 5: Test met lastige tekst\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Maak er een complete pagina van",
         "text": "Plak de omgezette tekst tussen HTML-tags en schrijf het resultaat naar een .html-bestand. Open dat bestand daarna in je browser.",
-        "code": "// Maak er een complete pagina van\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 4: Maak er een complete pagina van\n// Markdown naar HTML\n// Zet een eenvoudig Markdown-bestand om naar een webpagina.\n// Categorie: Handige tools\n\nconst state = {\n  project: 'Markdown naar HTML',\n  categorie: 'Handige tools',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Zet een eenvoudig Markdown-bestand om naar een webpagina.');\n  // Stap 1: Lees een Markdown-bestand\n  // Stap 2: Vervang koppen\n  // Stap 3: Maak tekst vet\n  // Stap 4: Maak er een complete pagina van\n  // Stap 5: Test met lastige tekst\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Test met lastige tekst",
         "text": "Probeer koppen, vetgedrukte woorden en lege regels door elkaar. Reguliere expressies zijn krachtig, maar je moet randgevallen testen. Voor serieus werk gebruik je de markdown-bibliotheek.",
-        "code": "// Test met lastige tekst\nfunction markdownNaarHtml(tekst) {\n  return tekst\n.replace(/^### (.*)$/gm, '<h3>$1</h3>')\n    .replace(/^## (.*)$/gm, '<h2>$1</h2>')\n.replace(/^# (.*)$/gm, '<h1>$1</h1>')\n    .replace(/\\*\\*(.*?)\\*\\*/g, '<strong>$1</strong>');\n}\nconsole.log(markdownNaarHtml('# Hallo\\nDit is **vet**.'));\n// Stap 5"
+        "code": "// Stap 5: Test met lastige tekst\n// Markdown naar HTML\n// Zet een eenvoudig Markdown-bestand om naar een webpagina.\n// Categorie: Handige tools\n\nconst state = {\n  project: 'Markdown naar HTML',\n  categorie: 'Handige tools',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Zet een eenvoudig Markdown-bestand om naar een webpagina.');\n  // Stap 1: Lees een Markdown-bestand\n  // Stap 2: Vervang koppen\n  // Stap 3: Maak tekst vet\n  // Stap 4: Maak er een complete pagina van\n  // Stap 5: Test met lastige tekst\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -931,27 +931,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Zet de sudoku in een 2D-lijst",
         "text": "Een sudoku is een lijst van negen rijen, elk met negen getallen. Nul betekent een leeg vakje. Print het bord in een leesbaar rooster.",
-        "code": "// Zet de sudoku in een 2D-lijst\nconst project = 'Sudoku-oplosser';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Zet de sudoku in een 2D-lijst\n// Sudoku-oplosser\n// Laat JavaScript elke sudoku oplossen met backtracking.\n// Categorie: Data & AI"
       },
       {
         "title": "Controleer of een getal mag",
         "text": "Een getal mag niet twee keer in dezelfde rij, kolom of 3x3-box staan. Bereken eerst waar de box begint en loop die daarna door.",
-        "code": "// Controleer of een getal mag\nconst voorbeeldData = [12, 18, 7, 25, 14];\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Controleer of een getal mag\n// Sudoku-oplosser\n// Laat JavaScript elke sudoku oplossen met backtracking.\n// Categorie: Data & AI\n\nconst state = {\n  project: 'Sudoku-oplosser',\n  categorie: 'Data & AI',\n  functies: [],\n  log: [],\n  voltooid: 0\n};"
       },
       {
         "title": "Schrijf de backtracking-oplosser",
         "text": "Zoek een leeg vakje. Probeer de getallen 1 tot 9. Als een getal mag, zet je het neer en roep je de functie opnieuw aan. Loopt dat vast, dan zet je het vakje terug op 0. Dat is backtracking.",
-        "code": "// Schrijf de backtracking-oplosser\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 3: Schrijf de backtracking-oplosser\n// Sudoku-oplosser\n// Laat JavaScript elke sudoku oplossen met backtracking.\n// Categorie: Data & AI\n\nconst state = {\n  project: 'Sudoku-oplosser',\n  categorie: 'Data & AI',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Laat JavaScript elke sudoku oplossen met backtracking.');\n  // Stap 1: Zet de sudoku in een 2D-lijst\n  // Stap 2: Controleer of een getal mag\n  // Stap 3: Schrijf de backtracking-oplosser\n  // Stap 4: Los het bord op\n  // Stap 5: Maak een sudoku-generator\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Los het bord op",
         "text": "Roep de functie aan en print het resultaat. Als er geen oplossing is, krijg je False terug. Probeer daarna een leeg bord of een moeilijkere sudoku.",
-        "code": "// Los het bord op\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 4: Los het bord op\n// Sudoku-oplosser\n// Laat JavaScript elke sudoku oplossen met backtracking.\n// Categorie: Data & AI\n\nconst state = {\n  project: 'Sudoku-oplosser',\n  categorie: 'Data & AI',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Laat JavaScript elke sudoku oplossen met backtracking.');\n  // Stap 1: Zet de sudoku in een 2D-lijst\n  // Stap 2: Controleer of een getal mag\n  // Stap 3: Schrijf de backtracking-oplosser\n  // Stap 4: Los het bord op\n  // Stap 5: Maak een sudoku-generator\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Maak een sudoku-generator",
         "text": "Als bonus kun je een sudoku maken: vul een leeg bord met de oplosser en haal daarna willekeurig cijfers weg. Controleer dat er nog steeds precies één oplossing is.",
-        "code": "// Maak een sudoku-generator\nconst puzzel = [\n  [5,3,0,0,7,0,0,0,0], [6,0,0,1,9,5,0,0,0], [0,9,8,0,0,0,0,6,0]\n];\nfunction geldig(rij, kol, n) {\nfor (let i = 0; i < 9; i++) {\n    if (puzzel[rij][i] === n || puzzel[i][kol] === n) return false;\n}\n  return true;\n}\nconsole.log(geldig(0, 2, 4) ? 'Geldig' : 'Niet geldig');"
+        "code": "// Stap 5: Maak een sudoku-generator\n// Sudoku-oplosser\n// Laat JavaScript elke sudoku oplossen met backtracking.\n// Categorie: Data & AI\n\nconst state = {\n  project: 'Sudoku-oplosser',\n  categorie: 'Data & AI',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Laat JavaScript elke sudoku oplossen met backtracking.');\n  // Stap 1: Zet de sudoku in een 2D-lijst\n  // Stap 2: Controleer of een getal mag\n  // Stap 3: Schrijf de backtracking-oplosser\n  // Stap 4: Los het bord op\n  // Stap 5: Maak een sudoku-generator\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -984,17 +984,17 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak een geschudde stapel",
         "text": "Bouw een lijst met elk symbool twee keer en schud hem. Zo liggen de paren willekeurig door elkaar.",
-        "code": "// Maak een geschudde stapel\nconst project = 'Memorie';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Maak een geschudde stapel\n// Memorie\n// Draai kaartjes om en vind alle paren.\n// Categorie: Games"
       },
       {
         "title": "Draai twee kaarten om",
         "text": "Vraag de speler om twee posities. Controleer daarna of de symbolen gelijk zijn.",
-        "code": "// Ga door tot alle paren gevonden zijn\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 2: Draai twee kaarten om\n// Memorie\n// Draai kaartjes om en vind alle paren.\n// Categorie: Games\n\nconst state = {\n  project: 'Memorie',\n  categorie: 'Games',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Draai kaartjes om en vind alle paren.');\n  // Stap 1: Maak een geschudde stapel\n  // Stap 2: Draai twee kaarten om\n  // Stap 3: Ga door tot alle paren gevonden zijn\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Ga door tot alle paren gevonden zijn",
         "text": "Houd bij welke paren al gevonden zijn en stop wanneer alles open is.",
-        "code": "// Ga door tot alle paren gevonden zijn\nconst kaarten = ['A', 'A', 'B', 'B', 'C', 'C'];\nfunction schud(list) {\nreturn list.map(v => ({v, k: Math.random()})).sort((a,b) => a.k - b.k).map(o => o.v);\n}\nconsole.log(schud(kaarten).join(' '));"
+        "code": "// Stap 3: Ga door tot alle paren gevonden zijn\n// Memorie\n// Draai kaartjes om en vind alle paren.\n// Categorie: Games\n\nconst state = {\n  project: 'Memorie',\n  categorie: 'Games',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Draai kaartjes om en vind alle paren.');\n  // Stap 1: Maak een geschudde stapel\n  // Stap 2: Draai twee kaarten om\n  // Stap 3: Ga door tot alle paren gevonden zijn\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -1026,17 +1026,17 @@ export const IDEAS_PART_1 = [
       {
         "title": "Kies een woord en maak het geheim",
         "text": "Vervang nog niet geraden letters door streepjes. Dat maakt de voortgang zichtbaar.",
-        "code": "// Kies een woord en maak het geheim\nconst project = 'Woord raden';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Kies een woord en maak het geheim\n// Woord raden\n// Raad een geheim woord letter voor letter.\n// Categorie: Games"
       },
       {
         "title": "Verwerk een letter",
         "text": "Voeg de letter toe aan de set en controleer of hij in het woord zit.",
-        "code": "// Stop als het woord compleet is\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 2: Verwerk een letter\n// Woord raden\n// Raad een geheim woord letter voor letter.\n// Categorie: Games\n\nconst state = {\n  project: 'Woord raden',\n  categorie: 'Games',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Raad een geheim woord letter voor letter.');\n  // Stap 1: Kies een woord en maak het geheim\n  // Stap 2: Verwerk een letter\n  // Stap 3: Stop als het woord compleet is\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Stop als het woord compleet is",
         "text": "Blijf vragen tot elke letter geraden is. Tel ook de fouten mee.",
-        "code": "// Stop als het woord compleet is\nconst woord = 'easycodey';\nlet gok = '';\nfor (let beurt = 0; beurt < 6; beurt++) {\ngok = prompt('Gok een woord:') || '';\n  if (gok === woord) { console.log('Goed!'); break; }\n  const match = [...gok].filter((l, i) => l === woord[i]).length;\nconsole.log('Juiste letters op de juiste plek: ' + match);\n}"
+        "code": "// Stap 3: Stop als het woord compleet is\n// Woord raden\n// Raad een geheim woord letter voor letter.\n// Categorie: Games\n\nconst state = {\n  project: 'Woord raden',\n  categorie: 'Games',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Raad een geheim woord letter voor letter.');\n  // Stap 1: Kies een woord en maak het geheim\n  // Stap 2: Verwerk een letter\n  // Stap 3: Stop als het woord compleet is\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -1068,17 +1068,17 @@ export const IDEAS_PART_1 = [
       {
         "title": "Gooi één dobbelsteen",
         "text": "Math.random(1, 6) geeft een geheel getal van 1 tot en met 6.",
-        "code": "// Gooi één dobbelsteen\nconst project = 'Dobbelsteen-simulator';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Gooi één dobbelsteen\n// Dobbelsteen-simulator\n// Gooi virtuele dobbelstenen en bekijk de verdeling.\n// Categorie: Games"
       },
       {
         "title": "Simuleer duizend worpen",
         "text": "Gebruik een dictionary om per uitkomst te tellen hoe vaak die voorkomt.",
-        "code": "// Toon de verdeling\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 2: Simuleer duizend worpen\n// Dobbelsteen-simulator\n// Gooi virtuele dobbelstenen en bekijk de verdeling.\n// Categorie: Games\n\nconst state = {\n  project: 'Dobbelsteen-simulator',\n  categorie: 'Games',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Gooi virtuele dobbelstenen en bekijk de verdeling.');\n  // Stap 1: Gooi één dobbelsteen\n  // Stap 2: Simuleer duizend worpen\n  // Stap 3: Toon de verdeling\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Toon de verdeling",
         "text": "Print per getal een eenvoudige balk. Zo zie je meteen of de verdeling ongeveer gelijk is.",
-        "code": "// Toon de verdeling\nfunction dobbel() { return Math.floor(Math.random() * 6) + 1; }\nconst aantallen = [0, 0, 0, 0, 0, 0];\nfor (let i = 0; i < 100; i++) aantallen[dobbel() - 1]++;\nfor (let i = 0; i < 6; i++) console.log(`Oog ${i + 1}: ${aantallen[i]} keer`);\n// 3"
+        "code": "// Stap 3: Toon de verdeling\n// Dobbelsteen-simulator\n// Gooi virtuele dobbelstenen en bekijk de verdeling.\n// Categorie: Games\n\nconst state = {\n  project: 'Dobbelsteen-simulator',\n  categorie: 'Games',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Gooi virtuele dobbelstenen en bekijk de verdeling.');\n  // Stap 1: Gooi één dobbelsteen\n  // Stap 2: Simuleer duizend worpen\n  // Stap 3: Toon de verdeling\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -1110,17 +1110,17 @@ export const IDEAS_PART_1 = [
       {
         "title": "Trek een kaart",
         "text": "Simuleer een kaart met een getal van 1 tot en met 13.",
-        "code": "// Trek een kaart\nconst project = 'Hoger of lager';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Trek een kaart\n// Hoger of lager\n// Raad of de volgende kaart hoger of lager is.\n// Categorie: Games"
       },
       {
         "title": "Vraag hoger of lager",
         "text": "Lees de keuze en trek daarna de volgende kaart.",
-        "code": "// Houd de score bij\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 2: Vraag hoger of lager\n// Hoger of lager\n// Raad of de volgende kaart hoger of lager is.\n// Categorie: Games\n\nconst state = {\n  project: 'Hoger of lager',\n  categorie: 'Games',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Raad of de volgende kaart hoger of lager is.');\n  // Stap 1: Trek een kaart\n  // Stap 2: Vraag hoger of lager\n  // Stap 3: Houd de score bij\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Houd de score bij",
         "text": "Vergelijk de kaarten en ga door zolang de speler goed raadt.",
-        "code": "// Houd de score bij\n// Trek een kaart\n// Hoger of lager - EasyCodey\n// Raad of de volgende kaart hoger of lager is.\n\nconst spel = { naam: 'Hoger of lager', score: 0, levens: 3 };\n// Vraag hoger of lager\nfunction speelBeurt() {\n  const punten = Math.floor(Math.random() * 10) + 1;\n  spel.score += punten;\n  console.log(`${spel.naam}: +${punten} punten (totaal ${spel.score})`);\n}\n// Houd de score bij\nfor (let beurt = 1; beurt <= 3; beurt++) speelBeurt();\nconsole.log(`Einde spel. Score: ${spel.score}`);"
+        "code": "// Stap 3: Houd de score bij\n// Hoger of lager\n// Raad of de volgende kaart hoger of lager is.\n// Categorie: Games\n\nconst state = {\n  project: 'Hoger of lager',\n  categorie: 'Games',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Raad of de volgende kaart hoger of lager is.');\n  // Stap 1: Trek een kaart\n  // Stap 2: Vraag hoger of lager\n  // Stap 3: Houd de score bij\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -1152,17 +1152,17 @@ export const IDEAS_PART_1 = [
       {
         "title": "Bouw een tekstgrid",
         "text": "Een lijst met lijsten is een simpel bord. Zet de slang en het voedsel erin.",
-        "code": "// Bouw een tekstgrid\nconst project = 'Snake met een computertegenstander';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Bouw een tekstgrid\n// Snake met een computertegenstander\n// Laat een simpele AI Snake spelen.\n// Categorie: Games"
       },
       {
         "title": "Beweeg de slang",
         "text": "Voeg een nieuwe kop toe en verwijder de staart. Zo groeit de slang alleen als hij eet.",
-        "code": "// Kies een eenvoudige AI-richting\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 2: Beweeg de slang\n// Snake met een computertegenstander\n// Laat een simpele AI Snake spelen.\n// Categorie: Games\n\nconst state = {\n  project: 'Snake met een computertegenstander',\n  categorie: 'Games',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Laat een simpele AI Snake spelen.');\n  // Stap 1: Bouw een tekstgrid\n  // Stap 2: Beweeg de slang\n  // Stap 3: Kies een eenvoudige AI-richting\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Kies een eenvoudige AI-richting",
         "text": "Bereken het verschil tussen de kop en het voedsel. De AI kiest eerst de horizontale richting en daarna de verticale.",
-        "code": "// Kies een eenvoudige AI-richting\n// Bouw een tekstgrid\n// Snake met een computertegenstander - EasyCodey\n// Laat een simpele AI Snake spelen.\n\nconst spel = { naam: 'Snake met een computertegenstander', score: 0, levens: 3 };\n// Beweeg de slang\nfunction speelBeurt() {\n  const punten = Math.floor(Math.random() * 10) + 1;\n  spel.score += punten;\n  console.log(`${spel.naam}: +${punten} punten (totaal ${spel.score})`);\n}\n// Kies een eenvoudige AI-richting\nfor (let beurt = 1; beurt <= 3; beurt++) speelBeurt();\nconsole.log(`Einde spel. Score: ${spel.score}`);"
+        "code": "// Stap 3: Kies een eenvoudige AI-richting\n// Snake met een computertegenstander\n// Laat een simpele AI Snake spelen.\n// Categorie: Games\n\nconst state = {\n  project: 'Snake met een computertegenstander',\n  categorie: 'Games',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Laat een simpele AI Snake spelen.');\n  // Stap 1: Bouw een tekstgrid\n  // Stap 2: Beweeg de slang\n  // Stap 3: Kies een eenvoudige AI-richting\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -1194,17 +1194,17 @@ export const IDEAS_PART_1 = [
       {
         "title": "Start een canvas",
         "text": "Canvas tekent alles in een loop. De klok houdt de snelheid stabiel.",
-        "code": "// Start een canvas\nconst project = 'Asteroïden';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Start een canvas\n// Asteroïden\n// Beweeg een schip tussen vallende rotsen.\n// Categorie: Games"
       },
       {
         "title": "Teken en bestuur het schip",
         "text": "Houd de positie bij en pas die aan op basis van ingedrukte toetsen.",
-        "code": "// Laat rotsen vallen en test botsingen\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 2: Teken en bestuur het schip\n// Asteroïden\n// Beweeg een schip tussen vallende rotsen.\n// Categorie: Games\n\nconst state = {\n  project: 'Asteroïden',\n  categorie: 'Games',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Beweeg een schip tussen vallende rotsen.');\n  // Stap 1: Start een canvas\n  // Stap 2: Teken en bestuur het schip\n  // Stap 3: Laat rotsen vallen en test botsingen\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Laat rotsen vallen en test botsingen",
         "text": "Beweeg de rotsen naar beneden en vergelijk de afstand met het schip.",
-        "code": "// Laat rotsen vallen en test botsingen\n// Start een canvas\n// Asteroïden - EasyCodey\n// Beweeg een schip tussen vallende rotsen.\n\nconst spel = { naam: 'Asteroïden', score: 0, levens: 3 };\n// Teken en bestuur het schip\nfunction speelBeurt() {\n  const punten = Math.floor(Math.random() * 10) + 1;\n  spel.score += punten;\n  console.log(`${spel.naam}: +${punten} punten (totaal ${spel.score})`);\n}\n// Laat rotsen vallen en test botsingen\nfor (let beurt = 1; beurt <= 3; beurt++) speelBeurt();\nconsole.log(`Einde spel. Score: ${spel.score}`);"
+        "code": "// Stap 3: Laat rotsen vallen en test botsingen\n// Asteroïden\n// Beweeg een schip tussen vallende rotsen.\n// Categorie: Games\n\nconst state = {\n  project: 'Asteroïden',\n  categorie: 'Games',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Beweeg een schip tussen vallende rotsen.');\n  // Stap 1: Start een canvas\n  // Stap 2: Teken en bestuur het schip\n  // Stap 3: Laat rotsen vallen en test botsingen\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -1236,17 +1236,17 @@ export const IDEAS_PART_1 = [
       {
         "title": "Teken de bal en paddle",
         "text": "Begin met een bal en een paddle onderaan het scherm.",
-        "code": "// Teken de bal en paddle\nconst project = 'Breakout';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Teken de bal en paddle\n// Breakout\n// Kaats een bal en breek alle blokken.\n// Categorie: Games"
       },
       {
         "title": "Beweeg en laat de bal stuiteren",
         "text": "De bal kaatst tegen de randen en tegen de paddle.",
-        "code": "// Maak blokken die verdwijnen\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 2: Beweeg en laat de bal stuiteren\n// Breakout\n// Kaats een bal en breek alle blokken.\n// Categorie: Games\n\nconst state = {\n  project: 'Breakout',\n  categorie: 'Games',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Kaats een bal en breek alle blokken.');\n  // Stap 1: Teken de bal en paddle\n  // Stap 2: Beweeg en laat de bal stuiteren\n  // Stap 3: Maak blokken die verdwijnen\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Maak blokken die verdwijnen",
         "text": "Bewaar de blokken in een lijst en verwijder een blok bij een botsing.",
-        "code": "// Maak blokken die verdwijnen\n// Teken de bal en paddle\n// Breakout - EasyCodey\n// Kaats een bal en breek alle blokken.\n\nconst spel = { naam: 'Breakout', score: 0, levens: 3 };\n// Beweeg en laat de bal stuiteren\nfunction speelBeurt() {\n  const punten = Math.floor(Math.random() * 10) + 1;\n  spel.score += punten;\n  console.log(`${spel.naam}: +${punten} punten (totaal ${spel.score})`);\n}\n// Maak blokken die verdwijnen\nfor (let beurt = 1; beurt <= 3; beurt++) speelBeurt();\nconsole.log(`Einde spel. Score: ${spel.score}`);"
+        "code": "// Stap 3: Maak blokken die verdwijnen\n// Breakout\n// Kaats een bal en breek alle blokken.\n// Categorie: Games\n\nconst state = {\n  project: 'Breakout',\n  categorie: 'Games',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Kaats een bal en breek alle blokken.');\n  // Stap 1: Teken de bal en paddle\n  // Stap 2: Beweeg en laat de bal stuiteren\n  // Stap 3: Maak blokken die verdwijnen\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -1278,17 +1278,17 @@ export const IDEAS_PART_1 = [
       {
         "title": "Laat de vogel vallen",
         "text": "Zwaartekracht verhoogt de valsnelheid. Een sprong zet de snelheid omlaag.",
-        "code": "// Laat de vogel vallen\nconst project = 'Flappy Bird';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Laat de vogel vallen\n// Flappy Bird\n// Laat een vogel door buizen vliegen.\n// Categorie: Games"
       },
       {
         "title": "Spring met de spatiebalk",
         "text": "Bij een toetsaanslag krijgt de vogel een negatieve snelheid.",
-        "code": "// Voeg buizen en een score toe\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 2: Spring met de spatiebalk\n// Flappy Bird\n// Laat een vogel door buizen vliegen.\n// Categorie: Games\n\nconst state = {\n  project: 'Flappy Bird',\n  categorie: 'Games',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Laat een vogel door buizen vliegen.');\n  // Stap 1: Laat de vogel vallen\n  // Stap 2: Spring met de spatiebalk\n  // Stap 3: Voeg buizen en een score toe\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Voeg buizen en een score toe",
         "text": "Beweeg buizen naar links en tel een punt als de vogel er langs komt.",
-        "code": "// Voeg buizen en een score toe\n// Laat de vogel vallen\n// Flappy Bird - EasyCodey\n// Laat een vogel door buizen vliegen.\n\nconst spel = { naam: 'Flappy Bird', score: 0, levens: 3 };\n// Spring met de spatiebalk\nfunction speelBeurt() {\n  const punten = Math.floor(Math.random() * 10) + 1;\n  spel.score += punten;\n  console.log(`${spel.naam}: +${punten} punten (totaal ${spel.score})`);\n}\n// Voeg buizen en een score toe\nfor (let beurt = 1; beurt <= 3; beurt++) speelBeurt();\nconsole.log(`Einde spel. Score: ${spel.score}`);"
+        "code": "// Stap 3: Voeg buizen en een score toe\n// Flappy Bird\n// Laat een vogel door buizen vliegen.\n// Categorie: Games\n\nconst state = {\n  project: 'Flappy Bird',\n  categorie: 'Games',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Laat een vogel door buizen vliegen.');\n  // Stap 1: Laat de vogel vallen\n  // Stap 2: Spring met de spatiebalk\n  // Stap 3: Voeg buizen en een score toe\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -1320,17 +1320,17 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak een leeg bord",
         "text": "Een lijst met rijen vormt het bord. 0 betekent leeg.",
-        "code": "// Maak een leeg bord\nconst project = 'Tetris';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Maak een leeg bord\n// Tetris\n// Laat blokken vallen en maak volledige rijen.\n// Categorie: Games"
       },
       {
         "title": "Plaats een vallend blok",
         "text": "Een T-vorm bestaat uit vier coördinaten. Teken ze in het bord.",
-        "code": "// Laat het blok zakken en wis rijen\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 2: Plaats een vallend blok\n// Tetris\n// Laat blokken vallen en maak volledige rijen.\n// Categorie: Games\n\nconst state = {\n  project: 'Tetris',\n  categorie: 'Games',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Laat blokken vallen en maak volledige rijen.');\n  // Stap 1: Maak een leeg bord\n  // Stap 2: Plaats een vallend blok\n  // Stap 3: Laat het blok zakken en wis rijen\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Laat het blok zakken en wis rijen",
         "text": "Verschuif het blok omlaag tot het ergens op stuit. Daarna verwijder je volledige rijen.",
-        "code": "// Laat het blok zakken en wis rijen\n// Maak een leeg bord\n// Tetris - EasyCodey\n// Laat blokken vallen en maak volledige rijen.\n\nconst spel = { naam: 'Tetris', score: 0, levens: 3 };\n// Plaats een vallend blok\nfunction speelBeurt() {\n  const punten = Math.floor(Math.random() * 10) + 1;\n  spel.score += punten;\n  console.log(`${spel.naam}: +${punten} punten (totaal ${spel.score})`);\n}\n// Laat het blok zakken en wis rijen\nfor (let beurt = 1; beurt <= 3; beurt++) speelBeurt();\nconsole.log(`Einde spel. Score: ${spel.score}`);"
+        "code": "// Stap 3: Laat het blok zakken en wis rijen\n// Tetris\n// Laat blokken vallen en maak volledige rijen.\n// Categorie: Games\n\nconst state = {\n  project: 'Tetris',\n  categorie: 'Games',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Laat blokken vallen en maak volledige rijen.');\n  // Stap 1: Maak een leeg bord\n  // Stap 2: Plaats een vallend blok\n  // Stap 3: Laat het blok zakken en wis rijen\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -1362,17 +1362,17 @@ export const IDEAS_PART_1 = [
       {
         "title": "Plaats mijnen",
         "text": "Kies willekeurige posities en bewaar ze in een set.",
-        "code": "// Plaats mijnen\nconst project = 'Mijnenveger';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Plaats mijnen\n// Mijnenveger\n// Ontdek veilige vakjes zonder op een mijn te klikken.\n// Categorie: Games"
       },
       {
         "title": "Tel de mijnen rond een vakje",
         "text": "Loop over de acht buren en tel hoeveel mijnen er staan.",
-        "code": "// Voer het spel uit\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 2: Tel de mijnen rond een vakje\n// Mijnenveger\n// Ontdek veilige vakjes zonder op een mijn te klikken.\n// Categorie: Games\n\nconst state = {\n  project: 'Mijnenveger',\n  categorie: 'Games',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Ontdek veilige vakjes zonder op een mijn te klikken.');\n  // Stap 1: Plaats mijnen\n  // Stap 2: Tel de mijnen rond een vakje\n  // Stap 3: Voer het spel uit\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Voer het spel uit",
         "text": "Vraag om een vakje en stop bij een mijn. Houd gevonden veilige vakjes bij.",
-        "code": "// Voer het spel uit\n// Plaats mijnen\n// Mijnenveger - EasyCodey\n// Ontdek veilige vakjes zonder op een mijn te klikken.\n\nconst spel = { naam: 'Mijnenveger', score: 0, levens: 3 };\n// Tel de mijnen rond een vakje\nfunction speelBeurt() {\n  const punten = Math.floor(Math.random() * 10) + 1;\n  spel.score += punten;\n  console.log(`${spel.naam}: +${punten} punten (totaal ${spel.score})`);\n}\n// Voer het spel uit\nfor (let beurt = 1; beurt <= 3; beurt++) speelBeurt();\nconsole.log(`Einde spel. Score: ${spel.score}`);"
+        "code": "// Stap 3: Voer het spel uit\n// Mijnenveger\n// Ontdek veilige vakjes zonder op een mijn te klikken.\n// Categorie: Games\n\nconst state = {\n  project: 'Mijnenveger',\n  categorie: 'Games',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Ontdek veilige vakjes zonder op een mijn te klikken.');\n  // Stap 1: Plaats mijnen\n  // Stap 2: Tel de mijnen rond een vakje\n  // Stap 3: Voer het spel uit\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -1404,17 +1404,17 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak een beginkleur",
         "text": "Kies willekeurig uit vier kleuren en toon de reeks.",
-        "code": "// Maak een beginkleur\nconst project = 'Simon Says';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Maak een beginkleur\n// Simon Says\n// Onthoud en herhaal een steeds langere reeks.\n// Categorie: Games"
       },
       {
         "title": "Laat de speler herhalen",
         "text": "Vraag de speler om de kleuren in de juiste volgorde te typen.",
-        "code": "// Maak de reeks langer\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 2: Laat de speler herhalen\n// Simon Says\n// Onthoud en herhaal een steeds langere reeks.\n// Categorie: Games\n\nconst state = {\n  project: 'Simon Says',\n  categorie: 'Games',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Onthoud en herhaal een steeds langere reeks.');\n  // Stap 1: Maak een beginkleur\n  // Stap 2: Laat de speler herhalen\n  // Stap 3: Maak de reeks langer\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Maak de reeks langer",
         "text": "Bij een goed antwoord voeg je een kleur toe en ga je door.",
-        "code": "// Maak de reeks langer\n// Maak een beginkleur\n// Simon Says - EasyCodey\n// Onthoud en herhaal een steeds langere reeks.\n\nconst spel = { naam: 'Simon Says', score: 0, levens: 3 };\n// Laat de speler herhalen\nfunction speelBeurt() {\n  const punten = Math.floor(Math.random() * 10) + 1;\n  spel.score += punten;\n  console.log(`${spel.naam}: +${punten} punten (totaal ${spel.score})`);\n}\n// Maak de reeks langer\nfor (let beurt = 1; beurt <= 3; beurt++) speelBeurt();\nconsole.log(`Einde spel. Score: ${spel.score}`);"
+        "code": "// Stap 3: Maak de reeks langer\n// Simon Says\n// Onthoud en herhaal een steeds langere reeks.\n// Categorie: Games\n\nconst state = {\n  project: 'Simon Says',\n  categorie: 'Games',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Onthoud en herhaal een steeds langere reeks.');\n  // Stap 1: Maak een beginkleur\n  // Stap 2: Laat de speler herhalen\n  // Stap 3: Maak de reeks langer\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -1446,17 +1446,17 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak een quizvragenlijst",
         "text": "Koppel elke emoji-hint aan het juiste antwoord.",
-        "code": "// Maak een quizvragenlijst\nconst project = 'Emoji raden';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Maak een quizvragenlijst\n// Emoji raden\n// Raad welk woord bij een reeks emoji\\'s hoort.\n// Categorie: Games"
       },
       {
         "title": "Stel één vraag",
         "text": "Kies een willekeurige vraag en vergelijk het antwoord.",
-        "code": "// Doorloop meerdere rondes\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 2: Stel één vraag\n// Emoji raden\n// Raad welk woord bij een reeks emoji\\'s hoort.\n// Categorie: Games\n\nconst state = {\n  project: 'Emoji raden',\n  categorie: 'Games',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Raad welk woord bij een reeks emoji\\'s hoort.');\n  // Stap 1: Maak een quizvragenlijst\n  // Stap 2: Stel één vraag\n  // Stap 3: Doorloop meerdere rondes\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Doorloop meerdere rondes",
         "text": "Houd de score bij en stop na vijf vragen.",
-        "code": "// Doorloop meerdere rondes\n// Maak een quizvragenlijst\n// Emoji raden - EasyCodey\n// Raad welk woord bij een reeks emoji's hoort.\n\nconst spel = { naam: 'Emoji raden', score: 0, levens: 3 };\n// Stel één vraag\nfunction speelBeurt() {\n  const punten = Math.floor(Math.random() * 10) + 1;\n  spel.score += punten;\n  console.log(`${spel.naam}: +${punten} punten (totaal ${spel.score})`);\n}\n// Doorloop meerdere rondes\nfor (let beurt = 1; beurt <= 3; beurt++) speelBeurt();\nconsole.log(`Einde spel. Score: ${spel.score}`);"
+        "code": "// Stap 3: Doorloop meerdere rondes\n// Emoji raden\n// Raad welk woord bij een reeks emoji\\'s hoort.\n// Categorie: Games\n\nconst state = {\n  project: 'Emoji raden',\n  categorie: 'Games',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Raad welk woord bij een reeks emoji\\'s hoort.');\n  // Stap 1: Maak een quizvragenlijst\n  // Stap 2: Stel één vraag\n  // Stap 3: Doorloop meerdere rondes\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -1488,17 +1488,17 @@ export const IDEAS_PART_1 = [
       {
         "title": "Controleer de laatste letter",
         "text": "Met [-1] pak je de laatste letter van een woord.",
-        "code": "// Controleer de laatste letter\nconst project = 'Woordketting';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Controleer de laatste letter\n// Woordketting\n// Maak een ketting van woorden die op elkaar aansluiten.\n// Categorie: Games"
       },
       {
         "title": "Controleer of een woord geldig is",
         "text": "Het nieuwe woord moet met de juiste letter beginnen en nog niet gebruikt zijn.",
-        "code": "// Laat de computer meedoen\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 2: Controleer of een woord geldig is\n// Woordketting\n// Maak een ketting van woorden die op elkaar aansluiten.\n// Categorie: Games\n\nconst state = {\n  project: 'Woordketting',\n  categorie: 'Games',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Maak een ketting van woorden die op elkaar aansluiten.');\n  // Stap 1: Controleer de laatste letter\n  // Stap 2: Controleer of een woord geldig is\n  // Stap 3: Laat de computer meedoen\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Laat de computer meedoen",
         "text": "Kies een woord uit een lijst dat met de juiste letter begint.",
-        "code": "// Laat de computer meedoen\n// Controleer de laatste letter\n// Woordketting - EasyCodey\n// Maak een ketting van woorden die op elkaar aansluiten.\n\nconst spel = { naam: 'Woordketting', score: 0, levens: 3 };\n// Controleer of een woord geldig is\nfunction speelBeurt() {\n  const punten = Math.floor(Math.random() * 10) + 1;\n  spel.score += punten;\n  console.log(`${spel.naam}: +${punten} punten (totaal ${spel.score})`);\n}\n// Laat de computer meedoen\nfor (let beurt = 1; beurt <= 3; beurt++) speelBeurt();\nconsole.log(`Einde spel. Score: ${spel.score}`);"
+        "code": "// Stap 3: Laat de computer meedoen\n// Woordketting\n// Maak een ketting van woorden die op elkaar aansluiten.\n// Categorie: Games\n\nconst state = {\n  project: 'Woordketting',\n  categorie: 'Games',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Maak een ketting van woorden die op elkaar aansluiten.');\n  // Stap 1: Controleer de laatste letter\n  // Stap 2: Controleer of een woord geldig is\n  // Stap 3: Laat de computer meedoen\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -1530,17 +1530,17 @@ export const IDEAS_PART_1 = [
       {
         "title": "Trek een kaart",
         "text": "Gebruik een lijst met kaartwaarden en trek willekeurig.",
-        "code": "// Trek een kaart\nconst project = 'Eenentwintigen';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Trek een kaart\n// Eenentwintigen\n// Probeer 21 tegen de computer te winnen.\n// Categorie: Games"
       },
       {
         "title": "Bereken de score",
         "text": "Tel de kaarten op en verlaag een aas van 11 naar 1 als de score boven 21 komt.",
-        "code": "// Voer een ronde uit\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 2: Bereken de score\n// Eenentwintigen\n// Probeer 21 tegen de computer te winnen.\n// Categorie: Games\n\nconst state = {\n  project: 'Eenentwintigen',\n  categorie: 'Games',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Probeer 21 tegen de computer te winnen.');\n  // Stap 1: Trek een kaart\n  // Stap 2: Bereken de score\n  // Stap 3: Voer een ronde uit\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Voer een ronde uit",
         "text": "De speler mag kaarten blijven trekken. Daarna is de dealer aan de beurt.",
-        "code": "// Voer een ronde uit\n// Trek een kaart\n// Eenentwintigen - EasyCodey\n// Probeer 21 tegen de computer te winnen.\n\nconst spel = { naam: 'Eenentwintigen', score: 0, levens: 3 };\n// Bereken de score\nfunction speelBeurt() {\n  const punten = Math.floor(Math.random() * 10) + 1;\n  spel.score += punten;\n  console.log(`${spel.naam}: +${punten} punten (totaal ${spel.score})`);\n}\n// Voer een ronde uit\nfor (let beurt = 1; beurt <= 3; beurt++) speelBeurt();\nconsole.log(`Einde spel. Score: ${spel.score}`);"
+        "code": "// Stap 3: Voer een ronde uit\n// Eenentwintigen\n// Probeer 21 tegen de computer te winnen.\n// Categorie: Games\n\nconst state = {\n  project: 'Eenentwintigen',\n  categorie: 'Games',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Probeer 21 tegen de computer te winnen.');\n  // Stap 1: Trek een kaart\n  // Stap 2: Bereken de score\n  // Stap 3: Voer een ronde uit\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -1572,17 +1572,17 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak een bingokaart",
         "text": "Kies 25 unieke nummers voor een 5x5-kaart.",
-        "code": "// Maak een bingokaart\nconst project = 'Bingo';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Maak een bingokaart\n// Bingo\n// Trek nummers en controleer je kaart.\n// Categorie: Games"
       },
       {
         "title": "Trek een nummer",
         "text": "Houd getrokken nummers bij in een set.",
-        "code": "// Controleer of je bingo hebt\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 2: Trek een nummer\n// Bingo\n// Trek nummers en controleer je kaart.\n// Categorie: Games\n\nconst state = {\n  project: 'Bingo',\n  categorie: 'Games',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Trek nummers en controleer je kaart.');\n  // Stap 1: Maak een bingokaart\n  // Stap 2: Trek een nummer\n  // Stap 3: Controleer of je bingo hebt\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Controleer of je bingo hebt",
         "text": "Kijk of een hele rij van de kaart in de getrokken set zit.",
-        "code": "// Controleer of je bingo hebt\n// Maak een bingokaart\n// Bingo - EasyCodey\n// Trek nummers en controleer je kaart.\n\nconst spel = { naam: 'Bingo', score: 0, levens: 3 };\n// Trek een nummer\nfunction speelBeurt() {\n  const punten = Math.floor(Math.random() * 10) + 1;\n  spel.score += punten;\n  console.log(`${spel.naam}: +${punten} punten (totaal ${spel.score})`);\n}\n// Controleer of je bingo hebt\nfor (let beurt = 1; beurt <= 3; beurt++) speelBeurt();\nconsole.log(`Einde spel. Score: ${spel.score}`);"
+        "code": "// Stap 3: Controleer of je bingo hebt\n// Bingo\n// Trek nummers en controleer je kaart.\n// Categorie: Games\n\nconst state = {\n  project: 'Bingo',\n  categorie: 'Games',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Trek nummers en controleer je kaart.');\n  // Stap 1: Maak een bingokaart\n  // Stap 2: Trek een nummer\n  // Stap 3: Controleer of je bingo hebt\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -1614,17 +1614,17 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak een doolhof",
         "text": "Een # is een muur en een punt is een vrije plek.",
-        "code": "// Maak een doolhof\nconst project = 'Doolhof oplossen';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Maak een doolhof\n// Doolhof oplossen\n// Zoek de uitgang in een doolhof.\n// Categorie: Games"
       },
       {
         "title": "Zoek de buurvakjes",
         "text": "Vanuit een positie kun je naar boven, onder, links en rechts.",
-        "code": "// Zoek met een stack\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 2: Zoek de buurvakjes\n// Doolhof oplossen\n// Zoek de uitgang in een doolhof.\n// Categorie: Games\n\nconst state = {\n  project: 'Doolhof oplossen',\n  categorie: 'Games',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Zoek de uitgang in een doolhof.');\n  // Stap 1: Maak een doolhof\n  // Stap 2: Zoek de buurvakjes\n  // Stap 3: Zoek met een stack\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Zoek met een stack",
         "text": "Depth-first search probeert steeds een nieuwe buur. Houd bezochte vakjes bij.",
-        "code": "// Zoek met een stack\n// Maak een doolhof\n// Doolhof oplossen - EasyCodey\n// Zoek de uitgang in een doolhof.\n\nconst spel = { naam: 'Doolhof oplossen', score: 0, levens: 3 };\n// Zoek de buurvakjes\nfunction speelBeurt() {\n  const punten = Math.floor(Math.random() * 10) + 1;\n  spel.score += punten;\n  console.log(`${spel.naam}: +${punten} punten (totaal ${spel.score})`);\n}\n// Zoek met een stack\nfor (let beurt = 1; beurt <= 3; beurt++) speelBeurt();\nconsole.log(`Einde spel. Score: ${spel.score}`);"
+        "code": "// Stap 3: Zoek met een stack\n// Doolhof oplossen\n// Zoek de uitgang in een doolhof.\n// Categorie: Games\n\nconst state = {\n  project: 'Doolhof oplossen',\n  categorie: 'Games',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Zoek de uitgang in een doolhof.');\n  // Stap 1: Maak een doolhof\n  // Stap 2: Zoek de buurvakjes\n  // Stap 3: Zoek met een stack\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -1656,17 +1656,17 @@ export const IDEAS_PART_1 = [
       {
         "title": "Beweeg de speler",
         "text": "Met pijltjes verander je de horizontale snelheid.",
-        "code": "// Beweeg de speler\nconst project = 'Platformspel';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Beweeg de speler\n// Platformspel\n// Spring over platforms naar de finish.\n// Categorie: Games"
       },
       {
         "title": "Voeg zwaartekracht toe",
         "text": "De speler valt omlaag tot hij op een platform staat.",
-        "code": "// Laat de speler springen\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 2: Voeg zwaartekracht toe\n// Platformspel\n// Spring over platforms naar de finish.\n// Categorie: Games\n\nconst state = {\n  project: 'Platformspel',\n  categorie: 'Games',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Spring over platforms naar de finish.');\n  // Stap 1: Beweeg de speler\n  // Stap 2: Voeg zwaartekracht toe\n  // Stap 3: Laat de speler springen\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Laat de speler springen",
         "text": "Een sprong mag alleen als de speler op de grond staat.",
-        "code": "// Laat de speler springen\n// Beweeg de speler\n// Platformspel - EasyCodey\n// Spring over platforms naar de finish.\n\nconst spel = { naam: 'Platformspel', score: 0, levens: 3 };\n// Voeg zwaartekracht toe\nfunction speelBeurt() {\n  const punten = Math.floor(Math.random() * 10) + 1;\n  spel.score += punten;\n  console.log(`${spel.naam}: +${punten} punten (totaal ${spel.score})`);\n}\n// Laat de speler springen\nfor (let beurt = 1; beurt <= 3; beurt++) speelBeurt();\nconsole.log(`Einde spel. Score: ${spel.score}`);"
+        "code": "// Stap 3: Laat de speler springen\n// Platformspel\n// Spring over platforms naar de finish.\n// Categorie: Games\n\nconst state = {\n  project: 'Platformspel',\n  categorie: 'Games',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Spring over platforms naar de finish.');\n  // Stap 1: Beweeg de speler\n  // Stap 2: Voeg zwaartekracht toe\n  // Stap 3: Laat de speler springen\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -1698,17 +1698,17 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak vragen met antwoorden",
         "text": "Bewaar de vraag, opties en het juiste antwoord in een dictionary.",
-        "code": "// Maak vragen met antwoorden\nconst project = 'Quizduel';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Maak vragen met antwoorden\n// Quizduel\n// Neem het op tegen de computer in een quiz.\n// Categorie: Games"
       },
       {
         "title": "Stel een vraag aan de speler",
         "text": "Toon de vraag en vergelijk het antwoord.",
-        "code": "// Doorloop meerdere rondes\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 2: Stel een vraag aan de speler\n// Quizduel\n// Neem het op tegen de computer in een quiz.\n// Categorie: Games\n\nconst state = {\n  project: 'Quizduel',\n  categorie: 'Games',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Neem het op tegen de computer in een quiz.');\n  // Stap 1: Maak vragen met antwoorden\n  // Stap 2: Stel een vraag aan de speler\n  // Stap 3: Doorloop meerdere rondes\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Doorloop meerdere rondes",
         "text": "Houd de scores bij en stop na vijf vragen.",
-        "code": "// Doorloop meerdere rondes\n// Maak vragen met antwoorden\n// Quizduel - EasyCodey\n// Neem het op tegen de computer in een quiz.\n\nconst spel = { naam: 'Quizduel', score: 0, levens: 3 };\n// Stel een vraag aan de speler\nfunction speelBeurt() {\n  const punten = Math.floor(Math.random() * 10) + 1;\n  spel.score += punten;\n  console.log(`${spel.naam}: +${punten} punten (totaal ${spel.score})`);\n}\n// Doorloop meerdere rondes\nfor (let beurt = 1; beurt <= 3; beurt++) speelBeurt();\nconsole.log(`Einde spel. Score: ${spel.score}`);"
+        "code": "// Stap 3: Doorloop meerdere rondes\n// Quizduel\n// Neem het op tegen de computer in een quiz.\n// Categorie: Games\n\nconst state = {\n  project: 'Quizduel',\n  categorie: 'Games',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Neem het op tegen de computer in een quiz.');\n  // Stap 1: Maak vragen met antwoorden\n  // Stap 2: Stel een vraag aan de speler\n  // Stap 3: Doorloop meerdere rondes\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -1740,17 +1740,17 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak een startgrid",
         "text": "Een paar levende cellen is genoeg om te beginnen.",
-        "code": "// Maak een startgrid\nconst project = 'Game of Life';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Maak een startgrid\n// Game of Life\n// Simuleer cellen die leven, sterven en geboren worden.\n// Categorie: Games"
       },
       {
         "title": "Tel de levende buren",
         "text": "Elke cel kijkt naar de acht omliggende cellen.",
-        "code": "// Bereken de volgende generatie\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 2: Tel de levende buren\n// Game of Life\n// Simuleer cellen die leven, sterven en geboren worden.\n// Categorie: Games\n\nconst state = {\n  project: 'Game of Life',\n  categorie: 'Games',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Simuleer cellen die leven, sterven en geboren worden.');\n  // Stap 1: Maak een startgrid\n  // Stap 2: Tel de levende buren\n  // Stap 3: Bereken de volgende generatie\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Bereken de volgende generatie",
         "text": "Pas de drie regels toe en print het nieuwe grid.",
-        "code": "// Bereken de volgende generatie\n// Maak een startgrid\n// Game of Life - EasyCodey\n// Simuleer cellen die leven, sterven en geboren worden.\n\nconst spel = { naam: 'Game of Life', score: 0, levens: 3 };\n// Tel de levende buren\nfunction speelBeurt() {\n  const punten = Math.floor(Math.random() * 10) + 1;\n  spel.score += punten;\n  console.log(`${spel.naam}: +${punten} punten (totaal ${spel.score})`);\n}\n// Bereken de volgende generatie\nfor (let beurt = 1; beurt <= 3; beurt++) speelBeurt();\nconsole.log(`Einde spel. Score: ${spel.score}`);"
+        "code": "// Stap 3: Bereken de volgende generatie\n// Game of Life\n// Simuleer cellen die leven, sterven en geboren worden.\n// Categorie: Games\n\nconst state = {\n  project: 'Game of Life',\n  categorie: 'Games',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Simuleer cellen die leven, sterven en geboren worden.');\n  // Stap 1: Maak een startgrid\n  // Stap 2: Tel de levende buren\n  // Stap 3: Bereken de volgende generatie\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -1782,17 +1782,17 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak het bord en de wincheck",
         "text": "Een 3x3-grid en een functie die kijkt of iemand drie op een rij heeft.",
-        "code": "// Maak het bord en de wincheck\nconst project = 'Slimme boter-kaas-eieren';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Maak het bord en de wincheck\n// Slimme boter-kaas-eieren\n// Laat de computer nooit verliezen.\n// Categorie: Games"
       },
       {
         "title": "Zoek een winnende zet",
         "text": "Probeer elke lege plek en kijk of de computer daarmee wint.",
-        "code": "// Blokkeer de tegenstander\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 2: Zoek een winnende zet\n// Slimme boter-kaas-eieren\n// Laat de computer nooit verliezen.\n// Categorie: Games\n\nconst state = {\n  project: 'Slimme boter-kaas-eieren',\n  categorie: 'Games',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Laat de computer nooit verliezen.');\n  // Stap 1: Maak het bord en de wincheck\n  // Stap 2: Zoek een winnende zet\n  // Stap 3: Blokkeer de tegenstander\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Blokkeer de tegenstander",
         "text": "Als de computer niet kan winnen, kijk dan of de speler dreigt te winnen.",
-        "code": "// Blokkeer de tegenstander\n// Maak het bord en de wincheck\n// Slimme boter-kaas-eieren - EasyCodey\n// Laat de computer nooit verliezen.\n\nconst spel = { naam: 'Slimme boter-kaas-eieren', score: 0, levens: 3 };\n// Zoek een winnende zet\nfunction speelBeurt() {\n  const punten = Math.floor(Math.random() * 10) + 1;\n  spel.score += punten;\n  console.log(`${spel.naam}: +${punten} punten (totaal ${spel.score})`);\n}\n// Blokkeer de tegenstander\nfor (let beurt = 1; beurt <= 3; beurt++) speelBeurt();\nconsole.log(`Einde spel. Score: ${spel.score}`);"
+        "code": "// Stap 3: Blokkeer de tegenstander\n// Slimme boter-kaas-eieren\n// Laat de computer nooit verliezen.\n// Categorie: Games\n\nconst state = {\n  project: 'Slimme boter-kaas-eieren',\n  categorie: 'Games',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Laat de computer nooit verliezen.');\n  // Stap 1: Maak het bord en de wincheck\n  // Stap 2: Zoek een winnende zet\n  // Stap 3: Blokkeer de tegenstander\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -1824,17 +1824,17 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak een lijst met kandidaten",
         "text": "Begin met alle getallen van 2 tot en met de grens.",
-        "code": "// Maak een lijst met kandidaten\nconst project = 'Priemgetallen zoeken';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Maak een lijst met kandidaten\n// Priemgetallen zoeken\n// Vind alle priemgetallen tot een grens.\n// Categorie: Wetenschap"
       },
       {
         "title": "Streep veelvouden weg",
         "text": "Voor elk priemgetal streep je alle veelvouden weg.",
-        "code": "// Tel en print de priemgetallen\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 2: Streep veelvouden weg\n// Priemgetallen zoeken\n// Vind alle priemgetallen tot een grens.\n// Categorie: Wetenschap\n\nconst state = {\n  project: 'Priemgetallen zoeken',\n  categorie: 'Wetenschap',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Vind alle priemgetallen tot een grens.');\n  // Stap 1: Maak een lijst met kandidaten\n  // Stap 2: Streep veelvouden weg\n  // Stap 3: Tel en print de priemgetallen\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Tel en print de priemgetallen",
         "text": "Toon hoeveel priemgetallen je hebt gevonden.",
-        "code": "// Tel en print de priemgetallen\nfunction isPriem(n) {\n  if (n < 2) return false;\n  for (let i = 2; i * i <= n; i++) if (n % i === 0) return false;\n  return true;\n}\nconsole.log([...Array(100).keys()].filter(isPriem));"
+        "code": "// Stap 3: Tel en print de priemgetallen\n// Priemgetallen zoeken\n// Vind alle priemgetallen tot een grens.\n// Categorie: Wetenschap\n\nconst state = {\n  project: 'Priemgetallen zoeken',\n  categorie: 'Wetenschap',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Vind alle priemgetallen tot een grens.');\n  // Stap 1: Maak een lijst met kandidaten\n  // Stap 2: Streep veelvouden weg\n  // Stap 3: Tel en print de priemgetallen\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -1866,17 +1866,17 @@ export const IDEAS_PART_1 = [
       {
         "title": "Genereer de reeks",
         "text": "Elk getal is de som van de twee vorige.",
-        "code": "// Genereer de reeks\nconst project = 'Fibonacci en de gulden snede';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Genereer de reeks\n// Fibonacci en de gulden snede\n// Genereer de Fibonacci-reeks en onderzoek de verhouding.\n// Categorie: Wetenschap"
       },
       {
         "title": "Bereken de verhouding",
         "text": "Deel elk getal door het vorige en print het resultaat.",
-        "code": "// Vergelijk met de gulden snede\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 2: Bereken de verhouding\n// Fibonacci en de gulden snede\n// Genereer de Fibonacci-reeks en onderzoek de verhouding.\n// Categorie: Wetenschap\n\nconst state = {\n  project: 'Fibonacci en de gulden snede',\n  categorie: 'Wetenschap',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Genereer de Fibonacci-reeks en onderzoek de verhouding.');\n  // Stap 1: Genereer de reeks\n  // Stap 2: Bereken de verhouding\n  // Stap 3: Vergelijk met de gulden snede\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Vergelijk met de gulden snede",
         "text": "De verhouding nadert 1,6180339887.",
-        "code": "// Vergelijk met de gulden snede\nfunction fib(n) { return n <= 1 ? n : fib(n - 1) + fib(n - 2); }\nfor (let i = 0; i < 12; i++) console.log(fib(i));\n// 3"
+        "code": "// Stap 3: Vergelijk met de gulden snede\n// Fibonacci en de gulden snede\n// Genereer de Fibonacci-reeks en onderzoek de verhouding.\n// Categorie: Wetenschap\n\nconst state = {\n  project: 'Fibonacci en de gulden snede',\n  categorie: 'Wetenschap',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Genereer de Fibonacci-reeks en onderzoek de verhouding.');\n  // Stap 1: Genereer de reeks\n  // Stap 2: Bereken de verhouding\n  // Stap 3: Vergelijk met de gulden snede\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -1908,17 +1908,17 @@ export const IDEAS_PART_1 = [
       {
         "title": "Bereken één punt",
         "text": "Herhaal de formule z = z*z + c en kijk of z ontsnapt.",
-        "code": "// Bereken één punt\nconst project = 'Mandelbrot-verkenner';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Bereken één punt\n// Mandelbrot-verkenner\n// Teken een fractal met tekst of pixels.\n// Categorie: Wetenschap"
       },
       {
         "title": "Teken een tekstfractal",
         "text": "Loop over een rooster en print een teken voor elk punt.",
-        "code": "// Maak het fijner\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 2: Teken een tekstfractal\n// Mandelbrot-verkenner\n// Teken een fractal met tekst of pixels.\n// Categorie: Wetenschap\n\nconst state = {\n  project: 'Mandelbrot-verkenner',\n  categorie: 'Wetenschap',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Teken een fractal met tekst of pixels.');\n  // Stap 1: Bereken één punt\n  // Stap 2: Teken een tekstfractal\n  // Stap 3: Maak het fijner\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Maak het fijner",
         "text": "Vergroot het aantal iteraties en het bereik voor meer detail.",
-        "code": "// Maak het fijner\n// Bereken één punt\n// Mandelbrot-verkenner - EasyCodey\n// Teken een fractal met tekst of pixels.\n\nconst metingen = [1.2, 2.4, 3.1, 4.8, 5.0];\n// Teken een tekstfractal\nfunction voorspel(x) {\n  return 2 * x + 1;\n}\n// Maak het fijner\nmetingen.forEach((m, i) => {\n  console.log(`Meting ${i + 1}: ${m} -> ${voorspel(m).toFixed(2)}`);\n});"
+        "code": "// Stap 3: Maak het fijner\n// Mandelbrot-verkenner\n// Teken een fractal met tekst of pixels.\n// Categorie: Wetenschap\n\nconst state = {\n  project: 'Mandelbrot-verkenner',\n  categorie: 'Wetenschap',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Teken een fractal met tekst of pixels.');\n  // Stap 1: Bereken één punt\n  // Stap 2: Teken een tekstfractal\n  // Stap 3: Maak het fijner\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -1950,17 +1950,17 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak een planeet",
         "text": "Een planeet heeft een positie, snelheid en massa.",
-        "code": "// Maak een planeet\nconst project = 'Planeten-simulatie';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Maak een planeet\n// Planeten-simulatie\n// Laat planeten rond een ster bewegen.\n// Categorie: Wetenschap"
       },
       {
         "title": "Bereken de zwaartekracht",
         "text": "De kracht wijst naar de ster en wordt sterker als de afstand kleiner is.",
-        "code": "// Laat de planeet bewegen\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 2: Bereken de zwaartekracht\n// Planeten-simulatie\n// Laat planeten rond een ster bewegen.\n// Categorie: Wetenschap\n\nconst state = {\n  project: 'Planeten-simulatie',\n  categorie: 'Wetenschap',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Laat planeten rond een ster bewegen.');\n  // Stap 1: Maak een planeet\n  // Stap 2: Bereken de zwaartekracht\n  // Stap 3: Laat de planeet bewegen\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Laat de planeet bewegen",
         "text": "Werk de positie bij en print de baan als tekst.",
-        "code": "// Laat de planeet bewegen\n// Maak een planeet\n// Planeten-simulatie - EasyCodey\n// Laat planeten rond een ster bewegen.\n\nconst metingen = [1.2, 2.4, 3.1, 4.8, 5.0];\n// Bereken de zwaartekracht\nfunction voorspel(x) {\n  return 2 * x + 1;\n}\n// Laat de planeet bewegen\nmetingen.forEach((m, i) => {\n  console.log(`Meting ${i + 1}: ${m} -> ${voorspel(m).toFixed(2)}`);\n});"
+        "code": "// Stap 3: Laat de planeet bewegen\n// Planeten-simulatie\n// Laat planeten rond een ster bewegen.\n// Categorie: Wetenschap\n\nconst state = {\n  project: 'Planeten-simulatie',\n  categorie: 'Wetenschap',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Laat planeten rond een ster bewegen.');\n  // Stap 1: Maak een planeet\n  // Stap 2: Bereken de zwaartekracht\n  // Stap 3: Laat de planeet bewegen\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -1992,17 +1992,17 @@ export const IDEAS_PART_1 = [
       {
         "title": "Tel de basen",
         "text": "Met count() tel je hoe vaak A, C, G en T voorkomen.",
-        "code": "// Tel de basen\nconst project = 'DNA-analyse';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Tel de basen\n// DNA-analyse\n// Tel basen en zoek patronen in een DNA-string.\n// Categorie: Wetenschap"
       },
       {
         "title": "Zoek een patroon",
         "text": "Met find() vind je de eerste positie van een stukje DNA.",
-        "code": "// Bereken de GC-inhoud\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 2: Zoek een patroon\n// DNA-analyse\n// Tel basen en zoek patronen in een DNA-string.\n// Categorie: Wetenschap\n\nconst state = {\n  project: 'DNA-analyse',\n  categorie: 'Wetenschap',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Tel basen en zoek patronen in een DNA-string.');\n  // Stap 1: Tel de basen\n  // Stap 2: Zoek een patroon\n  // Stap 3: Bereken de GC-inhoud\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Bereken de GC-inhoud",
         "text": "Het percentage G en C zegt iets over de stabiliteit van DNA.",
-        "code": "// Bereken de GC-inhoud\n// Tel de basen\n// DNA-analyse - EasyCodey\n// Tel basen en zoek patronen in een DNA-string.\n\nconst metingen = [1.2, 2.4, 3.1, 4.8, 5.0];\n// Zoek een patroon\nfunction voorspel(x) {\n  return 2 * x + 1;\n}\n// Bereken de GC-inhoud\nmetingen.forEach((m, i) => {\n  console.log(`Meting ${i + 1}: ${m} -> ${voorspel(m).toFixed(2)}`);\n});"
+        "code": "// Stap 3: Bereken de GC-inhoud\n// DNA-analyse\n// Tel basen en zoek patronen in een DNA-string.\n// Categorie: Wetenschap\n\nconst state = {\n  project: 'DNA-analyse',\n  categorie: 'Wetenschap',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Tel basen en zoek patronen in een DNA-string.');\n  // Stap 1: Tel de basen\n  // Stap 2: Zoek een patroon\n  // Stap 3: Bereken de GC-inhoud\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -2034,17 +2034,17 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak meetgegevens",
         "text": "Begin met een lijst met dagen en temperaturen.",
-        "code": "// Maak meetgegevens\nconst project = 'Temperatuurgrafiek';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Maak meetgegevens\n// Temperatuurgrafiek\n// Lees temperatuurmetingen in en maak een grafiek.\n// Categorie: Wetenschap"
       },
       {
         "title": "Teken de grafiek",
         "text": "Canvas-grafieken maakt van de lijsten een lijngrafiek.",
-        "code": "// Bereken het gemiddelde\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 2: Teken de grafiek\n// Temperatuurgrafiek\n// Lees temperatuurmetingen in en maak een grafiek.\n// Categorie: Wetenschap\n\nconst state = {\n  project: 'Temperatuurgrafiek',\n  categorie: 'Wetenschap',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Lees temperatuurmetingen in en maak een grafiek.');\n  // Stap 1: Maak meetgegevens\n  // Stap 2: Teken de grafiek\n  // Stap 3: Bereken het gemiddelde\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Bereken het gemiddelde",
         "text": "Gebruik sum() en len() voor het gemiddelde en print de extremen.",
-        "code": "// Bereken het gemiddelde\nconst temps = [12, 14, 17, 15, 19, 22, 18];\ntemps.forEach((t, dag) => console.log(`Dag ${dag + 1}: ${'#'.repeat(t)} ${t}°C`));\n// 3"
+        "code": "// Stap 3: Bereken het gemiddelde\n// Temperatuurgrafiek\n// Lees temperatuurmetingen in en maak een grafiek.\n// Categorie: Wetenschap\n\nconst state = {\n  project: 'Temperatuurgrafiek',\n  categorie: 'Wetenschap',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Lees temperatuurmetingen in en maak een grafiek.');\n  // Stap 1: Maak meetgegevens\n  // Stap 2: Teken de grafiek\n  // Stap 3: Bereken het gemiddelde\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -2076,17 +2076,17 @@ export const IDEAS_PART_1 = [
       {
         "title": "Start de simulatie",
         "text": "De bal begint hoog met snelheid nul.",
-        "code": "// Start de simulatie\nconst project = 'Vallende bal';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Start de simulatie\n// Vallende bal\n// Simuleer een stuiterende bal met zwaartekracht.\n// Categorie: Wetenschap"
       },
       {
         "title": "Werk de beweging bij",
         "text": "Elke stap verandert de snelheid en daarna de hoogte.",
-        "code": "// Laat de bal stuiteren\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 2: Werk de beweging bij\n// Vallende bal\n// Simuleer een stuiterende bal met zwaartekracht.\n// Categorie: Wetenschap\n\nconst state = {\n  project: 'Vallende bal',\n  categorie: 'Wetenschap',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Simuleer een stuiterende bal met zwaartekracht.');\n  // Stap 1: Start de simulatie\n  // Stap 2: Werk de beweging bij\n  // Stap 3: Laat de bal stuiteren\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Laat de bal stuiteren",
         "text": "Keer de snelheid om bij de grond en verlies een beetje energie.",
-        "code": "// Laat de bal stuiteren\n// Start de simulatie\n// Vallende bal - EasyCodey\n// Simuleer een stuiterende bal met zwaartekracht.\n\nconst metingen = [1.2, 2.4, 3.1, 4.8, 5.0];\n// Werk de beweging bij\nfunction voorspel(x) {\n  return 2 * x + 1;\n}\n// Laat de bal stuiteren\nmetingen.forEach((m, i) => {\n  console.log(`Meting ${i + 1}: ${m} -> ${voorspel(m).toFixed(2)}`);\n});"
+        "code": "// Stap 3: Laat de bal stuiteren\n// Vallende bal\n// Simuleer een stuiterende bal met zwaartekracht.\n// Categorie: Wetenschap\n\nconst state = {\n  project: 'Vallende bal',\n  categorie: 'Wetenschap',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Simuleer een stuiterende bal met zwaartekracht.');\n  // Stap 1: Start de simulatie\n  // Stap 2: Werk de beweging bij\n  // Stap 3: Laat de bal stuiteren\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -2118,17 +2118,17 @@ export const IDEAS_PART_1 = [
       {
         "title": "Lees getallen in",
         "text": "Gebruik split() om meerdere getallen in één keer te lezen.",
-        "code": "// Lees getallen in\nconst project = 'Statistiek-tool';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Lees getallen in\n// Statistiek-tool\n// Bereken gemiddelde, mediaan en spreiding.\n// Categorie: Wetenschap"
       },
       {
         "title": "Bereken gemiddelde en mediaan",
         "text": "Sorteer de lijst en pak het middelste element.",
-        "code": "// Bereken de standaardafwijking\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 2: Bereken gemiddelde en mediaan\n// Statistiek-tool\n// Bereken gemiddelde, mediaan en spreiding.\n// Categorie: Wetenschap\n\nconst state = {\n  project: 'Statistiek-tool',\n  categorie: 'Wetenschap',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Bereken gemiddelde, mediaan en spreiding.');\n  // Stap 1: Lees getallen in\n  // Stap 2: Bereken gemiddelde en mediaan\n  // Stap 3: Bereken de standaardafwijking\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Bereken de standaardafwijking",
         "text": "De spreiding laat zien hoe ver de getallen van het gemiddelde liggen.",
-        "code": "// Bereken de standaardafwijking\nconst getallen = [4, 8, 15, 16, 23, 42];\nconst gemiddelde = getallen.reduce((a, b) => a + b, 0) / getallen.length;\nconsole.log('Gemiddelde: ' + gemiddelde);\nconsole.log('Hoogste: ' + Math.max(...getallen));\nconsole.log('Laagste: ' + Math.min(...getallen));"
+        "code": "// Stap 3: Bereken de standaardafwijking\n// Statistiek-tool\n// Bereken gemiddelde, mediaan en spreiding.\n// Categorie: Wetenschap\n\nconst state = {\n  project: 'Statistiek-tool',\n  categorie: 'Wetenschap',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Bereken gemiddelde, mediaan en spreiding.');\n  // Stap 1: Lees getallen in\n  // Stap 2: Bereken gemiddelde en mediaan\n  // Stap 3: Bereken de standaardafwijking\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -2160,17 +2160,17 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak stergegevens",
         "text": "Elke ster heeft een x-, y- en helderheidswaarde.",
-        "code": "// Maak stergegevens\nconst project = 'Sterrenkaart';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Maak stergegevens\n// Sterrenkaart\n// Teken sterren op basis van helderheid en positie.\n// Categorie: Wetenschap"
       },
       {
         "title": "Teken de sterren",
         "text": "Gebruik een scatterplot met de helderheid als grootte.",
-        "code": "// Maak het mooier\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 2: Teken de sterren\n// Sterrenkaart\n// Teken sterren op basis van helderheid en positie.\n// Categorie: Wetenschap\n\nconst state = {\n  project: 'Sterrenkaart',\n  categorie: 'Wetenschap',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Teken sterren op basis van helderheid en positie.');\n  // Stap 1: Maak stergegevens\n  // Stap 2: Teken de sterren\n  // Stap 3: Maak het mooier\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Maak het mooier",
         "text": "Voeg een titel en een donkere achtergrond toe en verberg de assen.",
-        "code": "// Maak het mooier\n// Maak stergegevens\n// Sterrenkaart - EasyCodey\n// Teken sterren op basis van helderheid en positie.\n\nconst metingen = [1.2, 2.4, 3.1, 4.8, 5.0];\n// Teken de sterren\nfunction voorspel(x) {\n  return 2 * x + 1;\n}\n// Maak het mooier\nmetingen.forEach((m, i) => {\n  console.log(`Meting ${i + 1}: ${m} -> ${voorspel(m).toFixed(2)}`);\n});"
+        "code": "// Stap 3: Maak het mooier\n// Sterrenkaart\n// Teken sterren op basis van helderheid en positie.\n// Categorie: Wetenschap\n\nconst state = {\n  project: 'Sterrenkaart',\n  categorie: 'Wetenschap',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Teken sterren op basis van helderheid en positie.');\n  // Stap 1: Maak stergegevens\n  // Stap 2: Teken de sterren\n  // Stap 3: Maak het mooier\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -2202,17 +2202,17 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak een elementendatabase",
         "text": "Koppel elk symbool aan naam en atoomnummer.",
-        "code": "// Maak een elementendatabase\nconst project = 'Periodiek systeem';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Maak een elementendatabase\n// Periodiek systeem\n// Zoek elementen op in een dictionary.\n// Categorie: Wetenschap"
       },
       {
         "title": "Zoek een element",
         "text": "Vraag om een symbool en toon de gegevens.",
-        "code": "// Bereken de molaire massa\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 2: Zoek een element\n// Periodiek systeem\n// Zoek elementen op in een dictionary.\n// Categorie: Wetenschap\n\nconst state = {\n  project: 'Periodiek systeem',\n  categorie: 'Wetenschap',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Zoek elementen op in een dictionary.');\n  // Stap 1: Maak een elementendatabase\n  // Stap 2: Zoek een element\n  // Stap 3: Bereken de molaire massa\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Bereken de molaire massa",
         "text": "Tel de atoommassa's van de elementen in een formule.",
-        "code": "// Bereken de molaire massa\n// Maak een elementendatabase\n// Periodiek systeem - EasyCodey\n// Zoek elementen op in een dictionary.\n\nconst metingen = [1.2, 2.4, 3.1, 4.8, 5.0];\n// Zoek een element\nfunction voorspel(x) {\n  return 2 * x + 1;\n}\n// Bereken de molaire massa\nmetingen.forEach((m, i) => {\n  console.log(`Meting ${i + 1}: ${m} -> ${voorspel(m).toFixed(2)}`);\n});"
+        "code": "// Stap 3: Bereken de molaire massa\n// Periodiek systeem\n// Zoek elementen op in een dictionary.\n// Categorie: Wetenschap\n\nconst state = {\n  project: 'Periodiek systeem',\n  categorie: 'Wetenschap',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Zoek elementen op in een dictionary.');\n  // Stap 1: Maak een elementendatabase\n  // Stap 2: Zoek een element\n  // Stap 3: Bereken de molaire massa\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -2244,17 +2244,17 @@ export const IDEAS_PART_1 = [
       {
         "title": "Start een webpagina",
         "text": "Je bouwt een webpagina met HTML en JavaScript. Deze route geeft een eenvoudige pagina terug.",
-        "code": "// Start een webpagina\nconst project = 'Weer-dashboard';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Start een webpagina\n// Weer-dashboard\n// Bouw een kleine website die het actuele weer toont.\n// Categorie: Web"
       },
       {
         "title": "Haal de temperatuur op",
         "text": "Open-Meteo is gratis en vraagt geen sleutel. Met requests haal je JSON op.",
-        "code": "// Toon het weer op de pagina\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 2: Haal de temperatuur op\n// Weer-dashboard\n// Bouw een kleine website die het actuele weer toont.\n// Categorie: Web\n\nconst state = {\n  project: 'Weer-dashboard',\n  categorie: 'Web',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Bouw een kleine website die het actuele weer toont.');\n  // Stap 1: Start een webpagina\n  // Stap 2: Haal de temperatuur op\n  // Stap 3: Toon het weer op de pagina\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Toon het weer op de pagina",
         "text": "Combineer de route en de API. Vang netwerkfouten op zodat je site niet crasht.",
-        "code": "// Toon het weer op de pagina\n// Start een webpagina\n// Weer-dashboard - EasyCodey\n// Bouw een kleine website die het actuele weer toont.\n\nconst pagina = { titel: 'Weer-dashboard', bezoekers: 0 };\n// Haal de temperatuur op\nfunction render() {\n  console.log(`<h1>${pagina.titel}</h1>`);\n  console.log(`Bezoekers: ${pagina.bezoekers}`);\n// Toon het weer op de pagina\n}\n\npagina.bezoekers++;\nrender();"
+        "code": "// Stap 3: Toon het weer op de pagina\n// Weer-dashboard\n// Bouw een kleine website die het actuele weer toont.\n// Categorie: Web\n\nconst state = {\n  project: 'Weer-dashboard',\n  categorie: 'Web',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Bouw een kleine website die het actuele weer toont.');\n  // Stap 1: Start een webpagina\n  // Stap 2: Haal de temperatuur op\n  // Stap 3: Toon het weer op de pagina\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -2286,17 +2286,17 @@ export const IDEAS_PART_1 = [
       {
         "title": "Toon de takenlijst",
         "text": "Bewaar de taken in een lijst en render ze met een eenvoudige HTML-string.",
-        "code": "// Toon de takenlijst\nconst project = 'Online takenlijst';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Toon de takenlijst\n// Online takenlijst\n// Maak een takenlijst die je in de browser kunt bijwerken.\n// Categorie: Web"
       },
       {
         "title": "Voeg een formulier toe",
         "text": "Een POST-formulier stuurt de invoer naar dezelfde route.",
-        "code": "// Verwijder een taak\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 2: Voeg een formulier toe\n// Online takenlijst\n// Maak een takenlijst die je in de browser kunt bijwerken.\n// Categorie: Web\n\nconst state = {\n  project: 'Online takenlijst',\n  categorie: 'Web',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Maak een takenlijst die je in de browser kunt bijwerken.');\n  // Stap 1: Toon de takenlijst\n  // Stap 2: Voeg een formulier toe\n  // Stap 3: Verwijder een taak\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Verwijder een taak",
         "text": "Geef elke taak een nummer en laat de gebruiker dat nummer verwijderen.",
-        "code": "// Verwijder een taak\n// Toon de takenlijst\n// Online takenlijst - EasyCodey\n// Maak een takenlijst die je in de browser kunt bijwerken.\n\nconst pagina = { titel: 'Online takenlijst', bezoekers: 0 };\n// Voeg een formulier toe\nfunction render() {\n  console.log(`<h1>${pagina.titel}</h1>`);\n  console.log(`Bezoekers: ${pagina.bezoekers}`);\n// Verwijder een taak\n}\n\npagina.bezoekers++;\nrender();"
+        "code": "// Stap 3: Verwijder een taak\n// Online takenlijst\n// Maak een takenlijst die je in de browser kunt bijwerken.\n// Categorie: Web\n\nconst state = {\n  project: 'Online takenlijst',\n  categorie: 'Web',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Maak een takenlijst die je in de browser kunt bijwerken.');\n  // Stap 1: Toon de takenlijst\n  // Stap 2: Voeg een formulier toe\n  // Stap 3: Verwijder een taak\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -2328,27 +2328,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak een korte code",
         "text": "Gebruik letters en cijfers om een unieke code te maken.",
-        "code": "// Maak een korte code\nconst project = 'Linkverkorter';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Maak een korte code\n// Linkverkorter\n// Maak korte links die doorverwijzen naar een lange URL.\n// Categorie: Web"
       },
       {
         "title": "Bewaar de link",
         "text": "Een dictionary koppelt de korte code aan de lange URL.",
-        "code": "// Bewaar de link\nconst voorbeeldData = { titel: 'Mijn pagina', bezoekers: 5 };\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Bewaar de link\n// Linkverkorter\n// Maak korte links die doorverwijzen naar een lange URL.\n// Categorie: Web\n\nconst state = {\n  project: 'Linkverkorter',\n  categorie: 'Web',\n  functies: [],\n  log: [],\n  voltooid: 0\n};"
       },
       {
         "title": "Verwijs door",
         "text": "De route leest de code en stuurt de browser naar de opgeslagen URL.",
-        "code": "// Verwijs door\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 3: Verwijs door\n// Linkverkorter\n// Maak korte links die doorverwijzen naar een lange URL.\n// Categorie: Web\n\nconst state = {\n  project: 'Linkverkorter',\n  categorie: 'Web',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Maak korte links die doorverwijzen naar een lange URL.');\n  // Stap 1: Maak een korte code\n  // Stap 2: Bewaar de link\n  // Stap 3: Verwijs door\n  // Stap 4: Valideer de URL\n  // Stap 5: Laat de dictionary zien\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Valideer de URL",
         "text": "Controleer of de invoer met http:// of https:// begint voordat je hem opslaat.",
-        "code": "// Valideer de URL\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 4: Valideer de URL\n// Linkverkorter\n// Maak korte links die doorverwijzen naar een lange URL.\n// Categorie: Web\n\nconst state = {\n  project: 'Linkverkorter',\n  categorie: 'Web',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Maak korte links die doorverwijzen naar een lange URL.');\n  // Stap 1: Maak een korte code\n  // Stap 2: Bewaar de link\n  // Stap 3: Verwijs door\n  // Stap 4: Valideer de URL\n  // Stap 5: Laat de dictionary zien\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Laat de dictionary zien",
         "text": "Een beheerpagina maakt je project makkelijker te testen.",
-        "code": "// Laat de dictionary zien\n// Maak een korte code\n// Linkverkorter - EasyCodey\n// Maak korte links die doorverwijzen naar een lange URL.\n// Bewaar de link\nconst pagina = { titel: 'Linkverkorter', bezoekers: 0 };\n\nfunction render() {\n// Verwijs door\nconsole.log(`<h1>${pagina.titel}</h1>`);\n  console.log(`Bezoekers: ${pagina.bezoekers}`);\n}\n// Valideer de URL\npagina.bezoekers++;\nrender();\n// Laat de dictionary zien\n// Stap 5"
+        "code": "// Stap 5: Laat de dictionary zien\n// Linkverkorter\n// Maak korte links die doorverwijzen naar een lange URL.\n// Categorie: Web\n\nconst state = {\n  project: 'Linkverkorter',\n  categorie: 'Web',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Maak korte links die doorverwijzen naar een lange URL.');\n  // Stap 1: Maak een korte code\n  // Stap 2: Bewaar de link\n  // Stap 3: Verwijs door\n  // Stap 4: Valideer de URL\n  // Stap 5: Laat de dictionary zien\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -2380,27 +2380,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Bewaar een blogpost",
         "text": "Maak een map posts en zet daarin een bestand zoals hallo.md met een titel en tekst.",
-        "code": "// Bewaar een blogpost\nconst project = 'Markdown-blog';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Bewaar een blogpost\n// Markdown-blog\n// Toon je eigen teksten als een eenvoudige blog.\n// Categorie: Web"
       },
       {
         "title": "Lees de bestanden",
         "text": "Glob vindt alle Markdown-bestanden in een map.",
-        "code": "// Lees de bestanden\nconst voorbeeldData = { titel: 'Mijn pagina', bezoekers: 5 };\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Lees de bestanden\n// Markdown-blog\n// Toon je eigen teksten als een eenvoudige blog.\n// Categorie: Web\n\nconst state = {\n  project: 'Markdown-blog',\n  categorie: 'Web',\n  functies: [],\n  log: [],\n  voltooid: 0\n};"
       },
       {
         "title": "Zet Markdown om naar HTML",
         "text": "Voor een simpele blog vervang je koppen, vet en regels zelf.",
-        "code": "// Zet Markdown om naar HTML\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 3: Zet Markdown om naar HTML\n// Markdown-blog\n// Toon je eigen teksten als een eenvoudige blog.\n// Categorie: Web\n\nconst state = {\n  project: 'Markdown-blog',\n  categorie: 'Web',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Toon je eigen teksten als een eenvoudige blog.');\n  // Stap 1: Bewaar een blogpost\n  // Stap 2: Lees de bestanden\n  // Stap 3: Zet Markdown om naar HTML\n  // Stap 4: Maak een postroute\n  // Stap 5: Toon een index\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Maak een postroute",
         "text": "De slug uit de URL bepaalt welk bestand je opent.",
-        "code": "// Maak een postroute\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 4: Maak een postroute\n// Markdown-blog\n// Toon je eigen teksten als een eenvoudige blog.\n// Categorie: Web\n\nconst state = {\n  project: 'Markdown-blog',\n  categorie: 'Web',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Toon je eigen teksten als een eenvoudige blog.');\n  // Stap 1: Bewaar een blogpost\n  // Stap 2: Lees de bestanden\n  // Stap 3: Zet Markdown om naar HTML\n  // Stap 4: Maak een postroute\n  // Stap 5: Toon een index\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Toon een index",
         "text": "Een overzichtspagina linkt naar alle posts.",
-        "code": "// Toon een index\n// Bewaar een blogpost\n// Markdown-blog - EasyCodey\n// Toon je eigen teksten als een eenvoudige blog.\n// Lees de bestanden\nconst pagina = { titel: 'Markdown-blog', bezoekers: 0 };\n\nfunction render() {\n// Zet Markdown om naar HTML\nconsole.log(`<h1>${pagina.titel}</h1>`);\n  console.log(`Bezoekers: ${pagina.bezoekers}`);\n}\n// Maak een postroute\npagina.bezoekers++;\nrender();\n// Toon een index\n// Stap 5"
+        "code": "// Stap 5: Toon een index\n// Markdown-blog\n// Toon je eigen teksten als een eenvoudige blog.\n// Categorie: Web\n\nconst state = {\n  project: 'Markdown-blog',\n  categorie: 'Web',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Toon je eigen teksten als een eenvoudige blog.');\n  // Stap 1: Bewaar een blogpost\n  // Stap 2: Lees de bestanden\n  // Stap 3: Zet Markdown om naar HTML\n  // Stap 4: Maak een postroute\n  // Stap 5: Toon een index\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -2432,22 +2432,22 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak de opties",
         "text": "Bewaar de stemmen in een dictionary met een beginwaarde.",
-        "code": "// Maak de opties\nconst project = 'Stem-app';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Maak de opties\n// Stem-app\n// Laat bezoekers stemmen en toon de resultaten.\n// Categorie: Web"
       },
       {
         "title": "Toon het formulier",
         "text": "Elke optie wordt een knop met dezelfde naam.",
-        "code": "// Toon het formulier\nconst voorbeeldData = { titel: 'Mijn pagina', bezoekers: 5 };\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Toon het formulier\n// Stem-app\n// Laat bezoekers stemmen en toon de resultaten.\n// Categorie: Web\n\nconst state = {\n  project: 'Stem-app',\n  categorie: 'Web',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Laat bezoekers stemmen en toon de resultaten.');\n  // Stap 1: Maak de opties\n  // Stap 2: Toon het formulier\n  // Stap 3: Tel de stem\n  // Stap 4: Toon de resultaten\n}"
       },
       {
         "title": "Tel de stem",
         "text": "Lees de keuze uit het formulier en verhoog de teller.",
-        "code": "// Toon de resultaten\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 3: Tel de stem\n// Stem-app\n// Laat bezoekers stemmen en toon de resultaten.\n// Categorie: Web\n\nconst state = {\n  project: 'Stem-app',\n  categorie: 'Web',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Laat bezoekers stemmen en toon de resultaten.');\n  // Stap 1: Maak de opties\n  // Stap 2: Toon het formulier\n  // Stap 3: Tel de stem\n  // Stap 4: Toon de resultaten\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Toon de resultaten",
         "text": "Bereken het totaal en toon percentages.",
-        "code": "// Toon de resultaten\n// Maak de opties\n// Stem-app - EasyCodey\n// Laat bezoekers stemmen en toon de resultaten.\n// Toon het formulier\nconst pagina = { titel: 'Stem-app', bezoekers: 0 };\n\nfunction render() {\n// Tel de stem\nconsole.log(`<h1>${pagina.titel}</h1>`);\n  console.log(`Bezoekers: ${pagina.bezoekers}`);\n}\n// Toon de resultaten\npagina.bezoekers++;\nrender();"
+        "code": "// Stap 4: Toon de resultaten\n// Stem-app\n// Laat bezoekers stemmen en toon de resultaten.\n// Categorie: Web\n\nconst state = {\n  project: 'Stem-app',\n  categorie: 'Web',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Laat bezoekers stemmen en toon de resultaten.');\n  // Stap 1: Maak de opties\n  // Stap 2: Toon het formulier\n  // Stap 3: Tel de stem\n  // Stap 4: Toon de resultaten\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -2479,22 +2479,22 @@ export const IDEAS_PART_1 = [
       {
         "title": "Bouw het formulier",
         "text": "Gebruik namen en een verplicht e-mailveld.",
-        "code": "// Bouw het formulier\nconst project = 'Contactformulier';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Bouw het formulier\n// Contactformulier\n// Ontvang een bericht via een formulier en toon een bevestiging.\n// Categorie: Web"
       },
       {
         "title": "Lees en controleer de invoer",
         "text": "Verwijder spaties en controleer of alle velden gevuld zijn.",
-        "code": "// Lees en controleer de invoer\nconst voorbeeldData = { titel: 'Mijn pagina', bezoekers: 5 };\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Lees en controleer de invoer\n// Contactformulier\n// Ontvang een bericht via een formulier en toon een bevestiging.\n// Categorie: Web\n\nconst state = {\n  project: 'Contactformulier',\n  categorie: 'Web',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Ontvang een bericht via een formulier en toon een bevestiging.');\n  // Stap 1: Bouw het formulier\n  // Stap 2: Lees en controleer de invoer\n  // Stap 3: Toon een nette bevestiging\n  // Stap 4: Beperk de lengte\n}"
       },
       {
         "title": "Toon een nette bevestiging",
         "text": "Escape de invoer voordat je hem in HTML zet.",
-        "code": "// Beperk de lengte\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 3: Toon een nette bevestiging\n// Contactformulier\n// Ontvang een bericht via een formulier en toon een bevestiging.\n// Categorie: Web\n\nconst state = {\n  project: 'Contactformulier',\n  categorie: 'Web',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Ontvang een bericht via een formulier en toon een bevestiging.');\n  // Stap 1: Bouw het formulier\n  // Stap 2: Lees en controleer de invoer\n  // Stap 3: Toon een nette bevestiging\n  // Stap 4: Beperk de lengte\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Beperk de lengte",
         "text": "Lange berichten kunnen je opslag of e-mail vol maken.",
-        "code": "// Beperk de lengte\n// Bouw het formulier\n// Contactformulier - EasyCodey\n// Ontvang een bericht via een formulier en toon een bevestiging.\n// Lees en controleer de invoer\nconst pagina = { titel: 'Contactformulier', bezoekers: 0 };\n\nfunction render() {\n// Toon een nette bevestiging\nconsole.log(`<h1>${pagina.titel}</h1>`);\n  console.log(`Bezoekers: ${pagina.bezoekers}`);\n}\n// Beperk de lengte\npagina.bezoekers++;\nrender();"
+        "code": "// Stap 4: Beperk de lengte\n// Contactformulier\n// Ontvang een bericht via een formulier en toon een bevestiging.\n// Categorie: Web\n\nconst state = {\n  project: 'Contactformulier',\n  categorie: 'Web',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Ontvang een bericht via een formulier en toon een bevestiging.');\n  // Stap 1: Bouw het formulier\n  // Stap 2: Lees en controleer de invoer\n  // Stap 3: Toon een nette bevestiging\n  // Stap 4: Beperk de lengte\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -2526,27 +2526,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak een JSON-endpoint",
         "text": "webpagina zet een dictionary automatisch om naar JSON.",
-        "code": "// Maak een JSON-endpoint\nconst project = 'REST API voor taken';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Maak een JSON-endpoint\n// REST API voor taken\n// Bouw een JSON-API die je met fetch kunt gebruiken.\n// Categorie: Web"
       },
       {
         "title": "Voeg een taak toe",
         "text": "Lees JSON uit het verzoek en geef een 201-status terug.",
-        "code": "// Voeg een taak toe\nconst voorbeeldData = { titel: 'Mijn pagina', bezoekers: 5 };\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Voeg een taak toe\n// REST API voor taken\n// Bouw een JSON-API die je met fetch kunt gebruiken.\n// Categorie: Web\n\nconst state = {\n  project: 'REST API voor taken',\n  categorie: 'Web',\n  functies: [],\n  log: [],\n  voltooid: 0\n};"
       },
       {
         "title": "Werk een taak bij",
         "text": "Met PUT vervang je de velden van een bestaande taak.",
-        "code": "// Werk een taak bij\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 3: Werk een taak bij\n// REST API voor taken\n// Bouw een JSON-API die je met fetch kunt gebruiken.\n// Categorie: Web\n\nconst state = {\n  project: 'REST API voor taken',\n  categorie: 'Web',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Bouw een JSON-API die je met fetch kunt gebruiken.');\n  // Stap 1: Maak een JSON-endpoint\n  // Stap 2: Voeg een taak toe\n  // Stap 3: Werk een taak bij\n  // Stap 4: Verwijder een taak\n  // Stap 5: Test met fetch\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Verwijder een taak",
         "text": "DELETE geeft vaak 204 terug: gelukt, maar geen inhoud.",
-        "code": "// Verwijder een taak\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 4: Verwijder een taak\n// REST API voor taken\n// Bouw een JSON-API die je met fetch kunt gebruiken.\n// Categorie: Web\n\nconst state = {\n  project: 'REST API voor taken',\n  categorie: 'Web',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Bouw een JSON-API die je met fetch kunt gebruiken.');\n  // Stap 1: Maak een JSON-endpoint\n  // Stap 2: Voeg een taak toe\n  // Stap 3: Werk een taak bij\n  // Stap 4: Verwijder een taak\n  // Stap 5: Test met fetch\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Test met fetch",
         "text": "Vanuit de browser kun je de API testen zonder extra tool.",
-        "code": "// Test met fetch\n// Maak een JSON-endpoint\n// REST API voor taken - EasyCodey\n// Bouw een JSON-API die je met fetch kunt gebruiken.\n// Voeg een taak toe\nconst pagina = { titel: 'REST API voor taken', bezoekers: 0 };\n\nfunction render() {\n// Werk een taak bij\nconsole.log(`<h1>${pagina.titel}</h1>`);\n  console.log(`Bezoekers: ${pagina.bezoekers}`);\n}\n// Verwijder een taak\npagina.bezoekers++;\nrender();\n// Test met fetch\n// Stap 5"
+        "code": "// Stap 5: Test met fetch\n// REST API voor taken\n// Bouw een JSON-API die je met fetch kunt gebruiken.\n// Categorie: Web\n\nconst state = {\n  project: 'REST API voor taken',\n  categorie: 'Web',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Bouw een JSON-API die je met fetch kunt gebruiken.');\n  // Stap 1: Maak een JSON-endpoint\n  // Stap 2: Voeg een taak toe\n  // Stap 3: Werk een taak bij\n  // Stap 4: Verwijder een taak\n  // Stap 5: Test met fetch\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -2578,27 +2578,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Hash een wachtwoord",
         "text": "Een salt maakt elke hash uniek, ook bij hetzelfde wachtwoord.",
-        "code": "// Hash een wachtwoord\nconst project = 'Login-systeem';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Hash een wachtwoord\n// Login-systeem\n// Bouw een veilige login met gehashte wachtwoorden.\n// Categorie: Web"
       },
       {
         "title": "Controleer een wachtwoord",
         "text": "Hash de invoer opnieuw met de opgeslagen salt en vergelijk.",
-        "code": "// Controleer een wachtwoord\nconst voorbeeldData = { titel: 'Mijn pagina', bezoekers: 5 };\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Controleer een wachtwoord\n// Login-systeem\n// Bouw een veilige login met gehashte wachtwoorden.\n// Categorie: Web\n\nconst state = {\n  project: 'Login-systeem',\n  categorie: 'Web',\n  functies: [],\n  log: [],\n  voltooid: 0\n};"
       },
       {
         "title": "Log de gebruiker in",
         "text": "Bewaar alleen een gebruikersnaam in de sessie, nooit het wachtwoord.",
-        "code": "// Log de gebruiker in\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 3: Log de gebruiker in\n// Login-systeem\n// Bouw een veilige login met gehashte wachtwoorden.\n// Categorie: Web\n\nconst state = {\n  project: 'Login-systeem',\n  categorie: 'Web',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Bouw een veilige login met gehashte wachtwoorden.');\n  // Stap 1: Hash een wachtwoord\n  // Stap 2: Controleer een wachtwoord\n  // Stap 3: Log de gebruiker in\n  // Stap 4: Bescherm een pagina\n  // Stap 5: Stel een geheime sleutel in\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Bescherm een pagina",
         "text": "Controleer de sessie voordat je privé-inhoud toont.",
-        "code": "// Bescherm een pagina\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 4: Bescherm een pagina\n// Login-systeem\n// Bouw een veilige login met gehashte wachtwoorden.\n// Categorie: Web\n\nconst state = {\n  project: 'Login-systeem',\n  categorie: 'Web',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Bouw een veilige login met gehashte wachtwoorden.');\n  // Stap 1: Hash een wachtwoord\n  // Stap 2: Controleer een wachtwoord\n  // Stap 3: Log de gebruiker in\n  // Stap 4: Bescherm een pagina\n  // Stap 5: Stel een geheime sleutel in\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Stel een geheime sleutel in",
         "text": "Zonder geheime sleutel kan webpagina sessies niet veilig ondertekenen.",
-        "code": "// Stel een geheime sleutel in\n// Hash een wachtwoord\n// Login-systeem - EasyCodey\n// Bouw een veilige login met gehashte wachtwoorden.\n// Controleer een wachtwoord\nconst pagina = { titel: 'Login-systeem', bezoekers: 0 };\n\nfunction render() {\n// Log de gebruiker in\nconsole.log(`<h1>${pagina.titel}</h1>`);\n  console.log(`Bezoekers: ${pagina.bezoekers}`);\n}\n// Bescherm een pagina\npagina.bezoekers++;\nrender();\n// Stel een geheime sleutel in\n// Stap 5"
+        "code": "// Stap 5: Stel een geheime sleutel in\n// Login-systeem\n// Bouw een veilige login met gehashte wachtwoorden.\n// Categorie: Web\n\nconst state = {\n  project: 'Login-systeem',\n  categorie: 'Web',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Bouw een veilige login met gehashte wachtwoorden.');\n  // Stap 1: Hash een wachtwoord\n  // Stap 2: Controleer een wachtwoord\n  // Stap 3: Log de gebruiker in\n  // Stap 4: Bescherm een pagina\n  // Stap 5: Stel een geheime sleutel in\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -2630,27 +2630,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Beschrijf je projecten",
         "text": "Een lijst met dictionaries is makkelijk aan te passen.",
-        "code": "// Beschrijf je projecten\nconst project = 'Portfolio-generator';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Beschrijf je projecten\n// Portfolio-generator\n// Maak een portfolio-website uit een JSON-bestand.\n// Categorie: Web"
       },
       {
         "title": "Bouw de HTML",
         "text": "Genereer per project een kaart met een link en tags.",
-        "code": "// Bouw de HTML\nconst voorbeeldData = { titel: 'Mijn pagina', bezoekers: 5 };\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Bouw de HTML\n// Portfolio-generator\n// Maak een portfolio-website uit een JSON-bestand.\n// Categorie: Web\n\nconst state = {\n  project: 'Portfolio-generator',\n  categorie: 'Web',\n  functies: [],\n  log: [],\n  voltooid: 0\n};"
       },
       {
         "title": "Schrijf de pagina",
         "text": "Met een volledige HTML-wrapper schrijf je alles naar index.html.",
-        "code": "// Schrijf de pagina\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 3: Schrijf de pagina\n// Portfolio-generator\n// Maak een portfolio-website uit een JSON-bestand.\n// Categorie: Web\n\nconst state = {\n  project: 'Portfolio-generator',\n  categorie: 'Web',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Maak een portfolio-website uit een JSON-bestand.');\n  // Stap 1: Beschrijf je projecten\n  // Stap 2: Bouw de HTML\n  // Stap 3: Schrijf de pagina\n  // Stap 4: Escape de invoer\n  // Stap 5: Lees uit JSON\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Escape de invoer",
         "text": "Gebruik html.escape zodat een titel met < of > de pagina niet breekt.",
-        "code": "// Escape de invoer\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 4: Escape de invoer\n// Portfolio-generator\n// Maak een portfolio-website uit een JSON-bestand.\n// Categorie: Web\n\nconst state = {\n  project: 'Portfolio-generator',\n  categorie: 'Web',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Maak een portfolio-website uit een JSON-bestand.');\n  // Stap 1: Beschrijf je projecten\n  // Stap 2: Bouw de HTML\n  // Stap 3: Schrijf de pagina\n  // Stap 4: Escape de invoer\n  // Stap 5: Lees uit JSON\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Lees uit JSON",
         "text": "Zo kun je de inhoud aanpassen zonder JavaScript te wijzigen.",
-        "code": "// Lees uit JSON\n// Beschrijf je projecten\n// Portfolio-generator - EasyCodey\n// Maak een portfolio-website uit een JSON-bestand.\n// Bouw de HTML\nconst pagina = { titel: 'Portfolio-generator', bezoekers: 0 };\n\nfunction render() {\n// Schrijf de pagina\nconsole.log(`<h1>${pagina.titel}</h1>`);\n  console.log(`Bezoekers: ${pagina.bezoekers}`);\n}\n// Escape de invoer\npagina.bezoekers++;\nrender();\n// Lees uit JSON\n// Stap 5"
+        "code": "// Stap 5: Lees uit JSON\n// Portfolio-generator\n// Maak een portfolio-website uit een JSON-bestand.\n// Categorie: Web\n\nconst state = {\n  project: 'Portfolio-generator',\n  categorie: 'Web',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Maak een portfolio-website uit een JSON-bestand.');\n  // Stap 1: Beschrijf je projecten\n  // Stap 2: Bouw de HTML\n  // Stap 3: Schrijf de pagina\n  // Stap 4: Escape de invoer\n  // Stap 5: Lees uit JSON\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -2682,27 +2682,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak een uploadformulier",
         "text": "Een formulier met enctype multipart verstuurt bestanden.",
-        "code": "// Maak een uploadformulier\nconst project = 'Fotogalerij';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Maak een uploadformulier\n// Fotogalerij\n// Upload foto\\'s en toon ze in een galerij.\n// Categorie: Web"
       },
       {
         "title": "Ontvang het bestand",
         "text": "Controleer de extensie en sla het op in een uploads-map.",
-        "code": "// Ontvang het bestand\nconst voorbeeldData = { titel: 'Mijn pagina', bezoekers: 5 };\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Ontvang het bestand\n// Fotogalerij\n// Upload foto\\'s en toon ze in een galerij.\n// Categorie: Web\n\nconst state = {\n  project: 'Fotogalerij',\n  categorie: 'Web',\n  functies: [],\n  log: [],\n  voltooid: 0\n};"
       },
       {
         "title": "Toon de galerij",
         "text": "Loop over de map en maak een img-tag per bestand.",
-        "code": "// Toon de galerij\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 3: Toon de galerij\n// Fotogalerij\n// Upload foto\\'s en toon ze in een galerij.\n// Categorie: Web\n\nconst state = {\n  project: 'Fotogalerij',\n  categorie: 'Web',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Upload foto\\'s en toon ze in een galerij.');\n  // Stap 1: Maak een uploadformulier\n  // Stap 2: Ontvang het bestand\n  // Stap 3: Toon de galerij\n  // Stap 4: Serveer de afbeeldingen\n  // Stap 5: Beperk de bestandsgrootte\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Serveer de afbeeldingen",
         "text": "webpagina kan een map met statische bestanden serveren.",
-        "code": "// Serveer de afbeeldingen\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 4: Serveer de afbeeldingen\n// Fotogalerij\n// Upload foto\\'s en toon ze in een galerij.\n// Categorie: Web\n\nconst state = {\n  project: 'Fotogalerij',\n  categorie: 'Web',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Upload foto\\'s en toon ze in een galerij.');\n  // Stap 1: Maak een uploadformulier\n  // Stap 2: Ontvang het bestand\n  // Stap 3: Toon de galerij\n  // Stap 4: Serveer de afbeeldingen\n  // Stap 5: Beperk de bestandsgrootte\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Beperk de bestandsgrootte",
         "text": "Grote uploads kunnen je schijf vullen.",
-        "code": "// Beperk de bestandsgrootte\n// Maak een uploadformulier\n// Fotogalerij - EasyCodey\n// Upload foto's en toon ze in een galerij.\n// Ontvang het bestand\nconst pagina = { titel: 'Fotogalerij', bezoekers: 0 };\n\nfunction render() {\n// Toon de galerij\nconsole.log(`<h1>${pagina.titel}</h1>`);\n  console.log(`Bezoekers: ${pagina.bezoekers}`);\n}\n// Serveer de afbeeldingen\npagina.bezoekers++;\nrender();\n// Beperk de bestandsgrootte\n// Stap 5"
+        "code": "// Stap 5: Beperk de bestandsgrootte\n// Fotogalerij\n// Upload foto\\'s en toon ze in een galerij.\n// Categorie: Web\n\nconst state = {\n  project: 'Fotogalerij',\n  categorie: 'Web',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Upload foto\\'s en toon ze in een galerij.');\n  // Stap 1: Maak een uploadformulier\n  // Stap 2: Ontvang het bestand\n  // Stap 3: Toon de galerij\n  // Stap 4: Serveer de afbeeldingen\n  // Stap 5: Beperk de bestandsgrootte\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -2734,22 +2734,22 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak de vragen",
         "text": "Bewaar vraag, opties en het juiste antwoord.",
-        "code": "// Maak de vragen\nconst project = 'Online quiz';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Maak de vragen\n// Online quiz\n// Stel vragen via de browser en houd de score bij.\n// Categorie: Web"
       },
       {
         "title": "Toon één vraag",
         "text": "Gebruik de sessie om de huidige vraag bij te houden.",
-        "code": "// Toon één vraag\nconst voorbeeldData = { titel: 'Mijn pagina', bezoekers: 5 };\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Toon één vraag\n// Online quiz\n// Stel vragen via de browser en houd de score bij.\n// Categorie: Web\n\nconst state = {\n  project: 'Online quiz',\n  categorie: 'Web',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Stel vragen via de browser en houd de score bij.');\n  // Stap 1: Maak de vragen\n  // Stap 2: Toon één vraag\n  // Stap 3: Controleer het antwoord\n  // Stap 4: Start opnieuw\n}"
       },
       {
         "title": "Controleer het antwoord",
         "text": "Vergelijk zonder hoofdletters en spaties en werk de score bij.",
-        "code": "// Start opnieuw\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 3: Controleer het antwoord\n// Online quiz\n// Stel vragen via de browser en houd de score bij.\n// Categorie: Web\n\nconst state = {\n  project: 'Online quiz',\n  categorie: 'Web',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Stel vragen via de browser en houd de score bij.');\n  // Stap 1: Maak de vragen\n  // Stap 2: Toon één vraag\n  // Stap 3: Controleer het antwoord\n  // Stap 4: Start opnieuw\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Start opnieuw",
         "text": "Een reset-route maakt de quiz opnieuw bruikbaar voor de volgende gebruiker.",
-        "code": "// Start opnieuw\n// Maak de vragen\n// Online quiz - EasyCodey\n// Stel vragen via de browser en houd de score bij.\n// Toon één vraag\nconst pagina = { titel: 'Online quiz', bezoekers: 0 };\n\nfunction render() {\n// Controleer het antwoord\nconsole.log(`<h1>${pagina.titel}</h1>`);\n  console.log(`Bezoekers: ${pagina.bezoekers}`);\n}\n// Start opnieuw\npagina.bezoekers++;\nrender();"
+        "code": "// Stap 4: Start opnieuw\n// Online quiz\n// Stel vragen via de browser en houd de score bij.\n// Categorie: Web\n\nconst state = {\n  project: 'Online quiz',\n  categorie: 'Web',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Stel vragen via de browser en houd de score bij.');\n  // Stap 1: Maak de vragen\n  // Stap 2: Toon één vraag\n  // Stap 3: Controleer het antwoord\n  // Stap 4: Start opnieuw\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -2781,27 +2781,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Laad de recepten",
         "text": "Lees bij het starten een JSON-bestand of begin met een lege lijst.",
-        "code": "// Laad de recepten\nconst project = 'Recepten-app';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Laad de recepten\n// Recepten-app\n// Bewaar en bekijk recepten in een kleine webapp.\n// Categorie: Web"
       },
       {
         "title": "Toon het overzicht",
         "text": "Maak een lijst met links naar elk recept.",
-        "code": "// Toon het overzicht\nconst voorbeeldData = { titel: 'Mijn pagina', bezoekers: 5 };\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Toon het overzicht\n// Recepten-app\n// Bewaar en bekijk recepten in een kleine webapp.\n// Categorie: Web\n\nconst state = {\n  project: 'Recepten-app',\n  categorie: 'Web',\n  functies: [],\n  log: [],\n  voltooid: 0\n};"
       },
       {
         "title": "Voeg een recept toe",
         "text": "Lees de velden en voeg een dictionary toe aan de lijst.",
-        "code": "// Voeg een recept toe\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 3: Voeg een recept toe\n// Recepten-app\n// Bewaar en bekijk recepten in een kleine webapp.\n// Categorie: Web\n\nconst state = {\n  project: 'Recepten-app',\n  categorie: 'Web',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Bewaar en bekijk recepten in een kleine webapp.');\n  // Stap 1: Laad de recepten\n  // Stap 2: Toon het overzicht\n  // Stap 3: Voeg een recept toe\n  // Stap 4: Toon een detailpagina\n  // Stap 5: Maak een formulier\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Toon een detailpagina",
         "text": "Controleer de index voordat je een recept opzoekt.",
-        "code": "// Toon een detailpagina\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 4: Toon een detailpagina\n// Recepten-app\n// Bewaar en bekijk recepten in een kleine webapp.\n// Categorie: Web\n\nconst state = {\n  project: 'Recepten-app',\n  categorie: 'Web',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Bewaar en bekijk recepten in een kleine webapp.');\n  // Stap 1: Laad de recepten\n  // Stap 2: Toon het overzicht\n  // Stap 3: Voeg een recept toe\n  // Stap 4: Toon een detailpagina\n  // Stap 5: Maak een formulier\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Maak een formulier",
         "text": "Een klein formulier op de homepage maakt toevoegen mogelijk.",
-        "code": "// Maak een formulier\n// Laad de recepten\n// Recepten-app - EasyCodey\n// Bewaar en bekijk recepten in een kleine webapp.\n// Toon het overzicht\nconst pagina = { titel: 'Recepten-app', bezoekers: 0 };\n\nfunction render() {\n// Voeg een recept toe\nconsole.log(`<h1>${pagina.titel}</h1>`);\n  console.log(`Bezoekers: ${pagina.bezoekers}`);\n}\n// Toon een detailpagina\npagina.bezoekers++;\nrender();\n// Maak een formulier\n// Stap 5"
+        "code": "// Stap 5: Maak een formulier\n// Recepten-app\n// Bewaar en bekijk recepten in een kleine webapp.\n// Categorie: Web\n\nconst state = {\n  project: 'Recepten-app',\n  categorie: 'Web',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Bewaar en bekijk recepten in een kleine webapp.');\n  // Stap 1: Laad de recepten\n  // Stap 2: Toon het overzicht\n  // Stap 3: Voeg een recept toe\n  // Stap 4: Toon een detailpagina\n  // Stap 5: Maak een formulier\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -2833,22 +2833,22 @@ export const IDEAS_PART_1 = [
       {
         "title": "Zet een teller in de sessie",
         "text": "Bij het eerste bezoek bestaat de teller nog niet.",
-        "code": "// Zet een teller in de sessie\nconst project = 'Bezoekers-teller';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Zet een teller in de sessie\n// Bezoekers-teller\n// Tel hoe vaak een pagina in deze sessie is bekeken.\n// Categorie: Web"
       },
       {
         "title": "Voeg een reset toe",
         "text": "Met een aparte route wis je de sessie.",
-        "code": "// Voeg een reset toe\nconst voorbeeldData = { titel: 'Mijn pagina', bezoekers: 5 };\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Voeg een reset toe\n// Bezoekers-teller\n// Tel hoe vaak een pagina in deze sessie is bekeken.\n// Categorie: Web\n\nconst state = {\n  project: 'Bezoekers-teller',\n  categorie: 'Web',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Tel hoe vaak een pagina in deze sessie is bekeken.');\n  // Stap 1: Zet een teller in de sessie\n  // Stap 2: Voeg een reset toe\n  // Stap 3: Toon een unieke bezoeker\n  // Stap 4: Leg het verschil uit\n}"
       },
       {
         "title": "Toon een unieke bezoeker",
         "text": "Een willekeurig id in de sessie laat zien dat cookies per browser werken.",
-        "code": "// Leg het verschil uit\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 3: Toon een unieke bezoeker\n// Bezoekers-teller\n// Tel hoe vaak een pagina in deze sessie is bekeken.\n// Categorie: Web\n\nconst state = {\n  project: 'Bezoekers-teller',\n  categorie: 'Web',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Tel hoe vaak een pagina in deze sessie is bekeken.');\n  // Stap 1: Zet een teller in de sessie\n  // Stap 2: Voeg een reset toe\n  // Stap 3: Toon een unieke bezoeker\n  // Stap 4: Leg het verschil uit\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Leg het verschil uit",
         "text": "Een serverteller voor alle bezoekers vraagt gedeelde opslag, zoals een database.",
-        "code": "// Leg het verschil uit\n// Zet een teller in de sessie\n// Bezoekers-teller - EasyCodey\n// Tel hoe vaak een pagina in deze sessie is bekeken.\n// Voeg een reset toe\nconst pagina = { titel: 'Bezoekers-teller', bezoekers: 0 };\n\nfunction render() {\n// Toon een unieke bezoeker\nconsole.log(`<h1>${pagina.titel}</h1>`);\n  console.log(`Bezoekers: ${pagina.bezoekers}`);\n}\n// Leg het verschil uit\npagina.bezoekers++;\nrender();"
+        "code": "// Stap 4: Leg het verschil uit\n// Bezoekers-teller\n// Tel hoe vaak een pagina in deze sessie is bekeken.\n// Categorie: Web\n\nconst state = {\n  project: 'Bezoekers-teller',\n  categorie: 'Web',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Tel hoe vaak een pagina in deze sessie is bekeken.');\n  // Stap 1: Zet een teller in de sessie\n  // Stap 2: Voeg een reset toe\n  // Stap 3: Toon een unieke bezoeker\n  // Stap 4: Leg het verschil uit\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -2880,27 +2880,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Controleer de lengte",
         "text": "Lengte is de belangrijkste factor, maar niet de enige.",
-        "code": "// Controleer de lengte\nconst project = 'Wachtwoordsterkte meten';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Controleer de lengte\n// Wachtwoordsterkte meten\n// Beoordeel hoe sterk een wachtwoord is.\n// Categorie: Security"
       },
       {
         "title": "Controleer de tekens",
         "text": "Gebruik any() om te kijken of er cijfers, hoofdletters en symbolen zijn.",
-        "code": "// Controleer de tekens\nconst voorbeeldData = 'Welkom123';\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Controleer de tekens\n// Wachtwoordsterkte meten\n// Beoordeel hoe sterk een wachtwoord is.\n// Categorie: Security\n\nconst state = {\n  project: 'Wachtwoordsterkte meten',\n  categorie: 'Security',\n  functies: [],\n  log: [],\n  voltooid: 0\n};"
       },
       {
         "title": "Maak een eindscore",
         "text": "Tel de soorten tekens op en geef een label terug.",
-        "code": "// Maak een eindscore\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 3: Maak een eindscore\n// Wachtwoordsterkte meten\n// Beoordeel hoe sterk een wachtwoord is.\n// Categorie: Security\n\nconst state = {\n  project: 'Wachtwoordsterkte meten',\n  categorie: 'Security',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Beoordeel hoe sterk een wachtwoord is.');\n  // Stap 1: Controleer de lengte\n  // Stap 2: Controleer de tekens\n  // Stap 3: Maak een eindscore\n  // Stap 4: Herken veelgebruikte wachtwoorden\n  // Stap 5: Toon advies\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Herken veelgebruikte wachtwoorden",
         "text": "Een lang wachtwoord kan alsnog in een lijst met bekende wachtwoorden staan.",
-        "code": "// Herken veelgebruikte wachtwoorden\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 4: Herken veelgebruikte wachtwoorden\n// Wachtwoordsterkte meten\n// Beoordeel hoe sterk een wachtwoord is.\n// Categorie: Security\n\nconst state = {\n  project: 'Wachtwoordsterkte meten',\n  categorie: 'Security',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Beoordeel hoe sterk een wachtwoord is.');\n  // Stap 1: Controleer de lengte\n  // Stap 2: Controleer de tekens\n  // Stap 3: Maak een eindscore\n  // Stap 4: Herken veelgebruikte wachtwoorden\n  // Stap 5: Toon advies\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Toon advies",
         "text": "Geef concrete tips in plaats van alleen een cijfer.",
-        "code": "// Toon advies\n// Controleer de lengte\n// Wachtwoordsterkte meten - EasyCodey\n// Beoordeel hoe sterk een wachtwoord is.\n// Controleer de tekens\nfunction controleerInvoer(tekst) {\n// Maak een eindscore\nconst veilig = /^[a-zA-Z0-9 ]+$/.test(tekst);\n  return veilig ? 'Veilig' : 'Bevat ongebruikelijke tekens';\n// Herken veelgebruikte wachtwoorden\n}\n// Toon advies\nconst voorbeelden = ['Hallo123', '<script>'];\nvoorbeelden.forEach(v => console.log(v + ': ' + controleerInvoer(v)));"
+        "code": "// Stap 5: Toon advies\n// Wachtwoordsterkte meten\n// Beoordeel hoe sterk een wachtwoord is.\n// Categorie: Security\n\nconst state = {\n  project: 'Wachtwoordsterkte meten',\n  categorie: 'Security',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Beoordeel hoe sterk een wachtwoord is.');\n  // Stap 1: Controleer de lengte\n  // Stap 2: Controleer de tekens\n  // Stap 3: Maak een eindscore\n  // Stap 4: Herken veelgebruikte wachtwoorden\n  // Stap 5: Toon advies\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -2932,27 +2932,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Verschuif één letter",
         "text": "ord() geeft de lettercode en chr() maakt er weer een letter van.",
-        "code": "// Verschuif één letter\nconst project = 'Caesar-vercijfering';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Verschuif één letter\n// Caesar-vercijfering\n// Vercijfer en ontsleutel tekst met een verschuiving.\n// Categorie: Security"
       },
       {
         "title": "Vercijfer een hele tekst",
         "text": "Pas de verschuiving toe op elke letter.",
-        "code": "// Vercijfer een hele tekst\nconst voorbeeldData = 'Welkom123';\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Vercijfer een hele tekst\n// Caesar-vercijfering\n// Vercijfer en ontsleutel tekst met een verschuiving.\n// Categorie: Security\n\nconst state = {\n  project: 'Caesar-vercijfering',\n  categorie: 'Security',\n  functies: [],\n  log: [],\n  voltooid: 0\n};"
       },
       {
         "title": "Ontsleutel met dezelfde functie",
         "text": "Terugdraaien is verschuiven met het tegenovergestelde aantal.",
-        "code": "// Ontsleutel met dezelfde functie\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 3: Ontsleutel met dezelfde functie\n// Caesar-vercijfering\n// Vercijfer en ontsleutel tekst met een verschuiving.\n// Categorie: Security\n\nconst state = {\n  project: 'Caesar-vercijfering',\n  categorie: 'Security',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Vercijfer en ontsleutel tekst met een verschuiving.');\n  // Stap 1: Verschuif één letter\n  // Stap 2: Vercijfer een hele tekst\n  // Stap 3: Ontsleutel met dezelfde functie\n  // Stap 4: Probeer alle sleutels\n  // Stap 5: Voeg cijfers en leestekens toe\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Probeer alle sleutels",
         "text": "Met 26 mogelijkheden kun je een onbekende tekst brute-forcen.",
-        "code": "// Probeer alle sleutels\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 4: Probeer alle sleutels\n// Caesar-vercijfering\n// Vercijfer en ontsleutel tekst met een verschuiving.\n// Categorie: Security\n\nconst state = {\n  project: 'Caesar-vercijfering',\n  categorie: 'Security',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Vercijfer en ontsleutel tekst met een verschuiving.');\n  // Stap 1: Verschuif één letter\n  // Stap 2: Vercijfer een hele tekst\n  // Stap 3: Ontsleutel met dezelfde functie\n  // Stap 4: Probeer alle sleutels\n  // Stap 5: Voeg cijfers en leestekens toe\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Voeg cijfers en leestekens toe",
         "text": "Alleen letters verschuiven; de rest blijft staan.",
-        "code": "// Voeg cijfers en leestekens toe\nfunction caesar(tekst, verschuiving) {\n  return [...tekst].map(c => {\n    const code = c.charCodeAt(0);\n    if (code >= 65 && code <= 90) return String.fromCharCode((code - 65 + verschuiving) % 26 + 65);\n    if (code >= 97 && code <= 122) return String.fromCharCode((code - 97 + verschuiving) % 26 + 97);\n    return c;\n  }).join('');\n}\nconsole.log(caesar('Hallo EasyCodey', 3));"
+        "code": "// Stap 5: Voeg cijfers en leestekens toe\n// Caesar-vercijfering\n// Vercijfer en ontsleutel tekst met een verschuiving.\n// Categorie: Security\n\nconst state = {\n  project: 'Caesar-vercijfering',\n  categorie: 'Security',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Vercijfer en ontsleutel tekst met een verschuiving.');\n  // Stap 1: Verschuif één letter\n  // Stap 2: Vercijfer een hele tekst\n  // Stap 3: Ontsleutel met dezelfde functie\n  // Stap 4: Probeer alle sleutels\n  // Stap 5: Voeg cijfers en leestekens toe\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -2984,27 +2984,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Hash een tekst",
         "text": "Een hash is een vaste vingerafdruk van je invoer.",
-        "code": "// Hash een tekst\nconst project = 'Hashes vergelijken';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Hash een tekst\n// Hashes vergelijken\n// Ontdek hoe hashing werkt en waarom een salt nodig is.\n// Categorie: Security"
       },
       {
         "title": "Vergelijk twee invoeren",
         "text": "Kleine verschillen geven een compleet andere hash.",
-        "code": "// Vergelijk twee invoeren\nconst voorbeeldData = 'Welkom123';\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Vergelijk twee invoeren\n// Hashes vergelijken\n// Ontdek hoe hashing werkt en waarom een salt nodig is.\n// Categorie: Security\n\nconst state = {\n  project: 'Hashes vergelijken',\n  categorie: 'Security',\n  functies: [],\n  log: [],\n  voltooid: 0\n};"
       },
       {
         "title": "Voeg een salt toe",
         "text": "Door een willekeurige salt toe te voegen wordt elke hash anders.",
-        "code": "// Voeg een salt toe\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 3: Voeg een salt toe\n// Hashes vergelijken\n// Ontdek hoe hashing werkt en waarom een salt nodig is.\n// Categorie: Security\n\nconst state = {\n  project: 'Hashes vergelijken',\n  categorie: 'Security',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Ontdek hoe hashing werkt en waarom een salt nodig is.');\n  // Stap 1: Hash een tekst\n  // Stap 2: Vergelijk twee invoeren\n  // Stap 3: Voeg een salt toe\n  // Stap 4: Controleer een wachtwoord\n  // Stap 5: Gebruik PBKDF2\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Controleer een wachtwoord",
         "text": "Bewaar de salt en hash samen en vergelijk opnieuw.",
-        "code": "// Controleer een wachtwoord\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 4: Controleer een wachtwoord\n// Hashes vergelijken\n// Ontdek hoe hashing werkt en waarom een salt nodig is.\n// Categorie: Security\n\nconst state = {\n  project: 'Hashes vergelijken',\n  categorie: 'Security',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Ontdek hoe hashing werkt en waarom een salt nodig is.');\n  // Stap 1: Hash een tekst\n  // Stap 2: Vergelijk twee invoeren\n  // Stap 3: Voeg een salt toe\n  // Stap 4: Controleer een wachtwoord\n  // Stap 5: Gebruik PBKDF2\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Gebruik PBKDF2",
         "text": "Voor wachtwoorden is een langzame hash met veel iteraties beter.",
-        "code": "// Gebruik PBKDF2\n// Hash een tekst\n// Hashes vergelijken - EasyCodey\n// Ontdek hoe hashing werkt en waarom een salt nodig is.\n// Vergelijk twee invoeren\nfunction controleerInvoer(tekst) {\n// Voeg een salt toe\nconst veilig = /^[a-zA-Z0-9 ]+$/.test(tekst);\n  return veilig ? 'Veilig' : 'Bevat ongebruikelijke tekens';\n// Controleer een wachtwoord\n}\n// Gebruik PBKDF2\nconst voorbeelden = ['Hallo123', '<script>'];\nvoorbeelden.forEach(v => console.log(v + ': ' + controleerInvoer(v)));"
+        "code": "// Stap 5: Gebruik PBKDF2\n// Hashes vergelijken\n// Ontdek hoe hashing werkt en waarom een salt nodig is.\n// Categorie: Security\n\nconst state = {\n  project: 'Hashes vergelijken',\n  categorie: 'Security',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Ontdek hoe hashing werkt en waarom een salt nodig is.');\n  // Stap 1: Hash een tekst\n  // Stap 2: Vergelijk twee invoeren\n  // Stap 3: Voeg een salt toe\n  // Stap 4: Controleer een wachtwoord\n  // Stap 5: Gebruik PBKDF2\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -3036,32 +3036,32 @@ export const IDEAS_PART_1 = [
       {
         "title": "Leid een sleutel af",
         "text": "De master password wordt nooit opgeslagen; alleen de salt.",
-        "code": "// Leid een sleutel af\nconst project = 'Lokale wachtwoordkluis';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Leid een sleutel af\n// Lokale wachtwoordkluis\n// Bewaar geheimen versleuteld in een lokaal bestand.\n// Categorie: Security"
       },
       {
         "title": "Maak een keystream",
         "text": "Voor een leerproject kun je een eenvoudige XOR-keystream gebruiken.",
-        "code": "// Maak een keystream\nconst voorbeeldData = 'Welkom123';\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Maak een keystream\n// Lokale wachtwoordkluis\n// Bewaar geheimen versleuteld in een lokaal bestand.\n// Categorie: Security\n\nconst state = {\n  project: 'Lokale wachtwoordkluis',\n  categorie: 'Security',\n  functies: [],\n  log: [],\n  voltooid: 0\n};"
       },
       {
         "title": "Versleutel tekst",
         "text": "XOR de bytes van de tekst met de keystream.",
-        "code": "// Versleutel tekst\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 3: Versleutel tekst\n// Lokale wachtwoordkluis\n// Bewaar geheimen versleuteld in een lokaal bestand.\n// Categorie: Security\n\nconst state = {\n  project: 'Lokale wachtwoordkluis',\n  categorie: 'Security',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Bewaar geheimen versleuteld in een lokaal bestand.');\n  // Stap 1: Leid een sleutel af\n  // Stap 2: Maak een keystream\n  // Stap 3: Versleutel tekst\n  // Stap 4: Ontsleutel tekst\n  // Stap 5: Sla de kluis op\n  // Stap 6: Waarschuw de gebruiker\n}"
       },
       {
         "title": "Ontsleutel tekst",
         "text": "Dezelfde bewerking draait XOR weer terug.",
-        "code": "// Ontsleutel tekst\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 4: Ontsleutel tekst\n// Lokale wachtwoordkluis\n// Bewaar geheimen versleuteld in een lokaal bestand.\n// Categorie: Security\n\nconst state = {\n  project: 'Lokale wachtwoordkluis',\n  categorie: 'Security',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Bewaar geheimen versleuteld in een lokaal bestand.');\n  // Stap 1: Leid een sleutel af\n  // Stap 2: Maak een keystream\n  // Stap 3: Versleutel tekst\n  // Stap 4: Ontsleutel tekst\n  // Stap 5: Sla de kluis op\n  // Stap 6: Waarschuw de gebruiker\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Sla de kluis op",
         "text": "Bewaar alleen salt en versleutelde gegevens in JSON.",
-        "code": "// Waarschuw de gebruiker\nfunction toonExtra(tekst) {\n  console.log(tekst);\n}\ntoonExtra('Lokale wachtwoordkluis');"
+        "code": "// Stap 5: Sla de kluis op\n// Lokale wachtwoordkluis\n// Bewaar geheimen versleuteld in een lokaal bestand.\n// Categorie: Security\n\nconst state = {\n  project: 'Lokale wachtwoordkluis',\n  categorie: 'Security',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Bewaar geheimen versleuteld in een lokaal bestand.');\n  // Stap 1: Leid een sleutel af\n  // Stap 2: Maak een keystream\n  // Stap 3: Versleutel tekst\n  // Stap 4: Ontsleutel tekst\n  // Stap 5: Sla de kluis op\n  // Stap 6: Waarschuw de gebruiker\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Waarschuw de gebruiker",
         "text": "XOR met een zelfgemaakte keystream is niet bestand tegen echte aanvallen.",
-        "code": "// Waarschuw de gebruiker\n// Leid een sleutel af\n// Lokale wachtwoordkluis - EasyCodey\n// Bewaar geheimen versleuteld in een lokaal bestand.\n// Maak een keystream\nfunction controleerInvoer(tekst) {\n// Versleutel tekst\nconst veilig = /^[a-zA-Z0-9 ]+$/.test(tekst);\n  return veilig ? 'Veilig' : 'Bevat ongebruikelijke tekens';\n// Ontsleutel tekst\n}\n// Sla de kluis op\nconst voorbeelden = ['Hallo123', '<script>'];\nvoorbeelden.forEach(v => console.log(v + ': ' + controleerInvoer(v)));\n// Waarschuw de gebruiker\n// Stap 6"
+        "code": "// Stap 6: Waarschuw de gebruiker\n// Lokale wachtwoordkluis\n// Bewaar geheimen versleuteld in een lokaal bestand.\n// Categorie: Security\n\nconst state = {\n  project: 'Lokale wachtwoordkluis',\n  categorie: 'Security',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Bewaar geheimen versleuteld in een lokaal bestand.');\n  // Stap 1: Leid een sleutel af\n  // Stap 2: Maak een keystream\n  // Stap 3: Versleutel tekst\n  // Stap 4: Ontsleutel tekst\n  // Stap 5: Sla de kluis op\n  // Stap 6: Waarschuw de gebruiker\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -3093,27 +3093,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Test één poort",
         "text": "connect_ex geeft 0 als de verbinding lukt.",
-        "code": "// Test één poort\nconst project = 'Lokale poortscanner';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Test één poort\n// Lokale poortscanner\n// Ontdek welke poorten op je eigen computer openstaan.\n// Categorie: Security"
       },
       {
         "title": "Scan een kleine lijst",
         "text": "Beperk het aantal poorten zodat je niet onbedoeld veel verkeer maakt.",
-        "code": "// Scan een kleine lijst\nconst voorbeeldData = 'Welkom123';\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Scan een kleine lijst\n// Lokale poortscanner\n// Ontdek welke poorten op je eigen computer openstaan.\n// Categorie: Security\n\nconst state = {\n  project: 'Lokale poortscanner',\n  categorie: 'Security',\n  functies: [],\n  log: [],\n  voltooid: 0\n};"
       },
       {
         "title": "Gebruik een time-out",
         "text": "Zonder time-out kan een scan lang blijven hangen.",
-        "code": "// Gebruik een time-out\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 3: Gebruik een time-out\n// Lokale poortscanner\n// Ontdek welke poorten op je eigen computer openstaan.\n// Categorie: Security\n\nconst state = {\n  project: 'Lokale poortscanner',\n  categorie: 'Security',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Ontdek welke poorten op je eigen computer openstaan.');\n  // Stap 1: Test één poort\n  // Stap 2: Scan een kleine lijst\n  // Stap 3: Gebruik een time-out\n  // Stap 4: Maak een rapport\n  // Stap 5: Voeg een waarschuwing toe\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Maak een rapport",
         "text": "Sla de resultaten overzichtelijk op.",
-        "code": "// Maak een rapport\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 4: Maak een rapport\n// Lokale poortscanner\n// Ontdek welke poorten op je eigen computer openstaan.\n// Categorie: Security\n\nconst state = {\n  project: 'Lokale poortscanner',\n  categorie: 'Security',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Ontdek welke poorten op je eigen computer openstaan.');\n  // Stap 1: Test één poort\n  // Stap 2: Scan een kleine lijst\n  // Stap 3: Gebruik een time-out\n  // Stap 4: Maak een rapport\n  // Stap 5: Voeg een waarschuwing toe\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Voeg een waarschuwing toe",
         "text": "Scannen mag alleen op systemen die je bezit of waarvoor je toestemming hebt.",
-        "code": "// Voeg een waarschuwing toe\n// Test één poort\n// Lokale poortscanner - EasyCodey\n// Ontdek welke poorten op je eigen computer openstaan.\n// Scan een kleine lijst\nfunction controleerInvoer(tekst) {\n// Gebruik een time-out\nconst veilig = /^[a-zA-Z0-9 ]+$/.test(tekst);\n  return veilig ? 'Veilig' : 'Bevat ongebruikelijke tekens';\n// Maak een rapport\n}\n// Voeg een waarschuwing toe\nconst voorbeelden = ['Hallo123', '<script>'];\nvoorbeelden.forEach(v => console.log(v + ': ' + controleerInvoer(v)));"
+        "code": "// Stap 5: Voeg een waarschuwing toe\n// Lokale poortscanner\n// Ontdek welke poorten op je eigen computer openstaan.\n// Categorie: Security\n\nconst state = {\n  project: 'Lokale poortscanner',\n  categorie: 'Security',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Ontdek welke poorten op je eigen computer openstaan.');\n  // Stap 1: Test één poort\n  // Stap 2: Scan een kleine lijst\n  // Stap 3: Gebruik een time-out\n  // Stap 4: Maak een rapport\n  // Stap 5: Voeg een waarschuwing toe\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -3145,27 +3145,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Hash een bestand",
         "text": "Lees het bestand in blokken, zodat grote bestanden niet in één keer in het geheugen passen.",
-        "code": "// Hash een bestand\nconst project = 'Bestandsintegriteit';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Hash een bestand\n// Bestandsintegriteit\n// Controleer of een bestand ongewijzigd is met een hash.\n// Categorie: Security"
       },
       {
         "title": "Bewaar de hash",
         "text": "Sla de hash op naast de download.",
-        "code": "// Bewaar de hash\nconst voorbeeldData = 'Welkom123';\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Bewaar de hash\n// Bestandsintegriteit\n// Controleer of een bestand ongewijzigd is met een hash.\n// Categorie: Security\n\nconst state = {\n  project: 'Bestandsintegriteit',\n  categorie: 'Security',\n  functies: [],\n  log: [],\n  voltooid: 0\n};"
       },
       {
         "title": "Controleer later",
         "text": "Vergelijk de nieuwe hash met de opgeslagen waarde.",
-        "code": "// Controleer later\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 3: Controleer later\n// Bestandsintegriteit\n// Controleer of een bestand ongewijzigd is met een hash.\n// Categorie: Security\n\nconst state = {\n  project: 'Bestandsintegriteit',\n  categorie: 'Security',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Controleer of een bestand ongewijzigd is met een hash.');\n  // Stap 1: Hash een bestand\n  // Stap 2: Bewaar de hash\n  // Stap 3: Controleer later\n  // Stap 4: Maak een rapport\n  // Stap 5: Test met een wijziging\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Maak een rapport",
         "text": "Toon een duidelijke melding bij een verschil.",
-        "code": "// Maak een rapport\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 4: Maak een rapport\n// Bestandsintegriteit\n// Controleer of een bestand ongewijzigd is met een hash.\n// Categorie: Security\n\nconst state = {\n  project: 'Bestandsintegriteit',\n  categorie: 'Security',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Controleer of een bestand ongewijzigd is met een hash.');\n  // Stap 1: Hash een bestand\n  // Stap 2: Bewaar de hash\n  // Stap 3: Controleer later\n  // Stap 4: Maak een rapport\n  // Stap 5: Test met een wijziging\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Test met een wijziging",
         "text": "Pas een kopie aan en kijk of de controle faalt.",
-        "code": "// Test met een wijziging\n// Hash een bestand\n// Bestandsintegriteit - EasyCodey\n// Controleer of een bestand ongewijzigd is met een hash.\n// Bewaar de hash\nfunction controleerInvoer(tekst) {\n// Controleer later\nconst veilig = /^[a-zA-Z0-9 ]+$/.test(tekst);\n  return veilig ? 'Veilig' : 'Bevat ongebruikelijke tekens';\n// Maak een rapport\n}\n// Test met een wijziging\nconst voorbeelden = ['Hallo123', '<script>'];\nvoorbeelden.forEach(v => console.log(v + ': ' + controleerInvoer(v)));"
+        "code": "// Stap 5: Test met een wijziging\n// Bestandsintegriteit\n// Controleer of een bestand ongewijzigd is met een hash.\n// Categorie: Security\n\nconst state = {\n  project: 'Bestandsintegriteit',\n  categorie: 'Security',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Controleer of een bestand ongewijzigd is met een hash.');\n  // Stap 1: Hash een bestand\n  // Stap 2: Bewaar de hash\n  // Stap 3: Controleer later\n  // Stap 4: Maak een rapport\n  // Stap 5: Test met een wijziging\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -3197,27 +3197,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Verzamel voorbeelden",
         "text": "Gebruik verzonnen berichten, nooit echte slachtoffers.",
-        "code": "// Verzamel voorbeelden\nconst project = 'Phishing-quiz';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Verzamel voorbeelden\n// Phishing-quiz\n// Leer phishingberichten herkennen met een quiz.\n// Categorie: Security"
       },
       {
         "title": "Stel een vraag",
         "text": "Toon het bericht en vraag of het phishing is.",
-        "code": "// Stel een vraag\nconst voorbeeldData = 'Welkom123';\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Stel een vraag\n// Phishing-quiz\n// Leer phishingberichten herkennen met een quiz.\n// Categorie: Security\n\nconst state = {\n  project: 'Phishing-quiz',\n  categorie: 'Security',\n  functies: [],\n  log: [],\n  voltooid: 0\n};"
       },
       {
         "title": "Toon uitleg",
         "text": "Uitleg is belangrijker dan de score.",
-        "code": "// Toon uitleg\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 3: Toon uitleg\n// Phishing-quiz\n// Leer phishingberichten herkennen met een quiz.\n// Categorie: Security\n\nconst state = {\n  project: 'Phishing-quiz',\n  categorie: 'Security',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Leer phishingberichten herkennen met een quiz.');\n  // Stap 1: Verzamel voorbeelden\n  // Stap 2: Stel een vraag\n  // Stap 3: Toon uitleg\n  // Stap 4: Houd de score bij\n  // Stap 5: Voeg een leermoment toe\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Houd de score bij",
         "text": "Tel goede antwoorden en toon een eindscore.",
-        "code": "// Houd de score bij\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 4: Houd de score bij\n// Phishing-quiz\n// Leer phishingberichten herkennen met een quiz.\n// Categorie: Security\n\nconst state = {\n  project: 'Phishing-quiz',\n  categorie: 'Security',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Leer phishingberichten herkennen met een quiz.');\n  // Stap 1: Verzamel voorbeelden\n  // Stap 2: Stel een vraag\n  // Stap 3: Toon uitleg\n  // Stap 4: Houd de score bij\n  // Stap 5: Voeg een leermoment toe\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Voeg een leermoment toe",
         "text": "Bespreek één regel die altijd helpt.",
-        "code": "// Voeg een leermoment toe\n// Verzamel voorbeelden\n// Phishing-quiz - EasyCodey\n// Leer phishingberichten herkennen met een quiz.\n// Stel een vraag\nfunction controleerInvoer(tekst) {\n// Toon uitleg\nconst veilig = /^[a-zA-Z0-9 ]+$/.test(tekst);\n  return veilig ? 'Veilig' : 'Bevat ongebruikelijke tekens';\n// Houd de score bij\n}\n// Voeg een leermoment toe\nconst voorbeelden = ['Hallo123', '<script>'];\nvoorbeelden.forEach(v => console.log(v + ': ' + controleerInvoer(v)));"
+        "code": "// Stap 5: Voeg een leermoment toe\n// Phishing-quiz\n// Leer phishingberichten herkennen met een quiz.\n// Categorie: Security\n\nconst state = {\n  project: 'Phishing-quiz',\n  categorie: 'Security',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Leer phishingberichten herkennen met een quiz.');\n  // Stap 1: Verzamel voorbeelden\n  // Stap 2: Stel een vraag\n  // Stap 3: Toon uitleg\n  // Stap 4: Houd de score bij\n  // Stap 5: Voeg een leermoment toe\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -3249,27 +3249,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Definieer het beleid",
         "text": "Maak de regels expliciet en testbaar.",
-        "code": "// Definieer het beleid\nconst project = 'Wachtwoordbeleid controleren';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Definieer het beleid\n// Wachtwoordbeleid controleren\n// Controleer een lijst wachtwoorden tegen een beleid.\n// Categorie: Security"
       },
       {
         "title": "Controleer één wachtwoord",
         "text": "Toon welke regels niet kloppen.",
-        "code": "// Controleer één wachtwoord\nconst voorbeeldData = 'Welkom123';\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Controleer één wachtwoord\n// Wachtwoordbeleid controleren\n// Controleer een lijst wachtwoorden tegen een beleid.\n// Categorie: Security\n\nconst state = {\n  project: 'Wachtwoordbeleid controleren',\n  categorie: 'Security',\n  functies: [],\n  log: [],\n  voltooid: 0\n};"
       },
       {
         "title": "Verwerk een lijst",
         "text": "Lees nooit wachtwoorden uit een bestand dat je gaat delen.",
-        "code": "// Verwerk een lijst\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 3: Verwerk een lijst\n// Wachtwoordbeleid controleren\n// Controleer een lijst wachtwoorden tegen een beleid.\n// Categorie: Security\n\nconst state = {\n  project: 'Wachtwoordbeleid controleren',\n  categorie: 'Security',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Controleer een lijst wachtwoorden tegen een beleid.');\n  // Stap 1: Definieer het beleid\n  // Stap 2: Controleer één wachtwoord\n  // Stap 3: Verwerk een lijst\n  // Stap 4: Tel de resultaten\n  // Stap 5: Geef geen wachtwoord terug\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Tel de resultaten",
         "text": "Een samenvatting maakt het rapport bruikbaar.",
-        "code": "// Tel de resultaten\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 4: Tel de resultaten\n// Wachtwoordbeleid controleren\n// Controleer een lijst wachtwoorden tegen een beleid.\n// Categorie: Security\n\nconst state = {\n  project: 'Wachtwoordbeleid controleren',\n  categorie: 'Security',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Controleer een lijst wachtwoorden tegen een beleid.');\n  // Stap 1: Definieer het beleid\n  // Stap 2: Controleer één wachtwoord\n  // Stap 3: Verwerk een lijst\n  // Stap 4: Tel de resultaten\n  // Stap 5: Geef geen wachtwoord terug\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Geef geen wachtwoord terug",
         "text": "Print nooit het wachtwoord zelf in een log.",
-        "code": "// Geef geen wachtwoord terug\n// Definieer het beleid\n// Wachtwoordbeleid controleren - EasyCodey\n// Controleer een lijst wachtwoorden tegen een beleid.\n// Controleer één wachtwoord\nfunction controleerInvoer(tekst) {\n// Verwerk een lijst\nconst veilig = /^[a-zA-Z0-9 ]+$/.test(tekst);\n  return veilig ? 'Veilig' : 'Bevat ongebruikelijke tekens';\n// Tel de resultaten\n}\n// Geef geen wachtwoord terug\nconst voorbeelden = ['Hallo123', '<script>'];\nvoorbeelden.forEach(v => console.log(v + ': ' + controleerInvoer(v)));"
+        "code": "// Stap 5: Geef geen wachtwoord terug\n// Wachtwoordbeleid controleren\n// Controleer een lijst wachtwoorden tegen een beleid.\n// Categorie: Security\n\nconst state = {\n  project: 'Wachtwoordbeleid controleren',\n  categorie: 'Security',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Controleer een lijst wachtwoorden tegen een beleid.');\n  // Stap 1: Definieer het beleid\n  // Stap 2: Controleer één wachtwoord\n  // Stap 3: Verwerk een lijst\n  // Stap 4: Tel de resultaten\n  // Stap 5: Geef geen wachtwoord terug\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -3301,27 +3301,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Kies publieke waarden",
         "text": "Een priemgetal en een grondtal mogen openbaar zijn.",
-        "code": "// Kies publieke waarden\nconst project = 'Sleutel uitwisselen';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Kies publieke waarden\n// Sleutel uitwisselen\n// Simuleer Diffie-Hellman met kleine getallen.\n// Categorie: Security"
       },
       {
         "title": "Kies privésleutels",
         "text": "Alice en Bob houden hun eigen getal geheim.",
-        "code": "// Kies privésleutels\nconst voorbeeldData = 'Welkom123';\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Kies privésleutels\n// Sleutel uitwisselen\n// Simuleer Diffie-Hellman met kleine getallen.\n// Categorie: Security\n\nconst state = {\n  project: 'Sleutel uitwisselen',\n  categorie: 'Security',\n  functies: [],\n  log: [],\n  voltooid: 0\n};"
       },
       {
         "title": "Bereken de publieke sleutels",
         "text": "Stuur alleen deze waarden over het netwerk.",
-        "code": "// Bereken de publieke sleutels\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 3: Bereken de publieke sleutels\n// Sleutel uitwisselen\n// Simuleer Diffie-Hellman met kleine getallen.\n// Categorie: Security\n\nconst state = {\n  project: 'Sleutel uitwisselen',\n  categorie: 'Security',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Simuleer Diffie-Hellman met kleine getallen.');\n  // Stap 1: Kies publieke waarden\n  // Stap 2: Kies privésleutels\n  // Stap 3: Bereken de publieke sleutels\n  // Stap 4: Bereken de gedeelde sleutel\n  // Stap 5: Maak het groter\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Bereken de gedeelde sleutel",
         "text": "Beide partijen komen op hetzelfde getal uit.",
-        "code": "// Bereken de gedeelde sleutel\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 4: Bereken de gedeelde sleutel\n// Sleutel uitwisselen\n// Simuleer Diffie-Hellman met kleine getallen.\n// Categorie: Security\n\nconst state = {\n  project: 'Sleutel uitwisselen',\n  categorie: 'Security',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Simuleer Diffie-Hellman met kleine getallen.');\n  // Stap 1: Kies publieke waarden\n  // Stap 2: Kies privésleutels\n  // Stap 3: Bereken de publieke sleutels\n  // Stap 4: Bereken de gedeelde sleutel\n  // Stap 5: Maak het groter\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Maak het groter",
         "text": "Kleine getallen zijn makkelijk te kraken; echte systemen gebruiken enorme priemgetallen.",
-        "code": "// Maak het groter\n// Kies publieke waarden\n// Sleutel uitwisselen - EasyCodey\n// Simuleer Diffie-Hellman met kleine getallen.\n// Kies privésleutels\nfunction controleerInvoer(tekst) {\n// Bereken de publieke sleutels\nconst veilig = /^[a-zA-Z0-9 ]+$/.test(tekst);\n  return veilig ? 'Veilig' : 'Bevat ongebruikelijke tekens';\n// Bereken de gedeelde sleutel\n}\n// Maak het groter\nconst voorbeelden = ['Hallo123', '<script>'];\nvoorbeelden.forEach(v => console.log(v + ': ' + controleerInvoer(v)));"
+        "code": "// Stap 5: Maak het groter\n// Sleutel uitwisselen\n// Simuleer Diffie-Hellman met kleine getallen.\n// Categorie: Security\n\nconst state = {\n  project: 'Sleutel uitwisselen',\n  categorie: 'Security',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Simuleer Diffie-Hellman met kleine getallen.');\n  // Stap 1: Kies publieke waarden\n  // Stap 2: Kies privésleutels\n  // Stap 3: Bereken de publieke sleutels\n  // Stap 4: Bereken de gedeelde sleutel\n  // Stap 5: Maak het groter\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -3353,27 +3353,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak testlogregels",
         "text": "Gebruik verzonnen regels met tijd, IP en resultaat.",
-        "code": "// Maak testlogregels\nconst project = 'Verdachte logins vinden';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Maak testlogregels\n// Verdachte logins vinden\n// Analyseer een logbestand op mislukte inlogpogingen.\n// Categorie: Security"
       },
       {
         "title": "Tel mislukte pogingen per IP",
         "text": "Splits de regel en gebruik een dictionary als teller.",
-        "code": "// Tel mislukte pogingen per IP\nconst voorbeeldData = 'Welkom123';\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Tel mislukte pogingen per IP\n// Verdachte logins vinden\n// Analyseer een logbestand op mislukte inlogpogingen.\n// Categorie: Security\n\nconst state = {\n  project: 'Verdachte logins vinden',\n  categorie: 'Security',\n  functies: [],\n  log: [],\n  voltooid: 0\n};"
       },
       {
         "title": "Stel een drempel in",
         "text": "Meld alleen IP's met drie of meer mislukte pogingen.",
-        "code": "// Stel een drempel in\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 3: Stel een drempel in\n// Verdachte logins vinden\n// Analyseer een logbestand op mislukte inlogpogingen.\n// Categorie: Security\n\nconst state = {\n  project: 'Verdachte logins vinden',\n  categorie: 'Security',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Analyseer een logbestand op mislukte inlogpogingen.');\n  // Stap 1: Maak testlogregels\n  // Stap 2: Tel mislukte pogingen per IP\n  // Stap 3: Stel een drempel in\n  // Stap 4: Lees een echt bestand\n  // Stap 5: Maak een rapport\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Lees een echt bestand",
         "text": "Gebruik foutenafhandeling voor regels die niet het verwachte formaat hebben.",
-        "code": "// Lees een echt bestand\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 4: Lees een echt bestand\n// Verdachte logins vinden\n// Analyseer een logbestand op mislukte inlogpogingen.\n// Categorie: Security\n\nconst state = {\n  project: 'Verdachte logins vinden',\n  categorie: 'Security',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Analyseer een logbestand op mislukte inlogpogingen.');\n  // Stap 1: Maak testlogregels\n  // Stap 2: Tel mislukte pogingen per IP\n  // Stap 3: Stel een drempel in\n  // Stap 4: Lees een echt bestand\n  // Stap 5: Maak een rapport\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Maak een rapport",
         "text": "Sorteer op aantal pogingen en toon de top.",
-        "code": "// Maak een rapport\n// Maak testlogregels\n// Verdachte logins vinden - EasyCodey\n// Analyseer een logbestand op mislukte inlogpogingen.\n// Tel mislukte pogingen per IP\nfunction controleerInvoer(tekst) {\n// Stel een drempel in\nconst veilig = /^[a-zA-Z0-9 ]+$/.test(tekst);\n  return veilig ? 'Veilig' : 'Bevat ongebruikelijke tekens';\n// Lees een echt bestand\n}\n// Maak een rapport\nconst voorbeelden = ['Hallo123', '<script>'];\nvoorbeelden.forEach(v => console.log(v + ': ' + controleerInvoer(v)));"
+        "code": "// Stap 5: Maak een rapport\n// Verdachte logins vinden\n// Analyseer een logbestand op mislukte inlogpogingen.\n// Categorie: Security\n\nconst state = {\n  project: 'Verdachte logins vinden',\n  categorie: 'Security',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Analyseer een logbestand op mislukte inlogpogingen.');\n  // Stap 1: Maak testlogregels\n  // Stap 2: Tel mislukte pogingen per IP\n  // Stap 3: Stel een drempel in\n  // Stap 4: Lees een echt bestand\n  // Stap 5: Maak een rapport\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -3405,27 +3405,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak het venster",
         "text": "HTML en JavaScript zit standaard bij JavaScript. Maak eerst een venster met een titel en een invoerveld.",
-        "code": "// Maak het venster\nconst project = 'Rekenmachine met venster';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Maak het venster\n// Rekenmachine met venster\n// Bouw een echte rekenmachine met knoppen en een scherm.\n// Categorie: GUI"
       },
       {
         "title": "Voeg knoppen toe",
         "text": "Een grid met rijen en kolommen houdt de knoppen netjes uitgelijnd.",
-        "code": "// Voeg knoppen toe\nconst voorbeeldData = { titel: 'Mijn venster', breedte: 400, hoogte: 300 };\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Voeg knoppen toe\n// Rekenmachine met venster\n// Bouw een echte rekenmachine met knoppen en een scherm.\n// Categorie: GUI\n\nconst state = {\n  project: 'Rekenmachine met venster',\n  categorie: 'GUI',\n  functies: [],\n  log: [],\n  voltooid: 0\n};"
       },
       {
         "title": "Bereken het resultaat",
         "text": "eval is hier alleen veilig omdat je zelf de invoer via knoppen beperkt. Controleer de tekens extra.",
-        "code": "// Bereken het resultaat\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 3: Bereken het resultaat\n// Rekenmachine met venster\n// Bouw een echte rekenmachine met knoppen en een scherm.\n// Categorie: GUI\n\nconst state = {\n  project: 'Rekenmachine met venster',\n  categorie: 'GUI',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Bouw een echte rekenmachine met knoppen en een scherm.');\n  // Stap 1: Maak het venster\n  // Stap 2: Voeg knoppen toe\n  // Stap 3: Bereken het resultaat\n  // Stap 4: Maak het venster schaalbaar\n  // Stap 5: Voeg een wis-knop toe\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Maak het venster schaalbaar",
         "text": "Met weight krijgen rijen en kolommen dezelfde ruimte.",
-        "code": "// Maak het venster schaalbaar\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 4: Maak het venster schaalbaar\n// Rekenmachine met venster\n// Bouw een echte rekenmachine met knoppen en een scherm.\n// Categorie: GUI\n\nconst state = {\n  project: 'Rekenmachine met venster',\n  categorie: 'GUI',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Bouw een echte rekenmachine met knoppen en een scherm.');\n  // Stap 1: Maak het venster\n  // Stap 2: Voeg knoppen toe\n  // Stap 3: Bereken het resultaat\n  // Stap 4: Maak het venster schaalbaar\n  // Stap 5: Voeg een wis-knop toe\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Voeg een wis-knop toe",
         "text": "Een extra knop maakt de rekenmachine bruikbaar.",
-        "code": "// Voeg een wis-knop toe\nfunction reken(a, b, op) {\n  switch (op) {\n    case '+': return a + b;\n    case '-': return a - b;\n    case '*': return a * b;\n    case '/': return b === 0 ? 'Kan niet delen door 0' : a / b;\n  }\n}\nconsole.log(reken(6, 3, '+'));\nconsole.log(reken(6, 3, '/'));"
+        "code": "// Stap 5: Voeg een wis-knop toe\n// Rekenmachine met venster\n// Bouw een echte rekenmachine met knoppen en een scherm.\n// Categorie: GUI\n\nconst state = {\n  project: 'Rekenmachine met venster',\n  categorie: 'GUI',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Bouw een echte rekenmachine met knoppen en een scherm.');\n  // Stap 1: Maak het venster\n  // Stap 2: Voeg knoppen toe\n  // Stap 3: Bereken het resultaat\n  // Stap 4: Maak het venster schaalbaar\n  // Stap 5: Voeg een wis-knop toe\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -3457,27 +3457,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Bouw de basis",
         "text": "Een invoerveld, een lijst en drie knoppen vormen de hele app.",
-        "code": "// Bouw de basis\nconst project = 'Takenlijst met venster';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Bouw de basis\n// Takenlijst met venster\n// Maak een takenlijst die je met knoppen beheert.\n// Categorie: GUI"
       },
       {
         "title": "Voeg een taak toe",
         "text": "Lees de invoer, controleer op lege tekst en wis daarna het veld.",
-        "code": "// Voeg een taak toe\nconst voorbeeldData = { titel: 'Mijn venster', breedte: 400, hoogte: 300 };\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Voeg een taak toe\n// Takenlijst met venster\n// Maak een takenlijst die je met knoppen beheert.\n// Categorie: GUI\n\nconst state = {\n  project: 'Takenlijst met venster',\n  categorie: 'GUI',\n  functies: [],\n  log: [],\n  voltooid: 0\n};"
       },
       {
         "title": "Verwijder de selectie",
         "text": "Met curselection weet je welk item geselecteerd is.",
-        "code": "// Verwijder de selectie\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 3: Verwijder de selectie\n// Takenlijst met venster\n// Maak een takenlijst die je met knoppen beheert.\n// Categorie: GUI\n\nconst state = {\n  project: 'Takenlijst met venster',\n  categorie: 'GUI',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Maak een takenlijst die je met knoppen beheert.');\n  // Stap 1: Bouw de basis\n  // Stap 2: Voeg een taak toe\n  // Stap 3: Verwijder de selectie\n  // Stap 4: Markeer als klaar\n  // Stap 5: Bewaar de taken\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Markeer als klaar",
         "text": "Een prefix in de lijst is genoeg voor een eerste versie.",
-        "code": "// Markeer als klaar\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 4: Markeer als klaar\n// Takenlijst met venster\n// Maak een takenlijst die je met knoppen beheert.\n// Categorie: GUI\n\nconst state = {\n  project: 'Takenlijst met venster',\n  categorie: 'GUI',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Maak een takenlijst die je met knoppen beheert.');\n  // Stap 1: Bouw de basis\n  // Stap 2: Voeg een taak toe\n  // Stap 3: Verwijder de selectie\n  // Stap 4: Markeer als klaar\n  // Stap 5: Bewaar de taken\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Bewaar de taken",
         "text": "Sla de lijst op in een tekstbestand en lees hem bij het starten.",
-        "code": "// Bewaar de taken\n// Bouw de basis\n// Takenlijst met venster - EasyCodey\n// Maak een takenlijst die je met knoppen beheert.\n// Voeg een taak toe\nconst venster = { titel: 'Takenlijst met venster', breedte: 400, hoogte: 300 };\n\nfunction teken() {\n// Verwijder de selectie\nconsole.log(`${venster.titel} (${venster.breedte}x${venster.hoogte})`);\n}\n// Markeer als klaar\nfunction voegKnop(label) {\n  console.log('Knop toegevoegd: ' + label);\n}\n// Bewaar de taken\nteken();\nvoegKnop('Start');"
+        "code": "// Stap 5: Bewaar de taken\n// Takenlijst met venster\n// Maak een takenlijst die je met knoppen beheert.\n// Categorie: GUI\n\nconst state = {\n  project: 'Takenlijst met venster',\n  categorie: 'GUI',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Maak een takenlijst die je met knoppen beheert.');\n  // Stap 1: Bouw de basis\n  // Stap 2: Voeg een taak toe\n  // Stap 3: Verwijder de selectie\n  // Stap 4: Markeer als klaar\n  // Stap 5: Bewaar de taken\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -3509,27 +3509,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak een groot label",
         "text": "Een Label met een groot lettertype is het hele scherm.",
-        "code": "// Maak een groot label\nconst project = 'Digitale klok';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Maak een groot label\n// Digitale klok\n// Toon de live tijd in een eigen venster.\n// Categorie: GUI"
       },
       {
         "title": "Toon de tijd",
         "text": "strftime maakt een nette tijdsnotatie.",
-        "code": "// Toon de tijd\nconst voorbeeldData = { titel: 'Mijn venster', breedte: 400, hoogte: 300 };\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Toon de tijd\n// Digitale klok\n// Toon de live tijd in een eigen venster.\n// Categorie: GUI\n\nconst state = {\n  project: 'Digitale klok',\n  categorie: 'GUI',\n  functies: [],\n  log: [],\n  voltooid: 0\n};"
       },
       {
         "title": "Voeg de datum toe",
         "text": "Een tweede label toont de datum in het Nederlands.",
-        "code": "// Voeg de datum toe\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 3: Voeg de datum toe\n// Digitale klok\n// Toon de live tijd in een eigen venster.\n// Categorie: GUI\n\nconst state = {\n  project: 'Digitale klok',\n  categorie: 'GUI',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Toon de live tijd in een eigen venster.');\n  // Stap 1: Maak een groot label\n  // Stap 2: Toon de tijd\n  // Stap 3: Voeg de datum toe\n  // Stap 4: Maak het scherm altijd bovenaan\n  // Stap 5: Voeg een stopknop toe\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Maak het scherm altijd bovenaan",
         "text": "Een optionele instelling die handig is tijdens het leren.",
-        "code": "// Maak het scherm altijd bovenaan\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 4: Maak het scherm altijd bovenaan\n// Digitale klok\n// Toon de live tijd in een eigen venster.\n// Categorie: GUI\n\nconst state = {\n  project: 'Digitale klok',\n  categorie: 'GUI',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Toon de live tijd in een eigen venster.');\n  // Stap 1: Maak een groot label\n  // Stap 2: Toon de tijd\n  // Stap 3: Voeg de datum toe\n  // Stap 4: Maak het scherm altijd bovenaan\n  // Stap 5: Voeg een stopknop toe\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Voeg een stopknop toe",
         "text": "Met een vlag kun je de updates netjes stoppen.",
-        "code": "// Voeg een stopknop toe\n// Maak een groot label\n// Digitale klok - EasyCodey\n// Toon de live tijd in een eigen venster.\n// Toon de tijd\nconst venster = { titel: 'Digitale klok', breedte: 400, hoogte: 300 };\n\nfunction teken() {\n// Voeg de datum toe\nconsole.log(`${venster.titel} (${venster.breedte}x${venster.hoogte})`);\n}\n// Maak het scherm altijd bovenaan\nfunction voegKnop(label) {\n  console.log('Knop toegevoegd: ' + label);\n}\n// Voeg een stopknop toe\nteken();\nvoegKnop('Start');"
+        "code": "// Stap 5: Voeg een stopknop toe\n// Digitale klok\n// Toon de live tijd in een eigen venster.\n// Categorie: GUI\n\nconst state = {\n  project: 'Digitale klok',\n  categorie: 'GUI',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Toon de live tijd in een eigen venster.');\n  // Stap 1: Maak een groot label\n  // Stap 2: Toon de tijd\n  // Stap 3: Voeg de datum toe\n  // Stap 4: Maak het scherm altijd bovenaan\n  // Stap 5: Voeg een stopknop toe\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -3561,27 +3561,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Bouw het venster",
         "text": "Een titel, een knop en een tekstvak zijn genoeg.",
-        "code": "// Bouw het venster\nconst project = 'Weervenster';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Bouw het venster\n// Weervenster\n// Haal het weer op en toon het in een eigen venster.\n// Categorie: GUI"
       },
       {
         "title": "Haal de gegevens op",
         "text": "Open-Meteo heeft geen sleutel nodig. Gebruik een korte time-out.",
-        "code": "// Haal de gegevens op\nconst voorbeeldData = { titel: 'Mijn venster', breedte: 400, hoogte: 300 };\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Haal de gegevens op\n// Weervenster\n// Haal het weer op en toon het in een eigen venster.\n// Categorie: GUI\n\nconst state = {\n  project: 'Weervenster',\n  categorie: 'GUI',\n  functies: [],\n  log: [],\n  voltooid: 0\n};"
       },
       {
         "title": "Werk de labels bij",
         "text": "Doe het netwerkverzoek in een thread, anders bevriest het venster.",
-        "code": "// Werk de labels bij\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 3: Werk de labels bij\n// Weervenster\n// Haal het weer op en toon het in een eigen venster.\n// Categorie: GUI\n\nconst state = {\n  project: 'Weervenster',\n  categorie: 'GUI',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Haal het weer op en toon het in een eigen venster.');\n  // Stap 1: Bouw het venster\n  // Stap 2: Haal de gegevens op\n  // Stap 3: Werk de labels bij\n  // Stap 4: Koppel de knop\n  // Stap 5: Toon de laatste update\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Koppel de knop",
         "text": "Een knop start het vernieuwen.",
-        "code": "// Koppel de knop\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 4: Koppel de knop\n// Weervenster\n// Haal het weer op en toon het in een eigen venster.\n// Categorie: GUI\n\nconst state = {\n  project: 'Weervenster',\n  categorie: 'GUI',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Haal het weer op en toon het in een eigen venster.');\n  // Stap 1: Bouw het venster\n  // Stap 2: Haal de gegevens op\n  // Stap 3: Werk de labels bij\n  // Stap 4: Koppel de knop\n  // Stap 5: Toon de laatste update\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Toon de laatste update",
         "text": "Een tijdstempel maakt de gegevens betrouwbaarder.",
-        "code": "// Toon de laatste update\n// Bouw het venster\n// Weervenster - EasyCodey\n// Haal het weer op en toon het in een eigen venster.\n// Haal de gegevens op\nconst venster = { titel: 'Weervenster', breedte: 400, hoogte: 300 };\n\nfunction teken() {\n// Werk de labels bij\nconsole.log(`${venster.titel} (${venster.breedte}x${venster.hoogte})`);\n}\n// Koppel de knop\nfunction voegKnop(label) {\n  console.log('Knop toegevoegd: ' + label);\n}\n// Toon de laatste update\nteken();\nvoegKnop('Start');"
+        "code": "// Stap 5: Toon de laatste update\n// Weervenster\n// Haal het weer op en toon het in een eigen venster.\n// Categorie: GUI\n\nconst state = {\n  project: 'Weervenster',\n  categorie: 'GUI',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Haal het weer op en toon het in een eigen venster.');\n  // Stap 1: Bouw het venster\n  // Stap 2: Haal de gegevens op\n  // Stap 3: Werk de labels bij\n  // Stap 4: Koppel de knop\n  // Stap 5: Toon de laatste update\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -3613,27 +3613,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak het tekstvak",
         "text": "Een Text-widget vult het venster en groeit mee.",
-        "code": "// Maak het tekstvak\nconst project = 'Kleine tekstverwerker';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Maak het tekstvak\n// Kleine tekstverwerker\n// Maak een editor met openen, opslaan en een menubalk.\n// Categorie: GUI"
       },
       {
         "title": "Open een bestand",
         "text": "filedialog vraagt de gebruiker om een bestand.",
-        "code": "// Open een bestand\nconst voorbeeldData = { titel: 'Mijn venster', breedte: 400, hoogte: 300 };\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Open een bestand\n// Kleine tekstverwerker\n// Maak een editor met openen, opslaan en een menubalk.\n// Categorie: GUI\n\nconst state = {\n  project: 'Kleine tekstverwerker',\n  categorie: 'GUI',\n  functies: [],\n  log: [],\n  voltooid: 0\n};"
       },
       {
         "title": "Sla het bestand op",
         "text": "Vraag een pad en schrijf de inhoud weg.",
-        "code": "// Sla het bestand op\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 3: Sla het bestand op\n// Kleine tekstverwerker\n// Maak een editor met openen, opslaan en een menubalk.\n// Categorie: GUI\n\nconst state = {\n  project: 'Kleine tekstverwerker',\n  categorie: 'GUI',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Maak een editor met openen, opslaan en een menubalk.');\n  // Stap 1: Maak het tekstvak\n  // Stap 2: Open een bestand\n  // Stap 3: Sla het bestand op\n  // Stap 4: Voeg een menubalk toe\n  // Stap 5: Waarschuw bij sluiten\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Voeg een menubalk toe",
         "text": "Menu's houden de app overzichtelijk.",
-        "code": "// Voeg een menubalk toe\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 4: Voeg een menubalk toe\n// Kleine tekstverwerker\n// Maak een editor met openen, opslaan en een menubalk.\n// Categorie: GUI\n\nconst state = {\n  project: 'Kleine tekstverwerker',\n  categorie: 'GUI',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Maak een editor met openen, opslaan en een menubalk.');\n  // Stap 1: Maak het tekstvak\n  // Stap 2: Open een bestand\n  // Stap 3: Sla het bestand op\n  // Stap 4: Voeg een menubalk toe\n  // Stap 5: Waarschuw bij sluiten\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Waarschuw bij sluiten",
         "text": "Voorkom dat iemand per ongeluk werk verliest.",
-        "code": "// Waarschuw bij sluiten\n// Maak het tekstvak\n// Kleine tekstverwerker - EasyCodey\n// Maak een editor met openen, opslaan en een menubalk.\n// Open een bestand\nconst venster = { titel: 'Kleine tekstverwerker', breedte: 400, hoogte: 300 };\n\nfunction teken() {\n// Sla het bestand op\nconsole.log(`${venster.titel} (${venster.breedte}x${venster.hoogte})`);\n}\n// Voeg een menubalk toe\nfunction voegKnop(label) {\n  console.log('Knop toegevoegd: ' + label);\n}\n// Waarschuw bij sluiten\nteken();\nvoegKnop('Start');"
+        "code": "// Stap 5: Waarschuw bij sluiten\n// Kleine tekstverwerker\n// Maak een editor met openen, opslaan en een menubalk.\n// Categorie: GUI\n\nconst state = {\n  project: 'Kleine tekstverwerker',\n  categorie: 'GUI',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Maak een editor met openen, opslaan en een menubalk.');\n  // Stap 1: Maak het tekstvak\n  // Stap 2: Open een bestand\n  // Stap 3: Sla het bestand op\n  // Stap 4: Voeg een menubalk toe\n  // Stap 5: Waarschuw bij sluiten\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -3665,27 +3665,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Installeer Canvas",
         "text": "Canvas is de standaardbibliotheek voor afbeeldingen in JavaScript.",
-        "code": "// Installeer Canvas\nconst project = 'Fotoviewer';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Installeer Canvas\n// Fotoviewer\n// Bekijk afbeeldingen uit een map met een volgende-knop.\n// Categorie: GUI"
       },
       {
         "title": "Laad een afbeelding",
         "text": "ImageTk maakt van een afbeelding een widget die HTML en JavaScript begrijpt.",
-        "code": "// Laad een afbeelding\nconst voorbeeldData = { titel: 'Mijn venster', breedte: 400, hoogte: 300 };\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Laad een afbeelding\n// Fotoviewer\n// Bekijk afbeeldingen uit een map met een volgende-knop.\n// Categorie: GUI\n\nconst state = {\n  project: 'Fotoviewer',\n  categorie: 'GUI',\n  functies: [],\n  log: [],\n  voltooid: 0\n};"
       },
       {
         "title": "Lees een hele map",
         "text": "Sorteer de bestanden zodat de volgorde voorspelbaar is.",
-        "code": "// Lees een hele map\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 3: Lees een hele map\n// Fotoviewer\n// Bekijk afbeeldingen uit een map met een volgende-knop.\n// Categorie: GUI\n\nconst state = {\n  project: 'Fotoviewer',\n  categorie: 'GUI',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Bekijk afbeeldingen uit een map met een volgende-knop.');\n  // Stap 1: Installeer Canvas\n  // Stap 2: Laad een afbeelding\n  // Stap 3: Lees een hele map\n  // Stap 4: Toon de volgende foto\n  // Stap 5: Toon de bestandsnaam\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Toon de volgende foto",
         "text": "Verhoog de index en houd hem binnen de lijst.",
-        "code": "// Toon de volgende foto\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 4: Toon de volgende foto\n// Fotoviewer\n// Bekijk afbeeldingen uit een map met een volgende-knop.\n// Categorie: GUI\n\nconst state = {\n  project: 'Fotoviewer',\n  categorie: 'GUI',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Bekijk afbeeldingen uit een map met een volgende-knop.');\n  // Stap 1: Installeer Canvas\n  // Stap 2: Laad een afbeelding\n  // Stap 3: Lees een hele map\n  // Stap 4: Toon de volgende foto\n  // Stap 5: Toon de bestandsnaam\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Toon de bestandsnaam",
         "text": "Een label met de naam maakt de viewer af.",
-        "code": "// Toon de bestandsnaam\n// Installeer Canvas\n// Fotoviewer - EasyCodey\n// Bekijk afbeeldingen uit een map met een volgende-knop.\n// Laad een afbeelding\nconst venster = { titel: 'Fotoviewer', breedte: 400, hoogte: 300 };\n\nfunction teken() {\n// Lees een hele map\nconsole.log(`${venster.titel} (${venster.breedte}x${venster.hoogte})`);\n}\n// Toon de volgende foto\nfunction voegKnop(label) {\n  console.log('Knop toegevoegd: ' + label);\n}\n// Toon de bestandsnaam\nteken();\nvoegKnop('Start');"
+        "code": "// Stap 5: Toon de bestandsnaam\n// Fotoviewer\n// Bekijk afbeeldingen uit een map met een volgende-knop.\n// Categorie: GUI\n\nconst state = {\n  project: 'Fotoviewer',\n  categorie: 'GUI',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Bekijk afbeeldingen uit een map met een volgende-knop.');\n  // Stap 1: Installeer Canvas\n  // Stap 2: Laad een afbeelding\n  // Stap 3: Lees een hele map\n  // Stap 4: Toon de volgende foto\n  // Stap 5: Toon de bestandsnaam\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -3717,27 +3717,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak de velden",
         "text": "Naam, aantal en prijs krijgen elk een eigen invoerveld.",
-        "code": "// Maak de velden\nconst project = 'Boodschappenlijst';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Maak de velden\n// Boodschappenlijst\n// Maak een boodschappenlijst met aantallen en een totaal.\n// Categorie: GUI"
       },
       {
         "title": "Voeg een product toe",
         "text": "Zet de invoer om naar een getal en toon een regel.",
-        "code": "// Voeg een product toe\nconst voorbeeldData = { titel: 'Mijn venster', breedte: 400, hoogte: 300 };\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Voeg een product toe\n// Boodschappenlijst\n// Maak een boodschappenlijst met aantallen en een totaal.\n// Categorie: GUI\n\nconst state = {\n  project: 'Boodschappenlijst',\n  categorie: 'GUI',\n  functies: [],\n  log: [],\n  voltooid: 0\n};"
       },
       {
         "title": "Bereken het totaal",
         "text": "Loop door de regels en tel de bedragen op.",
-        "code": "// Bereken het totaal\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 3: Bereken het totaal\n// Boodschappenlijst\n// Maak een boodschappenlijst met aantallen en een totaal.\n// Categorie: GUI\n\nconst state = {\n  project: 'Boodschappenlijst',\n  categorie: 'GUI',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Maak een boodschappenlijst met aantallen en een totaal.');\n  // Stap 1: Maak de velden\n  // Stap 2: Voeg een product toe\n  // Stap 3: Bereken het totaal\n  // Stap 4: Maak het overzicht af\n  // Stap 5: Valideer de prijs\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Maak het overzicht af",
         "text": "Een totaal-label en een wis-knop ronden de app af.",
-        "code": "// Maak het overzicht af\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 4: Maak het overzicht af\n// Boodschappenlijst\n// Maak een boodschappenlijst met aantallen en een totaal.\n// Categorie: GUI\n\nconst state = {\n  project: 'Boodschappenlijst',\n  categorie: 'GUI',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Maak een boodschappenlijst met aantallen en een totaal.');\n  // Stap 1: Maak de velden\n  // Stap 2: Voeg een product toe\n  // Stap 3: Bereken het totaal\n  // Stap 4: Maak het overzicht af\n  // Stap 5: Valideer de prijs\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Valideer de prijs",
         "text": "Ondersteun zowel 1,50 als 1.50.",
-        "code": "// Valideer de prijs\n// Maak de velden\n// Boodschappenlijst - EasyCodey\n// Maak een boodschappenlijst met aantallen en een totaal.\n// Voeg een product toe\nconst venster = { titel: 'Boodschappenlijst', breedte: 400, hoogte: 300 };\n\nfunction teken() {\n// Bereken het totaal\nconsole.log(`${venster.titel} (${venster.breedte}x${venster.hoogte})`);\n}\n// Maak het overzicht af\nfunction voegKnop(label) {\n  console.log('Knop toegevoegd: ' + label);\n}\n// Valideer de prijs\nteken();\nvoegKnop('Start');"
+        "code": "// Stap 5: Valideer de prijs\n// Boodschappenlijst\n// Maak een boodschappenlijst met aantallen en een totaal.\n// Categorie: GUI\n\nconst state = {\n  project: 'Boodschappenlijst',\n  categorie: 'GUI',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Maak een boodschappenlijst met aantallen en een totaal.');\n  // Stap 1: Maak de velden\n  // Stap 2: Voeg een product toe\n  // Stap 3: Bereken het totaal\n  // Stap 4: Maak het overzicht af\n  // Stap 5: Valideer de prijs\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -3769,27 +3769,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Zet de vragen klaar",
         "text": "Elke vraag heeft tekst, opties en het juiste antwoord.",
-        "code": "// Zet de vragen klaar\nconst project = 'Quiz met knoppen';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Zet de vragen klaar\n// Quiz met knoppen\n// Bouw een quiz met meerkeuzevragen in een venster.\n// Categorie: GUI"
       },
       {
         "title": "Toon een vraag",
         "text": "Verwijder oude knoppen en maak nieuwe knoppen per optie.",
-        "code": "// Toon een vraag\nconst voorbeeldData = { titel: 'Mijn venster', breedte: 400, hoogte: 300 };\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Toon een vraag\n// Quiz met knoppen\n// Bouw een quiz met meerkeuzevragen in een venster.\n// Categorie: GUI\n\nconst state = {\n  project: 'Quiz met knoppen',\n  categorie: 'GUI',\n  functies: [],\n  log: [],\n  voltooid: 0\n};"
       },
       {
         "title": "Controleer het antwoord",
         "text": "Vergelijk de gekozen optie en ga verder.",
-        "code": "// Controleer het antwoord\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 3: Controleer het antwoord\n// Quiz met knoppen\n// Bouw een quiz met meerkeuzevragen in een venster.\n// Categorie: GUI\n\nconst state = {\n  project: 'Quiz met knoppen',\n  categorie: 'GUI',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Bouw een quiz met meerkeuzevragen in een venster.');\n  // Stap 1: Zet de vragen klaar\n  // Stap 2: Toon een vraag\n  // Stap 3: Controleer het antwoord\n  // Stap 4: Toon het einde\n  // Stap 5: Start de quiz\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Toon het einde",
         "text": "Laat de score zien en bied opnieuw beginnen aan.",
-        "code": "// Toon het einde\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 4: Toon het einde\n// Quiz met knoppen\n// Bouw een quiz met meerkeuzevragen in een venster.\n// Categorie: GUI\n\nconst state = {\n  project: 'Quiz met knoppen',\n  categorie: 'GUI',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Bouw een quiz met meerkeuzevragen in een venster.');\n  // Stap 1: Zet de vragen klaar\n  // Stap 2: Toon een vraag\n  // Stap 3: Controleer het antwoord\n  // Stap 4: Toon het einde\n  // Stap 5: Start de quiz\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Start de quiz",
         "text": "Roep de eerste vraag aan voordat mainloop begint.",
-        "code": "// Start de quiz\n// Zet de vragen klaar\n// Quiz met knoppen - EasyCodey\n// Bouw een quiz met meerkeuzevragen in een venster.\n// Toon een vraag\nconst venster = { titel: 'Quiz met knoppen', breedte: 400, hoogte: 300 };\n\nfunction teken() {\n// Controleer het antwoord\nconsole.log(`${venster.titel} (${venster.breedte}x${venster.hoogte})`);\n}\n// Toon het einde\nfunction voegKnop(label) {\n  console.log('Knop toegevoegd: ' + label);\n}\n// Start de quiz\nteken();\nvoegKnop('Start');"
+        "code": "// Stap 5: Start de quiz\n// Quiz met knoppen\n// Bouw een quiz met meerkeuzevragen in een venster.\n// Categorie: GUI\n\nconst state = {\n  project: 'Quiz met knoppen',\n  categorie: 'GUI',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Bouw een quiz met meerkeuzevragen in een venster.');\n  // Stap 1: Zet de vragen klaar\n  // Stap 2: Toon een vraag\n  // Stap 3: Controleer het antwoord\n  // Stap 4: Toon het einde\n  // Stap 5: Start de quiz\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -3821,27 +3821,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak een raster",
         "text": "Teken een grid van vierkanten op een Canvas.",
-        "code": "// Maak een raster\nconst project = 'Pixel-tekenprogramma';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Maak een raster\n// Pixel-tekenprogramma\n// Teken pixel voor pixel op een raster.\n// Categorie: GUI"
       },
       {
         "title": "Kleur een vakje",
         "text": "Bereken het vakje op basis van de muispositie.",
-        "code": "// Kleur een vakje\nconst voorbeeldData = { titel: 'Mijn venster', breedte: 400, hoogte: 300 };\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Kleur een vakje\n// Pixel-tekenprogramma\n// Teken pixel voor pixel op een raster.\n// Categorie: GUI\n\nconst state = {\n  project: 'Pixel-tekenprogramma',\n  categorie: 'GUI',\n  functies: [],\n  log: [],\n  voltooid: 0\n};"
       },
       {
         "title": "Sleep om te tekenen",
         "text": "Koppel ook de muisbeweging terwijl de knop ingedrukt is.",
-        "code": "// Sleep om te tekenen\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 3: Sleep om te tekenen\n// Pixel-tekenprogramma\n// Teken pixel voor pixel op een raster.\n// Categorie: GUI\n\nconst state = {\n  project: 'Pixel-tekenprogramma',\n  categorie: 'GUI',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Teken pixel voor pixel op een raster.');\n  // Stap 1: Maak een raster\n  // Stap 2: Kleur een vakje\n  // Stap 3: Sleep om te tekenen\n  // Stap 4: Voeg een palet toe\n  // Stap 5: Wis het canvas\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Voeg een palet toe",
         "text": "Knoppen kiezen een kleur uit een kleine lijst.",
-        "code": "// Voeg een palet toe\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 4: Voeg een palet toe\n// Pixel-tekenprogramma\n// Teken pixel voor pixel op een raster.\n// Categorie: GUI\n\nconst state = {\n  project: 'Pixel-tekenprogramma',\n  categorie: 'GUI',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Teken pixel voor pixel op een raster.');\n  // Stap 1: Maak een raster\n  // Stap 2: Kleur een vakje\n  // Stap 3: Sleep om te tekenen\n  // Stap 4: Voeg een palet toe\n  // Stap 5: Wis het canvas\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Wis het canvas",
         "text": "Een wis-knop maakt opnieuw beginnen mogelijk.",
-        "code": "// Wis het canvas\n// Maak een raster\n// Pixel-tekenprogramma - EasyCodey\n// Teken pixel voor pixel op een raster.\n// Kleur een vakje\nconst venster = { titel: 'Pixel-tekenprogramma', breedte: 400, hoogte: 300 };\n\nfunction teken() {\n// Sleep om te tekenen\nconsole.log(`${venster.titel} (${venster.breedte}x${venster.hoogte})`);\n}\n// Voeg een palet toe\nfunction voegKnop(label) {\n  console.log('Knop toegevoegd: ' + label);\n}\n// Wis het canvas\nteken();\nvoegKnop('Start');"
+        "code": "// Stap 5: Wis het canvas\n// Pixel-tekenprogramma\n// Teken pixel voor pixel op een raster.\n// Categorie: GUI\n\nconst state = {\n  project: 'Pixel-tekenprogramma',\n  categorie: 'GUI',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Teken pixel voor pixel op een raster.');\n  // Stap 1: Maak een raster\n  // Stap 2: Kleur een vakje\n  // Stap 3: Sleep om te tekenen\n  // Stap 4: Voeg een palet toe\n  // Stap 5: Wis het canvas\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -3873,27 +3873,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Installeer psutil",
         "text": "psutil leest systeeminformatie op Windows, macOS en Linux.",
-        "code": "// Installeer psutil\nconst project = 'Systeemdashboard';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Installeer psutil\n// Systeemdashboard\n// Toon live je CPU, geheugen en schijfgebruik.\n// Categorie: GUI"
       },
       {
         "title": "Lees de metingen",
         "text": "Vraag CPU en geheugen op en maak ze leesbaar.",
-        "code": "// Lees de metingen\nconst voorbeeldData = { titel: 'Mijn venster', breedte: 400, hoogte: 300 };\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Lees de metingen\n// Systeemdashboard\n// Toon live je CPU, geheugen en schijfgebruik.\n// Categorie: GUI\n\nconst state = {\n  project: 'Systeemdashboard',\n  categorie: 'GUI',\n  functies: [],\n  log: [],\n  voltooid: 0\n};"
       },
       {
         "title": "Bouw de labels",
         "text": "Elke meting krijgt een label en een voortgangsbalk.",
-        "code": "// Bouw de labels\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 3: Bouw de labels\n// Systeemdashboard\n// Toon live je CPU, geheugen en schijfgebruik.\n// Categorie: GUI\n\nconst state = {\n  project: 'Systeemdashboard',\n  categorie: 'GUI',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Toon live je CPU, geheugen en schijfgebruik.');\n  // Stap 1: Installeer psutil\n  // Stap 2: Lees de metingen\n  // Stap 3: Bouw de labels\n  // Stap 4: Ververs elke seconde\n  // Stap 5: Maak een waarschuwing\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Ververs elke seconde",
         "text": "setTimeout() houdt de GUI responsief.",
-        "code": "// Ververs elke seconde\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 4: Ververs elke seconde\n// Systeemdashboard\n// Toon live je CPU, geheugen en schijfgebruik.\n// Categorie: GUI\n\nconst state = {\n  project: 'Systeemdashboard',\n  categorie: 'GUI',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Toon live je CPU, geheugen en schijfgebruik.');\n  // Stap 1: Installeer psutil\n  // Stap 2: Lees de metingen\n  // Stap 3: Bouw de labels\n  // Stap 4: Ververs elke seconde\n  // Stap 5: Maak een waarschuwing\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Maak een waarschuwing",
         "text": "Kleur rood boven 85 procent.",
-        "code": "// Maak een waarschuwing\n// Installeer psutil\n// Systeemdashboard - EasyCodey\n// Toon live je CPU, geheugen en schijfgebruik.\n// Lees de metingen\nconst venster = { titel: 'Systeemdashboard', breedte: 400, hoogte: 300 };\n\nfunction teken() {\n// Bouw de labels\nconsole.log(`${venster.titel} (${venster.breedte}x${venster.hoogte})`);\n}\n// Ververs elke seconde\nfunction voegKnop(label) {\n  console.log('Knop toegevoegd: ' + label);\n}\n// Maak een waarschuwing\nteken();\nvoegKnop('Start');"
+        "code": "// Stap 5: Maak een waarschuwing\n// Systeemdashboard\n// Toon live je CPU, geheugen en schijfgebruik.\n// Categorie: GUI\n\nconst state = {\n  project: 'Systeemdashboard',\n  categorie: 'GUI',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Toon live je CPU, geheugen en schijfgebruik.');\n  // Stap 1: Installeer psutil\n  // Stap 2: Lees de metingen\n  // Stap 3: Bouw de labels\n  // Stap 4: Ververs elke seconde\n  // Stap 5: Maak een waarschuwing\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -3925,27 +3925,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Start turtle",
         "text": "Turtle opent een tekenvenster en tekent met een pen.",
-        "code": "// Start turtle\nconst project = 'Turtle-schilderij';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Start turtle\n// Turtle-schilderij\n// Laat een schildpad een kleurrijk kunstwerk tekenen.\n// Categorie: Kunst & Creatief"
       },
       {
         "title": "Teken een spiraal",
         "text": "Een lus met een steeds grotere stap maakt een spiraal.",
-        "code": "// Teken een spiraal\nconst voorbeeldData = ['#ff6b4a', '#1f5eff', '#0f9d58'];\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Teken een spiraal\n// Turtle-schilderij\n// Laat een schildpad een kleurrijk kunstwerk tekenen.\n// Categorie: Kunst & Creatief\n\nconst state = {\n  project: 'Turtle-schilderij',\n  categorie: 'Kunst & Creatief',\n  functies: [],\n  log: [],\n  voltooid: 0\n};"
       },
       {
         "title": "Voeg willekeur toe",
         "text": "Random maakt elk kunstwerk uniek.",
-        "code": "// Voeg willekeur toe\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 3: Voeg willekeur toe\n// Turtle-schilderij\n// Laat een schildpad een kleurrijk kunstwerk tekenen.\n// Categorie: Kunst & Creatief\n\nconst state = {\n  project: 'Turtle-schilderij',\n  categorie: 'Kunst & Creatief',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Laat een schildpad een kleurrijk kunstwerk tekenen.');\n  // Stap 1: Start turtle\n  // Stap 2: Teken een spiraal\n  // Stap 3: Voeg willekeur toe\n  // Stap 4: Bewaar het resultaat\n  // Stap 5: Experimenteer met kleuren\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Bewaar het resultaat",
         "text": "Sla je kunstwerk op als afbeelding.",
-        "code": "// Bewaar het resultaat\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 4: Bewaar het resultaat\n// Turtle-schilderij\n// Laat een schildpad een kleurrijk kunstwerk tekenen.\n// Categorie: Kunst & Creatief\n\nconst state = {\n  project: 'Turtle-schilderij',\n  categorie: 'Kunst & Creatief',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Laat een schildpad een kleurrijk kunstwerk tekenen.');\n  // Stap 1: Start turtle\n  // Stap 2: Teken een spiraal\n  // Stap 3: Voeg willekeur toe\n  // Stap 4: Bewaar het resultaat\n  // Stap 5: Experimenteer met kleuren\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Experimenteer met kleuren",
         "text": "Gebruik een eigen palet in plaats van de standaardkleuren.",
-        "code": "// Experimenteer met kleuren\n// Start turtle\n// Turtle-schilderij - EasyCodey\n// Laat een schildpad een kleurrijk kunstwerk tekenen.\n// Teken een spiraal\nconst kleuren = ['#ff6b4a', '#1f5eff', '#0f9d58'];\n\nfunction maakPatroon(aantal) {\n// Voeg willekeur toe\nreturn Array.from({ length: aantal }, (_, i) => kleuren[i % kleuren.length]);\n}\n// Bewaar het resultaat\nconsole.log('Turtle-schilderij');\nconsole.log(maakPatroon(9).join(' '));\n// Experimenteer met kleuren\n// Stap 5"
+        "code": "// Stap 5: Experimenteer met kleuren\n// Turtle-schilderij\n// Laat een schildpad een kleurrijk kunstwerk tekenen.\n// Categorie: Kunst & Creatief\n\nconst state = {\n  project: 'Turtle-schilderij',\n  categorie: 'Kunst & Creatief',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Laat een schildpad een kleurrijk kunstwerk tekenen.');\n  // Stap 1: Start turtle\n  // Stap 2: Teken een spiraal\n  // Stap 3: Voeg willekeur toe\n  // Stap 4: Bewaar het resultaat\n  // Stap 5: Experimenteer met kleuren\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -3977,27 +3977,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Teken een driehoek",
         "text": "Een lus met een groeiend aantal sterren maakt een driehoek.",
-        "code": "// Teken een driehoek\nconst project = 'ASCII-kunst';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Teken een driehoek\n// ASCII-kunst\n// Maak letters en patronen met alleen teksttekens.\n// Categorie: Kunst & Creatief"
       },
       {
         "title": "Maak een tekstbanner",
         "text": "Herhaal elk teken en voeg een rand toe.",
-        "code": "// Maak een tekstbanner\nconst voorbeeldData = ['#ff6b4a', '#1f5eff', '#0f9d58'];\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Maak een tekstbanner\n// ASCII-kunst\n// Maak letters en patronen met alleen teksttekens.\n// Categorie: Kunst & Creatief\n\nconst state = {\n  project: 'ASCII-kunst',\n  categorie: 'Kunst & Creatief',\n  functies: [],\n  log: [],\n  voltooid: 0\n};"
       },
       {
         "title": "Lees tekst van de gebruiker",
         "text": "Gebruik een korte vraag en val terug op een standaardtekst.",
-        "code": "// Lees tekst van de gebruiker\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 3: Lees tekst van de gebruiker\n// ASCII-kunst\n// Maak letters en patronen met alleen teksttekens.\n// Categorie: Kunst & Creatief\n\nconst state = {\n  project: 'ASCII-kunst',\n  categorie: 'Kunst & Creatief',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Maak letters en patronen met alleen teksttekens.');\n  // Stap 1: Teken een driehoek\n  // Stap 2: Maak een tekstbanner\n  // Stap 3: Lees tekst van de gebruiker\n  // Stap 4: Maak een patroon\n  // Stap 5: Bewaar je kunst\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Maak een patroon",
         "text": "Combineer meerdere tekens tot een herhaalbaar motief.",
-        "code": "// Maak een patroon\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 4: Maak een patroon\n// ASCII-kunst\n// Maak letters en patronen met alleen teksttekens.\n// Categorie: Kunst & Creatief\n\nconst state = {\n  project: 'ASCII-kunst',\n  categorie: 'Kunst & Creatief',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Maak letters en patronen met alleen teksttekens.');\n  // Stap 1: Teken een driehoek\n  // Stap 2: Maak een tekstbanner\n  // Stap 3: Lees tekst van de gebruiker\n  // Stap 4: Maak een patroon\n  // Stap 5: Bewaar je kunst\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Bewaar je kunst",
         "text": "Schrijf de uitvoer naar een tekstbestand.",
-        "code": "// Bewaar je kunst\n// Teken een driehoek\n// ASCII-kunst - EasyCodey\n// Maak letters en patronen met alleen teksttekens.\n// Maak een tekstbanner\nconst kleuren = ['#ff6b4a', '#1f5eff', '#0f9d58'];\n\nfunction maakPatroon(aantal) {\n// Lees tekst van de gebruiker\nreturn Array.from({ length: aantal }, (_, i) => kleuren[i % kleuren.length]);\n}\n// Maak een patroon\nconsole.log('ASCII-kunst');\nconsole.log(maakPatroon(9).join(' '));\n// Bewaar je kunst\n// Stap 5"
+        "code": "// Stap 5: Bewaar je kunst\n// ASCII-kunst\n// Maak letters en patronen met alleen teksttekens.\n// Categorie: Kunst & Creatief\n\nconst state = {\n  project: 'ASCII-kunst',\n  categorie: 'Kunst & Creatief',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Maak letters en patronen met alleen teksttekens.');\n  // Stap 1: Teken een driehoek\n  // Stap 2: Maak een tekstbanner\n  // Stap 3: Lees tekst van de gebruiker\n  // Stap 4: Maak een patroon\n  // Stap 5: Bewaar je kunst\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -4029,27 +4029,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak een hexkleur",
         "text": "Een hexcode bestaat uit drie paren: rood, groen en blauw.",
-        "code": "// Maak een hexkleur\nconst project = 'Kleurenpalet-generator';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Maak een hexkleur\n// Kleurenpalet-generator\n// Genereer mooie kleurenpaletten met hexcodes.\n// Categorie: Kunst & Creatief"
       },
       {
         "title": "Genereer een basiskleur",
         "text": "Kies willekeurige waarden tussen 0 en 255.",
-        "code": "// Genereer een basiskleur\nconst voorbeeldData = ['#ff6b4a', '#1f5eff', '#0f9d58'];\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Genereer een basiskleur\n// Kleurenpalet-generator\n// Genereer mooie kleurenpaletten met hexcodes.\n// Categorie: Kunst & Creatief\n\nconst state = {\n  project: 'Kleurenpalet-generator',\n  categorie: 'Kunst & Creatief',\n  functies: [],\n  log: [],\n  voltooid: 0\n};"
       },
       {
         "title": "Maak een palet",
         "text": "Verschuif de basiskleur per stap en houd de waarden binnen bereik.",
-        "code": "// Maak een palet\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 3: Maak een palet\n// Kleurenpalet-generator\n// Genereer mooie kleurenpaletten met hexcodes.\n// Categorie: Kunst & Creatief\n\nconst state = {\n  project: 'Kleurenpalet-generator',\n  categorie: 'Kunst & Creatief',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Genereer mooie kleurenpaletten met hexcodes.');\n  // Stap 1: Maak een hexkleur\n  // Stap 2: Genereer een basiskleur\n  // Stap 3: Maak een palet\n  // Stap 4: Toon het palet\n  // Stap 5: Sla het palet op\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Toon het palet",
         "text": "Een blok met blokjes maakt het resultaat zichtbaar in de terminal.",
-        "code": "// Toon het palet\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 4: Toon het palet\n// Kleurenpalet-generator\n// Genereer mooie kleurenpaletten met hexcodes.\n// Categorie: Kunst & Creatief\n\nconst state = {\n  project: 'Kleurenpalet-generator',\n  categorie: 'Kunst & Creatief',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Genereer mooie kleurenpaletten met hexcodes.');\n  // Stap 1: Maak een hexkleur\n  // Stap 2: Genereer een basiskleur\n  // Stap 3: Maak een palet\n  // Stap 4: Toon het palet\n  // Stap 5: Sla het palet op\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Sla het palet op",
         "text": "Bewaar de hexcodes in een tekstbestand.",
-        "code": "// Sla het palet op\n// Maak een hexkleur\n// Kleurenpalet-generator - EasyCodey\n// Genereer mooie kleurenpaletten met hexcodes.\n// Genereer een basiskleur\nconst kleuren = ['#ff6b4a', '#1f5eff', '#0f9d58'];\n\nfunction maakPatroon(aantal) {\n// Maak een palet\nreturn Array.from({ length: aantal }, (_, i) => kleuren[i % kleuren.length]);\n}\n// Toon het palet\nconsole.log('Kleurenpalet-generator');\nconsole.log(maakPatroon(9).join(' '));\n// Sla het palet op\n// Stap 5"
+        "code": "// Stap 5: Sla het palet op\n// Kleurenpalet-generator\n// Genereer mooie kleurenpaletten met hexcodes.\n// Categorie: Kunst & Creatief\n\nconst state = {\n  project: 'Kleurenpalet-generator',\n  categorie: 'Kunst & Creatief',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Genereer mooie kleurenpaletten met hexcodes.');\n  // Stap 1: Maak een hexkleur\n  // Stap 2: Genereer een basiskleur\n  // Stap 3: Maak een palet\n  // Stap 4: Toon het palet\n  // Stap 5: Sla het palet op\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -4081,27 +4081,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Kies een patroon",
         "text": "Een eenvoudige functie bepaalt de kleur per vakje.",
-        "code": "// Kies een patroon\nconst project = 'Mozaïek-maker';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Kies een patroon\n// Mozaïek-maker\n// Maak een mozaïek van gekleurde vierkantjes.\n// Categorie: Kunst & Creatief"
       },
       {
         "title": "Bouw de SVG",
         "text": "SVG is tekst en werkt in elke browser.",
-        "code": "// Bouw de SVG\nconst voorbeeldData = ['#ff6b4a', '#1f5eff', '#0f9d58'];\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Bouw de SVG\n// Mozaïek-maker\n// Maak een mozaïek van gekleurde vierkantjes.\n// Categorie: Kunst & Creatief\n\nconst state = {\n  project: 'Mozaïek-maker',\n  categorie: 'Kunst & Creatief',\n  functies: [],\n  log: [],\n  voltooid: 0\n};"
       },
       {
         "title": "Schrijf het bestand",
         "text": "Open het resultaat daarna in je browser.",
-        "code": "// Schrijf het bestand\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 3: Schrijf het bestand\n// Mozaïek-maker\n// Maak een mozaïek van gekleurde vierkantjes.\n// Categorie: Kunst & Creatief\n\nconst state = {\n  project: 'Mozaïek-maker',\n  categorie: 'Kunst & Creatief',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Maak een mozaïek van gekleurde vierkantjes.');\n  // Stap 1: Kies een patroon\n  // Stap 2: Bouw de SVG\n  // Stap 3: Schrijf het bestand\n  // Stap 4: Maak het interessanter\n  // Stap 5: Voeg een titel toe\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Maak het interessanter",
         "text": "Gebruik diagonalen en afstand tot het midden.",
-        "code": "// Maak het interessanter\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 4: Maak het interessanter\n// Mozaïek-maker\n// Maak een mozaïek van gekleurde vierkantjes.\n// Categorie: Kunst & Creatief\n\nconst state = {\n  project: 'Mozaïek-maker',\n  categorie: 'Kunst & Creatief',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Maak een mozaïek van gekleurde vierkantjes.');\n  // Stap 1: Kies een patroon\n  // Stap 2: Bouw de SVG\n  // Stap 3: Schrijf het bestand\n  // Stap 4: Maak het interessanter\n  // Stap 5: Voeg een titel toe\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Voeg een titel toe",
         "text": "Met tekst in de SVG maak je er een poster van.",
-        "code": "// Voeg een titel toe\n// Kies een patroon\n// Mozaïek-maker - EasyCodey\n// Maak een mozaïek van gekleurde vierkantjes.\n// Bouw de SVG\nconst kleuren = ['#ff6b4a', '#1f5eff', '#0f9d58'];\n\nfunction maakPatroon(aantal) {\n// Schrijf het bestand\nreturn Array.from({ length: aantal }, (_, i) => kleuren[i % kleuren.length]);\n}\n// Maak het interessanter\nconsole.log('Mozaïek-maker');\nconsole.log(maakPatroon(9).join(' '));\n// Voeg een titel toe\n// Stap 5"
+        "code": "// Stap 5: Voeg een titel toe\n// Mozaïek-maker\n// Maak een mozaïek van gekleurde vierkantjes.\n// Categorie: Kunst & Creatief\n\nconst state = {\n  project: 'Mozaïek-maker',\n  categorie: 'Kunst & Creatief',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Maak een mozaïek van gekleurde vierkantjes.');\n  // Stap 1: Kies een patroon\n  // Stap 2: Bouw de SVG\n  // Stap 3: Schrijf het bestand\n  // Stap 4: Maak het interessanter\n  // Stap 5: Voeg een titel toe\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -4133,27 +4133,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Test één punt",
         "text": "De Mandelbrot-set herhaalt z = z² + c en kijkt of z ontsnapt.",
-        "code": "// Test één punt\nconst project = 'Fractal-kunst';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Test één punt\n// Fractal-kunst\n// Teken de Mandelbrot-set als kleurrijke afbeelding.\n// Categorie: Kunst & Creatief"
       },
       {
         "title": "Maak een kleur",
         "text": "Koppel het aantal iteraties aan een kleur.",
-        "code": "// Maak een kleur\nconst voorbeeldData = ['#ff6b4a', '#1f5eff', '#0f9d58'];\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Maak een kleur\n// Fractal-kunst\n// Teken de Mandelbrot-set als kleurrijke afbeelding.\n// Categorie: Kunst & Creatief\n\nconst state = {\n  project: 'Fractal-kunst',\n  categorie: 'Kunst & Creatief',\n  functies: [],\n  log: [],\n  voltooid: 0\n};"
       },
       {
         "title": "Bereken een klein beeld",
         "text": "Een lus over pixels is genoeg voor een eerste versie.",
-        "code": "// Bereken een klein beeld\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 3: Bereken een klein beeld\n// Fractal-kunst\n// Teken de Mandelbrot-set als kleurrijke afbeelding.\n// Categorie: Kunst & Creatief\n\nconst state = {\n  project: 'Fractal-kunst',\n  categorie: 'Kunst & Creatief',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Teken de Mandelbrot-set als kleurrijke afbeelding.');\n  // Stap 1: Test één punt\n  // Stap 2: Maak een kleur\n  // Stap 3: Bereken een klein beeld\n  // Stap 4: Schrijf een PPM-bestand\n  // Stap 5: Zoom in\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Schrijf een PPM-bestand",
         "text": "PPM is een simpel tekstformaat dat veel viewers openen.",
-        "code": "// Schrijf een PPM-bestand\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 4: Schrijf een PPM-bestand\n// Fractal-kunst\n// Teken de Mandelbrot-set als kleurrijke afbeelding.\n// Categorie: Kunst & Creatief\n\nconst state = {\n  project: 'Fractal-kunst',\n  categorie: 'Kunst & Creatief',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Teken de Mandelbrot-set als kleurrijke afbeelding.');\n  // Stap 1: Test één punt\n  // Stap 2: Maak een kleur\n  // Stap 3: Bereken een klein beeld\n  // Stap 4: Schrijf een PPM-bestand\n  // Stap 5: Zoom in\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Zoom in",
         "text": "Verklein het bereik rond een interessant punt.",
-        "code": "// Zoom in\n// Test één punt\n// Fractal-kunst - EasyCodey\n// Teken de Mandelbrot-set als kleurrijke afbeelding.\n// Maak een kleur\nconst kleuren = ['#ff6b4a', '#1f5eff', '#0f9d58'];\n\nfunction maakPatroon(aantal) {\n// Bereken een klein beeld\nreturn Array.from({ length: aantal }, (_, i) => kleuren[i % kleuren.length]);\n}\n// Schrijf een PPM-bestand\nconsole.log('Fractal-kunst');\nconsole.log(maakPatroon(9).join(' '));\n// Zoom in\n// Stap 5"
+        "code": "// Stap 5: Zoom in\n// Fractal-kunst\n// Teken de Mandelbrot-set als kleurrijke afbeelding.\n// Categorie: Kunst & Creatief\n\nconst state = {\n  project: 'Fractal-kunst',\n  categorie: 'Kunst & Creatief',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Teken de Mandelbrot-set als kleurrijke afbeelding.');\n  // Stap 1: Test één punt\n  // Stap 2: Maak een kleur\n  // Stap 3: Bereken een klein beeld\n  // Stap 4: Schrijf een PPM-bestand\n  // Stap 5: Zoom in\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -4185,27 +4185,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Open de foto",
         "text": "Canvas leest bijna elk beeldformaat.",
-        "code": "// Open de foto\nconst project = 'Pixel-art converter';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Open de foto\n// Pixel-art converter\n// Zet een foto om naar pixel-art.\n// Categorie: Kunst & Creatief"
       },
       {
         "title": "Verklein en vergroot",
         "text": "Eerst verkleinen en daarna met nearest-neighbor vergroten geeft harde pixels.",
-        "code": "// Verklein en vergroot\nconst voorbeeldData = ['#ff6b4a', '#1f5eff', '#0f9d58'];\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Verklein en vergroot\n// Pixel-art converter\n// Zet een foto om naar pixel-art.\n// Categorie: Kunst & Creatief\n\nconst state = {\n  project: 'Pixel-art converter',\n  categorie: 'Kunst & Creatief',\n  functies: [],\n  log: [],\n  voltooid: 0\n};"
       },
       {
         "title": "Beperk het aantal kleuren",
         "text": "Minder kleuren maken het resultaat grafischer.",
-        "code": "// Beperk het aantal kleuren\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 3: Beperk het aantal kleuren\n// Pixel-art converter\n// Zet een foto om naar pixel-art.\n// Categorie: Kunst & Creatief\n\nconst state = {\n  project: 'Pixel-art converter',\n  categorie: 'Kunst & Creatief',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Zet een foto om naar pixel-art.');\n  // Stap 1: Open de foto\n  // Stap 2: Verklein en vergroot\n  // Stap 3: Beperk het aantal kleuren\n  // Stap 4: Maak een poster\n  // Stap 5: Test verschillende groottes\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Maak een poster",
         "text": "Voeg een achtergrond en rand toe met ImageOps.",
-        "code": "// Maak een poster\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 4: Maak een poster\n// Pixel-art converter\n// Zet een foto om naar pixel-art.\n// Categorie: Kunst & Creatief\n\nconst state = {\n  project: 'Pixel-art converter',\n  categorie: 'Kunst & Creatief',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Zet een foto om naar pixel-art.');\n  // Stap 1: Open de foto\n  // Stap 2: Verklein en vergroot\n  // Stap 3: Beperk het aantal kleuren\n  // Stap 4: Maak een poster\n  // Stap 5: Test verschillende groottes\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Test verschillende groottes",
         "text": "Kleinere tussenstappen geven grovere pixels.",
-        "code": "// Test verschillende groottes\n// Open de foto\n// Pixel-art converter - EasyCodey\n// Zet een foto om naar pixel-art.\n// Verklein en vergroot\nconst kleuren = ['#ff6b4a', '#1f5eff', '#0f9d58'];\n\nfunction maakPatroon(aantal) {\n// Beperk het aantal kleuren\nreturn Array.from({ length: aantal }, (_, i) => kleuren[i % kleuren.length]);\n}\n// Maak een poster\nconsole.log('Pixel-art converter');\nconsole.log(maakPatroon(9).join(' '));\n// Test verschillende groottes\n// Stap 5"
+        "code": "// Stap 5: Test verschillende groottes\n// Pixel-art converter\n// Zet een foto om naar pixel-art.\n// Categorie: Kunst & Creatief\n\nconst state = {\n  project: 'Pixel-art converter',\n  categorie: 'Kunst & Creatief',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Zet een foto om naar pixel-art.');\n  // Stap 1: Open de foto\n  // Stap 2: Verklein en vergroot\n  // Stap 3: Beperk het aantal kleuren\n  // Stap 4: Maak een poster\n  // Stap 5: Test verschillende groottes\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -4237,27 +4237,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Verzamel woorden",
         "text": "Gebruik drie lijsten met zelfstandige naamwoorden, werkwoorden en bijvoeglijke naamwoorden.",
-        "code": "// Verzamel woorden\nconst project = 'Gedichtengenerator';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Verzamel woorden\n// Gedichtengenerator\n// Laat JavaScript grappige of mooie gedichten maken.\n// Categorie: Kunst & Creatief"
       },
       {
         "title": "Maak een regel",
         "text": "Kies één woord uit elke lijst.",
-        "code": "// Maak een regel\nconst voorbeeldData = ['#ff6b4a', '#1f5eff', '#0f9d58'];\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Maak een regel\n// Gedichtengenerator\n// Laat JavaScript grappige of mooie gedichten maken.\n// Categorie: Kunst & Creatief\n\nconst state = {\n  project: 'Gedichtengenerator',\n  categorie: 'Kunst & Creatief',\n  functies: [],\n  log: [],\n  voltooid: 0\n};"
       },
       {
         "title": "Maak een gedicht",
         "text": "Combineer vier regels en houd ruimte voor een titel.",
-        "code": "// Maak een gedicht\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 3: Maak een gedicht\n// Gedichtengenerator\n// Laat JavaScript grappige of mooie gedichten maken.\n// Categorie: Kunst & Creatief\n\nconst state = {\n  project: 'Gedichtengenerator',\n  categorie: 'Kunst & Creatief',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Laat JavaScript grappige of mooie gedichten maken.');\n  // Stap 1: Verzamel woorden\n  // Stap 2: Maak een regel\n  // Stap 3: Maak een gedicht\n  // Stap 4: Bewaar je gedicht\n  // Stap 5: Maak het persoonlijk\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Bewaar je gedicht",
         "text": "Schrijf het resultaat naar een bestand.",
-        "code": "// Bewaar je gedicht\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 4: Bewaar je gedicht\n// Gedichtengenerator\n// Laat JavaScript grappige of mooie gedichten maken.\n// Categorie: Kunst & Creatief\n\nconst state = {\n  project: 'Gedichtengenerator',\n  categorie: 'Kunst & Creatief',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Laat JavaScript grappige of mooie gedichten maken.');\n  // Stap 1: Verzamel woorden\n  // Stap 2: Maak een regel\n  // Stap 3: Maak een gedicht\n  // Stap 4: Bewaar je gedicht\n  // Stap 5: Maak het persoonlijk\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Maak het persoonlijk",
         "text": "Vraag de gebruiker om een thema en filter de woorden.",
-        "code": "// Maak het persoonlijk\n// Verzamel woorden\n// Gedichtengenerator - EasyCodey\n// Laat JavaScript grappige of mooie gedichten maken.\n// Maak een regel\nconst kleuren = ['#ff6b4a', '#1f5eff', '#0f9d58'];\n\nfunction maakPatroon(aantal) {\n// Maak een gedicht\nreturn Array.from({ length: aantal }, (_, i) => kleuren[i % kleuren.length]);\n}\n// Bewaar je gedicht\nconsole.log('Gedichtengenerator');\nconsole.log(maakPatroon(9).join(' '));\n// Maak het persoonlijk\n// Stap 5"
+        "code": "// Stap 5: Maak het persoonlijk\n// Gedichtengenerator\n// Laat JavaScript grappige of mooie gedichten maken.\n// Categorie: Kunst & Creatief\n\nconst state = {\n  project: 'Gedichtengenerator',\n  categorie: 'Kunst & Creatief',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Laat JavaScript grappige of mooie gedichten maken.');\n  // Stap 1: Verzamel woorden\n  // Stap 2: Maak een regel\n  // Stap 3: Maak een gedicht\n  // Stap 4: Bewaar je gedicht\n  // Stap 5: Maak het persoonlijk\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -4289,27 +4289,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak een canvas",
         "text": "Een leeg beeld met een achtergrondkleur is je poster.",
-        "code": "// Maak een canvas\nconst project = 'Poster-generator';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Maak een canvas\n// Poster-generator\n// Maak een poster met tekst en vormen als PNG.\n// Categorie: Kunst & Creatief"
       },
       {
         "title": "Teken vormen",
         "text": "Rechthoeken en cirkels geven de poster ritme.",
-        "code": "// Teken vormen\nconst voorbeeldData = ['#ff6b4a', '#1f5eff', '#0f9d58'];\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Teken vormen\n// Poster-generator\n// Maak een poster met tekst en vormen als PNG.\n// Categorie: Kunst & Creatief\n\nconst state = {\n  project: 'Poster-generator',\n  categorie: 'Kunst & Creatief',\n  functies: [],\n  log: [],\n  voltooid: 0\n};"
       },
       {
         "title": "Voeg tekst toe",
         "text": "Gebruik een systeemfont of een eigen TTF-bestand.",
-        "code": "// Voeg tekst toe\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 3: Voeg tekst toe\n// Poster-generator\n// Maak een poster met tekst en vormen als PNG.\n// Categorie: Kunst & Creatief\n\nconst state = {\n  project: 'Poster-generator',\n  categorie: 'Kunst & Creatief',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Maak een poster met tekst en vormen als PNG.');\n  // Stap 1: Maak een canvas\n  // Stap 2: Teken vormen\n  // Stap 3: Voeg tekst toe\n  // Stap 4: Sla de poster op\n  // Stap 5: Maak varianten\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Sla de poster op",
         "text": "PNG is scherp en ondersteunt veel kleuren.",
-        "code": "// Sla de poster op\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 4: Sla de poster op\n// Poster-generator\n// Maak een poster met tekst en vormen als PNG.\n// Categorie: Kunst & Creatief\n\nconst state = {\n  project: 'Poster-generator',\n  categorie: 'Kunst & Creatief',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Maak een poster met tekst en vormen als PNG.');\n  // Stap 1: Maak een canvas\n  // Stap 2: Teken vormen\n  // Stap 3: Voeg tekst toe\n  // Stap 4: Sla de poster op\n  // Stap 5: Maak varianten\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Maak varianten",
         "text": "Verander de kleuren en tekst per run.",
-        "code": "// Maak varianten\n// Maak een canvas\n// Poster-generator - EasyCodey\n// Maak een poster met tekst en vormen als PNG.\n// Teken vormen\nconst kleuren = ['#ff6b4a', '#1f5eff', '#0f9d58'];\n\nfunction maakPatroon(aantal) {\n// Voeg tekst toe\nreturn Array.from({ length: aantal }, (_, i) => kleuren[i % kleuren.length]);\n}\n// Sla de poster op\nconsole.log('Poster-generator');\nconsole.log(maakPatroon(9).join(' '));\n// Maak varianten\n// Stap 5"
+        "code": "// Stap 5: Maak varianten\n// Poster-generator\n// Maak een poster met tekst en vormen als PNG.\n// Categorie: Kunst & Creatief\n\nconst state = {\n  project: 'Poster-generator',\n  categorie: 'Kunst & Creatief',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Maak een poster met tekst en vormen als PNG.');\n  // Stap 1: Maak een canvas\n  // Stap 2: Teken vormen\n  // Stap 3: Voeg tekst toe\n  // Stap 4: Sla de poster op\n  // Stap 5: Maak varianten\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -4341,27 +4341,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak één toon",
         "text": "Een sinusgolf met een vaste frequentie klinkt als een toon.",
-        "code": "// Maak één toon\nconst project = 'Muziek-generator';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Maak één toon\n// Muziek-generator\n// Schrijf een kort muziekstuk als WAV-bestand.\n// Categorie: Kunst & Creatief"
       },
       {
         "title": "Schrijf een WAV-bestand",
         "text": "De wave-module schrijft de header en de samples.",
-        "code": "// Schrijf een WAV-bestand\nconst voorbeeldData = ['#ff6b4a', '#1f5eff', '#0f9d58'];\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Schrijf een WAV-bestand\n// Muziek-generator\n// Schrijf een kort muziekstuk als WAV-bestand.\n// Categorie: Kunst & Creatief\n\nconst state = {\n  project: 'Muziek-generator',\n  categorie: 'Kunst & Creatief',\n  functies: [],\n  log: [],\n  voltooid: 0\n};"
       },
       {
         "title": "Maak een melodie",
         "text": "Zet meerdere noten achter elkaar.",
-        "code": "// Maak een melodie\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 3: Maak een melodie\n// Muziek-generator\n// Schrijf een kort muziekstuk als WAV-bestand.\n// Categorie: Kunst & Creatief\n\nconst state = {\n  project: 'Muziek-generator',\n  categorie: 'Kunst & Creatief',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Schrijf een kort muziekstuk als WAV-bestand.');\n  // Stap 1: Maak één toon\n  // Stap 2: Schrijf een WAV-bestand\n  // Stap 3: Maak een melodie\n  // Stap 4: Voeg een fade toe\n  // Stap 5: Experimenteer met akkoorden\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Voeg een fade toe",
         "text": "Een fade voorkomt klikken aan het begin en einde.",
-        "code": "// Voeg een fade toe\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 4: Voeg een fade toe\n// Muziek-generator\n// Schrijf een kort muziekstuk als WAV-bestand.\n// Categorie: Kunst & Creatief\n\nconst state = {\n  project: 'Muziek-generator',\n  categorie: 'Kunst & Creatief',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Schrijf een kort muziekstuk als WAV-bestand.');\n  // Stap 1: Maak één toon\n  // Stap 2: Schrijf een WAV-bestand\n  // Stap 3: Maak een melodie\n  // Stap 4: Voeg een fade toe\n  // Stap 5: Experimenteer met akkoorden\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Experimenteer met akkoorden",
         "text": "Tel twee frequenties op voor een rijkere klank.",
-        "code": "// Experimenteer met akkoorden\n// Maak één toon\n// Muziek-generator - EasyCodey\n// Schrijf een kort muziekstuk als WAV-bestand.\n// Schrijf een WAV-bestand\nconst kleuren = ['#ff6b4a', '#1f5eff', '#0f9d58'];\n\nfunction maakPatroon(aantal) {\n// Maak een melodie\nreturn Array.from({ length: aantal }, (_, i) => kleuren[i % kleuren.length]);\n}\n// Voeg een fade toe\nconsole.log('Muziek-generator');\nconsole.log(maakPatroon(9).join(' '));\n// Experimenteer met akkoorden\n// Stap 5"
+        "code": "// Stap 5: Experimenteer met akkoorden\n// Muziek-generator\n// Schrijf een kort muziekstuk als WAV-bestand.\n// Categorie: Kunst & Creatief\n\nconst state = {\n  project: 'Muziek-generator',\n  categorie: 'Kunst & Creatief',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Schrijf een kort muziekstuk als WAV-bestand.');\n  // Stap 1: Maak één toon\n  // Stap 2: Schrijf een WAV-bestand\n  // Stap 3: Maak een melodie\n  // Stap 4: Voeg een fade toe\n  // Stap 5: Experimenteer met akkoorden\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -4393,27 +4393,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak één frame",
         "text": "Teken een cirkel op een canvas.",
-        "code": "// Maak één frame\nconst project = 'Frame-animatie';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Maak één frame\n// Frame-animatie\n// Maak een bewegende animatie uit losse frames.\n// Categorie: Kunst & Creatief"
       },
       {
         "title": "Genereer een reeks",
         "text": "Verschuif de cirkel met een sinus voor een vloeiende beweging.",
-        "code": "// Genereer een reeks\nconst voorbeeldData = ['#ff6b4a', '#1f5eff', '#0f9d58'];\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Genereer een reeks\n// Frame-animatie\n// Maak een bewegende animatie uit losse frames.\n// Categorie: Kunst & Creatief\n\nconst state = {\n  project: 'Frame-animatie',\n  categorie: 'Kunst & Creatief',\n  functies: [],\n  log: [],\n  voltooid: 0\n};"
       },
       {
         "title": "Maak een GIF",
         "text": "Canvas kan frames samenvoegen tot een animatie.",
-        "code": "// Maak een GIF\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 3: Maak een GIF\n// Frame-animatie\n// Maak een bewegende animatie uit losse frames.\n// Categorie: Kunst & Creatief\n\nconst state = {\n  project: 'Frame-animatie',\n  categorie: 'Kunst & Creatief',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Maak een bewegende animatie uit losse frames.');\n  // Stap 1: Maak één frame\n  // Stap 2: Genereer een reeks\n  // Stap 3: Maak een GIF\n  // Stap 4: Voeg kleur toe\n  // Stap 5: Test de animatie\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Voeg kleur toe",
         "text": "Laat de kleur meebewegen met de positie.",
-        "code": "// Voeg kleur toe\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 4: Voeg kleur toe\n// Frame-animatie\n// Maak een bewegende animatie uit losse frames.\n// Categorie: Kunst & Creatief\n\nconst state = {\n  project: 'Frame-animatie',\n  categorie: 'Kunst & Creatief',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Maak een bewegende animatie uit losse frames.');\n  // Stap 1: Maak één frame\n  // Stap 2: Genereer een reeks\n  // Stap 3: Maak een GIF\n  // Stap 4: Voeg kleur toe\n  // Stap 5: Test de animatie\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Test de animatie",
         "text": "Open de GIF in je browser of in een image viewer.",
-        "code": "// Test de animatie\n// Maak één frame\n// Frame-animatie - EasyCodey\n// Maak een bewegende animatie uit losse frames.\n// Genereer een reeks\nconst kleuren = ['#ff6b4a', '#1f5eff', '#0f9d58'];\n\nfunction maakPatroon(aantal) {\n// Maak een GIF\nreturn Array.from({ length: aantal }, (_, i) => kleuren[i % kleuren.length]);\n}\n// Voeg kleur toe\nconsole.log('Frame-animatie');\nconsole.log(maakPatroon(9).join(' '));\n// Test de animatie\n// Stap 5"
+        "code": "// Stap 5: Test de animatie\n// Frame-animatie\n// Maak een bewegende animatie uit losse frames.\n// Categorie: Kunst & Creatief\n\nconst state = {\n  project: 'Frame-animatie',\n  categorie: 'Kunst & Creatief',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Maak een bewegende animatie uit losse frames.');\n  // Stap 1: Maak één frame\n  // Stap 2: Genereer een reeks\n  // Stap 3: Maak een GIF\n  // Stap 4: Voeg kleur toe\n  // Stap 5: Test de animatie\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -4445,27 +4445,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Stel een vraag",
         "text": "Kies twee getallen en bereken het juiste antwoord.",
-        "code": "// Stel een vraag\nconst project = 'Tafels oefenen';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Stel een vraag\n// Tafels oefenen\n// Oefen de tafels met willekeurige vragen en feedback.\n// Categorie: Onderwijs"
       },
       {
         "title": "Controleer het antwoord",
         "text": "Geef uitleg bij een fout antwoord.",
-        "code": "// Controleer het antwoord\nconst voorbeeldData = ['Vraag 1', 'Vraag 2'];\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Controleer het antwoord\n// Tafels oefenen\n// Oefen de tafels met willekeurige vragen en feedback.\n// Categorie: Onderwijs\n\nconst state = {\n  project: 'Tafels oefenen',\n  categorie: 'Onderwijs',\n  functies: [],\n  log: [],\n  voltooid: 0\n};"
       },
       {
         "title": "Maak een oefenreeks",
         "text": "Herhaal tien vragen en houd de score bij.",
-        "code": "// Maak een oefenreeks\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 3: Maak een oefenreeks\n// Tafels oefenen\n// Oefen de tafels met willekeurige vragen en feedback.\n// Categorie: Onderwijs\n\nconst state = {\n  project: 'Tafels oefenen',\n  categorie: 'Onderwijs',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Oefen de tafels met willekeurige vragen en feedback.');\n  // Stap 1: Stel een vraag\n  // Stap 2: Controleer het antwoord\n  // Stap 3: Maak een oefenreeks\n  // Stap 4: Valideer de invoer\n  // Stap 5: Kies een moeilijkheidsgraad\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Valideer de invoer",
         "text": "Vang fouten op als iemand letters typt.",
-        "code": "// Valideer de invoer\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 4: Valideer de invoer\n// Tafels oefenen\n// Oefen de tafels met willekeurige vragen en feedback.\n// Categorie: Onderwijs\n\nconst state = {\n  project: 'Tafels oefenen',\n  categorie: 'Onderwijs',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Oefen de tafels met willekeurige vragen en feedback.');\n  // Stap 1: Stel een vraag\n  // Stap 2: Controleer het antwoord\n  // Stap 3: Maak een oefenreeks\n  // Stap 4: Valideer de invoer\n  // Stap 5: Kies een moeilijkheidsgraad\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Kies een moeilijkheidsgraad",
         "text": "Beperk de getallen voor beginners.",
-        "code": "// Kies een moeilijkheidsgraad\n// Stel een vraag\n// Tafels oefenen - EasyCodey\n// Oefen de tafels met willekeurige vragen en feedback.\n// Controleer het antwoord\nconst vragen = [\n  { vraag: 'Vraag 1', antwoord: 'A' },\n  { vraag: 'Vraag 2', antwoord: 'B' }\n// Maak een oefenreeks\n];\n\nlet score = 0;\n// Valideer de invoer\nvragen.forEach(v => {\n  console.log(v.vraag);\n  if (v.antwoord === 'A') score++;\n// Kies een moeilijkheidsgraad\n});\nconsole.log(`Score: ${score}/${vragen.length}`);"
+        "code": "// Stap 5: Kies een moeilijkheidsgraad\n// Tafels oefenen\n// Oefen de tafels met willekeurige vragen en feedback.\n// Categorie: Onderwijs\n\nconst state = {\n  project: 'Tafels oefenen',\n  categorie: 'Onderwijs',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Oefen de tafels met willekeurige vragen en feedback.');\n  // Stap 1: Stel een vraag\n  // Stap 2: Controleer het antwoord\n  // Stap 3: Maak een oefenreeks\n  // Stap 4: Valideer de invoer\n  // Stap 5: Kies een moeilijkheidsgraad\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -4497,27 +4497,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak de vragen",
         "text": "Bewaar het juiste woord en twee afleiders.",
-        "code": "// Maak de vragen\nconst project = 'Spellingquiz';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Maak de vragen\n// Spellingquiz\n// Oefen spelling met meerkeuzevragen.\n// Categorie: Onderwijs"
       },
       {
         "title": "Stel de vraag",
         "text": "Schud de opties en toon ze met letters.",
-        "code": "// Stel de vraag\nconst voorbeeldData = ['Vraag 1', 'Vraag 2'];\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Stel de vraag\n// Spellingquiz\n// Oefen spelling met meerkeuzevragen.\n// Categorie: Onderwijs\n\nconst state = {\n  project: 'Spellingquiz',\n  categorie: 'Onderwijs',\n  functies: [],\n  log: [],\n  voltooid: 0\n};"
       },
       {
         "title": "Controleer het antwoord",
         "text": "Vergelijk de gekozen letter met het juiste woord.",
-        "code": "// Controleer het antwoord\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 3: Controleer het antwoord\n// Spellingquiz\n// Oefen spelling met meerkeuzevragen.\n// Categorie: Onderwijs\n\nconst state = {\n  project: 'Spellingquiz',\n  categorie: 'Onderwijs',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Oefen spelling met meerkeuzevragen.');\n  // Stap 1: Maak de vragen\n  // Stap 2: Stel de vraag\n  // Stap 3: Controleer het antwoord\n  // Stap 4: Houd de score bij\n  // Stap 5: Lees vragen uit een bestand\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Houd de score bij",
         "text": "Tel de juiste antwoorden en toon een eindscore.",
-        "code": "// Houd de score bij\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 4: Houd de score bij\n// Spellingquiz\n// Oefen spelling met meerkeuzevragen.\n// Categorie: Onderwijs\n\nconst state = {\n  project: 'Spellingquiz',\n  categorie: 'Onderwijs',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Oefen spelling met meerkeuzevragen.');\n  // Stap 1: Maak de vragen\n  // Stap 2: Stel de vraag\n  // Stap 3: Controleer het antwoord\n  // Stap 4: Houd de score bij\n  // Stap 5: Lees vragen uit een bestand\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Lees vragen uit een bestand",
         "text": "Zo kun je de quiz uitbreiden zonder code te wijzigen.",
-        "code": "// Lees vragen uit een bestand\n// Maak de vragen\n// Spellingquiz - EasyCodey\n// Oefen spelling met meerkeuzevragen.\n// Stel de vraag\nconst vragen = [\n  { vraag: 'Vraag 1', antwoord: 'A' },\n  { vraag: 'Vraag 2', antwoord: 'B' }\n// Controleer het antwoord\n];\n\nlet score = 0;\n// Houd de score bij\nvragen.forEach(v => {\n  console.log(v.vraag);\n  if (v.antwoord === 'A') score++;\n// Lees vragen uit een bestand\n});\nconsole.log(`Score: ${score}/${vragen.length}`);"
+        "code": "// Stap 5: Lees vragen uit een bestand\n// Spellingquiz\n// Oefen spelling met meerkeuzevragen.\n// Categorie: Onderwijs\n\nconst state = {\n  project: 'Spellingquiz',\n  categorie: 'Onderwijs',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Oefen spelling met meerkeuzevragen.');\n  // Stap 1: Maak de vragen\n  // Stap 2: Stel de vraag\n  // Stap 3: Controleer het antwoord\n  // Stap 4: Houd de score bij\n  // Stap 5: Lees vragen uit een bestand\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -4549,27 +4549,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Start de timer",
         "text": "Onthoud de starttijd en bereken de resterende seconden.",
-        "code": "// Start de timer\nconst project = 'Rekenracer';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Start de timer\n// Rekenracer\n// Los zoveel mogelijk sommen op binnen 60 seconden.\n// Categorie: Onderwijs"
       },
       {
         "title": "Stel sommen",
         "text": "Kies een bewerking en twee getallen.",
-        "code": "// Stel sommen\nconst voorbeeldData = ['Vraag 1', 'Vraag 2'];\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Stel sommen\n// Rekenracer\n// Los zoveel mogelijk sommen op binnen 60 seconden.\n// Categorie: Onderwijs\n\nconst state = {\n  project: 'Rekenracer',\n  categorie: 'Onderwijs',\n  functies: [],\n  log: [],\n  voltooid: 0\n};"
       },
       {
         "title": "Blijf vragen tot de tijd om is",
         "text": "Controleer de tijd aan het begin van elke ronde.",
-        "code": "// Blijf vragen tot de tijd om is\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 3: Blijf vragen tot de tijd om is\n// Rekenracer\n// Los zoveel mogelijk sommen op binnen 60 seconden.\n// Categorie: Onderwijs\n\nconst state = {\n  project: 'Rekenracer',\n  categorie: 'Onderwijs',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Los zoveel mogelijk sommen op binnen 60 seconden.');\n  // Stap 1: Start de timer\n  // Stap 2: Stel sommen\n  // Stap 3: Blijf vragen tot de tijd om is\n  // Stap 4: Maak het eerlijker\n  // Stap 5: Bewaar je highscore\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Maak het eerlijker",
         "text": "Gebruik een korte time-out per vraag in plaats van een harde stop.",
-        "code": "// Maak het eerlijker\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 4: Maak het eerlijker\n// Rekenracer\n// Los zoveel mogelijk sommen op binnen 60 seconden.\n// Categorie: Onderwijs\n\nconst state = {\n  project: 'Rekenracer',\n  categorie: 'Onderwijs',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Los zoveel mogelijk sommen op binnen 60 seconden.');\n  // Stap 1: Start de timer\n  // Stap 2: Stel sommen\n  // Stap 3: Blijf vragen tot de tijd om is\n  // Stap 4: Maak het eerlijker\n  // Stap 5: Bewaar je highscore\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Bewaar je highscore",
         "text": "Sla de beste score op in een bestand.",
-        "code": "// Bewaar je highscore\n// Start de timer\n// Rekenracer - EasyCodey\n// Los zoveel mogelijk sommen op binnen 60 seconden.\n// Stel sommen\nconst vragen = [\n  { vraag: 'Vraag 1', antwoord: 'A' },\n  { vraag: 'Vraag 2', antwoord: 'B' }\n// Blijf vragen tot de tijd om is\n];\n\nlet score = 0;\n// Maak het eerlijker\nvragen.forEach(v => {\n  console.log(v.vraag);\n  if (v.antwoord === 'A') score++;\n// Bewaar je highscore\n});\nconsole.log(`Score: ${score}/${vragen.length}`);"
+        "code": "// Stap 5: Bewaar je highscore\n// Rekenracer\n// Los zoveel mogelijk sommen op binnen 60 seconden.\n// Categorie: Onderwijs\n\nconst state = {\n  project: 'Rekenracer',\n  categorie: 'Onderwijs',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Los zoveel mogelijk sommen op binnen 60 seconden.');\n  // Stap 1: Start de timer\n  // Stap 2: Stel sommen\n  // Stap 3: Blijf vragen tot de tijd om is\n  // Stap 4: Maak het eerlijker\n  // Stap 5: Bewaar je highscore\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -4601,27 +4601,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak kaarten",
         "text": "Een dictionary koppelt een vraag aan een antwoord.",
-        "code": "// Maak kaarten\nconst project = 'Flashcards';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Maak kaarten\n// Flashcards\n// Overhoor jezelf met digitale flashcards.\n// Categorie: Onderwijs"
       },
       {
         "title": "Overhoor één kaart",
         "text": "Toon de vraag en wacht op de gebruiker.",
-        "code": "// Overhoor één kaart\nconst voorbeeldData = ['Vraag 1', 'Vraag 2'];\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Overhoor één kaart\n// Flashcards\n// Overhoor jezelf met digitale flashcards.\n// Categorie: Onderwijs\n\nconst state = {\n  project: 'Flashcards',\n  categorie: 'Onderwijs',\n  functies: [],\n  log: [],\n  voltooid: 0\n};"
       },
       {
         "title": "Loop door alle kaarten",
         "text": "Gebruik items() om vraag en antwoord samen te nemen.",
-        "code": "// Loop door alle kaarten\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 3: Loop door alle kaarten\n// Flashcards\n// Overhoor jezelf met digitale flashcards.\n// Categorie: Onderwijs\n\nconst state = {\n  project: 'Flashcards',\n  categorie: 'Onderwijs',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Overhoor jezelf met digitale flashcards.');\n  // Stap 1: Maak kaarten\n  // Stap 2: Overhoor één kaart\n  // Stap 3: Loop door alle kaarten\n  // Stap 4: Herhaal moeilijke kaarten\n  // Stap 5: Laad kaarten uit JSON\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Herhaal moeilijke kaarten",
         "text": "Bewaar lastige kaarten in een nieuwe lijst.",
-        "code": "// Herhaal moeilijke kaarten\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 4: Herhaal moeilijke kaarten\n// Flashcards\n// Overhoor jezelf met digitale flashcards.\n// Categorie: Onderwijs\n\nconst state = {\n  project: 'Flashcards',\n  categorie: 'Onderwijs',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Overhoor jezelf met digitale flashcards.');\n  // Stap 1: Maak kaarten\n  // Stap 2: Overhoor één kaart\n  // Stap 3: Loop door alle kaarten\n  // Stap 4: Herhaal moeilijke kaarten\n  // Stap 5: Laad kaarten uit JSON\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Laad kaarten uit JSON",
         "text": "Zo kun je je eigen set aanpassen.",
-        "code": "// Laad kaarten uit JSON\n// Maak kaarten\n// Flashcards - EasyCodey\n// Overhoor jezelf met digitale flashcards.\n// Overhoor één kaart\nconst vragen = [\n  { vraag: 'Vraag 1', antwoord: 'A' },\n  { vraag: 'Vraag 2', antwoord: 'B' }\n// Loop door alle kaarten\n];\n\nlet score = 0;\n// Herhaal moeilijke kaarten\nvragen.forEach(v => {\n  console.log(v.vraag);\n  if (v.antwoord === 'A') score++;\n// Laad kaarten uit JSON\n});\nconsole.log(`Score: ${score}/${vragen.length}`);"
+        "code": "// Stap 5: Laad kaarten uit JSON\n// Flashcards\n// Overhoor jezelf met digitale flashcards.\n// Categorie: Onderwijs\n\nconst state = {\n  project: 'Flashcards',\n  categorie: 'Onderwijs',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Overhoor jezelf met digitale flashcards.');\n  // Stap 1: Maak kaarten\n  // Stap 2: Overhoor één kaart\n  // Stap 3: Loop door alle kaarten\n  // Stap 4: Herhaal moeilijke kaarten\n  // Stap 5: Laad kaarten uit JSON\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -4653,27 +4653,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak een woordenlijst",
         "text": "Bewaar Nederlandse en Engelse woorden als paren.",
-        "code": "// Maak een woordenlijst\nconst project = 'Woordjes overhoren';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Maak een woordenlijst\n// Woordjes overhoren\n// Overhoor Nederlandse en Engelse woordjes.\n// Categorie: Onderwijs"
       },
       {
         "title": "Stel een vraag",
         "text": "Kies een willekeurig woord en vraag de vertaling.",
-        "code": "// Stel een vraag\nconst voorbeeldData = ['Vraag 1', 'Vraag 2'];\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Stel een vraag\n// Woordjes overhoren\n// Overhoor Nederlandse en Engelse woordjes.\n// Categorie: Onderwijs\n\nconst state = {\n  project: 'Woordjes overhoren',\n  categorie: 'Onderwijs',\n  functies: [],\n  log: [],\n  voltooid: 0\n};"
       },
       {
         "title": "Vergelijk het antwoord",
         "text": "Negeer hoofdletters en extra spaties.",
-        "code": "// Vergelijk het antwoord\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 3: Vergelijk het antwoord\n// Woordjes overhoren\n// Overhoor Nederlandse en Engelse woordjes.\n// Categorie: Onderwijs\n\nconst state = {\n  project: 'Woordjes overhoren',\n  categorie: 'Onderwijs',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Overhoor Nederlandse en Engelse woordjes.');\n  // Stap 1: Maak een woordenlijst\n  // Stap 2: Stel een vraag\n  // Stap 3: Vergelijk het antwoord\n  // Stap 4: Maak een ronde\n  // Stap 5: Oefen beide richtingen\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Maak een ronde",
         "text": "Herhaal alle woorden en houd de score bij.",
-        "code": "// Maak een ronde\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 4: Maak een ronde\n// Woordjes overhoren\n// Overhoor Nederlandse en Engelse woordjes.\n// Categorie: Onderwijs\n\nconst state = {\n  project: 'Woordjes overhoren',\n  categorie: 'Onderwijs',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Overhoor Nederlandse en Engelse woordjes.');\n  // Stap 1: Maak een woordenlijst\n  // Stap 2: Stel een vraag\n  // Stap 3: Vergelijk het antwoord\n  // Stap 4: Maak een ronde\n  // Stap 5: Oefen beide richtingen\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Oefen beide richtingen",
         "text": "Wissel Nederlands en Engels af.",
-        "code": "// Oefen beide richtingen\n// Maak een woordenlijst\n// Woordjes overhoren - EasyCodey\n// Overhoor Nederlandse en Engelse woordjes.\n// Stel een vraag\nconst vragen = [\n  { vraag: 'Vraag 1', antwoord: 'A' },\n  { vraag: 'Vraag 2', antwoord: 'B' }\n// Vergelijk het antwoord\n];\n\nlet score = 0;\n// Maak een ronde\nvragen.forEach(v => {\n  console.log(v.vraag);\n  if (v.antwoord === 'A') score++;\n// Oefen beide richtingen\n});\nconsole.log(`Score: ${score}/${vragen.length}`);"
+        "code": "// Stap 5: Oefen beide richtingen\n// Woordjes overhoren\n// Overhoor Nederlandse en Engelse woordjes.\n// Categorie: Onderwijs\n\nconst state = {\n  project: 'Woordjes overhoren',\n  categorie: 'Onderwijs',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Overhoor Nederlandse en Engelse woordjes.');\n  // Stap 1: Maak een woordenlijst\n  // Stap 2: Stel een vraag\n  // Stap 3: Vergelijk het antwoord\n  // Stap 4: Maak een ronde\n  // Stap 5: Oefen beide richtingen\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -4705,27 +4705,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Bewaar cijfers en wegingen",
         "text": "Gebruik een lijst met tuples.",
-        "code": "// Bewaar cijfers en wegingen\nconst project = 'Cijfer-checker';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Bewaar cijfers en wegingen\n// Cijfer-checker\n// Bereken je gemiddelde cijfer en wat je nog nodig hebt.\n// Categorie: Onderwijs"
       },
       {
         "title": "Bereken het gewogen gemiddelde",
         "text": "Deel de som van cijfer maal weging door de totale weging.",
-        "code": "// Bereken het gewogen gemiddelde\nconst voorbeeldData = ['Vraag 1', 'Vraag 2'];\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Bereken het gewogen gemiddelde\n// Cijfer-checker\n// Bereken je gemiddelde cijfer en wat je nog nodig hebt.\n// Categorie: Onderwijs\n\nconst state = {\n  project: 'Cijfer-checker',\n  categorie: 'Onderwijs',\n  functies: [],\n  log: [],\n  voltooid: 0\n};"
       },
       {
         "title": "Bereken wat je nodig hebt",
         "text": "Voor een doelcijfer kun je het benodigde cijfer oplossen.",
-        "code": "// Bereken wat je nodig hebt\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 3: Bereken wat je nodig hebt\n// Cijfer-checker\n// Bereken je gemiddelde cijfer en wat je nog nodig hebt.\n// Categorie: Onderwijs\n\nconst state = {\n  project: 'Cijfer-checker',\n  categorie: 'Onderwijs',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Bereken je gemiddelde cijfer en wat je nog nodig hebt.');\n  // Stap 1: Bewaar cijfers en wegingen\n  // Stap 2: Bereken het gewogen gemiddelde\n  // Stap 3: Bereken wat je nodig hebt\n  // Stap 4: Valideer invoer\n  // Stap 5: Maak een rapport\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Valideer invoer",
         "text": "Controleer of cijfers tussen 1 en 10 liggen.",
-        "code": "// Valideer invoer\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 4: Valideer invoer\n// Cijfer-checker\n// Bereken je gemiddelde cijfer en wat je nog nodig hebt.\n// Categorie: Onderwijs\n\nconst state = {\n  project: 'Cijfer-checker',\n  categorie: 'Onderwijs',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Bereken je gemiddelde cijfer en wat je nog nodig hebt.');\n  // Stap 1: Bewaar cijfers en wegingen\n  // Stap 2: Bereken het gewogen gemiddelde\n  // Stap 3: Bereken wat je nodig hebt\n  // Stap 4: Valideer invoer\n  // Stap 5: Maak een rapport\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Maak een rapport",
         "text": "Toon per vak en het eindresultaat.",
-        "code": "// Maak een rapport\n// Bewaar cijfers en wegingen\n// Cijfer-checker - EasyCodey\n// Bereken je gemiddelde cijfer en wat je nog nodig hebt.\n// Bereken het gewogen gemiddelde\nconst vragen = [\n  { vraag: 'Vraag 1', antwoord: 'A' },\n  { vraag: 'Vraag 2', antwoord: 'B' }\n// Bereken wat je nodig hebt\n];\n\nlet score = 0;\n// Valideer invoer\nvragen.forEach(v => {\n  console.log(v.vraag);\n  if (v.antwoord === 'A') score++;\n// Maak een rapport\n});\nconsole.log(`Score: ${score}/${vragen.length}`);"
+        "code": "// Stap 5: Maak een rapport\n// Cijfer-checker\n// Bereken je gemiddelde cijfer en wat je nog nodig hebt.\n// Categorie: Onderwijs\n\nconst state = {\n  project: 'Cijfer-checker',\n  categorie: 'Onderwijs',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Bereken je gemiddelde cijfer en wat je nog nodig hebt.');\n  // Stap 1: Bewaar cijfers en wegingen\n  // Stap 2: Bereken het gewogen gemiddelde\n  // Stap 3: Bereken wat je nodig hebt\n  // Stap 4: Valideer invoer\n  // Stap 5: Maak een rapport\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -4757,27 +4757,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Tel woorden en zinnen",
         "text": "Splits op spaties en op zinseinden.",
-        "code": "// Tel woorden en zinnen\nconst project = 'Leesbaarheid checken';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Tel woorden en zinnen\n// Leesbaarheid checken\n// Meet hoe moeilijk een tekst is om te lezen.\n// Categorie: Onderwijs"
       },
       {
         "title": "Tel lettergrepen",
         "text": "Een ruwe schatting telt klinkergroepen.",
-        "code": "// Tel lettergrepen\nconst voorbeeldData = ['Vraag 1', 'Vraag 2'];\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Tel lettergrepen\n// Leesbaarheid checken\n// Meet hoe moeilijk een tekst is om te lezen.\n// Categorie: Onderwijs\n\nconst state = {\n  project: 'Leesbaarheid checken',\n  categorie: 'Onderwijs',\n  functies: [],\n  log: [],\n  voltooid: 0\n};"
       },
       {
         "title": "Bereken een score",
         "text": "De Flesch-Douma-score werkt met gemiddelde woorden en lettergrepen per zin.",
-        "code": "// Bereken een score\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 3: Bereken een score\n// Leesbaarheid checken\n// Meet hoe moeilijk een tekst is om te lezen.\n// Categorie: Onderwijs\n\nconst state = {\n  project: 'Leesbaarheid checken',\n  categorie: 'Onderwijs',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Meet hoe moeilijk een tekst is om te lezen.');\n  // Stap 1: Tel woorden en zinnen\n  // Stap 2: Tel lettergrepen\n  // Stap 3: Bereken een score\n  // Stap 4: Geef een label\n  // Stap 5: Test met twee teksten\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Geef een label",
         "text": "Een score alleen zegt niet veel; voeg een interpretatie toe.",
-        "code": "// Geef een label\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 4: Geef een label\n// Leesbaarheid checken\n// Meet hoe moeilijk een tekst is om te lezen.\n// Categorie: Onderwijs\n\nconst state = {\n  project: 'Leesbaarheid checken',\n  categorie: 'Onderwijs',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Meet hoe moeilijk een tekst is om te lezen.');\n  // Stap 1: Tel woorden en zinnen\n  // Stap 2: Tel lettergrepen\n  // Stap 3: Bereken een score\n  // Stap 4: Geef een label\n  // Stap 5: Test met twee teksten\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Test met twee teksten",
         "text": "Vergelijk een kinderboek met een krantenartikel.",
-        "code": "// Test met twee teksten\n// Tel woorden en zinnen\n// Leesbaarheid checken - EasyCodey\n// Meet hoe moeilijk een tekst is om te lezen.\n// Tel lettergrepen\nconst vragen = [\n  { vraag: 'Vraag 1', antwoord: 'A' },\n  { vraag: 'Vraag 2', antwoord: 'B' }\n// Bereken een score\n];\n\nlet score = 0;\n// Geef een label\nvragen.forEach(v => {\n  console.log(v.vraag);\n  if (v.antwoord === 'A') score++;\n// Test met twee teksten\n});\nconsole.log(`Score: ${score}/${vragen.length}`);"
+        "code": "// Stap 5: Test met twee teksten\n// Leesbaarheid checken\n// Meet hoe moeilijk een tekst is om te lezen.\n// Categorie: Onderwijs\n\nconst state = {\n  project: 'Leesbaarheid checken',\n  categorie: 'Onderwijs',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Meet hoe moeilijk een tekst is om te lezen.');\n  // Stap 1: Tel woorden en zinnen\n  // Stap 2: Tel lettergrepen\n  // Stap 3: Bereken een score\n  // Stap 4: Geef een label\n  // Stap 5: Test met twee teksten\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -4809,27 +4809,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Verzamel gebeurtenissen",
         "text": "Elke gebeurtenis heeft een jaar en een beschrijving.",
-        "code": "// Verzamel gebeurtenissen\nconst project = 'Tijdlijn-quiz';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Verzamel gebeurtenissen\n// Tijdlijn-quiz\n// Zet historische gebeurtenissen in de juiste volgorde.\n// Categorie: Onderwijs"
       },
       {
         "title": "Sorteer op jaar",
         "text": "Sorted met een key sorteert tuples op de tweede waarde.",
-        "code": "// Sorteer op jaar\nconst voorbeeldData = ['Vraag 1', 'Vraag 2'];\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Sorteer op jaar\n// Tijdlijn-quiz\n// Zet historische gebeurtenissen in de juiste volgorde.\n// Categorie: Onderwijs\n\nconst state = {\n  project: 'Tijdlijn-quiz',\n  categorie: 'Onderwijs',\n  functies: [],\n  log: [],\n  voltooid: 0\n};"
       },
       {
         "title": "Maak een sleepvraag",
         "text": "Toon de gebeurtenissen in willekeurige volgorde.",
-        "code": "// Maak een sleepvraag\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 3: Maak een sleepvraag\n// Tijdlijn-quiz\n// Zet historische gebeurtenissen in de juiste volgorde.\n// Categorie: Onderwijs\n\nconst state = {\n  project: 'Tijdlijn-quiz',\n  categorie: 'Onderwijs',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Zet historische gebeurtenissen in de juiste volgorde.');\n  // Stap 1: Verzamel gebeurtenissen\n  // Stap 2: Sorteer op jaar\n  // Stap 3: Maak een sleepvraag\n  // Stap 4: Controleer de volgorde\n  // Stap 5: Voeg uitleg toe\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Controleer de volgorde",
         "text": "Vraag de gebruiker om de nummers in de juiste volgorde.",
-        "code": "// Controleer de volgorde\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 4: Controleer de volgorde\n// Tijdlijn-quiz\n// Zet historische gebeurtenissen in de juiste volgorde.\n// Categorie: Onderwijs\n\nconst state = {\n  project: 'Tijdlijn-quiz',\n  categorie: 'Onderwijs',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Zet historische gebeurtenissen in de juiste volgorde.');\n  // Stap 1: Verzamel gebeurtenissen\n  // Stap 2: Sorteer op jaar\n  // Stap 3: Maak een sleepvraag\n  // Stap 4: Controleer de volgorde\n  // Stap 5: Voeg uitleg toe\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Voeg uitleg toe",
         "text": "Bij elke gebeurtenis hoort een korte context.",
-        "code": "// Voeg uitleg toe\n// Verzamel gebeurtenissen\n// Tijdlijn-quiz - EasyCodey\n// Zet historische gebeurtenissen in de juiste volgorde.\n// Sorteer op jaar\nconst vragen = [\n  { vraag: 'Vraag 1', antwoord: 'A' },\n  { vraag: 'Vraag 2', antwoord: 'B' }\n// Maak een sleepvraag\n];\n\nlet score = 0;\n// Controleer de volgorde\nvragen.forEach(v => {\n  console.log(v.vraag);\n  if (v.antwoord === 'A') score++;\n// Voeg uitleg toe\n});\nconsole.log(`Score: ${score}/${vragen.length}`);"
+        "code": "// Stap 5: Voeg uitleg toe\n// Tijdlijn-quiz\n// Zet historische gebeurtenissen in de juiste volgorde.\n// Categorie: Onderwijs\n\nconst state = {\n  project: 'Tijdlijn-quiz',\n  categorie: 'Onderwijs',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Zet historische gebeurtenissen in de juiste volgorde.');\n  // Stap 1: Verzamel gebeurtenissen\n  // Stap 2: Sorteer op jaar\n  // Stap 3: Maak een sleepvraag\n  // Stap 4: Controleer de volgorde\n  // Stap 5: Voeg uitleg toe\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -4861,27 +4861,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Lees een zin voor",
         "text": "Op Windows kan PowerShell een zin uitspreken.",
-        "code": "// Lees een zin voor\nconst project = 'Dictee-generator';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Lees een zin voor\n// Dictee-generator\n// Laat JavaScript zinnen voorlezen en controleer de spelling.\n// Categorie: Onderwijs"
       },
       {
         "title": "Maak een dictee",
         "text": "Gebruik lastige woorden uit je eigen lijst.",
-        "code": "// Maak een dictee\nconst voorbeeldData = ['Vraag 1', 'Vraag 2'];\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Maak een dictee\n// Dictee-generator\n// Laat JavaScript zinnen voorlezen en controleer de spelling.\n// Categorie: Onderwijs\n\nconst state = {\n  project: 'Dictee-generator',\n  categorie: 'Onderwijs',\n  functies: [],\n  log: [],\n  voltooid: 0\n};"
       },
       {
         "title": "Spreek voor en controleer",
         "text": "Vergelijk zonder hoofdletters en leestekens.",
-        "code": "// Spreek voor en controleer\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 3: Spreek voor en controleer\n// Dictee-generator\n// Laat JavaScript zinnen voorlezen en controleer de spelling.\n// Categorie: Onderwijs\n\nconst state = {\n  project: 'Dictee-generator',\n  categorie: 'Onderwijs',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Laat JavaScript zinnen voorlezen en controleer de spelling.');\n  // Stap 1: Lees een zin voor\n  // Stap 2: Maak een dictee\n  // Stap 3: Spreek voor en controleer\n  // Stap 4: Werk ook op andere systemen\n  // Stap 5: Bewaar de score\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Werk ook op andere systemen",
         "text": "Op macOS bestaat say; op Linux kun je espeak gebruiken.",
-        "code": "// Werk ook op andere systemen\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 4: Werk ook op andere systemen\n// Dictee-generator\n// Laat JavaScript zinnen voorlezen en controleer de spelling.\n// Categorie: Onderwijs\n\nconst state = {\n  project: 'Dictee-generator',\n  categorie: 'Onderwijs',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Laat JavaScript zinnen voorlezen en controleer de spelling.');\n  // Stap 1: Lees een zin voor\n  // Stap 2: Maak een dictee\n  // Stap 3: Spreek voor en controleer\n  // Stap 4: Werk ook op andere systemen\n  // Stap 5: Bewaar de score\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Bewaar de score",
         "text": "Houd bij welke zinnen je nog moet oefenen.",
-        "code": "// Bewaar de score\n// Lees een zin voor\n// Dictee-generator - EasyCodey\n// Laat JavaScript zinnen voorlezen en controleer de spelling.\n// Maak een dictee\nconst vragen = [\n  { vraag: 'Vraag 1', antwoord: 'A' },\n  { vraag: 'Vraag 2', antwoord: 'B' }\n// Spreek voor en controleer\n];\n\nlet score = 0;\n// Werk ook op andere systemen\nvragen.forEach(v => {\n  console.log(v.vraag);\n  if (v.antwoord === 'A') score++;\n// Bewaar de score\n});\nconsole.log(`Score: ${score}/${vragen.length}`);"
+        "code": "// Stap 5: Bewaar de score\n// Dictee-generator\n// Laat JavaScript zinnen voorlezen en controleer de spelling.\n// Categorie: Onderwijs\n\nconst state = {\n  project: 'Dictee-generator',\n  categorie: 'Onderwijs',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Laat JavaScript zinnen voorlezen en controleer de spelling.');\n  // Stap 1: Lees een zin voor\n  // Stap 2: Maak een dictee\n  // Stap 3: Spreek voor en controleer\n  // Stap 4: Werk ook op andere systemen\n  // Stap 5: Bewaar de score\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -4913,27 +4913,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak taken",
         "text": "Elke taak heeft een vak, deadline en geschatte duur.",
-        "code": "// Maak taken\nconst project = 'Huiswerkplanner';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Maak taken\n// Huiswerkplanner\n// Plan je huiswerk op basis van deadline en moeilijkheid.\n// Categorie: Onderwijs"
       },
       {
         "title": "Sorteer op urgentie",
         "text": "Eerst de dichtstbijzijnde deadline, daarna de moeilijkste taak.",
-        "code": "// Sorteer op urgentie\nconst voorbeeldData = ['Vraag 1', 'Vraag 2'];\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Sorteer op urgentie\n// Huiswerkplanner\n// Plan je huiswerk op basis van deadline en moeilijkheid.\n// Categorie: Onderwijs\n\nconst state = {\n  project: 'Huiswerkplanner',\n  categorie: 'Onderwijs',\n  functies: [],\n  log: [],\n  voltooid: 0\n};"
       },
       {
         "title": "Verdeel over dagen",
         "text": "Plan taken tot je dagbudget vol is.",
-        "code": "// Verdeel over dagen\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 3: Verdeel over dagen\n// Huiswerkplanner\n// Plan je huiswerk op basis van deadline en moeilijkheid.\n// Categorie: Onderwijs\n\nconst state = {\n  project: 'Huiswerkplanner',\n  categorie: 'Onderwijs',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Plan je huiswerk op basis van deadline en moeilijkheid.');\n  // Stap 1: Maak taken\n  // Stap 2: Sorteer op urgentie\n  // Stap 3: Verdeel over dagen\n  // Stap 4: Toon de planning\n  // Stap 5: Waarschuw bij te weinig tijd\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Toon de planning",
         "text": "Maak een leesbare lijst per dag.",
-        "code": "// Toon de planning\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 4: Toon de planning\n// Huiswerkplanner\n// Plan je huiswerk op basis van deadline en moeilijkheid.\n// Categorie: Onderwijs\n\nconst state = {\n  project: 'Huiswerkplanner',\n  categorie: 'Onderwijs',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Plan je huiswerk op basis van deadline en moeilijkheid.');\n  // Stap 1: Maak taken\n  // Stap 2: Sorteer op urgentie\n  // Stap 3: Verdeel over dagen\n  // Stap 4: Toon de planning\n  // Stap 5: Waarschuw bij te weinig tijd\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Waarschuw bij te weinig tijd",
         "text": "Tel de benodigde minuten en vergelijk met je budget.",
-        "code": "// Waarschuw bij te weinig tijd\n// Maak taken\n// Huiswerkplanner - EasyCodey\n// Plan je huiswerk op basis van deadline en moeilijkheid.\n// Sorteer op urgentie\nconst vragen = [\n  { vraag: 'Vraag 1', antwoord: 'A' },\n  { vraag: 'Vraag 2', antwoord: 'B' }\n// Verdeel over dagen\n];\n\nlet score = 0;\n// Toon de planning\nvragen.forEach(v => {\n  console.log(v.vraag);\n  if (v.antwoord === 'A') score++;\n// Waarschuw bij te weinig tijd\n});\nconsole.log(`Score: ${score}/${vragen.length}`);"
+        "code": "// Stap 5: Waarschuw bij te weinig tijd\n// Huiswerkplanner\n// Plan je huiswerk op basis van deadline en moeilijkheid.\n// Categorie: Onderwijs\n\nconst state = {\n  project: 'Huiswerkplanner',\n  categorie: 'Onderwijs',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Plan je huiswerk op basis van deadline en moeilijkheid.');\n  // Stap 1: Maak taken\n  // Stap 2: Sorteer op urgentie\n  // Stap 3: Verdeel over dagen\n  // Stap 4: Toon de planning\n  // Stap 5: Waarschuw bij te weinig tijd\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -4965,27 +4965,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Bepaal de doelmap",
         "text": "Een dictionary koppelt extensies aan mapnamen.",
-        "code": "// Bepaal de doelmap\nconst project = 'Downloads automatisch sorteren';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Bepaal de doelmap\n// Downloads automatisch sorteren\n// Sorteer je downloadmap in nette submappen.\n// Categorie: Automatisering"
       },
       {
         "title": "Lees de bestanden",
         "text": "Itereer over de map en sla alleen bestanden over.",
-        "code": "// Lees de bestanden\nconst voorbeeldData = ['Controle', 'Rapport', 'Opschonen'];\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Lees de bestanden\n// Downloads automatisch sorteren\n// Sorteer je downloadmap in nette submappen.\n// Categorie: Automatisering\n\nconst state = {\n  project: 'Downloads automatisch sorteren',\n  categorie: 'Automatisering',\n  functies: [],\n  log: [],\n  voltooid: 0\n};"
       },
       {
         "title": "Maak een dry-run",
         "text": "Print wat je zou doen zonder iets te verplaatsen.",
-        "code": "// Maak een dry-run\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 3: Maak een dry-run\n// Downloads automatisch sorteren\n// Sorteer je downloadmap in nette submappen.\n// Categorie: Automatisering\n\nconst state = {\n  project: 'Downloads automatisch sorteren',\n  categorie: 'Automatisering',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Sorteer je downloadmap in nette submappen.');\n  // Stap 1: Bepaal de doelmap\n  // Stap 2: Lees de bestanden\n  // Stap 3: Maak een dry-run\n  // Stap 4: Verplaats echt\n  // Stap 5: Beveilig tegen dubbele namen\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Verplaats echt",
         "text": "Maak de doelmap aan en verplaats het bestand.",
-        "code": "// Verplaats echt\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 4: Verplaats echt\n// Downloads automatisch sorteren\n// Sorteer je downloadmap in nette submappen.\n// Categorie: Automatisering\n\nconst state = {\n  project: 'Downloads automatisch sorteren',\n  categorie: 'Automatisering',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Sorteer je downloadmap in nette submappen.');\n  // Stap 1: Bepaal de doelmap\n  // Stap 2: Lees de bestanden\n  // Stap 3: Maak een dry-run\n  // Stap 4: Verplaats echt\n  // Stap 5: Beveilig tegen dubbele namen\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Beveilig tegen dubbele namen",
         "text": "Voeg een nummer toe als de naam al bestaat.",
-        "code": "// Beveilig tegen dubbele namen\n// Bepaal de doelmap\n// Downloads automatisch sorteren - EasyCodey\n// Sorteer je downloadmap in nette submappen.\n// Lees de bestanden\nconst taken = ['Controle', 'Rapport', 'Opschonen'];\n\nfunction voerTaakUit(taak) {\n// Maak een dry-run\nconsole.log('Bezig: ' + taak);\n  return taak + ' klaar';\n}\n// Verplaats echt\nconst resultaten = taken.map(voerTaakUit);\nconsole.log(resultaten.join(', '));\n// Beveilig tegen dubbele namen\n// Stap 5"
+        "code": "// Stap 5: Beveilig tegen dubbele namen\n// Downloads automatisch sorteren\n// Sorteer je downloadmap in nette submappen.\n// Categorie: Automatisering\n\nconst state = {\n  project: 'Downloads automatisch sorteren',\n  categorie: 'Automatisering',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Sorteer je downloadmap in nette submappen.');\n  // Stap 1: Bepaal de doelmap\n  // Stap 2: Lees de bestanden\n  // Stap 3: Maak een dry-run\n  // Stap 4: Verplaats echt\n  // Stap 5: Beveilig tegen dubbele namen\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -5017,27 +5017,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Bekijk de bestanden",
         "text": "Sorteer eerst, zodat de volgorde voorspelbaar is.",
-        "code": "// Bekijk de bestanden\nconst project = 'Bestanden in bulk hernoemen';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Bekijk de bestanden\n// Bestanden in bulk hernoemen\n// Geef een hele map bestanden een nette naam.\n// Categorie: Automatisering"
       },
       {
         "title": "Maak een nieuwe naam",
         "text": "Vervang spaties en voeg een volgnummer toe.",
-        "code": "// Maak een nieuwe naam\nconst voorbeeldData = ['Controle', 'Rapport', 'Opschonen'];\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Maak een nieuwe naam\n// Bestanden in bulk hernoemen\n// Geef een hele map bestanden een nette naam.\n// Categorie: Automatisering\n\nconst state = {\n  project: 'Bestanden in bulk hernoemen',\n  categorie: 'Automatisering',\n  functies: [],\n  log: [],\n  voltooid: 0\n};"
       },
       {
         "title": "Hernoem voorzichtig",
         "text": "Controleer of de nieuwe naam al bestaat.",
-        "code": "// Hernoem voorzichtig\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 3: Hernoem voorzichtig\n// Bestanden in bulk hernoemen\n// Geef een hele map bestanden een nette naam.\n// Categorie: Automatisering\n\nconst state = {\n  project: 'Bestanden in bulk hernoemen',\n  categorie: 'Automatisering',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Geef een hele map bestanden een nette naam.');\n  // Stap 1: Bekijk de bestanden\n  // Stap 2: Maak een nieuwe naam\n  // Stap 3: Hernoem voorzichtig\n  // Stap 4: Maak een logbestand\n  // Stap 5: Test op een kopie\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Maak een logbestand",
         "text": "Bewaar wat je hebt gedaan, zodat je terug kunt kijken.",
-        "code": "// Maak een logbestand\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 4: Maak een logbestand\n// Bestanden in bulk hernoemen\n// Geef een hele map bestanden een nette naam.\n// Categorie: Automatisering\n\nconst state = {\n  project: 'Bestanden in bulk hernoemen',\n  categorie: 'Automatisering',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Geef een hele map bestanden een nette naam.');\n  // Stap 1: Bekijk de bestanden\n  // Stap 2: Maak een nieuwe naam\n  // Stap 3: Hernoem voorzichtig\n  // Stap 4: Maak een logbestand\n  // Stap 5: Test op een kopie\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Test op een kopie",
         "text": "Maak eerst een kopie van de map.",
-        "code": "// Test op een kopie\n// Bekijk de bestanden\n// Bestanden in bulk hernoemen - EasyCodey\n// Geef een hele map bestanden een nette naam.\n// Maak een nieuwe naam\nconst taken = ['Controle', 'Rapport', 'Opschonen'];\n\nfunction voerTaakUit(taak) {\n// Hernoem voorzichtig\nconsole.log('Bezig: ' + taak);\n  return taak + ' klaar';\n}\n// Maak een logbestand\nconst resultaten = taken.map(voerTaakUit);\nconsole.log(resultaten.join(', '));\n// Test op een kopie\n// Stap 5"
+        "code": "// Stap 5: Test op een kopie\n// Bestanden in bulk hernoemen\n// Geef een hele map bestanden een nette naam.\n// Categorie: Automatisering\n\nconst state = {\n  project: 'Bestanden in bulk hernoemen',\n  categorie: 'Automatisering',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Geef een hele map bestanden een nette naam.');\n  // Stap 1: Bekijk de bestanden\n  // Stap 2: Maak een nieuwe naam\n  // Stap 3: Hernoem voorzichtig\n  // Stap 4: Maak een logbestand\n  // Stap 5: Test op een kopie\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -5069,27 +5069,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak een zip",
         "text": "ZipFile schrijft een archief met alle bestanden uit een map.",
-        "code": "// Maak een zip\nconst project = 'Back-up-script';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Maak een zip\n// Back-up-script\n// Maak automatisch een zip-back-up van een map.\n// Categorie: Automatisering"
       },
       {
         "title": "Voeg een datum toe",
         "text": "Zo overschrijf je nooit per ongeluk een oude back-up.",
-        "code": "// Voeg een datum toe\nconst voorbeeldData = ['Controle', 'Rapport', 'Opschonen'];\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Voeg een datum toe\n// Back-up-script\n// Maak automatisch een zip-back-up van een map.\n// Categorie: Automatisering\n\nconst state = {\n  project: 'Back-up-script',\n  categorie: 'Automatisering',\n  functies: [],\n  log: [],\n  voltooid: 0\n};"
       },
       {
         "title": "Sla lege mappen over",
         "text": "Een zip bevat alleen bestanden, dus controleer je invoer.",
-        "code": "// Sla lege mappen over\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 3: Sla lege mappen over\n// Back-up-script\n// Maak automatisch een zip-back-up van een map.\n// Categorie: Automatisering\n\nconst state = {\n  project: 'Back-up-script',\n  categorie: 'Automatisering',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Maak automatisch een zip-back-up van een map.');\n  // Stap 1: Maak een zip\n  // Stap 2: Voeg een datum toe\n  // Stap 3: Sla lege mappen over\n  // Stap 4: Ruim oude back-ups op\n  // Stap 5: Maak een restore-test\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Ruim oude back-ups op",
         "text": "Bewaar bijvoorbeeld de laatste tien archieven.",
-        "code": "// Ruim oude back-ups op\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 4: Ruim oude back-ups op\n// Back-up-script\n// Maak automatisch een zip-back-up van een map.\n// Categorie: Automatisering\n\nconst state = {\n  project: 'Back-up-script',\n  categorie: 'Automatisering',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Maak automatisch een zip-back-up van een map.');\n  // Stap 1: Maak een zip\n  // Stap 2: Voeg een datum toe\n  // Stap 3: Sla lege mappen over\n  // Stap 4: Ruim oude back-ups op\n  // Stap 5: Maak een restore-test\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Maak een restore-test",
         "text": "Controleer of je een bestand uit de zip kunt lezen.",
-        "code": "// Maak een restore-test\n// Maak een zip\n// Back-up-script - EasyCodey\n// Maak automatisch een zip-back-up van een map.\n// Voeg een datum toe\nconst taken = ['Controle', 'Rapport', 'Opschonen'];\n\nfunction voerTaakUit(taak) {\n// Sla lege mappen over\nconsole.log('Bezig: ' + taak);\n  return taak + ' klaar';\n}\n// Ruim oude back-ups op\nconst resultaten = taken.map(voerTaakUit);\nconsole.log(resultaten.join(', '));\n// Maak een restore-test\n// Stap 5"
+        "code": "// Stap 5: Maak een restore-test\n// Back-up-script\n// Maak automatisch een zip-back-up van een map.\n// Categorie: Automatisering\n\nconst state = {\n  project: 'Back-up-script',\n  categorie: 'Automatisering',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Maak automatisch een zip-back-up van een map.');\n  // Stap 1: Maak een zip\n  // Stap 2: Voeg een datum toe\n  // Stap 3: Sla lege mappen over\n  // Stap 4: Ruim oude back-ups op\n  // Stap 5: Maak een restore-test\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -5121,27 +5121,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Bepaal de datum",
         "text": "Gebruik een ISO-datum in de bestandsnaam.",
-        "code": "// Bepaal de datum\nconst project = 'Dagelijkse rapportage';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Bepaal de datum\n// Dagelijkse rapportage\n// Maak elke dag automatisch een tekstbestand met je notities.\n// Categorie: Automatisering"
       },
       {
         "title": "Maak een sjabloon",
         "text": "Een vaste kop met datum en drie vragen.",
-        "code": "// Maak een sjabloon\nconst voorbeeldData = ['Controle', 'Rapport', 'Opschonen'];\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Maak een sjabloon\n// Dagelijkse rapportage\n// Maak elke dag automatisch een tekstbestand met je notities.\n// Categorie: Automatisering\n\nconst state = {\n  project: 'Dagelijkse rapportage',\n  categorie: 'Automatisering',\n  functies: [],\n  log: [],\n  voltooid: 0\n};"
       },
       {
         "title": "Maak het bestand alleen als het nog niet bestaat",
         "text": "Zo overschrijf je nooit je eigen notities.",
-        "code": "// Maak het bestand alleen als het nog niet bestaat\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 3: Maak het bestand alleen als het nog niet bestaat\n// Dagelijkse rapportage\n// Maak elke dag automatisch een tekstbestand met je notities.\n// Categorie: Automatisering\n\nconst state = {\n  project: 'Dagelijkse rapportage',\n  categorie: 'Automatisering',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Maak elke dag automatisch een tekstbestand met je notities.');\n  // Stap 1: Bepaal de datum\n  // Stap 2: Maak een sjabloon\n  // Stap 3: Maak het bestand alleen als het nog niet bestaat\n  // Stap 4: Toon een overzicht\n  // Stap 5: Maak een weekoverzicht\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Toon een overzicht",
         "text": "Tel hoeveel dagen je al hebt geschreven.",
-        "code": "// Toon een overzicht\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 4: Toon een overzicht\n// Dagelijkse rapportage\n// Maak elke dag automatisch een tekstbestand met je notities.\n// Categorie: Automatisering\n\nconst state = {\n  project: 'Dagelijkse rapportage',\n  categorie: 'Automatisering',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Maak elke dag automatisch een tekstbestand met je notities.');\n  // Stap 1: Bepaal de datum\n  // Stap 2: Maak een sjabloon\n  // Stap 3: Maak het bestand alleen als het nog niet bestaat\n  // Stap 4: Toon een overzicht\n  // Stap 5: Maak een weekoverzicht\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Maak een weekoverzicht",
         "text": "Combineer de laatste zeven bestanden.",
-        "code": "// Maak een weekoverzicht\n// Bepaal de datum\n// Dagelijkse rapportage - EasyCodey\n// Maak elke dag automatisch een tekstbestand met je notities.\n// Maak een sjabloon\nconst taken = ['Controle', 'Rapport', 'Opschonen'];\n\nfunction voerTaakUit(taak) {\n// Maak het bestand alleen als het nog niet bestaat\nconsole.log('Bezig: ' + taak);\n  return taak + ' klaar';\n}\n// Toon een overzicht\nconst resultaten = taken.map(voerTaakUit);\nconsole.log(resultaten.join(', '));\n// Maak een weekoverzicht\n// Stap 5"
+        "code": "// Stap 5: Maak een weekoverzicht\n// Dagelijkse rapportage\n// Maak elke dag automatisch een tekstbestand met je notities.\n// Categorie: Automatisering\n\nconst state = {\n  project: 'Dagelijkse rapportage',\n  categorie: 'Automatisering',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Maak elke dag automatisch een tekstbestand met je notities.');\n  // Stap 1: Bepaal de datum\n  // Stap 2: Maak een sjabloon\n  // Stap 3: Maak het bestand alleen als het nog niet bestaat\n  // Stap 4: Toon een overzicht\n  // Stap 5: Maak een weekoverzicht\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -5173,27 +5173,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Lees instellingen uit de omgeving",
         "text": "Gebruik os.environ, niet een hardcoded wachtwoord.",
-        "code": "// Lees instellingen uit de omgeving\nconst project = 'E-mailherinnering';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Lees instellingen uit de omgeving\n// E-mailherinnering\n// Verstuur een herinnering via e-mail zonder sleutels in je code.\n// Categorie: Automatisering"
       },
       {
         "title": "Bouw het bericht",
         "text": "EmailMessage maakt een nette e-mail met onderwerp en tekst.",
-        "code": "// Bouw het bericht\nconst voorbeeldData = ['Controle', 'Rapport', 'Opschonen'];\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Bouw het bericht\n// E-mailherinnering\n// Verstuur een herinnering via e-mail zonder sleutels in je code.\n// Categorie: Automatisering\n\nconst state = {\n  project: 'E-mailherinnering',\n  categorie: 'Automatisering',\n  functies: [],\n  log: [],\n  voltooid: 0\n};"
       },
       {
         "title": "Verstuur via SMTP",
         "text": "Start TLS en log in met je app-wachtwoord.",
-        "code": "// Verstuur via SMTP\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 3: Verstuur via SMTP\n// E-mailherinnering\n// Verstuur een herinnering via e-mail zonder sleutels in je code.\n// Categorie: Automatisering\n\nconst state = {\n  project: 'E-mailherinnering',\n  categorie: 'Automatisering',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Verstuur een herinnering via e-mail zonder sleutels in je code.');\n  // Stap 1: Lees instellingen uit de omgeving\n  // Stap 2: Bouw het bericht\n  // Stap 3: Verstuur via SMTP\n  // Stap 4: Test zonder echt te versturen\n  // Stap 5: Vang fouten op\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Test zonder echt te versturen",
         "text": "Print het bericht eerst en controleer alle velden.",
-        "code": "// Test zonder echt te versturen\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 4: Test zonder echt te versturen\n// E-mailherinnering\n// Verstuur een herinnering via e-mail zonder sleutels in je code.\n// Categorie: Automatisering\n\nconst state = {\n  project: 'E-mailherinnering',\n  categorie: 'Automatisering',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Verstuur een herinnering via e-mail zonder sleutels in je code.');\n  // Stap 1: Lees instellingen uit de omgeving\n  // Stap 2: Bouw het bericht\n  // Stap 3: Verstuur via SMTP\n  // Stap 4: Test zonder echt te versturen\n  // Stap 5: Vang fouten op\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Vang fouten op",
         "text": "Een mislukte verbinding mag je programma niet laten crashen.",
-        "code": "// Vang fouten op\n// Lees instellingen uit de omgeving\n// E-mailherinnering - EasyCodey\n// Verstuur een herinnering via e-mail zonder sleutels in je code.\n// Bouw het bericht\nconst taken = ['Controle', 'Rapport', 'Opschonen'];\n\nfunction voerTaakUit(taak) {\n// Verstuur via SMTP\nconsole.log('Bezig: ' + taak);\n  return taak + ' klaar';\n}\n// Test zonder echt te versturen\nconst resultaten = taken.map(voerTaakUit);\nconsole.log(resultaten.join(', '));\n// Vang fouten op\n// Stap 5"
+        "code": "// Stap 5: Vang fouten op\n// E-mailherinnering\n// Verstuur een herinnering via e-mail zonder sleutels in je code.\n// Categorie: Automatisering\n\nconst state = {\n  project: 'E-mailherinnering',\n  categorie: 'Automatisering',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Verstuur een herinnering via e-mail zonder sleutels in je code.');\n  // Stap 1: Lees instellingen uit de omgeving\n  // Stap 2: Bouw het bericht\n  // Stap 3: Verstuur via SMTP\n  // Stap 4: Test zonder echt te versturen\n  // Stap 5: Vang fouten op\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -5225,27 +5225,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Installeer pyautogui",
         "text": "De bibliotheek werkt op Windows, macOS en Linux met een scherm.",
-        "code": "// Installeer pyautogui\nconst project = 'Screenshot maken';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Installeer pyautogui\n// Screenshot maken\n// Maak automatisch een screenshot van je scherm.\n// Categorie: Automatisering"
       },
       {
         "title": "Maak een screenshot",
         "text": "pyautogui.screenshot geeft een afbeelding terug.",
-        "code": "// Maak een screenshot\nconst voorbeeldData = ['Controle', 'Rapport', 'Opschonen'];\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Maak een screenshot\n// Screenshot maken\n// Maak automatisch een screenshot van je scherm.\n// Categorie: Automatisering\n\nconst state = {\n  project: 'Screenshot maken',\n  categorie: 'Automatisering',\n  functies: [],\n  log: [],\n  voltooid: 0\n};"
       },
       {
         "title": "Voeg een tijdstempel toe",
         "text": "Zo krijgt elk screenshot een unieke naam.",
-        "code": "// Voeg een tijdstempel toe\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 3: Voeg een tijdstempel toe\n// Screenshot maken\n// Maak automatisch een screenshot van je scherm.\n// Categorie: Automatisering\n\nconst state = {\n  project: 'Screenshot maken',\n  categorie: 'Automatisering',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Maak automatisch een screenshot van je scherm.');\n  // Stap 1: Installeer pyautogui\n  // Stap 2: Maak een screenshot\n  // Stap 3: Voeg een tijdstempel toe\n  // Stap 4: Maak een reeks\n  // Stap 5: Beperk de regio\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Maak een reeks",
         "text": "Wacht tussen de opnames en maak een map aan.",
-        "code": "// Maak een reeks\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 4: Maak een reeks\n// Screenshot maken\n// Maak automatisch een screenshot van je scherm.\n// Categorie: Automatisering\n\nconst state = {\n  project: 'Screenshot maken',\n  categorie: 'Automatisering',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Maak automatisch een screenshot van je scherm.');\n  // Stap 1: Installeer pyautogui\n  // Stap 2: Maak een screenshot\n  // Stap 3: Voeg een tijdstempel toe\n  // Stap 4: Maak een reeks\n  // Stap 5: Beperk de regio\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Beperk de regio",
         "text": "Je kunt alleen een deel van het scherm vastleggen.",
-        "code": "// Beperk de regio\n// Installeer pyautogui\n// Screenshot maken - EasyCodey\n// Maak automatisch een screenshot van je scherm.\n// Maak een screenshot\nconst taken = ['Controle', 'Rapport', 'Opschonen'];\n\nfunction voerTaakUit(taak) {\n// Voeg een tijdstempel toe\nconsole.log('Bezig: ' + taak);\n  return taak + ' klaar';\n}\n// Maak een reeks\nconst resultaten = taken.map(voerTaakUit);\nconsole.log(resultaten.join(', '));\n// Beperk de regio\n// Stap 5"
+        "code": "// Stap 5: Beperk de regio\n// Screenshot maken\n// Maak automatisch een screenshot van je scherm.\n// Categorie: Automatisering\n\nconst state = {\n  project: 'Screenshot maken',\n  categorie: 'Automatisering',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Maak automatisch een screenshot van je scherm.');\n  // Stap 1: Installeer pyautogui\n  // Stap 2: Maak een screenshot\n  // Stap 3: Voeg een tijdstempel toe\n  // Stap 4: Maak een reeks\n  // Stap 5: Beperk de regio\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -5277,27 +5277,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Bouw een afspraak",
         "text": "Een ICS-bestand heeft BEGIN en END en regels met eigenschappen.",
-        "code": "// Bouw een afspraak\nconst project = 'Agenda-bestand maken';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Bouw een afspraak\n// Agenda-bestand maken\n// Genereer een ICS-bestand dat je in je agenda importeert.\n// Categorie: Automatisering"
       },
       {
         "title": "Schrijf het bestand",
         "text": "Gebruik regeleinden met \\r\\n zoals de standaard voorschrijft.",
-        "code": "// Schrijf het bestand\nconst voorbeeldData = ['Controle', 'Rapport', 'Opschonen'];\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Schrijf het bestand\n// Agenda-bestand maken\n// Genereer een ICS-bestand dat je in je agenda importeert.\n// Categorie: Automatisering\n\nconst state = {\n  project: 'Agenda-bestand maken',\n  categorie: 'Automatisering',\n  functies: [],\n  log: [],\n  voltooid: 0\n};"
       },
       {
         "title": "Voeg meerdere afspraken toe",
         "text": "Herhaal het VEVENT-blok voor elke afspraak.",
-        "code": "// Voeg meerdere afspraken toe\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 3: Voeg meerdere afspraken toe\n// Agenda-bestand maken\n// Genereer een ICS-bestand dat je in je agenda importeert.\n// Categorie: Automatisering\n\nconst state = {\n  project: 'Agenda-bestand maken',\n  categorie: 'Automatisering',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Genereer een ICS-bestand dat je in je agenda importeert.');\n  // Stap 1: Bouw een afspraak\n  // Stap 2: Schrijf het bestand\n  // Stap 3: Voeg meerdere afspraken toe\n  // Stap 4: Importeer en test\n  // Stap 5: Voeg een beschrijving toe\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Importeer en test",
         "text": "Open het bestand in je agenda-app en controleer tijd en titel.",
-        "code": "// Importeer en test\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 4: Importeer en test\n// Agenda-bestand maken\n// Genereer een ICS-bestand dat je in je agenda importeert.\n// Categorie: Automatisering\n\nconst state = {\n  project: 'Agenda-bestand maken',\n  categorie: 'Automatisering',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Genereer een ICS-bestand dat je in je agenda importeert.');\n  // Stap 1: Bouw een afspraak\n  // Stap 2: Schrijf het bestand\n  // Stap 3: Voeg meerdere afspraken toe\n  // Stap 4: Importeer en test\n  // Stap 5: Voeg een beschrijving toe\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Voeg een beschrijving toe",
         "text": "Met DESCRIPTION en LOCATION krijgt de afspraak meer context.",
-        "code": "// Voeg een beschrijving toe\n// Bouw een afspraak\n// Agenda-bestand maken - EasyCodey\n// Genereer een ICS-bestand dat je in je agenda importeert.\n// Schrijf het bestand\nconst taken = ['Controle', 'Rapport', 'Opschonen'];\n\nfunction voerTaakUit(taak) {\n// Voeg meerdere afspraken toe\nconsole.log('Bezig: ' + taak);\n  return taak + ' klaar';\n}\n// Importeer en test\nconst resultaten = taken.map(voerTaakUit);\nconsole.log(resultaten.join(', '));\n// Voeg een beschrijving toe\n// Stap 5"
+        "code": "// Stap 5: Voeg een beschrijving toe\n// Agenda-bestand maken\n// Genereer een ICS-bestand dat je in je agenda importeert.\n// Categorie: Automatisering\n\nconst state = {\n  project: 'Agenda-bestand maken',\n  categorie: 'Automatisering',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Genereer een ICS-bestand dat je in je agenda importeert.');\n  // Stap 1: Bouw een afspraak\n  // Stap 2: Schrijf het bestand\n  // Stap 3: Voeg meerdere afspraken toe\n  // Stap 4: Importeer en test\n  // Stap 5: Voeg een beschrijving toe\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -5329,27 +5329,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Haal de pagina op",
         "text": "Gebruik een user-agent en een time-out.",
-        "code": "// Haal de pagina op\nconst project = 'Website-monitor';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Haal de pagina op\n// Website-monitor\n// Meld wanneer de inhoud van een webpagina verandert.\n// Categorie: Automatisering"
       },
       {
         "title": "Maak een vingerafdruk",
         "text": "Een hash maakt vergelijken makkelijk en compact.",
-        "code": "// Maak een vingerafdruk\nconst voorbeeldData = ['Controle', 'Rapport', 'Opschonen'];\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Maak een vingerafdruk\n// Website-monitor\n// Meld wanneer de inhoud van een webpagina verandert.\n// Categorie: Automatisering\n\nconst state = {\n  project: 'Website-monitor',\n  categorie: 'Automatisering',\n  functies: [],\n  log: [],\n  voltooid: 0\n};"
       },
       {
         "title": "Vergelijk met de vorige meting",
         "text": "Bewaar de laatste hash in een bestand.",
-        "code": "// Vergelijk met de vorige meting\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 3: Vergelijk met de vorige meting\n// Website-monitor\n// Meld wanneer de inhoud van een webpagina verandert.\n// Categorie: Automatisering\n\nconst state = {\n  project: 'Website-monitor',\n  categorie: 'Automatisering',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Meld wanneer de inhoud van een webpagina verandert.');\n  // Stap 1: Haal de pagina op\n  // Stap 2: Maak een vingerafdruk\n  // Stap 3: Vergelijk met de vorige meting\n  // Stap 4: Maak een melding\n  // Stap 5: Herhaal met een interval\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Maak een melding",
         "text": "Print een duidelijke regel met tijdstip.",
-        "code": "// Maak een melding\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 4: Maak een melding\n// Website-monitor\n// Meld wanneer de inhoud van een webpagina verandert.\n// Categorie: Automatisering\n\nconst state = {\n  project: 'Website-monitor',\n  categorie: 'Automatisering',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Meld wanneer de inhoud van een webpagina verandert.');\n  // Stap 1: Haal de pagina op\n  // Stap 2: Maak een vingerafdruk\n  // Stap 3: Vergelijk met de vorige meting\n  // Stap 4: Maak een melding\n  // Stap 5: Herhaal met een interval\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Herhaal met een interval",
         "text": "Gebruik time.sleep tussen controles.",
-        "code": "// Herhaal met een interval\n// Haal de pagina op\n// Website-monitor - EasyCodey\n// Meld wanneer de inhoud van een webpagina verandert.\n// Maak een vingerafdruk\nconst taken = ['Controle', 'Rapport', 'Opschonen'];\n\nfunction voerTaakUit(taak) {\n// Vergelijk met de vorige meting\nconsole.log('Bezig: ' + taak);\n  return taak + ' klaar';\n}\n// Maak een melding\nconst resultaten = taken.map(voerTaakUit);\nconsole.log(resultaten.join(', '));\n// Herhaal met een interval\n// Stap 5"
+        "code": "// Stap 5: Herhaal met een interval\n// Website-monitor\n// Meld wanneer de inhoud van een webpagina verandert.\n// Categorie: Automatisering\n\nconst state = {\n  project: 'Website-monitor',\n  categorie: 'Automatisering',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Meld wanneer de inhoud van een webpagina verandert.');\n  // Stap 1: Haal de pagina op\n  // Stap 2: Maak een vingerafdruk\n  // Stap 3: Vergelijk met de vorige meting\n  // Stap 4: Maak een melding\n  // Stap 5: Herhaal met een interval\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -5381,27 +5381,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Lees het laatste nummer",
         "text": "Begin bij 1 als het bestand nog niet bestaat.",
-        "code": "// Lees het laatste nummer\nconst project = 'Factuurnummers maken';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Lees het laatste nummer\n// Factuurnummers maken\n// Genereer oplopende factuurnummers zonder dubbele nummers.\n// Categorie: Automatisering"
       },
       {
         "title": "Maak een nieuw nummer",
         "text": "Verhoog de teller en schrijf hem direct terug.",
-        "code": "// Maak een nieuw nummer\nconst voorbeeldData = ['Controle', 'Rapport', 'Opschonen'];\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Maak een nieuw nummer\n// Factuurnummers maken\n// Genereer oplopende factuurnummers zonder dubbele nummers.\n// Categorie: Automatisering\n\nconst state = {\n  project: 'Factuurnummers maken',\n  categorie: 'Automatisering',\n  functies: [],\n  log: [],\n  voltooid: 0\n};"
       },
       {
         "title": "Toon het resultaat",
         "text": "Test of de nummers netjes oplopen.",
-        "code": "// Toon het resultaat\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 3: Toon het resultaat\n// Factuurnummers maken\n// Genereer oplopende factuurnummers zonder dubbele nummers.\n// Categorie: Automatisering\n\nconst state = {\n  project: 'Factuurnummers maken',\n  categorie: 'Automatisering',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Genereer oplopende factuurnummers zonder dubbele nummers.');\n  // Stap 1: Lees het laatste nummer\n  // Stap 2: Maak een nieuw nummer\n  // Stap 3: Toon het resultaat\n  // Stap 4: Voeg een jaartal toe\n  // Stap 5: Maak een back-up\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Voeg een jaartal toe",
         "text": "Veel administraties gebruiken een jaartal in het nummer.",
-        "code": "// Voeg een jaartal toe\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 4: Voeg een jaartal toe\n// Factuurnummers maken\n// Genereer oplopende factuurnummers zonder dubbele nummers.\n// Categorie: Automatisering\n\nconst state = {\n  project: 'Factuurnummers maken',\n  categorie: 'Automatisering',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Genereer oplopende factuurnummers zonder dubbele nummers.');\n  // Stap 1: Lees het laatste nummer\n  // Stap 2: Maak een nieuw nummer\n  // Stap 3: Toon het resultaat\n  // Stap 4: Voeg een jaartal toe\n  // Stap 5: Maak een back-up\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Maak een back-up",
         "text": "Kopieer de teller voordat je hem voor echt gebruikt.",
-        "code": "// Maak een back-up\n// Lees het laatste nummer\n// Factuurnummers maken - EasyCodey\n// Genereer oplopende factuurnummers zonder dubbele nummers.\n// Maak een nieuw nummer\nconst taken = ['Controle', 'Rapport', 'Opschonen'];\n\nfunction voerTaakUit(taak) {\n// Toon het resultaat\nconsole.log('Bezig: ' + taak);\n  return taak + ' klaar';\n}\n// Voeg een jaartal toe\nconst resultaten = taken.map(voerTaakUit);\nconsole.log(resultaten.join(', '));\n// Maak een back-up\n// Stap 5"
+        "code": "// Stap 5: Maak een back-up\n// Factuurnummers maken\n// Genereer oplopende factuurnummers zonder dubbele nummers.\n// Categorie: Automatisering\n\nconst state = {\n  project: 'Factuurnummers maken',\n  categorie: 'Automatisering',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Genereer oplopende factuurnummers zonder dubbele nummers.');\n  // Stap 1: Lees het laatste nummer\n  // Stap 2: Maak een nieuw nummer\n  // Stap 3: Toon het resultaat\n  // Stap 4: Voeg een jaartal toe\n  // Stap 5: Maak een back-up\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -5433,27 +5433,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Groepeer op grootte",
         "text": "Bestanden met een andere grootte kunnen nooit identiek zijn.",
-        "code": "// Groepeer op grootte\nconst project = 'Dubbele bestanden vinden';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Groepeer op grootte\n// Dubbele bestanden vinden\n// Vind dubbele bestanden met hashes en verwijder ze veilig.\n// Categorie: Automatisering"
       },
       {
         "title": "Hash alleen kansrijke groepen",
         "text": "Dit bespaart tijd bij grote mappen.",
-        "code": "// Hash alleen kansrijke groepen\nconst voorbeeldData = ['Controle', 'Rapport', 'Opschonen'];\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Hash alleen kansrijke groepen\n// Dubbele bestanden vinden\n// Vind dubbele bestanden met hashes en verwijder ze veilig.\n// Categorie: Automatisering\n\nconst state = {\n  project: 'Dubbele bestanden vinden',\n  categorie: 'Automatisering',\n  functies: [],\n  log: [],\n  voltooid: 0\n};"
       },
       {
         "title": "Toon de dubbelen",
         "text": "Print elke groep met dezelfde inhoud.",
-        "code": "// Toon de dubbelen\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 3: Toon de dubbelen\n// Dubbele bestanden vinden\n// Vind dubbele bestanden met hashes en verwijder ze veilig.\n// Categorie: Automatisering\n\nconst state = {\n  project: 'Dubbele bestanden vinden',\n  categorie: 'Automatisering',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Vind dubbele bestanden met hashes en verwijder ze veilig.');\n  // Stap 1: Groepeer op grootte\n  // Stap 2: Hash alleen kansrijke groepen\n  // Stap 3: Toon de dubbelen\n  // Stap 4: Verwijder alleen na bevestiging\n  // Stap 5: Maak een log\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Verwijder alleen na bevestiging",
         "text": "Houd altijd één bestand per groep.",
-        "code": "// Verwijder alleen na bevestiging\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 4: Verwijder alleen na bevestiging\n// Dubbele bestanden vinden\n// Vind dubbele bestanden met hashes en verwijder ze veilig.\n// Categorie: Automatisering\n\nconst state = {\n  project: 'Dubbele bestanden vinden',\n  categorie: 'Automatisering',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Vind dubbele bestanden met hashes en verwijder ze veilig.');\n  // Stap 1: Groepeer op grootte\n  // Stap 2: Hash alleen kansrijke groepen\n  // Stap 3: Toon de dubbelen\n  // Stap 4: Verwijder alleen na bevestiging\n  // Stap 5: Maak een log\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Maak een log",
         "text": "Bewaar wat je hebt verwijderd.",
-        "code": "// Maak een log\n// Groepeer op grootte\n// Dubbele bestanden vinden - EasyCodey\n// Vind dubbele bestanden met hashes en verwijder ze veilig.\n// Hash alleen kansrijke groepen\nconst taken = ['Controle', 'Rapport', 'Opschonen'];\n\nfunction voerTaakUit(taak) {\n// Toon de dubbelen\nconsole.log('Bezig: ' + taak);\n  return taak + ' klaar';\n}\n// Verwijder alleen na bevestiging\nconst resultaten = taken.map(voerTaakUit);\nconsole.log(resultaten.join(', '));\n// Maak een log\n// Stap 5"
+        "code": "// Stap 5: Maak een log\n// Dubbele bestanden vinden\n// Vind dubbele bestanden met hashes en verwijder ze veilig.\n// Categorie: Automatisering\n\nconst state = {\n  project: 'Dubbele bestanden vinden',\n  categorie: 'Automatisering',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Vind dubbele bestanden met hashes en verwijder ze veilig.');\n  // Stap 1: Groepeer op grootte\n  // Stap 2: Hash alleen kansrijke groepen\n  // Stap 3: Toon de dubbelen\n  // Stap 4: Verwijder alleen na bevestiging\n  // Stap 5: Maak een log\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -5485,27 +5485,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Installeer qrcode",
         "text": "De bibliotheek genereert de code; Canvas slaat hem op.",
-        "code": "// Installeer qrcode\nconst project = 'QR-code maken';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Installeer qrcode\n// QR-code maken\n// Zet een link of tekst om in een QR-code.\n// Categorie: Handige tools"
       },
       {
         "title": "Maak een QR-code",
         "text": "De tekst mag een URL of een korte boodschap zijn.",
-        "code": "// Maak een QR-code\nconst voorbeeldData = 'Dit is een voorbeeldzin';\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Maak een QR-code\n// QR-code maken\n// Zet een link of tekst om in een QR-code.\n// Categorie: Handige tools\n\nconst state = {\n  project: 'QR-code maken',\n  categorie: 'Handige tools',\n  functies: [],\n  log: [],\n  voltooid: 0\n};"
       },
       {
         "title": "Pas de kleuren aan",
         "text": "Met een QRCode-object stel je kleuren en foutcorrectie in.",
-        "code": "// Pas de kleuren aan\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 3: Pas de kleuren aan\n// QR-code maken\n// Zet een link of tekst om in een QR-code.\n// Categorie: Handige tools\n\nconst state = {\n  project: 'QR-code maken',\n  categorie: 'Handige tools',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Zet een link of tekst om in een QR-code.');\n  // Stap 1: Installeer qrcode\n  // Stap 2: Maak een QR-code\n  // Stap 3: Pas de kleuren aan\n  // Stap 4: Test de code\n  // Stap 5: Maak een set\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Test de code",
         "text": "Scan hem met je telefoon voordat je hem op een poster zet.",
-        "code": "// Test de code\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 4: Test de code\n// QR-code maken\n// Zet een link of tekst om in een QR-code.\n// Categorie: Handige tools\n\nconst state = {\n  project: 'QR-code maken',\n  categorie: 'Handige tools',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Zet een link of tekst om in een QR-code.');\n  // Stap 1: Installeer qrcode\n  // Stap 2: Maak een QR-code\n  // Stap 3: Pas de kleuren aan\n  // Stap 4: Test de code\n  // Stap 5: Maak een set\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Maak een set",
         "text": "Genereer meerdere codes uit een lijst.",
-        "code": "// Maak een set\n// Installeer qrcode\n// QR-code maken - EasyCodey\n// Zet een link of tekst om in een QR-code.\n// Maak een QR-code\nconst invoer = 'Voorbeeldtekst voor QR-code maken';\n\nfunction verwerk(tekst) {\n// Pas de kleuren aan\nreturn tekst.trim().split(/\\s+/).filter(Boolean);\n}\n// Test de code\nconst woorden = verwerk(invoer);\nconsole.log(`${woorden.length} woorden gevonden`);\nconsole.log(woorden.join(' | '));\n// Maak een set\n// Stap 5"
+        "code": "// Stap 5: Maak een set\n// QR-code maken\n// Zet een link of tekst om in een QR-code.\n// Categorie: Handige tools\n\nconst state = {\n  project: 'QR-code maken',\n  categorie: 'Handige tools',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Zet een link of tekst om in een QR-code.');\n  // Stap 1: Installeer qrcode\n  // Stap 2: Maak een QR-code\n  // Stap 3: Pas de kleuren aan\n  // Stap 4: Test de code\n  // Stap 5: Maak een set\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -5537,27 +5537,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Bepaal de factoren",
         "text": "Alles wordt eerst omgerekend naar de basiseenheid.",
-        "code": "// Bepaal de factoren\nconst project = 'Eenheden omrekenen';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Bepaal de factoren\n// Eenheden omrekenen\n// Reken kilometers, kilo\\'s en liters om.\n// Categorie: Handige tools"
       },
       {
         "title": "Reken om",
         "text": "Van bron naar basis en daarna naar doel.",
-        "code": "// Reken om\nconst voorbeeldData = 'Dit is een voorbeeldzin';\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Reken om\n// Eenheden omrekenen\n// Reken kilometers, kilo\\'s en liters om.\n// Categorie: Handige tools\n\nconst state = {\n  project: 'Eenheden omrekenen',\n  categorie: 'Handige tools',\n  functies: [],\n  log: [],\n  voltooid: 0\n};"
       },
       {
         "title": "Vraag de gebruiker om invoer",
         "text": "Vang fouten op en toon een duidelijke melding.",
-        "code": "// Vraag de gebruiker om invoer\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 3: Vraag de gebruiker om invoer\n// Eenheden omrekenen\n// Reken kilometers, kilo\\'s en liters om.\n// Categorie: Handige tools\n\nconst state = {\n  project: 'Eenheden omrekenen',\n  categorie: 'Handige tools',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Reken kilometers, kilo\\'s en liters om.');\n  // Stap 1: Bepaal de factoren\n  // Stap 2: Reken om\n  // Stap 3: Vraag de gebruiker om invoer\n  // Stap 4: Voeg gewicht toe\n  // Stap 5: Maak een tabel\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Voeg gewicht toe",
         "text": "Gebruik een tweede dictionary of een voorvoegsel.",
-        "code": "// Voeg gewicht toe\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 4: Voeg gewicht toe\n// Eenheden omrekenen\n// Reken kilometers, kilo\\'s en liters om.\n// Categorie: Handige tools\n\nconst state = {\n  project: 'Eenheden omrekenen',\n  categorie: 'Handige tools',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Reken kilometers, kilo\\'s en liters om.');\n  // Stap 1: Bepaal de factoren\n  // Stap 2: Reken om\n  // Stap 3: Vraag de gebruiker om invoer\n  // Stap 4: Voeg gewicht toe\n  // Stap 5: Maak een tabel\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Maak een tabel",
         "text": "Toon meerdere conversies in één keer.",
-        "code": "// Maak een tabel\nconst km = Number(prompt('Kilometers:') || 0);\nconsole.log(`${km} km = ${km * 1000} meter`);\nconsole.log(`${km} km = ${km * 100000} centimeter`);\n// 4\n// 5"
+        "code": "// Stap 5: Maak een tabel\n// Eenheden omrekenen\n// Reken kilometers, kilo\\'s en liters om.\n// Categorie: Handige tools\n\nconst state = {\n  project: 'Eenheden omrekenen',\n  categorie: 'Handige tools',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Reken kilometers, kilo\\'s en liters om.');\n  // Stap 1: Bepaal de factoren\n  // Stap 2: Reken om\n  // Stap 3: Vraag de gebruiker om invoer\n  // Stap 4: Voeg gewicht toe\n  // Stap 5: Maak een tabel\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -5589,27 +5589,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Lees de tekst",
         "text": "Vraag om een tekst of lees een bestand.",
-        "code": "// Lees de tekst\nconst project = 'Tekst-teller';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Lees de tekst\n// Tekst-teller\n// Tel woorden, tekens en zinnen in een tekst.\n// Categorie: Handige tools"
       },
       {
         "title": "Tel woorden en tekens",
         "text": "Split op witruimte en gebruik len().",
-        "code": "// Tel woorden en tekens\nconst voorbeeldData = 'Dit is een voorbeeldzin';\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Tel woorden en tekens\n// Tekst-teller\n// Tel woorden, tekens en zinnen in een tekst.\n// Categorie: Handige tools\n\nconst state = {\n  project: 'Tekst-teller',\n  categorie: 'Handige tools',\n  functies: [],\n  log: [],\n  voltooid: 0\n};"
       },
       {
         "title": "Tel zinnen",
         "text": "Splits op leestekens en filter lege stukken.",
-        "code": "// Tel zinnen\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 3: Tel zinnen\n// Tekst-teller\n// Tel woorden, tekens en zinnen in een tekst.\n// Categorie: Handige tools\n\nconst state = {\n  project: 'Tekst-teller',\n  categorie: 'Handige tools',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Tel woorden, tekens en zinnen in een tekst.');\n  // Stap 1: Lees de tekst\n  // Stap 2: Tel woorden en tekens\n  // Stap 3: Tel zinnen\n  // Stap 4: Tel het vaakst voorkomende woord\n  // Stap 5: Waarschuw bij een limiet\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Tel het vaakst voorkomende woord",
         "text": "Een dictionary met tellers maakt dit eenvoudig.",
-        "code": "// Tel het vaakst voorkomende woord\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 4: Tel het vaakst voorkomende woord\n// Tekst-teller\n// Tel woorden, tekens en zinnen in een tekst.\n// Categorie: Handige tools\n\nconst state = {\n  project: 'Tekst-teller',\n  categorie: 'Handige tools',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Tel woorden, tekens en zinnen in een tekst.');\n  // Stap 1: Lees de tekst\n  // Stap 2: Tel woorden en tekens\n  // Stap 3: Tel zinnen\n  // Stap 4: Tel het vaakst voorkomende woord\n  // Stap 5: Waarschuw bij een limiet\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Waarschuw bij een limiet",
         "text": "Bij een opdracht met maximaal 500 woorden is dat direct bruikbaar.",
-        "code": "// Waarschuw bij een limiet\nconst tekst = prompt('Typ een tekst:') || '';\nconsole.log('Tekens: ' + tekst.length);\nconsole.log('Woorden: ' + tekst.trim().split(/\\s+/).filter(Boolean).length);\n// 4\n// 5"
+        "code": "// Stap 5: Waarschuw bij een limiet\n// Tekst-teller\n// Tel woorden, tekens en zinnen in een tekst.\n// Categorie: Handige tools\n\nconst state = {\n  project: 'Tekst-teller',\n  categorie: 'Handige tools',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Tel woorden, tekens en zinnen in een tekst.');\n  // Stap 1: Lees de tekst\n  // Stap 2: Tel woorden en tekens\n  // Stap 3: Tel zinnen\n  // Stap 4: Tel het vaakst voorkomende woord\n  // Stap 5: Waarschuw bij een limiet\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -5641,27 +5641,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Installeer pypdf",
         "text": "De bibliotheek leest en schrijft PDF-pagina's.",
-        "code": "// Installeer pypdf\nconst project = 'PDF\\'s samenvoegen';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Installeer pypdf\n// PDF\\'s samenvoegen\n// Voeg meerdere PDF-bestanden tot één document samen.\n// Categorie: Handige tools"
       },
       {
         "title": "Maak een writer",
         "text": "Voeg pagina's uit elk bestand toe.",
-        "code": "// Maak een writer\nconst voorbeeldData = 'Dit is een voorbeeldzin';\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Maak een writer\n// PDF\\'s samenvoegen\n// Voeg meerdere PDF-bestanden tot één document samen.\n// Categorie: Handige tools\n\nconst state = {\n  project: 'PDF\\'s samenvoegen',\n  categorie: 'Handige tools',\n  functies: [],\n  log: [],\n  voltooid: 0\n};"
       },
       {
         "title": "Schrijf het resultaat",
         "text": "Sla het samengevoegde document op.",
-        "code": "// Schrijf het resultaat\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 3: Schrijf het resultaat\n// PDF\\'s samenvoegen\n// Voeg meerdere PDF-bestanden tot één document samen.\n// Categorie: Handige tools\n\nconst state = {\n  project: 'PDF\\'s samenvoegen',\n  categorie: 'Handige tools',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Voeg meerdere PDF-bestanden tot één document samen.');\n  // Stap 1: Installeer pypdf\n  // Stap 2: Maak een writer\n  // Stap 3: Schrijf het resultaat\n  // Stap 4: Selecteer pagina\\'s\n  // Stap 5: Controleer het aantal pagina\\'s\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Selecteer pagina's",
         "text": "Je kunt ook maar een deel van een PDF toevoegen.",
-        "code": "// Selecteer pagina's\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 4: Selecteer pagina's\n// PDF\\'s samenvoegen\n// Voeg meerdere PDF-bestanden tot één document samen.\n// Categorie: Handige tools\n\nconst state = {\n  project: 'PDF\\'s samenvoegen',\n  categorie: 'Handige tools',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Voeg meerdere PDF-bestanden tot één document samen.');\n  // Stap 1: Installeer pypdf\n  // Stap 2: Maak een writer\n  // Stap 3: Schrijf het resultaat\n  // Stap 4: Selecteer pagina\\'s\n  // Stap 5: Controleer het aantal pagina\\'s\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Controleer het aantal pagina's",
         "text": "Lees het resultaat terug en tel de pagina's.",
-        "code": "// Controleer het aantal pagina's\n// Installeer pypdf\n// PDF's samenvoegen - EasyCodey\n// Voeg meerdere PDF-bestanden tot één document samen.\n// Maak een writer\nconst invoer = 'Voorbeeldtekst voor PDF\\'s samenvoegen';\n\nfunction verwerk(tekst) {\n// Schrijf het resultaat\nreturn tekst.trim().split(/\\s+/).filter(Boolean);\n}\n// Selecteer pagina's\nconst woorden = verwerk(invoer);\nconsole.log(`${woorden.length} woorden gevonden`);\nconsole.log(woorden.join(' | '));\n// Controleer het aantal pagina's\n// Stap 5"
+        "code": "// Stap 5: Controleer het aantal pagina's\n// PDF\\'s samenvoegen\n// Voeg meerdere PDF-bestanden tot één document samen.\n// Categorie: Handige tools\n\nconst state = {\n  project: 'PDF\\'s samenvoegen',\n  categorie: 'Handige tools',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Voeg meerdere PDF-bestanden tot één document samen.');\n  // Stap 1: Installeer pypdf\n  // Stap 2: Maak een writer\n  // Stap 3: Schrijf het resultaat\n  // Stap 4: Selecteer pagina\\'s\n  // Stap 5: Controleer het aantal pagina\\'s\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -5693,27 +5693,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak een werkboek",
         "text": "Een nieuw werkboek heeft standaard één werkblad.",
-        "code": "// Maak een werkboek\nconst project = 'Excel-rapport maken';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Maak een werkboek\n// Excel-rapport maken\n// Schrijf data naar een Excel-bestand met opmaak.\n// Categorie: Handige tools"
       },
       {
         "title": "Vul de koppen",
         "text": "Maak de eerste rij vet en breed.",
-        "code": "// Vul de koppen\nconst voorbeeldData = 'Dit is een voorbeeldzin';\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Vul de koppen\n// Excel-rapport maken\n// Schrijf data naar een Excel-bestand met opmaak.\n// Categorie: Handige tools\n\nconst state = {\n  project: 'Excel-rapport maken',\n  categorie: 'Handige tools',\n  functies: [],\n  log: [],\n  voltooid: 0\n};"
       },
       {
         "title": "Voeg rijen toe",
         "text": "Schrijf de data regel voor regel.",
-        "code": "// Voeg rijen toe\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 3: Voeg rijen toe\n// Excel-rapport maken\n// Schrijf data naar een Excel-bestand met opmaak.\n// Categorie: Handige tools\n\nconst state = {\n  project: 'Excel-rapport maken',\n  categorie: 'Handige tools',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Schrijf data naar een Excel-bestand met opmaak.');\n  // Stap 1: Maak een werkboek\n  // Stap 2: Vul de koppen\n  // Stap 3: Voeg rijen toe\n  // Stap 4: Maak kolommen leesbaar\n  // Stap 5: Sla het bestand op\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Maak kolommen leesbaar",
         "text": "Stel de breedte in op basis van de inhoud.",
-        "code": "// Maak kolommen leesbaar\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 4: Maak kolommen leesbaar\n// Excel-rapport maken\n// Schrijf data naar een Excel-bestand met opmaak.\n// Categorie: Handige tools\n\nconst state = {\n  project: 'Excel-rapport maken',\n  categorie: 'Handige tools',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Schrijf data naar een Excel-bestand met opmaak.');\n  // Stap 1: Maak een werkboek\n  // Stap 2: Vul de koppen\n  // Stap 3: Voeg rijen toe\n  // Stap 4: Maak kolommen leesbaar\n  // Stap 5: Sla het bestand op\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Sla het bestand op",
         "text": "Open het daarna in Excel of LibreOffice.",
-        "code": "// Sla het bestand op\n// Maak een werkboek\n// Excel-rapport maken - EasyCodey\n// Schrijf data naar een Excel-bestand met opmaak.\n// Vul de koppen\nconst invoer = 'Voorbeeldtekst voor Excel-rapport maken';\n\nfunction verwerk(tekst) {\n// Voeg rijen toe\nreturn tekst.trim().split(/\\s+/).filter(Boolean);\n}\n// Maak kolommen leesbaar\nconst woorden = verwerk(invoer);\nconsole.log(`${woorden.length} woorden gevonden`);\nconsole.log(woorden.join(' | '));\n// Sla het bestand op\n// Stap 5"
+        "code": "// Stap 5: Sla het bestand op\n// Excel-rapport maken\n// Schrijf data naar een Excel-bestand met opmaak.\n// Categorie: Handige tools\n\nconst state = {\n  project: 'Excel-rapport maken',\n  categorie: 'Handige tools',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Schrijf data naar een Excel-bestand met opmaak.');\n  // Stap 1: Maak een werkboek\n  // Stap 2: Vul de koppen\n  // Stap 3: Voeg rijen toe\n  // Stap 4: Maak kolommen leesbaar\n  // Stap 5: Sla het bestand op\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -5745,27 +5745,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Lees het klembord",
         "text": "HTML en JavaScript kan tekst van het systeemklembord lezen.",
-        "code": "// Lees het klembord\nconst project = 'Klembord-tool';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Lees het klembord\n// Klembord-tool\n// Bewaar meerdere stukjes tekst en plak ze terug.\n// Categorie: Handige tools"
       },
       {
         "title": "Schrijf naar het klembord",
         "text": "Met clipboard_clear en clipboard_append zet je nieuwe tekst.",
-        "code": "// Schrijf naar het klembord\nconst voorbeeldData = 'Dit is een voorbeeldzin';\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Schrijf naar het klembord\n// Klembord-tool\n// Bewaar meerdere stukjes tekst en plak ze terug.\n// Categorie: Handige tools\n\nconst state = {\n  project: 'Klembord-tool',\n  categorie: 'Handige tools',\n  functies: [],\n  log: [],\n  voltooid: 0\n};"
       },
       {
         "title": "Maak een opslag",
         "text": "Bewaar favorieten in een lijst en toon ze als knoppen.",
-        "code": "// Maak een opslag\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 3: Maak een opslag\n// Klembord-tool\n// Bewaar meerdere stukjes tekst en plak ze terug.\n// Categorie: Handige tools\n\nconst state = {\n  project: 'Klembord-tool',\n  categorie: 'Handige tools',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Bewaar meerdere stukjes tekst en plak ze terug.');\n  // Stap 1: Lees het klembord\n  // Stap 2: Schrijf naar het klembord\n  // Stap 3: Maak een opslag\n  // Stap 4: Bewaar favorieten\n  // Stap 5: Toon het venster\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Bewaar favorieten",
         "text": "Sla ze op in een JSON-bestand.",
-        "code": "// Bewaar favorieten\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 4: Bewaar favorieten\n// Klembord-tool\n// Bewaar meerdere stukjes tekst en plak ze terug.\n// Categorie: Handige tools\n\nconst state = {\n  project: 'Klembord-tool',\n  categorie: 'Handige tools',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Bewaar meerdere stukjes tekst en plak ze terug.');\n  // Stap 1: Lees het klembord\n  // Stap 2: Schrijf naar het klembord\n  // Stap 3: Maak een opslag\n  // Stap 4: Bewaar favorieten\n  // Stap 5: Toon het venster\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Toon het venster",
         "text": "Bij een klembordtool is een klein venster genoeg.",
-        "code": "// Toon het venster\n// Lees het klembord\n// Klembord-tool - EasyCodey\n// Bewaar meerdere stukjes tekst en plak ze terug.\n// Schrijf naar het klembord\nconst invoer = 'Voorbeeldtekst voor Klembord-tool';\n\nfunction verwerk(tekst) {\n// Maak een opslag\nreturn tekst.trim().split(/\\s+/).filter(Boolean);\n}\n// Bewaar favorieten\nconst woorden = verwerk(invoer);\nconsole.log(`${woorden.length} woorden gevonden`);\nconsole.log(woorden.join(' | '));\n// Toon het venster\n// Stap 5"
+        "code": "// Stap 5: Toon het venster\n// Klembord-tool\n// Bewaar meerdere stukjes tekst en plak ze terug.\n// Categorie: Handige tools\n\nconst state = {\n  project: 'Klembord-tool',\n  categorie: 'Handige tools',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Bewaar meerdere stukjes tekst en plak ze terug.');\n  // Stap 1: Lees het klembord\n  // Stap 2: Schrijf naar het klembord\n  // Stap 3: Maak een opslag\n  // Stap 4: Bewaar favorieten\n  // Stap 5: Toon het venster\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -5797,27 +5797,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Zoek op naam",
         "text": "rglob zoekt in alle submappen.",
-        "code": "// Zoek op naam\nconst project = 'Bestandszoeker';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Zoek op naam\n// Bestandszoeker\n// Zoek bestanden op naam of extensie in een map.\n// Categorie: Handige tools"
       },
       {
         "title": "Zoek op extensie",
         "text": "Filter op suffix en negeer hoofdletters.",
-        "code": "// Zoek op extensie\nconst voorbeeldData = 'Dit is een voorbeeldzin';\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Zoek op extensie\n// Bestandszoeker\n// Zoek bestanden op naam of extensie in een map.\n// Categorie: Handige tools\n\nconst state = {\n  project: 'Bestandszoeker',\n  categorie: 'Handige tools',\n  functies: [],\n  log: [],\n  voltooid: 0\n};"
       },
       {
         "title": "Beperk de resultaten",
         "text": "Gebruik een teller en stop na 20 resultaten.",
-        "code": "// Beperk de resultaten\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 3: Beperk de resultaten\n// Bestandszoeker\n// Zoek bestanden op naam of extensie in een map.\n// Categorie: Handige tools\n\nconst state = {\n  project: 'Bestandszoeker',\n  categorie: 'Handige tools',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Zoek bestanden op naam of extensie in een map.');\n  // Stap 1: Zoek op naam\n  // Stap 2: Zoek op extensie\n  // Stap 3: Beperk de resultaten\n  // Stap 4: Toon de nieuwste bestanden\n  // Stap 5: Maak een invoerveld\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Toon de nieuwste bestanden",
         "text": "Sorteer op wijzigingsdatum.",
-        "code": "// Toon de nieuwste bestanden\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 4: Toon de nieuwste bestanden\n// Bestandszoeker\n// Zoek bestanden op naam of extensie in een map.\n// Categorie: Handige tools\n\nconst state = {\n  project: 'Bestandszoeker',\n  categorie: 'Handige tools',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Zoek bestanden op naam of extensie in een map.');\n  // Stap 1: Zoek op naam\n  // Stap 2: Zoek op extensie\n  // Stap 3: Beperk de resultaten\n  // Stap 4: Toon de nieuwste bestanden\n  // Stap 5: Maak een invoerveld\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Maak een invoerveld",
         "text": "Met HTML en JavaScript kun je de zoekterm en map kiezen.",
-        "code": "// Maak een invoerveld\n// Zoek op naam\n// Bestandszoeker - EasyCodey\n// Zoek bestanden op naam of extensie in een map.\n// Zoek op extensie\nconst invoer = 'Voorbeeldtekst voor Bestandszoeker';\n\nfunction verwerk(tekst) {\n// Beperk de resultaten\nreturn tekst.trim().split(/\\s+/).filter(Boolean);\n}\n// Toon de nieuwste bestanden\nconst woorden = verwerk(invoer);\nconsole.log(`${woorden.length} woorden gevonden`);\nconsole.log(woorden.join(' | '));\n// Maak een invoerveld\n// Stap 5"
+        "code": "// Stap 5: Maak een invoerveld\n// Bestandszoeker\n// Zoek bestanden op naam of extensie in een map.\n// Categorie: Handige tools\n\nconst state = {\n  project: 'Bestandszoeker',\n  categorie: 'Handige tools',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Zoek bestanden op naam of extensie in een map.');\n  // Stap 1: Zoek op naam\n  // Stap 2: Zoek op extensie\n  // Stap 3: Beperk de resultaten\n  // Stap 4: Toon de nieuwste bestanden\n  // Stap 5: Maak een invoerveld\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -5849,27 +5849,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Kies de tekens",
         "text": "Gebruik een brede set tekens.",
-        "code": "// Kies de tekens\nconst project = 'Sterke wachtwoorden maken';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Kies de tekens\n// Sterke wachtwoorden maken\n// Genereer veilige wachtwoorden met de secrets-module.\n// Categorie: Handige tools"
       },
       {
         "title": "Genereer een wachtwoord",
         "text": "secrets.choice is gemaakt voor beveiliging.",
-        "code": "// Genereer een wachtwoord\nconst voorbeeldData = 'Dit is een voorbeeldzin';\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Genereer een wachtwoord\n// Sterke wachtwoorden maken\n// Genereer veilige wachtwoorden met de secrets-module.\n// Categorie: Handige tools\n\nconst state = {\n  project: 'Sterke wachtwoorden maken',\n  categorie: 'Handige tools',\n  functies: [],\n  log: [],\n  voltooid: 0\n};"
       },
       {
         "title": "Garandeer variatie",
         "text": "Zorg dat elk type teken minstens één keer voorkomt.",
-        "code": "// Garandeer variatie\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 3: Garandeer variatie\n// Sterke wachtwoorden maken\n// Genereer veilige wachtwoorden met de secrets-module.\n// Categorie: Handige tools\n\nconst state = {\n  project: 'Sterke wachtwoorden maken',\n  categorie: 'Handige tools',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Genereer veilige wachtwoorden met de secrets-module.');\n  // Stap 1: Kies de tekens\n  // Stap 2: Genereer een wachtwoord\n  // Stap 3: Garandeer variatie\n  // Stap 4: Toon de sterkte\n  // Stap 5: Maak meerdere wachtwoorden\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Toon de sterkte",
         "text": "Geef een ruwe indicatie op basis van lengte en variatie.",
-        "code": "// Toon de sterkte\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 4: Toon de sterkte\n// Sterke wachtwoorden maken\n// Genereer veilige wachtwoorden met de secrets-module.\n// Categorie: Handige tools\n\nconst state = {\n  project: 'Sterke wachtwoorden maken',\n  categorie: 'Handige tools',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Genereer veilige wachtwoorden met de secrets-module.');\n  // Stap 1: Kies de tekens\n  // Stap 2: Genereer een wachtwoord\n  // Stap 3: Garandeer variatie\n  // Stap 4: Toon de sterkte\n  // Stap 5: Maak meerdere wachtwoorden\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Maak meerdere wachtwoorden",
         "text": "Genereer een lijst voor meerdere accounts.",
-        "code": "// Maak meerdere wachtwoorden\n// Kies de tekens\n// Sterke wachtwoorden maken - EasyCodey\n// Genereer veilige wachtwoorden met de secrets-module.\n// Genereer een wachtwoord\nconst invoer = 'Voorbeeldtekst voor Sterke wachtwoorden maken';\n\nfunction verwerk(tekst) {\n// Garandeer variatie\nreturn tekst.trim().split(/\\s+/).filter(Boolean);\n}\n// Toon de sterkte\nconst woorden = verwerk(invoer);\nconsole.log(`${woorden.length} woorden gevonden`);\nconsole.log(woorden.join(' | '));\n// Maak meerdere wachtwoorden\n// Stap 5"
+        "code": "// Stap 5: Maak meerdere wachtwoorden\n// Sterke wachtwoorden maken\n// Genereer veilige wachtwoorden met de secrets-module.\n// Categorie: Handige tools\n\nconst state = {\n  project: 'Sterke wachtwoorden maken',\n  categorie: 'Handige tools',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Genereer veilige wachtwoorden met de secrets-module.');\n  // Stap 1: Kies de tekens\n  // Stap 2: Genereer een wachtwoord\n  // Stap 3: Garandeer variatie\n  // Stap 4: Toon de sterkte\n  // Stap 5: Maak meerdere wachtwoorden\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -5901,27 +5901,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Lees JSON",
         "text": "json.loads zet tekst om naar JavaScript-dictionaries en lijsten.",
-        "code": "// Lees JSON\nconst project = 'JSON netjes formatteren';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Lees JSON\n// JSON netjes formatteren\n// Maak rommelige JSON leesbaar en controleer fouten.\n// Categorie: Handige tools"
       },
       {
         "title": "Formatteer netjes",
         "text": "Met indent en ensure_ascii krijg je leesbare Nederlandse tekst.",
-        "code": "// Formatteer netjes\nconst voorbeeldData = 'Dit is een voorbeeldzin';\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Formatteer netjes\n// JSON netjes formatteren\n// Maak rommelige JSON leesbaar en controleer fouten.\n// Categorie: Handige tools\n\nconst state = {\n  project: 'JSON netjes formatteren',\n  categorie: 'Handige tools',\n  functies: [],\n  log: [],\n  voltooid: 0\n};"
       },
       {
         "title": "Vang fouten op",
         "text": "JSONDecodeError vertelt waar het misgaat.",
-        "code": "// Vang fouten op\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 3: Vang fouten op\n// JSON netjes formatteren\n// Maak rommelige JSON leesbaar en controleer fouten.\n// Categorie: Handige tools\n\nconst state = {\n  project: 'JSON netjes formatteren',\n  categorie: 'Handige tools',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Maak rommelige JSON leesbaar en controleer fouten.');\n  // Stap 1: Lees JSON\n  // Stap 2: Formatteer netjes\n  // Stap 3: Vang fouten op\n  // Stap 4: Lees een bestand\n  // Stap 5: Test met een fout\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Lees een bestand",
         "text": "Gebruik utf-8 en schrijf het resultaat naar een nieuw bestand.",
-        "code": "// Lees een bestand\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 4: Lees een bestand\n// JSON netjes formatteren\n// Maak rommelige JSON leesbaar en controleer fouten.\n// Categorie: Handige tools\n\nconst state = {\n  project: 'JSON netjes formatteren',\n  categorie: 'Handige tools',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Maak rommelige JSON leesbaar en controleer fouten.');\n  // Stap 1: Lees JSON\n  // Stap 2: Formatteer netjes\n  // Stap 3: Vang fouten op\n  // Stap 4: Lees een bestand\n  // Stap 5: Test met een fout\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Test met een fout",
         "text": "Verwijder een komma of haakje en kijk naar de melding.",
-        "code": "// Test met een fout\nconst data = { naam: 'EasyCodey', projecten: 161, gratis: true };\nconsole.log(JSON.stringify(data, null, 2));\n// 3\n// 4\n// 5"
+        "code": "// Stap 5: Test met een fout\n// JSON netjes formatteren\n// Maak rommelige JSON leesbaar en controleer fouten.\n// Categorie: Handige tools\n\nconst state = {\n  project: 'JSON netjes formatteren',\n  categorie: 'Handige tools',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Maak rommelige JSON leesbaar en controleer fouten.');\n  // Stap 1: Lees JSON\n  // Stap 2: Formatteer netjes\n  // Stap 3: Vang fouten op\n  // Stap 4: Lees een bestand\n  // Stap 5: Test met een fout\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -5953,27 +5953,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Kies een map",
         "text": "Lees alleen afbeeldingen en maak een uitvoermap.",
-        "code": "// Kies een map\nconst project = 'Afbeeldingen verkleinen';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Kies een map\n// Afbeeldingen verkleinen\n// Verklein een hele map foto\\'s in één keer.\n// Categorie: Handige tools"
       },
       {
         "title": "Verklein één afbeelding",
         "text": "thumbnail houdt de verhouding intact.",
-        "code": "// Verklein één afbeelding\nconst voorbeeldData = 'Dit is een voorbeeldzin';\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Verklein één afbeelding\n// Afbeeldingen verkleinen\n// Verklein een hele map foto\\'s in één keer.\n// Categorie: Handige tools\n\nconst state = {\n  project: 'Afbeeldingen verkleinen',\n  categorie: 'Handige tools',\n  functies: [],\n  log: [],\n  voltooid: 0\n};"
       },
       {
         "title": "Verwerk de hele map",
         "text": "Sla fouten per bestand over.",
-        "code": "// Verwerk de hele map\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 3: Verwerk de hele map\n// Afbeeldingen verkleinen\n// Verklein een hele map foto\\'s in één keer.\n// Categorie: Handige tools\n\nconst state = {\n  project: 'Afbeeldingen verkleinen',\n  categorie: 'Handige tools',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Verklein een hele map foto\\'s in één keer.');\n  // Stap 1: Kies een map\n  // Stap 2: Verklein één afbeelding\n  // Stap 3: Verwerk de hele map\n  // Stap 4: Behoud de bestandsnaam\n  // Stap 5: Toon de besparing\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Behoud de bestandsnaam",
         "text": "Gebruik dezelfde naam in de uitvoermap.",
-        "code": "// Behoud de bestandsnaam\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 4: Behoud de bestandsnaam\n// Afbeeldingen verkleinen\n// Verklein een hele map foto\\'s in één keer.\n// Categorie: Handige tools\n\nconst state = {\n  project: 'Afbeeldingen verkleinen',\n  categorie: 'Handige tools',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Verklein een hele map foto\\'s in één keer.');\n  // Stap 1: Kies een map\n  // Stap 2: Verklein één afbeelding\n  // Stap 3: Verwerk de hele map\n  // Stap 4: Behoud de bestandsnaam\n  // Stap 5: Toon de besparing\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Toon de besparing",
         "text": "Vergelijk de bestandsgroottes.",
-        "code": "// Toon de besparing\n// Kies een map\n// Afbeeldingen verkleinen - EasyCodey\n// Verklein een hele map foto's in één keer.\n// Verklein één afbeelding\nconst invoer = 'Voorbeeldtekst voor Afbeeldingen verkleinen';\n\nfunction verwerk(tekst) {\n// Verwerk de hele map\nreturn tekst.trim().split(/\\s+/).filter(Boolean);\n}\n// Behoud de bestandsnaam\nconst woorden = verwerk(invoer);\nconsole.log(`${woorden.length} woorden gevonden`);\nconsole.log(woorden.join(' | '));\n// Toon de besparing\n// Stap 5"
+        "code": "// Stap 5: Toon de besparing\n// Afbeeldingen verkleinen\n// Verklein een hele map foto\\'s in één keer.\n// Categorie: Handige tools\n\nconst state = {\n  project: 'Afbeeldingen verkleinen',\n  categorie: 'Handige tools',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Verklein een hele map foto\\'s in één keer.');\n  // Stap 1: Kies een map\n  // Stap 2: Verklein één afbeelding\n  // Stap 3: Verwerk de hele map\n  // Stap 4: Behoud de bestandsnaam\n  // Stap 5: Toon de besparing\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -6005,27 +6005,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Lees de CSV",
         "text": "DictReader maakt van elke rij een dictionary.",
-        "code": "// Lees de CSV\nconst project = 'CSV-analyse';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Lees de CSV\n// CSV-analyse\n// Lees een CSV en bereken gemiddelden per groep.\n// Categorie: Data & AI"
       },
       {
         "title": "Groepeer per vak",
         "text": "Bewaar de cijfers per vak in een dictionary.",
-        "code": "// Groepeer per vak\nconst voorbeeldData = [12, 18, 7, 25, 14];\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Groepeer per vak\n// CSV-analyse\n// Lees een CSV en bereken gemiddelden per groep.\n// Categorie: Data & AI\n\nconst state = {\n  project: 'CSV-analyse',\n  categorie: 'Data & AI',\n  functies: [],\n  log: [],\n  voltooid: 0\n};"
       },
       {
         "title": "Bereken het gemiddelde",
         "text": "Deel de som door het aantal.",
-        "code": "// Bereken het gemiddelde\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 3: Bereken het gemiddelde\n// CSV-analyse\n// Lees een CSV en bereken gemiddelden per groep.\n// Categorie: Data & AI\n\nconst state = {\n  project: 'CSV-analyse',\n  categorie: 'Data & AI',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Lees een CSV en bereken gemiddelden per groep.');\n  // Stap 1: Lees de CSV\n  // Stap 2: Groepeer per vak\n  // Stap 3: Bereken het gemiddelde\n  // Stap 4: Sorteer het rapport\n  // Stap 5: Valideer de invoer\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Sorteer het rapport",
         "text": "Toon het hoogste gemiddelde eerst.",
-        "code": "// Sorteer het rapport\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 4: Sorteer het rapport\n// CSV-analyse\n// Lees een CSV en bereken gemiddelden per groep.\n// Categorie: Data & AI\n\nconst state = {\n  project: 'CSV-analyse',\n  categorie: 'Data & AI',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Lees een CSV en bereken gemiddelden per groep.');\n  // Stap 1: Lees de CSV\n  // Stap 2: Groepeer per vak\n  // Stap 3: Bereken het gemiddelde\n  // Stap 4: Sorteer het rapport\n  // Stap 5: Valideer de invoer\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Valideer de invoer",
         "text": "Sla rijen met een ongeldig cijfer over.",
-        "code": "// Valideer de invoer\n// Lees de CSV\n// CSV-analyse - EasyCodey\n// Lees een CSV en bereken gemiddelden per groep.\n// Groepeer per vak\nconst gegevens = [12, 18, 7, 25, 14];\n\nconst gemiddelde = gegevens.reduce((a, b) => a + b, 0) / gegevens.length;\n// Bereken het gemiddelde\nconst hoogste = Math.max(...gegevens);\nconst laagste = Math.min(...gegevens);\n// Sorteer het rapport\nconsole.log('CSV-analyse');\nconsole.log({ gemiddelde, hoogste, laagste });\nconsole.log(gegevens.map(n => Math.round(n / hoogste * 100) + '%').join(' '));\n// Valideer de invoer\n// Stap 5"
+        "code": "// Stap 5: Valideer de invoer\n// CSV-analyse\n// Lees een CSV en bereken gemiddelden per groep.\n// Categorie: Data & AI\n\nconst state = {\n  project: 'CSV-analyse',\n  categorie: 'Data & AI',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Lees een CSV en bereken gemiddelden per groep.');\n  // Stap 1: Lees de CSV\n  // Stap 2: Groepeer per vak\n  // Stap 3: Bereken het gemiddelde\n  // Stap 4: Sorteer het rapport\n  // Stap 5: Valideer de invoer\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -6057,27 +6057,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak de data",
         "text": "Gebruik een lijst met dictionaries als eenvoudige dataset.",
-        "code": "// Maak de data\nconst project = 'Verkoopdashboard';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Maak de data\n// Verkoopdashboard\n// Analyseer verkopen per product en maand.\n// Categorie: Data & AI"
       },
       {
         "title": "Bereken omzet per product",
         "text": "Vermenigvuldig aantal met prijs.",
-        "code": "// Bereken omzet per product\nconst voorbeeldData = [12, 18, 7, 25, 14];\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Bereken omzet per product\n// Verkoopdashboard\n// Analyseer verkopen per product en maand.\n// Categorie: Data & AI\n\nconst state = {\n  project: 'Verkoopdashboard',\n  categorie: 'Data & AI',\n  functies: [],\n  log: [],\n  voltooid: 0\n};"
       },
       {
         "title": "Groepeer per maand",
         "text": "Een tweede dictionary laat de trend zien.",
-        "code": "// Groepeer per maand\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 3: Groepeer per maand\n// Verkoopdashboard\n// Analyseer verkopen per product en maand.\n// Categorie: Data & AI\n\nconst state = {\n  project: 'Verkoopdashboard',\n  categorie: 'Data & AI',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Analyseer verkopen per product en maand.');\n  // Stap 1: Maak de data\n  // Stap 2: Bereken omzet per product\n  // Stap 3: Groepeer per maand\n  // Stap 4: Maak een ranglijst\n  // Stap 5: Voeg een totaal toe\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Maak een ranglijst",
         "text": "Sorteer producten op omzet.",
-        "code": "// Maak een ranglijst\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 4: Maak een ranglijst\n// Verkoopdashboard\n// Analyseer verkopen per product en maand.\n// Categorie: Data & AI\n\nconst state = {\n  project: 'Verkoopdashboard',\n  categorie: 'Data & AI',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Analyseer verkopen per product en maand.');\n  // Stap 1: Maak de data\n  // Stap 2: Bereken omzet per product\n  // Stap 3: Groepeer per maand\n  // Stap 4: Maak een ranglijst\n  // Stap 5: Voeg een totaal toe\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Voeg een totaal toe",
         "text": "Tel alle omzet op en toon de beste maand.",
-        "code": "// Voeg een totaal toe\n// Maak de data\n// Verkoopdashboard - EasyCodey\n// Analyseer verkopen per product en maand.\n// Bereken omzet per product\nconst gegevens = [12, 18, 7, 25, 14];\n\nconst gemiddelde = gegevens.reduce((a, b) => a + b, 0) / gegevens.length;\n// Groepeer per maand\nconst hoogste = Math.max(...gegevens);\nconst laagste = Math.min(...gegevens);\n// Maak een ranglijst\nconsole.log('Verkoopdashboard');\nconsole.log({ gemiddelde, hoogste, laagste });\nconsole.log(gegevens.map(n => Math.round(n / hoogste * 100) + '%').join(' '));\n// Voeg een totaal toe\n// Stap 5"
+        "code": "// Stap 5: Voeg een totaal toe\n// Verkoopdashboard\n// Analyseer verkopen per product en maand.\n// Categorie: Data & AI\n\nconst state = {\n  project: 'Verkoopdashboard',\n  categorie: 'Data & AI',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Analyseer verkopen per product en maand.');\n  // Stap 1: Maak de data\n  // Stap 2: Bereken omzet per product\n  // Stap 3: Groepeer per maand\n  // Stap 4: Maak een ranglijst\n  // Stap 5: Voeg een totaal toe\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -6109,27 +6109,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak woordlijsten",
         "text": "Positieve en negatieve woorden krijgen een gewicht.",
-        "code": "// Maak woordlijsten\nconst project = 'Sentiment-analyse';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Maak woordlijsten\n// Sentiment-analyse\n// Bepaal of een recensie positief of negatief is.\n// Categorie: Data & AI"
       },
       {
         "title": "Verdeel de tekst in woorden",
         "text": "Verwijder leestekens en zet alles op kleine letters.",
-        "code": "// Verdeel de tekst in woorden\nconst voorbeeldData = [12, 18, 7, 25, 14];\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Verdeel de tekst in woorden\n// Sentiment-analyse\n// Bepaal of een recensie positief of negatief is.\n// Categorie: Data & AI\n\nconst state = {\n  project: 'Sentiment-analyse',\n  categorie: 'Data & AI',\n  functies: [],\n  log: [],\n  voltooid: 0\n};"
       },
       {
         "title": "Bereken de score",
         "text": "Tel positieve en negatieve gewichten op.",
-        "code": "// Bereken de score\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 3: Bereken de score\n// Sentiment-analyse\n// Bepaal of een recensie positief of negatief is.\n// Categorie: Data & AI\n\nconst state = {\n  project: 'Sentiment-analyse',\n  categorie: 'Data & AI',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Bepaal of een recensie positief of negatief is.');\n  // Stap 1: Maak woordlijsten\n  // Stap 2: Verdeel de tekst in woorden\n  // Stap 3: Bereken de score\n  // Stap 4: Geef een label\n  // Stap 5: Test meerdere teksten\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Geef een label",
         "text": "Bij nul is de tekst neutraal.",
-        "code": "// Geef een label\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 4: Geef een label\n// Sentiment-analyse\n// Bepaal of een recensie positief of negatief is.\n// Categorie: Data & AI\n\nconst state = {\n  project: 'Sentiment-analyse',\n  categorie: 'Data & AI',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Bepaal of een recensie positief of negatief is.');\n  // Stap 1: Maak woordlijsten\n  // Stap 2: Verdeel de tekst in woorden\n  // Stap 3: Bereken de score\n  // Stap 4: Geef een label\n  // Stap 5: Test meerdere teksten\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Test meerdere teksten",
         "text": "Vergelijk korte en lange recensies.",
-        "code": "// Test meerdere teksten\n// Maak woordlijsten\n// Sentiment-analyse - EasyCodey\n// Bepaal of een recensie positief of negatief is.\n// Verdeel de tekst in woorden\nconst gegevens = [12, 18, 7, 25, 14];\n\nconst gemiddelde = gegevens.reduce((a, b) => a + b, 0) / gegevens.length;\n// Bereken de score\nconst hoogste = Math.max(...gegevens);\nconst laagste = Math.min(...gegevens);\n// Geef een label\nconsole.log('Sentiment-analyse');\nconsole.log({ gemiddelde, hoogste, laagste });\nconsole.log(gegevens.map(n => Math.round(n / hoogste * 100) + '%').join(' '));\n// Test meerdere teksten\n// Stap 5"
+        "code": "// Stap 5: Test meerdere teksten\n// Sentiment-analyse\n// Bepaal of een recensie positief of negatief is.\n// Categorie: Data & AI\n\nconst state = {\n  project: 'Sentiment-analyse',\n  categorie: 'Data & AI',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Bepaal of een recensie positief of negatief is.');\n  // Stap 1: Maak woordlijsten\n  // Stap 2: Verdeel de tekst in woorden\n  // Stap 3: Bereken de score\n  // Stap 4: Geef een label\n  // Stap 5: Test meerdere teksten\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -6161,27 +6161,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Lees de pixels",
         "text": "Verklein de foto zodat het algoritme snel blijft.",
-        "code": "// Lees de pixels\nconst project = 'Kleuren groeperen met k-means';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Lees de pixels\n// Kleuren groeperen met k-means\n// Haal de belangrijkste kleuren uit een foto.\n// Categorie: Data & AI"
       },
       {
         "title": "Kies startpunten",
         "text": "Kies willekeurige pixels als beginnende clusters.",
-        "code": "// Kies startpunten\nconst voorbeeldData = [12, 18, 7, 25, 14];\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Kies startpunten\n// Kleuren groeperen met k-means\n// Haal de belangrijkste kleuren uit een foto.\n// Categorie: Data & AI\n\nconst state = {\n  project: 'Kleuren groeperen met k-means',\n  categorie: 'Data & AI',\n  functies: [],\n  log: [],\n  voltooid: 0\n};"
       },
       {
         "title": "Wijs pixels toe",
         "text": "Elke pixel hoort bij het dichtstbijzijnde centrum.",
-        "code": "// Wijs pixels toe\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 3: Wijs pixels toe\n// Kleuren groeperen met k-means\n// Haal de belangrijkste kleuren uit een foto.\n// Categorie: Data & AI\n\nconst state = {\n  project: 'Kleuren groeperen met k-means',\n  categorie: 'Data & AI',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Haal de belangrijkste kleuren uit een foto.');\n  // Stap 1: Lees de pixels\n  // Stap 2: Kies startpunten\n  // Stap 3: Wijs pixels toe\n  // Stap 4: Bereken nieuwe centra\n  // Stap 5: Herhaal en toon\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Bereken nieuwe centra",
         "text": "Het gemiddelde van een groep wordt het nieuwe centrum.",
-        "code": "// Bereken nieuwe centra\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 4: Bereken nieuwe centra\n// Kleuren groeperen met k-means\n// Haal de belangrijkste kleuren uit een foto.\n// Categorie: Data & AI\n\nconst state = {\n  project: 'Kleuren groeperen met k-means',\n  categorie: 'Data & AI',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Haal de belangrijkste kleuren uit een foto.');\n  // Stap 1: Lees de pixels\n  // Stap 2: Kies startpunten\n  // Stap 3: Wijs pixels toe\n  // Stap 4: Bereken nieuwe centra\n  // Stap 5: Herhaal en toon\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Herhaal en toon",
         "text": "Na enkele rondes krijg je de dominante kleuren.",
-        "code": "// Herhaal en toon\n// Lees de pixels\n// Kleuren groeperen met k-means - EasyCodey\n// Haal de belangrijkste kleuren uit een foto.\n// Kies startpunten\nconst gegevens = [12, 18, 7, 25, 14];\n\nconst gemiddelde = gegevens.reduce((a, b) => a + b, 0) / gegevens.length;\n// Wijs pixels toe\nconst hoogste = Math.max(...gegevens);\nconst laagste = Math.min(...gegevens);\n// Bereken nieuwe centra\nconsole.log('Kleuren groeperen met k-means');\nconsole.log({ gemiddelde, hoogste, laagste });\nconsole.log(gegevens.map(n => Math.round(n / hoogste * 100) + '%').join(' '));\n// Herhaal en toon\n// Stap 5"
+        "code": "// Stap 5: Herhaal en toon\n// Kleuren groeperen met k-means\n// Haal de belangrijkste kleuren uit een foto.\n// Categorie: Data & AI\n\nconst state = {\n  project: 'Kleuren groeperen met k-means',\n  categorie: 'Data & AI',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Haal de belangrijkste kleuren uit een foto.');\n  // Stap 1: Lees de pixels\n  // Stap 2: Kies startpunten\n  // Stap 3: Wijs pixels toe\n  // Stap 4: Bereken nieuwe centra\n  // Stap 5: Herhaal en toon\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -6213,27 +6213,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak meetpunten",
         "text": "Gebruik uren studie en het behaalde cijfer.",
-        "code": "// Maak meetpunten\nconst project = 'Lineaire regressie';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Maak meetpunten\n// Lineaire regressie\n// Voorspel een waarde met een rechte lijn.\n// Categorie: Data & AI"
       },
       {
         "title": "Bereken het gemiddelde",
         "text": "Je hebt de gemiddelden van x en y nodig.",
-        "code": "// Bereken het gemiddelde\nconst voorbeeldData = [12, 18, 7, 25, 14];\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Bereken het gemiddelde\n// Lineaire regressie\n// Voorspel een waarde met een rechte lijn.\n// Categorie: Data & AI\n\nconst state = {\n  project: 'Lineaire regressie',\n  categorie: 'Data & AI',\n  functies: [],\n  log: [],\n  voltooid: 0\n};"
       },
       {
         "title": "Bereken de lijn",
         "text": "De formule voor de helling gebruikt covariante en variantie.",
-        "code": "// Bereken de lijn\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 3: Bereken de lijn\n// Lineaire regressie\n// Voorspel een waarde met een rechte lijn.\n// Categorie: Data & AI\n\nconst state = {\n  project: 'Lineaire regressie',\n  categorie: 'Data & AI',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Voorspel een waarde met een rechte lijn.');\n  // Stap 1: Maak meetpunten\n  // Stap 2: Bereken het gemiddelde\n  // Stap 3: Bereken de lijn\n  // Stap 4: Voorspel en meet de fout\n  // Stap 5: Voeg een voorspelling toe\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Voorspel en meet de fout",
         "text": "De gemiddelde absolute fout maakt de kwaliteit zichtbaar.",
-        "code": "// Voorspel en meet de fout\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 4: Voorspel en meet de fout\n// Lineaire regressie\n// Voorspel een waarde met een rechte lijn.\n// Categorie: Data & AI\n\nconst state = {\n  project: 'Lineaire regressie',\n  categorie: 'Data & AI',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Voorspel een waarde met een rechte lijn.');\n  // Stap 1: Maak meetpunten\n  // Stap 2: Bereken het gemiddelde\n  // Stap 3: Bereken de lijn\n  // Stap 4: Voorspel en meet de fout\n  // Stap 5: Voeg een voorspelling toe\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Voeg een voorspelling toe",
         "text": "Gebruik de lijn voor een nieuwe waarde.",
-        "code": "// Voeg een voorspelling toe\n// Maak meetpunten\n// Lineaire regressie - EasyCodey\n// Voorspel een waarde met een rechte lijn.\n// Bereken het gemiddelde\nconst gegevens = [12, 18, 7, 25, 14];\n\nconst gemiddelde = gegevens.reduce((a, b) => a + b, 0) / gegevens.length;\n// Bereken de lijn\nconst hoogste = Math.max(...gegevens);\nconst laagste = Math.min(...gegevens);\n// Voorspel en meet de fout\nconsole.log('Lineaire regressie');\nconsole.log({ gemiddelde, hoogste, laagste });\nconsole.log(gegevens.map(n => Math.round(n / hoogste * 100) + '%').join(' '));\n// Voeg een voorspelling toe\n// Stap 5"
+        "code": "// Stap 5: Voeg een voorspelling toe\n// Lineaire regressie\n// Voorspel een waarde met een rechte lijn.\n// Categorie: Data & AI\n\nconst state = {\n  project: 'Lineaire regressie',\n  categorie: 'Data & AI',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Voorspel een waarde met een rechte lijn.');\n  // Stap 1: Maak meetpunten\n  // Stap 2: Bereken het gemiddelde\n  // Stap 3: Bereken de lijn\n  // Stap 4: Voorspel en meet de fout\n  // Stap 5: Voeg een voorspelling toe\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -6265,27 +6265,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak een dataset",
         "text": "Twee klassen die lineair te scheiden zijn.",
-        "code": "// Maak een dataset\nconst project = 'Een perceptron bouwen';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Maak een dataset\n// Een perceptron bouwen\n// Leer een computer om punten te classificeren.\n// Categorie: Data & AI"
       },
       {
         "title": "Initialiseer gewichten",
         "text": "Begin met kleine willekeurige waarden.",
-        "code": "// Initialiseer gewichten\nconst voorbeeldData = [12, 18, 7, 25, 14];\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Initialiseer gewichten\n// Een perceptron bouwen\n// Leer een computer om punten te classificeren.\n// Categorie: Data & AI\n\nconst state = {\n  project: 'Een perceptron bouwen',\n  categorie: 'Data & AI',\n  functies: [],\n  log: [],\n  voltooid: 0\n};"
       },
       {
         "title": "Voorspel",
         "text": "Een stapfunctie bepaalt de klasse.",
-        "code": "// Voorspel\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 3: Voorspel\n// Een perceptron bouwen\n// Leer een computer om punten te classificeren.\n// Categorie: Data & AI\n\nconst state = {\n  project: 'Een perceptron bouwen',\n  categorie: 'Data & AI',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Leer een computer om punten te classificeren.');\n  // Stap 1: Maak een dataset\n  // Stap 2: Initialiseer gewichten\n  // Stap 3: Voorspel\n  // Stap 4: Train het model\n  // Stap 5: Test het model\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Train het model",
         "text": "Pas gewichten aan bij elke fout.",
-        "code": "// Train het model\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 4: Train het model\n// Een perceptron bouwen\n// Leer een computer om punten te classificeren.\n// Categorie: Data & AI\n\nconst state = {\n  project: 'Een perceptron bouwen',\n  categorie: 'Data & AI',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Leer een computer om punten te classificeren.');\n  // Stap 1: Maak een dataset\n  // Stap 2: Initialiseer gewichten\n  // Stap 3: Voorspel\n  // Stap 4: Train het model\n  // Stap 5: Test het model\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Test het model",
         "text": "Controleer alle voorbeelden na het trainen.",
-        "code": "// Test het model\n// Maak een dataset\n// Een perceptron bouwen - EasyCodey\n// Leer een computer om punten te classificeren.\n// Initialiseer gewichten\nconst gegevens = [12, 18, 7, 25, 14];\n\nconst gemiddelde = gegevens.reduce((a, b) => a + b, 0) / gegevens.length;\n// Voorspel\nconst hoogste = Math.max(...gegevens);\nconst laagste = Math.min(...gegevens);\n// Train het model\nconsole.log('Een perceptron bouwen');\nconsole.log({ gemiddelde, hoogste, laagste });\nconsole.log(gegevens.map(n => Math.round(n / hoogste * 100) + '%').join(' '));\n// Test het model\n// Stap 5"
+        "code": "// Stap 5: Test het model\n// Een perceptron bouwen\n// Leer een computer om punten te classificeren.\n// Categorie: Data & AI\n\nconst state = {\n  project: 'Een perceptron bouwen',\n  categorie: 'Data & AI',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Leer een computer om punten te classificeren.');\n  // Stap 1: Maak een dataset\n  // Stap 2: Initialiseer gewichten\n  // Stap 3: Voorspel\n  // Stap 4: Train het model\n  // Stap 5: Test het model\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -6317,27 +6317,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak beoordelingen",
         "text": "Elke gebruiker geeft cijfers aan een paar films.",
-        "code": "// Maak beoordelingen\nconst project = 'Aanbevelingen maken';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Maak beoordelingen\n// Aanbevelingen maken\n// Raad een film aan op basis van beoordelingen.\n// Categorie: Data & AI"
       },
       {
         "title": "Bereken gelijkenis",
         "text": "Cosinusgelijkenis vergelijkt de richting van twee vectoren.",
-        "code": "// Bereken gelijkenis\nconst voorbeeldData = [12, 18, 7, 25, 14];\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Bereken gelijkenis\n// Aanbevelingen maken\n// Raad een film aan op basis van beoordelingen.\n// Categorie: Data & AI\n\nconst state = {\n  project: 'Aanbevelingen maken',\n  categorie: 'Data & AI',\n  functies: [],\n  log: [],\n  voltooid: 0\n};"
       },
       {
         "title": "Vind gelijkende gebruikers",
         "text": "Sorteer de andere gebruikers op gelijkenis.",
-        "code": "// Vind gelijkende gebruikers\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 3: Vind gelijkende gebruikers\n// Aanbevelingen maken\n// Raad een film aan op basis van beoordelingen.\n// Categorie: Data & AI\n\nconst state = {\n  project: 'Aanbevelingen maken',\n  categorie: 'Data & AI',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Raad een film aan op basis van beoordelingen.');\n  // Stap 1: Maak beoordelingen\n  // Stap 2: Bereken gelijkenis\n  // Stap 3: Vind gelijkende gebruikers\n  // Stap 4: Raad een film aan\n  // Stap 5: Maak het uitlegbaar\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Raad een film aan",
         "text": "Neem films die de doelgebruiker nog niet kent.",
-        "code": "// Raad een film aan\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 4: Raad een film aan\n// Aanbevelingen maken\n// Raad een film aan op basis van beoordelingen.\n// Categorie: Data & AI\n\nconst state = {\n  project: 'Aanbevelingen maken',\n  categorie: 'Data & AI',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Raad een film aan op basis van beoordelingen.');\n  // Stap 1: Maak beoordelingen\n  // Stap 2: Bereken gelijkenis\n  // Stap 3: Vind gelijkende gebruikers\n  // Stap 4: Raad een film aan\n  // Stap 5: Maak het uitlegbaar\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Maak het uitlegbaar",
         "text": "Toon waarom je iets aanbeveelt.",
-        "code": "// Maak het uitlegbaar\n// Maak beoordelingen\n// Aanbevelingen maken - EasyCodey\n// Raad een film aan op basis van beoordelingen.\n// Bereken gelijkenis\nconst gegevens = [12, 18, 7, 25, 14];\n\nconst gemiddelde = gegevens.reduce((a, b) => a + b, 0) / gegevens.length;\n// Vind gelijkende gebruikers\nconst hoogste = Math.max(...gegevens);\nconst laagste = Math.min(...gegevens);\n// Raad een film aan\nconsole.log('Aanbevelingen maken');\nconsole.log({ gemiddelde, hoogste, laagste });\nconsole.log(gegevens.map(n => Math.round(n / hoogste * 100) + '%').join(' '));\n// Maak het uitlegbaar\n// Stap 5"
+        "code": "// Stap 5: Maak het uitlegbaar\n// Aanbevelingen maken\n// Raad een film aan op basis van beoordelingen.\n// Categorie: Data & AI\n\nconst state = {\n  project: 'Aanbevelingen maken',\n  categorie: 'Data & AI',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Raad een film aan op basis van beoordelingen.');\n  // Stap 1: Maak beoordelingen\n  // Stap 2: Bereken gelijkenis\n  // Stap 3: Vind gelijkende gebruikers\n  // Stap 4: Raad een film aan\n  // Stap 5: Maak het uitlegbaar\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -6369,27 +6369,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Laad de data",
         "text": "Lees een CSV direct in een DataFrame.",
-        "code": "// Laad de data\nconst project = 'Dataframe-rapport';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Laad de data\n// Dataframe-rapport\n// Analyseer een dataset met arrays en objecten.\n// Categorie: Data & AI"
       },
       {
         "title": "Bekijk de structuur",
         "text": "Controleer kolommen, types en ontbrekende waarden.",
-        "code": "// Bekijk de structuur\nconst voorbeeldData = [12, 18, 7, 25, 14];\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Bekijk de structuur\n// Dataframe-rapport\n// Analyseer een dataset met arrays en objecten.\n// Categorie: Data & AI\n\nconst state = {\n  project: 'Dataframe-rapport',\n  categorie: 'Data & AI',\n  functies: [],\n  log: [],\n  voltooid: 0\n};"
       },
       {
         "title": "Maak een nieuwe kolom",
         "text": "Bereken omzet uit aantal en prijs.",
-        "code": "// Maak een nieuwe kolom\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 3: Maak een nieuwe kolom\n// Dataframe-rapport\n// Analyseer een dataset met arrays en objecten.\n// Categorie: Data & AI\n\nconst state = {\n  project: 'Dataframe-rapport',\n  categorie: 'Data & AI',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Analyseer een dataset met arrays en objecten.');\n  // Stap 1: Laad de data\n  // Stap 2: Bekijk de structuur\n  // Stap 3: Maak een nieuwe kolom\n  // Stap 4: Groepeer en sorteer\n  // Stap 5: Schrijf een rapport\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Groepeer en sorteer",
         "text": "Een groupby geeft totalen per product.",
-        "code": "// Groepeer en sorteer\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 4: Groepeer en sorteer\n// Dataframe-rapport\n// Analyseer een dataset met arrays en objecten.\n// Categorie: Data & AI\n\nconst state = {\n  project: 'Dataframe-rapport',\n  categorie: 'Data & AI',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Analyseer een dataset met arrays en objecten.');\n  // Stap 1: Laad de data\n  // Stap 2: Bekijk de structuur\n  // Stap 3: Maak een nieuwe kolom\n  // Stap 4: Groepeer en sorteer\n  // Stap 5: Schrijf een rapport\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Schrijf een rapport",
         "text": "Sla het resultaat op als CSV.",
-        "code": "// Schrijf een rapport\n// Laad de data\n// Dataframe-rapport - EasyCodey\n// Analyseer een dataset met arrays en objecten.\n// Bekijk de structuur\nconst gegevens = [12, 18, 7, 25, 14];\n\nconst gemiddelde = gegevens.reduce((a, b) => a + b, 0) / gegevens.length;\n// Maak een nieuwe kolom\nconst hoogste = Math.max(...gegevens);\nconst laagste = Math.min(...gegevens);\n// Groepeer en sorteer\nconsole.log('Dataframe-rapport');\nconsole.log({ gemiddelde, hoogste, laagste });\nconsole.log(gegevens.map(n => Math.round(n / hoogste * 100) + '%').join(' '));\n// Schrijf een rapport\n// Stap 5"
+        "code": "// Stap 5: Schrijf een rapport\n// Dataframe-rapport\n// Analyseer een dataset met arrays en objecten.\n// Categorie: Data & AI\n\nconst state = {\n  project: 'Dataframe-rapport',\n  categorie: 'Data & AI',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Analyseer een dataset met arrays en objecten.');\n  // Stap 1: Laad de data\n  // Stap 2: Bekijk de structuur\n  // Stap 3: Maak een nieuwe kolom\n  // Stap 4: Groepeer en sorteer\n  // Stap 5: Schrijf een rapport\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -6421,27 +6421,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak intenties",
         "text": "Elke intentie heeft trefwoorden en een antwoord.",
-        "code": "// Maak intenties\nconst project = 'Regelgebaseerde chatbot';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Maak intenties\n// Regelgebaseerde chatbot\n// Bouw een chatbot die vragen herkent zonder AI-model.\n// Categorie: Data & AI"
       },
       {
         "title": "Herken een intentie",
         "text": "Tel hoeveel trefwoorden in de zin voorkomen.",
-        "code": "// Herken een intentie\nconst voorbeeldData = [12, 18, 7, 25, 14];\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Herken een intentie\n// Regelgebaseerde chatbot\n// Bouw een chatbot die vragen herkent zonder AI-model.\n// Categorie: Data & AI\n\nconst state = {\n  project: 'Regelgebaseerde chatbot',\n  categorie: 'Data & AI',\n  functies: [],\n  log: [],\n  voltooid: 0\n};"
       },
       {
         "title": "Antwoord",
         "text": "Val terug op een hulpvaardig standaardantwoord.",
-        "code": "// Antwoord\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 3: Antwoord\n// Regelgebaseerde chatbot\n// Bouw een chatbot die vragen herkent zonder AI-model.\n// Categorie: Data & AI\n\nconst state = {\n  project: 'Regelgebaseerde chatbot',\n  categorie: 'Data & AI',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Bouw een chatbot die vragen herkent zonder AI-model.');\n  // Stap 1: Maak intenties\n  // Stap 2: Herken een intentie\n  // Stap 3: Antwoord\n  // Stap 4: Maak een gesprek\n  // Stap 5: Breid uit\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Maak een gesprek",
         "text": "Blijf vragen tot de gebruiker stopt.",
-        "code": "// Maak een gesprek\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 4: Maak een gesprek\n// Regelgebaseerde chatbot\n// Bouw een chatbot die vragen herkent zonder AI-model.\n// Categorie: Data & AI\n\nconst state = {\n  project: 'Regelgebaseerde chatbot',\n  categorie: 'Data & AI',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Bouw een chatbot die vragen herkent zonder AI-model.');\n  // Stap 1: Maak intenties\n  // Stap 2: Herken een intentie\n  // Stap 3: Antwoord\n  // Stap 4: Maak een gesprek\n  // Stap 5: Breid uit\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Breid uit",
         "text": "Voeg een onderwerp toe en test of de juiste intentie wint.",
-        "code": "// Breid uit\n// Maak intenties\n// Regelgebaseerde chatbot - EasyCodey\n// Bouw een chatbot die vragen herkent zonder AI-model.\n// Herken een intentie\nconst gegevens = [12, 18, 7, 25, 14];\n\nconst gemiddelde = gegevens.reduce((a, b) => a + b, 0) / gegevens.length;\n// Antwoord\nconst hoogste = Math.max(...gegevens);\nconst laagste = Math.min(...gegevens);\n// Maak een gesprek\nconsole.log('Regelgebaseerde chatbot');\nconsole.log({ gemiddelde, hoogste, laagste });\nconsole.log(gegevens.map(n => Math.round(n / hoogste * 100) + '%').join(' '));\n// Breid uit\n// Stap 5"
+        "code": "// Stap 5: Breid uit\n// Regelgebaseerde chatbot\n// Bouw een chatbot die vragen herkent zonder AI-model.\n// Categorie: Data & AI\n\nconst state = {\n  project: 'Regelgebaseerde chatbot',\n  categorie: 'Data & AI',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Bouw een chatbot die vragen herkent zonder AI-model.');\n  // Stap 1: Maak intenties\n  // Stap 2: Herken een intentie\n  // Stap 3: Antwoord\n  // Stap 4: Maak een gesprek\n  // Stap 5: Breid uit\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -6473,27 +6473,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak een dataset",
         "text": "Gebruik uren studie als invoer en cijfer als uitkomst.",
-        "code": "// Maak een dataset\nconst project = 'Cijfervoorspeller';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Maak een dataset\n// Cijfervoorspeller\n// Voorspel een cijfer op basis van studiedagen.\n// Categorie: Data & AI"
       },
       {
         "title": "Splits train en test",
         "text": "Houd een paar punten apart om eerlijk te meten.",
-        "code": "// Splits train en test\nconst voorbeeldData = [12, 18, 7, 25, 14];\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Splits train en test\n// Cijfervoorspeller\n// Voorspel een cijfer op basis van studiedagen.\n// Categorie: Data & AI\n\nconst state = {\n  project: 'Cijfervoorspeller',\n  categorie: 'Data & AI',\n  functies: [],\n  log: [],\n  voltooid: 0\n};"
       },
       {
         "title": "Train een lijn",
         "text": "Bereken de kleinste-kwadratenlijn op de trainingsdata.",
-        "code": "// Train een lijn\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 3: Train een lijn\n// Cijfervoorspeller\n// Voorspel een cijfer op basis van studiedagen.\n// Categorie: Data & AI\n\nconst state = {\n  project: 'Cijfervoorspeller',\n  categorie: 'Data & AI',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Voorspel een cijfer op basis van studiedagen.');\n  // Stap 1: Maak een dataset\n  // Stap 2: Splits train en test\n  // Stap 3: Train een lijn\n  // Stap 4: Test op nieuwe data\n  // Stap 5: Voorspel voor jezelf\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Test op nieuwe data",
         "text": "Bereken de fout op de testpunten.",
-        "code": "// Test op nieuwe data\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 4: Test op nieuwe data\n// Cijfervoorspeller\n// Voorspel een cijfer op basis van studiedagen.\n// Categorie: Data & AI\n\nconst state = {\n  project: 'Cijfervoorspeller',\n  categorie: 'Data & AI',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Voorspel een cijfer op basis van studiedagen.');\n  // Stap 1: Maak een dataset\n  // Stap 2: Splits train en test\n  // Stap 3: Train een lijn\n  // Stap 4: Test op nieuwe data\n  // Stap 5: Voorspel voor jezelf\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Voorspel voor jezelf",
         "text": "Gebruik het model voor een nieuwe studieweek.",
-        "code": "// Voorspel voor jezelf\n// Maak een dataset\n// Cijfervoorspeller - EasyCodey\n// Voorspel een cijfer op basis van studiedagen.\n// Splits train en test\nconst gegevens = [12, 18, 7, 25, 14];\n\nconst gemiddelde = gegevens.reduce((a, b) => a + b, 0) / gegevens.length;\n// Train een lijn\nconst hoogste = Math.max(...gegevens);\nconst laagste = Math.min(...gegevens);\n// Test op nieuwe data\nconsole.log('Cijfervoorspeller');\nconsole.log({ gemiddelde, hoogste, laagste });\nconsole.log(gegevens.map(n => Math.round(n / hoogste * 100) + '%').join(' '));\n// Voorspel voor jezelf\n// Stap 5"
+        "code": "// Stap 5: Voorspel voor jezelf\n// Cijfervoorspeller\n// Voorspel een cijfer op basis van studiedagen.\n// Categorie: Data & AI\n\nconst state = {\n  project: 'Cijfervoorspeller',\n  categorie: 'Data & AI',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Voorspel een cijfer op basis van studiedagen.');\n  // Stap 1: Maak een dataset\n  // Stap 2: Splits train en test\n  // Stap 3: Train een lijn\n  // Stap 4: Test op nieuwe data\n  // Stap 5: Voorspel voor jezelf\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -6525,22 +6525,22 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak een wachtvenster",
         "text": "Een groot label wordt later groen.",
-        "code": "// Maak een wachtvenster\nconst project = 'Reactiespel';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Maak een wachtvenster\n// Reactiespel\n// Meet hoe snel je reageert op een kleurwissel.\n// Categorie: Games"
       },
       {
         "title": "Start na een willekeurige tijd",
         "text": "setTimeout() voorkomt dat je precies kunt voorspellen wanneer het groen wordt.",
-        "code": "// Start na een willekeurige tijd\nconst voorbeeldData = [3, 7, 12, 5, 9];\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Start na een willekeurige tijd\n// Reactiespel\n// Meet hoe snel je reageert op een kleurwissel.\n// Categorie: Games\n\nconst state = {\n  project: 'Reactiespel',\n  categorie: 'Games',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Meet hoe snel je reageert op een kleurwissel.');\n  // Stap 1: Maak een wachtvenster\n  // Stap 2: Start na een willekeurige tijd\n  // Stap 3: Meet de reactie\n  // Stap 4: Begin opnieuw\n}"
       },
       {
         "title": "Meet de reactie",
         "text": "Bereken het verschil tussen nu en de starttijd.",
-        "code": "// Begin opnieuw\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 3: Meet de reactie\n// Reactiespel\n// Meet hoe snel je reageert op een kleurwissel.\n// Categorie: Games\n\nconst state = {\n  project: 'Reactiespel',\n  categorie: 'Games',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Meet hoe snel je reageert op een kleurwissel.');\n  // Stap 1: Maak een wachtvenster\n  // Stap 2: Start na een willekeurige tijd\n  // Stap 3: Meet de reactie\n  // Stap 4: Begin opnieuw\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Begin opnieuw",
         "text": "Reset de starttijd en plan een nieuwe ronde.",
-        "code": "// Begin opnieuw\n// Maak een wachtvenster\n// Reactiespel - EasyCodey\n// Meet hoe snel je reageert op een kleurwissel.\n\nconst spel = { naam: 'Reactiespel', score: 0, levens: 3 };\n// Start na een willekeurige tijd\nfunction speelBeurt() {\n  const punten = Math.floor(Math.random() * 10) + 1;\n  spel.score += punten;\n// Meet de reactie\nconsole.log(`${spel.naam}: +${punten} punten (totaal ${spel.score})`);\n}\n\nfor (let beurt = 1; beurt <= 3; beurt++) speelBeurt();\n// Begin opnieuw\nconsole.log(`Einde spel. Score: ${spel.score}`);"
+        "code": "// Stap 4: Begin opnieuw\n// Reactiespel\n// Meet hoe snel je reageert op een kleurwissel.\n// Categorie: Games\n\nconst state = {\n  project: 'Reactiespel',\n  categorie: 'Games',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Meet hoe snel je reageert op een kleurwissel.');\n  // Stap 1: Maak een wachtvenster\n  // Stap 2: Start na een willekeurige tijd\n  // Stap 3: Meet de reactie\n  // Stap 4: Begin opnieuw\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -6572,22 +6572,22 @@ export const IDEAS_PART_1 = [
       {
         "title": "Gooi de stenen",
         "text": "Genereer vijf waarden tussen 1 en 6.",
-        "code": "// Gooi de stenen\nconst project = 'Dobbelpuzzel';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Gooi de stenen\n// Dobbelpuzzel\n// Gooi vijf dobbelstenen en zoek de beste combinatie.\n// Categorie: Games"
       },
       {
         "title": "Bereken de score",
         "text": "Tel dubbele waarden en kleine straten.",
-        "code": "// Bereken de score\nconst voorbeeldData = [3, 7, 12, 5, 9];\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Bereken de score\n// Dobbelpuzzel\n// Gooi vijf dobbelstenen en zoek de beste combinatie.\n// Categorie: Games\n\nconst state = {\n  project: 'Dobbelpuzzel',\n  categorie: 'Games',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Gooi vijf dobbelstenen en zoek de beste combinatie.');\n  // Stap 1: Gooi de stenen\n  // Stap 2: Bereken de score\n  // Stap 3: Laat de speler kiezen\n  // Stap 4: Bewaar de hoogste score\n}"
       },
       {
         "title": "Laat de speler kiezen",
         "text": "Eén worp per ronde houdt het simpel.",
-        "code": "// Bewaar de hoogste score\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 3: Laat de speler kiezen\n// Dobbelpuzzel\n// Gooi vijf dobbelstenen en zoek de beste combinatie.\n// Categorie: Games\n\nconst state = {\n  project: 'Dobbelpuzzel',\n  categorie: 'Games',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Gooi vijf dobbelstenen en zoek de beste combinatie.');\n  // Stap 1: Gooi de stenen\n  // Stap 2: Bereken de score\n  // Stap 3: Laat de speler kiezen\n  // Stap 4: Bewaar de hoogste score\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Bewaar de hoogste score",
         "text": "Houd de beste worp bij.",
-        "code": "// Bewaar de hoogste score\n// Gooi de stenen\n// Dobbelpuzzel - EasyCodey\n// Gooi vijf dobbelstenen en zoek de beste combinatie.\n\nconst spel = { naam: 'Dobbelpuzzel', score: 0, levens: 3 };\n// Bereken de score\nfunction speelBeurt() {\n  const punten = Math.floor(Math.random() * 10) + 1;\n  spel.score += punten;\n// Laat de speler kiezen\nconsole.log(`${spel.naam}: +${punten} punten (totaal ${spel.score})`);\n}\n\nfor (let beurt = 1; beurt <= 3; beurt++) speelBeurt();\n// Bewaar de hoogste score\nconsole.log(`Einde spel. Score: ${spel.score}`);"
+        "code": "// Stap 4: Bewaar de hoogste score\n// Dobbelpuzzel\n// Gooi vijf dobbelstenen en zoek de beste combinatie.\n// Categorie: Games\n\nconst state = {\n  project: 'Dobbelpuzzel',\n  categorie: 'Games',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Gooi vijf dobbelstenen en zoek de beste combinatie.');\n  // Stap 1: Gooi de stenen\n  // Stap 2: Bereken de score\n  // Stap 3: Laat de speler kiezen\n  // Stap 4: Bewaar de hoogste score\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -6619,22 +6619,22 @@ export const IDEAS_PART_1 = [
       {
         "title": "Kies een geheim woord",
         "text": "Gebruik een vaste lijst met woorden van vijf letters.",
-        "code": "// Kies een geheim woord\nconst project = 'Woordpuzzel';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Kies een geheim woord\n// Woordpuzzel\n// Raad een woord met letters op de juiste plek.\n// Categorie: Games"
       },
       {
         "title": "Geef feedback per letter",
         "text": "Groen is goed op de juiste plek, geel bestaat maar staat elders.",
-        "code": "// Geef feedback per letter\nconst voorbeeldData = [3, 7, 12, 5, 9];\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Geef feedback per letter\n// Woordpuzzel\n// Raad een woord met letters op de juiste plek.\n// Categorie: Games\n\nconst state = {\n  project: 'Woordpuzzel',\n  categorie: 'Games',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Raad een woord met letters op de juiste plek.');\n  // Stap 1: Kies een geheim woord\n  // Stap 2: Geef feedback per letter\n  // Stap 3: Voer het spel uit\n  // Stap 4: Verbeter dubbele letters\n}"
       },
       {
         "title": "Voer het spel uit",
         "text": "Geef de speler zes pogingen.",
-        "code": "// Verbeter dubbele letters\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 3: Voer het spel uit\n// Woordpuzzel\n// Raad een woord met letters op de juiste plek.\n// Categorie: Games\n\nconst state = {\n  project: 'Woordpuzzel',\n  categorie: 'Games',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Raad een woord met letters op de juiste plek.');\n  // Stap 1: Kies een geheim woord\n  // Stap 2: Geef feedback per letter\n  // Stap 3: Voer het spel uit\n  // Stap 4: Verbeter dubbele letters\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Verbeter dubbele letters",
         "text": "Tel eerst hoeveel keer een letter voorkomt voordat je geel geeft.",
-        "code": "// Verbeter dubbele letters\n// Kies een geheim woord\n// Woordpuzzel - EasyCodey\n// Raad een woord met letters op de juiste plek.\n\nconst spel = { naam: 'Woordpuzzel', score: 0, levens: 3 };\n// Geef feedback per letter\nfunction speelBeurt() {\n  const punten = Math.floor(Math.random() * 10) + 1;\n  spel.score += punten;\n// Voer het spel uit\nconsole.log(`${spel.naam}: +${punten} punten (totaal ${spel.score})`);\n}\n\nfor (let beurt = 1; beurt <= 3; beurt++) speelBeurt();\n// Verbeter dubbele letters\nconsole.log(`Einde spel. Score: ${spel.score}`);"
+        "code": "// Stap 4: Verbeter dubbele letters\n// Woordpuzzel\n// Raad een woord met letters op de juiste plek.\n// Categorie: Games\n\nconst state = {\n  project: 'Woordpuzzel',\n  categorie: 'Games',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Raad een woord met letters op de juiste plek.');\n  // Stap 1: Kies een geheim woord\n  // Stap 2: Geef feedback per letter\n  // Stap 3: Voer het spel uit\n  // Stap 4: Verbeter dubbele letters\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -6666,27 +6666,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak een level",
         "text": "Een string met tekens is makkelijk aan te passen.",
-        "code": "// Maak een level\nconst project = 'Sokoban';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Maak een level\n// Sokoban\n// Duw kisten naar de juiste plek in een doolhof.\n// Categorie: Games"
       },
       {
         "title": "Zoek de speler",
         "text": "Bewaar de positie als rij en kolom.",
-        "code": "// Zoek de speler\nconst voorbeeldData = [3, 7, 12, 5, 9];\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Zoek de speler\n// Sokoban\n// Duw kisten naar de juiste plek in een doolhof.\n// Categorie: Games\n\nconst state = {\n  project: 'Sokoban',\n  categorie: 'Games',\n  functies: [],\n  log: [],\n  voltooid: 0\n};"
       },
       {
         "title": "Beweeg de speler",
         "text": "Controleer muren en kisten voordat je verplaatst.",
-        "code": "// Beweeg de speler\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 3: Beweeg de speler\n// Sokoban\n// Duw kisten naar de juiste plek in een doolhof.\n// Categorie: Games\n\nconst state = {\n  project: 'Sokoban',\n  categorie: 'Games',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Duw kisten naar de juiste plek in een doolhof.');\n  // Stap 1: Maak een level\n  // Stap 2: Zoek de speler\n  // Stap 3: Beweeg de speler\n  // Stap 4: Controleer de winst\n  // Stap 5: Teken het bord\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Controleer de winst",
         "text": "Alle kisten moeten op een doel staan.",
-        "code": "// Controleer de winst\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 4: Controleer de winst\n// Sokoban\n// Duw kisten naar de juiste plek in een doolhof.\n// Categorie: Games\n\nconst state = {\n  project: 'Sokoban',\n  categorie: 'Games',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Duw kisten naar de juiste plek in een doolhof.');\n  // Stap 1: Maak een level\n  // Stap 2: Zoek de speler\n  // Stap 3: Beweeg de speler\n  // Stap 4: Controleer de winst\n  // Stap 5: Teken het bord\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Teken het bord",
         "text": "Print het bord na elke zet.",
-        "code": "// Teken het bord\n// Maak een level\n// Sokoban - EasyCodey\n// Duw kisten naar de juiste plek in een doolhof.\n// Zoek de speler\nconst spel = { naam: 'Sokoban', score: 0, levens: 3 };\n\nfunction speelBeurt() {\n// Beweeg de speler\nconst punten = Math.floor(Math.random() * 10) + 1;\n  spel.score += punten;\n  console.log(`${spel.naam}: +${punten} punten (totaal ${spel.score})`);\n// Controleer de winst\n}\n\nfor (let beurt = 1; beurt <= 3; beurt++) speelBeurt();\n// Teken het bord\nconsole.log(`Einde spel. Score: ${spel.score}`);"
+        "code": "// Stap 5: Teken het bord\n// Sokoban\n// Duw kisten naar de juiste plek in een doolhof.\n// Categorie: Games\n\nconst state = {\n  project: 'Sokoban',\n  categorie: 'Games',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Duw kisten naar de juiste plek in een doolhof.');\n  // Stap 1: Maak een level\n  // Stap 2: Zoek de speler\n  // Stap 3: Beweeg de speler\n  // Stap 4: Controleer de winst\n  // Stap 5: Teken het bord\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -6718,27 +6718,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak een bord",
         "text": "Een 4x4-raster met nullen en twee startwaarden.",
-        "code": "// Maak een bord\nconst project = '2048';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Maak een bord\n// 2048\n// Schuif getallen en maak vakjes van 2048.\n// Categorie: Games"
       },
       {
         "title": "Compress een rij",
         "text": "Schuif nullen weg en voeg gelijke buren samen.",
-        "code": "// Compress een rij\nconst voorbeeldData = [3, 7, 12, 5, 9];\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Compress een rij\n// 2048\n// Schuif getallen en maak vakjes van 2048.\n// Categorie: Games\n\nconst state = {\n  project: '2048',\n  categorie: 'Games',\n  functies: [],\n  log: [],\n  voltooid: 0\n};"
       },
       {
         "title": "Schuif naar links",
         "text": "Pas comprimeren toe op elke rij.",
-        "code": "// Schuif naar links\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 3: Schuif naar links\n// 2048\n// Schuif getallen en maak vakjes van 2048.\n// Categorie: Games\n\nconst state = {\n  project: '2048',\n  categorie: 'Games',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Schuif getallen en maak vakjes van 2048.');\n  // Stap 1: Maak een bord\n  // Stap 2: Compress een rij\n  // Stap 3: Schuif naar links\n  // Stap 4: Draai het bord\n  // Stap 5: Toon het bord\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Draai het bord",
         "text": "Met draaien kun je dezelfde functie voor alle richtingen gebruiken.",
-        "code": "// Draai het bord\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 4: Draai het bord\n// 2048\n// Schuif getallen en maak vakjes van 2048.\n// Categorie: Games\n\nconst state = {\n  project: '2048',\n  categorie: 'Games',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Schuif getallen en maak vakjes van 2048.');\n  // Stap 1: Maak een bord\n  // Stap 2: Compress een rij\n  // Stap 3: Schuif naar links\n  // Stap 4: Draai het bord\n  // Stap 5: Toon het bord\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Toon het bord",
         "text": "Print het resultaat na elke zet.",
-        "code": "// Toon het bord\n// Maak een bord\n// 2048 - EasyCodey\n// Schuif getallen en maak vakjes van 2048.\n// Compress een rij\nconst spel = { naam: '2048', score: 0, levens: 3 };\n\nfunction speelBeurt() {\n// Schuif naar links\nconst punten = Math.floor(Math.random() * 10) + 1;\n  spel.score += punten;\n  console.log(`${spel.naam}: +${punten} punten (totaal ${spel.score})`);\n// Draai het bord\n}\n\nfor (let beurt = 1; beurt <= 3; beurt++) speelBeurt();\n// Toon het bord\nconsole.log(`Einde spel. Score: ${spel.score}`);"
+        "code": "// Stap 5: Toon het bord\n// 2048\n// Schuif getallen en maak vakjes van 2048.\n// Categorie: Games\n\nconst state = {\n  project: '2048',\n  categorie: 'Games',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Schuif getallen en maak vakjes van 2048.');\n  // Stap 1: Maak een bord\n  // Stap 2: Compress een rij\n  // Stap 3: Schuif naar links\n  // Stap 4: Draai het bord\n  // Stap 5: Toon het bord\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -6770,22 +6770,22 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak drie torens",
         "text": "De eerste toren bevat alle schijven.",
-        "code": "// Maak drie torens\nconst project = 'Torens van Hanoi';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Maak drie torens\n// Torens van Hanoi\n// Verplaats een stapel schijven volgens de regels.\n// Categorie: Games"
       },
       {
         "title": "Controleer een zet",
         "text": "Je mag alleen een kleinere schijf op een grotere leggen.",
-        "code": "// Controleer een zet\nconst voorbeeldData = [3, 7, 12, 5, 9];\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Controleer een zet\n// Torens van Hanoi\n// Verplaats een stapel schijven volgens de regels.\n// Categorie: Games\n\nconst state = {\n  project: 'Torens van Hanoi',\n  categorie: 'Games',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Verplaats een stapel schijven volgens de regels.');\n  // Stap 1: Maak drie torens\n  // Stap 2: Controleer een zet\n  // Stap 3: Los recursief op\n  // Stap 4: Tel de zetten\n}"
       },
       {
         "title": "Los recursief op",
         "text": "Verplaats n-1 schijven, dan de grootste, dan weer n-1.",
-        "code": "// Tel de zetten\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 3: Los recursief op\n// Torens van Hanoi\n// Verplaats een stapel schijven volgens de regels.\n// Categorie: Games\n\nconst state = {\n  project: 'Torens van Hanoi',\n  categorie: 'Games',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Verplaats een stapel schijven volgens de regels.');\n  // Stap 1: Maak drie torens\n  // Stap 2: Controleer een zet\n  // Stap 3: Los recursief op\n  // Stap 4: Tel de zetten\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Tel de zetten",
         "text": "Het minimum aantal zetten is 2^n - 1.",
-        "code": "// Tel de zetten\nfunction hanoi(n, van, naar, via) {\n  if (n === 0) return;\n  hanoi(n - 1, van, via, naar);\n  console.log(`Verplaats schijf ${n}: ${van} -> ${naar}`);\n  hanoi(n - 1, via, naar, van);\n}\nhanoi(3, 'A', 'C', 'B');"
+        "code": "// Stap 4: Tel de zetten\n// Torens van Hanoi\n// Verplaats een stapel schijven volgens de regels.\n// Categorie: Games\n\nconst state = {\n  project: 'Torens van Hanoi',\n  categorie: 'Games',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Verplaats een stapel schijven volgens de regels.');\n  // Stap 1: Maak drie torens\n  // Stap 2: Controleer een zet\n  // Stap 3: Los recursief op\n  // Stap 4: Tel de zetten\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -6817,27 +6817,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Start Canvas",
         "text": "Maak een venster en een klok voor een vaste framerate.",
-        "code": "// Start Canvas\nconst project = 'Ruimteschietspel';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Start Canvas\n// Ruimteschietspel\n// Beweeg een schip en schiet op vallende vijanden.\n// Categorie: Games"
       },
       {
         "title": "Beweeg het schip",
         "text": "Lees de toetsen en houd het schip binnen het scherm.",
-        "code": "// Beweeg het schip\nconst voorbeeldData = [3, 7, 12, 5, 9];\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Beweeg het schip\n// Ruimteschietspel\n// Beweeg een schip en schiet op vallende vijanden.\n// Categorie: Games\n\nconst state = {\n  project: 'Ruimteschietspel',\n  categorie: 'Games',\n  functies: [],\n  log: [],\n  voltooid: 0\n};"
       },
       {
         "title": "Schiet kogels",
         "text": "Een lijst met rechthoeken houdt alle kogels bij.",
-        "code": "// Schiet kogels\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 3: Schiet kogels\n// Ruimteschietspel\n// Beweeg een schip en schiet op vallende vijanden.\n// Categorie: Games\n\nconst state = {\n  project: 'Ruimteschietspel',\n  categorie: 'Games',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Beweeg een schip en schiet op vallende vijanden.');\n  // Stap 1: Start Canvas\n  // Stap 2: Beweeg het schip\n  // Stap 3: Schiet kogels\n  // Stap 4: Laat vijanden vallen\n  // Stap 5: Tel de score\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Laat vijanden vallen",
         "text": "Beweeg vijanden en verwijder ze onderaan.",
-        "code": "// Laat vijanden vallen\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 4: Laat vijanden vallen\n// Ruimteschietspel\n// Beweeg een schip en schiet op vallende vijanden.\n// Categorie: Games\n\nconst state = {\n  project: 'Ruimteschietspel',\n  categorie: 'Games',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Beweeg een schip en schiet op vallende vijanden.');\n  // Stap 1: Start Canvas\n  // Stap 2: Beweeg het schip\n  // Stap 3: Schiet kogels\n  // Stap 4: Laat vijanden vallen\n  // Stap 5: Tel de score\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Tel de score",
         "text": "Verhoog de score bij een botsing.",
-        "code": "// Tel de score\n// Start Canvas\n// Ruimteschietspel - EasyCodey\n// Beweeg een schip en schiet op vallende vijanden.\n// Beweeg het schip\nconst spel = { naam: 'Ruimteschietspel', score: 0, levens: 3 };\n\nfunction speelBeurt() {\n// Schiet kogels\nconst punten = Math.floor(Math.random() * 10) + 1;\n  spel.score += punten;\n  console.log(`${spel.naam}: +${punten} punten (totaal ${spel.score})`);\n// Laat vijanden vallen\n}\n\nfor (let beurt = 1; beurt <= 3; beurt++) speelBeurt();\n// Tel de score\nconsole.log(`Einde spel. Score: ${spel.score}`);"
+        "code": "// Stap 5: Tel de score\n// Ruimteschietspel\n// Beweeg een schip en schiet op vallende vijanden.\n// Categorie: Games\n\nconst state = {\n  project: 'Ruimteschietspel',\n  categorie: 'Games',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Beweeg een schip en schiet op vallende vijanden.');\n  // Stap 1: Start Canvas\n  // Stap 2: Beweeg het schip\n  // Stap 3: Schiet kogels\n  // Stap 4: Laat vijanden vallen\n  // Stap 5: Tel de score\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -6869,27 +6869,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak de speler",
         "text": "Een rechthoek met een y-snelheid is genoeg.",
-        "code": "// Maak de speler\nconst project = 'Eindeloze renner';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Maak de speler\n// Eindeloze renner\n// Laat een kat springen over obstakels.\n// Categorie: Games"
       },
       {
         "title": "Voeg zwaartekracht toe",
         "text": "De speler valt tot hij de grond raakt.",
-        "code": "// Voeg zwaartekracht toe\nconst voorbeeldData = [3, 7, 12, 5, 9];\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Voeg zwaartekracht toe\n// Eindeloze renner\n// Laat een kat springen over obstakels.\n// Categorie: Games\n\nconst state = {\n  project: 'Eindeloze renner',\n  categorie: 'Games',\n  functies: [],\n  log: [],\n  voltooid: 0\n};"
       },
       {
         "title": "Beweeg de kat",
         "text": "Werk de positie bij en stop op de grond.",
-        "code": "// Beweeg de kat\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 3: Beweeg de kat\n// Eindeloze renner\n// Laat een kat springen over obstakels.\n// Categorie: Games\n\nconst state = {\n  project: 'Eindeloze renner',\n  categorie: 'Games',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Laat een kat springen over obstakels.');\n  // Stap 1: Maak de speler\n  // Stap 2: Voeg zwaartekracht toe\n  // Stap 3: Beweeg de kat\n  // Stap 4: Laat obstakels komen\n  // Stap 5: Tel de score en herstart\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Laat obstakels komen",
         "text": "Beweeg een blok naar links en reset het voorbij de rand.",
-        "code": "// Laat obstakels komen\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 4: Laat obstakels komen\n// Eindeloze renner\n// Laat een kat springen over obstakels.\n// Categorie: Games\n\nconst state = {\n  project: 'Eindeloze renner',\n  categorie: 'Games',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Laat een kat springen over obstakels.');\n  // Stap 1: Maak de speler\n  // Stap 2: Voeg zwaartekracht toe\n  // Stap 3: Beweeg de kat\n  // Stap 4: Laat obstakels komen\n  // Stap 5: Tel de score en herstart\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Tel de score en herstart",
         "text": "Stop bij een botsing en toon de score.",
-        "code": "// Tel de score en herstart\n// Maak de speler\n// Eindeloze renner - EasyCodey\n// Laat een kat springen over obstakels.\n// Voeg zwaartekracht toe\nconst spel = { naam: 'Eindeloze renner', score: 0, levens: 3 };\n\nfunction speelBeurt() {\n// Beweeg de kat\nconst punten = Math.floor(Math.random() * 10) + 1;\n  spel.score += punten;\n  console.log(`${spel.naam}: +${punten} punten (totaal ${spel.score})`);\n// Laat obstakels komen\n}\n\nfor (let beurt = 1; beurt <= 3; beurt++) speelBeurt();\n// Tel de score en herstart\nconsole.log(`Einde spel. Score: ${spel.score}`);"
+        "code": "// Stap 5: Tel de score en herstart\n// Eindeloze renner\n// Laat een kat springen over obstakels.\n// Categorie: Games\n\nconst state = {\n  project: 'Eindeloze renner',\n  categorie: 'Games',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Laat een kat springen over obstakels.');\n  // Stap 1: Maak de speler\n  // Stap 2: Voeg zwaartekracht toe\n  // Stap 3: Beweeg de kat\n  // Stap 4: Laat obstakels komen\n  // Stap 5: Tel de score en herstart\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -6921,22 +6921,22 @@ export const IDEAS_PART_1 = [
       {
         "title": "Stel de beginwaarden in",
         "text": "Hoogte, snelheid en tijd beginnen bij nul.",
-        "code": "// Stel de beginwaarden in\nconst project = 'Zwaartekracht-simulatie';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Stel de beginwaarden in\n// Zwaartekracht-simulatie\n// Simuleer vallende objecten met echte natuurkunde.\n// Categorie: Wetenschap"
       },
       {
         "title": "Simuleer de val",
         "text": "Versnel en werk de positie bij.",
-        "code": "// Simuleer de val\nconst voorbeeldData = [1.2, 2.4, 3.1, 4.8, 5.0];\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Simuleer de val\n// Zwaartekracht-simulatie\n// Simuleer vallende objecten met echte natuurkunde.\n// Categorie: Wetenschap\n\nconst state = {\n  project: 'Zwaartekracht-simulatie',\n  categorie: 'Wetenschap',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Simuleer vallende objecten met echte natuurkunde.');\n  // Stap 1: Stel de beginwaarden in\n  // Stap 2: Simuleer de val\n  // Stap 3: Vergelijk met de formule\n  // Stap 4: Maak een grafiek\n}"
       },
       {
         "title": "Vergelijk met de formule",
         "text": "De theoretische valtijd is wortel van 2h/g.",
-        "code": "// Maak een grafiek\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 3: Vergelijk met de formule\n// Zwaartekracht-simulatie\n// Simuleer vallende objecten met echte natuurkunde.\n// Categorie: Wetenschap\n\nconst state = {\n  project: 'Zwaartekracht-simulatie',\n  categorie: 'Wetenschap',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Simuleer vallende objecten met echte natuurkunde.');\n  // Stap 1: Stel de beginwaarden in\n  // Stap 2: Simuleer de val\n  // Stap 3: Vergelijk met de formule\n  // Stap 4: Maak een grafiek\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Maak een grafiek",
         "text": "Print een eenvoudige tekstgrafiek of gebruik Canvas-grafieken.",
-        "code": "// Maak een grafiek\n// Stel de beginwaarden in\n// Zwaartekracht-simulatie - EasyCodey\n// Simuleer vallende objecten met echte natuurkunde.\n// Simuleer de val\nconst metingen = [1.2, 2.4, 3.1, 4.8, 5.0];\n\nfunction voorspel(x) {\n// Vergelijk met de formule\nreturn 2 * x + 1;\n}\n// Maak een grafiek\nmetingen.forEach((m, i) => {\n  console.log(`Meting ${i + 1}: ${m} -> ${voorspel(m).toFixed(2)}`);\n});"
+        "code": "// Stap 4: Maak een grafiek\n// Zwaartekracht-simulatie\n// Simuleer vallende objecten met echte natuurkunde.\n// Categorie: Wetenschap\n\nconst state = {\n  project: 'Zwaartekracht-simulatie',\n  categorie: 'Wetenschap',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Simuleer vallende objecten met echte natuurkunde.');\n  // Stap 1: Stel de beginwaarden in\n  // Stap 2: Simuleer de val\n  // Stap 3: Vergelijk met de formule\n  // Stap 4: Maak een grafiek\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -6968,22 +6968,22 @@ export const IDEAS_PART_1 = [
       {
         "title": "Kies de groeivoet",
         "text": "Een plant groeit sneller als er meer bladeren zijn.",
-        "code": "// Kies de groeivoet\nconst project = 'Plantengroei simuleren';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Kies de groeivoet\n// Plantengroei simuleren\n// Modelleer hoe een plant groeit met licht en water.\n// Categorie: Wetenschap"
       },
       {
         "title": "Simuleer per dag",
         "text": "Beperk de groei door de kleinste factor.",
-        "code": "// Simuleer per dag\nconst voorbeeldData = [1.2, 2.4, 3.1, 4.8, 5.0];\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Simuleer per dag\n// Plantengroei simuleren\n// Modelleer hoe een plant groeit met licht en water.\n// Categorie: Wetenschap\n\nconst state = {\n  project: 'Plantengroei simuleren',\n  categorie: 'Wetenschap',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Modelleer hoe een plant groeit met licht en water.');\n  // Stap 1: Kies de groeivoet\n  // Stap 2: Simuleer per dag\n  // Stap 3: Voeg een maximum toe\n  // Stap 4: Vergelijk omstandigheden\n}"
       },
       {
         "title": "Voeg een maximum toe",
         "text": "Planten groeien niet eindeloos.",
-        "code": "// Vergelijk omstandigheden\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 3: Voeg een maximum toe\n// Plantengroei simuleren\n// Modelleer hoe een plant groeit met licht en water.\n// Categorie: Wetenschap\n\nconst state = {\n  project: 'Plantengroei simuleren',\n  categorie: 'Wetenschap',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Modelleer hoe een plant groeit met licht en water.');\n  // Stap 1: Kies de groeivoet\n  // Stap 2: Simuleer per dag\n  // Stap 3: Voeg een maximum toe\n  // Stap 4: Vergelijk omstandigheden\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Vergelijk omstandigheden",
         "text": "Test weinig water versus veel licht.",
-        "code": "// Vergelijk omstandigheden\n// Kies de groeivoet\n// Plantengroei simuleren - EasyCodey\n// Modelleer hoe een plant groeit met licht en water.\n// Simuleer per dag\nconst metingen = [1.2, 2.4, 3.1, 4.8, 5.0];\n\nfunction voorspel(x) {\n// Voeg een maximum toe\nreturn 2 * x + 1;\n}\n// Vergelijk omstandigheden\nmetingen.forEach((m, i) => {\n  console.log(`Meting ${i + 1}: ${m} -> ${voorspel(m).toFixed(2)}`);\n});"
+        "code": "// Stap 4: Vergelijk omstandigheden\n// Plantengroei simuleren\n// Modelleer hoe een plant groeit met licht en water.\n// Categorie: Wetenschap\n\nconst state = {\n  project: 'Plantengroei simuleren',\n  categorie: 'Wetenschap',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Modelleer hoe een plant groeit met licht en water.');\n  // Stap 1: Kies de groeivoet\n  // Stap 2: Simuleer per dag\n  // Stap 3: Voeg een maximum toe\n  // Stap 4: Vergelijk omstandigheden\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -7015,22 +7015,22 @@ export const IDEAS_PART_1 = [
       {
         "title": "Modelleer de ster",
         "text": "De helderheid is bijna constant.",
-        "code": "// Modelleer de ster\nconst project = 'Exoplaneet-transit';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Modelleer de ster\n// Exoplaneet-transit\n// Simuleer een dip in het licht van een ster.\n// Categorie: Wetenschap"
       },
       {
         "title": "Voeg een transit toe",
         "text": "Als de planeet voor de ster langs gaat, daalt de helderheid.",
-        "code": "// Voeg een transit toe\nconst voorbeeldData = [1.2, 2.4, 3.1, 4.8, 5.0];\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Voeg een transit toe\n// Exoplaneet-transit\n// Simuleer een dip in het licht van een ster.\n// Categorie: Wetenschap\n\nconst state = {\n  project: 'Exoplaneet-transit',\n  categorie: 'Wetenschap',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Simuleer een dip in het licht van een ster.');\n  // Stap 1: Modelleer de ster\n  // Stap 2: Voeg een transit toe\n  // Stap 3: Maak een lichtcurve\n  // Stap 4: Bereken de periode\n}"
       },
       {
         "title": "Maak een lichtcurve",
         "text": "Print de waarden als een grafiek in de terminal.",
-        "code": "// Bereken de periode\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 3: Maak een lichtcurve\n// Exoplaneet-transit\n// Simuleer een dip in het licht van een ster.\n// Categorie: Wetenschap\n\nconst state = {\n  project: 'Exoplaneet-transit',\n  categorie: 'Wetenschap',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Simuleer een dip in het licht van een ster.');\n  // Stap 1: Modelleer de ster\n  // Stap 2: Voeg een transit toe\n  // Stap 3: Maak een lichtcurve\n  // Stap 4: Bereken de periode\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Bereken de periode",
         "text": "Herhaal de dip en meet de afstand tussen twee dips.",
-        "code": "// Bereken de periode\n// Modelleer de ster\n// Exoplaneet-transit - EasyCodey\n// Simuleer een dip in het licht van een ster.\n// Voeg een transit toe\nconst metingen = [1.2, 2.4, 3.1, 4.8, 5.0];\n\nfunction voorspel(x) {\n// Maak een lichtcurve\nreturn 2 * x + 1;\n}\n// Bereken de periode\nmetingen.forEach((m, i) => {\n  console.log(`Meting ${i + 1}: ${m} -> ${voorspel(m).toFixed(2)}`);\n});"
+        "code": "// Stap 4: Bereken de periode\n// Exoplaneet-transit\n// Simuleer een dip in het licht van een ster.\n// Categorie: Wetenschap\n\nconst state = {\n  project: 'Exoplaneet-transit',\n  categorie: 'Wetenschap',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Simuleer een dip in het licht van een ster.');\n  // Stap 1: Modelleer de ster\n  // Stap 2: Voeg een transit toe\n  // Stap 3: Maak een lichtcurve\n  // Stap 4: Bereken de periode\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -7062,22 +7062,22 @@ export const IDEAS_PART_1 = [
       {
         "title": "Bereken de pH",
         "text": "pH is het negatieve logaritme van de concentratie H+.",
-        "code": "// Bereken de pH\nconst project = 'pH-simulator';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Bereken de pH\n// pH-simulator\n// Bereken de pH van een oplossing en toon de kleur.\n// Categorie: Wetenschap"
       },
       {
         "title": "Kies een kleur",
         "text": "Elk pH-bereik krijgt een eigen kleur.",
-        "code": "// Kies een kleur\nconst voorbeeldData = [1.2, 2.4, 3.1, 4.8, 5.0];\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Kies een kleur\n// pH-simulator\n// Bereken de pH van een oplossing en toon de kleur.\n// Categorie: Wetenschap\n\nconst state = {\n  project: 'pH-simulator',\n  categorie: 'Wetenschap',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Bereken de pH van een oplossing en toon de kleur.');\n  // Stap 1: Bereken de pH\n  // Stap 2: Kies een kleur\n  // Stap 3: Test bekende waarden\n  // Stap 4: Maak een schaal\n}"
       },
       {
         "title": "Test bekende waarden",
         "text": "Maagzuur, water en zeep hebben verschillende pH's.",
-        "code": "// Maak een schaal\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 3: Test bekende waarden\n// pH-simulator\n// Bereken de pH van een oplossing en toon de kleur.\n// Categorie: Wetenschap\n\nconst state = {\n  project: 'pH-simulator',\n  categorie: 'Wetenschap',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Bereken de pH van een oplossing en toon de kleur.');\n  // Stap 1: Bereken de pH\n  // Stap 2: Kies een kleur\n  // Stap 3: Test bekende waarden\n  // Stap 4: Maak een schaal\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Maak een schaal",
         "text": "Toon de volledige pH-schaal van 0 tot 14.",
-        "code": "// Maak een schaal\n// Bereken de pH\n// pH-simulator - EasyCodey\n// Bereken de pH van een oplossing en toon de kleur.\n// Kies een kleur\nconst metingen = [1.2, 2.4, 3.1, 4.8, 5.0];\n\nfunction voorspel(x) {\n// Test bekende waarden\nreturn 2 * x + 1;\n}\n// Maak een schaal\nmetingen.forEach((m, i) => {\n  console.log(`Meting ${i + 1}: ${m} -> ${voorspel(m).toFixed(2)}`);\n});"
+        "code": "// Stap 4: Maak een schaal\n// pH-simulator\n// Bereken de pH van een oplossing en toon de kleur.\n// Categorie: Wetenschap\n\nconst state = {\n  project: 'pH-simulator',\n  categorie: 'Wetenschap',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Bereken de pH van een oplossing en toon de kleur.');\n  // Stap 1: Bereken de pH\n  // Stap 2: Kies een kleur\n  // Stap 3: Test bekende waarden\n  // Stap 4: Maak een schaal\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -7109,22 +7109,22 @@ export const IDEAS_PART_1 = [
       {
         "title": "Stel de beginsnelheid in",
         "text": "Splits de snelheid in horizontaal en verticaal.",
-        "code": "// Stel de beginsnelheid in\nconst project = 'Projectielbaan';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Stel de beginsnelheid in\n// Projectielbaan\n// Bereken waar een bal landt bij een schuine worp.\n// Categorie: Wetenschap"
       },
       {
         "title": "Simuleer de baan",
         "text": "De horizontale snelheid blijft gelijk; de verticale verandert.",
-        "code": "// Simuleer de baan\nconst voorbeeldData = [1.2, 2.4, 3.1, 4.8, 5.0];\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Simuleer de baan\n// Projectielbaan\n// Bereken waar een bal landt bij een schuine worp.\n// Categorie: Wetenschap\n\nconst state = {\n  project: 'Projectielbaan',\n  categorie: 'Wetenschap',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Bereken waar een bal landt bij een schuine worp.');\n  // Stap 1: Stel de beginsnelheid in\n  // Stap 2: Simuleer de baan\n  // Stap 3: Vergelijk met de formule\n  // Stap 4: Maak een baan\n}"
       },
       {
         "title": "Vergelijk met de formule",
         "text": "De theoretische afstand is v² sin(2θ) / g.",
-        "code": "// Maak een baan\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 3: Vergelijk met de formule\n// Projectielbaan\n// Bereken waar een bal landt bij een schuine worp.\n// Categorie: Wetenschap\n\nconst state = {\n  project: 'Projectielbaan',\n  categorie: 'Wetenschap',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Bereken waar een bal landt bij een schuine worp.');\n  // Stap 1: Stel de beginsnelheid in\n  // Stap 2: Simuleer de baan\n  // Stap 3: Vergelijk met de formule\n  // Stap 4: Maak een baan\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Maak een baan",
         "text": "Print de baan als tekstgrafiek.",
-        "code": "// Maak een baan\n// Stel de beginsnelheid in\n// Projectielbaan - EasyCodey\n// Bereken waar een bal landt bij een schuine worp.\n// Simuleer de baan\nconst metingen = [1.2, 2.4, 3.1, 4.8, 5.0];\n\nfunction voorspel(x) {\n// Vergelijk met de formule\nreturn 2 * x + 1;\n}\n// Maak een baan\nmetingen.forEach((m, i) => {\n  console.log(`Meting ${i + 1}: ${m} -> ${voorspel(m).toFixed(2)}`);\n});"
+        "code": "// Stap 4: Maak een baan\n// Projectielbaan\n// Bereken waar een bal landt bij een schuine worp.\n// Categorie: Wetenschap\n\nconst state = {\n  project: 'Projectielbaan',\n  categorie: 'Wetenschap',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Bereken waar een bal landt bij een schuine worp.');\n  // Stap 1: Stel de beginsnelheid in\n  // Stap 2: Simuleer de baan\n  // Stap 3: Vergelijk met de formule\n  // Stap 4: Maak een baan\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -7156,22 +7156,22 @@ export const IDEAS_PART_1 = [
       {
         "title": "Kies de parameters",
         "text": "Prooien groeien; roofdieren eten prooien.",
-        "code": "// Kies de parameters\nconst project = 'Ecosysteem simuleren';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Kies de parameters\n// Ecosysteem simuleren\n// Simuleer prooien en roofdieren in een eenvoudig ecosysteem.\n// Categorie: Wetenschap"
       },
       {
         "title": "Werk één stap bij",
         "text": "De Lotka-Volterra-vergelijkingen beschrijven de verandering.",
-        "code": "// Werk één stap bij\nconst voorbeeldData = [1.2, 2.4, 3.1, 4.8, 5.0];\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Werk één stap bij\n// Ecosysteem simuleren\n// Simuleer prooien en roofdieren in een eenvoudig ecosysteem.\n// Categorie: Wetenschap\n\nconst state = {\n  project: 'Ecosysteem simuleren',\n  categorie: 'Wetenschap',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Simuleer prooien en roofdieren in een eenvoudig ecosysteem.');\n  // Stap 1: Kies de parameters\n  // Stap 2: Werk één stap bij\n  // Stap 3: Voeg een ondergrens toe\n  // Stap 4: Test een andere startwaarde\n}"
       },
       {
         "title": "Voeg een ondergrens toe",
         "text": "Populaties kunnen niet negatief worden.",
-        "code": "// Test een andere startwaarde\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 3: Voeg een ondergrens toe\n// Ecosysteem simuleren\n// Simuleer prooien en roofdieren in een eenvoudig ecosysteem.\n// Categorie: Wetenschap\n\nconst state = {\n  project: 'Ecosysteem simuleren',\n  categorie: 'Wetenschap',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Simuleer prooien en roofdieren in een eenvoudig ecosysteem.');\n  // Stap 1: Kies de parameters\n  // Stap 2: Werk één stap bij\n  // Stap 3: Voeg een ondergrens toe\n  // Stap 4: Test een andere startwaarde\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Test een andere startwaarde",
         "text": "Kleine veranderingen kunnen grote gevolgen hebben.",
-        "code": "// Test een andere startwaarde\n// Kies de parameters\n// Ecosysteem simuleren - EasyCodey\n// Simuleer prooien en roofdieren in een eenvoudig ecosysteem.\n// Werk één stap bij\nconst metingen = [1.2, 2.4, 3.1, 4.8, 5.0];\n\nfunction voorspel(x) {\n// Voeg een ondergrens toe\nreturn 2 * x + 1;\n}\n// Test een andere startwaarde\nmetingen.forEach((m, i) => {\n  console.log(`Meting ${i + 1}: ${m} -> ${voorspel(m).toFixed(2)}`);\n});"
+        "code": "// Stap 4: Test een andere startwaarde\n// Ecosysteem simuleren\n// Simuleer prooien en roofdieren in een eenvoudig ecosysteem.\n// Categorie: Wetenschap\n\nconst state = {\n  project: 'Ecosysteem simuleren',\n  categorie: 'Wetenschap',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Simuleer prooien en roofdieren in een eenvoudig ecosysteem.');\n  // Stap 1: Kies de parameters\n  // Stap 2: Werk één stap bij\n  // Stap 3: Voeg een ondergrens toe\n  // Stap 4: Test een andere startwaarde\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -7203,22 +7203,22 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak een atoomtabel",
         "text": "De waarden zijn afgeronde atoommassa's.",
-        "code": "// Maak een atoomtabel\nconst project = 'Molecuulmassa berekenen';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Maak een atoomtabel\n// Molecuulmassa berekenen\n// Bereken de massa van een molecuul uit een formule.\n// Categorie: Wetenschap"
       },
       {
         "title": "Lees een formule",
         "text": "Ondersteun letters en kleine getallen.",
-        "code": "// Lees een formule\nconst voorbeeldData = [1.2, 2.4, 3.1, 4.8, 5.0];\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Lees een formule\n// Molecuulmassa berekenen\n// Bereken de massa van een molecuul uit een formule.\n// Categorie: Wetenschap\n\nconst state = {\n  project: 'Molecuulmassa berekenen',\n  categorie: 'Wetenschap',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Bereken de massa van een molecuul uit een formule.');\n  // Stap 1: Maak een atoomtabel\n  // Stap 2: Lees een formule\n  // Stap 3: Bereken de massa\n  // Stap 4: Test meerdere stoffen\n}"
       },
       {
         "title": "Bereken de massa",
         "text": "Vermenigvuldig elk atoom met zijn aantal.",
-        "code": "// Test meerdere stoffen\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 3: Bereken de massa\n// Molecuulmassa berekenen\n// Bereken de massa van een molecuul uit een formule.\n// Categorie: Wetenschap\n\nconst state = {\n  project: 'Molecuulmassa berekenen',\n  categorie: 'Wetenschap',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Bereken de massa van een molecuul uit een formule.');\n  // Stap 1: Maak een atoomtabel\n  // Stap 2: Lees een formule\n  // Stap 3: Bereken de massa\n  // Stap 4: Test meerdere stoffen\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Test meerdere stoffen",
         "text": "Controleer of de uitkomsten kloppen.",
-        "code": "// Test meerdere stoffen\n// Maak een atoomtabel\n// Molecuulmassa berekenen - EasyCodey\n// Bereken de massa van een molecuul uit een formule.\n// Lees een formule\nconst metingen = [1.2, 2.4, 3.1, 4.8, 5.0];\n\nfunction voorspel(x) {\n// Bereken de massa\nreturn 2 * x + 1;\n}\n// Test meerdere stoffen\nmetingen.forEach((m, i) => {\n  console.log(`Meting ${i + 1}: ${m} -> ${voorspel(m).toFixed(2)}`);\n});"
+        "code": "// Stap 4: Test meerdere stoffen\n// Molecuulmassa berekenen\n// Bereken de massa van een molecuul uit een formule.\n// Categorie: Wetenschap\n\nconst state = {\n  project: 'Molecuulmassa berekenen',\n  categorie: 'Wetenschap',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Bereken de massa van een molecuul uit een formule.');\n  // Stap 1: Maak een atoomtabel\n  // Stap 2: Lees een formule\n  // Stap 3: Bereken de massa\n  // Stap 4: Test meerdere stoffen\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -7250,22 +7250,22 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak een raster",
         "text": "Een lijst met rijen bevat temperaturen.",
-        "code": "// Maak een raster\nconst project = 'Warmteverspreiding';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Maak een raster\n// Warmteverspreiding\n// Simuleer hoe warmte zich verspreidt door een plaat.\n// Categorie: Wetenschap"
       },
       {
         "title": "Werk één stap bij",
         "text": "Elke cel wordt het gemiddelde van zijn buren.",
-        "code": "// Werk één stap bij\nconst voorbeeldData = [1.2, 2.4, 3.1, 4.8, 5.0];\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Werk één stap bij\n// Warmteverspreiding\n// Simuleer hoe warmte zich verspreidt door een plaat.\n// Categorie: Wetenschap\n\nconst state = {\n  project: 'Warmteverspreiding',\n  categorie: 'Wetenschap',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Simuleer hoe warmte zich verspreidt door een plaat.');\n  // Stap 1: Maak een raster\n  // Stap 2: Werk één stap bij\n  // Stap 3: Herhaal en toon\n  // Stap 4: Voeg een warmtebron toe\n}"
       },
       {
         "title": "Herhaal en toon",
         "text": "Na veel stappen is de warmte verdeeld.",
-        "code": "// Voeg een warmtebron toe\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 3: Herhaal en toon\n// Warmteverspreiding\n// Simuleer hoe warmte zich verspreidt door een plaat.\n// Categorie: Wetenschap\n\nconst state = {\n  project: 'Warmteverspreiding',\n  categorie: 'Wetenschap',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Simuleer hoe warmte zich verspreidt door een plaat.');\n  // Stap 1: Maak een raster\n  // Stap 2: Werk één stap bij\n  // Stap 3: Herhaal en toon\n  // Stap 4: Voeg een warmtebron toe\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Voeg een warmtebron toe",
         "text": "Houd één cel op een vaste temperatuur.",
-        "code": "// Voeg een warmtebron toe\n// Maak een raster\n// Warmteverspreiding - EasyCodey\n// Simuleer hoe warmte zich verspreidt door een plaat.\n// Werk één stap bij\nconst metingen = [1.2, 2.4, 3.1, 4.8, 5.0];\n\nfunction voorspel(x) {\n// Herhaal en toon\nreturn 2 * x + 1;\n}\n// Voeg een warmtebron toe\nmetingen.forEach((m, i) => {\n  console.log(`Meting ${i + 1}: ${m} -> ${voorspel(m).toFixed(2)}`);\n});"
+        "code": "// Stap 4: Voeg een warmtebron toe\n// Warmteverspreiding\n// Simuleer hoe warmte zich verspreidt door een plaat.\n// Categorie: Wetenschap\n\nconst state = {\n  project: 'Warmteverspreiding',\n  categorie: 'Wetenschap',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Simuleer hoe warmte zich verspreidt door een plaat.');\n  // Stap 1: Maak een raster\n  // Stap 2: Werk één stap bij\n  // Stap 3: Herhaal en toon\n  // Stap 4: Voeg een warmtebron toe\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -7297,22 +7297,22 @@ export const IDEAS_PART_1 = [
       {
         "title": "Toon het formulier",
         "text": "Een eenvoudig formulier met een e-mailveld.",
-        "code": "// Toon het formulier\nconst project = 'Nieuwsbrief-aanmelding';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Toon het formulier\n// Nieuwsbrief-aanmelding\n// Verzamel e-mailadressen via een webpagina-formulier.\n// Categorie: Web"
       },
       {
         "title": "Controleer het adres",
         "text": "Een simpele controle op een apenstaart en een punt.",
-        "code": "// Controleer het adres\nconst voorbeeldData = { titel: 'Mijn pagina', bezoekers: 5 };\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Controleer het adres\n// Nieuwsbrief-aanmelding\n// Verzamel e-mailadressen via een webpagina-formulier.\n// Categorie: Web\n\nconst state = {\n  project: 'Nieuwsbrief-aanmelding',\n  categorie: 'Web',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Verzamel e-mailadressen via een webpagina-formulier.');\n  // Stap 1: Toon het formulier\n  // Stap 2: Controleer het adres\n  // Stap 3: Sla de aanmelding op\n  // Stap 4: Toon het aantal aanmeldingen\n}"
       },
       {
         "title": "Sla de aanmelding op",
         "text": "Voorkom dubbele adressen.",
-        "code": "// Toon het aantal aanmeldingen\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 3: Sla de aanmelding op\n// Nieuwsbrief-aanmelding\n// Verzamel e-mailadressen via een webpagina-formulier.\n// Categorie: Web\n\nconst state = {\n  project: 'Nieuwsbrief-aanmelding',\n  categorie: 'Web',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Verzamel e-mailadressen via een webpagina-formulier.');\n  // Stap 1: Toon het formulier\n  // Stap 2: Controleer het adres\n  // Stap 3: Sla de aanmelding op\n  // Stap 4: Toon het aantal aanmeldingen\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Toon het aantal aanmeldingen",
         "text": "Een beheerroute geeft inzicht.",
-        "code": "// Toon het aantal aanmeldingen\n// Toon het formulier\n// Nieuwsbrief-aanmelding - EasyCodey\n// Verzamel e-mailadressen via een webpagina-formulier.\n// Controleer het adres\nconst pagina = { titel: 'Nieuwsbrief-aanmelding', bezoekers: 0 };\n\nfunction render() {\n// Sla de aanmelding op\nconsole.log(`<h1>${pagina.titel}</h1>`);\n  console.log(`Bezoekers: ${pagina.bezoekers}`);\n}\n// Toon het aantal aanmeldingen\npagina.bezoekers++;\nrender();"
+        "code": "// Stap 4: Toon het aantal aanmeldingen\n// Nieuwsbrief-aanmelding\n// Verzamel e-mailadressen via een webpagina-formulier.\n// Categorie: Web\n\nconst state = {\n  project: 'Nieuwsbrief-aanmelding',\n  categorie: 'Web',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Verzamel e-mailadressen via een webpagina-formulier.');\n  // Stap 1: Toon het formulier\n  // Stap 2: Controleer het adres\n  // Stap 3: Sla de aanmelding op\n  // Stap 4: Toon het aantal aanmeldingen\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -7344,22 +7344,22 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak een itemlijst",
         "text": "Een paar voorbeelditems met een id.",
-        "code": "// Maak een itemlijst\nconst project = 'Favorieten bewaren';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Maak een itemlijst\n// Favorieten bewaren\n// Laat bezoekers favorieten opslaan in een cookie.\n// Categorie: Web"
       },
       {
         "title": "Toon de items",
         "text": "Elk item krijgt een knop om te favorieten.",
-        "code": "// Toon de items\nconst voorbeeldData = { titel: 'Mijn pagina', bezoekers: 5 };\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Toon de items\n// Favorieten bewaren\n// Laat bezoekers favorieten opslaan in een cookie.\n// Categorie: Web\n\nconst state = {\n  project: 'Favorieten bewaren',\n  categorie: 'Web',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Laat bezoekers favorieten opslaan in een cookie.');\n  // Stap 1: Maak een itemlijst\n  // Stap 2: Toon de items\n  // Stap 3: Wissel de favoriet\n  // Stap 4: Toon alleen favorieten\n}"
       },
       {
         "title": "Wissel de favoriet",
         "text": "Voeg toe of verwijder uit de sessielijst.",
-        "code": "// Toon alleen favorieten\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 3: Wissel de favoriet\n// Favorieten bewaren\n// Laat bezoekers favorieten opslaan in een cookie.\n// Categorie: Web\n\nconst state = {\n  project: 'Favorieten bewaren',\n  categorie: 'Web',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Laat bezoekers favorieten opslaan in een cookie.');\n  // Stap 1: Maak een itemlijst\n  // Stap 2: Toon de items\n  // Stap 3: Wissel de favoriet\n  // Stap 4: Toon alleen favorieten\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Toon alleen favorieten",
         "text": "Een filterroute maakt de lijst bruikbaar.",
-        "code": "// Toon alleen favorieten\n// Maak een itemlijst\n// Favorieten bewaren - EasyCodey\n// Laat bezoekers favorieten opslaan in een cookie.\n// Toon de items\nconst pagina = { titel: 'Favorieten bewaren', bezoekers: 0 };\n\nfunction render() {\n// Wissel de favoriet\nconsole.log(`<h1>${pagina.titel}</h1>`);\n  console.log(`Bezoekers: ${pagina.bezoekers}`);\n}\n// Toon alleen favorieten\npagina.bezoekers++;\nrender();"
+        "code": "// Stap 4: Toon alleen favorieten\n// Favorieten bewaren\n// Laat bezoekers favorieten opslaan in een cookie.\n// Categorie: Web\n\nconst state = {\n  project: 'Favorieten bewaren',\n  categorie: 'Web',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Laat bezoekers favorieten opslaan in een cookie.');\n  // Stap 1: Maak een itemlijst\n  // Stap 2: Toon de items\n  // Stap 3: Wissel de favoriet\n  // Stap 4: Toon alleen favorieten\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -7391,22 +7391,22 @@ export const IDEAS_PART_1 = [
       {
         "title": "Verzamel je pagina's",
         "text": "Een lijst met paden is genoeg.",
-        "code": "// Verzamel je pagina's\nconst project = 'Sitemap maken';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Verzamel je pagina's\n// Sitemap maken\n// Genereer een sitemap.xml voor je website.\n// Categorie: Web"
       },
       {
         "title": "Bouw de XML",
         "text": "Elke URL krijgt een loc en een prioriteit.",
-        "code": "// Bouw de XML\nconst voorbeeldData = { titel: 'Mijn pagina', bezoekers: 5 };\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Bouw de XML\n// Sitemap maken\n// Genereer een sitemap.xml voor je website.\n// Categorie: Web\n\nconst state = {\n  project: 'Sitemap maken',\n  categorie: 'Web',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Genereer een sitemap.xml voor je website.');\n  // Stap 1: Verzamel je pagina\\'s\n  // Stap 2: Bouw de XML\n  // Stap 3: Schrijf het bestand\n  // Stap 4: Valideer de XML\n}"
       },
       {
         "title": "Schrijf het bestand",
         "text": "Sla de sitemap op in je webmap.",
-        "code": "// Valideer de XML\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 3: Schrijf het bestand\n// Sitemap maken\n// Genereer een sitemap.xml voor je website.\n// Categorie: Web\n\nconst state = {\n  project: 'Sitemap maken',\n  categorie: 'Web',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Genereer een sitemap.xml voor je website.');\n  // Stap 1: Verzamel je pagina\\'s\n  // Stap 2: Bouw de XML\n  // Stap 3: Schrijf het bestand\n  // Stap 4: Valideer de XML\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Valideer de XML",
         "text": "Gebruik een parser om te controleren of het bestand klopt.",
-        "code": "// Valideer de XML\n// Verzamel je pagina's\n// Sitemap maken - EasyCodey\n// Genereer een sitemap.xml voor je website.\n// Bouw de XML\nconst pagina = { titel: 'Sitemap maken', bezoekers: 0 };\n\nfunction render() {\n// Schrijf het bestand\nconsole.log(`<h1>${pagina.titel}</h1>`);\n  console.log(`Bezoekers: ${pagina.bezoekers}`);\n}\n// Valideer de XML\npagina.bezoekers++;\nrender();"
+        "code": "// Stap 4: Valideer de XML\n// Sitemap maken\n// Genereer een sitemap.xml voor je website.\n// Categorie: Web\n\nconst state = {\n  project: 'Sitemap maken',\n  categorie: 'Web',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Genereer een sitemap.xml voor je website.');\n  // Stap 1: Verzamel je pagina\\'s\n  // Stap 2: Bouw de XML\n  // Stap 3: Schrijf het bestand\n  // Stap 4: Valideer de XML\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -7438,22 +7438,22 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak een endpoint",
         "text": "Accepteer alleen POST met JSON.",
-        "code": "// Maak een endpoint\nconst project = 'Webhook-ontvanger';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Maak een endpoint\n// Webhook-ontvanger\n// Ontvang JSON-berichten van een andere dienst.\n// Categorie: Web"
       },
       {
         "title": "Controleer een geheim",
         "text": "Een gedeeld token in de header voorkomt misbruik.",
-        "code": "// Controleer een geheim\nconst voorbeeldData = { titel: 'Mijn pagina', bezoekers: 5 };\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Controleer een geheim\n// Webhook-ontvanger\n// Ontvang JSON-berichten van een andere dienst.\n// Categorie: Web\n\nconst state = {\n  project: 'Webhook-ontvanger',\n  categorie: 'Web',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Ontvang JSON-berichten van een andere dienst.');\n  // Stap 1: Maak een endpoint\n  // Stap 2: Controleer een geheim\n  // Stap 3: Log het bericht\n  // Stap 4: Test lokaal\n}"
       },
       {
         "title": "Log het bericht",
         "text": "Schrijf een paar veilige velden naar een logbestand.",
-        "code": "// Test lokaal\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 3: Log het bericht\n// Webhook-ontvanger\n// Ontvang JSON-berichten van een andere dienst.\n// Categorie: Web\n\nconst state = {\n  project: 'Webhook-ontvanger',\n  categorie: 'Web',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Ontvang JSON-berichten van een andere dienst.');\n  // Stap 1: Maak een endpoint\n  // Stap 2: Controleer een geheim\n  // Stap 3: Log het bericht\n  // Stap 4: Test lokaal\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Test lokaal",
         "text": "Gebruik curl of fetch om een bericht te sturen.",
-        "code": "// Test lokaal\n// Maak een endpoint\n// Webhook-ontvanger - EasyCodey\n// Ontvang JSON-berichten van een andere dienst.\n// Controleer een geheim\nconst pagina = { titel: 'Webhook-ontvanger', bezoekers: 0 };\n\nfunction render() {\n// Log het bericht\nconsole.log(`<h1>${pagina.titel}</h1>`);\n  console.log(`Bezoekers: ${pagina.bezoekers}`);\n}\n// Test lokaal\npagina.bezoekers++;\nrender();"
+        "code": "// Stap 4: Test lokaal\n// Webhook-ontvanger\n// Ontvang JSON-berichten van een andere dienst.\n// Categorie: Web\n\nconst state = {\n  project: 'Webhook-ontvanger',\n  categorie: 'Web',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Ontvang JSON-berichten van een andere dienst.');\n  // Stap 1: Maak een endpoint\n  // Stap 2: Controleer een geheim\n  // Stap 3: Log het bericht\n  // Stap 4: Test lokaal\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -7485,22 +7485,22 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak een uploadformulier",
         "text": "Gebruik multipart en beperk de bestandstypes.",
-        "code": "// Maak een uploadformulier\nconst project = 'CSV uploaden';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Maak een uploadformulier\n// CSV uploaden\n// Laat een gebruiker een CSV uploaden en toon een samenvatting.\n// Categorie: Web"
       },
       {
         "title": "Lees de CSV",
         "text": "Decodeer als utf-8 en gebruik DictReader.",
-        "code": "// Lees de CSV\nconst voorbeeldData = { titel: 'Mijn pagina', bezoekers: 5 };\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Lees de CSV\n// CSV uploaden\n// Laat een gebruiker een CSV uploaden en toon een samenvatting.\n// Categorie: Web\n\nconst state = {\n  project: 'CSV uploaden',\n  categorie: 'Web',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Laat een gebruiker een CSV uploaden en toon een samenvatting.');\n  // Stap 1: Maak een uploadformulier\n  // Stap 2: Lees de CSV\n  // Stap 3: Toon een voorbeeld\n  // Stap 4: Beperk de grootte\n}"
       },
       {
         "title": "Toon een voorbeeld",
         "text": "Laat de eerste regels zien in een tabel.",
-        "code": "// Beperk de grootte\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 3: Toon een voorbeeld\n// CSV uploaden\n// Laat een gebruiker een CSV uploaden en toon een samenvatting.\n// Categorie: Web\n\nconst state = {\n  project: 'CSV uploaden',\n  categorie: 'Web',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Laat een gebruiker een CSV uploaden en toon een samenvatting.');\n  // Stap 1: Maak een uploadformulier\n  // Stap 2: Lees de CSV\n  // Stap 3: Toon een voorbeeld\n  // Stap 4: Beperk de grootte\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Beperk de grootte",
         "text": "Voorkom dat iemand een enorm bestand uploadt.",
-        "code": "// Beperk de grootte\n// Maak een uploadformulier\n// CSV uploaden - EasyCodey\n// Laat een gebruiker een CSV uploaden en toon een samenvatting.\n// Lees de CSV\nconst pagina = { titel: 'CSV uploaden', bezoekers: 0 };\n\nfunction render() {\n// Toon een voorbeeld\nconsole.log(`<h1>${pagina.titel}</h1>`);\n  console.log(`Bezoekers: ${pagina.bezoekers}`);\n}\n// Beperk de grootte\npagina.bezoekers++;\nrender();"
+        "code": "// Stap 4: Beperk de grootte\n// CSV uploaden\n// Laat een gebruiker een CSV uploaden en toon een samenvatting.\n// Categorie: Web\n\nconst state = {\n  project: 'CSV uploaden',\n  categorie: 'Web',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Laat een gebruiker een CSV uploaden en toon een samenvatting.');\n  // Stap 1: Maak een uploadformulier\n  // Stap 2: Lees de CSV\n  // Stap 3: Toon een voorbeeld\n  // Stap 4: Beperk de grootte\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -7532,22 +7532,22 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak een 404-pagina",
         "text": "Registreer een handler voor not found.",
-        "code": "// Maak een 404-pagina\nconst project = 'Eigen foutpagina\\'s';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Maak een 404-pagina\n// Eigen foutpagina\\'s\n// Maak vriendelijke 404- en 500-pagina\\'s.\n// Categorie: Web"
       },
       {
         "title": "Maak de template",
         "text": "Een korte uitleg en een link terug naar huis.",
-        "code": "// Maak de template\nconst voorbeeldData = { titel: 'Mijn pagina', bezoekers: 5 };\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Maak de template\n// Eigen foutpagina\\'s\n// Maak vriendelijke 404- en 500-pagina\\'s.\n// Categorie: Web\n\nconst state = {\n  project: 'Eigen foutpagina\\'s',\n  categorie: 'Web',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Maak vriendelijke 404- en 500-pagina\\'s.');\n  // Stap 1: Maak een 404-pagina\n  // Stap 2: Maak de template\n  // Stap 3: Vang serverfouten op\n  // Stap 4: Test de routes\n}"
       },
       {
         "title": "Vang serverfouten op",
         "text": "Toon nooit interne foutdetails aan bezoekers.",
-        "code": "// Test de routes\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 3: Vang serverfouten op\n// Eigen foutpagina\\'s\n// Maak vriendelijke 404- en 500-pagina\\'s.\n// Categorie: Web\n\nconst state = {\n  project: 'Eigen foutpagina\\'s',\n  categorie: 'Web',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Maak vriendelijke 404- en 500-pagina\\'s.');\n  // Stap 1: Maak een 404-pagina\n  // Stap 2: Maak de template\n  // Stap 3: Vang serverfouten op\n  // Stap 4: Test de routes\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Test de routes",
         "text": "Vraag een onbekend pad op en controleer de statuscode.",
-        "code": "// Test de routes\n// Maak een 404-pagina\n// Eigen foutpagina's - EasyCodey\n// Maak vriendelijke 404- en 500-pagina's.\n// Maak de template\nconst pagina = { titel: 'Eigen foutpagina\\'s', bezoekers: 0 };\n\nfunction render() {\n// Vang serverfouten op\nconsole.log(`<h1>${pagina.titel}</h1>`);\n  console.log(`Bezoekers: ${pagina.bezoekers}`);\n}\n// Test de routes\npagina.bezoekers++;\nrender();"
+        "code": "// Stap 4: Test de routes\n// Eigen foutpagina\\'s\n// Maak vriendelijke 404- en 500-pagina\\'s.\n// Categorie: Web\n\nconst state = {\n  project: 'Eigen foutpagina\\'s',\n  categorie: 'Web',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Maak vriendelijke 404- en 500-pagina\\'s.');\n  // Stap 1: Maak een 404-pagina\n  // Stap 2: Maak de template\n  // Stap 3: Vang serverfouten op\n  // Stap 4: Test de routes\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -7579,22 +7579,22 @@ export const IDEAS_PART_1 = [
       {
         "title": "Zie het gevaar",
         "text": "Een naam met .. kan buiten de bedoelde map wijzen.",
-        "code": "// Zie het gevaar\nconst project = 'Veilige bestandsnamen';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Zie het gevaar\n// Veilige bestandsnamen\n// Maak gebruikersinvoer veilig voor bestandsnamen.\n// Categorie: Security"
       },
       {
         "title": "Schoon de naam op",
         "text": "Behoud alleen letters, cijfers, punt, streep en underscore.",
-        "code": "// Schoon de naam op\nconst voorbeeldData = 'Welkom123';\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Schoon de naam op\n// Veilige bestandsnamen\n// Maak gebruikersinvoer veilig voor bestandsnamen.\n// Categorie: Security\n\nconst state = {\n  project: 'Veilige bestandsnamen',\n  categorie: 'Security',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Maak gebruikersinvoer veilig voor bestandsnamen.');\n  // Stap 1: Zie het gevaar\n  // Stap 2: Schoon de naam op\n  // Stap 3: Controleer de eindmap\n  // Stap 4: Test aanvallen\n}"
       },
       {
         "title": "Controleer de eindmap",
         "text": "De opgeloste locatie moet binnen de uploadmap blijven.",
-        "code": "// Test aanvallen\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 3: Controleer de eindmap\n// Veilige bestandsnamen\n// Maak gebruikersinvoer veilig voor bestandsnamen.\n// Categorie: Security\n\nconst state = {\n  project: 'Veilige bestandsnamen',\n  categorie: 'Security',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Maak gebruikersinvoer veilig voor bestandsnamen.');\n  // Stap 1: Zie het gevaar\n  // Stap 2: Schoon de naam op\n  // Stap 3: Controleer de eindmap\n  // Stap 4: Test aanvallen\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Test aanvallen",
         "text": "Probeer paden met .. en met schuine strepen.",
-        "code": "// Test aanvallen\n// Zie het gevaar\n// Veilige bestandsnamen - EasyCodey\n// Maak gebruikersinvoer veilig voor bestandsnamen.\n// Schoon de naam op\nfunction controleerInvoer(tekst) {\n  const veilig = /^[a-zA-Z0-9 ]+$/.test(tekst);\n  return veilig ? 'Veilig' : 'Bevat ongebruikelijke tekens';\n// Controleer de eindmap\n}\n\nconst voorbeelden = ['Hallo123', '<script>'];\n// Test aanvallen\nvoorbeelden.forEach(v => console.log(v + ': ' + controleerInvoer(v)));"
+        "code": "// Stap 4: Test aanvallen\n// Veilige bestandsnamen\n// Maak gebruikersinvoer veilig voor bestandsnamen.\n// Categorie: Security\n\nconst state = {\n  project: 'Veilige bestandsnamen',\n  categorie: 'Security',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Maak gebruikersinvoer veilig voor bestandsnamen.');\n  // Stap 1: Zie het gevaar\n  // Stap 2: Schoon de naam op\n  // Stap 3: Controleer de eindmap\n  // Stap 4: Test aanvallen\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -7626,27 +7626,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak testregels",
         "text": "Gebruik verzonnen gegevens.",
-        "code": "// Maak testregels\nconst project = 'Gevoelige data maskeren';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Maak testregels\n// Gevoelige data maskeren\n// Verwijder e-mailadressen en tokens uit logregels.\n// Categorie: Security"
       },
       {
         "title": "Maskeer e-mailadressen",
         "text": "Vervang het deel voor de apenstaart.",
-        "code": "// Maskeer e-mailadressen\nconst voorbeeldData = 'Welkom123';\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Maskeer e-mailadressen\n// Gevoelige data maskeren\n// Verwijder e-mailadressen en tokens uit logregels.\n// Categorie: Security\n\nconst state = {\n  project: 'Gevoelige data maskeren',\n  categorie: 'Security',\n  functies: [],\n  log: [],\n  voltooid: 0\n};"
       },
       {
         "title": "Maskeer tokens",
         "text": "Vervang waarden achter token= of password=.",
-        "code": "// Maskeer tokens\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 3: Maskeer tokens\n// Gevoelige data maskeren\n// Verwijder e-mailadressen en tokens uit logregels.\n// Categorie: Security\n\nconst state = {\n  project: 'Gevoelige data maskeren',\n  categorie: 'Security',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Verwijder e-mailadressen en tokens uit logregels.');\n  // Stap 1: Maak testregels\n  // Stap 2: Maskeer e-mailadressen\n  // Stap 3: Maskeer tokens\n  // Stap 4: Verwerk het log\n  // Stap 5: Controleer het resultaat\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Verwerk het log",
         "text": "Pas beide filters toe en schrijf een schoner bestand.",
-        "code": "// Verwerk het log\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 4: Verwerk het log\n// Gevoelige data maskeren\n// Verwijder e-mailadressen en tokens uit logregels.\n// Categorie: Security\n\nconst state = {\n  project: 'Gevoelige data maskeren',\n  categorie: 'Security',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Verwijder e-mailadressen en tokens uit logregels.');\n  // Stap 1: Maak testregels\n  // Stap 2: Maskeer e-mailadressen\n  // Stap 3: Maskeer tokens\n  // Stap 4: Verwerk het log\n  // Stap 5: Controleer het resultaat\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Controleer het resultaat",
         "text": "Zoek naar apenstaarten en tokenwaarden.",
-        "code": "// Controleer het resultaat\n// Maak testregels\n// Gevoelige data maskeren - EasyCodey\n// Verwijder e-mailadressen en tokens uit logregels.\n// Maskeer e-mailadressen\nfunction controleerInvoer(tekst) {\n// Maskeer tokens\nconst veilig = /^[a-zA-Z0-9 ]+$/.test(tekst);\n  return veilig ? 'Veilig' : 'Bevat ongebruikelijke tekens';\n// Verwerk het log\n}\n// Controleer het resultaat\nconst voorbeelden = ['Hallo123', '<script>'];\nvoorbeelden.forEach(v => console.log(v + ': ' + controleerInvoer(v)));"
+        "code": "// Stap 5: Controleer het resultaat\n// Gevoelige data maskeren\n// Verwijder e-mailadressen en tokens uit logregels.\n// Categorie: Security\n\nconst state = {\n  project: 'Gevoelige data maskeren',\n  categorie: 'Security',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Verwijder e-mailadressen en tokens uit logregels.');\n  // Stap 1: Maak testregels\n  // Stap 2: Maskeer e-mailadressen\n  // Stap 3: Maskeer tokens\n  // Stap 4: Verwerk het log\n  // Stap 5: Controleer het resultaat\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -7678,22 +7678,22 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak een doelhash",
         "text": "Hash een zwak testwachtwoord.",
-        "code": "// Maak een doelhash\nconst project = 'Hash kraken (demo)';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Maak een doelhash\n// Hash kraken (demo)\n// Laat zien waarom korte wachtwoorden onveilig zijn.\n// Categorie: Security"
       },
       {
         "title": "Probeer woorden",
         "text": "Hash elk woord uit een kleine lijst en vergelijk.",
-        "code": "// Probeer woorden\nconst voorbeeldData = 'Welkom123';\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Probeer woorden\n// Hash kraken (demo)\n// Laat zien waarom korte wachtwoorden onveilig zijn.\n// Categorie: Security\n\nconst state = {\n  project: 'Hash kraken (demo)',\n  categorie: 'Security',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Laat zien waarom korte wachtwoorden onveilig zijn.');\n  // Stap 1: Maak een doelhash\n  // Stap 2: Probeer woorden\n  // Stap 3: Voeg cijfers toe\n  // Stap 4: Trek de les\n}"
       },
       {
         "title": "Voeg cijfers toe",
         "text": "Echte aanvallers proberen ook varianten.",
-        "code": "// Trek de les\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 3: Voeg cijfers toe\n// Hash kraken (demo)\n// Laat zien waarom korte wachtwoorden onveilig zijn.\n// Categorie: Security\n\nconst state = {\n  project: 'Hash kraken (demo)',\n  categorie: 'Security',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Laat zien waarom korte wachtwoorden onveilig zijn.');\n  // Stap 1: Maak een doelhash\n  // Stap 2: Probeer woorden\n  // Stap 3: Voeg cijfers toe\n  // Stap 4: Trek de les\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Trek de les",
         "text": "Lange wachtwoorden en een salt maken dit veel moeilijker.",
-        "code": "// Trek de les\n// Maak een doelhash\n// Hash kraken (demo) - EasyCodey\n// Laat zien waarom korte wachtwoorden onveilig zijn.\n// Probeer woorden\nfunction controleerInvoer(tekst) {\n  const veilig = /^[a-zA-Z0-9 ]+$/.test(tekst);\n  return veilig ? 'Veilig' : 'Bevat ongebruikelijke tekens';\n// Voeg cijfers toe\n}\n\nconst voorbeelden = ['Hallo123', '<script>'];\n// Trek de les\nvoorbeelden.forEach(v => console.log(v + ': ' + controleerInvoer(v)));"
+        "code": "// Stap 4: Trek de les\n// Hash kraken (demo)\n// Laat zien waarom korte wachtwoorden onveilig zijn.\n// Categorie: Security\n\nconst state = {\n  project: 'Hash kraken (demo)',\n  categorie: 'Security',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Laat zien waarom korte wachtwoorden onveilig zijn.');\n  // Stap 1: Maak een doelhash\n  // Stap 2: Probeer woorden\n  // Stap 3: Voeg cijfers toe\n  // Stap 4: Trek de les\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -7725,22 +7725,22 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak een geheim",
         "text": "De sleutel blijft op de server en in de authenticator-app.",
-        "code": "// Maak een geheim\nconst project = 'Twee-factor demo';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Maak een geheim\n// Twee-factor demo\n// Simuleer een tijdelijke code met HMAC.\n// Categorie: Security"
       },
       {
         "title": "Bereken een code",
         "text": "Gebruik een tijdvak van 30 seconden.",
-        "code": "// Bereken een code\nconst voorbeeldData = 'Welkom123';\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Bereken een code\n// Twee-factor demo\n// Simuleer een tijdelijke code met HMAC.\n// Categorie: Security\n\nconst state = {\n  project: 'Twee-factor demo',\n  categorie: 'Security',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Simuleer een tijdelijke code met HMAC.');\n  // Stap 1: Maak een geheim\n  // Stap 2: Bereken een code\n  // Stap 3: Controleer de code\n  // Stap 4: Test de demo\n}"
       },
       {
         "title": "Controleer de code",
         "text": "Vergelijk in constante tijd en accepteer één tijdvak speling.",
-        "code": "// Test de demo\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 3: Controleer de code\n// Twee-factor demo\n// Simuleer een tijdelijke code met HMAC.\n// Categorie: Security\n\nconst state = {\n  project: 'Twee-factor demo',\n  categorie: 'Security',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Simuleer een tijdelijke code met HMAC.');\n  // Stap 1: Maak een geheim\n  // Stap 2: Bereken een code\n  // Stap 3: Controleer de code\n  // Stap 4: Test de demo\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Test de demo",
         "text": "Print de code en controleer hem direct.",
-        "code": "// Test de demo\n// Maak een geheim\n// Twee-factor demo - EasyCodey\n// Simuleer een tijdelijke code met HMAC.\n// Bereken een code\nfunction controleerInvoer(tekst) {\n  const veilig = /^[a-zA-Z0-9 ]+$/.test(tekst);\n  return veilig ? 'Veilig' : 'Bevat ongebruikelijke tekens';\n// Controleer de code\n}\n\nconst voorbeelden = ['Hallo123', '<script>'];\n// Test de demo\nvoorbeelden.forEach(v => console.log(v + ': ' + controleerInvoer(v)));"
+        "code": "// Stap 4: Test de demo\n// Twee-factor demo\n// Simuleer een tijdelijke code met HMAC.\n// Categorie: Security\n\nconst state = {\n  project: 'Twee-factor demo',\n  categorie: 'Security',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Simuleer een tijdelijke code met HMAC.');\n  // Stap 1: Maak een geheim\n  // Stap 2: Bereken een code\n  // Stap 3: Controleer de code\n  // Stap 4: Test de demo\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -7772,22 +7772,22 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak drie schuifjes",
         "text": "Rood, groen en blauw lopen van 0 tot 255.",
-        "code": "// Maak drie schuifjes\nconst project = 'Kleurenkiezer';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Maak drie schuifjes\n// Kleurenkiezer\n// Kies een kleur en kopieer de hexcode.\n// Categorie: GUI"
       },
       {
         "title": "Toon de kleur",
         "text": "Een label met een achtergrondkleur laat het resultaat zien.",
-        "code": "// Toon de kleur\nconst voorbeeldData = { titel: 'Mijn venster', breedte: 400, hoogte: 300 };\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Toon de kleur\n// Kleurenkiezer\n// Kies een kleur en kopieer de hexcode.\n// Categorie: GUI\n\nconst state = {\n  project: 'Kleurenkiezer',\n  categorie: 'GUI',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Kies een kleur en kopieer de hexcode.');\n  // Stap 1: Maak drie schuifjes\n  // Stap 2: Toon de kleur\n  // Stap 3: Werk de hexcode bij\n  // Stap 4: Kopieer de code\n}"
       },
       {
         "title": "Werk de hexcode bij",
         "text": "Maak een hexcode en toon die.",
-        "code": "// Kopieer de code\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 3: Werk de hexcode bij\n// Kleurenkiezer\n// Kies een kleur en kopieer de hexcode.\n// Categorie: GUI\n\nconst state = {\n  project: 'Kleurenkiezer',\n  categorie: 'GUI',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Kies een kleur en kopieer de hexcode.');\n  // Stap 1: Maak drie schuifjes\n  // Stap 2: Toon de kleur\n  // Stap 3: Werk de hexcode bij\n  // Stap 4: Kopieer de code\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Kopieer de code",
         "text": "Een knop zet de hexcode op het klembord.",
-        "code": "// Kopieer de code\nconst r = Math.floor(Math.random() * 256);\nconst g = Math.floor(Math.random() * 256);\nconst b = Math.floor(Math.random() * 256);\nconsole.log(`rgb(${r}, ${g}, ${b})`);\nconsole.log(`#${[r, g, b].map(v => v.toString(16).padStart(2, '0')).join('')}`);\n// 4"
+        "code": "// Stap 4: Kopieer de code\n// Kleurenkiezer\n// Kies een kleur en kopieer de hexcode.\n// Categorie: GUI\n\nconst state = {\n  project: 'Kleurenkiezer',\n  categorie: 'GUI',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Kies een kleur en kopieer de hexcode.');\n  // Stap 1: Maak drie schuifjes\n  // Stap 2: Toon de kleur\n  // Stap 3: Werk de hexcode bij\n  // Stap 4: Kopieer de code\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -7819,22 +7819,22 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak het scherm",
         "text": "Een groot label toont de tijd.",
-        "code": "// Maak het scherm\nconst project = 'Stopwatch';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Maak het scherm\n// Stopwatch\n// Bouw een stopwatch met start, stop en reset.\n// Categorie: GUI"
       },
       {
         "title": "Start de timer",
         "text": "Bewaar de starttijd en een vlag.",
-        "code": "// Start de timer\nconst voorbeeldData = { titel: 'Mijn venster', breedte: 400, hoogte: 300 };\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Start de timer\n// Stopwatch\n// Bouw een stopwatch met start, stop en reset.\n// Categorie: GUI\n\nconst state = {\n  project: 'Stopwatch',\n  categorie: 'GUI',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Bouw een stopwatch met start, stop en reset.');\n  // Stap 1: Maak het scherm\n  // Stap 2: Start de timer\n  // Stap 3: Werk de weergave bij\n  // Stap 4: Stop en reset\n}"
       },
       {
         "title": "Werk de weergave bij",
         "text": "Bereken de verstreken tijd elke 100 ms.",
-        "code": "// Stop en reset\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 3: Werk de weergave bij\n// Stopwatch\n// Bouw een stopwatch met start, stop en reset.\n// Categorie: GUI\n\nconst state = {\n  project: 'Stopwatch',\n  categorie: 'GUI',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Bouw een stopwatch met start, stop en reset.');\n  // Stap 1: Maak het scherm\n  // Stap 2: Start de timer\n  // Stap 3: Werk de weergave bij\n  // Stap 4: Stop en reset\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Stop en reset",
         "text": "Stop de lus en zet de tijd terug.",
-        "code": "// Stop en reset\n// Maak het scherm\n// Stopwatch - EasyCodey\n// Bouw een stopwatch met start, stop en reset.\n\nconst venster = { titel: 'Stopwatch', breedte: 400, hoogte: 300 };\n// Start de timer\nfunction teken() {\n  console.log(`${venster.titel} (${venster.breedte}x${venster.hoogte})`);\n}\n// Werk de weergave bij\nfunction voegKnop(label) {\n  console.log('Knop toegevoegd: ' + label);\n}\n// Stop en reset\nteken();\nvoegKnop('Start');"
+        "code": "// Stap 4: Stop en reset\n// Stopwatch\n// Bouw een stopwatch met start, stop en reset.\n// Categorie: GUI\n\nconst state = {\n  project: 'Stopwatch',\n  categorie: 'GUI',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Bouw een stopwatch met start, stop en reset.');\n  // Stap 1: Maak het scherm\n  // Stap 2: Start de timer\n  // Stap 3: Werk de weergave bij\n  // Stap 4: Stop en reset\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -7866,27 +7866,27 @@ export const IDEAS_PART_1 = [
       {
         "title": "Start de mixer",
         "text": "Canvas.mixer kan mp3 en ogg afspelen.",
-        "code": "// Start de mixer\nconst project = 'Muziekspeler';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Start de mixer\n// Muziekspeler\n// Beluister een lokaal muziekbestand met knoppen.\n// Categorie: GUI"
       },
       {
         "title": "Laad een bestand",
         "text": "Vraag de gebruiker om een muziekbestand.",
-        "code": "// Laad een bestand\nconst voorbeeldData = { titel: 'Mijn venster', breedte: 400, hoogte: 300 };\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Laad een bestand\n// Muziekspeler\n// Beluister een lokaal muziekbestand met knoppen.\n// Categorie: GUI\n\nconst state = {\n  project: 'Muziekspeler',\n  categorie: 'GUI',\n  functies: [],\n  log: [],\n  voltooid: 0\n};"
       },
       {
         "title": "Voeg bediening toe",
         "text": "Stop, pauze en hervat met knoppen.",
-        "code": "// Voeg bediening toe\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+        "code": "// Stap 3: Voeg bediening toe\n// Muziekspeler\n// Beluister een lokaal muziekbestand met knoppen.\n// Categorie: GUI\n\nconst state = {\n  project: 'Muziekspeler',\n  categorie: 'GUI',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Beluister een lokaal muziekbestand met knoppen.');\n  // Stap 1: Start de mixer\n  // Stap 2: Laad een bestand\n  // Stap 3: Voeg bediening toe\n  // Stap 4: Stel het volume in\n  // Stap 5: Start de app\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}"
       },
       {
         "title": "Stel het volume in",
         "text": "Het volume loopt van 0.0 tot 1.0.",
-        "code": "// Stel het volume in\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 4: Stel het volume in\n// Muziekspeler\n// Beluister een lokaal muziekbestand met knoppen.\n// Categorie: GUI\n\nconst state = {\n  project: 'Muziekspeler',\n  categorie: 'GUI',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Beluister een lokaal muziekbestand met knoppen.');\n  // Stap 1: Start de mixer\n  // Stap 2: Laad een bestand\n  // Stap 3: Voeg bediening toe\n  // Stap 4: Stel het volume in\n  // Stap 5: Start de app\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Start de app",
         "text": "Houd het venster open.",
-        "code": "// Start de app\n// Start de mixer\n// Muziekspeler - EasyCodey\n// Beluister een lokaal muziekbestand met knoppen.\n// Laad een bestand\nconst venster = { titel: 'Muziekspeler', breedte: 400, hoogte: 300 };\n\nfunction teken() {\n// Voeg bediening toe\nconsole.log(`${venster.titel} (${venster.breedte}x${venster.hoogte})`);\n}\n// Stel het volume in\nfunction voegKnop(label) {\n  console.log('Knop toegevoegd: ' + label);\n}\n// Start de app\nteken();\nvoegKnop('Start');"
+        "code": "// Stap 5: Start de app\n// Muziekspeler\n// Beluister een lokaal muziekbestand met knoppen.\n// Categorie: GUI\n\nconst state = {\n  project: 'Muziekspeler',\n  categorie: 'GUI',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Beluister een lokaal muziekbestand met knoppen.');\n  // Stap 1: Start de mixer\n  // Stap 2: Laad een bestand\n  // Stap 3: Voeg bediening toe\n  // Stap 4: Stel het volume in\n  // Stap 5: Start de app\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
@@ -7918,22 +7918,22 @@ export const IDEAS_PART_1 = [
       {
         "title": "Maak de invoervelden",
         "text": "Vraag lengte in centimeters en gewicht in kilo's.",
-        "code": "// Maak de invoervelden\nconst project = 'BMI-app';\nconsole.log('Project: ' + project);"
+        "code": "// Stap 1: Maak de invoervelden\n// BMI-app\n// Bereken je BMI en toon een categorie.\n// Categorie: GUI"
       },
       {
         "title": "Bereken de BMI",
         "text": "Deel gewicht door lengte in meters in het kwadraat.",
-        "code": "// Bereken de BMI\nconst voorbeeldData = { titel: 'Mijn venster', breedte: 400, hoogte: 300 };\nconsole.log(voorbeeldData);"
+        "code": "// Stap 2: Bereken de BMI\n// BMI-app\n// Bereken je BMI en toon een categorie.\n// Categorie: GUI\n\nconst state = {\n  project: 'BMI-app',\n  categorie: 'GUI',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Bereken je BMI en toon een categorie.');\n  // Stap 1: Maak de invoervelden\n  // Stap 2: Bereken de BMI\n  // Stap 3: Voeg een categorie toe\n  // Stap 4: Toon een waarschuwing\n}"
       },
       {
         "title": "Voeg een categorie toe",
         "text": "Gebruik de officiële grenzen als ruwe indicatie.",
-        "code": "// Toon een waarschuwing\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+        "code": "// Stap 3: Voeg een categorie toe\n// BMI-app\n// Bereken je BMI en toon een categorie.\n// Categorie: GUI\n\nconst state = {\n  project: 'BMI-app',\n  categorie: 'GUI',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Bereken je BMI en toon een categorie.');\n  // Stap 1: Maak de invoervelden\n  // Stap 2: Bereken de BMI\n  // Stap 3: Voeg een categorie toe\n  // Stap 4: Toon een waarschuwing\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}"
       },
       {
         "title": "Toon een waarschuwing",
         "text": "BMI houdt geen rekening met spier massa of leeftijd.",
-        "code": "// Toon een waarschuwing\nconst lengte = Number(prompt('Lengte in meters:') || 1.7);\nconst gewicht = Number(prompt('Gewicht in kg:') || 70);\nconst bmi = gewicht / (lengte * lengte);\nconsole.log('BMI: ' + bmi.toFixed(1));\nconsole.log(bmi < 18.5 ? 'Ondergewicht' : bmi < 25 ? 'Gezond gewicht' : 'Boven gewicht');\n// 4"
+        "code": "// Stap 4: Toon een waarschuwing\n// BMI-app\n// Bereken je BMI en toon een categorie.\n// Categorie: GUI\n\nconst state = {\n  project: 'BMI-app',\n  categorie: 'GUI',\n  functies: [],\n  log: [],\n  voltooid: 0\n};\n\nfunction start() {\n  console.log('Start: ' + state.project);\n  console.log('Doel: Bereken je BMI en toon een categorie.');\n  // Stap 1: Maak de invoervelden\n  // Stap 2: Bereken de BMI\n  // Stap 3: Voeg een categorie toe\n  // Stap 4: Toon een waarschuwing\n}\n\nfunction toonInfo(state){\n  console.log('Project: ' + state.project);\n  state.log.push('info');\n  state.voltooid += 1;\n}\n\nfunction toonResultaat(state) {\n  console.log('--- Resultaat ---');\n  console.log('Project:', state.project);\n  console.log('Functies:', state.functies.join(', '));\n  console.log('Voltooid:', state.voltooid);\n  console.log('Log:', state.log);\n}\n\nstart();\ntoonInfo(state);\ntoonResultaat(state);"
       }
     ],
     "tips": [
