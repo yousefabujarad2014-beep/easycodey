@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EasyCodey - Kies je versie</title>
-  <meta name="description" content="Kies of je met Python, JavaScript of Scratch wil leren. EasyCodey heeft dezelfde functies in elke versie, met projecten die bij de taal passen." />
+  <title>EasyCodey - Start</title>
+  <meta name="description" content="Log in of maak een account en kies Python, JavaScript of Scratch. Dezelfde functies, projecten aangepast aan de taal." />
   <meta name="theme-color" content="#1f6a45" />
   <link rel="icon" href="../assets/icons/logo.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="../assets/fonts/fonts.css" />
@@ -18,28 +18,33 @@
     .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:stretch}
     @media(max-width:900px){.hero{grid-template-columns:1fr}}
     .panel{background:#fff;border:1px solid #e5ddd0;border-radius:24px;padding:24px;box-shadow:0 8px 24px rgba(0,0,0,.04)}
-    .eyebrow{font-weight:800;color:#1f6a45;margin:0 0 8px;font-size:.9rem;letter-spacing:.02em}
-    h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;margin:0 0 12px}
-    .lead{font-size:1.08rem;line-height:1.7;color:#4f4a40;max-width:700px}
+    .eyebrow{font-weight:800;color:#1f6a45;margin:0 0 8px;font-size:.9rem}
+    h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.05;margin:0 0 12px}
+    .lead{font-size:1.05rem;line-height:1.7;color:#4f4a40}
     .choices{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
     @media(max-width:900px){.choices{grid-template-columns:1fr}}
-    .choice{border:1px solid #ddd5c8;border-radius:18px;padding:18px;background:#fcfaf6;cursor:pointer;text-align:left;transition:.15s transform,.15s border-color}
-    .choice:hover{transform:translateY(-2px);border-color:#9bc0a8}
+    .choice{border:1px solid #ddd5c8;border-radius:18px;padding:18px;background:#fcfaf6;cursor:pointer;text-align:left}
+    .choice:hover{border-color:#9bc0a8}
     .choice.selected{border-color:#1f6a45;background:#f0f8f3;box-shadow:0 0 0 2px rgba(31,106,69,.08)}
     .choice .icon{font-size:1.8rem;display:block;margin-bottom:8px}
     .choice h3{margin:0 0 6px;font-size:1.15rem}
     .choice p{margin:0;color:#5a564d;line-height:1.5;font-size:.95rem}
-    .choice small{display:inline-block;margin-top:10px;font-weight:800;color:#1f6a45}
     .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 18px;border-radius:12px;border:1px solid #d9d2c3;background:#fff;color:inherit;text-decoration:none;font-weight:700;cursor:pointer;font:inherit}
     .btn.brand{background:#1f6a45;color:#fff;border-color:#1f6a45}
     .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
     label{display:block;font-weight:700;margin:10px 0 6px}
-    select{width:100%;padding:13px 14px;border-radius:12px;border:1px solid #d9d2c3;font:inherit;background:#fff;box-sizing:border-box}
-    .muted{color:#5a564d}
+    input,select{width:100%;padding:13px 14px;border-radius:12px;border:1px solid #d9d2c3;font:inherit;background:#fff;box-sizing:border-box}
+    .muted{color:#5a564d;line-height:1.6}
     .note{margin-top:14px;padding:14px 16px;border-radius:14px;background:#f2ede3;color:#4f4a40;line-height:1.6}
     .row{display:flex;gap:10px;align-items:flex-start;margin-top:14px}
     .row input{width:auto;margin-top:4px}
     .row label{margin:0;font-weight:600;color:#4f4a40;line-height:1.5}
+    .tabs{display:flex;gap:8px;margin:14px 0}
+    .tab{padding:10px 14px;border-radius:10px;border:1px solid #d9d2c3;background:#fff;font:inherit;font-weight:700;cursor:pointer}
+    .tab.active{background:#1f6a45;color:#fff;border-color:#1f6a45}
+    .hidden{display:none}
+    .error{color:#9b2c2c;font-weight:600;margin-top:10px}
+    .ok{color:#1f6a45;font-weight:600;margin-top:10px}
   </style>
 </head>
 <body>
@@ -55,38 +60,15 @@
 
     <div class="hero">
       <section class="panel">
-        <p class="eyebrow">Kies je versie</p>
-        <h1>Dezelfde functies. Jouw taal.</h1>
-        <p class="lead">EasyCodey werkt op dezelfde manier in Python, JavaScript en Scratch. Kies de versie die bij jou past: de projecten en uitleg zijn aangepast aan die taal.</p>
+        <p class="eyebrow">Start</p>
+        <h1>Log in en kies je versie</h1>
+        <p class="lead">EasyCodey heeft dezelfde functies in Python, JavaScript en Scratch. Alleen de projecten en uitleg zijn aangepast aan de taal die je kiest.</p>
 
         <div class="choices" id="choices">
-          <button class="choice" data-track="python" type="button">
-            <span class="icon">🐍</span>
-            <h3>Python</h3>
-            <p>Echte code schrijven. Goed voor programma's, tools en games.</p>
-            <small>Open Python</small>
-          </button>
-          <button class="choice" data-track="javascript" type="button">
-            <span class="icon">🌐</span>
-            <h3>JavaScript</h3>
-            <p>Code voor websites en interactieve apps, direct in de browser.</p>
-            <small>Open JavaScript</small>
-          </button>
-          <button class="choice" data-track="scratch" type="button">
-            <span class="icon">🧩</span>
-            <h3>Scratch</h3>
-            <p>Met blokken leren denken en bouwen. Rustig en visueel.</p>
-            <small>Open Scratch</small>
-          </button>
+          <button class="choice" data-track="python" type="button"><span class="icon">🐍</span><h3>Python</h3><p>Echte code schrijven.</p></button>
+          <button class="choice" data-track="javascript" type="button"><span class="icon">🌐</span><h3>JavaScript</h3><p>Websites en interactieve apps.</p></button>
+          <button class="choice" data-track="scratch" type="button"><span class="icon">🧩</span><h3>Scratch</h3><p>Leren bouwen met blokken.</p></button>
         </div>
-
-        <p class="note" id="status">Kies een versie en klik op “Opslaan en openen”.</p>
-      </section>
-
-      <section class="panel">
-        <p class="eyebrow">Voorkeur</p>
-        <h2 style="margin:0 0 8px;font-size:1.5rem">Onthoud mijn keuze</h2>
-        <p class="muted">Sla je voorkeur op. De volgende keer kun je meteen naar jouw versie gaan.</p>
 
         <label for="track">Versie</label>
         <select id="track">
@@ -99,64 +81,171 @@
           <input type="checkbox" id="hide-start" />
           <label for="hide-start">Toon dit niet meer</label>
         </div>
+        <p class="note" id="status">Kies een versie. Daarna log je in of maak je een account.</p>
+      </section>
 
-        <div class="actions">
-          <button class="btn brand" id="save" type="button">Opslaan en openen</button>
-          <a class="btn" id="open-now" href="../python/">Open zonder opslaan</a>
+      <section class="panel">
+        <p class="eyebrow">Account</p>
+        <div class="tabs">
+          <button class="tab active" id="tab-login" type="button">Inloggen</button>
+          <button class="tab" id="tab-create" type="button">Account maken</button>
         </div>
 
-        <p class="muted" id="saved-msg" style="margin-top:14px"></p>
+        <div id="login-box">
+          <label for="login-name">Naam</label>
+          <select id="login-name"></select>
+          <div id="login-name-wrap" class="hidden">
+            <label for="login-name-text">Naam</label>
+            <input id="login-name-text" type="text" autocomplete="username" />
+          </div>
+          <label for="login-password">Wachtwoord</label>
+          <input id="login-password" type="password" autocomplete="current-password" />
+          <div class="actions">
+            <button class="btn brand" id="login-btn" type="button">Inloggen en openen</button>
+          </div>
+        </div>
+
+        <div id="create-box" class="hidden">
+          <label for="create-name">Naam</label>
+          <input id="create-name" type="text" autocomplete="username" />
+          <label for="create-password">Wachtwoord</label>
+          <input id="create-password" type="password" autocomplete="new-password" />
+          <label for="create-password2">Wachtwoord opnieuw</label>
+          <input id="create-password2" type="password" autocomplete="new-password" />
+          <div class="actions">
+            <button class="btn brand" id="create-btn" type="button">Account maken en openen</button>
+          </div>
+        </div>
+
+        <p id="msg" class="muted" style="margin-top:14px"></p>
+        <p class="muted" style="margin-top:14px">Je account en instellingen blijven hetzelfde op dit toestel. Wil je toch eerst kiezen? Gebruik <a href="?kies=1">deze pagina</a>.</p>
       </section>
     </div>
   </div>
 
   <script>
     const PREF_KEY = 'easycodey.start.pref.v1';
+    const PROFILES_KEY = 'easycodey.profiles.v1';
+    const ACTIVE_PROFILE_KEY = 'easycodey.activeProfile.v1';
     const routes = { python: '../python/', javascript: '../javascript/', scratch: '../scratch/' };
     const names = { python: 'Python', javascript: 'JavaScript', scratch: 'Scratch' };
     const $ = (id) => document.getElementById(id);
 
-    function loadPref() {
-      try { return JSON.parse(localStorage.getItem(PREF_KEY) || '{}'); } catch { return {}; }
+    function loadJSON(key, fallback) { try { return JSON.parse(localStorage.getItem(key) || 'null') ?? fallback; } catch { return fallback; } }
+    function saveJSON(key, value) { localStorage.setItem(key, JSON.stringify(value)); }
+    function loadPref() { return loadJSON(PREF_KEY, {}); }
+    function savePref(pref) { saveJSON(PREF_KEY, pref); }
+    function readProfiles() { const p = loadJSON(PROFILES_KEY, []); return Array.isArray(p) ? p : []; }
+    function writeProfiles(profiles) { saveJSON(PROFILES_KEY, profiles); }
+    function uid() { return 'p-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8); }
+    function cleanName(v) { return String(v || '').trim().replace(/\s+/g, ' ').slice(0, 40); }
+
+    async function sha256Hex(text) {
+      const bytes = new TextEncoder().encode(String(text));
+      const digest = await crypto.subtle.digest('SHA-256', bytes);
+      return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, '0')).join('');
     }
-    function savePref(pref) {
-      localStorage.setItem(PREF_KEY, JSON.stringify(pref));
+    function makeSalt() {
+      const a = new Uint32Array(4); crypto.getRandomValues(a); return Array.from(a).map(n => n.toString(16)).join('');
     }
-    function selectedTrack() {
-      return $('track').value || 'python';
+    async function hashSecret(secret, salt) { return sha256Hex(salt + ':easycodey:' + secret); }
+
+    function showMsg(text, kind) {
+      const el = $('msg');
+      el.textContent = text;
+      el.className = kind === 'error' ? 'error' : kind === 'ok' ? 'ok' : 'muted';
     }
+
+    function selectedTrack() { return $('track').value || 'python'; }
     function setTrack(track) {
       if (!routes[track]) track = 'python';
       $('track').value = track;
-      document.querySelectorAll('.choice').forEach((el) => {
-        el.classList.toggle('selected', el.dataset.track === track);
-      });
-      $('open-now').href = routes[track];
+      document.querySelectorAll('.choice').forEach((el) => el.classList.toggle('selected', el.dataset.track === track));
       $('status').textContent = 'Gekozen: ' + names[track] + '.';
     }
 
-    document.querySelectorAll('.choice').forEach((el) => {
-      el.addEventListener('click', () => setTrack(el.dataset.track));
-    });
-    $('track').addEventListener('change', () => setTrack(selectedTrack()));
+    function fillProfiles() {
+      const profiles = readProfiles();
+      const select = $('login-name');
+      select.innerHTML = '';
+      if (!profiles.length) {
+        $('login-name-wrap').classList.remove('hidden');
+        select.classList.add('hidden');
+        $('tab-create').click();
+        return;
+      }
+      $('login-name-wrap').classList.add('hidden');
+      select.classList.remove('hidden');
+      profiles.forEach((p) => {
+        const opt = document.createElement('option');
+        opt.value = p.id;
+        opt.textContent = p.name || 'Account';
+        select.appendChild(opt);
+      });
+    }
 
-    $('save').addEventListener('click', () => {
-      const track = selectedTrack();
+    function openTrack(track) {
       const hide = $('hide-start').checked;
       savePref({ track, hideStart: hide, savedAt: new Date().toISOString() });
-      $('saved-msg').textContent = hide
-        ? 'Voorkeur opgeslagen. Deze startpagina wordt niet meer automatisch getoond.'
-        : 'Voorkeur opgeslagen.';
       window.location.href = routes[track];
+    }
+
+    $('tab-login').addEventListener('click', () => {
+      $('tab-login').classList.add('active'); $('tab-create').classList.remove('active');
+      $('login-box').classList.remove('hidden'); $('create-box').classList.add('hidden');
+    });
+    $('tab-create').addEventListener('click', () => {
+      $('tab-create').classList.add('active'); $('tab-login').classList.remove('active');
+      $('create-box').classList.remove('hidden'); $('login-box').classList.add('hidden');
+    });
+
+    document.querySelectorAll('.choice').forEach((el) => el.addEventListener('click', () => setTrack(el.dataset.track)));
+    $('track').addEventListener('change', () => setTrack(selectedTrack()));
+
+    $('create-btn').addEventListener('click', async () => {
+      const name = cleanName($('create-name').value);
+      const password = String($('create-password').value || '');
+      const password2 = String($('create-password2').value || '');
+      if (name.length < 2) return showMsg('Vul een naam in (minstens 2 tekens).', 'error');
+      if (password.length < 4) return showMsg('Kies een wachtwoord van minstens 4 tekens.', 'error');
+      if (password !== password2) return showMsg('Wachtwoorden zijn niet hetzelfde.', 'error');
+      const profiles = readProfiles();
+      if (profiles.some(p => String(p.name || '').toLowerCase() === name.toLowerCase())) return showMsg('Deze naam bestaat al. Kies Inloggen.', 'error');
+      const salt = makeSalt();
+      const profile = { id: uid(), name, password: await hashSecret(password, salt), passwordSalt: salt, createdAt: Date.now(), lastLoginAt: Date.now() };
+      profiles.push(profile);
+      writeProfiles(profiles);
+      localStorage.setItem(ACTIVE_PROFILE_KEY, profile.id);
+      showMsg('Account gemaakt. Je wordt doorgestuurd...', 'ok');
+      openTrack(selectedTrack());
+    });
+
+    $('login-btn').addEventListener('click', async () => {
+      const profiles = readProfiles();
+      const id = $('login-name').classList.contains('hidden') ? null : $('login-name').value;
+      const nameTyped = cleanName($('login-name-text').value);
+      const password = String($('login-password').value || '');
+      const profile = id ? profiles.find(p => p.id === id) : profiles.find(p => String(p.name || '').toLowerCase() === nameTyped.toLowerCase());
+      if (!profile) return showMsg('Account niet gevonden.', 'error');
+      if (!password) return showMsg('Vul je wachtwoord in.', 'error');
+      const ok = profile.passwordSalt
+        ? (await hashSecret(password, profile.passwordSalt)) === profile.password
+        : false;
+      if (!ok) return showMsg('Wachtwoord klopt niet.', 'error');
+      profile.lastLoginAt = Date.now();
+      writeProfiles(profiles);
+      localStorage.setItem(ACTIVE_PROFILE_KEY, profile.id);
+      showMsg('Ingelogd. Je wordt doorgestuurd...', 'ok');
+      openTrack(selectedTrack());
     });
 
     const pref = loadPref();
-    const initial = pref.track && routes[pref.track] ? pref.track : 'python';
-    setTrack(initial);
+    setTrack(pref.track && routes[pref.track] ? pref.track : 'python');
     $('hide-start').checked = Boolean(pref.hideStart);
+    fillProfiles();
 
     const forceShow = new URLSearchParams(location.search).get('kies') === '1';
-    if (!forceShow && pref.hideStart && pref.track && routes[pref.track]) {
+    if (!forceShow && pref.hideStart && pref.track && routes[pref.track] && localStorage.getItem(ACTIVE_PROFILE_KEY)) {
       window.location.replace(routes[pref.track] + location.hash);
     }
   </script>
