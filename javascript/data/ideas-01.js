@@ -1,0 +1,7949 @@
+// Gegenereerd uit de JavaScript-bibliotheek, aangepast voor JavaScript.
+export const IDEAS_PART_1 = [
+  {
+    "id": "raad-het-getal",
+    "title": "Raad het getal",
+    "emoji": "🎯",
+    "category": "Games",
+    "level": "Beginner",
+    "time": "30 min",
+    "summary": "De computer kiest een geheim getal en jij moet het raden met hints.",
+    "description": "De computer kiest een geheim getal tussen 1 en 100. Jij typt een gok en krijgt te horen of je te hoog of te laag zit. Het perfecte eerste project: je leert invoer lezen, met getallen rekenen, beslissingen nemen en herhalen.",
+    "learn": [
+      "random",
+      "prompt()",
+      "lussen",
+      "if / elif / else",
+      "template strings"
+    ],
+    "steps": [
+      {
+        "title": "Laat JavaScript een geheim getal kiezen",
+        "text": "Met de module random laat je JavaScript willekeurig kiezen. Print het getal één keer tijdens het testen, zodat je weet of je code klopt. Daarna haal je die regel weer weg.",
+        "code": "// Laat JavaScript een geheim getal kiezen\nconst project = 'Raad het getal';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Vraag de speler om een gok",
+        "text": "prompt() geeft altijd tekst terug. Met int() maak je er een heel getal van. Test wat er gebeurt als je letters intypt — daar komen we later op terug.",
+        "code": "// Vraag de speler om een gok\nconst voorbeeldData = [3, 7, 12, 5, 9];\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Vergelijk en geef een hint",
+        "text": "Vergelijk de gok met het geheime getal. Gebruik elif voor de tweede controle: zo wordt alleen de juiste tak uitgevoerd.",
+        "code": "// Vergelijk en geef een hint\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Blijf herhalen tot het goed is",
+        "text": "Een while-loop blijft vragen stellen tot de speler wint. De teller pogingen houdt bij hoeveel gokken je nodig had. Met break stop je de loop.",
+        "code": "// Blijf herhalen tot het goed is\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Vang foute invoer op",
+        "text": "Als iemand 'abc' typt, crasht int(). Met try en except vang je die fout op en vraag je opnieuw. Zo werkt je spel pas echt goed.",
+        "code": "// Vang foute invoer op\nconst geheim = Math.floor(Math.random() * 100) + 1;\nlet pogingen = 0;\nwhile (true) {\n  const gok = Number(prompt('Raad het getal tussen 1 en 100:'));\n  pogingen++;\n  if (gok < geheim) console.log('Te laag!');\n  else if (gok > geheim) console.log('Te hoog!');\n  else { console.log(`Goed! Je had ${pogingen} pogingen.`); break; }\n}"
+      }
+    ],
+    "tips": [
+      "Test met een klein bereik, bijvoorbeeld 1 tot 10, dan vind je fouten sneller.",
+      "Laat de speler na afloop kiezen of die opnieuw wil spelen.",
+      "Beperk het aantal pogingen tot 10 voor extra spanning."
+    ],
+    "next": [
+      "steen-papier-schaar",
+      "galgje",
+      "quiz-spel"
+    ],
+    "custom": false
+  },
+  {
+    "id": "steen-papier-schaar",
+    "title": "Steen, papier, schaar",
+    "emoji": "✊",
+    "category": "Games",
+    "level": "Beginner",
+    "time": "40 min",
+    "summary": "Neem het op tegen de computer en houd de score bij over meerdere rondes.",
+    "description": "Een klassieker die je leert werken met lijsten, willekeurige keuzes en een woordenboek als spelregel. Je bouwt het uit tot een wedstrijd van vijf rondes met een scorebord.",
+    "learn": [
+      "arrays",
+      "random.choice()",
+      "object",
+      "functies",
+      "for-loop"
+    ],
+    "steps": [
+      {
+        "title": "Laat de computer kiezen",
+        "text": "Zet de drie opties in een lijst en laat random.choice() eentje kiezen. Zo hoef je geen lange if-keten te schrijven.",
+        "code": "// Laat de computer kiezen\nconst project = 'Steen, papier, schaar';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Vraag de speler om een keuze",
+        "text": "lower() maakt van 'Steen' netjes 'steen'. Controleer daarna of de invoer echt in de lijst staat, anders kan de speler vals spelen.",
+        "code": "// Vraag de speler om een keuze\nconst voorbeeldData = [3, 7, 12, 5, 9];\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Bepaal wie wint",
+        "text": "Een woordenboek legt vast wat wat verslaat. Zo is de spelregel één regel code in plaats van zes losse vergelijkingen.",
+        "code": "// Bepaal wie wint\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Vijf rondes met een score",
+        "text": "Stop de spelronde in een functie en roep die vijf keer aan. De scores houd je bij in een woordenboek buiten de functie.",
+        "code": "// Vijf rondes met een score\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Maak de uitslag af",
+        "text": "Na de loop vergelijk je de scores en print je de winnaar. Dit is ook een mooi moment om de tussenstand na elke ronde te tonen.",
+        "code": "// Maak de uitslag af\nconst opties = ['steen', 'papier', 'schaar'];\nfunction speel(jij) {\n  const cpu = opties[Math.floor(Math.random() * opties.length)];\n  let uitkomst = 'computer wint';\n  if (jij === cpu) uitkomst = 'gelijk';\n  else if ((jij === 'steen' && cpu === 'schaar') || (jij === 'papier' && cpu === 'steen') || (jij === 'schaar' && cpu === 'papier')) uitkomst = 'jij wint';\n  console.log(`Jij: ${jij} | Computer: ${cpu} => ${uitkomst}`);\n}\n['steen', 'papier', 'schaar'].forEach(speel);"
+      }
+    ],
+    "tips": [
+      "Laat de computer niet met zichzelf spelen tijdens het testen: print de keuze altijd.",
+      "Voeg 'lizard' en 'spock' toe voor een uitgebreidere versie.",
+      "Bewaar de scores in een JSON-bestand als je een competitie wilt."
+    ],
+    "next": [
+      "boter-kaas-eieren",
+      "galgje",
+      "quiz-spel"
+    ],
+    "custom": false
+  },
+  {
+    "id": "todo-lijst",
+    "title": "To-do lijst in de browser",
+    "emoji": "✅",
+    "category": "Handige tools",
+    "level": "Beginner",
+    "time": "45 min",
+    "summary": "Een takenlijst die je kunt bekijken, toevoegen en verwijderen — en die blijft bestaan.",
+    "description": "Bouw een klein programma waarmee je taken beheert. Je leert een menu maken met een while-loop, werken met lijsten en uiteindelijk je taken opslaan in een JSON-bestand, zodat ze niet verdwijnen als je stopt.",
+    "learn": [
+      "arrays",
+      "enumerate()",
+      "lussen",
+      "json",
+      "bestanden"
+    ],
+    "steps": [
+      {
+        "title": "Maak een menu dat blijft draaien",
+        "text": "Een while True-loop toont steeds hetzelfde menu. Met break stop je het programma. Zo werkt bijna elke terminal-app.",
+        "code": "// Maak een menu dat blijft draaien\nconst project = 'To-do lijst in de browser';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Toon de taken met een nummer",
+        "text": "enumerate() geeft bij elk item ook een nummer. Met start=1 begin je bij 1 in plaats van 0, dat leest prettiger.",
+        "code": "// Toon de taken met een nummer\nconst voorbeeldData = 'Dit is een voorbeeldzin';\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Voeg een taak toe",
+        "text": "Vraag om de tekst en voeg die toe met append(). Een lege invoer sla je over, anders krijg je lege regels in je lijst.",
+        "code": "// Voeg een taak toe\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Verwijder een taak",
+        "text": "De speler kiest een nummer. In JavaScript begint een lijst bij 0, dus trek je 1 af. Controleer eerst of het nummer wel bestaat.",
+        "code": "// Verwijder een taak\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Bewaar de taken in een bestand",
+        "text": "Met json.dump() schrijf je de lijst naar een bestand en met json.load() lees je hem terug. Bij de start van je programma laad je de lijst, zodat je verder kunt waar je gebleven was.",
+        "code": "// Bewaar de taken in een bestand\nconst taken = [];\nwhile (true) {\nconsole.log('1. Taken bekijken | 2. Taak toevoegen | 3. Stoppen');\n  const keuze = prompt('Kies 1, 2 of 3:');\nif (keuze === '1') console.log(taken.length ? taken.join('\\n') : '(geen taken)');\n  else if (keuze === '2') { const taak = prompt('Nieuwe taak:'); if (taak) taken.push(taak); }\nelse break;\n}\n// Stap 5"
+      }
+    ],
+    "tips": [
+      "Gebruik strip() op invoer zodat spaties aan het begin en eind verdwijnen.",
+      "Voeg een optie 'klaar' toe met een aparte lijst voor afgeronde taken.",
+      "Maak van de menu-acties losse functies zodra je code langer wordt."
+    ],
+    "next": [
+      "wachtwoord-generator",
+      "budget-tracker",
+      "organiseer-downloads"
+    ],
+    "custom": false
+  },
+  {
+    "id": "wachtwoord-generator",
+    "title": "Wachtwoord-generator",
+    "emoji": "🔐",
+    "category": "Handige tools",
+    "level": "Beginner",
+    "time": "30 min",
+    "summary": "Maak sterke wachtwoorden en makkelijk te onthouden passzinnen.",
+    "description": "Een klein maar nuttig script. Je leert veilige willekeur gebruiken (secrets in plaats van random), werken met strings en controleren of een wachtwoord aan je eisen voldoet.",
+    "learn": [
+      "secrets",
+      "string",
+      "join()",
+      "comprehensions",
+      "prompt()"
+    ],
+    "steps": [
+      {
+        "title": "Genereer je eerste wachtwoord",
+        "text": "Gebruik secrets in plaats van random: secrets is gemaakt voor wachtwoorden en is niet voorspelbaar. join() plakt de losse tekens aan elkaar.",
+        "code": "// Genereer je eerste wachtwoord\nconst project = 'Wachtwoord-generator';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Zorg dat elk type teken voorkomt",
+        "text": "Als je alleen willekeurig kiest, kan het gebeuren dat er geen cijfer in zit. Plaats daarom eerst één teken van elk type en vul de rest willekeurig aan.",
+        "code": "// Zorg dat elk type teken voorkomt\nconst voorbeeldData = 'Dit is een voorbeeldzin';\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Maak een passzin",
+        "text": "Een passzin van vier willekeurige woorden is sterk én te onthouden. Dit is vaak beter dan een kort wachtwoord met veel symbolen.",
+        "code": "// Kies zelf het soort wachtwoord\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Kies zelf het soort wachtwoord",
+        "text": "Met een klein menu laat je de gebruiker kiezen. Zo oefen je met functies en if-statements tegelijk.",
+        "code": "// Kies zelf het soort wachtwoord\nconst tekens = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$';\nfunction wachtwoord(lengte) {\n  return Array.from({ length }, () => tekens[Math.floor(Math.random() * tekens.length)]).join('');\n}\nconsole.log(wachtwoord(16));\n// 4"
+      }
+    ],
+    "tips": [
+      "Gebruik nooit random voor wachtwoorden; die reeks is voorspelbaar.",
+      "Sla gegenereerde wachtwoorden niet op in een gewoon tekstbestand.",
+      "Laat de lengte minimaal 12 zijn en toon een waarschuwing bij korter."
+    ],
+    "next": [
+      "todo-lijst",
+      "organiseer-downloads"
+    ],
+    "custom": false
+  },
+  {
+    "id": "galgje",
+    "title": "Galgje",
+    "emoji": "🪢",
+    "category": "Games",
+    "level": "Beginner",
+    "time": "60 min",
+    "summary": "Raad een woord letter voor letter, met een beperkt aantal levens.",
+    "description": "Bouw het klassieke woordspel. Je leert werken met sets (voor geraden letters), strings doorlopen en een loop die stopt bij winst of verlies. Aan het eind kun je het uitbreiden met een echt tekeningetje in ASCII.",
+    "learn": [
+      "sets",
+      "strings",
+      "lussen",
+      "in",
+      "functies"
+    ],
+    "steps": [
+      {
+        "title": "Kies een geheim woord",
+        "text": "Zet een paar woorden in een lijst en kies er willekeurig één. Houd de geraden letters bij in een set: elk teken komt daar maar één keer in voor.",
+        "code": "// Kies een geheim woord\nconst project = 'Galgje';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Toon het woord met streepjes",
+        "text": "Met een generator-expressie maak je per letter een streepje of de letter zelf. join() zet er spaties tussen.",
+        "code": "// Toon het woord met streepjes\nconst voorbeeldData = [3, 7, 12, 5, 9];\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Vraag om een letter",
+        "text": "Controleer of de letter al geraden is. Zo verspil je geen levens aan dezelfde letter. Voeg de letter daarna toe aan de set.",
+        "code": "// Werk met levens\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Werk met levens",
+        "text": "Elke foute letter kost een leven. De loop stopt als de levens op zijn of als alle letters geraden zijn. all() controleert of elke letter in de set zit.",
+        "code": "// Werk met levens\nconst woord = 'easycodey';\nlet geraden = new Set();\nlet leven = 6;\nwhile (leven > 0) {\n  const letters = [...woord].map(l => geraden.has(l) ? l : '_').join(' ');\n  console.log(letters + ' | leven: ' + leven);\n  const gok = (prompt('Gok een letter:') || '').toLowerCase();\n  if (woord.includes(gok)) geraden.add(gok);\n  else leven--;\n  if ([...woord].every(l => geraden.has(l))) { console.log('Je hebt gewonnen!'); break; }\n}"
+      }
+    ],
+    "tips": [
+      "Test met een kort woord zoals 'kat' voordat je lange woorden gebruikt.",
+      "Teken de galg met een lijst strings en print de juiste fase.",
+      "Voeg een categorie-hint toe, bijvoorbeeld 'dier' of 'technologie'."
+    ],
+    "next": [
+      "raad-het-getal",
+      "boter-kaas-eieren",
+      "tekst-avontuur"
+    ],
+    "custom": false
+  },
+  {
+    "id": "boter-kaas-eieren",
+    "title": "Boter-kaas-en-eieren",
+    "emoji": "⭕",
+    "category": "Games",
+    "level": "Gemiddeld",
+    "time": "60 min",
+    "summary": "Het 3x3-spel met twee spelers of een computertegenstander.",
+    "description": "Je bouwt een bord van negen vakjes, wisselt beurten af en controleert alle winnende lijnen. Daarna voeg je een simpele computer toe. Dit project leert je goed nadenken over lijsten en indexen.",
+    "learn": [
+      "arrays",
+      "indexen",
+      "functies",
+      "loops",
+      "random"
+    ],
+    "steps": [
+      {
+        "title": "Maak het bord en de weergave",
+        "text": "Een lijst van negen spaties is genoeg voor het bord. De functie toon_bord() print het in een 3x3-rooster.",
+        "code": "// Maak het bord en de weergave\nconst project = 'Boter-kaas-en-eieren';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Laat een speler een zet doen",
+        "text": "De speler kiest 1 tot 9 en jij rekent dat om naar een index van 0 tot 8. Controleer of het vakje nog leeg is.",
+        "code": "// Laat een speler een zet doen\nconst voorbeeldData = [3, 7, 12, 5, 9];\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Controleer of iemand wint",
+        "text": "Er zijn acht winnende lijnen: drie rijen, drie kolommen en twee diagonalen. Loop ze allemaal langs en kijk of de drie vakjes gelijk zijn.",
+        "code": "// Controleer of iemand wint\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Wissel beurten af",
+        "text": "Gebruik een for-loop van negen beurten. Na elke zet controleer je op winst. De for-else wordt uitgevoerd als de loop niet is gestopt: dan is het gelijkspel.",
+        "code": "// Wissel beurten af\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Voeg een computer toe",
+        "text": "Laat de computer willekeurig een vrij vakje kiezen. Dat is nog niet slim, maar wel een goede eerste stap. Later kun je hem laten blokkeren of winnen.",
+        "code": "// Voeg een computer toe\nconst bord = Array(9).fill(' ');\nfunction toon() {\nfor (let r = 0; r < 3; r++) console.log(bord.slice(r * 3, r * 3 + 3).join(' | '));\n}\nfunction zet(index, teken) { if (bord[index] === ' ') bord[index] = teken; }\nzet(0, 'X'); toon();\n// Stap 4\n// Stap 5"
+      }
+    ],
+    "tips": [
+      "Print het bord na elke zet, anders zie je niet wat er gebeurt.",
+      "Test eerst met twee menselijke spelers voordat je de computer toevoegt.",
+      "Een slimme computer kijkt eerst of hij kan winnen, daarna of hij moet blokkeren."
+    ],
+    "next": [
+      "galgje",
+      "quiz-spel",
+      "pong"
+    ],
+    "custom": false
+  },
+  {
+    "id": "quiz-spel",
+    "title": "Quizspel",
+    "emoji": "❓",
+    "category": "Games",
+    "level": "Beginner",
+    "time": "45 min",
+    "summary": "Stel meerkeuzevragen, houd de score bij en voeg zelf vragen toe.",
+    "description": "Een quiz met vragen als woordenboeken in een lijst. Je leert hoe je gestructureerde data gebruikt en hoe je gebruikersinvoer omzet naar een antwoord. Aan het eind heb je een sjabloon waarmee je elke quiz kunt maken.",
+    "learn": [
+      "list van dicts",
+      "enumerate()",
+      "for-loop",
+      "prompt()",
+      "score"
+    ],
+    "steps": [
+      {
+        "title": "Zet je vragen in een lijst",
+        "text": "Elke vraag is een woordenboek met de vraag, de opties en het juiste antwoord. Het juiste antwoord is de index van de optie, beginnend bij 0.",
+        "code": "// Zet je vragen in een lijst\nconst project = 'Quizspel';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Toon een vraag met genummerde opties",
+        "text": "Met enumerate() zet je een nummer voor elke optie. De gebruiker kiest 1, 2 of 3.",
+        "code": "// Toon een vraag met genummerde opties\nconst voorbeeldData = [3, 7, 12, 5, 9];\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Controleer het antwoord en tel de score",
+        "text": "Vergelijk de keuze met de opgeslagen index. Geef bij een fout antwoord meteen het juiste antwoord, dat leert het meest.",
+        "code": "// Controleer het antwoord en tel de score\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Toon de eindscore",
+        "text": "Bereken het percentage en sluit af met een passende boodschap. Door de score te delen door het aantal vragen krijg je een cijfer.",
+        "code": "// Toon de eindscore\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Hussel de vragen en breid uit",
+        "text": "Met random.shuffle() krijgt elke speler een andere volgorde. Voeg daarna je eigen vragen toe; de code verandert niet mee.",
+        "code": "// Hussel de vragen en breid uit\nconst vragen = [\n  { vraag: 'Wat is 2 + 2?', antwoord: '4' },\n  { vraag: 'Welke kleur is de lucht?', antwoord: 'blauw' }\n];\nlet score = 0;\nfor (const v of vragen) {\n  const antwoord = prompt(v.vraag);\n  if ((antwoord || '').trim().toLowerCase() === v.antwoord) { score++; console.log('Goed!'); }\n  else console.log('Helaas, het was ' + v.antwoord);\n}\nconsole.log('Score: ' + score + '/' + vragen.length);\n// 5"
+      }
+    ],
+    "tips": [
+      "Hussel de opties niet zomaar, tenzij je ook het juiste antwoord bijwerkt.",
+      "Vraag om een getal en vang fouten op met try/except.",
+      "Bewaar je vragen in een JSON-bestand als je meerdere quizzen wilt."
+    ],
+    "next": [
+      "raad-het-getal",
+      "tekst-avontuur",
+      "weer-app"
+    ],
+    "custom": false
+  },
+  {
+    "id": "tekst-avontuur",
+    "title": "Tekst-avontuur",
+    "emoji": "🗺️",
+    "category": "Games",
+    "level": "Gemiddeld",
+    "time": "75 min",
+    "summary": "Bouw een verhaal waarin de speler zelf kiest wat er gebeurt.",
+    "description": "Je maakt een interactief verhaal met kamers, keuzes en een schat. Alle scènes staan in een woordenboek, zodat je nieuwe stukken verhaal kunt toevoegen zonder de code te herschrijven. Een geweldig project om logisch te leren denken.",
+    "learn": [
+      "object",
+      "lussen",
+      "prompt()",
+      "state",
+      "functies"
+    ],
+    "steps": [
+      {
+        "title": "Beschrijf je scènes als data",
+        "text": "Elke scène heeft een tekst en keuzes die naar een andere scène verwijzen. De sleutels van de keuzes zijn de woorden die de speler typt.",
+        "code": "// Beschrijf je scènes als data\nconst project = 'Tekst-avontuur';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Toon de huidige scène",
+        "text": "De variabele huidige onthoudt waar de speler is. Elke ronde zoek je die scène op in het woordenboek en print je de tekst en opties.",
+        "code": "// Toon de huidige scène\nconst voorbeeldData = [3, 7, 12, 5, 9];\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Voeg levens en voorwerpen toe",
+        "text": "Een avontuur wordt spannender met gevolgen. Houd levens en een inventory bij buiten de loop. Een verkeerde keuze kost bijvoorbeeld een leven.",
+        "code": "// Maak je eigen verhaal\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Maak je eigen verhaal",
+        "text": "Kopieer het patroon en voeg drie nieuwe scènes toe. Zorg dat elke scène minstens één uitweg heeft, anders zit de speler vast.",
+        "code": "// Maak je eigen verhaal\nlet kamer = 'hal';\nconst kamers = {\n  hal: 'Je staat in een hal. Ga naar links of rechts.',\nlinks: 'Je vindt een sleutel.',\n  rechts: 'Er is een deur.'\n};\nwhile (true) {\n  console.log(kamers[kamer]);\n  const richting = (prompt('Waar ga je heen?') || '').toLowerCase();\nif (richting === 'links' || richting === 'rechts') kamer = richting;\n  else if (richting === 'stop') break;\n}"
+      }
+    ],
+    "tips": [
+      "Teken je verhaal eerst op papier; dat voorkomt dat spelers vastlopen.",
+      "Lowercase alle invoer met .lower() zodat 'Open' en 'open' hetzelfde werken.",
+      "Bewaar scènes in een JSON-bestand als je verhaal heel groot wordt."
+    ],
+    "next": [
+      "quiz-spel",
+      "galgje",
+      "boter-kaas-eieren"
+    ],
+    "custom": false
+  },
+  {
+    "id": "weer-app",
+    "title": "Weer-app",
+    "emoji": "🌤️",
+    "category": "Web",
+    "level": "Gemiddeld",
+    "time": "60 min",
+    "summary": "Vraag het actuele weer op voor elke stad — zonder API-sleutel.",
+    "description": "Je leert hoe je met een API praat: een verzoek sturen, JSON terugkrijgen en de juiste velden gebruiken. We gebruiken Open-Meteo, een gratis weer-API waarvoor je geen account nodig hebt.",
+    "learn": [
+      "requests",
+      "JSON",
+      "API's",
+      "params",
+      "foutafhandeling"
+    ],
+    "steps": [
+      {
+        "title": "Zoek de coördinaten van een stad",
+        "text": "Open-Meteo heeft een aparte zoek-API. Stuur de stadsnaam mee als parameter en bekijk wat er terugkomt. Print de JSON eerst volledig, dan zie je de structuur.",
+        "code": "// Zoek de coördinaten van een stad\nconst project = 'Weer-app';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Haal de juiste gegevens eruit",
+        "text": "De API geeft een lijst results terug. Als die leeg is, bestaat de stad niet. Anders pak je het eerste resultaat met naam, land en coördinaten.",
+        "code": "// Haal de juiste gegevens eruit\nconst voorbeeldData = { titel: 'Mijn pagina', bezoekers: 5 };\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Vraag het weer op",
+        "text": "Met de coördinaten vraag je het actuele weer op. De parameter current bepaalt welke velden je terugkrijgt.",
+        "code": "// Vraag het weer op\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Maak de uitvoer leesbaar",
+        "text": "De weercode is een getal. Met een kleine functie zet je die om naar gewone taal. Daarna print je één nette zin.",
+        "code": "// Maak de uitvoer leesbaar\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Vang netwerkfouten op",
+        "text": "Een API kan traag zijn of offline. Met try/except voorkom je dat je programma crasht. Geef een duidelijke melding en stop netjes.",
+        "code": "// Vang netwerkfouten op\nasync function haalWeer(stad) {\n  const url = `https://wttr.in/${encodeURIComponent(stad)}?format=3`;\ntry { const res = await fetch(url); console.log(await res.text()); }\n  catch (e) { console.log('Geen internet: toon een voorbeeldweer.'); }\n}\nhaalWeer('Brussel');\n// Stap 4\n// Stap 5"
+      }
+    ],
+    "tips": [
+      "Print de JSON één keer als je niet weet welk veld je nodig hebt.",
+      "Gebruik altijd een timeout, anders kan je script eindeloos wachten.",
+      "Open-Meteo vraagt geen sleutel; veel andere API's wel. Bewaar zo'n sleutel nooit in je code."
+    ],
+    "next": [
+      "webscraper",
+      "flask-blog"
+    ],
+    "custom": false
+  },
+  {
+    "id": "pomodoro-timer",
+    "title": "Pomodoro-timer",
+    "emoji": "🍅",
+    "category": "GUI",
+    "level": "Gemiddeld",
+    "time": "70 min",
+    "summary": "Een echte desktop-app met een aftellende klok en start- en stopknop.",
+    "description": "Je eerste grafische programma. Met HTML en JavaScript maak je een venster, labels en knoppen. De timer telt af met behulp van setTimeout(), de manier waarop HTML en JavaScript taken uitstelt zonder je venster te bevriezen.",
+    "learn": [
+      "HTML en JavaScript",
+      "setTimeout()",
+      "functies",
+      "global",
+      "event loop"
+    ],
+    "steps": [
+      {
+        "title": "Maak je eerste venster",
+        "text": "HTML en JavaScript zit standaard bij JavaScript, je hoeft niets te installeren. Elk programma begint met een hoofdvenster en eindigt met de render-lus, dat het venster openhoudt.",
+        "code": "// Maak je eerste venster\nconst project = 'Pomodoro-timer';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Laat de klok aftellen",
+        "text": "setTimeout(tick, 1000) vraagt HTML en JavaScript om tick() over één seconde opnieuw aan te roepen. Zo blijft het venster reageren tijdens het aftellen.",
+        "code": "// Laat de klok aftellen\nconst voorbeeldData = { titel: 'Mijn venster', breedte: 400, hoogte: 300 };\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Voeg start- en stopknoppen toe",
+        "text": "De knoppen roepen functies aan. Met de variabele loopt voorkom je dat er twee timers tegelijk lopen als je twee keer op start klikt.",
+        "code": "// Voeg start- en stopknoppen toe\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Wissel werk en pauze af",
+        "text": "Na 25 minuten werken volgt 5 minuten pauze. Houd bij in welke fase je zit en reset de seconden als de fase voorbij is. Zo wordt het een echte pomodoro.",
+        "code": "// Wissel werk en pauze af\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Maak het af met een melding",
+        "text": "Een venster dat piept of van kleur verandert voelt pas af. Je kunt een geluid afspelen met de Audio API.",
+        "code": "// Maak het af met een melding\nlet seconden = 25 * 60;\nconst timer = setInterval(() => {\nconst min = Math.floor(seconden / 60);\n  const sec = seconden % 60;\nconsole.log(`${min}:${String(sec).padStart(2, '0')}`);\n  seconden--;\nif (seconden < 0) clearInterval(timer);\n}, 1000);\n// Stap 5"
+      }
+    ],
+    "tips": [
+      "Gebruik root.after() nooit in een lange while-loop, anders bevriest het venster.",
+      "Maak de timer instelbaar met een Entry-veld voor werk- en pauzetijd.",
+      "Test de timer met 5 seconden in plaats van 25 minuten."
+    ],
+    "next": [
+      "snake",
+      "pong"
+    ],
+    "custom": false
+  },
+  {
+    "id": "snake",
+    "title": "Snake in de browser",
+    "emoji": "🐍",
+    "category": "Games",
+    "level": "Gemiddeld",
+    "time": "90 min",
+    "summary": "Het slangenspel: eet, groei en bots niet tegen de muur of jezelf.",
+    "description": "Je eerste echte spellenproject. Je leert een game-loop opzetten, toetsen lezen, botsingen controleren en tekenen op het scherm. Aan het eind heb je een spel dat je aan vrienden kunt laten zien.",
+    "learn": [
+      "Canvas",
+      "game loop",
+      "botsingen",
+      "lijsten",
+      "tekenen"
+    ],
+    "steps": [
+      {
+        "title": "Zet het spelvenster op",
+        "text": "Je hoeft niets te installeren; alles werkt direct in je browser. Daarna maak je een venster met een vaste celgrootte, zodat je slang en eten op een raster passen.",
+        "code": "// Zet het spelvenster op\nconst project = 'Snake in de browser';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Maak de slang en het eten",
+        "text": "De slang is een lijst met coördinaten. Het eerste element is het hoofd. Het eten staat op een willekeurige cel.",
+        "code": "// Maak de slang en het eten\nconst voorbeeldData = [3, 7, 12, 5, 9];\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Lees de toetsen",
+        "text": "Met een lijst met ingedrukte toetsen lees je alle toetsen tegelijk. De slang mag niet direct omkeren, anders botst hij meteen tegen zichzelf.",
+        "code": "// Lees de toetsen\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Beweeg, eet en groei",
+        "text": "Bereken eerst de nieuwe kop en controleer botsingen. Daarna schuif je de slang door: een nieuwe kop vooraan en het laatste stukje eraf. Alleen bij eten laat je het staartje staan.",
+        "code": "// Beweeg, eet en groei\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Teken alles en houd de snelheid vast",
+        "text": "Vul het scherm, teken het eten en daarna elk stuk van de slang. Met klok.tick(10) loopt het spel tien stappen per seconde.",
+        "code": "// Teken alles en houd de snelheid vast\nconst COLS = 20, ROWS = 20;\nlet slang = [{ x: 5, y: 5 }];\nlet eten = { x: 10, y: 8 };\nfunction stap(richting) {\n  const hoofd = { x: slang[0].x + richting.x, y: slang[0].y + richting.y };\n  slang.unshift(hoofd);\nif (hoofd.x === eten.x && hoofd.y === eten.y) eten = { x: Math.floor(Math.random()*COLS), y: Math.floor(Math.random()*ROWS) };\n  else slang.pop();\n  console.log('Slanglengte: ' + slang.length);\n}\nstap({ x: 1, y: 0 });\n// Stap 5"
+      }
+    ],
+    "tips": [
+      "Houd de slang in een lijst met tuples; dat is makkelijker dan losse x- en y-variabelen.",
+      "Laat de slang niet sneller worden voordat het basisspel werkt.",
+      "Toon de score met pygame.font.SysFont()."
+    ],
+    "next": [
+      "pong",
+      "boter-kaas-eieren"
+    ],
+    "custom": false
+  },
+  {
+    "id": "pong",
+    "title": "Pong in de browser",
+    "emoji": "🏓",
+    "category": "Games",
+    "level": "Gemiddeld",
+    "time": "60 min",
+    "summary": "De retro tennisklassieker met een computertegenstander.",
+    "description": "Pong is simpel maar verrassend leerzaam: je werkt met rechthoeken, snelheden, botsingen en een tegenstander die de bal volgt. Perfect als je Snake onder de knie hebt.",
+    "learn": [
+      "een rechthoek op het canvas",
+      "collisions",
+      "snelheid",
+      "game loop",
+      "AI"
+    ],
+    "steps": [
+      {
+        "title": "Zet het bord klaar",
+        "text": "Met een rechthoek op het canvas maak je rechthoeken voor de twee peddels en de bal. Een Rect heeft handige eigenschappen zoals top, bottom en colliderect().",
+        "code": "// Zet het bord klaar\nconst project = 'Pong in de browser';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Beweeg je peddel",
+        "text": "Met W en S bestuur je de linkse peddel. Controleer de randen zodat de peddel niet uit het scherm verdwijnt.",
+        "code": "// Beweeg je peddel\nconst voorbeeldData = [3, 7, 12, 5, 9];\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Laat de bal stuiteren",
+        "text": "De bal beweegt elke frame met zijn snelheid. Tegen de boven- of onderkant klapt de verticale snelheid om. Raakt hij een peddel, dan klapt de horizontale snelheid om.",
+        "code": "// Laat de bal stuiteren\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Tel punten en reset de bal",
+        "text": "Als de bal links of rechts uit het scherm gaat, krijgt de ander een punt. Zet de bal daarna weer in het midden.",
+        "code": "// Tel punten en reset de bal\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Laat de computer spelen",
+        "text": "De computerpeddel volgt de bal met een vaste snelheid. Zo is hij niet onverslaanbaar, maar doet hij wel mee.",
+        "code": "// Laat de computer spelen\nlet bal = { x: 5, y: 5, dx: 1, dy: 1 };\nlet score = 0;\nfunction beweeg() {\n  bal.x += bal.dx; bal.y += bal.dy;\nif (bal.y <= 0 || bal.y >= 20) bal.dy *= -1;\n  if (bal.x >= 20) { score++; bal.x = 10; }\nconsole.log('Bal: ' + bal.x + ',' + bal.y + ' | Score: ' + score);\n}\nfor (let i = 0; i < 5; i++) beweeg();"
+      }
+    ],
+    "tips": [
+      "Houd de bal net iets langzamer dan de peddels, anders is het spel niet leuk.",
+      "Voeg een scorebord toe met pygame.font.SysFont().",
+      "Met pijltjes in plaats van W/S kun je ook met twee spelers spelen."
+    ],
+    "next": [
+      "snake",
+      "boter-kaas-eieren"
+    ],
+    "custom": false
+  },
+  {
+    "id": "webscraper",
+    "title": "Webscraper voor nieuwskoppen",
+    "emoji": "🕷️",
+    "category": "Web",
+    "level": "Gemiddeld",
+    "time": "60 min",
+    "summary": "Haal automatisch de nieuwste koppen van een website en bewaar ze als CSV.",
+    "description": "Je leert hoe een webpagina in elkaar zit en hoe je met BeautifulSoup informatie eruit haalt. We oefenen op een site die scraping toestaat. Je leert ook waarom je altijd de regels van een site moet respecteren.",
+    "learn": [
+      "requests",
+      "BeautifulSoup",
+      "HTML",
+      "selectors",
+      "CSV"
+    ],
+    "steps": [
+      {
+        "title": "Haal een pagina op",
+        "text": "Je hoeft niets te installeren; alles werkt direct in je browser. Vraag de pagina op met een herkenbare User-Agent en een timeout.",
+        "code": "// Haal een pagina op\nconst project = 'Webscraper voor nieuwskoppen';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Zoek de juiste elementen",
+        "text": "Open de pagina in je browser en bekijk de HTML. De koppen staan in een span met class titleline. Met select() zoek je op CSS-selector.",
+        "code": "// Zoek de juiste elementen\nconst voorbeeldData = { titel: 'Mijn pagina', bezoekers: 5 };\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Bewaar titel en link",
+        "text": "Elke titel bevat een link. Met find('a') pak je die link en met ['href'] lees je het adres. Zet de resultaten in een lijst met woordenboeken.",
+        "code": "// Bewaar titel en link\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Schrijf de resultaten naar CSV",
+        "text": "Met de csv-module maak je een bestand dat je in Excel of Google Sheets kunt openen. newline='' voorkomt lege regels op Windows.",
+        "code": "// Schrijf de resultaten naar CSV\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Respecteer de regels",
+        "text": "Niet elke site wil dat je hem automatisch uitleest. Kijk altijd naar robots.txt en de gebruiksvoorwaarden. Doe rustig aan met verzoeken en zet geen persoonlijke gegevens in je User-Agent.",
+        "code": "// Respecteer de regels\nasync function koppen(url) {\n  const res = await fetch(url);\nconst html = await res.text();\n  const matches = [...html.matchAll(/<h[12][^>]*>(.*?)<\\/h[12]>/gi)];\nreturn matches.map(m => m[1].replace(/<[^>]*>/g, '').trim());\n}\nconsole.log('Gebruik: koppen(\"https://example.com\")');\n// Stap 5"
+      }
+    ],
+    "tips": [
+      "Websites veranderen; als je selector niet werkt, bekijk dan opnieuw de HTML.",
+      "Scrape geen persoonlijke data en omzeil geen inlogmuren.",
+      "Bewaar ruwe HTML tijdens het ontwikkelen, dan hoef je niet steeds opnieuw te laden."
+    ],
+    "next": [
+      "weer-app",
+      "flask-blog"
+    ],
+    "custom": false
+  },
+  {
+    "id": "flask-blog",
+    "title": "Blog",
+    "emoji": "📝",
+    "category": "Web",
+    "level": "Gemiddeld",
+    "time": "90 min",
+    "summary": "Je eerste echte website met routes, templates en een formulier.",
+    "description": "Je bouwt een webpagina met HTML en JavaScript. Je bouwt een blog met een homepagina, detailpagina's en een formulier om nieuwe posts te maken. Zo leer je hoe het web werkt: verzoek, route, antwoord.",
+    "learn": [
+      "webpagina",
+      "routes",
+      "Jinja",
+      "HTML",
+      "POST"
+    ],
+    "steps": [
+      {
+        "title": "Start een minimale webpagina",
+        "text": "Je hoeft niets te installeren; alles werkt direct in je browser. Elke route is een functie die teruggeeft wat de browser moet tonen. In de browserconsole zie je fouten meteen.",
+        "code": "// Start een minimale webpagina\nconst project = 'Blog';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Gebruik templates in plaats van HTML-strings",
+        "text": "Plaats een bestand index.html in de map templates. Met render_template() geef je JavaScript-data door aan de HTML. Jinja regelt de rest.",
+        "code": "// Gebruik templates in plaats van HTML-strings\nconst voorbeeldData = { titel: 'Mijn pagina', bezoekers: 5 };\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Toon de posts met een loop",
+        "text": "In Jinja gebruik je {% for %} en {{ }}. Dit is de index.html in de map templates. De opmaak mag je zo uitgebreid maken als je wilt.",
+        "code": "// Toon de posts met een loop\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Maak een detailpagina",
+        "text": "Een route met een variabele noemt de post op. Door <int:nummer> accepteert webpagina alleen getallen. Zo krijg je nette URL's zoals /post/1.",
+        "code": "// Maak een detailpagina\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Voeg een formulier toe",
+        "text": "Bij GET toon je het formulier, bij POST verwerk je de invoer. Daarna stuur je de bezoeker terug naar de homepagina met redirect().",
+        "code": "// Voeg een formulier toe\nconst posts = [\n  { titel: 'Mijn eerste post', tekst: 'Welkom bij mijn blog!' }\n];\nfunction toonBlog() {\nposts.forEach(p => console.log('## ' + p.titel + '\\n' + p.tekst));\n}\ntoonBlog();\n// Stap 5"
+      }
+    ],
+    "tips": [
+      "Zet nooit debug=True op een publieke server.",
+      "Gebruik url_for() in plaats van hardgecodeerde links.",
+      "Posts verdwijnen bij een herstart; later vervang je de lijst door een database."
+    ],
+    "next": [
+      "webscraper",
+      "weer-app"
+    ],
+    "custom": false
+  },
+  {
+    "id": "budget-tracker",
+    "title": "Budget-tracker",
+    "emoji": "💰",
+    "category": "Data & AI",
+    "level": "Gemiddeld",
+    "time": "75 min",
+    "summary": "Houd uitgaven bij in CSV en maak een staafdiagram per categorie.",
+    "description": "Je combineert bestanden lezen en schrijven met rekenen en data-visualisatie. Aan het eind heb je een script dat je uitgaven analyseert en laat zien waar je geld naartoe gaat.",
+    "learn": [
+      "CSV",
+      "DictReader",
+      "object",
+      "Canvas-grafieken",
+      "data-analyse"
+    ],
+    "steps": [
+      {
+        "title": "Maak een CSV met uitgaven",
+        "text": "Een CSV-bestand is platte tekst met komma's. De eerste regel bevat de kolomnamen. Maak dit bestand met de hand of met een kort script.",
+        "code": "// Maak een CSV met uitgaven\nconst project = 'Budget-tracker';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Lees de uitgaven in",
+        "text": "DictReader maakt van elke rij een woordenboek met de kolomnamen als sleutels. Zo hoef je geen indexen te onthouden.",
+        "code": "// Lees de uitgaven in\nconst voorbeeldData = [12, 18, 7, 25, 14];\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Bereken het totaal per categorie",
+        "text": "Met een woordenboek tel je bedragen op. get() geeft 0 als de categorie nog niet bestaat, zodat je veilig kunt optellen.",
+        "code": "// Bereken het totaal per categorie\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Teken een staafdiagram",
+        "text": "Je hoeft niets te installeren; alles werkt direct in je browser. Daarna maak je in drie regels een grafiek. plt.show() opent een venster met de grafiek.",
+        "code": "// Teken een staafdiagram\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Voeg een nieuwe uitgave toe",
+        "text": "Vraag de gegevens met prompt() en schrijf één regel bij aan het bestand. Met mode 'a' voeg je toe in plaats van te overschrijven.",
+        "code": "// Voeg een nieuwe uitgave toe\nconst uitgaven = [\n  { naam: 'Huur', bedrag: 600 },\n{ naam: 'Boodschappen', bedrag: 120 },\n  { naam: 'Trein', bedrag: 45 }\n];\nconst totaal = uitgaven.reduce((som, u) => som + u.bedrag, 0);\nconsole.log('Totaal: € ' + totaal);\nuitgaven.forEach(u => console.log(u.naam + ': ' + Math.round(u.bedrag / totaal * 100) + '%'));\n// Stap 5"
+      }
+    ],
+    "tips": [
+      "Gebruik Decimal in plaats van float als je met echt geld rekenen moet.",
+      "Maak een maandfilter met rij['datum'].startswith('2026-11').",
+      "Bewaar een budget per categorie en kleur de balken rood als je eroverheen gaat."
+    ],
+    "next": [
+      "todo-lijst",
+      "sudoku-oplosser"
+    ],
+    "custom": false
+  },
+  {
+    "id": "organiseer-downloads",
+    "title": "Organiseer je Downloads-map",
+    "emoji": "🗂️",
+    "category": "Handige tools",
+    "level": "Beginner",
+    "time": "45 min",
+    "summary": "Sorteer bestanden automatisch in mappen op basis van hun extensie.",
+    "description": "Een script dat je echt kunt gebruiken. Je leert werken met pathlib, bestanden verplaatsen en — heel belangrijk — eerst een droge run doen voordat je iets aanraakt. Veiligheid boven alles.",
+    "learn": [
+      "pathlib",
+      "bestanden",
+      "extensies",
+      "dry-run",
+      "csv-log"
+    ],
+    "steps": [
+      {
+        "title": "Bekijk wat er in de map staat",
+        "text": "Path.home() geeft je gebruikersmap. Met iterdir() loop je door de inhoud. Print eerst alleen de namen: nog niets verplaatsen.",
+        "code": "// Bekijk wat er in de map staat\nconst project = 'Organiseer je Downloads-map';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Bepaal de doelmap per extensie",
+        "text": "Een woordenboek koppelt elke extensie aan een mapnaam. Bestanden met een onbekende extensie laat je staan.",
+        "code": "// Bepaal de doelmap per extensie\nconst voorbeeldData = 'Dit is een voorbeeldzin';\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Doe eerst een droge run",
+        "text": "Print wat je zou verplaatsen zonder het echt te doen. Controleer de lijst goed. Dit voorkomt dat je per ongeluk bestanden kwijtraakt.",
+        "code": "// Doe eerst een droge run\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Verplaats de bestanden",
+        "text": "Maak de doelmap aan met mkdir(exist_ok=True) en verplaats daarna elk bestand met rename(). Test dit eerst op een kopie van je map.",
+        "code": "// Verplaats de bestanden\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Maak een logboek",
+        "text": "Schrijf voor elk verplaatst bestand de oude en nieuwe locatie naar een CSV. Zo kun je later terugzoeken waar iets naartoe is gegaan.",
+        "code": "// Maak een logboek\nconst bestanden = ['a.jpg', 'rapport.pdf', 'foto.png', 'notities.txt'];\nconst mappen = {Afbeeldingen: ['.jpg', '.png'], Documenten: ['.pdf', '.txt']};\nfor (const [map, extensies] of Object.entries(mappen)) {\n  const gevonden = bestanden.filter(f => extensies.some(ext => f.endsWith(ext)));\nconsole.log(map + ': ' + gevonden.join(', '));\n}\n// Stap 4\n// Stap 5"
+      }
+    ],
+    "tips": [
+      "Test altijd op een tijdelijke map voordat je je echte Downloads-map sorteert.",
+      "Sla verborgen bestanden over, zoals .gitignore of configuratiebestanden.",
+      "Maak een undo-script dat het CSV-logboek terugleest."
+    ],
+    "next": [
+      "todo-lijst",
+      "markdown-html"
+    ],
+    "custom": false
+  },
+  {
+    "id": "markdown-html",
+    "title": "Markdown naar HTML",
+    "emoji": "📄",
+    "category": "Handige tools",
+    "level": "Gemiddeld",
+    "time": "50 min",
+    "summary": "Zet een eenvoudig Markdown-bestand om naar een webpagina.",
+    "description": "Je leert hoe tekstverwerking werkt met reguliere expressies. Je leest een .md-bestand, vervangt koppen en vetgedrukte tekst door HTML en schrijft een complete webpagina weg.",
+    "learn": [
+      "re",
+      "regex",
+      "Path",
+      "tekstverwerking",
+      "HTML"
+    ],
+    "steps": [
+      {
+        "title": "Lees een Markdown-bestand",
+        "text": "Maak een bestand notitie.md met een paar regels tekst. Path leest het bestand in één keer als string.",
+        "code": "// Lees een Markdown-bestand\nconst project = 'Markdown naar HTML';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Vervang koppen",
+        "text": "Met re.sub() vervang je een patroon. De vlag re.MULTILINE zorgt dat ^ aan het begin van elke regel matcht. De \\1 in de vervanging is de tekst tussen haakjes.",
+        "code": "// Vervang koppen\nconst voorbeeldData = 'Dit is een voorbeeldzin';\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Maak tekst vet",
+        "text": "Twee sterretjes rond tekst wordt <strong>. Het vraagteken in (.+?) zorgt dat de match zo kort mogelijk is, zodat twee vetgedrukte stukken op één regel niet samensmelten.",
+        "code": "// Maak tekst vet\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Maak er een complete pagina van",
+        "text": "Plak de omgezette tekst tussen HTML-tags en schrijf het resultaat naar een .html-bestand. Open dat bestand daarna in je browser.",
+        "code": "// Maak er een complete pagina van\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Test met lastige tekst",
+        "text": "Probeer koppen, vetgedrukte woorden en lege regels door elkaar. Reguliere expressies zijn krachtig, maar je moet randgevallen testen. Voor serieus werk gebruik je de markdown-bibliotheek.",
+        "code": "// Test met lastige tekst\nfunction markdownNaarHtml(tekst) {\n  return tekst\n.replace(/^### (.*)$/gm, '<h3>$1</h3>')\n    .replace(/^## (.*)$/gm, '<h2>$1</h2>')\n.replace(/^# (.*)$/gm, '<h1>$1</h1>')\n    .replace(/\\*\\*(.*?)\\*\\*/g, '<strong>$1</strong>');\n}\nconsole.log(markdownNaarHtml('# Hallo\\nDit is **vet**.'));\n// Stap 5"
+      }
+    ],
+    "tips": [
+      "Begin met één soort opmaak tegelijk; test na elke toevoeging.",
+      "Gebruik een online regex-tester om je patronen te controleren.",
+      "Voor productiegebruik is de markdown-bibliotheek betrouwbaarder dan zelf schrijven."
+    ],
+    "next": [
+      "webscraper",
+      "flask-blog",
+      "organiseer-downloads"
+    ],
+    "custom": false
+  },
+  {
+    "id": "sudoku-oplosser",
+    "title": "Sudoku-oplosser",
+    "emoji": "🧩",
+    "category": "Data & AI",
+    "level": "Gevorderd",
+    "time": "90 min",
+    "summary": "Laat JavaScript elke sudoku oplossen met backtracking.",
+    "description": "Dit is een echte algoritme-uitdaging. Je leert recursie en backtracking: proberen, vastlopen en teruggaan. Het is misschien het slimste kleine programma dat je tot nu toe schrijft.",
+    "learn": [
+      "recursie",
+      "backtracking",
+      "2D-lijsten",
+      "algoritmes",
+      "functies"
+    ],
+    "steps": [
+      {
+        "title": "Zet de sudoku in een 2D-lijst",
+        "text": "Een sudoku is een lijst van negen rijen, elk met negen getallen. Nul betekent een leeg vakje. Print het bord in een leesbaar rooster.",
+        "code": "// Zet de sudoku in een 2D-lijst\nconst project = 'Sudoku-oplosser';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Controleer of een getal mag",
+        "text": "Een getal mag niet twee keer in dezelfde rij, kolom of 3x3-box staan. Bereken eerst waar de box begint en loop die daarna door.",
+        "code": "// Controleer of een getal mag\nconst voorbeeldData = [12, 18, 7, 25, 14];\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Schrijf de backtracking-oplosser",
+        "text": "Zoek een leeg vakje. Probeer de getallen 1 tot 9. Als een getal mag, zet je het neer en roep je de functie opnieuw aan. Loopt dat vast, dan zet je het vakje terug op 0. Dat is backtracking.",
+        "code": "// Schrijf de backtracking-oplosser\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Los het bord op",
+        "text": "Roep de functie aan en print het resultaat. Als er geen oplossing is, krijg je False terug. Probeer daarna een leeg bord of een moeilijkere sudoku.",
+        "code": "// Los het bord op\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Maak een sudoku-generator",
+        "text": "Als bonus kun je een sudoku maken: vul een leeg bord met de oplosser en haal daarna willekeurig cijfers weg. Controleer dat er nog steeds precies één oplossing is.",
+        "code": "// Maak een sudoku-generator\nconst puzzel = [\n  [5,3,0,0,7,0,0,0,0], [6,0,0,1,9,5,0,0,0], [0,9,8,0,0,0,0,6,0]\n];\nfunction geldig(rij, kol, n) {\nfor (let i = 0; i < 9; i++) {\n    if (puzzel[rij][i] === n || puzzel[i][kol] === n) return false;\n}\n  return true;\n}\nconsole.log(geldig(0, 2, 4) ? 'Geldig' : 'Niet geldig');"
+      }
+    ],
+    "tips": [
+      "Print het bord na elke stap tijdens het debuggen, dan zie je wat de recursie doet.",
+      "Begin met een bijna-af bord; dat is sneller te testen.",
+      "Een echte puzzelgenerator moet controleren of er nog maar één oplossing is."
+    ],
+    "next": [
+      "budget-tracker",
+      "csv-analyse"
+    ],
+    "custom": false
+  },
+  {
+    "id": "memorie",
+    "title": "Memorie",
+    "emoji": "🃏",
+    "category": "Games",
+    "level": "Beginner",
+    "time": "45 min",
+    "summary": "Draai kaartjes om en vind alle paren.",
+    "description": "Je bouwt een tekstversie van memorie. De computer schudt een lijst met paren en jij draait steeds twee kaartjes om. Je leert lijsten, random.shuffle() en het vergelijken van waarden.",
+    "learn": [
+      "arrays",
+      "random.shuffle",
+      "for",
+      "functies"
+    ],
+    "steps": [
+      {
+        "title": "Maak een geschudde stapel",
+        "text": "Bouw een lijst met elk symbool twee keer en schud hem. Zo liggen de paren willekeurig door elkaar.",
+        "code": "// Maak een geschudde stapel\nconst project = 'Memorie';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Draai twee kaarten om",
+        "text": "Vraag de speler om twee posities. Controleer daarna of de symbolen gelijk zijn.",
+        "code": "// Ga door tot alle paren gevonden zijn\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Ga door tot alle paren gevonden zijn",
+        "text": "Houd bij welke paren al gevonden zijn en stop wanneer alles open is.",
+        "code": "// Ga door tot alle paren gevonden zijn\nconst kaarten = ['A', 'A', 'B', 'B', 'C', 'C'];\nfunction schud(list) {\nreturn list.map(v => ({v, k: Math.random()})).sort((a,b) => a.k - b.k).map(o => o.v);\n}\nconsole.log(schud(kaarten).join(' '));"
+      }
+    ],
+    "tips": [
+      "Print de stapel tijdens het testen, dan zie je of het schudden werkt.",
+      "Voeg een beurtenteller toe."
+    ],
+    "next": [
+      "raad-het-getal",
+      "steen-papier-schaar"
+    ],
+    "custom": false
+  },
+  {
+    "id": "woord-raden",
+    "title": "Woord raden",
+    "emoji": "🔤",
+    "category": "Games",
+    "level": "Beginner",
+    "time": "40 min",
+    "summary": "Raad een geheim woord letter voor letter.",
+    "description": "Een variant op galgje waarbij je met een set bijhoudt welke letters al geraden zijn. Je leert sets, strings en lussen combineren.",
+    "learn": [
+      "set",
+      "strings",
+      "lussen",
+      "if / else"
+    ],
+    "steps": [
+      {
+        "title": "Kies een woord en maak het geheim",
+        "text": "Vervang nog niet geraden letters door streepjes. Dat maakt de voortgang zichtbaar.",
+        "code": "// Kies een woord en maak het geheim\nconst project = 'Woord raden';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Verwerk een letter",
+        "text": "Voeg de letter toe aan de set en controleer of hij in het woord zit.",
+        "code": "// Stop als het woord compleet is\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Stop als het woord compleet is",
+        "text": "Blijf vragen tot elke letter geraden is. Tel ook de fouten mee.",
+        "code": "// Stop als het woord compleet is\nconst woord = 'easycodey';\nlet gok = '';\nfor (let beurt = 0; beurt < 6; beurt++) {\ngok = prompt('Gok een woord:') || '';\n  if (gok === woord) { console.log('Goed!'); break; }\n  const match = [...gok].filter((l, i) => l === woord[i]).length;\nconsole.log('Juiste letters op de juiste plek: ' + match);\n}"
+      }
+    ],
+    "tips": [
+      "Gebruik een lijst met woorden en random.choice() voor meer variatie.",
+      "Toon de gebruikte letters apart."
+    ],
+    "next": [
+      "raad-het-getal",
+      "steen-papier-schaar"
+    ],
+    "custom": false
+  },
+  {
+    "id": "dobbelsteen-simulator",
+    "title": "Dobbelsteen-simulator",
+    "emoji": "🎲",
+    "category": "Games",
+    "level": "Beginner",
+    "time": "25 min",
+    "summary": "Gooi virtuele dobbelstenen en bekijk de verdeling.",
+    "description": "Je simuleert duizenden worpen en telt hoe vaak elk getal voorkomt. Daarmee leer je random, dictionaries en tellen.",
+    "learn": [
+      "Math.random",
+      "object",
+      "for",
+      "template strings"
+    ],
+    "steps": [
+      {
+        "title": "Gooi één dobbelsteen",
+        "text": "Math.random(1, 6) geeft een geheel getal van 1 tot en met 6.",
+        "code": "// Gooi één dobbelsteen\nconst project = 'Dobbelsteen-simulator';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Simuleer duizend worpen",
+        "text": "Gebruik een dictionary om per uitkomst te tellen hoe vaak die voorkomt.",
+        "code": "// Toon de verdeling\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Toon de verdeling",
+        "text": "Print per getal een eenvoudige balk. Zo zie je meteen of de verdeling ongeveer gelijk is.",
+        "code": "// Toon de verdeling\nfunction dobbel() { return Math.floor(Math.random() * 6) + 1; }\nconst aantallen = [0, 0, 0, 0, 0, 0];\nfor (let i = 0; i < 100; i++) aantallen[dobbel() - 1]++;\nfor (let i = 0; i < 6; i++) console.log(`Oog ${i + 1}: ${aantallen[i]} keer`);\n// 3"
+      }
+    ],
+    "tips": [
+      "Gooi eerst 10 keer en daarna 10000 keer; vergelijk de verdeling.",
+      "Voeg meerdere dobbelstenen toe."
+    ],
+    "next": [
+      "raad-het-getal",
+      "steen-papier-schaar"
+    ],
+    "custom": false
+  },
+  {
+    "id": "hoger-lager",
+    "title": "Hoger of lager",
+    "emoji": "🔼",
+    "category": "Games",
+    "level": "Beginner",
+    "time": "30 min",
+    "summary": "Raad of de volgende kaart hoger of lager is.",
+    "description": "Een kaartspel met een oneindige score. Je leert random, vergelijken en een while-loop met een teller.",
+    "learn": [
+      "random",
+      "lussen",
+      "if / else",
+      "score"
+    ],
+    "steps": [
+      {
+        "title": "Trek een kaart",
+        "text": "Simuleer een kaart met een getal van 1 tot en met 13.",
+        "code": "// Trek een kaart\nconst project = 'Hoger of lager';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Vraag hoger of lager",
+        "text": "Lees de keuze en trek daarna de volgende kaart.",
+        "code": "// Houd de score bij\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Houd de score bij",
+        "text": "Vergelijk de kaarten en ga door zolang de speler goed raadt.",
+        "code": "// Houd de score bij\n// Trek een kaart\n// Hoger of lager - EasyCodey\n// Raad of de volgende kaart hoger of lager is.\n\nconst spel = { naam: 'Hoger of lager', score: 0, levens: 3 };\n// Vraag hoger of lager\nfunction speelBeurt() {\n  const punten = Math.floor(Math.random() * 10) + 1;\n  spel.score += punten;\n  console.log(`${spel.naam}: +${punten} punten (totaal ${spel.score})`);\n}\n// Houd de score bij\nfor (let beurt = 1; beurt <= 3; beurt++) speelBeurt();\nconsole.log(`Einde spel. Score: ${spel.score}`);"
+      }
+    ],
+    "tips": [
+      "Behandel gelijke kaarten als een nieuwe ronde.",
+      "Voeg een maximumaantal rondes toe."
+    ],
+    "next": [
+      "raad-het-getal",
+      "steen-papier-schaar"
+    ],
+    "custom": false
+  },
+  {
+    "id": "snake-ai",
+    "title": "Snake met een computertegenstander",
+    "emoji": "🐍",
+    "category": "Games",
+    "level": "Gevorderd",
+    "time": "2 uur",
+    "summary": "Laat een simpele AI Snake spelen.",
+    "description": "Je bouwt eerst een tekstversie van Snake en daarna een eenvoudige strategie die naar het voedsel toe beweegt. Zo combineer je spelregels met algoritmisch denken.",
+    "learn": [
+      "grid",
+      "BFS",
+      "collections.deque",
+      "algoritme"
+    ],
+    "steps": [
+      {
+        "title": "Bouw een tekstgrid",
+        "text": "Een lijst met lijsten is een simpel bord. Zet de slang en het voedsel erin.",
+        "code": "// Bouw een tekstgrid\nconst project = 'Snake met een computertegenstander';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Beweeg de slang",
+        "text": "Voeg een nieuwe kop toe en verwijder de staart. Zo groeit de slang alleen als hij eet.",
+        "code": "// Kies een eenvoudige AI-richting\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Kies een eenvoudige AI-richting",
+        "text": "Bereken het verschil tussen de kop en het voedsel. De AI kiest eerst de horizontale richting en daarna de verticale.",
+        "code": "// Kies een eenvoudige AI-richting\n// Bouw een tekstgrid\n// Snake met een computertegenstander - EasyCodey\n// Laat een simpele AI Snake spelen.\n\nconst spel = { naam: 'Snake met een computertegenstander', score: 0, levens: 3 };\n// Beweeg de slang\nfunction speelBeurt() {\n  const punten = Math.floor(Math.random() * 10) + 1;\n  spel.score += punten;\n  console.log(`${spel.naam}: +${punten} punten (totaal ${spel.score})`);\n}\n// Kies een eenvoudige AI-richting\nfor (let beurt = 1; beurt <= 3; beurt++) speelBeurt();\nconsole.log(`Einde spel. Score: ${spel.score}`);"
+      }
+    ],
+    "tips": [
+      "Voorkom dat de slang tegen de muur of zichzelf botsen.",
+      "Gebruik daarna BFS voor een slimmere route."
+    ],
+    "next": [
+      "raad-het-getal",
+      "steen-papier-schaar"
+    ],
+    "custom": false
+  },
+  {
+    "id": "asteroids-spel",
+    "title": "Asteroïden",
+    "emoji": "☄️",
+    "category": "Games",
+    "level": "Gemiddeld",
+    "time": "2 uur",
+    "summary": "Beweeg een schip tussen vallende rotsen.",
+    "description": "Met Canvas maak je een klein arcadespel. Je leert game loops, toetsenbordinvoer, botsingen en het tekenen van vormen.",
+    "learn": [
+      "Canvas",
+      "game loop",
+      "collision",
+      "klassen"
+    ],
+    "steps": [
+      {
+        "title": "Start een canvas",
+        "text": "Canvas tekent alles in een loop. De klok houdt de snelheid stabiel.",
+        "code": "// Start een canvas\nconst project = 'Asteroïden';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Teken en bestuur het schip",
+        "text": "Houd de positie bij en pas die aan op basis van ingedrukte toetsen.",
+        "code": "// Laat rotsen vallen en test botsingen\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Laat rotsen vallen en test botsingen",
+        "text": "Beweeg de rotsen naar beneden en vergelijk de afstand met het schip.",
+        "code": "// Laat rotsen vallen en test botsingen\n// Start een canvas\n// Asteroïden - EasyCodey\n// Beweeg een schip tussen vallende rotsen.\n\nconst spel = { naam: 'Asteroïden', score: 0, levens: 3 };\n// Teken en bestuur het schip\nfunction speelBeurt() {\n  const punten = Math.floor(Math.random() * 10) + 1;\n  spel.score += punten;\n  console.log(`${spel.naam}: +${punten} punten (totaal ${spel.score})`);\n}\n// Laat rotsen vallen en test botsingen\nfor (let beurt = 1; beurt <= 3; beurt++) speelBeurt();\nconsole.log(`Einde spel. Score: ${spel.score}`);"
+      }
+    ],
+    "tips": [
+      "Begin met één rots en voeg er daarna meer toe.",
+      "Gebruik een lijst met dictionaries voor alle rotsen."
+    ],
+    "next": [
+      "raad-het-getal",
+      "steen-papier-schaar"
+    ],
+    "custom": false
+  },
+  {
+    "id": "breakout",
+    "title": "Breakout",
+    "emoji": "🧱",
+    "category": "Games",
+    "level": "Gemiddeld",
+    "time": "90 min",
+    "summary": "Kaats een bal en breek alle blokken.",
+    "description": "Je bouwt de klassieke muur van blokken. Je leert een bal laten stuiteren, een paddle besturen en blokken verwijderen bij een botsing.",
+    "learn": [
+      "Canvas",
+      "collision",
+      "lijsten",
+      "game loop"
+    ],
+    "steps": [
+      {
+        "title": "Teken de bal en paddle",
+        "text": "Begin met een bal en een paddle onderaan het scherm.",
+        "code": "// Teken de bal en paddle\nconst project = 'Breakout';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Beweeg en laat de bal stuiteren",
+        "text": "De bal kaatst tegen de randen en tegen de paddle.",
+        "code": "// Maak blokken die verdwijnen\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Maak blokken die verdwijnen",
+        "text": "Bewaar de blokken in een lijst en verwijder een blok bij een botsing.",
+        "code": "// Maak blokken die verdwijnen\n// Teken de bal en paddle\n// Breakout - EasyCodey\n// Kaats een bal en breek alle blokken.\n\nconst spel = { naam: 'Breakout', score: 0, levens: 3 };\n// Beweeg en laat de bal stuiteren\nfunction speelBeurt() {\n  const punten = Math.floor(Math.random() * 10) + 1;\n  spel.score += punten;\n  console.log(`${spel.naam}: +${punten} punten (totaal ${spel.score})`);\n}\n// Maak blokken die verdwijnen\nfor (let beurt = 1; beurt <= 3; beurt++) speelBeurt();\nconsole.log(`Einde spel. Score: ${spel.score}`);"
+      }
+    ],
+    "tips": [
+      "Houd de bal onder de paddle als hij valt; voeg een levenenteller toe.",
+      "Laat de bal sneller worden na elke botsing."
+    ],
+    "next": [
+      "raad-het-getal",
+      "steen-papier-schaar"
+    ],
+    "custom": false
+  },
+  {
+    "id": "flappy-bird",
+    "title": "Flappy Bird",
+    "emoji": "🐤",
+    "category": "Games",
+    "level": "Gemiddeld",
+    "time": "90 min",
+    "summary": "Laat een vogel door buizen vliegen.",
+    "description": "Een klein spel met zwaartekracht en buizen. Je leert physics, score en een eenvoudige game loop.",
+    "learn": [
+      "Canvas",
+      "zwaartekracht",
+      "collision",
+      "score"
+    ],
+    "steps": [
+      {
+        "title": "Laat de vogel vallen",
+        "text": "Zwaartekracht verhoogt de valsnelheid. Een sprong zet de snelheid omlaag.",
+        "code": "// Laat de vogel vallen\nconst project = 'Flappy Bird';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Spring met de spatiebalk",
+        "text": "Bij een toetsaanslag krijgt de vogel een negatieve snelheid.",
+        "code": "// Voeg buizen en een score toe\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Voeg buizen en een score toe",
+        "text": "Beweeg buizen naar links en tel een punt als de vogel er langs komt.",
+        "code": "// Voeg buizen en een score toe\n// Laat de vogel vallen\n// Flappy Bird - EasyCodey\n// Laat een vogel door buizen vliegen.\n\nconst spel = { naam: 'Flappy Bird', score: 0, levens: 3 };\n// Spring met de spatiebalk\nfunction speelBeurt() {\n  const punten = Math.floor(Math.random() * 10) + 1;\n  spel.score += punten;\n  console.log(`${spel.naam}: +${punten} punten (totaal ${spel.score})`);\n}\n// Voeg buizen en een score toe\nfor (let beurt = 1; beurt <= 3; beurt++) speelBeurt();\nconsole.log(`Einde spel. Score: ${spel.score}`);"
+      }
+    ],
+    "tips": [
+      "Begin zonder buizen en test eerst alleen de sprong.",
+      "Gebruik een lijst met dictionaries voor buisposities."
+    ],
+    "next": [
+      "raad-het-getal",
+      "steen-papier-schaar"
+    ],
+    "custom": false
+  },
+  {
+    "id": "tetris",
+    "title": "Tetris",
+    "emoji": "🧩",
+    "category": "Games",
+    "level": "Gevorderd",
+    "time": "2 uur",
+    "summary": "Laat blokken vallen en maak volledige rijen.",
+    "description": "Tetris vraagt een grid, vallende stukken en rij-detectie. Je leert een 2D-rooster en het roteren van vormen.",
+    "learn": [
+      "grid",
+      "2D-lijsten",
+      "collision",
+      "rotatie"
+    ],
+    "steps": [
+      {
+        "title": "Maak een leeg bord",
+        "text": "Een lijst met rijen vormt het bord. 0 betekent leeg.",
+        "code": "// Maak een leeg bord\nconst project = 'Tetris';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Plaats een vallend blok",
+        "text": "Een T-vorm bestaat uit vier coördinaten. Teken ze in het bord.",
+        "code": "// Laat het blok zakken en wis rijen\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Laat het blok zakken en wis rijen",
+        "text": "Verschuif het blok omlaag tot het ergens op stuit. Daarna verwijder je volledige rijen.",
+        "code": "// Laat het blok zakken en wis rijen\n// Maak een leeg bord\n// Tetris - EasyCodey\n// Laat blokken vallen en maak volledige rijen.\n\nconst spel = { naam: 'Tetris', score: 0, levens: 3 };\n// Plaats een vallend blok\nfunction speelBeurt() {\n  const punten = Math.floor(Math.random() * 10) + 1;\n  spel.score += punten;\n  console.log(`${spel.naam}: +${punten} punten (totaal ${spel.score})`);\n}\n// Laat het blok zakken en wis rijen\nfor (let beurt = 1; beurt <= 3; beurt++) speelBeurt();\nconsole.log(`Einde spel. Score: ${spel.score}`);"
+      }
+    ],
+    "tips": [
+      "Begin met één soort blok voordat je rotaties toevoegt.",
+      "Test rij-detectie met een handmatig gevuld bord."
+    ],
+    "next": [
+      "raad-het-getal",
+      "steen-papier-schaar"
+    ],
+    "custom": false
+  },
+  {
+    "id": "minesweeper",
+    "title": "Mijnenveger",
+    "emoji": "💣",
+    "category": "Games",
+    "level": "Gevorderd",
+    "time": "2 uur",
+    "summary": "Ontdek veilige vakjes zonder op een mijn te klikken.",
+    "description": "Je bouwt een tekstversie van mijnenveger. Je leert een grid vullen, buren tellen en invoer verwerken.",
+    "learn": [
+      "grid",
+      "random",
+      "buren",
+      "sets"
+    ],
+    "steps": [
+      {
+        "title": "Plaats mijnen",
+        "text": "Kies willekeurige posities en bewaar ze in een set.",
+        "code": "// Plaats mijnen\nconst project = 'Mijnenveger';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Tel de mijnen rond een vakje",
+        "text": "Loop over de acht buren en tel hoeveel mijnen er staan.",
+        "code": "// Voer het spel uit\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Voer het spel uit",
+        "text": "Vraag om een vakje en stop bij een mijn. Houd gevonden veilige vakjes bij.",
+        "code": "// Voer het spel uit\n// Plaats mijnen\n// Mijnenveger - EasyCodey\n// Ontdek veilige vakjes zonder op een mijn te klikken.\n\nconst spel = { naam: 'Mijnenveger', score: 0, levens: 3 };\n// Tel de mijnen rond een vakje\nfunction speelBeurt() {\n  const punten = Math.floor(Math.random() * 10) + 1;\n  spel.score += punten;\n  console.log(`${spel.naam}: +${punten} punten (totaal ${spel.score})`);\n}\n// Voer het spel uit\nfor (let beurt = 1; beurt <= 3; beurt++) speelBeurt();\nconsole.log(`Einde spel. Score: ${spel.score}`);"
+      }
+    ],
+    "tips": [
+      "Teken het bord met vraagtekens en laat gevonden getallen zien.",
+      "Voeg een vlaggenfunctie toe."
+    ],
+    "next": [
+      "raad-het-getal",
+      "steen-papier-schaar"
+    ],
+    "custom": false
+  },
+  {
+    "id": "simon-says",
+    "title": "Simon Says",
+    "emoji": "🔴",
+    "category": "Games",
+    "level": "Gemiddeld",
+    "time": "60 min",
+    "summary": "Onthoud en herhaal een steeds langere reeks.",
+    "description": "Het spel voegt elke ronde een kleur toe. De speler moet de hele reeks herhalen. Je leert lijsten, random.choice en invoer valideren.",
+    "learn": [
+      "arrays",
+      "random.choice",
+      "lussen",
+      "validatie"
+    ],
+    "steps": [
+      {
+        "title": "Maak een beginkleur",
+        "text": "Kies willekeurig uit vier kleuren en toon de reeks.",
+        "code": "// Maak een beginkleur\nconst project = 'Simon Says';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Laat de speler herhalen",
+        "text": "Vraag de speler om de kleuren in de juiste volgorde te typen.",
+        "code": "// Maak de reeks langer\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Maak de reeks langer",
+        "text": "Bij een goed antwoord voeg je een kleur toe en ga je door.",
+        "code": "// Maak de reeks langer\n// Maak een beginkleur\n// Simon Says - EasyCodey\n// Onthoud en herhaal een steeds langere reeks.\n\nconst spel = { naam: 'Simon Says', score: 0, levens: 3 };\n// Laat de speler herhalen\nfunction speelBeurt() {\n  const punten = Math.floor(Math.random() * 10) + 1;\n  spel.score += punten;\n  console.log(`${spel.naam}: +${punten} punten (totaal ${spel.score})`);\n}\n// Maak de reeks langer\nfor (let beurt = 1; beurt <= 3; beurt++) speelBeurt();\nconsole.log(`Einde spel. Score: ${spel.score}`);"
+      }
+    ],
+    "tips": [
+      "Toon de reeks met een korte pauze tussen de kleuren.",
+      "Voeg een moeilijkheidsgraad toe."
+    ],
+    "next": [
+      "raad-het-getal",
+      "steen-papier-schaar"
+    ],
+    "custom": false
+  },
+  {
+    "id": "emoji-raden",
+    "title": "Emoji raden",
+    "emoji": "😀",
+    "category": "Games",
+    "level": "Beginner",
+    "time": "30 min",
+    "summary": "Raad welk woord bij een reeks emoji's hoort.",
+    "description": "Een quizspel met emoji's als hints. Je leert dictionaries, random.choice en een score bijhouden.",
+    "learn": [
+      "object",
+      "random.choice",
+      "for",
+      "score"
+    ],
+    "steps": [
+      {
+        "title": "Maak een quizvragenlijst",
+        "text": "Koppel elke emoji-hint aan het juiste antwoord.",
+        "code": "// Maak een quizvragenlijst\nconst project = 'Emoji raden';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Stel één vraag",
+        "text": "Kies een willekeurige vraag en vergelijk het antwoord.",
+        "code": "// Doorloop meerdere rondes\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Doorloop meerdere rondes",
+        "text": "Houd de score bij en stop na vijf vragen.",
+        "code": "// Doorloop meerdere rondes\n// Maak een quizvragenlijst\n// Emoji raden - EasyCodey\n// Raad welk woord bij een reeks emoji's hoort.\n\nconst spel = { naam: 'Emoji raden', score: 0, levens: 3 };\n// Stel één vraag\nfunction speelBeurt() {\n  const punten = Math.floor(Math.random() * 10) + 1;\n  spel.score += punten;\n  console.log(`${spel.naam}: +${punten} punten (totaal ${spel.score})`);\n}\n// Doorloop meerdere rondes\nfor (let beurt = 1; beurt <= 3; beurt++) speelBeurt();\nconsole.log(`Einde spel. Score: ${spel.score}`);"
+      }
+    ],
+    "tips": [
+      "Maak de antwoorden niet hoofdlettergevoelig.",
+      "Voeg zelf emoji-hints toe."
+    ],
+    "next": [
+      "raad-het-getal",
+      "steen-papier-schaar"
+    ],
+    "custom": false
+  },
+  {
+    "id": "woordketting",
+    "title": "Woordketting",
+    "emoji": "🔗",
+    "category": "Games",
+    "level": "Gemiddeld",
+    "time": "45 min",
+    "summary": "Maak een ketting van woorden die op elkaar aansluiten.",
+    "description": "De speler en de computer noemen om de beurt een woord dat begint met de laatste letter van het vorige woord. Je leert sets en stringbewerkingen.",
+    "learn": [
+      "strings",
+      "set",
+      "lussen",
+      "validatie"
+    ],
+    "steps": [
+      {
+        "title": "Controleer de laatste letter",
+        "text": "Met [-1] pak je de laatste letter van een woord.",
+        "code": "// Controleer de laatste letter\nconst project = 'Woordketting';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Controleer of een woord geldig is",
+        "text": "Het nieuwe woord moet met de juiste letter beginnen en nog niet gebruikt zijn.",
+        "code": "// Laat de computer meedoen\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Laat de computer meedoen",
+        "text": "Kies een woord uit een lijst dat met de juiste letter begint.",
+        "code": "// Laat de computer meedoen\n// Controleer de laatste letter\n// Woordketting - EasyCodey\n// Maak een ketting van woorden die op elkaar aansluiten.\n\nconst spel = { naam: 'Woordketting', score: 0, levens: 3 };\n// Controleer of een woord geldig is\nfunction speelBeurt() {\n  const punten = Math.floor(Math.random() * 10) + 1;\n  spel.score += punten;\n  console.log(`${spel.naam}: +${punten} punten (totaal ${spel.score})`);\n}\n// Laat de computer meedoen\nfor (let beurt = 1; beurt <= 3; beurt++) speelBeurt();\nconsole.log(`Einde spel. Score: ${spel.score}`);"
+      }
+    ],
+    "tips": [
+      "Gebruik een grotere woordenlijst uit een tekstbestand.",
+      "Voeg een timer per beurt toe."
+    ],
+    "next": [
+      "raad-het-getal",
+      "steen-papier-schaar"
+    ],
+    "custom": false
+  },
+  {
+    "id": "eenentwintigen",
+    "title": "Eenentwintigen",
+    "emoji": "🃏",
+    "category": "Games",
+    "level": "Gemiddeld",
+    "time": "50 min",
+    "summary": "Probeer 21 tegen de computer te winnen.",
+    "description": "Je simuleert kaarten en een dealer. Je leert lijsten, functies en de spelregels van blackjack vereenvoudigen.",
+    "learn": [
+      "arrays",
+      "random.choice",
+      "functies",
+      "lussen"
+    ],
+    "steps": [
+      {
+        "title": "Trek een kaart",
+        "text": "Gebruik een lijst met kaartwaarden en trek willekeurig.",
+        "code": "// Trek een kaart\nconst project = 'Eenentwintigen';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Bereken de score",
+        "text": "Tel de kaarten op en verlaag een aas van 11 naar 1 als de score boven 21 komt.",
+        "code": "// Voer een ronde uit\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Voer een ronde uit",
+        "text": "De speler mag kaarten blijven trekken. Daarna is de dealer aan de beurt.",
+        "code": "// Voer een ronde uit\n// Trek een kaart\n// Eenentwintigen - EasyCodey\n// Probeer 21 tegen de computer te winnen.\n\nconst spel = { naam: 'Eenentwintigen', score: 0, levens: 3 };\n// Bereken de score\nfunction speelBeurt() {\n  const punten = Math.floor(Math.random() * 10) + 1;\n  spel.score += punten;\n  console.log(`${spel.naam}: +${punten} punten (totaal ${spel.score})`);\n}\n// Voer een ronde uit\nfor (let beurt = 1; beurt <= 3; beurt++) speelBeurt();\nconsole.log(`Einde spel. Score: ${spel.score}`);"
+      }
+    ],
+    "tips": [
+      "Gebruik een volledig kaartspel met kleuren.",
+      "Voeg inzetten en meerdere rondes toe."
+    ],
+    "next": [
+      "raad-het-getal",
+      "steen-papier-schaar"
+    ],
+    "custom": false
+  },
+  {
+    "id": "bingo",
+    "title": "Bingo",
+    "emoji": "🎟️",
+    "category": "Games",
+    "level": "Beginner",
+    "time": "35 min",
+    "summary": "Trek nummers en controleer je kaart.",
+    "description": "Je genereert een bingokaart en trekt willekeurige nummers. Je leert sets, random.sample en controleren of een rij vol is.",
+    "learn": [
+      "set",
+      "random.sample",
+      "for",
+      "voorwaarden"
+    ],
+    "steps": [
+      {
+        "title": "Maak een bingokaart",
+        "text": "Kies 25 unieke nummers voor een 5x5-kaart.",
+        "code": "// Maak een bingokaart\nconst project = 'Bingo';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Trek een nummer",
+        "text": "Houd getrokken nummers bij in een set.",
+        "code": "// Controleer of je bingo hebt\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Controleer of je bingo hebt",
+        "text": "Kijk of een hele rij van de kaart in de getrokken set zit.",
+        "code": "// Controleer of je bingo hebt\n// Maak een bingokaart\n// Bingo - EasyCodey\n// Trek nummers en controleer je kaart.\n\nconst spel = { naam: 'Bingo', score: 0, levens: 3 };\n// Trek een nummer\nfunction speelBeurt() {\n  const punten = Math.floor(Math.random() * 10) + 1;\n  spel.score += punten;\n  console.log(`${spel.naam}: +${punten} punten (totaal ${spel.score})`);\n}\n// Controleer of je bingo hebt\nfor (let beurt = 1; beurt <= 3; beurt++) speelBeurt();\nconsole.log(`Einde spel. Score: ${spel.score}`);"
+      }
+    ],
+    "tips": [
+      "Probeer met meerdere kaarten.",
+      "Controleer ook kolommen en diagonalen."
+    ],
+    "next": [
+      "raad-het-getal",
+      "steen-papier-schaar"
+    ],
+    "custom": false
+  },
+  {
+    "id": "doolhof",
+    "title": "Doolhof oplossen",
+    "emoji": "🧭",
+    "category": "Games",
+    "level": "Gevorderd",
+    "time": "2 uur",
+    "summary": "Zoek de uitgang in een doolhof.",
+    "description": "Je leert een doolhof als grid voorstellen en zoeken met een stack. Dit is een klassiek algoritme dat je ook buiten games gebruikt.",
+    "learn": [
+      "grid",
+      "DFS",
+      "stack",
+      "algoritme"
+    ],
+    "steps": [
+      {
+        "title": "Maak een doolhof",
+        "text": "Een # is een muur en een punt is een vrije plek.",
+        "code": "// Maak een doolhof\nconst project = 'Doolhof oplossen';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Zoek de buurvakjes",
+        "text": "Vanuit een positie kun je naar boven, onder, links en rechts.",
+        "code": "// Zoek met een stack\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Zoek met een stack",
+        "text": "Depth-first search probeert steeds een nieuwe buur. Houd bezochte vakjes bij.",
+        "code": "// Zoek met een stack\n// Maak een doolhof\n// Doolhof oplossen - EasyCodey\n// Zoek de uitgang in een doolhof.\n\nconst spel = { naam: 'Doolhof oplossen', score: 0, levens: 3 };\n// Zoek de buurvakjes\nfunction speelBeurt() {\n  const punten = Math.floor(Math.random() * 10) + 1;\n  spel.score += punten;\n  console.log(`${spel.naam}: +${punten} punten (totaal ${spel.score})`);\n}\n// Zoek met een stack\nfor (let beurt = 1; beurt <= 3; beurt++) speelBeurt();\nconsole.log(`Einde spel. Score: ${spel.score}`);"
+      }
+    ],
+    "tips": [
+      "Print het pad in het doolhof.",
+      "Probeer daarna BFS voor de kortste route."
+    ],
+    "next": [
+      "raad-het-getal",
+      "steen-papier-schaar"
+    ],
+    "custom": false
+  },
+  {
+    "id": "platformer",
+    "title": "Platformspel",
+    "emoji": "🏃",
+    "category": "Games",
+    "level": "Gevorderd",
+    "time": "2 uur",
+    "summary": "Spring over platforms naar de finish.",
+    "description": "Een zijwaarts platformspel met zwaartekracht en platforms. Je leert collision detection en een camera volgen.",
+    "learn": [
+      "Canvas",
+      "zwaartekracht",
+      "collision",
+      "camera"
+    ],
+    "steps": [
+      {
+        "title": "Beweeg de speler",
+        "text": "Met pijltjes verander je de horizontale snelheid.",
+        "code": "// Beweeg de speler\nconst project = 'Platformspel';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Voeg zwaartekracht toe",
+        "text": "De speler valt omlaag tot hij op een platform staat.",
+        "code": "// Laat de speler springen\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Laat de speler springen",
+        "text": "Een sprong mag alleen als de speler op de grond staat.",
+        "code": "// Laat de speler springen\n// Beweeg de speler\n// Platformspel - EasyCodey\n// Spring over platforms naar de finish.\n\nconst spel = { naam: 'Platformspel', score: 0, levens: 3 };\n// Voeg zwaartekracht toe\nfunction speelBeurt() {\n  const punten = Math.floor(Math.random() * 10) + 1;\n  spel.score += punten;\n  console.log(`${spel.naam}: +${punten} punten (totaal ${spel.score})`);\n}\n// Laat de speler springen\nfor (let beurt = 1; beurt <= 3; beurt++) speelBeurt();\nconsole.log(`Einde spel. Score: ${spel.score}`);"
+      }
+    ],
+    "tips": [
+      "Maak een level als lijst met rechthoeken.",
+      "Laat de camera meebewegen als de speler naar rechts loopt."
+    ],
+    "next": [
+      "raad-het-getal",
+      "steen-papier-schaar"
+    ],
+    "custom": false
+  },
+  {
+    "id": "quizduel",
+    "title": "Quizduel",
+    "emoji": "⚔️",
+    "category": "Games",
+    "level": "Gemiddeld",
+    "time": "50 min",
+    "summary": "Neem het op tegen de computer in een quiz.",
+    "description": "Je maakt een quiz met punten voor jou en de computer. Je leert dictionaries, random en een beurtensysteem.",
+    "learn": [
+      "object",
+      "random",
+      "lussen",
+      "score"
+    ],
+    "steps": [
+      {
+        "title": "Maak vragen met antwoorden",
+        "text": "Bewaar de vraag, opties en het juiste antwoord in een dictionary.",
+        "code": "// Maak vragen met antwoorden\nconst project = 'Quizduel';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Stel een vraag aan de speler",
+        "text": "Toon de vraag en vergelijk het antwoord.",
+        "code": "// Doorloop meerdere rondes\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Doorloop meerdere rondes",
+        "text": "Houd de scores bij en stop na vijf vragen.",
+        "code": "// Doorloop meerdere rondes\n// Maak vragen met antwoorden\n// Quizduel - EasyCodey\n// Neem het op tegen de computer in een quiz.\n\nconst spel = { naam: 'Quizduel', score: 0, levens: 3 };\n// Stel een vraag aan de speler\nfunction speelBeurt() {\n  const punten = Math.floor(Math.random() * 10) + 1;\n  spel.score += punten;\n  console.log(`${spel.naam}: +${punten} punten (totaal ${spel.score})`);\n}\n// Doorloop meerdere rondes\nfor (let beurt = 1; beurt <= 3; beurt++) speelBeurt();\nconsole.log(`Einde spel. Score: ${spel.score}`);"
+      }
+    ],
+    "tips": [
+      "Voeg meerkeuzevragen met vier opties toe.",
+      "Maak de antwoorden minder streng met synonyms."
+    ],
+    "next": [
+      "raad-het-getal",
+      "steen-papier-schaar"
+    ],
+    "custom": false
+  },
+  {
+    "id": "life-simulator",
+    "title": "Game of Life",
+    "emoji": "🧬",
+    "category": "Games",
+    "level": "Gemiddeld",
+    "time": "60 min",
+    "summary": "Simuleer cellen die leven, sterven en geboren worden.",
+    "description": "Conway's Game of Life is een grid met simpele regels die verrassend complexe patronen maakt. Je leert 2D-lijsten en buren tellen.",
+    "learn": [
+      "2D-lijsten",
+      "buren",
+      "simulatie",
+      "print"
+    ],
+    "steps": [
+      {
+        "title": "Maak een startgrid",
+        "text": "Een paar levende cellen is genoeg om te beginnen.",
+        "code": "// Maak een startgrid\nconst project = 'Game of Life';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Tel de levende buren",
+        "text": "Elke cel kijkt naar de acht omliggende cellen.",
+        "code": "// Bereken de volgende generatie\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Bereken de volgende generatie",
+        "text": "Pas de drie regels toe en print het nieuwe grid.",
+        "code": "// Bereken de volgende generatie\n// Maak een startgrid\n// Game of Life - EasyCodey\n// Simuleer cellen die leven, sterven en geboren worden.\n\nconst spel = { naam: 'Game of Life', score: 0, levens: 3 };\n// Tel de levende buren\nfunction speelBeurt() {\n  const punten = Math.floor(Math.random() * 10) + 1;\n  spel.score += punten;\n  console.log(`${spel.naam}: +${punten} punten (totaal ${spel.score})`);\n}\n// Bereken de volgende generatie\nfor (let beurt = 1; beurt <= 3; beurt++) speelBeurt();\nconsole.log(`Einde spel. Score: ${spel.score}`);"
+      }
+    ],
+    "tips": [
+      "Begin met een blok, een knipperlicht en een glider.",
+      "Maak een oneindig grid met wrap-around randen."
+    ],
+    "next": [
+      "raad-het-getal",
+      "steen-papier-schaar"
+    ],
+    "custom": false
+  },
+  {
+    "id": "slimme-boter-kaas-eieren",
+    "title": "Slimme boter-kaas-eieren",
+    "emoji": "❌",
+    "category": "Games",
+    "level": "Gevorderd",
+    "time": "2 uur",
+    "summary": "Laat de computer nooit verliezen.",
+    "description": "Je breidt boter-kaas-eieren uit met een tegenstander die wint of blokkeert. Je leert een grid evalueren en een eenvoudige minimax-strategie.",
+    "learn": [
+      "2D-lijsten",
+      "minimax",
+      "recursie",
+      "algoritme"
+    ],
+    "steps": [
+      {
+        "title": "Maak het bord en de wincheck",
+        "text": "Een 3x3-grid en een functie die kijkt of iemand drie op een rij heeft.",
+        "code": "// Maak het bord en de wincheck\nconst project = 'Slimme boter-kaas-eieren';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Zoek een winnende zet",
+        "text": "Probeer elke lege plek en kijk of de computer daarmee wint.",
+        "code": "// Blokkeer de tegenstander\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Blokkeer de tegenstander",
+        "text": "Als de computer niet kan winnen, kijk dan of de speler dreigt te winnen.",
+        "code": "// Blokkeer de tegenstander\n// Maak het bord en de wincheck\n// Slimme boter-kaas-eieren - EasyCodey\n// Laat de computer nooit verliezen.\n\nconst spel = { naam: 'Slimme boter-kaas-eieren', score: 0, levens: 3 };\n// Zoek een winnende zet\nfunction speelBeurt() {\n  const punten = Math.floor(Math.random() * 10) + 1;\n  spel.score += punten;\n  console.log(`${spel.naam}: +${punten} punten (totaal ${spel.score})`);\n}\n// Blokkeer de tegenstander\nfor (let beurt = 1; beurt <= 3; beurt++) speelBeurt();\nconsole.log(`Einde spel. Score: ${spel.score}`);"
+      }
+    ],
+    "tips": [
+      "Test de blokkering met een bijna-vol bord.",
+      "Breid later uit naar echte minimax."
+    ],
+    "next": [
+      "raad-het-getal",
+      "steen-papier-schaar"
+    ],
+    "custom": false
+  },
+  {
+    "id": "priemgetallen",
+    "title": "Priemgetallen zoeken",
+    "emoji": "🔢",
+    "category": "Wetenschap",
+    "level": "Beginner",
+    "time": "Beginner",
+    "summary": "Vind alle priemgetallen tot een grens.",
+    "description": "Je schrijft een efficiënte zeef van Eratosthenes. Je leert lijsten, bereik en wiskundig redeneren.",
+    "learn": [
+      "arrays",
+      "for",
+      "wiskunde",
+      "algoritme"
+    ],
+    "steps": [
+      {
+        "title": "Maak een lijst met kandidaten",
+        "text": "Begin met alle getallen van 2 tot en met de grens.",
+        "code": "// Maak een lijst met kandidaten\nconst project = 'Priemgetallen zoeken';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Streep veelvouden weg",
+        "text": "Voor elk priemgetal streep je alle veelvouden weg.",
+        "code": "// Tel en print de priemgetallen\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Tel en print de priemgetallen",
+        "text": "Toon hoeveel priemgetallen je hebt gevonden.",
+        "code": "// Tel en print de priemgetallen\nfunction isPriem(n) {\n  if (n < 2) return false;\n  for (let i = 2; i * i <= n; i++) if (n % i === 0) return false;\n  return true;\n}\nconsole.log([...Array(100).keys()].filter(isPriem));"
+      }
+    ],
+    "tips": [
+      "Vergelijk de zeef met een simpele deler-test.",
+      "Probeer de grens 100000 en meet de tijd."
+    ],
+    "next": [
+      "fibonacci",
+      "mandelbrot"
+    ],
+    "custom": false
+  },
+  {
+    "id": "fibonacci",
+    "title": "Fibonacci en de gulden snede",
+    "emoji": "🌀",
+    "category": "Wetenschap",
+    "level": "Beginner",
+    "time": "30 min",
+    "summary": "Genereer de Fibonacci-reeks en onderzoek de verhouding.",
+    "description": "Je berekent de reeks met een loop en bekijkt hoe de verhouding naar de gulden snede groeit.",
+    "learn": [
+      "lussen",
+      "arrays",
+      "float",
+      "wiskunde"
+    ],
+    "steps": [
+      {
+        "title": "Genereer de reeks",
+        "text": "Elk getal is de som van de twee vorige.",
+        "code": "// Genereer de reeks\nconst project = 'Fibonacci en de gulden snede';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Bereken de verhouding",
+        "text": "Deel elk getal door het vorige en print het resultaat.",
+        "code": "// Vergelijk met de gulden snede\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Vergelijk met de gulden snede",
+        "text": "De verhouding nadert 1,6180339887.",
+        "code": "// Vergelijk met de gulden snede\nfunction fib(n) { return n <= 1 ? n : fib(n - 1) + fib(n - 2); }\nfor (let i = 0; i < 12; i++) console.log(fib(i));\n// 3"
+      }
+    ],
+    "tips": [
+      "Probeer ook een recursieve versie en vergelijk de snelheid.",
+      "Maak een grafiek van de verhouding."
+    ],
+    "next": [
+      "priemgetallen",
+      "mandelbrot"
+    ],
+    "custom": false
+  },
+  {
+    "id": "mandelbrot",
+    "title": "Mandelbrot-verkenner",
+    "emoji": "🌈",
+    "category": "Wetenschap",
+    "level": "Gemiddeld",
+    "time": "60 min",
+    "summary": "Teken een fractal met tekst of pixels.",
+    "description": "Je berekent voor elk punt of het binnen de Mandelbrot-set valt. Je leert complexe getallen, loops en visualisatie.",
+    "learn": [
+      "complex",
+      "for",
+      "fractal",
+      "visualisatie"
+    ],
+    "steps": [
+      {
+        "title": "Bereken één punt",
+        "text": "Herhaal de formule z = z*z + c en kijk of z ontsnapt.",
+        "code": "// Bereken één punt\nconst project = 'Mandelbrot-verkenner';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Teken een tekstfractal",
+        "text": "Loop over een rooster en print een teken voor elk punt.",
+        "code": "// Maak het fijner\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Maak het fijner",
+        "text": "Vergroot het aantal iteraties en het bereik voor meer detail.",
+        "code": "// Maak het fijner\n// Bereken één punt\n// Mandelbrot-verkenner - EasyCodey\n// Teken een fractal met tekst of pixels.\n\nconst metingen = [1.2, 2.4, 3.1, 4.8, 5.0];\n// Teken een tekstfractal\nfunction voorspel(x) {\n  return 2 * x + 1;\n}\n// Maak het fijner\nmetingen.forEach((m, i) => {\n  console.log(`Meting ${i + 1}: ${m} -> ${voorspel(m).toFixed(2)}`);\n});"
+      }
+    ],
+    "tips": [
+      "Gebruik matplotlib voor een kleurenversie.",
+      "Zoom in op een interessant randgebied."
+    ],
+    "next": [
+      "priemgetallen",
+      "fibonacci"
+    ],
+    "custom": false
+  },
+  {
+    "id": "planeten-simulatie",
+    "title": "Planeten-simulatie",
+    "emoji": "🪐",
+    "category": "Wetenschap",
+    "level": "Gevorderd",
+    "time": "2 uur",
+    "summary": "Laat planeten rond een ster bewegen.",
+    "description": "Je simuleert zwaartekracht met eenvoudige natuurkunde. Je leert vectoren, klassen en numerieke integratie.",
+    "learn": [
+      "klassen",
+      "wiskunde",
+      "simulatie",
+      "vectoren"
+    ],
+    "steps": [
+      {
+        "title": "Maak een planeet",
+        "text": "Een planeet heeft een positie, snelheid en massa.",
+        "code": "// Maak een planeet\nconst project = 'Planeten-simulatie';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Bereken de zwaartekracht",
+        "text": "De kracht wijst naar de ster en wordt sterker als de afstand kleiner is.",
+        "code": "// Laat de planeet bewegen\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Laat de planeet bewegen",
+        "text": "Werk de positie bij en print de baan als tekst.",
+        "code": "// Laat de planeet bewegen\n// Maak een planeet\n// Planeten-simulatie - EasyCodey\n// Laat planeten rond een ster bewegen.\n\nconst metingen = [1.2, 2.4, 3.1, 4.8, 5.0];\n// Bereken de zwaartekracht\nfunction voorspel(x) {\n  return 2 * x + 1;\n}\n// Laat de planeet bewegen\nmetingen.forEach((m, i) => {\n  console.log(`Meting ${i + 1}: ${m} -> ${voorspel(m).toFixed(2)}`);\n});"
+      }
+    ],
+    "tips": [
+      "Teken de baan met matplotlib.",
+      "Voeg meerdere planeten met verschillende massa's toe."
+    ],
+    "next": [
+      "priemgetallen",
+      "fibonacci"
+    ],
+    "custom": false
+  },
+  {
+    "id": "dna-analyse",
+    "title": "DNA-analyse",
+    "emoji": "🧬",
+    "category": "Wetenschap",
+    "level": "Gemiddeld",
+    "time": "50 min",
+    "summary": "Tel basen en zoek patronen in een DNA-string.",
+    "description": "Je analyseert een DNA-sequentie met tekstfuncties. Je leert strings, dictionaries en zoeken naar patronen.",
+    "learn": [
+      "strings",
+      "object",
+      "count",
+      "bio-informatica"
+    ],
+    "steps": [
+      {
+        "title": "Tel de basen",
+        "text": "Met count() tel je hoe vaak A, C, G en T voorkomen.",
+        "code": "// Tel de basen\nconst project = 'DNA-analyse';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Zoek een patroon",
+        "text": "Met find() vind je de eerste positie van een stukje DNA.",
+        "code": "// Bereken de GC-inhoud\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Bereken de GC-inhoud",
+        "text": "Het percentage G en C zegt iets over de stabiliteit van DNA.",
+        "code": "// Bereken de GC-inhoud\n// Tel de basen\n// DNA-analyse - EasyCodey\n// Tel basen en zoek patronen in een DNA-string.\n\nconst metingen = [1.2, 2.4, 3.1, 4.8, 5.0];\n// Zoek een patroon\nfunction voorspel(x) {\n  return 2 * x + 1;\n}\n// Bereken de GC-inhoud\nmetingen.forEach((m, i) => {\n  console.log(`Meting ${i + 1}: ${m} -> ${voorspel(m).toFixed(2)}`);\n});"
+      }
+    ],
+    "tips": [
+      "Lees een FASTA-bestand in.",
+      "Zoek naar open reading frames met start- en stopcodons."
+    ],
+    "next": [
+      "priemgetallen",
+      "fibonacci"
+    ],
+    "custom": false
+  },
+  {
+    "id": "temperatuurgrafiek",
+    "title": "Temperatuurgrafiek",
+    "emoji": "🌡️",
+    "category": "Wetenschap",
+    "level": "Gemiddeld",
+    "time": "45 min",
+    "summary": "Lees temperatuurmetingen in en maak een grafiek.",
+    "description": "Je leert data inlezen uit een lijst en visualiseren met Canvas-grafieken. Daarna bereken je gemiddelde en extremen.",
+    "learn": [
+      "Canvas-grafieken",
+      "arrays",
+      "statistiek",
+      "csv"
+    ],
+    "steps": [
+      {
+        "title": "Maak meetgegevens",
+        "text": "Begin met een lijst met dagen en temperaturen.",
+        "code": "// Maak meetgegevens\nconst project = 'Temperatuurgrafiek';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Teken de grafiek",
+        "text": "Canvas-grafieken maakt van de lijsten een lijngrafiek.",
+        "code": "// Bereken het gemiddelde\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Bereken het gemiddelde",
+        "text": "Gebruik sum() en len() voor het gemiddelde en print de extremen.",
+        "code": "// Bereken het gemiddelde\nconst temps = [12, 14, 17, 15, 19, 22, 18];\ntemps.forEach((t, dag) => console.log(`Dag ${dag + 1}: ${'#'.repeat(t)} ${t}°C`));\n// 3"
+      }
+    ],
+    "tips": [
+      "Lees echte metingen uit een CSV-bestand.",
+      "Voeg een tweede lijn toe voor een andere stad."
+    ],
+    "next": [
+      "priemgetallen",
+      "fibonacci"
+    ],
+    "custom": false
+  },
+  {
+    "id": "vallende-bal",
+    "title": "Vallende bal",
+    "emoji": "🎾",
+    "category": "Wetenschap",
+    "level": "Beginner",
+    "time": "35 min",
+    "summary": "Simuleer een stuiterende bal met zwaartekracht.",
+    "description": "Je modelleert positie en snelheid in kleine stappen. Zo leer je hoe simulaties met een loop werken.",
+    "learn": [
+      "lussen",
+      "float",
+      "simulatie",
+      "print"
+    ],
+    "steps": [
+      {
+        "title": "Start de simulatie",
+        "text": "De bal begint hoog met snelheid nul.",
+        "code": "// Start de simulatie\nconst project = 'Vallende bal';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Werk de beweging bij",
+        "text": "Elke stap verandert de snelheid en daarna de hoogte.",
+        "code": "// Laat de bal stuiteren\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Laat de bal stuiteren",
+        "text": "Keer de snelheid om bij de grond en verlies een beetje energie.",
+        "code": "// Laat de bal stuiteren\n// Start de simulatie\n// Vallende bal - EasyCodey\n// Simuleer een stuiterende bal met zwaartekracht.\n\nconst metingen = [1.2, 2.4, 3.1, 4.8, 5.0];\n// Werk de beweging bij\nfunction voorspel(x) {\n  return 2 * x + 1;\n}\n// Laat de bal stuiteren\nmetingen.forEach((m, i) => {\n  console.log(`Meting ${i + 1}: ${m} -> ${voorspel(m).toFixed(2)}`);\n});"
+      }
+    ],
+    "tips": [
+      "Maak een grafiek van de hoogte.",
+      "Voeg luchtweerstand toe."
+    ],
+    "next": [
+      "priemgetallen",
+      "fibonacci"
+    ],
+    "custom": false
+  },
+  {
+    "id": "statistiek-tool",
+    "title": "Statistiek-tool",
+    "emoji": "📊",
+    "category": "Wetenschap",
+    "level": "Gemiddeld",
+    "time": "45 min",
+    "summary": "Bereken gemiddelde, mediaan en spreiding.",
+    "description": "Je leest getallen in en berekent de belangrijkste statistieken. Je leert sorteren, dictionaries en formatteren.",
+    "learn": [
+      "statistiek",
+      "sorted",
+      "arrays",
+      "template strings"
+    ],
+    "steps": [
+      {
+        "title": "Lees getallen in",
+        "text": "Gebruik split() om meerdere getallen in één keer te lezen.",
+        "code": "// Lees getallen in\nconst project = 'Statistiek-tool';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Bereken gemiddelde en mediaan",
+        "text": "Sorteer de lijst en pak het middelste element.",
+        "code": "// Bereken de standaardafwijking\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Bereken de standaardafwijking",
+        "text": "De spreiding laat zien hoe ver de getallen van het gemiddelde liggen.",
+        "code": "// Bereken de standaardafwijking\nconst getallen = [4, 8, 15, 16, 23, 42];\nconst gemiddelde = getallen.reduce((a, b) => a + b, 0) / getallen.length;\nconsole.log('Gemiddelde: ' + gemiddelde);\nconsole.log('Hoogste: ' + Math.max(...getallen));\nconsole.log('Laagste: ' + Math.min(...getallen));"
+      }
+    ],
+    "tips": [
+      "Voeg min, max en kwartielen toe.",
+      "Lees de getallen uit een CSV-bestand."
+    ],
+    "next": [
+      "priemgetallen",
+      "fibonacci"
+    ],
+    "custom": false
+  },
+  {
+    "id": "sterrenkaart",
+    "title": "Sterrenkaart",
+    "emoji": "🌌",
+    "category": "Wetenschap",
+    "level": "Gemiddeld",
+    "time": "60 min",
+    "summary": "Teken sterren op basis van helderheid en positie.",
+    "description": "Je maakt een eenvoudige sterrenkaart met Canvas-grafieken. Je leert scatterplots en het omzetten van coördinaten.",
+    "learn": [
+      "Canvas-grafieken",
+      "scatter",
+      "arrays",
+      "visualisatie"
+    ],
+    "steps": [
+      {
+        "title": "Maak stergegevens",
+        "text": "Elke ster heeft een x-, y- en helderheidswaarde.",
+        "code": "// Maak stergegevens\nconst project = 'Sterrenkaart';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Teken de sterren",
+        "text": "Gebruik een scatterplot met de helderheid als grootte.",
+        "code": "// Maak het mooier\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Maak het mooier",
+        "text": "Voeg een titel en een donkere achtergrond toe en verberg de assen.",
+        "code": "// Maak het mooier\n// Maak stergegevens\n// Sterrenkaart - EasyCodey\n// Teken sterren op basis van helderheid en positie.\n\nconst metingen = [1.2, 2.4, 3.1, 4.8, 5.0];\n// Teken de sterren\nfunction voorspel(x) {\n  return 2 * x + 1;\n}\n// Maak het mooier\nmetingen.forEach((m, i) => {\n  console.log(`Meting ${i + 1}: ${m} -> ${voorspel(m).toFixed(2)}`);\n});"
+      }
+    ],
+    "tips": [
+      "Lees echte sterrendata uit een CSV-bestand.",
+      "Kleur sterren op basis van temperatuur."
+    ],
+    "next": [
+      "priemgetallen",
+      "fibonacci"
+    ],
+    "custom": false
+  },
+  {
+    "id": "chemie-tabel",
+    "title": "Periodiek systeem",
+    "emoji": "⚗️",
+    "category": "Wetenschap",
+    "level": "Gemiddeld",
+    "time": "60 min",
+    "summary": "Zoek elementen op in een dictionary.",
+    "description": "Je bouwt een kleine chemie-tool met elementgegevens. Je leert dictionaries, invoer en formatteren.",
+    "learn": [
+      "object",
+      "input",
+      "template strings",
+      "chemie"
+    ],
+    "steps": [
+      {
+        "title": "Maak een elementendatabase",
+        "text": "Koppel elk symbool aan naam en atoomnummer.",
+        "code": "// Maak een elementendatabase\nconst project = 'Periodiek systeem';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Zoek een element",
+        "text": "Vraag om een symbool en toon de gegevens.",
+        "code": "// Bereken de molaire massa\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Bereken de molaire massa",
+        "text": "Tel de atoommassa's van de elementen in een formule.",
+        "code": "// Bereken de molaire massa\n// Maak een elementendatabase\n// Periodiek systeem - EasyCodey\n// Zoek elementen op in een dictionary.\n\nconst metingen = [1.2, 2.4, 3.1, 4.8, 5.0];\n// Zoek een element\nfunction voorspel(x) {\n  return 2 * x + 1;\n}\n// Bereken de molaire massa\nmetingen.forEach((m, i) => {\n  console.log(`Meting ${i + 1}: ${m} -> ${voorspel(m).toFixed(2)}`);\n});"
+      }
+    ],
+    "tips": [
+      "Breid de database uit met alle elementen.",
+      "Parse een formule zoals C6H12O6 echt."
+    ],
+    "next": [
+      "priemgetallen",
+      "fibonacci"
+    ],
+    "custom": false
+  },
+  {
+    "id": "weer-dashboard",
+    "title": "Weer-dashboard",
+    "emoji": "🌦️",
+    "category": "Web",
+    "level": "Gemiddeld",
+    "time": "90 min",
+    "summary": "Bouw een kleine website die het actuele weer toont.",
+    "description": "Je maakt een webpagina die live weerdata ophaalt bij Open-Meteo. Je leert routes, API's aanroepen en JSON omzetten naar HTML.",
+    "learn": [
+      "webpagina",
+      "requests",
+      "json",
+      "html"
+    ],
+    "steps": [
+      {
+        "title": "Start een webpagina",
+        "text": "Je bouwt een webpagina met HTML en JavaScript. Deze route geeft een eenvoudige pagina terug.",
+        "code": "// Start een webpagina\nconst project = 'Weer-dashboard';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Haal de temperatuur op",
+        "text": "Open-Meteo is gratis en vraagt geen sleutel. Met requests haal je JSON op.",
+        "code": "// Toon het weer op de pagina\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Toon het weer op de pagina",
+        "text": "Combineer de route en de API. Vang netwerkfouten op zodat je site niet crasht.",
+        "code": "// Toon het weer op de pagina\n// Start een webpagina\n// Weer-dashboard - EasyCodey\n// Bouw een kleine website die het actuele weer toont.\n\nconst pagina = { titel: 'Weer-dashboard', bezoekers: 0 };\n// Haal de temperatuur op\nfunction render() {\n  console.log(`<h1>${pagina.titel}</h1>`);\n  console.log(`Bezoekers: ${pagina.bezoekers}`);\n// Toon het weer op de pagina\n}\n\npagina.bezoekers++;\nrender();"
+      }
+    ],
+    "tips": [
+      "Test je route eerst zonder API en voeg daarna pas de fetch toe.",
+      "Gebruik een cache of sla de laatste meting op als je de API niet te vaak wilt aanroepen."
+    ],
+    "next": [
+      "weer-app",
+      "webscraper"
+    ],
+    "custom": false
+  },
+  {
+    "id": "flask-takenlijst",
+    "title": "Online takenlijst",
+    "emoji": "✅",
+    "category": "Web",
+    "level": "Beginner",
+    "time": "60 min",
+    "summary": "Maak een takenlijst die je in de browser kunt bijwerken.",
+    "description": "Je bouwt een kleine webpagina met een formulier en een lijst in het geheugen. Je leert POST-verzoeken en formuliervelden lezen.",
+    "learn": [
+      "webpagina",
+      "post",
+      "forms",
+      "lijsten"
+    ],
+    "steps": [
+      {
+        "title": "Toon de takenlijst",
+        "text": "Bewaar de taken in een lijst en render ze met een eenvoudige HTML-string.",
+        "code": "// Toon de takenlijst\nconst project = 'Online takenlijst';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Voeg een formulier toe",
+        "text": "Een POST-formulier stuurt de invoer naar dezelfde route.",
+        "code": "// Verwijder een taak\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Verwijder een taak",
+        "text": "Geef elke taak een nummer en laat de gebruiker dat nummer verwijderen.",
+        "code": "// Verwijder een taak\n// Toon de takenlijst\n// Online takenlijst - EasyCodey\n// Maak een takenlijst die je in de browser kunt bijwerken.\n\nconst pagina = { titel: 'Online takenlijst', bezoekers: 0 };\n// Voeg een formulier toe\nfunction render() {\n  console.log(`<h1>${pagina.titel}</h1>`);\n  console.log(`Bezoekers: ${pagina.bezoekers}`);\n// Verwijder een taak\n}\n\npagina.bezoekers++;\nrender();"
+      }
+    ],
+    "tips": [
+      "Gebruik redirect na een POST, anders voegt verversen de taak opnieuw toe.",
+      "Bewaar taken later in een JSON-bestand als je ze wilt onthouden."
+    ],
+    "next": [
+      "weer-app",
+      "webscraper"
+    ],
+    "custom": false
+  },
+  {
+    "id": "url-shortener",
+    "title": "Linkverkorter",
+    "emoji": "🔗",
+    "category": "Web",
+    "level": "Gemiddeld",
+    "time": "75 min",
+    "summary": "Maak korte links die doorverwijzen naar een lange URL.",
+    "description": "Je bouwt een URL-shortener met een dictionary en een redirect-route. Je leert willekeurige codes maken en HTTP-redirects gebruiken.",
+    "learn": [
+      "webpagina",
+      "object",
+      "random",
+      "redirect"
+    ],
+    "steps": [
+      {
+        "title": "Maak een korte code",
+        "text": "Gebruik letters en cijfers om een unieke code te maken.",
+        "code": "// Maak een korte code\nconst project = 'Linkverkorter';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Bewaar de link",
+        "text": "Een dictionary koppelt de korte code aan de lange URL.",
+        "code": "// Bewaar de link\nconst voorbeeldData = { titel: 'Mijn pagina', bezoekers: 5 };\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Verwijs door",
+        "text": "De route leest de code en stuurt de browser naar de opgeslagen URL.",
+        "code": "// Verwijs door\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Valideer de URL",
+        "text": "Controleer of de invoer met http:// of https:// begint voordat je hem opslaat.",
+        "code": "// Valideer de URL\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Laat de dictionary zien",
+        "text": "Een beheerpagina maakt je project makkelijker te testen.",
+        "code": "// Laat de dictionary zien\n// Maak een korte code\n// Linkverkorter - EasyCodey\n// Maak korte links die doorverwijzen naar een lange URL.\n// Bewaar de link\nconst pagina = { titel: 'Linkverkorter', bezoekers: 0 };\n\nfunction render() {\n// Verwijs door\nconsole.log(`<h1>${pagina.titel}</h1>`);\n  console.log(`Bezoekers: ${pagina.bezoekers}`);\n}\n// Valideer de URL\npagina.bezoekers++;\nrender();\n// Laat de dictionary zien\n// Stap 5"
+      }
+    ],
+    "tips": [
+      "Gebruik geen echte wachtwoorden of privélinks in je testdata.",
+      "Een echte dienst zou links in een database opslaan."
+    ],
+    "next": [
+      "weer-app",
+      "webscraper"
+    ],
+    "custom": false
+  },
+  {
+    "id": "markdown-blog",
+    "title": "Markdown-blog",
+    "emoji": "📝",
+    "category": "Web",
+    "level": "Gemiddeld",
+    "time": "90 min",
+    "summary": "Toon je eigen teksten als een eenvoudige blog.",
+    "description": "Je leest Markdown-bestanden uit een map en toont ze als HTML. Je leert bestanden lezen, koppen omzetten en routes met variabelen maken.",
+    "learn": [
+      "webpagina",
+      "markdown",
+      "bestanden",
+      "routes"
+    ],
+    "steps": [
+      {
+        "title": "Bewaar een blogpost",
+        "text": "Maak een map posts en zet daarin een bestand zoals hallo.md met een titel en tekst.",
+        "code": "// Bewaar een blogpost\nconst project = 'Markdown-blog';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Lees de bestanden",
+        "text": "Glob vindt alle Markdown-bestanden in een map.",
+        "code": "// Lees de bestanden\nconst voorbeeldData = { titel: 'Mijn pagina', bezoekers: 5 };\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Zet Markdown om naar HTML",
+        "text": "Voor een simpele blog vervang je koppen, vet en regels zelf.",
+        "code": "// Zet Markdown om naar HTML\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Maak een postroute",
+        "text": "De slug uit de URL bepaalt welk bestand je opent.",
+        "code": "// Maak een postroute\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Toon een index",
+        "text": "Een overzichtspagina linkt naar alle posts.",
+        "code": "// Toon een index\n// Bewaar een blogpost\n// Markdown-blog - EasyCodey\n// Toon je eigen teksten als een eenvoudige blog.\n// Lees de bestanden\nconst pagina = { titel: 'Markdown-blog', bezoekers: 0 };\n\nfunction render() {\n// Zet Markdown om naar HTML\nconsole.log(`<h1>${pagina.titel}</h1>`);\n  console.log(`Bezoekers: ${pagina.bezoekers}`);\n}\n// Maak een postroute\npagina.bezoekers++;\nrender();\n// Toon een index\n// Stap 5"
+      }
+    ],
+    "tips": [
+      "Gebruik nooit bestandsnamen rechtstreeks uit de URL zonder controle.",
+      "Voeg een datum aan de bestandsnaam toe om posts te sorteren."
+    ],
+    "next": [
+      "weer-app",
+      "webscraper"
+    ],
+    "custom": false
+  },
+  {
+    "id": "stem-app",
+    "title": "Stem-app",
+    "emoji": "🗳️",
+    "category": "Web",
+    "level": "Gemiddeld",
+    "time": "75 min",
+    "summary": "Laat bezoekers stemmen en toon de resultaten.",
+    "description": "Je bouwt een kleine peiling met webpagina. Je leert POST-data verwerken, stemmen tellen en resultaten veilig tonen.",
+    "learn": [
+      "webpagina",
+      "object",
+      "post",
+      "html"
+    ],
+    "steps": [
+      {
+        "title": "Maak de opties",
+        "text": "Bewaar de stemmen in een dictionary met een beginwaarde.",
+        "code": "// Maak de opties\nconst project = 'Stem-app';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Toon het formulier",
+        "text": "Elke optie wordt een knop met dezelfde naam.",
+        "code": "// Toon het formulier\nconst voorbeeldData = { titel: 'Mijn pagina', bezoekers: 5 };\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Tel de stem",
+        "text": "Lees de keuze uit het formulier en verhoog de teller.",
+        "code": "// Toon de resultaten\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Toon de resultaten",
+        "text": "Bereken het totaal en toon percentages.",
+        "code": "// Toon de resultaten\n// Maak de opties\n// Stem-app - EasyCodey\n// Laat bezoekers stemmen en toon de resultaten.\n// Toon het formulier\nconst pagina = { titel: 'Stem-app', bezoekers: 0 };\n\nfunction render() {\n// Tel de stem\nconsole.log(`<h1>${pagina.titel}</h1>`);\n  console.log(`Bezoekers: ${pagina.bezoekers}`);\n}\n// Toon de resultaten\npagina.bezoekers++;\nrender();"
+      }
+    ],
+    "tips": [
+      "Iedereen kan meerdere keren stemmen; dat is voor een leersite prima.",
+      "Bewaar stemmen in een bestand als je ze wilt bewaren na een herstart."
+    ],
+    "next": [
+      "weer-app",
+      "webscraper"
+    ],
+    "custom": false
+  },
+  {
+    "id": "contactformulier",
+    "title": "Contactformulier",
+    "emoji": "✉️",
+    "category": "Web",
+    "level": "Beginner",
+    "time": "45 min",
+    "summary": "Ontvang een bericht via een formulier en toon een bevestiging.",
+    "description": "Je leert formulieren verwerken, invoer controleren en foutmeldingen tonen zonder de pagina te laten crashen.",
+    "learn": [
+      "webpagina",
+      "forms",
+      "validatie",
+      "html"
+    ],
+    "steps": [
+      {
+        "title": "Bouw het formulier",
+        "text": "Gebruik namen en een verplicht e-mailveld.",
+        "code": "// Bouw het formulier\nconst project = 'Contactformulier';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Lees en controleer de invoer",
+        "text": "Verwijder spaties en controleer of alle velden gevuld zijn.",
+        "code": "// Lees en controleer de invoer\nconst voorbeeldData = { titel: 'Mijn pagina', bezoekers: 5 };\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Toon een nette bevestiging",
+        "text": "Escape de invoer voordat je hem in HTML zet.",
+        "code": "// Beperk de lengte\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Beperk de lengte",
+        "text": "Lange berichten kunnen je opslag of e-mail vol maken.",
+        "code": "// Beperk de lengte\n// Bouw het formulier\n// Contactformulier - EasyCodey\n// Ontvang een bericht via een formulier en toon een bevestiging.\n// Lees en controleer de invoer\nconst pagina = { titel: 'Contactformulier', bezoekers: 0 };\n\nfunction render() {\n// Toon een nette bevestiging\nconsole.log(`<h1>${pagina.titel}</h1>`);\n  console.log(`Bezoekers: ${pagina.bezoekers}`);\n}\n// Beperk de lengte\npagina.bezoekers++;\nrender();"
+      }
+    ],
+    "tips": [
+      "Gebruik escape() bij elke gebruikersinvoer die je in HTML toont.",
+      "Verstuur nog geen echte e-mail tijdens het testen."
+    ],
+    "next": [
+      "weer-app",
+      "webscraper"
+    ],
+    "custom": false
+  },
+  {
+    "id": "rest-api",
+    "title": "REST API voor taken",
+    "emoji": "🔌",
+    "category": "Web",
+    "level": "Gevorderd",
+    "time": "2 uur",
+    "summary": "Bouw een JSON-API die je met fetch kunt gebruiken.",
+    "description": "Je maakt een API met GET, POST, PUT en DELETE. Je leert statuscodes, JSON-antwoorden en het scheiden van data en presentatie.",
+    "learn": [
+      "webpagina",
+      "json",
+      "http",
+      "crud"
+    ],
+    "steps": [
+      {
+        "title": "Maak een JSON-endpoint",
+        "text": "webpagina zet een dictionary automatisch om naar JSON.",
+        "code": "// Maak een JSON-endpoint\nconst project = 'REST API voor taken';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Voeg een taak toe",
+        "text": "Lees JSON uit het verzoek en geef een 201-status terug.",
+        "code": "// Voeg een taak toe\nconst voorbeeldData = { titel: 'Mijn pagina', bezoekers: 5 };\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Werk een taak bij",
+        "text": "Met PUT vervang je de velden van een bestaande taak.",
+        "code": "// Werk een taak bij\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Verwijder een taak",
+        "text": "DELETE geeft vaak 204 terug: gelukt, maar geen inhoud.",
+        "code": "// Verwijder een taak\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Test met fetch",
+        "text": "Vanuit de browser kun je de API testen zonder extra tool.",
+        "code": "// Test met fetch\n// Maak een JSON-endpoint\n// REST API voor taken - EasyCodey\n// Bouw een JSON-API die je met fetch kunt gebruiken.\n// Voeg een taak toe\nconst pagina = { titel: 'REST API voor taken', bezoekers: 0 };\n\nfunction render() {\n// Werk een taak bij\nconsole.log(`<h1>${pagina.titel}</h1>`);\n  console.log(`Bezoekers: ${pagina.bezoekers}`);\n}\n// Verwijder een taak\npagina.bezoekers++;\nrender();\n// Test met fetch\n// Stap 5"
+      }
+    ],
+    "tips": [
+      "Test elke statuscode: 200, 201, 400, 404 en 204.",
+      "Een echte API gebruikt een database en authenticatie."
+    ],
+    "next": [
+      "weer-app",
+      "webscraper"
+    ],
+    "custom": false
+  },
+  {
+    "id": "login-systeem",
+    "title": "Login-systeem",
+    "emoji": "🔑",
+    "category": "Web",
+    "level": "Gevorderd",
+    "time": "2 uur",
+    "summary": "Bouw een veilige login met gehashte wachtwoorden.",
+    "description": "Je leert wachtwoorden hashen met een salt, sessies gebruiken en controleren of iemand ingelogd is. Je slaat nooit platte wachtwoorden op.",
+    "learn": [
+      "hashlib",
+      "salt",
+      "sessies",
+      "security"
+    ],
+    "steps": [
+      {
+        "title": "Hash een wachtwoord",
+        "text": "Een salt maakt elke hash uniek, ook bij hetzelfde wachtwoord.",
+        "code": "// Hash een wachtwoord\nconst project = 'Login-systeem';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Controleer een wachtwoord",
+        "text": "Hash de invoer opnieuw met de opgeslagen salt en vergelijk.",
+        "code": "// Controleer een wachtwoord\nconst voorbeeldData = { titel: 'Mijn pagina', bezoekers: 5 };\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Log de gebruiker in",
+        "text": "Bewaar alleen een gebruikersnaam in de sessie, nooit het wachtwoord.",
+        "code": "// Log de gebruiker in\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Bescherm een pagina",
+        "text": "Controleer de sessie voordat je privé-inhoud toont.",
+        "code": "// Bescherm een pagina\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Stel een geheime sleutel in",
+        "text": "Zonder geheime sleutel kan webpagina sessies niet veilig ondertekenen.",
+        "code": "// Stel een geheime sleutel in\n// Hash een wachtwoord\n// Login-systeem - EasyCodey\n// Bouw een veilige login met gehashte wachtwoorden.\n// Controleer een wachtwoord\nconst pagina = { titel: 'Login-systeem', bezoekers: 0 };\n\nfunction render() {\n// Log de gebruiker in\nconsole.log(`<h1>${pagina.titel}</h1>`);\n  console.log(`Bezoekers: ${pagina.bezoekers}`);\n}\n// Bescherm een pagina\npagina.bezoekers++;\nrender();\n// Stel een geheime sleutel in\n// Stap 5"
+      }
+    ],
+    "tips": [
+      "Gebruik nooit een echt wachtwoord in testdata.",
+      "Sla de secret key op in een omgevingsvariabele, niet in je code."
+    ],
+    "next": [
+      "weer-app",
+      "webscraper"
+    ],
+    "custom": false
+  },
+  {
+    "id": "portfolio-generator",
+    "title": "Portfolio-generator",
+    "emoji": "🖼️",
+    "category": "Web",
+    "level": "Gemiddeld",
+    "time": "90 min",
+    "summary": "Maak een portfolio-website uit een JSON-bestand.",
+    "description": "Je leest projectgegevens uit JSON en genereert een complete HTML-pagina. Je leert templates, escaping en bestanden schrijven.",
+    "learn": [
+      "json",
+      "html",
+      "templates",
+      "bestanden"
+    ],
+    "steps": [
+      {
+        "title": "Beschrijf je projecten",
+        "text": "Een lijst met dictionaries is makkelijk aan te passen.",
+        "code": "// Beschrijf je projecten\nconst project = 'Portfolio-generator';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Bouw de HTML",
+        "text": "Genereer per project een kaart met een link en tags.",
+        "code": "// Bouw de HTML\nconst voorbeeldData = { titel: 'Mijn pagina', bezoekers: 5 };\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Schrijf de pagina",
+        "text": "Met een volledige HTML-wrapper schrijf je alles naar index.html.",
+        "code": "// Schrijf de pagina\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Escape de invoer",
+        "text": "Gebruik html.escape zodat een titel met < of > de pagina niet breekt.",
+        "code": "// Escape de invoer\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Lees uit JSON",
+        "text": "Zo kun je de inhoud aanpassen zonder JavaScript te wijzigen.",
+        "code": "// Lees uit JSON\n// Beschrijf je projecten\n// Portfolio-generator - EasyCodey\n// Maak een portfolio-website uit een JSON-bestand.\n// Bouw de HTML\nconst pagina = { titel: 'Portfolio-generator', bezoekers: 0 };\n\nfunction render() {\n// Schrijf de pagina\nconsole.log(`<h1>${pagina.titel}</h1>`);\n  console.log(`Bezoekers: ${pagina.bezoekers}`);\n}\n// Escape de invoer\npagina.bezoekers++;\nrender();\n// Lees uit JSON\n// Stap 5"
+      }
+    ],
+    "tips": [
+      "Open de gegenereerde pagina in je browser en controleer alle links.",
+      "Houd de generator gescheiden van de data."
+    ],
+    "next": [
+      "weer-app",
+      "webscraper"
+    ],
+    "custom": false
+  },
+  {
+    "id": "flask-fotogalerij",
+    "title": "Fotogalerij",
+    "emoji": "📷",
+    "category": "Web",
+    "level": "Gemiddeld",
+    "time": "90 min",
+    "summary": "Upload foto's en toon ze in een galerij.",
+    "description": "Je leert bestanden uploaden, bestandsnamen veilig maken en afbeeldingen tonen. Dit is een basis voor elke media-app.",
+    "learn": [
+      "webpagina",
+      "upload",
+      "bestanden",
+      "html"
+    ],
+    "steps": [
+      {
+        "title": "Maak een uploadformulier",
+        "text": "Een formulier met enctype multipart verstuurt bestanden.",
+        "code": "// Maak een uploadformulier\nconst project = 'Fotogalerij';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Ontvang het bestand",
+        "text": "Controleer de extensie en sla het op in een uploads-map.",
+        "code": "// Ontvang het bestand\nconst voorbeeldData = { titel: 'Mijn pagina', bezoekers: 5 };\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Toon de galerij",
+        "text": "Loop over de map en maak een img-tag per bestand.",
+        "code": "// Toon de galerij\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Serveer de afbeeldingen",
+        "text": "webpagina kan een map met statische bestanden serveren.",
+        "code": "// Serveer de afbeeldingen\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Beperk de bestandsgrootte",
+        "text": "Grote uploads kunnen je schijf vullen.",
+        "code": "// Beperk de bestandsgrootte\n// Maak een uploadformulier\n// Fotogalerij - EasyCodey\n// Upload foto's en toon ze in een galerij.\n// Ontvang het bestand\nconst pagina = { titel: 'Fotogalerij', bezoekers: 0 };\n\nfunction render() {\n// Toon de galerij\nconsole.log(`<h1>${pagina.titel}</h1>`);\n  console.log(`Bezoekers: ${pagina.bezoekers}`);\n}\n// Serveer de afbeeldingen\npagina.bezoekers++;\nrender();\n// Beperk de bestandsgrootte\n// Stap 5"
+      }
+    ],
+    "tips": [
+      "Test met een kleine afbeelding.",
+      "Gebruik nooit de originele bestandsnaam zonder secure_filename()."
+    ],
+    "next": [
+      "weer-app",
+      "webscraper"
+    ],
+    "custom": false
+  },
+  {
+    "id": "flask-quiz",
+    "title": "Online quiz",
+    "emoji": "🧠",
+    "category": "Web",
+    "level": "Gemiddeld",
+    "time": "60 min",
+    "summary": "Stel vragen via de browser en houd de score bij.",
+    "description": "Je combineert een vragenlijst, een POST-formulier en een sessie. Je leert state bewaren tussen requests.",
+    "learn": [
+      "webpagina",
+      "sessies",
+      "forms",
+      "score"
+    ],
+    "steps": [
+      {
+        "title": "Maak de vragen",
+        "text": "Bewaar vraag, opties en het juiste antwoord.",
+        "code": "// Maak de vragen\nconst project = 'Online quiz';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Toon één vraag",
+        "text": "Gebruik de sessie om de huidige vraag bij te houden.",
+        "code": "// Toon één vraag\nconst voorbeeldData = { titel: 'Mijn pagina', bezoekers: 5 };\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Controleer het antwoord",
+        "text": "Vergelijk zonder hoofdletters en spaties en werk de score bij.",
+        "code": "// Start opnieuw\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Start opnieuw",
+        "text": "Een reset-route maakt de quiz opnieuw bruikbaar voor de volgende gebruiker.",
+        "code": "// Start opnieuw\n// Maak de vragen\n// Online quiz - EasyCodey\n// Stel vragen via de browser en houd de score bij.\n// Toon één vraag\nconst pagina = { titel: 'Online quiz', bezoekers: 0 };\n\nfunction render() {\n// Controleer het antwoord\nconsole.log(`<h1>${pagina.titel}</h1>`);\n  console.log(`Bezoekers: ${pagina.bezoekers}`);\n}\n// Start opnieuw\npagina.bezoekers++;\nrender();"
+      }
+    ],
+    "tips": [
+      "Toon na elk antwoord of het goed was.",
+      "Voeg meerkeuzevragen toe met radio buttons."
+    ],
+    "next": [
+      "weer-app",
+      "webscraper"
+    ],
+    "custom": false
+  },
+  {
+    "id": "recepten-app",
+    "title": "Recepten-app",
+    "emoji": "🍳",
+    "category": "Web",
+    "level": "Gemiddeld",
+    "time": "90 min",
+    "summary": "Bewaar en bekijk recepten in een kleine webapp.",
+    "description": "Je leert gegevens laden uit JSON, een formulier verwerken en een lijst met details tonen. Je werkt met een echte bestandsopslag.",
+    "learn": [
+      "webpagina",
+      "json",
+      "crud",
+      "bestanden"
+    ],
+    "steps": [
+      {
+        "title": "Laad de recepten",
+        "text": "Lees bij het starten een JSON-bestand of begin met een lege lijst.",
+        "code": "// Laad de recepten\nconst project = 'Recepten-app';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Toon het overzicht",
+        "text": "Maak een lijst met links naar elk recept.",
+        "code": "// Toon het overzicht\nconst voorbeeldData = { titel: 'Mijn pagina', bezoekers: 5 };\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Voeg een recept toe",
+        "text": "Lees de velden en voeg een dictionary toe aan de lijst.",
+        "code": "// Voeg een recept toe\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Toon een detailpagina",
+        "text": "Controleer de index voordat je een recept opzoekt.",
+        "code": "// Toon een detailpagina\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Maak een formulier",
+        "text": "Een klein formulier op de homepage maakt toevoegen mogelijk.",
+        "code": "// Maak een formulier\n// Laad de recepten\n// Recepten-app - EasyCodey\n// Bewaar en bekijk recepten in een kleine webapp.\n// Toon het overzicht\nconst pagina = { titel: 'Recepten-app', bezoekers: 0 };\n\nfunction render() {\n// Voeg een recept toe\nconsole.log(`<h1>${pagina.titel}</h1>`);\n  console.log(`Bezoekers: ${pagina.bezoekers}`);\n}\n// Toon een detailpagina\npagina.bezoekers++;\nrender();\n// Maak een formulier\n// Stap 5"
+      }
+    ],
+    "tips": [
+      "Maak een back-up van recepten.json voordat je het formaat wijzigt.",
+      "Valideer invoer ook als je later een echte database gebruikt."
+    ],
+    "next": [
+      "weer-app",
+      "webscraper"
+    ],
+    "custom": false
+  },
+  {
+    "id": "bezoekers-teller",
+    "title": "Bezoekers-teller",
+    "emoji": "📈",
+    "category": "Web",
+    "level": "Beginner",
+    "time": "40 min",
+    "summary": "Tel hoe vaak een pagina in deze sessie is bekeken.",
+    "description": "Je leert cookies en sessies gebruiken. De teller staat per browser, niet per server, en dat is precies het verschil dat je wilt begrijpen.",
+    "learn": [
+      "webpagina",
+      "sessies",
+      "cookies",
+      "teller"
+    ],
+    "steps": [
+      {
+        "title": "Zet een teller in de sessie",
+        "text": "Bij het eerste bezoek bestaat de teller nog niet.",
+        "code": "// Zet een teller in de sessie\nconst project = 'Bezoekers-teller';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Voeg een reset toe",
+        "text": "Met een aparte route wis je de sessie.",
+        "code": "// Voeg een reset toe\nconst voorbeeldData = { titel: 'Mijn pagina', bezoekers: 5 };\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Toon een unieke bezoeker",
+        "text": "Een willekeurig id in de sessie laat zien dat cookies per browser werken.",
+        "code": "// Leg het verschil uit\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Leg het verschil uit",
+        "text": "Een serverteller voor alle bezoekers vraagt gedeelde opslag, zoals een database.",
+        "code": "// Leg het verschil uit\n// Zet een teller in de sessie\n// Bezoekers-teller - EasyCodey\n// Tel hoe vaak een pagina in deze sessie is bekeken.\n// Voeg een reset toe\nconst pagina = { titel: 'Bezoekers-teller', bezoekers: 0 };\n\nfunction render() {\n// Toon een unieke bezoeker\nconsole.log(`<h1>${pagina.titel}</h1>`);\n  console.log(`Bezoekers: ${pagina.bezoekers}`);\n}\n// Leg het verschil uit\npagina.bezoekers++;\nrender();"
+      }
+    ],
+    "tips": [
+      "Sessies verdwijnen als je de cookie verwijdert.",
+      "Gebruik geen sessieteller voor echte analytics."
+    ],
+    "next": [
+      "weer-app",
+      "webscraper"
+    ],
+    "custom": false
+  },
+  {
+    "id": "wachtwoord-sterkt",
+    "title": "Wachtwoordsterkte meten",
+    "emoji": "🔒",
+    "category": "Security",
+    "level": "Beginner",
+    "time": "40 min",
+    "summary": "Beoordeel hoe sterk een wachtwoord is.",
+    "description": "Je schrijft een functie die lengte, cijfers, hoofdletters en symbolen controleert. Je leert waarom sommige wachtwoorden snel te raden zijn.",
+    "learn": [
+      "strings",
+      "functies",
+      "regex",
+      "security"
+    ],
+    "steps": [
+      {
+        "title": "Controleer de lengte",
+        "text": "Lengte is de belangrijkste factor, maar niet de enige.",
+        "code": "// Controleer de lengte\nconst project = 'Wachtwoordsterkte meten';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Controleer de tekens",
+        "text": "Gebruik any() om te kijken of er cijfers, hoofdletters en symbolen zijn.",
+        "code": "// Controleer de tekens\nconst voorbeeldData = 'Welkom123';\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Maak een eindscore",
+        "text": "Tel de soorten tekens op en geef een label terug.",
+        "code": "// Maak een eindscore\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Herken veelgebruikte wachtwoorden",
+        "text": "Een lang wachtwoord kan alsnog in een lijst met bekende wachtwoorden staan.",
+        "code": "// Herken veelgebruikte wachtwoorden\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Toon advies",
+        "text": "Geef concrete tips in plaats van alleen een cijfer.",
+        "code": "// Toon advies\n// Controleer de lengte\n// Wachtwoordsterkte meten - EasyCodey\n// Beoordeel hoe sterk een wachtwoord is.\n// Controleer de tekens\nfunction controleerInvoer(tekst) {\n// Maak een eindscore\nconst veilig = /^[a-zA-Z0-9 ]+$/.test(tekst);\n  return veilig ? 'Veilig' : 'Bevat ongebruikelijke tekens';\n// Herken veelgebruikte wachtwoorden\n}\n// Toon advies\nconst voorbeelden = ['Hallo123', '<script>'];\nvoorbeelden.forEach(v => console.log(v + ': ' + controleerInvoer(v)));"
+      }
+    ],
+    "tips": [
+      "Test met een paar voorbeelden en controleer de uitkomst handmatig.",
+      "Gebruik nooit een echt wachtwoord in je testbestand."
+    ],
+    "next": [
+      "caesar-cipher",
+      "hash-vergelijker"
+    ],
+    "custom": false
+  },
+  {
+    "id": "caesar-cipher",
+    "title": "Caesar-vercijfering",
+    "emoji": "🏛️",
+    "category": "Security",
+    "level": "Beginner",
+    "time": "45 min",
+    "summary": "Vercijfer en ontsleutel tekst met een verschuiving.",
+    "description": "Je leert hoe klassieke encryptie werkt en waarom een vaste verschuiving niet veilig is. Je oefent met strings, ord() en chr().",
+    "learn": [
+      "strings",
+      "ord",
+      "chr",
+      "encryptie"
+    ],
+    "steps": [
+      {
+        "title": "Verschuif één letter",
+        "text": "ord() geeft de lettercode en chr() maakt er weer een letter van.",
+        "code": "// Verschuif één letter\nconst project = 'Caesar-vercijfering';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Vercijfer een hele tekst",
+        "text": "Pas de verschuiving toe op elke letter.",
+        "code": "// Vercijfer een hele tekst\nconst voorbeeldData = 'Welkom123';\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Ontsleutel met dezelfde functie",
+        "text": "Terugdraaien is verschuiven met het tegenovergestelde aantal.",
+        "code": "// Ontsleutel met dezelfde functie\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Probeer alle sleutels",
+        "text": "Met 26 mogelijkheden kun je een onbekende tekst brute-forcen.",
+        "code": "// Probeer alle sleutels\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Voeg cijfers en leestekens toe",
+        "text": "Alleen letters verschuiven; de rest blijft staan.",
+        "code": "// Voeg cijfers en leestekens toe\nfunction caesar(tekst, verschuiving) {\n  return [...tekst].map(c => {\n    const code = c.charCodeAt(0);\n    if (code >= 65 && code <= 90) return String.fromCharCode((code - 65 + verschuiving) % 26 + 65);\n    if (code >= 97 && code <= 122) return String.fromCharCode((code - 97 + verschuiving) % 26 + 97);\n    return c;\n  }).join('');\n}\nconsole.log(caesar('Hallo EasyCodey', 3));"
+      }
+    ],
+    "tips": [
+      "Gebruik deze techniek alleen om te leren, niet voor echte geheimen.",
+      "Test met hoofdletters en spaties."
+    ],
+    "next": [
+      "wachtwoord-sterkt",
+      "hash-vergelijker"
+    ],
+    "custom": false
+  },
+  {
+    "id": "hash-vergelijker",
+    "title": "Hashes vergelijken",
+    "emoji": "#️⃣",
+    "category": "Security",
+    "level": "Gemiddeld",
+    "time": "45 min",
+    "summary": "Ontdek hoe hashing werkt en waarom een salt nodig is.",
+    "description": "Je berekent SHA-256-hashes en ziet dat hetzelfde wachtwoord zonder salt steeds dezelfde hash geeft. Daarna voeg je een salt toe.",
+    "learn": [
+      "hashlib",
+      "sha256",
+      "salt",
+      "security"
+    ],
+    "steps": [
+      {
+        "title": "Hash een tekst",
+        "text": "Een hash is een vaste vingerafdruk van je invoer.",
+        "code": "// Hash een tekst\nconst project = 'Hashes vergelijken';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Vergelijk twee invoeren",
+        "text": "Kleine verschillen geven een compleet andere hash.",
+        "code": "// Vergelijk twee invoeren\nconst voorbeeldData = 'Welkom123';\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Voeg een salt toe",
+        "text": "Door een willekeurige salt toe te voegen wordt elke hash anders.",
+        "code": "// Voeg een salt toe\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Controleer een wachtwoord",
+        "text": "Bewaar de salt en hash samen en vergelijk opnieuw.",
+        "code": "// Controleer een wachtwoord\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Gebruik PBKDF2",
+        "text": "Voor wachtwoorden is een langzame hash met veel iteraties beter.",
+        "code": "// Gebruik PBKDF2\n// Hash een tekst\n// Hashes vergelijken - EasyCodey\n// Ontdek hoe hashing werkt en waarom een salt nodig is.\n// Vergelijk twee invoeren\nfunction controleerInvoer(tekst) {\n// Voeg een salt toe\nconst veilig = /^[a-zA-Z0-9 ]+$/.test(tekst);\n  return veilig ? 'Veilig' : 'Bevat ongebruikelijke tekens';\n// Controleer een wachtwoord\n}\n// Gebruik PBKDF2\nconst voorbeelden = ['Hallo123', '<script>'];\nvoorbeelden.forEach(v => console.log(v + ': ' + controleerInvoer(v)));"
+      }
+    ],
+    "tips": [
+      "Gebruik hashes om te controleren, niet om tekst terug te lezen.",
+      "Voor echte wachtwoorden gebruik je een gespecialiseerde library of PBKDF2/argon2."
+    ],
+    "next": [
+      "wachtwoord-sterkt",
+      "caesar-cipher"
+    ],
+    "custom": false
+  },
+  {
+    "id": "wachtwoordkluis",
+    "title": "Lokale wachtwoordkluis",
+    "emoji": "🗄️",
+    "category": "Security",
+    "level": "Gevorderd",
+    "time": "2 uur",
+    "summary": "Bewaar geheimen versleuteld in een lokaal bestand.",
+    "description": "Je leert sleutelafleiding met PBKDF2, versleuteling met een keystream en veilig opslaan. Dit is een leerproject, geen productiekluis.",
+    "learn": [
+      "pbkdf2",
+      "xor",
+      "json",
+      "encryptie"
+    ],
+    "steps": [
+      {
+        "title": "Leid een sleutel af",
+        "text": "De master password wordt nooit opgeslagen; alleen de salt.",
+        "code": "// Leid een sleutel af\nconst project = 'Lokale wachtwoordkluis';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Maak een keystream",
+        "text": "Voor een leerproject kun je een eenvoudige XOR-keystream gebruiken.",
+        "code": "// Maak een keystream\nconst voorbeeldData = 'Welkom123';\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Versleutel tekst",
+        "text": "XOR de bytes van de tekst met de keystream.",
+        "code": "// Versleutel tekst\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Ontsleutel tekst",
+        "text": "Dezelfde bewerking draait XOR weer terug.",
+        "code": "// Ontsleutel tekst\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Sla de kluis op",
+        "text": "Bewaar alleen salt en versleutelde gegevens in JSON.",
+        "code": "// Waarschuw de gebruiker\nfunction toonExtra(tekst) {\n  console.log(tekst);\n}\ntoonExtra('Lokale wachtwoordkluis');"
+      },
+      {
+        "title": "Waarschuw de gebruiker",
+        "text": "XOR met een zelfgemaakte keystream is niet bestand tegen echte aanvallen.",
+        "code": "// Waarschuw de gebruiker\n// Leid een sleutel af\n// Lokale wachtwoordkluis - EasyCodey\n// Bewaar geheimen versleuteld in een lokaal bestand.\n// Maak een keystream\nfunction controleerInvoer(tekst) {\n// Versleutel tekst\nconst veilig = /^[a-zA-Z0-9 ]+$/.test(tekst);\n  return veilig ? 'Veilig' : 'Bevat ongebruikelijke tekens';\n// Ontsleutel tekst\n}\n// Sla de kluis op\nconst voorbeelden = ['Hallo123', '<script>'];\nvoorbeelden.forEach(v => console.log(v + ': ' + controleerInvoer(v)));\n// Waarschuw de gebruiker\n// Stap 6"
+      }
+    ],
+    "tips": [
+      "Verlies je master password niet: er is geen herstel.",
+      "Gebruik voor productie een bibliotheek zoals cryptography of een echte wachtwoordmanager."
+    ],
+    "next": [
+      "wachtwoord-sterkt",
+      "caesar-cipher"
+    ],
+    "custom": false
+  },
+  {
+    "id": "portscanner",
+    "title": "Lokale poortscanner",
+    "emoji": "🛰️",
+    "category": "Security",
+    "level": "Gevorderd",
+    "time": "90 min",
+    "summary": "Ontdek welke poorten op je eigen computer openstaan.",
+    "description": "Je leert sockets en netwerkpoorten. Je test uitsluitend je eigen machine, met een korte time-out en duidelijke waarschuwing.",
+    "learn": [
+      "socket",
+      "netwerk",
+      "poorten",
+      "time-out"
+    ],
+    "steps": [
+      {
+        "title": "Test één poort",
+        "text": "connect_ex geeft 0 als de verbinding lukt.",
+        "code": "// Test één poort\nconst project = 'Lokale poortscanner';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Scan een kleine lijst",
+        "text": "Beperk het aantal poorten zodat je niet onbedoeld veel verkeer maakt.",
+        "code": "// Scan een kleine lijst\nconst voorbeeldData = 'Welkom123';\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Gebruik een time-out",
+        "text": "Zonder time-out kan een scan lang blijven hangen.",
+        "code": "// Gebruik een time-out\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Maak een rapport",
+        "text": "Sla de resultaten overzichtelijk op.",
+        "code": "// Maak een rapport\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Voeg een waarschuwing toe",
+        "text": "Scannen mag alleen op systemen die je bezit of waarvoor je toestemming hebt.",
+        "code": "// Voeg een waarschuwing toe\n// Test één poort\n// Lokale poortscanner - EasyCodey\n// Ontdek welke poorten op je eigen computer openstaan.\n// Scan een kleine lijst\nfunction controleerInvoer(tekst) {\n// Gebruik een time-out\nconst veilig = /^[a-zA-Z0-9 ]+$/.test(tekst);\n  return veilig ? 'Veilig' : 'Bevat ongebruikelijke tekens';\n// Maak een rapport\n}\n// Voeg een waarschuwing toe\nconst voorbeelden = ['Hallo123', '<script>'];\nvoorbeelden.forEach(v => console.log(v + ': ' + controleerInvoer(v)));"
+      }
+    ],
+    "tips": [
+      "Scan nooit willekeurige websites of netwerken.",
+      "Een firewall kan een open poort alsnog blokkeren."
+    ],
+    "next": [
+      "wachtwoord-sterkt",
+      "caesar-cipher"
+    ],
+    "custom": false
+  },
+  {
+    "id": "bestand-integriteit",
+    "title": "Bestandsintegriteit",
+    "emoji": "🧾",
+    "category": "Security",
+    "level": "Gemiddeld",
+    "time": "45 min",
+    "summary": "Controleer of een bestand ongewijzigd is met een hash.",
+    "description": "Je berekent een SHA-256-hash van een bestand en vergelijkt die later opnieuw. Zo ontdek je wijzigingen of beschadigde downloads.",
+    "learn": [
+      "hashlib",
+      "bestanden",
+      "sha256",
+      "vergelijken"
+    ],
+    "steps": [
+      {
+        "title": "Hash een bestand",
+        "text": "Lees het bestand in blokken, zodat grote bestanden niet in één keer in het geheugen passen.",
+        "code": "// Hash een bestand\nconst project = 'Bestandsintegriteit';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Bewaar de hash",
+        "text": "Sla de hash op naast de download.",
+        "code": "// Bewaar de hash\nconst voorbeeldData = 'Welkom123';\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Controleer later",
+        "text": "Vergelijk de nieuwe hash met de opgeslagen waarde.",
+        "code": "// Controleer later\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Maak een rapport",
+        "text": "Toon een duidelijke melding bij een verschil.",
+        "code": "// Maak een rapport\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Test met een wijziging",
+        "text": "Pas een kopie aan en kijk of de controle faalt.",
+        "code": "// Test met een wijziging\n// Hash een bestand\n// Bestandsintegriteit - EasyCodey\n// Controleer of een bestand ongewijzigd is met een hash.\n// Bewaar de hash\nfunction controleerInvoer(tekst) {\n// Controleer later\nconst veilig = /^[a-zA-Z0-9 ]+$/.test(tekst);\n  return veilig ? 'Veilig' : 'Bevat ongebruikelijke tekens';\n// Maak een rapport\n}\n// Test met een wijziging\nconst voorbeelden = ['Hallo123', '<script>'];\nvoorbeelden.forEach(v => console.log(v + ': ' + controleerInvoer(v)));"
+      }
+    ],
+    "tips": [
+      "Een hash bewijst integriteit, niet wie het bestand heeft gemaakt.",
+      "Gebruik een aparte kopie voor je test, niet je originele bestand."
+    ],
+    "next": [
+      "wachtwoord-sterkt",
+      "caesar-cipher"
+    ],
+    "custom": false
+  },
+  {
+    "id": "phishing-quiz",
+    "title": "Phishing-quiz",
+    "emoji": "🎣",
+    "category": "Security",
+    "level": "Beginner",
+    "time": "45 min",
+    "summary": "Leer phishingberichten herkennen met een quiz.",
+    "description": "Je bouwt een quiz met voorbeeldberichten en uitleg per antwoord. Je leert letten op afzender, links, haast en vreemde verzoeken.",
+    "learn": [
+      "lijsten",
+      "object",
+      "quiz",
+      "security"
+    ],
+    "steps": [
+      {
+        "title": "Verzamel voorbeelden",
+        "text": "Gebruik verzonnen berichten, nooit echte slachtoffers.",
+        "code": "// Verzamel voorbeelden\nconst project = 'Phishing-quiz';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Stel een vraag",
+        "text": "Toon het bericht en vraag of het phishing is.",
+        "code": "// Stel een vraag\nconst voorbeeldData = 'Welkom123';\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Toon uitleg",
+        "text": "Uitleg is belangrijker dan de score.",
+        "code": "// Toon uitleg\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Houd de score bij",
+        "text": "Tel goede antwoorden en toon een eindscore.",
+        "code": "// Houd de score bij\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Voeg een leermoment toe",
+        "text": "Bespreek één regel die altijd helpt.",
+        "code": "// Voeg een leermoment toe\n// Verzamel voorbeelden\n// Phishing-quiz - EasyCodey\n// Leer phishingberichten herkennen met een quiz.\n// Stel een vraag\nfunction controleerInvoer(tekst) {\n// Toon uitleg\nconst veilig = /^[a-zA-Z0-9 ]+$/.test(tekst);\n  return veilig ? 'Veilig' : 'Bevat ongebruikelijke tekens';\n// Houd de score bij\n}\n// Voeg een leermoment toe\nconst voorbeelden = ['Hallo123', '<script>'];\nvoorbeelden.forEach(v => console.log(v + ': ' + controleerInvoer(v)));"
+      }
+    ],
+    "tips": [
+      "Gebruik geen echte e-mailadressen of namen.",
+      "Voeg berichten toe die juist betrouwbaar lijken."
+    ],
+    "next": [
+      "wachtwoord-sterkt",
+      "caesar-cipher"
+    ],
+    "custom": false
+  },
+  {
+    "id": "wachtwoordbeleid",
+    "title": "Wachtwoordbeleid controleren",
+    "emoji": "📋",
+    "category": "Security",
+    "level": "Gemiddeld",
+    "time": "50 min",
+    "summary": "Controleer een lijst wachtwoorden tegen een beleid.",
+    "description": "Je leest wachtwoorden in, controleert regels en schrijft een rapport. Je leert veilig omgaan met gevoelige invoer en duidelijke foutmeldingen.",
+    "learn": [
+      "validatie",
+      "lijsten",
+      "rapport",
+      "security"
+    ],
+    "steps": [
+      {
+        "title": "Definieer het beleid",
+        "text": "Maak de regels expliciet en testbaar.",
+        "code": "// Definieer het beleid\nconst project = 'Wachtwoordbeleid controleren';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Controleer één wachtwoord",
+        "text": "Toon welke regels niet kloppen.",
+        "code": "// Controleer één wachtwoord\nconst voorbeeldData = 'Welkom123';\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Verwerk een lijst",
+        "text": "Lees nooit wachtwoorden uit een bestand dat je gaat delen.",
+        "code": "// Verwerk een lijst\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Tel de resultaten",
+        "text": "Een samenvatting maakt het rapport bruikbaar.",
+        "code": "// Tel de resultaten\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Geef geen wachtwoord terug",
+        "text": "Print nooit het wachtwoord zelf in een log.",
+        "code": "// Geef geen wachtwoord terug\n// Definieer het beleid\n// Wachtwoordbeleid controleren - EasyCodey\n// Controleer een lijst wachtwoorden tegen een beleid.\n// Controleer één wachtwoord\nfunction controleerInvoer(tekst) {\n// Verwerk een lijst\nconst veilig = /^[a-zA-Z0-9 ]+$/.test(tekst);\n  return veilig ? 'Veilig' : 'Bevat ongebruikelijke tekens';\n// Tel de resultaten\n}\n// Geef geen wachtwoord terug\nconst voorbeelden = ['Hallo123', '<script>'];\nvoorbeelden.forEach(v => console.log(v + ': ' + controleerInvoer(v)));"
+      }
+    ],
+    "tips": [
+      "Gebruik verzonnen testwachtwoorden.",
+      "Een wachtwoordbeleid alleen is niet genoeg; gebruik ook een wachtwoordmanager."
+    ],
+    "next": [
+      "wachtwoord-sterkt",
+      "caesar-cipher"
+    ],
+    "custom": false
+  },
+  {
+    "id": "sleutel-uitwisseling",
+    "title": "Sleutel uitwisselen",
+    "emoji": "🤝",
+    "category": "Security",
+    "level": "Gevorderd",
+    "time": "2 uur",
+    "summary": "Simuleer Diffie-Hellman met kleine getallen.",
+    "description": "Je leert hoe twee partijen een gedeelde sleutel kunnen maken zonder die over het netwerk te sturen. Je gebruikt machtsverheffing modulo een priemgetal.",
+    "learn": [
+      "modulo",
+      "priemgetallen",
+      "encryptie",
+      "wiskunde"
+    ],
+    "steps": [
+      {
+        "title": "Kies publieke waarden",
+        "text": "Een priemgetal en een grondtal mogen openbaar zijn.",
+        "code": "// Kies publieke waarden\nconst project = 'Sleutel uitwisselen';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Kies privésleutels",
+        "text": "Alice en Bob houden hun eigen getal geheim.",
+        "code": "// Kies privésleutels\nconst voorbeeldData = 'Welkom123';\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Bereken de publieke sleutels",
+        "text": "Stuur alleen deze waarden over het netwerk.",
+        "code": "// Bereken de publieke sleutels\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Bereken de gedeelde sleutel",
+        "text": "Beide partijen komen op hetzelfde getal uit.",
+        "code": "// Bereken de gedeelde sleutel\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Maak het groter",
+        "text": "Kleine getallen zijn makkelijk te kraken; echte systemen gebruiken enorme priemgetallen.",
+        "code": "// Maak het groter\n// Kies publieke waarden\n// Sleutel uitwisselen - EasyCodey\n// Simuleer Diffie-Hellman met kleine getallen.\n// Kies privésleutels\nfunction controleerInvoer(tekst) {\n// Bereken de publieke sleutels\nconst veilig = /^[a-zA-Z0-9 ]+$/.test(tekst);\n  return veilig ? 'Veilig' : 'Bevat ongebruikelijke tekens';\n// Bereken de gedeelde sleutel\n}\n// Maak het groter\nconst voorbeelden = ['Hallo123', '<script>'];\nvoorbeelden.forEach(v => console.log(v + ': ' + controleerInvoer(v)));"
+      }
+    ],
+    "tips": [
+      "Laat zien dat een meeluisteraar de publieke waarden ziet maar de geheimen niet.",
+      "Gebruik geen zelfgemaakte crypto in echte toepassingen."
+    ],
+    "next": [
+      "wachtwoord-sterkt",
+      "caesar-cipher"
+    ],
+    "custom": false
+  },
+  {
+    "id": "log-analyse",
+    "title": "Verdachte logins vinden",
+    "emoji": "🕵️",
+    "category": "Security",
+    "level": "Gemiddeld",
+    "time": "60 min",
+    "summary": "Analyseer een logbestand op mislukte inlogpogingen.",
+    "description": "Je leert logregels parseren, tellen per IP en een eenvoudige drempel instellen. Dit is een eerste stap richting security monitoring.",
+    "learn": [
+      "bestanden",
+      "object",
+      "parsen",
+      "security"
+    ],
+    "steps": [
+      {
+        "title": "Maak testlogregels",
+        "text": "Gebruik verzonnen regels met tijd, IP en resultaat.",
+        "code": "// Maak testlogregels\nconst project = 'Verdachte logins vinden';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Tel mislukte pogingen per IP",
+        "text": "Splits de regel en gebruik een dictionary als teller.",
+        "code": "// Tel mislukte pogingen per IP\nconst voorbeeldData = 'Welkom123';\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Stel een drempel in",
+        "text": "Meld alleen IP's met drie of meer mislukte pogingen.",
+        "code": "// Stel een drempel in\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Lees een echt bestand",
+        "text": "Gebruik foutenafhandeling voor regels die niet het verwachte formaat hebben.",
+        "code": "// Lees een echt bestand\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Maak een rapport",
+        "text": "Sorteer op aantal pogingen en toon de top.",
+        "code": "// Maak een rapport\n// Maak testlogregels\n// Verdachte logins vinden - EasyCodey\n// Analyseer een logbestand op mislukte inlogpogingen.\n// Tel mislukte pogingen per IP\nfunction controleerInvoer(tekst) {\n// Stel een drempel in\nconst veilig = /^[a-zA-Z0-9 ]+$/.test(tekst);\n  return veilig ? 'Veilig' : 'Bevat ongebruikelijke tekens';\n// Lees een echt bestand\n}\n// Maak een rapport\nconst voorbeelden = ['Hallo123', '<script>'];\nvoorbeelden.forEach(v => console.log(v + ': ' + controleerInvoer(v)));"
+      }
+    ],
+    "tips": [
+      "Gebruik alleen je eigen testlogs of geanonimiseerde data.",
+      "Een hoog aantal mislukte logins kan ook een gebruiker zijn die zijn wachtwoord vergeet."
+    ],
+    "next": [
+      "wachtwoord-sterkt",
+      "caesar-cipher"
+    ],
+    "custom": false
+  },
+  {
+    "id": "rekenmachine-gui",
+    "title": "Rekenmachine met venster",
+    "emoji": "🧮",
+    "category": "GUI",
+    "level": "Beginner",
+    "time": "60 min",
+    "summary": "Bouw een echte rekenmachine met knoppen en een scherm.",
+    "description": "Je maakt met HTML en JavaScript een venster met een invoerveld en knoppen. Je leert widgets plaatsen, klikken afhandelen en rekenen met invoer.",
+    "learn": [
+      "HTML en JavaScript",
+      "grid",
+      "lambda",
+      "functies"
+    ],
+    "steps": [
+      {
+        "title": "Maak het venster",
+        "text": "HTML en JavaScript zit standaard bij JavaScript. Maak eerst een venster met een titel en een invoerveld.",
+        "code": "// Maak het venster\nconst project = 'Rekenmachine met venster';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Voeg knoppen toe",
+        "text": "Een grid met rijen en kolommen houdt de knoppen netjes uitgelijnd.",
+        "code": "// Voeg knoppen toe\nconst voorbeeldData = { titel: 'Mijn venster', breedte: 400, hoogte: 300 };\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Bereken het resultaat",
+        "text": "eval is hier alleen veilig omdat je zelf de invoer via knoppen beperkt. Controleer de tekens extra.",
+        "code": "// Bereken het resultaat\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Maak het venster schaalbaar",
+        "text": "Met weight krijgen rijen en kolommen dezelfde ruimte.",
+        "code": "// Maak het venster schaalbaar\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Voeg een wis-knop toe",
+        "text": "Een extra knop maakt de rekenmachine bruikbaar.",
+        "code": "// Voeg een wis-knop toe\nfunction reken(a, b, op) {\n  switch (op) {\n    case '+': return a + b;\n    case '-': return a - b;\n    case '*': return a * b;\n    case '/': return b === 0 ? 'Kan niet delen door 0' : a / b;\n  }\n}\nconsole.log(reken(6, 3, '+'));\nconsole.log(reken(6, 3, '/'));"
+      }
+    ],
+    "tips": [
+      "Gebruik nooit eval op vrije tekst van een gebruiker.",
+      "Test ook delen door nul en meerdere punten."
+    ],
+    "next": [
+      "pomodoro-timer",
+      "todo-gui"
+    ],
+    "custom": false
+  },
+  {
+    "id": "todo-gui",
+    "title": "Takenlijst met venster",
+    "emoji": "📝",
+    "category": "GUI",
+    "level": "Beginner",
+    "time": "50 min",
+    "summary": "Maak een takenlijst die je met knoppen beheert.",
+    "description": "Je leert een Listbox, Entry en knoppen combineren. Je voegt taken toe, verwijdert ze en vinkt ze af.",
+    "learn": [
+      "HTML en JavaScript",
+      "listbox",
+      "entry",
+      "events"
+    ],
+    "steps": [
+      {
+        "title": "Bouw de basis",
+        "text": "Een invoerveld, een lijst en drie knoppen vormen de hele app.",
+        "code": "// Bouw de basis\nconst project = 'Takenlijst met venster';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Voeg een taak toe",
+        "text": "Lees de invoer, controleer op lege tekst en wis daarna het veld.",
+        "code": "// Voeg een taak toe\nconst voorbeeldData = { titel: 'Mijn venster', breedte: 400, hoogte: 300 };\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Verwijder de selectie",
+        "text": "Met curselection weet je welk item geselecteerd is.",
+        "code": "// Verwijder de selectie\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Markeer als klaar",
+        "text": "Een prefix in de lijst is genoeg voor een eerste versie.",
+        "code": "// Markeer als klaar\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Bewaar de taken",
+        "text": "Sla de lijst op in een tekstbestand en lees hem bij het starten.",
+        "code": "// Bewaar de taken\n// Bouw de basis\n// Takenlijst met venster - EasyCodey\n// Maak een takenlijst die je met knoppen beheert.\n// Voeg een taak toe\nconst venster = { titel: 'Takenlijst met venster', breedte: 400, hoogte: 300 };\n\nfunction teken() {\n// Verwijder de selectie\nconsole.log(`${venster.titel} (${venster.breedte}x${venster.hoogte})`);\n}\n// Markeer als klaar\nfunction voegKnop(label) {\n  console.log('Knop toegevoegd: ' + label);\n}\n// Bewaar de taken\nteken();\nvoegKnop('Start');"
+      }
+    ],
+    "tips": [
+      "Test met een lege invoer en een lege lijst.",
+      "Gebruik een checkbox of prefix voor afgeronde taken."
+    ],
+    "next": [
+      "pomodoro-timer",
+      "rekenmachine-gui"
+    ],
+    "custom": false
+  },
+  {
+    "id": "klok-gui",
+    "title": "Digitale klok",
+    "emoji": "🕰️",
+    "category": "GUI",
+    "level": "Beginner",
+    "time": "40 min",
+    "summary": "Toon de live tijd in een eigen venster.",
+    "description": "Je leert hoe je een GUI elke seconde laat verversen met setTimeout(). Je maakt een digitale klok met datum.",
+    "learn": [
+      "HTML en JavaScript",
+      "after",
+      "datetime",
+      "labels"
+    ],
+    "steps": [
+      {
+        "title": "Maak een groot label",
+        "text": "Een Label met een groot lettertype is het hele scherm.",
+        "code": "// Maak een groot label\nconst project = 'Digitale klok';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Toon de tijd",
+        "text": "strftime maakt een nette tijdsnotatie.",
+        "code": "// Toon de tijd\nconst voorbeeldData = { titel: 'Mijn venster', breedte: 400, hoogte: 300 };\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Voeg de datum toe",
+        "text": "Een tweede label toont de datum in het Nederlands.",
+        "code": "// Voeg de datum toe\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Maak het scherm altijd bovenaan",
+        "text": "Een optionele instelling die handig is tijdens het leren.",
+        "code": "// Maak het scherm altijd bovenaan\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Voeg een stopknop toe",
+        "text": "Met een vlag kun je de updates netjes stoppen.",
+        "code": "// Voeg een stopknop toe\n// Maak een groot label\n// Digitale klok - EasyCodey\n// Toon de live tijd in een eigen venster.\n// Toon de tijd\nconst venster = { titel: 'Digitale klok', breedte: 400, hoogte: 300 };\n\nfunction teken() {\n// Voeg de datum toe\nconsole.log(`${venster.titel} (${venster.breedte}x${venster.hoogte})`);\n}\n// Maak het scherm altijd bovenaan\nfunction voegKnop(label) {\n  console.log('Knop toegevoegd: ' + label);\n}\n// Voeg een stopknop toe\nteken();\nvoegKnop('Start');"
+      }
+    ],
+    "tips": [
+      "Gebruik after() in plaats van time.sleep in een GUI.",
+      "Test de klok na middernacht niet handmatig; vertrouw op datetime."
+    ],
+    "next": [
+      "pomodoro-timer",
+      "rekenmachine-gui"
+    ],
+    "custom": false
+  },
+  {
+    "id": "weer-gui",
+    "title": "Weervenster",
+    "emoji": "🌤️",
+    "category": "GUI",
+    "level": "Gemiddeld",
+    "time": "75 min",
+    "summary": "Haal het weer op en toon het in een eigen venster.",
+    "description": "Je combineert HTML en JavaScript met requests. Je leert een API aanroepen, JSON lezen en het resultaat netjes tonen.",
+    "learn": [
+      "HTML en JavaScript",
+      "requests",
+      "json",
+      "threading"
+    ],
+    "steps": [
+      {
+        "title": "Bouw het venster",
+        "text": "Een titel, een knop en een tekstvak zijn genoeg.",
+        "code": "// Bouw het venster\nconst project = 'Weervenster';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Haal de gegevens op",
+        "text": "Open-Meteo heeft geen sleutel nodig. Gebruik een korte time-out.",
+        "code": "// Haal de gegevens op\nconst voorbeeldData = { titel: 'Mijn venster', breedte: 400, hoogte: 300 };\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Werk de labels bij",
+        "text": "Doe het netwerkverzoek in een thread, anders bevriest het venster.",
+        "code": "// Werk de labels bij\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Koppel de knop",
+        "text": "Een knop start het vernieuwen.",
+        "code": "// Koppel de knop\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Toon de laatste update",
+        "text": "Een tijdstempel maakt de gegevens betrouwbaarder.",
+        "code": "// Toon de laatste update\n// Bouw het venster\n// Weervenster - EasyCodey\n// Haal het weer op en toon het in een eigen venster.\n// Haal de gegevens op\nconst venster = { titel: 'Weervenster', breedte: 400, hoogte: 300 };\n\nfunction teken() {\n// Werk de labels bij\nconsole.log(`${venster.titel} (${venster.breedte}x${venster.hoogte})`);\n}\n// Koppel de knop\nfunction voegKnop(label) {\n  console.log('Knop toegevoegd: ' + label);\n}\n// Toon de laatste update\nteken();\nvoegKnop('Start');"
+      }
+    ],
+    "tips": [
+      "Test de foutmelding door de URL tijdelijk fout te typen.",
+      "Roep een API niet bij elke toetsaanslag aan."
+    ],
+    "next": [
+      "pomodoro-timer",
+      "rekenmachine-gui"
+    ],
+    "custom": false
+  },
+  {
+    "id": "tekst-editor",
+    "title": "Kleine tekstverwerker",
+    "emoji": "📄",
+    "category": "GUI",
+    "level": "Gemiddeld",
+    "time": "90 min",
+    "summary": "Maak een editor met openen, opslaan en een menubalk.",
+    "description": "Je leert een Text-widget, menu's en bestandsdialogen gebruiken. Dit is een echte desktop-app in miniatuur.",
+    "learn": [
+      "HTML en JavaScript",
+      "text",
+      "filedialog",
+      "menu"
+    ],
+    "steps": [
+      {
+        "title": "Maak het tekstvak",
+        "text": "Een Text-widget vult het venster en groeit mee.",
+        "code": "// Maak het tekstvak\nconst project = 'Kleine tekstverwerker';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Open een bestand",
+        "text": "filedialog vraagt de gebruiker om een bestand.",
+        "code": "// Open een bestand\nconst voorbeeldData = { titel: 'Mijn venster', breedte: 400, hoogte: 300 };\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Sla het bestand op",
+        "text": "Vraag een pad en schrijf de inhoud weg.",
+        "code": "// Sla het bestand op\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Voeg een menubalk toe",
+        "text": "Menu's houden de app overzichtelijk.",
+        "code": "// Voeg een menubalk toe\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Waarschuw bij sluiten",
+        "text": "Voorkom dat iemand per ongeluk werk verliest.",
+        "code": "// Waarschuw bij sluiten\n// Maak het tekstvak\n// Kleine tekstverwerker - EasyCodey\n// Maak een editor met openen, opslaan en een menubalk.\n// Open een bestand\nconst venster = { titel: 'Kleine tekstverwerker', breedte: 400, hoogte: 300 };\n\nfunction teken() {\n// Sla het bestand op\nconsole.log(`${venster.titel} (${venster.breedte}x${venster.hoogte})`);\n}\n// Voeg een menubalk toe\nfunction voegKnop(label) {\n  console.log('Knop toegevoegd: ' + label);\n}\n// Waarschuw bij sluiten\nteken();\nvoegKnop('Start');"
+      }
+    ],
+    "tips": [
+      "Test met een bestand met emoji's en Nederlandse tekens.",
+      "Gebruik utf-8 bij lezen en schrijven."
+    ],
+    "next": [
+      "pomodoro-timer",
+      "rekenmachine-gui"
+    ],
+    "custom": false
+  },
+  {
+    "id": "fotoviewer",
+    "title": "Fotoviewer",
+    "emoji": "🖼️",
+    "category": "GUI",
+    "level": "Gemiddeld",
+    "time": "70 min",
+    "summary": "Bekijk afbeeldingen uit een map met een volgende-knop.",
+    "description": "Je leert Canvas gebruiken om afbeeldingen te schalen, en je bouwt een eenvoudige gallerij met navigatie.",
+    "learn": [
+      "HTML en JavaScript",
+      "Canvas",
+      "afbeeldingen",
+      "navigatie"
+    ],
+    "steps": [
+      {
+        "title": "Installeer Canvas",
+        "text": "Canvas is de standaardbibliotheek voor afbeeldingen in JavaScript.",
+        "code": "// Installeer Canvas\nconst project = 'Fotoviewer';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Laad een afbeelding",
+        "text": "ImageTk maakt van een afbeelding een widget die HTML en JavaScript begrijpt.",
+        "code": "// Laad een afbeelding\nconst voorbeeldData = { titel: 'Mijn venster', breedte: 400, hoogte: 300 };\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Lees een hele map",
+        "text": "Sorteer de bestanden zodat de volgorde voorspelbaar is.",
+        "code": "// Lees een hele map\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Toon de volgende foto",
+        "text": "Verhoog de index en houd hem binnen de lijst.",
+        "code": "// Toon de volgende foto\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Toon de bestandsnaam",
+        "text": "Een label met de naam maakt de viewer af.",
+        "code": "// Toon de bestandsnaam\n// Installeer Canvas\n// Fotoviewer - EasyCodey\n// Bekijk afbeeldingen uit een map met een volgende-knop.\n// Laad een afbeelding\nconst venster = { titel: 'Fotoviewer', breedte: 400, hoogte: 300 };\n\nfunction teken() {\n// Lees een hele map\nconsole.log(`${venster.titel} (${venster.breedte}x${venster.hoogte})`);\n}\n// Toon de volgende foto\nfunction voegKnop(label) {\n  console.log('Knop toegevoegd: ' + label);\n}\n// Toon de bestandsnaam\nteken();\nvoegKnop('Start');"
+      }
+    ],
+    "tips": [
+      "Test met één afbeelding en met een lege map.",
+      "Bewaar een verwijzing naar PhotoImage, anders verdwijnt de afbeelding."
+    ],
+    "next": [
+      "pomodoro-timer",
+      "rekenmachine-gui"
+    ],
+    "custom": false
+  },
+  {
+    "id": "boodschappen-gui",
+    "title": "Boodschappenlijst",
+    "emoji": "🛒",
+    "category": "GUI",
+    "level": "Beginner",
+    "time": "45 min",
+    "summary": "Maak een boodschappenlijst met aantallen en een totaal.",
+    "description": "Je leert invoervelden combineren en een lijst met prijzen bijhouden. Je oefent met floats en nette bedragen.",
+    "learn": [
+      "HTML en JavaScript",
+      "floats",
+      "lijsten",
+      "formatteren"
+    ],
+    "steps": [
+      {
+        "title": "Maak de velden",
+        "text": "Naam, aantal en prijs krijgen elk een eigen invoerveld.",
+        "code": "// Maak de velden\nconst project = 'Boodschappenlijst';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Voeg een product toe",
+        "text": "Zet de invoer om naar een getal en toon een regel.",
+        "code": "// Voeg een product toe\nconst voorbeeldData = { titel: 'Mijn venster', breedte: 400, hoogte: 300 };\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Bereken het totaal",
+        "text": "Loop door de regels en tel de bedragen op.",
+        "code": "// Bereken het totaal\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Maak het overzicht af",
+        "text": "Een totaal-label en een wis-knop ronden de app af.",
+        "code": "// Maak het overzicht af\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Valideer de prijs",
+        "text": "Ondersteun zowel 1,50 als 1.50.",
+        "code": "// Valideer de prijs\n// Maak de velden\n// Boodschappenlijst - EasyCodey\n// Maak een boodschappenlijst met aantallen en een totaal.\n// Voeg een product toe\nconst venster = { titel: 'Boodschappenlijst', breedte: 400, hoogte: 300 };\n\nfunction teken() {\n// Bereken het totaal\nconsole.log(`${venster.titel} (${venster.breedte}x${venster.hoogte})`);\n}\n// Maak het overzicht af\nfunction voegKnop(label) {\n  console.log('Knop toegevoegd: ' + label);\n}\n// Valideer de prijs\nteken();\nvoegKnop('Start');"
+      }
+    ],
+    "tips": [
+      "Test met een leeg veld en met tekst in het prijsveld.",
+      "Rond bedragen pas op het einde af."
+    ],
+    "next": [
+      "pomodoro-timer",
+      "rekenmachine-gui"
+    ],
+    "custom": false
+  },
+  {
+    "id": "quiz-gui",
+    "title": "Quiz met knoppen",
+    "emoji": "❓",
+    "category": "GUI",
+    "level": "Gemiddeld",
+    "time": "75 min",
+    "summary": "Bouw een quiz met meerkeuzevragen in een venster.",
+    "description": "Je leert een vragenlijst doorlopen, knoppen hergebruiken en de score bijhouden zonder de app opnieuw te starten.",
+    "learn": [
+      "HTML en JavaScript",
+      "lijsten",
+      "state",
+      "knoppen"
+    ],
+    "steps": [
+      {
+        "title": "Zet de vragen klaar",
+        "text": "Elke vraag heeft tekst, opties en het juiste antwoord.",
+        "code": "// Zet de vragen klaar\nconst project = 'Quiz met knoppen';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Toon een vraag",
+        "text": "Verwijder oude knoppen en maak nieuwe knoppen per optie.",
+        "code": "// Toon een vraag\nconst voorbeeldData = { titel: 'Mijn venster', breedte: 400, hoogte: 300 };\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Controleer het antwoord",
+        "text": "Vergelijk de gekozen optie en ga verder.",
+        "code": "// Controleer het antwoord\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Toon het einde",
+        "text": "Laat de score zien en bied opnieuw beginnen aan.",
+        "code": "// Toon het einde\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Start de quiz",
+        "text": "Roep de eerste vraag aan voordat mainloop begint.",
+        "code": "// Start de quiz\n// Zet de vragen klaar\n// Quiz met knoppen - EasyCodey\n// Bouw een quiz met meerkeuzevragen in een venster.\n// Toon een vraag\nconst venster = { titel: 'Quiz met knoppen', breedte: 400, hoogte: 300 };\n\nfunction teken() {\n// Controleer het antwoord\nconsole.log(`${venster.titel} (${venster.breedte}x${venster.hoogte})`);\n}\n// Toon het einde\nfunction voegKnop(label) {\n  console.log('Knop toegevoegd: ' + label);\n}\n// Start de quiz\nteken();\nvoegKnop('Start');"
+      }
+    ],
+    "tips": [
+      "Test met één vraag en met veel vragen.",
+      "Gebruik een lambda met standaardargument voor de gekozen optie."
+    ],
+    "next": [
+      "pomodoro-timer",
+      "rekenmachine-gui"
+    ],
+    "custom": false
+  },
+  {
+    "id": "pixel-tekenen",
+    "title": "Pixel-tekenprogramma",
+    "emoji": "🟦",
+    "category": "GUI",
+    "level": "Gemiddeld",
+    "time": "90 min",
+    "summary": "Teken pixel voor pixel op een raster.",
+    "description": "Je leert een Canvas gebruiken, muisklikken omzetten naar vakjes en een palet maken. Je bouwt een mini-tekenprogramma.",
+    "learn": [
+      "HTML en JavaScript",
+      "canvas",
+      "muis",
+      "raster"
+    ],
+    "steps": [
+      {
+        "title": "Maak een raster",
+        "text": "Teken een grid van vierkanten op een Canvas.",
+        "code": "// Maak een raster\nconst project = 'Pixel-tekenprogramma';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Kleur een vakje",
+        "text": "Bereken het vakje op basis van de muispositie.",
+        "code": "// Kleur een vakje\nconst voorbeeldData = { titel: 'Mijn venster', breedte: 400, hoogte: 300 };\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Sleep om te tekenen",
+        "text": "Koppel ook de muisbeweging terwijl de knop ingedrukt is.",
+        "code": "// Sleep om te tekenen\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Voeg een palet toe",
+        "text": "Knoppen kiezen een kleur uit een kleine lijst.",
+        "code": "// Voeg een palet toe\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Wis het canvas",
+        "text": "Een wis-knop maakt opnieuw beginnen mogelijk.",
+        "code": "// Wis het canvas\n// Maak een raster\n// Pixel-tekenprogramma - EasyCodey\n// Teken pixel voor pixel op een raster.\n// Kleur een vakje\nconst venster = { titel: 'Pixel-tekenprogramma', breedte: 400, hoogte: 300 };\n\nfunction teken() {\n// Sleep om te tekenen\nconsole.log(`${venster.titel} (${venster.breedte}x${venster.hoogte})`);\n}\n// Voeg een palet toe\nfunction voegKnop(label) {\n  console.log('Knop toegevoegd: ' + label);\n}\n// Wis het canvas\nteken();\nvoegKnop('Start');"
+      }
+    ],
+    "tips": [
+      "Test op een hoge resolutie; gebruik vaste vakgroottes.",
+      "Bewaar je tekening later als afbeelding met de canvas-postscript."
+    ],
+    "next": [
+      "pomodoro-timer",
+      "rekenmachine-gui"
+    ],
+    "custom": false
+  },
+  {
+    "id": "systeem-dashboard",
+    "title": "Systeemdashboard",
+    "emoji": "📊",
+    "category": "GUI",
+    "level": "Gevorderd",
+    "time": "2 uur",
+    "summary": "Toon live je CPU, geheugen en schijfgebruik.",
+    "description": "Je leert psutil gebruiken en een dashboard bouwen dat zichzelf elke seconde ververst. Je oefent met metingen en nette visualisaties.",
+    "learn": [
+      "psutil",
+      "HTML en JavaScript",
+      "metingen",
+      "after"
+    ],
+    "steps": [
+      {
+        "title": "Installeer psutil",
+        "text": "psutil leest systeeminformatie op Windows, macOS en Linux.",
+        "code": "// Installeer psutil\nconst project = 'Systeemdashboard';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Lees de metingen",
+        "text": "Vraag CPU en geheugen op en maak ze leesbaar.",
+        "code": "// Lees de metingen\nconst voorbeeldData = { titel: 'Mijn venster', breedte: 400, hoogte: 300 };\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Bouw de labels",
+        "text": "Elke meting krijgt een label en een voortgangsbalk.",
+        "code": "// Bouw de labels\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Ververs elke seconde",
+        "text": "setTimeout() houdt de GUI responsief.",
+        "code": "// Ververs elke seconde\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Maak een waarschuwing",
+        "text": "Kleur rood boven 85 procent.",
+        "code": "// Maak een waarschuwing\n// Installeer psutil\n// Systeemdashboard - EasyCodey\n// Toon live je CPU, geheugen en schijfgebruik.\n// Lees de metingen\nconst venster = { titel: 'Systeemdashboard', breedte: 400, hoogte: 300 };\n\nfunction teken() {\n// Bouw de labels\nconsole.log(`${venster.titel} (${venster.breedte}x${venster.hoogte})`);\n}\n// Ververs elke seconde\nfunction voegKnop(label) {\n  console.log('Knop toegevoegd: ' + label);\n}\n// Maak een waarschuwing\nteken();\nvoegKnop('Start');"
+      }
+    ],
+    "tips": [
+      "Gebruik interval=None alleen na de eerste meting; anders krijg je 0.",
+      "Test op je eigen computer, niet op een gedeelde server."
+    ],
+    "next": [
+      "pomodoro-timer",
+      "rekenmachine-gui"
+    ],
+    "custom": false
+  },
+  {
+    "id": "turtle-schilderij",
+    "title": "Turtle-schilderij",
+    "emoji": "🐢",
+    "category": "Kunst & Creatief",
+    "level": "Beginner",
+    "time": "45 min",
+    "summary": "Laat een schildpad een kleurrijk kunstwerk tekenen.",
+    "description": "Je leert turtle gebruiken, lussen combineren en kleuren kiezen. Kleine veranderingen in de hoek geven compleet andere kunst.",
+    "learn": [
+      "turtle",
+      "lussen",
+      "kleuren",
+      "random"
+    ],
+    "steps": [
+      {
+        "title": "Start turtle",
+        "text": "Turtle opent een tekenvenster en tekent met een pen.",
+        "code": "// Start turtle\nconst project = 'Turtle-schilderij';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Teken een spiraal",
+        "text": "Een lus met een steeds grotere stap maakt een spiraal.",
+        "code": "// Teken een spiraal\nconst voorbeeldData = ['#ff6b4a', '#1f5eff', '#0f9d58'];\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Voeg willekeur toe",
+        "text": "Random maakt elk kunstwerk uniek.",
+        "code": "// Voeg willekeur toe\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Bewaar het resultaat",
+        "text": "Sla je kunstwerk op als afbeelding.",
+        "code": "// Bewaar het resultaat\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Experimenteer met kleuren",
+        "text": "Gebruik een eigen palet in plaats van de standaardkleuren.",
+        "code": "// Experimenteer met kleuren\n// Start turtle\n// Turtle-schilderij - EasyCodey\n// Laat een schildpad een kleurrijk kunstwerk tekenen.\n// Teken een spiraal\nconst kleuren = ['#ff6b4a', '#1f5eff', '#0f9d58'];\n\nfunction maakPatroon(aantal) {\n// Voeg willekeur toe\nreturn Array.from({ length: aantal }, (_, i) => kleuren[i % kleuren.length]);\n}\n// Bewaar het resultaat\nconsole.log('Turtle-schilderij');\nconsole.log(maakPatroon(9).join(' '));\n// Experimenteer met kleuren\n// Stap 5"
+      }
+    ],
+    "tips": [
+      "Zet de snelheid op 0 voor grote tekeningen.",
+      "Bewaar tussenversies met een screenshot voordat je verder experimenteert."
+    ],
+    "next": [
+      "ascii-kunst",
+      "kleurenpalet"
+    ],
+    "custom": false
+  },
+  {
+    "id": "ascii-kunst",
+    "title": "ASCII-kunst",
+    "emoji": "🔤",
+    "category": "Kunst & Creatief",
+    "level": "Beginner",
+    "time": "40 min",
+    "summary": "Maak letters en patronen met alleen teksttekens.",
+    "description": "Je leert werken met tekst, lussen en eenvoudige vormen. Je bouwt een generator die tekst omzet naar een patroon.",
+    "learn": [
+      "strings",
+      "lussen",
+      "print",
+      "tekst"
+    ],
+    "steps": [
+      {
+        "title": "Teken een driehoek",
+        "text": "Een lus met een groeiend aantal sterren maakt een driehoek.",
+        "code": "// Teken een driehoek\nconst project = 'ASCII-kunst';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Maak een tekstbanner",
+        "text": "Herhaal elk teken en voeg een rand toe.",
+        "code": "// Maak een tekstbanner\nconst voorbeeldData = ['#ff6b4a', '#1f5eff', '#0f9d58'];\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Lees tekst van de gebruiker",
+        "text": "Gebruik een korte vraag en val terug op een standaardtekst.",
+        "code": "// Lees tekst van de gebruiker\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Maak een patroon",
+        "text": "Combineer meerdere tekens tot een herhaalbaar motief.",
+        "code": "// Maak een patroon\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Bewaar je kunst",
+        "text": "Schrijf de uitvoer naar een tekstbestand.",
+        "code": "// Bewaar je kunst\n// Teken een driehoek\n// ASCII-kunst - EasyCodey\n// Maak letters en patronen met alleen teksttekens.\n// Maak een tekstbanner\nconst kleuren = ['#ff6b4a', '#1f5eff', '#0f9d58'];\n\nfunction maakPatroon(aantal) {\n// Lees tekst van de gebruiker\nreturn Array.from({ length: aantal }, (_, i) => kleuren[i % kleuren.length]);\n}\n// Maak een patroon\nconsole.log('ASCII-kunst');\nconsole.log(maakPatroon(9).join(' '));\n// Bewaar je kunst\n// Stap 5"
+      }
+    ],
+    "tips": [
+      "Test met accenten en emoji's; niet elke console toont ze even breed.",
+      "Gebruik een monospace-font voor het beste resultaat."
+    ],
+    "next": [
+      "turtle-schilderij",
+      "kleurenpalet"
+    ],
+    "custom": false
+  },
+  {
+    "id": "kleurenpalet",
+    "title": "Kleurenpalet-generator",
+    "emoji": "🎨",
+    "category": "Kunst & Creatief",
+    "level": "Beginner",
+    "time": "50 min",
+    "summary": "Genereer mooie kleurenpaletten met hexcodes.",
+    "description": "Je leert RGB en hexadecimaal omrekenen en harmonieuze kleuren maken. Je krijgt een palet dat je in elke website kunt gebruiken.",
+    "learn": [
+      "rgb",
+      "hex",
+      "random",
+      "formatteren"
+    ],
+    "steps": [
+      {
+        "title": "Maak een hexkleur",
+        "text": "Een hexcode bestaat uit drie paren: rood, groen en blauw.",
+        "code": "// Maak een hexkleur\nconst project = 'Kleurenpalet-generator';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Genereer een basiskleur",
+        "text": "Kies willekeurige waarden tussen 0 en 255.",
+        "code": "// Genereer een basiskleur\nconst voorbeeldData = ['#ff6b4a', '#1f5eff', '#0f9d58'];\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Maak een palet",
+        "text": "Verschuif de basiskleur per stap en houd de waarden binnen bereik.",
+        "code": "// Maak een palet\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Toon het palet",
+        "text": "Een blok met blokjes maakt het resultaat zichtbaar in de terminal.",
+        "code": "// Toon het palet\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Sla het palet op",
+        "text": "Bewaar de hexcodes in een tekstbestand.",
+        "code": "// Sla het palet op\n// Maak een hexkleur\n// Kleurenpalet-generator - EasyCodey\n// Genereer mooie kleurenpaletten met hexcodes.\n// Genereer een basiskleur\nconst kleuren = ['#ff6b4a', '#1f5eff', '#0f9d58'];\n\nfunction maakPatroon(aantal) {\n// Maak een palet\nreturn Array.from({ length: aantal }, (_, i) => kleuren[i % kleuren.length]);\n}\n// Toon het palet\nconsole.log('Kleurenpalet-generator');\nconsole.log(maakPatroon(9).join(' '));\n// Sla het palet op\n// Stap 5"
+      }
+    ],
+    "tips": [
+      "Test je palet op leesbaarheid: donkere tekst op lichte kleuren.",
+      "Gebruik een vaste seed als je hetzelfde palet opnieuw wilt maken."
+    ],
+    "next": [
+      "turtle-schilderij",
+      "ascii-kunst"
+    ],
+    "custom": false
+  },
+  {
+    "id": "mozaiek-maker",
+    "title": "Mozaïek-maker",
+    "emoji": "🧩",
+    "category": "Kunst & Creatief",
+    "level": "Gemiddeld",
+    "time": "75 min",
+    "summary": "Maak een mozaïek van gekleurde vierkantjes.",
+    "description": "Je leert een grid opbouwen en kleuren kiezen op basis van een patroon. Je kunt het resultaat als SVG opslaan, zonder externe bibliotheek.",
+    "learn": [
+      "svg",
+      "grid",
+      "kleuren",
+      "bestanden"
+    ],
+    "steps": [
+      {
+        "title": "Kies een patroon",
+        "text": "Een eenvoudige functie bepaalt de kleur per vakje.",
+        "code": "// Kies een patroon\nconst project = 'Mozaïek-maker';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Bouw de SVG",
+        "text": "SVG is tekst en werkt in elke browser.",
+        "code": "// Bouw de SVG\nconst voorbeeldData = ['#ff6b4a', '#1f5eff', '#0f9d58'];\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Schrijf het bestand",
+        "text": "Open het resultaat daarna in je browser.",
+        "code": "// Schrijf het bestand\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Maak het interessanter",
+        "text": "Gebruik diagonalen en afstand tot het midden.",
+        "code": "// Maak het interessanter\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Voeg een titel toe",
+        "text": "Met tekst in de SVG maak je er een poster van.",
+        "code": "// Voeg een titel toe\n// Kies een patroon\n// Mozaïek-maker - EasyCodey\n// Maak een mozaïek van gekleurde vierkantjes.\n// Bouw de SVG\nconst kleuren = ['#ff6b4a', '#1f5eff', '#0f9d58'];\n\nfunction maakPatroon(aantal) {\n// Schrijf het bestand\nreturn Array.from({ length: aantal }, (_, i) => kleuren[i % kleuren.length]);\n}\n// Maak het interessanter\nconsole.log('Mozaïek-maker');\nconsole.log(maakPatroon(9).join(' '));\n// Voeg een titel toe\n// Stap 5"
+      }
+    ],
+    "tips": [
+      "Open de SVG in Chrome of Edge om te controleren of hij klopt.",
+      "Houd kleuren en groottes bovenaan als constanten."
+    ],
+    "next": [
+      "turtle-schilderij",
+      "ascii-kunst"
+    ],
+    "custom": false
+  },
+  {
+    "id": "fractal-kunst",
+    "title": "Fractal-kunst",
+    "emoji": "🌀",
+    "category": "Kunst & Creatief",
+    "level": "Gevorderd",
+    "time": "2 uur",
+    "summary": "Teken de Mandelbrot-set als kleurrijke afbeelding.",
+    "description": "Je leert complexe getallen, iteraties en pixels. Je schrijft een PPM-afbeelding zonder externe bibliotheken, of gebruikt Canvas.",
+    "learn": [
+      "complexe getallen",
+      "iteratie",
+      "pixels",
+      "wiskunde"
+    ],
+    "steps": [
+      {
+        "title": "Test één punt",
+        "text": "De Mandelbrot-set herhaalt z = z² + c en kijkt of z ontsnapt.",
+        "code": "// Test één punt\nconst project = 'Fractal-kunst';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Maak een kleur",
+        "text": "Koppel het aantal iteraties aan een kleur.",
+        "code": "// Maak een kleur\nconst voorbeeldData = ['#ff6b4a', '#1f5eff', '#0f9d58'];\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Bereken een klein beeld",
+        "text": "Een lus over pixels is genoeg voor een eerste versie.",
+        "code": "// Bereken een klein beeld\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Schrijf een PPM-bestand",
+        "text": "PPM is een simpel tekstformaat dat veel viewers openen.",
+        "code": "// Schrijf een PPM-bestand\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Zoom in",
+        "text": "Verklein het bereik rond een interessant punt.",
+        "code": "// Zoom in\n// Test één punt\n// Fractal-kunst - EasyCodey\n// Teken de Mandelbrot-set als kleurrijke afbeelding.\n// Maak een kleur\nconst kleuren = ['#ff6b4a', '#1f5eff', '#0f9d58'];\n\nfunction maakPatroon(aantal) {\n// Bereken een klein beeld\nreturn Array.from({ length: aantal }, (_, i) => kleuren[i % kleuren.length]);\n}\n// Schrijf een PPM-bestand\nconsole.log('Fractal-kunst');\nconsole.log(maakPatroon(9).join(' '));\n// Zoom in\n// Stap 5"
+      }
+    ],
+    "tips": [
+      "Begin klein: 240 bij 160 pixels is snel genoeg.",
+      "Verhoog het maximum aantal iteraties alleen als je meer detail nodig hebt."
+    ],
+    "next": [
+      "turtle-schilderij",
+      "ascii-kunst"
+    ],
+    "custom": false
+  },
+  {
+    "id": "pixel-art-converter",
+    "title": "Pixel-art converter",
+    "emoji": "👾",
+    "category": "Kunst & Creatief",
+    "level": "Gemiddeld",
+    "time": "90 min",
+    "summary": "Zet een foto om naar pixel-art.",
+    "description": "Je leert afbeeldingen verkleinen en kleuren versimpelen met Canvas. Het resultaat voelt als echte game-art.",
+    "learn": [
+      "Canvas",
+      "afbeeldingen",
+      "resize",
+      "kleuren"
+    ],
+    "steps": [
+      {
+        "title": "Open de foto",
+        "text": "Canvas leest bijna elk beeldformaat.",
+        "code": "// Open de foto\nconst project = 'Pixel-art converter';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Verklein en vergroot",
+        "text": "Eerst verkleinen en daarna met nearest-neighbor vergroten geeft harde pixels.",
+        "code": "// Verklein en vergroot\nconst voorbeeldData = ['#ff6b4a', '#1f5eff', '#0f9d58'];\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Beperk het aantal kleuren",
+        "text": "Minder kleuren maken het resultaat grafischer.",
+        "code": "// Beperk het aantal kleuren\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Maak een poster",
+        "text": "Voeg een achtergrond en rand toe met ImageOps.",
+        "code": "// Maak een poster\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Test verschillende groottes",
+        "text": "Kleinere tussenstappen geven grovere pixels.",
+        "code": "// Test verschillende groottes\n// Open de foto\n// Pixel-art converter - EasyCodey\n// Zet een foto om naar pixel-art.\n// Verklein en vergroot\nconst kleuren = ['#ff6b4a', '#1f5eff', '#0f9d58'];\n\nfunction maakPatroon(aantal) {\n// Beperk het aantal kleuren\nreturn Array.from({ length: aantal }, (_, i) => kleuren[i % kleuren.length]);\n}\n// Maak een poster\nconsole.log('Pixel-art converter');\nconsole.log(maakPatroon(9).join(' '));\n// Test verschillende groottes\n// Stap 5"
+      }
+    ],
+    "tips": [
+      "Gebruik nearest-neighbor voor het vergroten, anders wordt het wazig.",
+      "Test met een foto met duidelijke vormen."
+    ],
+    "next": [
+      "turtle-schilderij",
+      "ascii-kunst"
+    ],
+    "custom": false
+  },
+  {
+    "id": "gedichten-generator",
+    "title": "Gedichtengenerator",
+    "emoji": "✒️",
+    "category": "Kunst & Creatief",
+    "level": "Beginner",
+    "time": "45 min",
+    "summary": "Laat JavaScript grappige of mooie gedichten maken.",
+    "description": "Je leert lijsten combineren en willekeurige keuzes maken. Met een kleine woordenschat maak je verrassend veel combinaties.",
+    "learn": [
+      "random",
+      "lijsten",
+      "strings",
+      "creatief"
+    ],
+    "steps": [
+      {
+        "title": "Verzamel woorden",
+        "text": "Gebruik drie lijsten met zelfstandige naamwoorden, werkwoorden en bijvoeglijke naamwoorden.",
+        "code": "// Verzamel woorden\nconst project = 'Gedichtengenerator';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Maak een regel",
+        "text": "Kies één woord uit elke lijst.",
+        "code": "// Maak een regel\nconst voorbeeldData = ['#ff6b4a', '#1f5eff', '#0f9d58'];\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Maak een gedicht",
+        "text": "Combineer vier regels en houd ruimte voor een titel.",
+        "code": "// Maak een gedicht\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Bewaar je gedicht",
+        "text": "Schrijf het resultaat naar een bestand.",
+        "code": "// Bewaar je gedicht\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Maak het persoonlijk",
+        "text": "Vraag de gebruiker om een thema en filter de woorden.",
+        "code": "// Maak het persoonlijk\n// Verzamel woorden\n// Gedichtengenerator - EasyCodey\n// Laat JavaScript grappige of mooie gedichten maken.\n// Maak een regel\nconst kleuren = ['#ff6b4a', '#1f5eff', '#0f9d58'];\n\nfunction maakPatroon(aantal) {\n// Maak een gedicht\nreturn Array.from({ length: aantal }, (_, i) => kleuren[i % kleuren.length]);\n}\n// Bewaar je gedicht\nconsole.log('Gedichtengenerator');\nconsole.log(maakPatroon(9).join(' '));\n// Maak het persoonlijk\n// Stap 5"
+      }
+    ],
+    "tips": [
+      "Bewaar een paar favorieten; dat is goede inspiratie.",
+      "Vermijd te veel bijvoeglijke naamwoorden achter elkaar."
+    ],
+    "next": [
+      "turtle-schilderij",
+      "ascii-kunst"
+    ],
+    "custom": false
+  },
+  {
+    "id": "poster-generator",
+    "title": "Poster-generator",
+    "emoji": "🖼️",
+    "category": "Kunst & Creatief",
+    "level": "Gemiddeld",
+    "time": "90 min",
+    "summary": "Maak een poster met tekst en vormen als PNG.",
+    "description": "Je leert Canvas gebruiken om tekst, rechthoeken en kleuren te combineren. Je bouwt een generator voor eenvoudige affiches.",
+    "learn": [
+      "Canvas",
+      "tekst",
+      "vormen",
+      "png"
+    ],
+    "steps": [
+      {
+        "title": "Maak een canvas",
+        "text": "Een leeg beeld met een achtergrondkleur is je poster.",
+        "code": "// Maak een canvas\nconst project = 'Poster-generator';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Teken vormen",
+        "text": "Rechthoeken en cirkels geven de poster ritme.",
+        "code": "// Teken vormen\nconst voorbeeldData = ['#ff6b4a', '#1f5eff', '#0f9d58'];\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Voeg tekst toe",
+        "text": "Gebruik een systeemfont of een eigen TTF-bestand.",
+        "code": "// Voeg tekst toe\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Sla de poster op",
+        "text": "PNG is scherp en ondersteunt veel kleuren.",
+        "code": "// Sla de poster op\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Maak varianten",
+        "text": "Verander de kleuren en tekst per run.",
+        "code": "// Maak varianten\n// Maak een canvas\n// Poster-generator - EasyCodey\n// Maak een poster met tekst en vormen als PNG.\n// Teken vormen\nconst kleuren = ['#ff6b4a', '#1f5eff', '#0f9d58'];\n\nfunction maakPatroon(aantal) {\n// Voeg tekst toe\nreturn Array.from({ length: aantal }, (_, i) => kleuren[i % kleuren.length]);\n}\n// Sla de poster op\nconsole.log('Poster-generator');\nconsole.log(maakPatroon(9).join(' '));\n// Maak varianten\n// Stap 5"
+      }
+    ],
+    "tips": [
+      "Test of het font op je systeem bestaat; gebruik anders een pad naar een TTF-bestand.",
+      "Houd tekst binnen de veilige marge van je poster."
+    ],
+    "next": [
+      "turtle-schilderij",
+      "ascii-kunst"
+    ],
+    "custom": false
+  },
+  {
+    "id": "muziek-generator",
+    "title": "Muziek-generator",
+    "emoji": "🎵",
+    "category": "Kunst & Creatief",
+    "level": "Gevorderd",
+    "time": "2 uur",
+    "summary": "Schrijf een kort muziekstuk als WAV-bestand.",
+    "description": "Je leert hoe geluid als getallen werkt: samples, frequenties en een WAV-header. Je genereert echte tonen zonder externe bibliotheek.",
+    "learn": [
+      "wave",
+      "wiskunde",
+      "frequenties",
+      "bestanden"
+    ],
+    "steps": [
+      {
+        "title": "Maak één toon",
+        "text": "Een sinusgolf met een vaste frequentie klinkt als een toon.",
+        "code": "// Maak één toon\nconst project = 'Muziek-generator';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Schrijf een WAV-bestand",
+        "text": "De wave-module schrijft de header en de samples.",
+        "code": "// Schrijf een WAV-bestand\nconst voorbeeldData = ['#ff6b4a', '#1f5eff', '#0f9d58'];\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Maak een melodie",
+        "text": "Zet meerdere noten achter elkaar.",
+        "code": "// Maak een melodie\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Voeg een fade toe",
+        "text": "Een fade voorkomt klikken aan het begin en einde.",
+        "code": "// Voeg een fade toe\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Experimenteer met akkoorden",
+        "text": "Tel twee frequenties op voor een rijkere klank.",
+        "code": "// Experimenteer met akkoorden\n// Maak één toon\n// Muziek-generator - EasyCodey\n// Schrijf een kort muziekstuk als WAV-bestand.\n// Schrijf een WAV-bestand\nconst kleuren = ['#ff6b4a', '#1f5eff', '#0f9d58'];\n\nfunction maakPatroon(aantal) {\n// Maak een melodie\nreturn Array.from({ length: aantal }, (_, i) => kleuren[i % kleuren.length]);\n}\n// Voeg een fade toe\nconsole.log('Muziek-generator');\nconsole.log(maakPatroon(9).join(' '));\n// Experimenteer met akkoorden\n// Stap 5"
+      }
+    ],
+    "tips": [
+      "Houd het volume laag; harde samples kunnen vervormen.",
+      "Gebruik een fade om klikken te voorkomen."
+    ],
+    "next": [
+      "turtle-schilderij",
+      "ascii-kunst"
+    ],
+    "custom": false
+  },
+  {
+    "id": "animatie-maker",
+    "title": "Frame-animatie",
+    "emoji": "🎞️",
+    "category": "Kunst & Creatief",
+    "level": "Gemiddeld",
+    "time": "90 min",
+    "summary": "Maak een bewegende animatie uit losse frames.",
+    "description": "Je leert hoe animatie werkt: elk frame is een beeld en snel wisselen geeft beweging. Je schrijft de frames als PNG's.",
+    "learn": [
+      "Canvas",
+      "frames",
+      "animatie",
+      "wiskunde"
+    ],
+    "steps": [
+      {
+        "title": "Maak één frame",
+        "text": "Teken een cirkel op een canvas.",
+        "code": "// Maak één frame\nconst project = 'Frame-animatie';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Genereer een reeks",
+        "text": "Verschuif de cirkel met een sinus voor een vloeiende beweging.",
+        "code": "// Genereer een reeks\nconst voorbeeldData = ['#ff6b4a', '#1f5eff', '#0f9d58'];\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Maak een GIF",
+        "text": "Canvas kan frames samenvoegen tot een animatie.",
+        "code": "// Maak een GIF\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Voeg kleur toe",
+        "text": "Laat de kleur meebewegen met de positie.",
+        "code": "// Voeg kleur toe\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Test de animatie",
+        "text": "Open de GIF in je browser of in een image viewer.",
+        "code": "// Test de animatie\n// Maak één frame\n// Frame-animatie - EasyCodey\n// Maak een bewegende animatie uit losse frames.\n// Genereer een reeks\nconst kleuren = ['#ff6b4a', '#1f5eff', '#0f9d58'];\n\nfunction maakPatroon(aantal) {\n// Maak een GIF\nreturn Array.from({ length: aantal }, (_, i) => kleuren[i % kleuren.length]);\n}\n// Voeg kleur toe\nconsole.log('Frame-animatie');\nconsole.log(maakPatroon(9).join(' '));\n// Test de animatie\n// Stap 5"
+      }
+    ],
+    "tips": [
+      "Maak eerst 10 frames; dat is sneller testen.",
+      "Houd de framegrootte klein voor een klein bestand."
+    ],
+    "next": [
+      "turtle-schilderij",
+      "ascii-kunst"
+    ],
+    "custom": false
+  },
+  {
+    "id": "tafels-oefenen",
+    "title": "Tafels oefenen",
+    "emoji": "✖️",
+    "category": "Onderwijs",
+    "level": "Beginner",
+    "time": "40 min",
+    "summary": "Oefen de tafels met willekeurige vragen en feedback.",
+    "description": "Je leert random, input en een score bijhouden. Je bouwt een oefenprogramma dat fouten uitlegt in plaats van alleen te zeggen dat het fout is.",
+    "learn": [
+      "random",
+      "input",
+      "score",
+      "uitleg"
+    ],
+    "steps": [
+      {
+        "title": "Stel een vraag",
+        "text": "Kies twee getallen en bereken het juiste antwoord.",
+        "code": "// Stel een vraag\nconst project = 'Tafels oefenen';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Controleer het antwoord",
+        "text": "Geef uitleg bij een fout antwoord.",
+        "code": "// Controleer het antwoord\nconst voorbeeldData = ['Vraag 1', 'Vraag 2'];\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Maak een oefenreeks",
+        "text": "Herhaal tien vragen en houd de score bij.",
+        "code": "// Maak een oefenreeks\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Valideer de invoer",
+        "text": "Vang fouten op als iemand letters typt.",
+        "code": "// Valideer de invoer\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Kies een moeilijkheidsgraad",
+        "text": "Beperk de getallen voor beginners.",
+        "code": "// Kies een moeilijkheidsgraad\n// Stel een vraag\n// Tafels oefenen - EasyCodey\n// Oefen de tafels met willekeurige vragen en feedback.\n// Controleer het antwoord\nconst vragen = [\n  { vraag: 'Vraag 1', antwoord: 'A' },\n  { vraag: 'Vraag 2', antwoord: 'B' }\n// Maak een oefenreeks\n];\n\nlet score = 0;\n// Valideer de invoer\nvragen.forEach(v => {\n  console.log(v.vraag);\n  if (v.antwoord === 'A') score++;\n// Kies een moeilijkheidsgraad\n});\nconsole.log(`Score: ${score}/${vragen.length}`);"
+      }
+    ],
+    "tips": [
+      "Toon altijd het juiste antwoord na een fout.",
+      "Gebruik een vaste seed om je test te herhalen."
+    ],
+    "next": [
+      "spelling-quiz",
+      "rekenracer"
+    ],
+    "custom": false
+  },
+  {
+    "id": "spelling-quiz",
+    "title": "Spellingquiz",
+    "emoji": "🔠",
+    "category": "Onderwijs",
+    "level": "Beginner",
+    "time": "50 min",
+    "summary": "Oefen spelling met meerkeuzevragen.",
+    "description": "Je leert een quiz bouwen met lijsten en dictionaries. Je voegt uitleg toe, zodat een fout antwoord meteen een leermoment wordt.",
+    "learn": [
+      "lijsten",
+      "object",
+      "quiz",
+      "spelling"
+    ],
+    "steps": [
+      {
+        "title": "Maak de vragen",
+        "text": "Bewaar het juiste woord en twee afleiders.",
+        "code": "// Maak de vragen\nconst project = 'Spellingquiz';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Stel de vraag",
+        "text": "Schud de opties en toon ze met letters.",
+        "code": "// Stel de vraag\nconst voorbeeldData = ['Vraag 1', 'Vraag 2'];\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Controleer het antwoord",
+        "text": "Vergelijk de gekozen letter met het juiste woord.",
+        "code": "// Controleer het antwoord\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Houd de score bij",
+        "text": "Tel de juiste antwoorden en toon een eindscore.",
+        "code": "// Houd de score bij\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Lees vragen uit een bestand",
+        "text": "Zo kun je de quiz uitbreiden zonder code te wijzigen.",
+        "code": "// Lees vragen uit een bestand\n// Maak de vragen\n// Spellingquiz - EasyCodey\n// Oefen spelling met meerkeuzevragen.\n// Stel de vraag\nconst vragen = [\n  { vraag: 'Vraag 1', antwoord: 'A' },\n  { vraag: 'Vraag 2', antwoord: 'B' }\n// Controleer het antwoord\n];\n\nlet score = 0;\n// Houd de score bij\nvragen.forEach(v => {\n  console.log(v.vraag);\n  if (v.antwoord === 'A') score++;\n// Lees vragen uit een bestand\n});\nconsole.log(`Score: ${score}/${vragen.length}`);"
+      }
+    ],
+    "tips": [
+      "Gebruik verzonnen woorden of woorden uit je eigen lesstof.",
+      "Toon de uitleg altijd, ook bij een goed antwoord."
+    ],
+    "next": [
+      "tafels-oefenen",
+      "rekenracer"
+    ],
+    "custom": false
+  },
+  {
+    "id": "rekenracer",
+    "title": "Rekenracer",
+    "emoji": "🏁",
+    "category": "Onderwijs",
+    "level": "Gemiddeld",
+    "time": "60 min",
+    "summary": "Los zoveel mogelijk sommen op binnen 60 seconden.",
+    "description": "Je leert tijd meten, een lus met een deadline maken en rekenen combineren. Je bouwt een klein spel met een echte score.",
+    "learn": [
+      "time",
+      "random",
+      "lussen",
+      "score"
+    ],
+    "steps": [
+      {
+        "title": "Start de timer",
+        "text": "Onthoud de starttijd en bereken de resterende seconden.",
+        "code": "// Start de timer\nconst project = 'Rekenracer';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Stel sommen",
+        "text": "Kies een bewerking en twee getallen.",
+        "code": "// Stel sommen\nconst voorbeeldData = ['Vraag 1', 'Vraag 2'];\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Blijf vragen tot de tijd om is",
+        "text": "Controleer de tijd aan het begin van elke ronde.",
+        "code": "// Blijf vragen tot de tijd om is\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Maak het eerlijker",
+        "text": "Gebruik een korte time-out per vraag in plaats van een harde stop.",
+        "code": "// Maak het eerlijker\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Bewaar je highscore",
+        "text": "Sla de beste score op in een bestand.",
+        "code": "// Bewaar je highscore\n// Start de timer\n// Rekenracer - EasyCodey\n// Los zoveel mogelijk sommen op binnen 60 seconden.\n// Stel sommen\nconst vragen = [\n  { vraag: 'Vraag 1', antwoord: 'A' },\n  { vraag: 'Vraag 2', antwoord: 'B' }\n// Blijf vragen tot de tijd om is\n];\n\nlet score = 0;\n// Maak het eerlijker\nvragen.forEach(v => {\n  console.log(v.vraag);\n  if (v.antwoord === 'A') score++;\n// Bewaar je highscore\n});\nconsole.log(`Score: ${score}/${vragen.length}`);"
+      }
+    ],
+    "tips": [
+      "Vang ValueError op bij invoer.",
+      "Test met een limiet van 5 seconden."
+    ],
+    "next": [
+      "tafels-oefenen",
+      "spelling-quiz"
+    ],
+    "custom": false
+  },
+  {
+    "id": "flashcards",
+    "title": "Flashcards",
+    "emoji": "🃏",
+    "category": "Onderwijs",
+    "level": "Beginner",
+    "time": "50 min",
+    "summary": "Overhoor jezelf met digitale flashcards.",
+    "description": "Je leert een dictionary met vraag en antwoord gebruiken en een eenvoudige leerlus bouwen. Je bepaalt zelf of je het antwoord wist.",
+    "learn": [
+      "object",
+      "input",
+      "leren",
+      "lijsten"
+    ],
+    "steps": [
+      {
+        "title": "Maak kaarten",
+        "text": "Een dictionary koppelt een vraag aan een antwoord.",
+        "code": "// Maak kaarten\nconst project = 'Flashcards';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Overhoor één kaart",
+        "text": "Toon de vraag en wacht op de gebruiker.",
+        "code": "// Overhoor één kaart\nconst voorbeeldData = ['Vraag 1', 'Vraag 2'];\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Loop door alle kaarten",
+        "text": "Gebruik items() om vraag en antwoord samen te nemen.",
+        "code": "// Loop door alle kaarten\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Herhaal moeilijke kaarten",
+        "text": "Bewaar lastige kaarten in een nieuwe lijst.",
+        "code": "// Herhaal moeilijke kaarten\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Laad kaarten uit JSON",
+        "text": "Zo kun je je eigen set aanpassen.",
+        "code": "// Laad kaarten uit JSON\n// Maak kaarten\n// Flashcards - EasyCodey\n// Overhoor jezelf met digitale flashcards.\n// Overhoor één kaart\nconst vragen = [\n  { vraag: 'Vraag 1', antwoord: 'A' },\n  { vraag: 'Vraag 2', antwoord: 'B' }\n// Loop door alle kaarten\n];\n\nlet score = 0;\n// Herhaal moeilijke kaarten\nvragen.forEach(v => {\n  console.log(v.vraag);\n  if (v.antwoord === 'A') score++;\n// Laad kaarten uit JSON\n});\nconsole.log(`Score: ${score}/${vragen.length}`);"
+      }
+    ],
+    "tips": [
+      "Houd antwoorden kort en concreet.",
+      "Herhaal alleen de kaarten die je nog niet kent."
+    ],
+    "next": [
+      "tafels-oefenen",
+      "spelling-quiz"
+    ],
+    "custom": false
+  },
+  {
+    "id": "woordjes-overhoren",
+    "title": "Woordjes overhoren",
+    "emoji": "🇬🇧",
+    "category": "Onderwijs",
+    "level": "Beginner",
+    "time": "45 min",
+    "summary": "Overhoor Nederlandse en Engelse woordjes.",
+    "description": "Je leert een tweetalig woordenboek gebruiken en antwoorden vergelijken zonder hoofdlettergevoeligheid. Je houdt een score bij.",
+    "learn": [
+      "object",
+      "strings",
+      "quiz",
+      "talen"
+    ],
+    "steps": [
+      {
+        "title": "Maak een woordenlijst",
+        "text": "Bewaar Nederlandse en Engelse woorden als paren.",
+        "code": "// Maak een woordenlijst\nconst project = 'Woordjes overhoren';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Stel een vraag",
+        "text": "Kies een willekeurig woord en vraag de vertaling.",
+        "code": "// Stel een vraag\nconst voorbeeldData = ['Vraag 1', 'Vraag 2'];\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Vergelijk het antwoord",
+        "text": "Negeer hoofdletters en extra spaties.",
+        "code": "// Vergelijk het antwoord\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Maak een ronde",
+        "text": "Herhaal alle woorden en houd de score bij.",
+        "code": "// Maak een ronde\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Oefen beide richtingen",
+        "text": "Wissel Nederlands en Engels af.",
+        "code": "// Oefen beide richtingen\n// Maak een woordenlijst\n// Woordjes overhoren - EasyCodey\n// Overhoor Nederlandse en Engelse woordjes.\n// Stel een vraag\nconst vragen = [\n  { vraag: 'Vraag 1', antwoord: 'A' },\n  { vraag: 'Vraag 2', antwoord: 'B' }\n// Vergelijk het antwoord\n];\n\nlet score = 0;\n// Maak een ronde\nvragen.forEach(v => {\n  console.log(v.vraag);\n  if (v.antwoord === 'A') score++;\n// Oefen beide richtingen\n});\nconsole.log(`Score: ${score}/${vragen.length}`);"
+      }
+    ],
+    "tips": [
+      "Accepteer kleine spelfouten pas als je dat bewust wilt.",
+      "Gebruik een lijst uit je eigen lesboek."
+    ],
+    "next": [
+      "tafels-oefenen",
+      "spelling-quiz"
+    ],
+    "custom": false
+  },
+  {
+    "id": "cijfer-checker",
+    "title": "Cijfer-checker",
+    "emoji": "📐",
+    "category": "Onderwijs",
+    "level": "Gemiddeld",
+    "time": "60 min",
+    "summary": "Bereken je gemiddelde cijfer en wat je nog nodig hebt.",
+    "description": "Je leert gewogen gemiddelden, floats en duidelijke rapportages. Je bouwt een tool die je echt kunt gebruiken voor school.",
+    "learn": [
+      "floats",
+      "gemiddelde",
+      "formatteren",
+      "validatie"
+    ],
+    "steps": [
+      {
+        "title": "Bewaar cijfers en wegingen",
+        "text": "Gebruik een lijst met tuples.",
+        "code": "// Bewaar cijfers en wegingen\nconst project = 'Cijfer-checker';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Bereken het gewogen gemiddelde",
+        "text": "Deel de som van cijfer maal weging door de totale weging.",
+        "code": "// Bereken het gewogen gemiddelde\nconst voorbeeldData = ['Vraag 1', 'Vraag 2'];\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Bereken wat je nodig hebt",
+        "text": "Voor een doelcijfer kun je het benodigde cijfer oplossen.",
+        "code": "// Bereken wat je nodig hebt\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Valideer invoer",
+        "text": "Controleer of cijfers tussen 1 en 10 liggen.",
+        "code": "// Valideer invoer\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Maak een rapport",
+        "text": "Toon per vak en het eindresultaat.",
+        "code": "// Maak een rapport\n// Bewaar cijfers en wegingen\n// Cijfer-checker - EasyCodey\n// Bereken je gemiddelde cijfer en wat je nog nodig hebt.\n// Bereken het gewogen gemiddelde\nconst vragen = [\n  { vraag: 'Vraag 1', antwoord: 'A' },\n  { vraag: 'Vraag 2', antwoord: 'B' }\n// Bereken wat je nodig hebt\n];\n\nlet score = 0;\n// Valideer invoer\nvragen.forEach(v => {\n  console.log(v.vraag);\n  if (v.antwoord === 'A') score++;\n// Maak een rapport\n});\nconsole.log(`Score: ${score}/${vragen.length}`);"
+      }
+    ],
+    "tips": [
+      "Rond pas op het einde af.",
+      "Controleer of je school dezelfde weging gebruikt."
+    ],
+    "next": [
+      "tafels-oefenen",
+      "spelling-quiz"
+    ],
+    "custom": false
+  },
+  {
+    "id": "leesbaarheid",
+    "title": "Leesbaarheid checken",
+    "emoji": "📖",
+    "category": "Onderwijs",
+    "level": "Gemiddeld",
+    "time": "60 min",
+    "summary": "Meet hoe moeilijk een tekst is om te lezen.",
+    "description": "Je leert woorden en zinnen tellen en een eenvoudige leesbaarheidsscore berekenen. Je gebruikt tekstverwerking zonder externe libraries.",
+    "learn": [
+      "tekst",
+      "tellen",
+      "formules",
+      "analyse"
+    ],
+    "steps": [
+      {
+        "title": "Tel woorden en zinnen",
+        "text": "Splits op spaties en op zinseinden.",
+        "code": "// Tel woorden en zinnen\nconst project = 'Leesbaarheid checken';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Tel lettergrepen",
+        "text": "Een ruwe schatting telt klinkergroepen.",
+        "code": "// Tel lettergrepen\nconst voorbeeldData = ['Vraag 1', 'Vraag 2'];\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Bereken een score",
+        "text": "De Flesch-Douma-score werkt met gemiddelde woorden en lettergrepen per zin.",
+        "code": "// Bereken een score\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Geef een label",
+        "text": "Een score alleen zegt niet veel; voeg een interpretatie toe.",
+        "code": "// Geef een label\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Test met twee teksten",
+        "text": "Vergelijk een kinderboek met een krantenartikel.",
+        "code": "// Test met twee teksten\n// Tel woorden en zinnen\n// Leesbaarheid checken - EasyCodey\n// Meet hoe moeilijk een tekst is om te lezen.\n// Tel lettergrepen\nconst vragen = [\n  { vraag: 'Vraag 1', antwoord: 'A' },\n  { vraag: 'Vraag 2', antwoord: 'B' }\n// Bereken een score\n];\n\nlet score = 0;\n// Geef een label\nvragen.forEach(v => {\n  console.log(v.vraag);\n  if (v.antwoord === 'A') score++;\n// Test met twee teksten\n});\nconsole.log(`Score: ${score}/${vragen.length}`);"
+      }
+    ],
+    "tips": [
+      "Lettergrepen tellen blijft een benadering in het Nederlands.",
+      "Gebruik teksten van ongeveer gelijke lengte om te vergelijken."
+    ],
+    "next": [
+      "tafels-oefenen",
+      "spelling-quiz"
+    ],
+    "custom": false
+  },
+  {
+    "id": "tijdlijn-quiz",
+    "title": "Tijdlijn-quiz",
+    "emoji": "🏛️",
+    "category": "Onderwijs",
+    "level": "Gemiddeld",
+    "time": "60 min",
+    "summary": "Zet historische gebeurtenissen in de juiste volgorde.",
+    "description": "Je leert data sorteren, jaartallen vergelijken en een quiz maken. Je kunt dezelfde techniek gebruiken voor biologie of aardrijkskunde.",
+    "learn": [
+      "sorteren",
+      "lijsten",
+      "geschiedenis",
+      "quiz"
+    ],
+    "steps": [
+      {
+        "title": "Verzamel gebeurtenissen",
+        "text": "Elke gebeurtenis heeft een jaar en een beschrijving.",
+        "code": "// Verzamel gebeurtenissen\nconst project = 'Tijdlijn-quiz';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Sorteer op jaar",
+        "text": "Sorted met een key sorteert tuples op de tweede waarde.",
+        "code": "// Sorteer op jaar\nconst voorbeeldData = ['Vraag 1', 'Vraag 2'];\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Maak een sleepvraag",
+        "text": "Toon de gebeurtenissen in willekeurige volgorde.",
+        "code": "// Maak een sleepvraag\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Controleer de volgorde",
+        "text": "Vraag de gebruiker om de nummers in de juiste volgorde.",
+        "code": "// Controleer de volgorde\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Voeg uitleg toe",
+        "text": "Bij elke gebeurtenis hoort een korte context.",
+        "code": "// Voeg uitleg toe\n// Verzamel gebeurtenissen\n// Tijdlijn-quiz - EasyCodey\n// Zet historische gebeurtenissen in de juiste volgorde.\n// Sorteer op jaar\nconst vragen = [\n  { vraag: 'Vraag 1', antwoord: 'A' },\n  { vraag: 'Vraag 2', antwoord: 'B' }\n// Maak een sleepvraag\n];\n\nlet score = 0;\n// Controleer de volgorde\nvragen.forEach(v => {\n  console.log(v.vraag);\n  if (v.antwoord === 'A') score++;\n// Voeg uitleg toe\n});\nconsole.log(`Score: ${score}/${vragen.length}`);"
+      }
+    ],
+    "tips": [
+      "Test met drie gebeurtenissen voordat je er tien toevoegt.",
+      "Controleer jaartallen met een betrouwbare bron."
+    ],
+    "next": [
+      "tafels-oefenen",
+      "spelling-quiz"
+    ],
+    "custom": false
+  },
+  {
+    "id": "dictee-generator",
+    "title": "Dictee-generator",
+    "emoji": "🗣️",
+    "category": "Onderwijs",
+    "level": "Gemiddeld",
+    "time": "70 min",
+    "summary": "Laat JavaScript zinnen voorlezen en controleer de spelling.",
+    "description": "Je leert tekst voorlezen met de systemen van je computer en antwoorden vergelijken. Werkt op Windows met de ingebouwde stem.",
+    "learn": [
+      "tekst-naar-spraak",
+      "subprocess",
+      "strings",
+      "dictee"
+    ],
+    "steps": [
+      {
+        "title": "Lees een zin voor",
+        "text": "Op Windows kan PowerShell een zin uitspreken.",
+        "code": "// Lees een zin voor\nconst project = 'Dictee-generator';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Maak een dictee",
+        "text": "Gebruik lastige woorden uit je eigen lijst.",
+        "code": "// Maak een dictee\nconst voorbeeldData = ['Vraag 1', 'Vraag 2'];\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Spreek voor en controleer",
+        "text": "Vergelijk zonder hoofdletters en leestekens.",
+        "code": "// Spreek voor en controleer\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Werk ook op andere systemen",
+        "text": "Op macOS bestaat say; op Linux kun je espeak gebruiken.",
+        "code": "// Werk ook op andere systemen\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Bewaar de score",
+        "text": "Houd bij welke zinnen je nog moet oefenen.",
+        "code": "// Bewaar de score\n// Lees een zin voor\n// Dictee-generator - EasyCodey\n// Laat JavaScript zinnen voorlezen en controleer de spelling.\n// Maak een dictee\nconst vragen = [\n  { vraag: 'Vraag 1', antwoord: 'A' },\n  { vraag: 'Vraag 2', antwoord: 'B' }\n// Spreek voor en controleer\n];\n\nlet score = 0;\n// Werk ook op andere systemen\nvragen.forEach(v => {\n  console.log(v.vraag);\n  if (v.antwoord === 'A') score++;\n// Bewaar de score\n});\nconsole.log(`Score: ${score}/${vragen.length}`);"
+      }
+    ],
+    "tips": [
+      "Test de stem eerst met een korte zin.",
+      "Gebruik geen persoonlijke gegevens in de zinnen."
+    ],
+    "next": [
+      "tafels-oefenen",
+      "spelling-quiz"
+    ],
+    "custom": false
+  },
+  {
+    "id": "huiswerkplanner",
+    "title": "Huiswerkplanner",
+    "emoji": "🗓️",
+    "category": "Onderwijs",
+    "level": "Gemiddeld",
+    "time": "75 min",
+    "summary": "Plan je huiswerk op basis van deadline en moeilijkheid.",
+    "description": "Je leert datums vergelijken, taken sorteren en een weekplanning maken. Je bouwt een planner die rekening houdt met beschikbare tijd.",
+    "learn": [
+      "datetime",
+      "sorteren",
+      "plannen",
+      "lijsten"
+    ],
+    "steps": [
+      {
+        "title": "Maak taken",
+        "text": "Elke taak heeft een vak, deadline en geschatte duur.",
+        "code": "// Maak taken\nconst project = 'Huiswerkplanner';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Sorteer op urgentie",
+        "text": "Eerst de dichtstbijzijnde deadline, daarna de moeilijkste taak.",
+        "code": "// Sorteer op urgentie\nconst voorbeeldData = ['Vraag 1', 'Vraag 2'];\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Verdeel over dagen",
+        "text": "Plan taken tot je dagbudget vol is.",
+        "code": "// Verdeel over dagen\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Toon de planning",
+        "text": "Maak een leesbare lijst per dag.",
+        "code": "// Toon de planning\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Waarschuw bij te weinig tijd",
+        "text": "Tel de benodigde minuten en vergelijk met je budget.",
+        "code": "// Waarschuw bij te weinig tijd\n// Maak taken\n// Huiswerkplanner - EasyCodey\n// Plan je huiswerk op basis van deadline en moeilijkheid.\n// Sorteer op urgentie\nconst vragen = [\n  { vraag: 'Vraag 1', antwoord: 'A' },\n  { vraag: 'Vraag 2', antwoord: 'B' }\n// Verdeel over dagen\n];\n\nlet score = 0;\n// Toon de planning\nvragen.forEach(v => {\n  console.log(v.vraag);\n  if (v.antwoord === 'A') score++;\n// Waarschuw bij te weinig tijd\n});\nconsole.log(`Score: ${score}/${vragen.length}`);"
+      }
+    ],
+    "tips": [
+      "Plan niet elke minuut vol; houd ruimte voor pauzes.",
+      "Gebruik realistische schattingen en pas ze na een dag aan."
+    ],
+    "next": [
+      "tafels-oefenen",
+      "spelling-quiz"
+    ],
+    "custom": false
+  },
+  {
+    "id": "downloads-sorteren",
+    "title": "Downloads automatisch sorteren",
+    "emoji": "📥",
+    "category": "Automatisering",
+    "level": "Gemiddeld",
+    "time": "60 min",
+    "summary": "Sorteer je downloadmap in nette submappen.",
+    "description": "Je leert bestanden verplaatsen op basis van hun extensie. Je bouwt eerst een dry-run, zodat je ziet wat er zou gebeuren voordat er iets verandert.",
+    "learn": [
+      "pathlib",
+      "shutil",
+      "extensies",
+      "dry-run"
+    ],
+    "steps": [
+      {
+        "title": "Bepaal de doelmap",
+        "text": "Een dictionary koppelt extensies aan mapnamen.",
+        "code": "// Bepaal de doelmap\nconst project = 'Downloads automatisch sorteren';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Lees de bestanden",
+        "text": "Itereer over de map en sla alleen bestanden over.",
+        "code": "// Lees de bestanden\nconst voorbeeldData = ['Controle', 'Rapport', 'Opschonen'];\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Maak een dry-run",
+        "text": "Print wat je zou doen zonder iets te verplaatsen.",
+        "code": "// Maak een dry-run\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Verplaats echt",
+        "text": "Maak de doelmap aan en verplaats het bestand.",
+        "code": "// Verplaats echt\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Beveilig tegen dubbele namen",
+        "text": "Voeg een nummer toe als de naam al bestaat.",
+        "code": "// Beveilig tegen dubbele namen\n// Bepaal de doelmap\n// Downloads automatisch sorteren - EasyCodey\n// Sorteer je downloadmap in nette submappen.\n// Lees de bestanden\nconst taken = ['Controle', 'Rapport', 'Opschonen'];\n\nfunction voerTaakUit(taak) {\n// Maak een dry-run\nconsole.log('Bezig: ' + taak);\n  return taak + ' klaar';\n}\n// Verplaats echt\nconst resultaten = taken.map(voerTaakUit);\nconsole.log(resultaten.join(', '));\n// Beveilig tegen dubbele namen\n// Stap 5"
+      }
+    ],
+    "tips": [
+      "Test eerst op een tijdelijke map met nepbestanden.",
+      "Sla bestanden die je niet herkent over in plaats van ze te verplaatsen."
+    ],
+    "next": [
+      "bestanden-hernoemen",
+      "back-up-script"
+    ],
+    "custom": false
+  },
+  {
+    "id": "bestanden-hernoemen",
+    "title": "Bestanden in bulk hernoemen",
+    "emoji": "🏷️",
+    "category": "Automatisering",
+    "level": "Beginner",
+    "time": "45 min",
+    "summary": "Geef een hele map bestanden een nette naam.",
+    "description": "Je leert pathlib en tellers gebruiken. Je vervangt spaties, voegt een nummer toe en houdt de extensie intact.",
+    "learn": [
+      "pathlib",
+      "strings",
+      "rename",
+      "tellers"
+    ],
+    "steps": [
+      {
+        "title": "Bekijk de bestanden",
+        "text": "Sorteer eerst, zodat de volgorde voorspelbaar is.",
+        "code": "// Bekijk de bestanden\nconst project = 'Bestanden in bulk hernoemen';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Maak een nieuwe naam",
+        "text": "Vervang spaties en voeg een volgnummer toe.",
+        "code": "// Maak een nieuwe naam\nconst voorbeeldData = ['Controle', 'Rapport', 'Opschonen'];\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Hernoem voorzichtig",
+        "text": "Controleer of de nieuwe naam al bestaat.",
+        "code": "// Hernoem voorzichtig\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Maak een logbestand",
+        "text": "Bewaar wat je hebt gedaan, zodat je terug kunt kijken.",
+        "code": "// Maak een logbestand\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Test op een kopie",
+        "text": "Maak eerst een kopie van de map.",
+        "code": "// Test op een kopie\n// Bekijk de bestanden\n// Bestanden in bulk hernoemen - EasyCodey\n// Geef een hele map bestanden een nette naam.\n// Maak een nieuwe naam\nconst taken = ['Controle', 'Rapport', 'Opschonen'];\n\nfunction voerTaakUit(taak) {\n// Hernoem voorzichtig\nconsole.log('Bezig: ' + taak);\n  return taak + ' klaar';\n}\n// Maak een logbestand\nconst resultaten = taken.map(voerTaakUit);\nconsole.log(resultaten.join(', '));\n// Test op een kopie\n// Stap 5"
+      }
+    ],
+    "tips": [
+      "Hernoem nooit systeembestanden.",
+      "Test altijd op een kopie van je map."
+    ],
+    "next": [
+      "downloads-sorteren",
+      "back-up-script"
+    ],
+    "custom": false
+  },
+  {
+    "id": "back-up-script",
+    "title": "Back-up-script",
+    "emoji": "💾",
+    "category": "Automatisering",
+    "level": "Gemiddeld",
+    "time": "75 min",
+    "summary": "Maak automatisch een zip-back-up van een map.",
+    "description": "Je leert zipbestanden maken, datums in bestandsnamen gebruiken en oude back-ups opruimen. Je bouwt een script dat je echt kunt plannen.",
+    "learn": [
+      "zipfile",
+      "datetime",
+      "pathlib",
+      "opschonen"
+    ],
+    "steps": [
+      {
+        "title": "Maak een zip",
+        "text": "ZipFile schrijft een archief met alle bestanden uit een map.",
+        "code": "// Maak een zip\nconst project = 'Back-up-script';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Voeg een datum toe",
+        "text": "Zo overschrijf je nooit per ongeluk een oude back-up.",
+        "code": "// Voeg een datum toe\nconst voorbeeldData = ['Controle', 'Rapport', 'Opschonen'];\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Sla lege mappen over",
+        "text": "Een zip bevat alleen bestanden, dus controleer je invoer.",
+        "code": "// Sla lege mappen over\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Ruim oude back-ups op",
+        "text": "Bewaar bijvoorbeeld de laatste tien archieven.",
+        "code": "// Ruim oude back-ups op\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Maak een restore-test",
+        "text": "Controleer of je een bestand uit de zip kunt lezen.",
+        "code": "// Maak een restore-test\n// Maak een zip\n// Back-up-script - EasyCodey\n// Maak automatisch een zip-back-up van een map.\n// Voeg een datum toe\nconst taken = ['Controle', 'Rapport', 'Opschonen'];\n\nfunction voerTaakUit(taak) {\n// Sla lege mappen over\nconsole.log('Bezig: ' + taak);\n  return taak + ' klaar';\n}\n// Ruim oude back-ups op\nconst resultaten = taken.map(voerTaakUit);\nconsole.log(resultaten.join(', '));\n// Maak een restore-test\n// Stap 5"
+      }
+    ],
+    "tips": [
+      "Test het uitpakken voordat je op het script vertrouwt.",
+      "Bewaar back-ups op een andere schijf of in de cloud."
+    ],
+    "next": [
+      "downloads-sorteren",
+      "bestanden-hernoemen"
+    ],
+    "custom": false
+  },
+  {
+    "id": "dagelijkse-rapportage",
+    "title": "Dagelijkse rapportage",
+    "emoji": "📰",
+    "category": "Automatisering",
+    "level": "Gemiddeld",
+    "time": "70 min",
+    "summary": "Maak elke dag automatisch een tekstbestand met je notities.",
+    "description": "Je leert datums, mappen en sjablonen combineren. Het script maakt een nieuw dagbestand aan als dat nog niet bestaat.",
+    "learn": [
+      "datetime",
+      "pathlib",
+      "sjablonen",
+      "bestanden"
+    ],
+    "steps": [
+      {
+        "title": "Bepaal de datum",
+        "text": "Gebruik een ISO-datum in de bestandsnaam.",
+        "code": "// Bepaal de datum\nconst project = 'Dagelijkse rapportage';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Maak een sjabloon",
+        "text": "Een vaste kop met datum en drie vragen.",
+        "code": "// Maak een sjabloon\nconst voorbeeldData = ['Controle', 'Rapport', 'Opschonen'];\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Maak het bestand alleen als het nog niet bestaat",
+        "text": "Zo overschrijf je nooit je eigen notities.",
+        "code": "// Maak het bestand alleen als het nog niet bestaat\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Toon een overzicht",
+        "text": "Tel hoeveel dagen je al hebt geschreven.",
+        "code": "// Toon een overzicht\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Maak een weekoverzicht",
+        "text": "Combineer de laatste zeven bestanden.",
+        "code": "// Maak een weekoverzicht\n// Bepaal de datum\n// Dagelijkse rapportage - EasyCodey\n// Maak elke dag automatisch een tekstbestand met je notities.\n// Maak een sjabloon\nconst taken = ['Controle', 'Rapport', 'Opschonen'];\n\nfunction voerTaakUit(taak) {\n// Maak het bestand alleen als het nog niet bestaat\nconsole.log('Bezig: ' + taak);\n  return taak + ' klaar';\n}\n// Toon een overzicht\nconst resultaten = taken.map(voerTaakUit);\nconsole.log(resultaten.join(', '));\n// Maak een weekoverzicht\n// Stap 5"
+      }
+    ],
+    "tips": [
+      "Gebruik utf-8 voor Nederlandse tekens.",
+      "Maak eerst een testmap voordat je je echte dagboek gebruikt."
+    ],
+    "next": [
+      "downloads-sorteren",
+      "bestanden-hernoemen"
+    ],
+    "custom": false
+  },
+  {
+    "id": "e-mail-herinnering",
+    "title": "E-mailherinnering",
+    "emoji": "📧",
+    "category": "Automatisering",
+    "level": "Gevorderd",
+    "time": "2 uur",
+    "summary": "Verstuur een herinnering via e-mail zonder sleutels in je code.",
+    "description": "Je leert smtplib, e-mailopbouw en omgevingsvariabelen. Je slaat nooit een wachtwoord op in je script of repository.",
+    "learn": [
+      "smtplib",
+      "email",
+      "os.environ",
+      "veiligheid"
+    ],
+    "steps": [
+      {
+        "title": "Lees instellingen uit de omgeving",
+        "text": "Gebruik os.environ, niet een hardcoded wachtwoord.",
+        "code": "// Lees instellingen uit de omgeving\nconst project = 'E-mailherinnering';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Bouw het bericht",
+        "text": "EmailMessage maakt een nette e-mail met onderwerp en tekst.",
+        "code": "// Bouw het bericht\nconst voorbeeldData = ['Controle', 'Rapport', 'Opschonen'];\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Verstuur via SMTP",
+        "text": "Start TLS en log in met je app-wachtwoord.",
+        "code": "// Verstuur via SMTP\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Test zonder echt te versturen",
+        "text": "Print het bericht eerst en controleer alle velden.",
+        "code": "// Test zonder echt te versturen\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Vang fouten op",
+        "text": "Een mislukte verbinding mag je programma niet laten crashen.",
+        "code": "// Vang fouten op\n// Lees instellingen uit de omgeving\n// E-mailherinnering - EasyCodey\n// Verstuur een herinnering via e-mail zonder sleutels in je code.\n// Bouw het bericht\nconst taken = ['Controle', 'Rapport', 'Opschonen'];\n\nfunction voerTaakUit(taak) {\n// Verstuur via SMTP\nconsole.log('Bezig: ' + taak);\n  return taak + ' klaar';\n}\n// Test zonder echt te versturen\nconst resultaten = taken.map(voerTaakUit);\nconsole.log(resultaten.join(', '));\n// Vang fouten op\n// Stap 5"
+      }
+    ],
+    "tips": [
+      "Gebruik een app-wachtwoord, nooit je normale wachtwoord.",
+      "Test met je eigen adres en kleine aantallen."
+    ],
+    "next": [
+      "downloads-sorteren",
+      "bestanden-hernoemen"
+    ],
+    "custom": false
+  },
+  {
+    "id": "screenshot-automatisering",
+    "title": "Screenshot maken",
+    "emoji": "📸",
+    "category": "Automatisering",
+    "level": "Gemiddeld",
+    "time": "50 min",
+    "summary": "Maak automatisch een screenshot van je scherm.",
+    "description": "Je leert pyautogui gebruiken en bestanden met een datum opslaan. Handig voor het maken van lesmateriaal of het loggen van een scherm.",
+    "learn": [
+      "pyautogui",
+      "datetime",
+      "bestanden",
+      "automatisering"
+    ],
+    "steps": [
+      {
+        "title": "Installeer pyautogui",
+        "text": "De bibliotheek werkt op Windows, macOS en Linux met een scherm.",
+        "code": "// Installeer pyautogui\nconst project = 'Screenshot maken';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Maak een screenshot",
+        "text": "pyautogui.screenshot geeft een afbeelding terug.",
+        "code": "// Maak een screenshot\nconst voorbeeldData = ['Controle', 'Rapport', 'Opschonen'];\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Voeg een tijdstempel toe",
+        "text": "Zo krijgt elk screenshot een unieke naam.",
+        "code": "// Voeg een tijdstempel toe\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Maak een reeks",
+        "text": "Wacht tussen de opnames en maak een map aan.",
+        "code": "// Maak een reeks\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Beperk de regio",
+        "text": "Je kunt alleen een deel van het scherm vastleggen.",
+        "code": "// Beperk de regio\n// Installeer pyautogui\n// Screenshot maken - EasyCodey\n// Maak automatisch een screenshot van je scherm.\n// Maak een screenshot\nconst taken = ['Controle', 'Rapport', 'Opschonen'];\n\nfunction voerTaakUit(taak) {\n// Voeg een tijdstempel toe\nconsole.log('Bezig: ' + taak);\n  return taak + ' klaar';\n}\n// Maak een reeks\nconst resultaten = taken.map(voerTaakUit);\nconsole.log(resultaten.join(', '));\n// Beperk de regio\n// Stap 5"
+      }
+    ],
+    "tips": [
+      "Maak geen screenshots met privégegevens.",
+      "Test eerst met één opname voordat je een reeks start."
+    ],
+    "next": [
+      "downloads-sorteren",
+      "bestanden-hernoemen"
+    ],
+    "custom": false
+  },
+  {
+    "id": "agenda-ics",
+    "title": "Agenda-bestand maken",
+    "emoji": "📅",
+    "category": "Automatisering",
+    "level": "Gemiddeld",
+    "time": "60 min",
+    "summary": "Genereer een ICS-bestand dat je in je agenda importeert.",
+    "description": "Je leert het iCalendar-formaat kennen en schrijft afspraken als tekst. Je kunt het bestand openen in Google Calendar of Outlook.",
+    "learn": [
+      "ics",
+      "datetime",
+      "bestanden",
+      "formatteren"
+    ],
+    "steps": [
+      {
+        "title": "Bouw een afspraak",
+        "text": "Een ICS-bestand heeft BEGIN en END en regels met eigenschappen.",
+        "code": "// Bouw een afspraak\nconst project = 'Agenda-bestand maken';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Schrijf het bestand",
+        "text": "Gebruik regeleinden met \\r\\n zoals de standaard voorschrijft.",
+        "code": "// Schrijf het bestand\nconst voorbeeldData = ['Controle', 'Rapport', 'Opschonen'];\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Voeg meerdere afspraken toe",
+        "text": "Herhaal het VEVENT-blok voor elke afspraak.",
+        "code": "// Voeg meerdere afspraken toe\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Importeer en test",
+        "text": "Open het bestand in je agenda-app en controleer tijd en titel.",
+        "code": "// Importeer en test\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Voeg een beschrijving toe",
+        "text": "Met DESCRIPTION en LOCATION krijgt de afspraak meer context.",
+        "code": "// Voeg een beschrijving toe\n// Bouw een afspraak\n// Agenda-bestand maken - EasyCodey\n// Genereer een ICS-bestand dat je in je agenda importeert.\n// Schrijf het bestand\nconst taken = ['Controle', 'Rapport', 'Opschonen'];\n\nfunction voerTaakUit(taak) {\n// Voeg meerdere afspraken toe\nconsole.log('Bezig: ' + taak);\n  return taak + ' klaar';\n}\n// Importeer en test\nconst resultaten = taken.map(voerTaakUit);\nconsole.log(resultaten.join(', '));\n// Voeg een beschrijving toe\n// Stap 5"
+      }
+    ],
+    "tips": [
+      "Controleer de tijdzone als je met andere landen werkt.",
+      "Test met één afspraak voordat je een hele agenda genereert."
+    ],
+    "next": [
+      "downloads-sorteren",
+      "bestanden-hernoemen"
+    ],
+    "custom": false
+  },
+  {
+    "id": "website-monitor",
+    "title": "Website-monitor",
+    "emoji": "📡",
+    "category": "Automatisering",
+    "level": "Gevorderd",
+    "time": "2 uur",
+    "summary": "Meld wanneer de inhoud van een webpagina verandert.",
+    "description": "Je leert een hash van de pagina-inhoud vergelijken en een logbestand bijhouden. Je bouwt een eenvoudige monitor met een interval.",
+    "learn": [
+      "requests",
+      "hashlib",
+      "tijd",
+      "loggen"
+    ],
+    "steps": [
+      {
+        "title": "Haal de pagina op",
+        "text": "Gebruik een user-agent en een time-out.",
+        "code": "// Haal de pagina op\nconst project = 'Website-monitor';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Maak een vingerafdruk",
+        "text": "Een hash maakt vergelijken makkelijk en compact.",
+        "code": "// Maak een vingerafdruk\nconst voorbeeldData = ['Controle', 'Rapport', 'Opschonen'];\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Vergelijk met de vorige meting",
+        "text": "Bewaar de laatste hash in een bestand.",
+        "code": "// Vergelijk met de vorige meting\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Maak een melding",
+        "text": "Print een duidelijke regel met tijdstip.",
+        "code": "// Maak een melding\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Herhaal met een interval",
+        "text": "Gebruik time.sleep tussen controles.",
+        "code": "// Herhaal met een interval\n// Haal de pagina op\n// Website-monitor - EasyCodey\n// Meld wanneer de inhoud van een webpagina verandert.\n// Maak een vingerafdruk\nconst taken = ['Controle', 'Rapport', 'Opschonen'];\n\nfunction voerTaakUit(taak) {\n// Vergelijk met de vorige meting\nconsole.log('Bezig: ' + taak);\n  return taak + ' klaar';\n}\n// Maak een melding\nconst resultaten = taken.map(voerTaakUit);\nconsole.log(resultaten.join(', '));\n// Herhaal met een interval\n// Stap 5"
+      }
+    ],
+    "tips": [
+      "Respecteer de regels van een website en vraag geen pagina's op die je niet mag bezoeken.",
+      "Test met een pagina die je zelf beheert."
+    ],
+    "next": [
+      "downloads-sorteren",
+      "bestanden-hernoemen"
+    ],
+    "custom": false
+  },
+  {
+    "id": "factuur-nummering",
+    "title": "Factuurnummers maken",
+    "emoji": "🧾",
+    "category": "Automatisering",
+    "level": "Beginner",
+    "time": "40 min",
+    "summary": "Genereer oplopende factuurnummers zonder dubbele nummers.",
+    "description": "Je leert een teller in een bestand bewaren en nette nummers formatteren. Dit is een kleine maar nuttige administratietool.",
+    "learn": [
+      "bestanden",
+      "tellers",
+      "formatteren",
+      "administratie"
+    ],
+    "steps": [
+      {
+        "title": "Lees het laatste nummer",
+        "text": "Begin bij 1 als het bestand nog niet bestaat.",
+        "code": "// Lees het laatste nummer\nconst project = 'Factuurnummers maken';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Maak een nieuw nummer",
+        "text": "Verhoog de teller en schrijf hem direct terug.",
+        "code": "// Maak een nieuw nummer\nconst voorbeeldData = ['Controle', 'Rapport', 'Opschonen'];\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Toon het resultaat",
+        "text": "Test of de nummers netjes oplopen.",
+        "code": "// Toon het resultaat\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Voeg een jaartal toe",
+        "text": "Veel administraties gebruiken een jaartal in het nummer.",
+        "code": "// Voeg een jaartal toe\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Maak een back-up",
+        "text": "Kopieer de teller voordat je hem voor echt gebruikt.",
+        "code": "// Maak een back-up\n// Lees het laatste nummer\n// Factuurnummers maken - EasyCodey\n// Genereer oplopende factuurnummers zonder dubbele nummers.\n// Maak een nieuw nummer\nconst taken = ['Controle', 'Rapport', 'Opschonen'];\n\nfunction voerTaakUit(taak) {\n// Toon het resultaat\nconsole.log('Bezig: ' + taak);\n  return taak + ' klaar';\n}\n// Voeg een jaartal toe\nconst resultaten = taken.map(voerTaakUit);\nconsole.log(resultaten.join(', '));\n// Maak een back-up\n// Stap 5"
+      }
+    ],
+    "tips": [
+      "Gebruik dit niet als officiële boekhouding zonder controle.",
+      "Maak een back-up van je tellerbestand."
+    ],
+    "next": [
+      "downloads-sorteren",
+      "bestanden-hernoemen"
+    ],
+    "custom": false
+  },
+  {
+    "id": "map-opruimer",
+    "title": "Dubbele bestanden vinden",
+    "emoji": "🧹",
+    "category": "Automatisering",
+    "level": "Gevorderd",
+    "time": "2 uur",
+    "summary": "Vind dubbele bestanden met hashes en verwijder ze veilig.",
+    "description": "Je leert bestanden groeperen op grootte en hash. Je bouwt een dry-run en verwijdert pas na bevestiging, zodat je nooit per ongeluk data verliest.",
+    "learn": [
+      "hashlib",
+      "pathlib",
+      "object",
+      "dry-run"
+    ],
+    "steps": [
+      {
+        "title": "Groepeer op grootte",
+        "text": "Bestanden met een andere grootte kunnen nooit identiek zijn.",
+        "code": "// Groepeer op grootte\nconst project = 'Dubbele bestanden vinden';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Hash alleen kansrijke groepen",
+        "text": "Dit bespaart tijd bij grote mappen.",
+        "code": "// Hash alleen kansrijke groepen\nconst voorbeeldData = ['Controle', 'Rapport', 'Opschonen'];\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Toon de dubbelen",
+        "text": "Print elke groep met dezelfde inhoud.",
+        "code": "// Toon de dubbelen\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Verwijder alleen na bevestiging",
+        "text": "Houd altijd één bestand per groep.",
+        "code": "// Verwijder alleen na bevestiging\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Maak een log",
+        "text": "Bewaar wat je hebt verwijderd.",
+        "code": "// Maak een log\n// Groepeer op grootte\n// Dubbele bestanden vinden - EasyCodey\n// Vind dubbele bestanden met hashes en verwijder ze veilig.\n// Hash alleen kansrijke groepen\nconst taken = ['Controle', 'Rapport', 'Opschonen'];\n\nfunction voerTaakUit(taak) {\n// Toon de dubbelen\nconsole.log('Bezig: ' + taak);\n  return taak + ' klaar';\n}\n// Verwijder alleen na bevestiging\nconst resultaten = taken.map(voerTaakUit);\nconsole.log(resultaten.join(', '));\n// Maak een log\n// Stap 5"
+      }
+    ],
+    "tips": [
+      "Test op een kopie van je map.",
+      "Verwijder nooit automatisch zonder bevestiging."
+    ],
+    "next": [
+      "downloads-sorteren",
+      "bestanden-hernoemen"
+    ],
+    "custom": false
+  },
+  {
+    "id": "qr-generator",
+    "title": "QR-code maken",
+    "emoji": "🔳",
+    "category": "Handige tools",
+    "level": "Beginner",
+    "time": "30 min",
+    "summary": "Zet een link of tekst om in een QR-code.",
+    "description": "Je leert een kleine bibliotheek gebruiken en een afbeelding opslaan. QR-codes zijn handig voor posters, werkstukken en uitnodigingen.",
+    "learn": [
+      "qrcode",
+      "afbeeldingen",
+      "tekst",
+      "delen"
+    ],
+    "steps": [
+      {
+        "title": "Installeer qrcode",
+        "text": "De bibliotheek genereert de code; Canvas slaat hem op.",
+        "code": "// Installeer qrcode\nconst project = 'QR-code maken';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Maak een QR-code",
+        "text": "De tekst mag een URL of een korte boodschap zijn.",
+        "code": "// Maak een QR-code\nconst voorbeeldData = 'Dit is een voorbeeldzin';\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Pas de kleuren aan",
+        "text": "Met een QRCode-object stel je kleuren en foutcorrectie in.",
+        "code": "// Pas de kleuren aan\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Test de code",
+        "text": "Scan hem met je telefoon voordat je hem op een poster zet.",
+        "code": "// Test de code\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Maak een set",
+        "text": "Genereer meerdere codes uit een lijst.",
+        "code": "// Maak een set\n// Installeer qrcode\n// QR-code maken - EasyCodey\n// Zet een link of tekst om in een QR-code.\n// Maak een QR-code\nconst invoer = 'Voorbeeldtekst voor QR-code maken';\n\nfunction verwerk(tekst) {\n// Pas de kleuren aan\nreturn tekst.trim().split(/\\s+/).filter(Boolean);\n}\n// Test de code\nconst woorden = verwerk(invoer);\nconsole.log(`${woorden.length} woorden gevonden`);\nconsole.log(woorden.join(' | '));\n// Maak een set\n// Stap 5"
+      }
+    ],
+    "tips": [
+      "Test de QR-code op papier en op een scherm.",
+      "Gebruik voldoende rand zodat scanners de code herkennen."
+    ],
+    "next": [
+      "todo-lijst",
+      "wachtwoord-generator"
+    ],
+    "custom": false
+  },
+  {
+    "id": "eenheid-converter",
+    "title": "Eenheden omrekenen",
+    "emoji": "📏",
+    "category": "Handige tools",
+    "level": "Beginner",
+    "time": "40 min",
+    "summary": "Reken kilometers, kilo's en liters om.",
+    "description": "Je leert een dictionary met factoren gebruiken en invoer valideren. Je bouwt een converter die met één regel code nieuwe eenheden kan krijgen.",
+    "learn": [
+      "object",
+      "floats",
+      "validatie",
+      "wiskunde"
+    ],
+    "steps": [
+      {
+        "title": "Bepaal de factoren",
+        "text": "Alles wordt eerst omgerekend naar de basiseenheid.",
+        "code": "// Bepaal de factoren\nconst project = 'Eenheden omrekenen';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Reken om",
+        "text": "Van bron naar basis en daarna naar doel.",
+        "code": "// Reken om\nconst voorbeeldData = 'Dit is een voorbeeldzin';\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Vraag de gebruiker om invoer",
+        "text": "Vang fouten op en toon een duidelijke melding.",
+        "code": "// Vraag de gebruiker om invoer\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Voeg gewicht toe",
+        "text": "Gebruik een tweede dictionary of een voorvoegsel.",
+        "code": "// Voeg gewicht toe\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Maak een tabel",
+        "text": "Toon meerdere conversies in één keer.",
+        "code": "// Maak een tabel\nconst km = Number(prompt('Kilometers:') || 0);\nconsole.log(`${km} km = ${km * 1000} meter`);\nconsole.log(`${km} km = ${km * 100000} centimeter`);\n// 4\n// 5"
+      }
+    ],
+    "tips": [
+      "Gebruik punt als decimaalteken in je berekening.",
+      "Test met nul en met negatieve waarden."
+    ],
+    "next": [
+      "todo-lijst",
+      "wachtwoord-generator"
+    ],
+    "custom": false
+  },
+  {
+    "id": "tekst-teller",
+    "title": "Tekst-teller",
+    "emoji": "🔢",
+    "category": "Handige tools",
+    "level": "Beginner",
+    "time": "30 min",
+    "summary": "Tel woorden, tekens en zinnen in een tekst.",
+    "description": "Je leert strings splitsen en tellen. Je maakt een tool die je kunt gebruiken voor schoolopdrachten met een maximaal aantal woorden.",
+    "learn": [
+      "strings",
+      "split",
+      "tellen",
+      "analyse"
+    ],
+    "steps": [
+      {
+        "title": "Lees de tekst",
+        "text": "Vraag om een tekst of lees een bestand.",
+        "code": "// Lees de tekst\nconst project = 'Tekst-teller';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Tel woorden en tekens",
+        "text": "Split op witruimte en gebruik len().",
+        "code": "// Tel woorden en tekens\nconst voorbeeldData = 'Dit is een voorbeeldzin';\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Tel zinnen",
+        "text": "Splits op leestekens en filter lege stukken.",
+        "code": "// Tel zinnen\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Tel het vaakst voorkomende woord",
+        "text": "Een dictionary met tellers maakt dit eenvoudig.",
+        "code": "// Tel het vaakst voorkomende woord\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Waarschuw bij een limiet",
+        "text": "Bij een opdracht met maximaal 500 woorden is dat direct bruikbaar.",
+        "code": "// Waarschuw bij een limiet\nconst tekst = prompt('Typ een tekst:') || '';\nconsole.log('Tekens: ' + tekst.length);\nconsole.log('Woorden: ' + tekst.trim().split(/\\s+/).filter(Boolean).length);\n// 4\n// 5"
+      }
+    ],
+    "tips": [
+      "Test met lege tekst en met alleen spaties.",
+      "Tel emoji's niet als woorden als dat niet de bedoeling is."
+    ],
+    "next": [
+      "todo-lijst",
+      "wachtwoord-generator"
+    ],
+    "custom": false
+  },
+  {
+    "id": "pdf-samenvoegen",
+    "title": "PDF's samenvoegen",
+    "emoji": "📚",
+    "category": "Handige tools",
+    "level": "Gemiddeld",
+    "time": "50 min",
+    "summary": "Voeg meerdere PDF-bestanden tot één document samen.",
+    "description": "Je leert pypdf gebruiken en bestanden in een vaste volgorde verwerken. Handig voor werkstukken, formulieren en lesmateriaal.",
+    "learn": [
+      "pypdf",
+      "pdf",
+      "bestanden",
+      "sorteren"
+    ],
+    "steps": [
+      {
+        "title": "Installeer pypdf",
+        "text": "De bibliotheek leest en schrijft PDF-pagina's.",
+        "code": "// Installeer pypdf\nconst project = 'PDF\\'s samenvoegen';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Maak een writer",
+        "text": "Voeg pagina's uit elk bestand toe.",
+        "code": "// Maak een writer\nconst voorbeeldData = 'Dit is een voorbeeldzin';\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Schrijf het resultaat",
+        "text": "Sla het samengevoegde document op.",
+        "code": "// Schrijf het resultaat\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Selecteer pagina's",
+        "text": "Je kunt ook maar een deel van een PDF toevoegen.",
+        "code": "// Selecteer pagina's\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Controleer het aantal pagina's",
+        "text": "Lees het resultaat terug en tel de pagina's.",
+        "code": "// Controleer het aantal pagina's\n// Installeer pypdf\n// PDF's samenvoegen - EasyCodey\n// Voeg meerdere PDF-bestanden tot één document samen.\n// Maak een writer\nconst invoer = 'Voorbeeldtekst voor PDF\\'s samenvoegen';\n\nfunction verwerk(tekst) {\n// Schrijf het resultaat\nreturn tekst.trim().split(/\\s+/).filter(Boolean);\n}\n// Selecteer pagina's\nconst woorden = verwerk(invoer);\nconsole.log(`${woorden.length} woorden gevonden`);\nconsole.log(woorden.join(' | '));\n// Controleer het aantal pagina's\n// Stap 5"
+      }
+    ],
+    "tips": [
+      "Maak een back-up van de originelen.",
+      "Test met twee kleine PDF's voordat je grote bestanden verwerkt."
+    ],
+    "next": [
+      "todo-lijst",
+      "wachtwoord-generator"
+    ],
+    "custom": false
+  },
+  {
+    "id": "excel-rapport",
+    "title": "Excel-rapport maken",
+    "emoji": "📊",
+    "category": "Handige tools",
+    "level": "Gemiddeld",
+    "time": "75 min",
+    "summary": "Schrijf data naar een Excel-bestand met opmaak.",
+    "description": "Je leert openpyxl gebruiken: werkbladen maken, cellen vullen en koppen opmaken. Je bouwt een rapport dat je direct kunt delen.",
+    "learn": [
+      "openpyxl",
+      "excel",
+      "opmaak",
+      "rapport"
+    ],
+    "steps": [
+      {
+        "title": "Maak een werkboek",
+        "text": "Een nieuw werkboek heeft standaard één werkblad.",
+        "code": "// Maak een werkboek\nconst project = 'Excel-rapport maken';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Vul de koppen",
+        "text": "Maak de eerste rij vet en breed.",
+        "code": "// Vul de koppen\nconst voorbeeldData = 'Dit is een voorbeeldzin';\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Voeg rijen toe",
+        "text": "Schrijf de data regel voor regel.",
+        "code": "// Voeg rijen toe\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Maak kolommen leesbaar",
+        "text": "Stel de breedte in op basis van de inhoud.",
+        "code": "// Maak kolommen leesbaar\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Sla het bestand op",
+        "text": "Open het daarna in Excel of LibreOffice.",
+        "code": "// Sla het bestand op\n// Maak een werkboek\n// Excel-rapport maken - EasyCodey\n// Schrijf data naar een Excel-bestand met opmaak.\n// Vul de koppen\nconst invoer = 'Voorbeeldtekst voor Excel-rapport maken';\n\nfunction verwerk(tekst) {\n// Voeg rijen toe\nreturn tekst.trim().split(/\\s+/).filter(Boolean);\n}\n// Maak kolommen leesbaar\nconst woorden = verwerk(invoer);\nconsole.log(`${woorden.length} woorden gevonden`);\nconsole.log(woorden.join(' | '));\n// Sla het bestand op\n// Stap 5"
+      }
+    ],
+    "tips": [
+      "Gebruik geen formules als je alleen waarden nodig hebt.",
+      "Test het bestand in de app waarin je het gaat gebruiken."
+    ],
+    "next": [
+      "todo-lijst",
+      "wachtwoord-generator"
+    ],
+    "custom": false
+  },
+  {
+    "id": "klembord-tool",
+    "title": "Klembord-tool",
+    "emoji": "📋",
+    "category": "Handige tools",
+    "level": "Beginner",
+    "time": "40 min",
+    "summary": "Bewaar meerdere stukjes tekst en plak ze terug.",
+    "description": "Je leert de klembordfuncties van HTML en JavaScript gebruiken. Je bouwt een klein hulpmiddel voor veelgebruikte teksten.",
+    "learn": [
+      "HTML en JavaScript",
+      "klembord",
+      "knoppen",
+      "tekst"
+    ],
+    "steps": [
+      {
+        "title": "Lees het klembord",
+        "text": "HTML en JavaScript kan tekst van het systeemklembord lezen.",
+        "code": "// Lees het klembord\nconst project = 'Klembord-tool';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Schrijf naar het klembord",
+        "text": "Met clipboard_clear en clipboard_append zet je nieuwe tekst.",
+        "code": "// Schrijf naar het klembord\nconst voorbeeldData = 'Dit is een voorbeeldzin';\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Maak een opslag",
+        "text": "Bewaar favorieten in een lijst en toon ze als knoppen.",
+        "code": "// Maak een opslag\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Bewaar favorieten",
+        "text": "Sla ze op in een JSON-bestand.",
+        "code": "// Bewaar favorieten\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Toon het venster",
+        "text": "Bij een klembordtool is een klein venster genoeg.",
+        "code": "// Toon het venster\n// Lees het klembord\n// Klembord-tool - EasyCodey\n// Bewaar meerdere stukjes tekst en plak ze terug.\n// Schrijf naar het klembord\nconst invoer = 'Voorbeeldtekst voor Klembord-tool';\n\nfunction verwerk(tekst) {\n// Maak een opslag\nreturn tekst.trim().split(/\\s+/).filter(Boolean);\n}\n// Bewaar favorieten\nconst woorden = verwerk(invoer);\nconsole.log(`${woorden.length} woorden gevonden`);\nconsole.log(woorden.join(' | '));\n// Toon het venster\n// Stap 5"
+      }
+    ],
+    "tips": [
+      "Test met tekst die emoji's bevat.",
+      "Gebruik geen klembordtool voor wachtwoorden."
+    ],
+    "next": [
+      "todo-lijst",
+      "wachtwoord-generator"
+    ],
+    "custom": false
+  },
+  {
+    "id": "bestandszoeker",
+    "title": "Bestandszoeker",
+    "emoji": "🔎",
+    "category": "Handige tools",
+    "level": "Gemiddeld",
+    "time": "60 min",
+    "summary": "Zoek bestanden op naam of extensie in een map.",
+    "description": "Je leert rglob en filtering combineren. Je bouwt een zoektool die snel een overzicht geeft zonder Verkenner.",
+    "learn": [
+      "pathlib",
+      "rglob",
+      "filteren",
+      "bestanden"
+    ],
+    "steps": [
+      {
+        "title": "Zoek op naam",
+        "text": "rglob zoekt in alle submappen.",
+        "code": "// Zoek op naam\nconst project = 'Bestandszoeker';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Zoek op extensie",
+        "text": "Filter op suffix en negeer hoofdletters.",
+        "code": "// Zoek op extensie\nconst voorbeeldData = 'Dit is een voorbeeldzin';\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Beperk de resultaten",
+        "text": "Gebruik een teller en stop na 20 resultaten.",
+        "code": "// Beperk de resultaten\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Toon de nieuwste bestanden",
+        "text": "Sorteer op wijzigingsdatum.",
+        "code": "// Toon de nieuwste bestanden\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Maak een invoerveld",
+        "text": "Met HTML en JavaScript kun je de zoekterm en map kiezen.",
+        "code": "// Maak een invoerveld\n// Zoek op naam\n// Bestandszoeker - EasyCodey\n// Zoek bestanden op naam of extensie in een map.\n// Zoek op extensie\nconst invoer = 'Voorbeeldtekst voor Bestandszoeker';\n\nfunction verwerk(tekst) {\n// Beperk de resultaten\nreturn tekst.trim().split(/\\s+/).filter(Boolean);\n}\n// Toon de nieuwste bestanden\nconst woorden = verwerk(invoer);\nconsole.log(`${woorden.length} woorden gevonden`);\nconsole.log(woorden.join(' | '));\n// Maak een invoerveld\n// Stap 5"
+      }
+    ],
+    "tips": [
+      "Zoek niet in systeemmappen als je niet weet wat je doet.",
+      "Toon paden volledig, zodat je weet waar een bestand staat."
+    ],
+    "next": [
+      "todo-lijst",
+      "wachtwoord-generator"
+    ],
+    "custom": false
+  },
+  {
+    "id": "wachtwoord-generator-plus",
+    "title": "Sterke wachtwoorden maken",
+    "emoji": "🔑",
+    "category": "Handige tools",
+    "level": "Beginner",
+    "time": "35 min",
+    "summary": "Genereer veilige wachtwoorden met de secrets-module.",
+    "description": "Je leert waarom random niet veilig is voor wachtwoorden en gebruikt secrets. Je maakt wachtwoorden met letters, cijfers en symbolen.",
+    "learn": [
+      "secrets",
+      "strings",
+      "wachtwoorden",
+      "veiligheid"
+    ],
+    "steps": [
+      {
+        "title": "Kies de tekens",
+        "text": "Gebruik een brede set tekens.",
+        "code": "// Kies de tekens\nconst project = 'Sterke wachtwoorden maken';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Genereer een wachtwoord",
+        "text": "secrets.choice is gemaakt voor beveiliging.",
+        "code": "// Genereer een wachtwoord\nconst voorbeeldData = 'Dit is een voorbeeldzin';\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Garandeer variatie",
+        "text": "Zorg dat elk type teken minstens één keer voorkomt.",
+        "code": "// Garandeer variatie\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Toon de sterkte",
+        "text": "Geef een ruwe indicatie op basis van lengte en variatie.",
+        "code": "// Toon de sterkte\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Maak meerdere wachtwoorden",
+        "text": "Genereer een lijst voor meerdere accounts.",
+        "code": "// Maak meerdere wachtwoorden\n// Kies de tekens\n// Sterke wachtwoorden maken - EasyCodey\n// Genereer veilige wachtwoorden met de secrets-module.\n// Genereer een wachtwoord\nconst invoer = 'Voorbeeldtekst voor Sterke wachtwoorden maken';\n\nfunction verwerk(tekst) {\n// Garandeer variatie\nreturn tekst.trim().split(/\\s+/).filter(Boolean);\n}\n// Toon de sterkte\nconst woorden = verwerk(invoer);\nconsole.log(`${woorden.length} woorden gevonden`);\nconsole.log(woorden.join(' | '));\n// Maak meerdere wachtwoorden\n// Stap 5"
+      }
+    ],
+    "tips": [
+      "Gebruik nooit random.choice voor wachtwoorden.",
+      "Bewaar gegenereerde wachtwoorden in een wachtwoordmanager."
+    ],
+    "next": [
+      "todo-lijst",
+      "wachtwoord-generator"
+    ],
+    "custom": false
+  },
+  {
+    "id": "json-formatter",
+    "title": "JSON netjes formatteren",
+    "emoji": "🧩",
+    "category": "Handige tools",
+    "level": "Beginner",
+    "time": "40 min",
+    "summary": "Maak rommelige JSON leesbaar en controleer fouten.",
+    "description": "Je leert json.loads en json.dumps gebruiken. Je bouwt een tool die fouten aanwijst en de tekst netjes inspringt.",
+    "learn": [
+      "json",
+      "fouten",
+      "formatteren",
+      "bestanden"
+    ],
+    "steps": [
+      {
+        "title": "Lees JSON",
+        "text": "json.loads zet tekst om naar JavaScript-dictionaries en lijsten.",
+        "code": "// Lees JSON\nconst project = 'JSON netjes formatteren';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Formatteer netjes",
+        "text": "Met indent en ensure_ascii krijg je leesbare Nederlandse tekst.",
+        "code": "// Formatteer netjes\nconst voorbeeldData = 'Dit is een voorbeeldzin';\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Vang fouten op",
+        "text": "JSONDecodeError vertelt waar het misgaat.",
+        "code": "// Vang fouten op\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Lees een bestand",
+        "text": "Gebruik utf-8 en schrijf het resultaat naar een nieuw bestand.",
+        "code": "// Lees een bestand\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Test met een fout",
+        "text": "Verwijder een komma of haakje en kijk naar de melding.",
+        "code": "// Test met een fout\nconst data = { naam: 'EasyCodey', projecten: 161, gratis: true };\nconsole.log(JSON.stringify(data, null, 2));\n// 3\n// 4\n// 5"
+      }
+    ],
+    "tips": [
+      "Gebruik geen eval voor JSON.",
+      "Bewaar het originele bestand voordat je het overschrijft."
+    ],
+    "next": [
+      "todo-lijst",
+      "wachtwoord-generator"
+    ],
+    "custom": false
+  },
+  {
+    "id": "image-resizer",
+    "title": "Afbeeldingen verkleinen",
+    "emoji": "🗂️",
+    "category": "Handige tools",
+    "level": "Gemiddeld",
+    "time": "60 min",
+    "summary": "Verklein een hele map foto's in één keer.",
+    "description": "Je leert Canvas gebruiken voor batchverwerking. Je maakt een kopieermap en houdt de originele bestanden veilig.",
+    "learn": [
+      "Canvas",
+      "batch",
+      "afbeeldingen",
+      "mappen"
+    ],
+    "steps": [
+      {
+        "title": "Kies een map",
+        "text": "Lees alleen afbeeldingen en maak een uitvoermap.",
+        "code": "// Kies een map\nconst project = 'Afbeeldingen verkleinen';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Verklein één afbeelding",
+        "text": "thumbnail houdt de verhouding intact.",
+        "code": "// Verklein één afbeelding\nconst voorbeeldData = 'Dit is een voorbeeldzin';\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Verwerk de hele map",
+        "text": "Sla fouten per bestand over.",
+        "code": "// Verwerk de hele map\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Behoud de bestandsnaam",
+        "text": "Gebruik dezelfde naam in de uitvoermap.",
+        "code": "// Behoud de bestandsnaam\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Toon de besparing",
+        "text": "Vergelijk de bestandsgroottes.",
+        "code": "// Toon de besparing\n// Kies een map\n// Afbeeldingen verkleinen - EasyCodey\n// Verklein een hele map foto's in één keer.\n// Verklein één afbeelding\nconst invoer = 'Voorbeeldtekst voor Afbeeldingen verkleinen';\n\nfunction verwerk(tekst) {\n// Verwerk de hele map\nreturn tekst.trim().split(/\\s+/).filter(Boolean);\n}\n// Behoud de bestandsnaam\nconst woorden = verwerk(invoer);\nconsole.log(`${woorden.length} woorden gevonden`);\nconsole.log(woorden.join(' | '));\n// Toon de besparing\n// Stap 5"
+      }
+    ],
+    "tips": [
+      "Maak altijd een kopie; verkleinen is niet omkeerbaar.",
+      "Test met één foto voordat je honderden bestanden verwerkt."
+    ],
+    "next": [
+      "todo-lijst",
+      "wachtwoord-generator"
+    ],
+    "custom": false
+  },
+  {
+    "id": "csv-analyse",
+    "title": "CSV-analyse",
+    "emoji": "📈",
+    "category": "Data & AI",
+    "level": "Beginner",
+    "time": "50 min",
+    "summary": "Lees een CSV en bereken gemiddelden per groep.",
+    "description": "Je leert het csv-module gebruiken en data groeperen. Je bouwt een klein analyserapport zonder arrays en objecten.",
+    "learn": [
+      "csv",
+      "object",
+      "gemiddelde",
+      "groeperen"
+    ],
+    "steps": [
+      {
+        "title": "Lees de CSV",
+        "text": "DictReader maakt van elke rij een dictionary.",
+        "code": "// Lees de CSV\nconst project = 'CSV-analyse';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Groepeer per vak",
+        "text": "Bewaar de cijfers per vak in een dictionary.",
+        "code": "// Groepeer per vak\nconst voorbeeldData = [12, 18, 7, 25, 14];\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Bereken het gemiddelde",
+        "text": "Deel de som door het aantal.",
+        "code": "// Bereken het gemiddelde\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Sorteer het rapport",
+        "text": "Toon het hoogste gemiddelde eerst.",
+        "code": "// Sorteer het rapport\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Valideer de invoer",
+        "text": "Sla rijen met een ongeldig cijfer over.",
+        "code": "// Valideer de invoer\n// Lees de CSV\n// CSV-analyse - EasyCodey\n// Lees een CSV en bereken gemiddelden per groep.\n// Groepeer per vak\nconst gegevens = [12, 18, 7, 25, 14];\n\nconst gemiddelde = gegevens.reduce((a, b) => a + b, 0) / gegevens.length;\n// Bereken het gemiddelde\nconst hoogste = Math.max(...gegevens);\nconst laagste = Math.min(...gegevens);\n// Sorteer het rapport\nconsole.log('CSV-analyse');\nconsole.log({ gemiddelde, hoogste, laagste });\nconsole.log(gegevens.map(n => Math.round(n / hoogste * 100) + '%').join(' '));\n// Valideer de invoer\n// Stap 5"
+      }
+    ],
+    "tips": [
+      "Open je CSV eerst in een teksteditor en controleer de kolomnamen.",
+      "Gebruik Decimal als je met geld rekent."
+    ],
+    "next": [
+      "budget-tracker",
+      "sudoku-oplosser"
+    ],
+    "custom": false
+  },
+  {
+    "id": "verkoop-dashboard",
+    "title": "Verkoopdashboard",
+    "emoji": "🏪",
+    "category": "Data & AI",
+    "level": "Gemiddeld",
+    "time": "75 min",
+    "summary": "Analyseer verkopen per product en maand.",
+    "description": "Je leert data groeperen, totalen berekenen en een tekstueel dashboard maken. Je kunt hetzelfde patroon gebruiken voor elke verkooplijst.",
+    "learn": [
+      "object",
+      "groeperen",
+      "totalen",
+      "rapport"
+    ],
+    "steps": [
+      {
+        "title": "Maak de data",
+        "text": "Gebruik een lijst met dictionaries als eenvoudige dataset.",
+        "code": "// Maak de data\nconst project = 'Verkoopdashboard';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Bereken omzet per product",
+        "text": "Vermenigvuldig aantal met prijs.",
+        "code": "// Bereken omzet per product\nconst voorbeeldData = [12, 18, 7, 25, 14];\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Groepeer per maand",
+        "text": "Een tweede dictionary laat de trend zien.",
+        "code": "// Groepeer per maand\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Maak een ranglijst",
+        "text": "Sorteer producten op omzet.",
+        "code": "// Maak een ranglijst\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Voeg een totaal toe",
+        "text": "Tel alle omzet op en toon de beste maand.",
+        "code": "// Voeg een totaal toe\n// Maak de data\n// Verkoopdashboard - EasyCodey\n// Analyseer verkopen per product en maand.\n// Bereken omzet per product\nconst gegevens = [12, 18, 7, 25, 14];\n\nconst gemiddelde = gegevens.reduce((a, b) => a + b, 0) / gegevens.length;\n// Groepeer per maand\nconst hoogste = Math.max(...gegevens);\nconst laagste = Math.min(...gegevens);\n// Maak een ranglijst\nconsole.log('Verkoopdashboard');\nconsole.log({ gemiddelde, hoogste, laagste });\nconsole.log(gegevens.map(n => Math.round(n / hoogste * 100) + '%').join(' '));\n// Voeg een totaal toe\n// Stap 5"
+      }
+    ],
+    "tips": [
+      "Controleer of prijzen inclusief of exclusief btw zijn.",
+      "Rond pas op het einde af."
+    ],
+    "next": [
+      "budget-tracker",
+      "sudoku-oplosser"
+    ],
+    "custom": false
+  },
+  {
+    "id": "sentiment-analyse",
+    "title": "Sentiment-analyse",
+    "emoji": "😊",
+    "category": "Data & AI",
+    "level": "Gemiddeld",
+    "time": "70 min",
+    "summary": "Bepaal of een recensie positief of negatief is.",
+    "description": "Je leert tekst opsplitsen en woorden wegen. Je bouwt een eenvoudige maar uitlegbare sentimentanalyser met eigen woordenlijsten.",
+    "learn": [
+      "tekst",
+      "object",
+      "sentiment",
+      "analyse"
+    ],
+    "steps": [
+      {
+        "title": "Maak woordlijsten",
+        "text": "Positieve en negatieve woorden krijgen een gewicht.",
+        "code": "// Maak woordlijsten\nconst project = 'Sentiment-analyse';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Verdeel de tekst in woorden",
+        "text": "Verwijder leestekens en zet alles op kleine letters.",
+        "code": "// Verdeel de tekst in woorden\nconst voorbeeldData = [12, 18, 7, 25, 14];\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Bereken de score",
+        "text": "Tel positieve en negatieve gewichten op.",
+        "code": "// Bereken de score\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Geef een label",
+        "text": "Bij nul is de tekst neutraal.",
+        "code": "// Geef een label\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Test meerdere teksten",
+        "text": "Vergelijk korte en lange recensies.",
+        "code": "// Test meerdere teksten\n// Maak woordlijsten\n// Sentiment-analyse - EasyCodey\n// Bepaal of een recensie positief of negatief is.\n// Verdeel de tekst in woorden\nconst gegevens = [12, 18, 7, 25, 14];\n\nconst gemiddelde = gegevens.reduce((a, b) => a + b, 0) / gegevens.length;\n// Bereken de score\nconst hoogste = Math.max(...gegevens);\nconst laagste = Math.min(...gegevens);\n// Geef een label\nconsole.log('Sentiment-analyse');\nconsole.log({ gemiddelde, hoogste, laagste });\nconsole.log(gegevens.map(n => Math.round(n / hoogste * 100) + '%').join(' '));\n// Test meerdere teksten\n// Stap 5"
+      }
+    ],
+    "tips": [
+      "Woordenlijsten zijn taalafhankelijk; test Nederlandse teksten.",
+      "Ontkenningen zoals 'niet goed' vragen extra regels."
+    ],
+    "next": [
+      "budget-tracker",
+      "sudoku-oplosser"
+    ],
+    "custom": false
+  },
+  {
+    "id": "kmeans-kleuren",
+    "title": "Kleuren groeperen met k-means",
+    "emoji": "🎨",
+    "category": "Data & AI",
+    "level": "Gevorderd",
+    "time": "2 uur",
+    "summary": "Haal de belangrijkste kleuren uit een foto.",
+    "description": "Je leert k-means stap voor stap: punten toewijzen, gemiddelden berekenen en herhalen. Je gebruikt alleen JavaScript en Canvas.",
+    "learn": [
+      "k-means",
+      "clustering",
+      "Canvas",
+      "wiskunde"
+    ],
+    "steps": [
+      {
+        "title": "Lees de pixels",
+        "text": "Verklein de foto zodat het algoritme snel blijft.",
+        "code": "// Lees de pixels\nconst project = 'Kleuren groeperen met k-means';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Kies startpunten",
+        "text": "Kies willekeurige pixels als beginnende clusters.",
+        "code": "// Kies startpunten\nconst voorbeeldData = [12, 18, 7, 25, 14];\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Wijs pixels toe",
+        "text": "Elke pixel hoort bij het dichtstbijzijnde centrum.",
+        "code": "// Wijs pixels toe\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Bereken nieuwe centra",
+        "text": "Het gemiddelde van een groep wordt het nieuwe centrum.",
+        "code": "// Bereken nieuwe centra\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Herhaal en toon",
+        "text": "Na enkele rondes krijg je de dominante kleuren.",
+        "code": "// Herhaal en toon\n// Lees de pixels\n// Kleuren groeperen met k-means - EasyCodey\n// Haal de belangrijkste kleuren uit een foto.\n// Kies startpunten\nconst gegevens = [12, 18, 7, 25, 14];\n\nconst gemiddelde = gegevens.reduce((a, b) => a + b, 0) / gegevens.length;\n// Wijs pixels toe\nconst hoogste = Math.max(...gegevens);\nconst laagste = Math.min(...gegevens);\n// Bereken nieuwe centra\nconsole.log('Kleuren groeperen met k-means');\nconsole.log({ gemiddelde, hoogste, laagste });\nconsole.log(gegevens.map(n => Math.round(n / hoogste * 100) + '%').join(' '));\n// Herhaal en toon\n// Stap 5"
+      }
+    ],
+    "tips": [
+      "Gebruik een kleine afbeelding; k-means is rekenintensief.",
+      "Vaste random seeds maken je resultaat reproduceerbaar."
+    ],
+    "next": [
+      "budget-tracker",
+      "sudoku-oplosser"
+    ],
+    "custom": false
+  },
+  {
+    "id": "lineaire-regressie",
+    "title": "Lineaire regressie",
+    "emoji": "📉",
+    "category": "Data & AI",
+    "level": "Gemiddeld",
+    "time": "90 min",
+    "summary": "Voorspel een waarde met een rechte lijn.",
+    "description": "Je leert de kleinste-kwadratenmethode toepassen zonder library. Je berekent richtingscoëfficiënt en intercept en meet de fout.",
+    "learn": [
+      "statistiek",
+      "regressie",
+      "wiskunde",
+      "voorspellen"
+    ],
+    "steps": [
+      {
+        "title": "Maak meetpunten",
+        "text": "Gebruik uren studie en het behaalde cijfer.",
+        "code": "// Maak meetpunten\nconst project = 'Lineaire regressie';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Bereken het gemiddelde",
+        "text": "Je hebt de gemiddelden van x en y nodig.",
+        "code": "// Bereken het gemiddelde\nconst voorbeeldData = [12, 18, 7, 25, 14];\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Bereken de lijn",
+        "text": "De formule voor de helling gebruikt covariante en variantie.",
+        "code": "// Bereken de lijn\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Voorspel en meet de fout",
+        "text": "De gemiddelde absolute fout maakt de kwaliteit zichtbaar.",
+        "code": "// Voorspel en meet de fout\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Voeg een voorspelling toe",
+        "text": "Gebruik de lijn voor een nieuwe waarde.",
+        "code": "// Voeg een voorspelling toe\n// Maak meetpunten\n// Lineaire regressie - EasyCodey\n// Voorspel een waarde met een rechte lijn.\n// Bereken het gemiddelde\nconst gegevens = [12, 18, 7, 25, 14];\n\nconst gemiddelde = gegevens.reduce((a, b) => a + b, 0) / gegevens.length;\n// Bereken de lijn\nconst hoogste = Math.max(...gegevens);\nconst laagste = Math.min(...gegevens);\n// Voorspel en meet de fout\nconsole.log('Lineaire regressie');\nconsole.log({ gemiddelde, hoogste, laagste });\nconsole.log(gegevens.map(n => Math.round(n / hoogste * 100) + '%').join(' '));\n// Voeg een voorspelling toe\n// Stap 5"
+      }
+    ],
+    "tips": [
+      "Een rechte lijn werkt alleen als de relatie ongeveer lineair is.",
+      "Voorspel niet buiten het bereik van je data zonder waarschuwing."
+    ],
+    "next": [
+      "budget-tracker",
+      "sudoku-oplosser"
+    ],
+    "custom": false
+  },
+  {
+    "id": "perceptron",
+    "title": "Een perceptron bouwen",
+    "emoji": "🧠",
+    "category": "Data & AI",
+    "level": "Gevorderd",
+    "time": "2 uur",
+    "summary": "Leer een computer om punten te classificeren.",
+    "description": "Je bouwt een enkel neuraal netwerkje vanaf nul. Je leert gewichten aanpassen met de fout en ziet hoe leren in kleine stappen werkt.",
+    "learn": [
+      "neurale netwerken",
+      "gewichten",
+      "leren",
+      "classificatie"
+    ],
+    "steps": [
+      {
+        "title": "Maak een dataset",
+        "text": "Twee klassen die lineair te scheiden zijn.",
+        "code": "// Maak een dataset\nconst project = 'Een perceptron bouwen';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Initialiseer gewichten",
+        "text": "Begin met kleine willekeurige waarden.",
+        "code": "// Initialiseer gewichten\nconst voorbeeldData = [12, 18, 7, 25, 14];\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Voorspel",
+        "text": "Een stapfunctie bepaalt de klasse.",
+        "code": "// Voorspel\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Train het model",
+        "text": "Pas gewichten aan bij elke fout.",
+        "code": "// Train het model\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Test het model",
+        "text": "Controleer alle voorbeelden na het trainen.",
+        "code": "// Test het model\n// Maak een dataset\n// Een perceptron bouwen - EasyCodey\n// Leer een computer om punten te classificeren.\n// Initialiseer gewichten\nconst gegevens = [12, 18, 7, 25, 14];\n\nconst gemiddelde = gegevens.reduce((a, b) => a + b, 0) / gegevens.length;\n// Voorspel\nconst hoogste = Math.max(...gegevens);\nconst laagste = Math.min(...gegevens);\n// Train het model\nconsole.log('Een perceptron bouwen');\nconsole.log({ gemiddelde, hoogste, laagste });\nconsole.log(gegevens.map(n => Math.round(n / hoogste * 100) + '%').join(' '));\n// Test het model\n// Stap 5"
+      }
+    ],
+    "tips": [
+      "Een perceptron werkt alleen voor lineair scheidbare data.",
+      "Te veel leersnelheid laat het model oscilleren."
+    ],
+    "next": [
+      "budget-tracker",
+      "sudoku-oplosser"
+    ],
+    "custom": false
+  },
+  {
+    "id": "aanbevelingssysteem",
+    "title": "Aanbevelingen maken",
+    "emoji": "⭐",
+    "category": "Data & AI",
+    "level": "Gemiddeld",
+    "time": "90 min",
+    "summary": "Raad een film aan op basis van beoordelingen.",
+    "description": "Je leert gebruikers vergelijken met cosinusgelijkenis. Je bouwt een eenvoudige collaborative-filtering-aanbeveler.",
+    "learn": [
+      "cosinus",
+      "object",
+      "aanbevelen",
+      "data"
+    ],
+    "steps": [
+      {
+        "title": "Maak beoordelingen",
+        "text": "Elke gebruiker geeft cijfers aan een paar films.",
+        "code": "// Maak beoordelingen\nconst project = 'Aanbevelingen maken';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Bereken gelijkenis",
+        "text": "Cosinusgelijkenis vergelijkt de richting van twee vectoren.",
+        "code": "// Bereken gelijkenis\nconst voorbeeldData = [12, 18, 7, 25, 14];\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Vind gelijkende gebruikers",
+        "text": "Sorteer de andere gebruikers op gelijkenis.",
+        "code": "// Vind gelijkende gebruikers\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Raad een film aan",
+        "text": "Neem films die de doelgebruiker nog niet kent.",
+        "code": "// Raad een film aan\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Maak het uitlegbaar",
+        "text": "Toon waarom je iets aanbeveelt.",
+        "code": "// Maak het uitlegbaar\n// Maak beoordelingen\n// Aanbevelingen maken - EasyCodey\n// Raad een film aan op basis van beoordelingen.\n// Bereken gelijkenis\nconst gegevens = [12, 18, 7, 25, 14];\n\nconst gemiddelde = gegevens.reduce((a, b) => a + b, 0) / gegevens.length;\n// Vind gelijkende gebruikers\nconst hoogste = Math.max(...gegevens);\nconst laagste = Math.min(...gegevens);\n// Raad een film aan\nconsole.log('Aanbevelingen maken');\nconsole.log({ gemiddelde, hoogste, laagste });\nconsole.log(gegevens.map(n => Math.round(n / hoogste * 100) + '%').join(' '));\n// Maak het uitlegbaar\n// Stap 5"
+      }
+    ],
+    "tips": [
+      "Meer beoordelingen geven betere resultaten.",
+      "Een aanbeveling is geen garantie; toon altijd waarom."
+    ],
+    "next": [
+      "budget-tracker",
+      "sudoku-oplosser"
+    ],
+    "custom": false
+  },
+  {
+    "id": "pandas-rapport",
+    "title": "Dataframe-rapport",
+    "emoji": "🐼",
+    "category": "Data & AI",
+    "level": "Gemiddeld",
+    "time": "75 min",
+    "summary": "Analyseer een dataset met arrays en objecten.",
+    "description": "Je leert een DataFrame laden, kolommen selecteren, groeperen en sorteren. Dit is de snelste manier om grote tabellen te begrijpen.",
+    "learn": [
+      "arrays en objecten",
+      "dataframe",
+      "groeperen",
+      "rapport"
+    ],
+    "steps": [
+      {
+        "title": "Laad de data",
+        "text": "Lees een CSV direct in een DataFrame.",
+        "code": "// Laad de data\nconst project = 'Dataframe-rapport';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Bekijk de structuur",
+        "text": "Controleer kolommen, types en ontbrekende waarden.",
+        "code": "// Bekijk de structuur\nconst voorbeeldData = [12, 18, 7, 25, 14];\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Maak een nieuwe kolom",
+        "text": "Bereken omzet uit aantal en prijs.",
+        "code": "// Maak een nieuwe kolom\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Groepeer en sorteer",
+        "text": "Een groupby geeft totalen per product.",
+        "code": "// Groepeer en sorteer\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Schrijf een rapport",
+        "text": "Sla het resultaat op als CSV.",
+        "code": "// Schrijf een rapport\n// Laad de data\n// Dataframe-rapport - EasyCodey\n// Analyseer een dataset met arrays en objecten.\n// Bekijk de structuur\nconst gegevens = [12, 18, 7, 25, 14];\n\nconst gemiddelde = gegevens.reduce((a, b) => a + b, 0) / gegevens.length;\n// Maak een nieuwe kolom\nconst hoogste = Math.max(...gegevens);\nconst laagste = Math.min(...gegevens);\n// Groepeer en sorteer\nconsole.log('Dataframe-rapport');\nconsole.log({ gemiddelde, hoogste, laagste });\nconsole.log(gegevens.map(n => Math.round(n / hoogste * 100) + '%').join(' '));\n// Schrijf een rapport\n// Stap 5"
+      }
+    ],
+    "tips": [
+      "Controleer altijd of bedragen in dezelfde valuta staan.",
+      "Gebruik een kopie van je data bij het toevoegen van kolommen."
+    ],
+    "next": [
+      "budget-tracker",
+      "sudoku-oplosser"
+    ],
+    "custom": false
+  },
+  {
+    "id": "regel-chatbot",
+    "title": "Regelgebaseerde chatbot",
+    "emoji": "💬",
+    "category": "Data & AI",
+    "level": "Beginner",
+    "time": "60 min",
+    "summary": "Bouw een chatbot die vragen herkent zonder AI-model.",
+    "description": "Je leert intenties herkennen met trefwoorden en antwoorden kiezen. Dit is een goede basis voordat je een taalmodel gebruikt.",
+    "learn": [
+      "strings",
+      "object",
+      "intenties",
+      "chatbot"
+    ],
+    "steps": [
+      {
+        "title": "Maak intenties",
+        "text": "Elke intentie heeft trefwoorden en een antwoord.",
+        "code": "// Maak intenties\nconst project = 'Regelgebaseerde chatbot';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Herken een intentie",
+        "text": "Tel hoeveel trefwoorden in de zin voorkomen.",
+        "code": "// Herken een intentie\nconst voorbeeldData = [12, 18, 7, 25, 14];\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Antwoord",
+        "text": "Val terug op een hulpvaardig standaardantwoord.",
+        "code": "// Antwoord\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Maak een gesprek",
+        "text": "Blijf vragen tot de gebruiker stopt.",
+        "code": "// Maak een gesprek\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Breid uit",
+        "text": "Voeg een onderwerp toe en test of de juiste intentie wint.",
+        "code": "// Breid uit\n// Maak intenties\n// Regelgebaseerde chatbot - EasyCodey\n// Bouw een chatbot die vragen herkent zonder AI-model.\n// Herken een intentie\nconst gegevens = [12, 18, 7, 25, 14];\n\nconst gemiddelde = gegevens.reduce((a, b) => a + b, 0) / gegevens.length;\n// Antwoord\nconst hoogste = Math.max(...gegevens);\nconst laagste = Math.min(...gegevens);\n// Maak een gesprek\nconsole.log('Regelgebaseerde chatbot');\nconsole.log({ gemiddelde, hoogste, laagste });\nconsole.log(gegevens.map(n => Math.round(n / hoogste * 100) + '%').join(' '));\n// Breid uit\n// Stap 5"
+      }
+    ],
+    "tips": [
+      "Test met zinnen die meerdere intenties raken.",
+      "Gebruik een lijst met stopwoorden om ruis te verminderen."
+    ],
+    "next": [
+      "budget-tracker",
+      "sudoku-oplosser"
+    ],
+    "custom": false
+  },
+  {
+    "id": "cijfervoorspeller",
+    "title": "Cijfervoorspeller",
+    "emoji": "🎯",
+    "category": "Data & AI",
+    "level": "Gemiddeld",
+    "time": "80 min",
+    "summary": "Voorspel een cijfer op basis van studiedagen.",
+    "description": "Je leert data opschonen, een eenvoudig model trainen en het resultaat interpreteren. Je vergelijkt de voorspelling met de echte waarde.",
+    "learn": [
+      "regressie",
+      "statistiek",
+      "voorspellen",
+      "validatie"
+    ],
+    "steps": [
+      {
+        "title": "Maak een dataset",
+        "text": "Gebruik uren studie als invoer en cijfer als uitkomst.",
+        "code": "// Maak een dataset\nconst project = 'Cijfervoorspeller';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Splits train en test",
+        "text": "Houd een paar punten apart om eerlijk te meten.",
+        "code": "// Splits train en test\nconst voorbeeldData = [12, 18, 7, 25, 14];\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Train een lijn",
+        "text": "Bereken de kleinste-kwadratenlijn op de trainingsdata.",
+        "code": "// Train een lijn\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Test op nieuwe data",
+        "text": "Bereken de fout op de testpunten.",
+        "code": "// Test op nieuwe data\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Voorspel voor jezelf",
+        "text": "Gebruik het model voor een nieuwe studieweek.",
+        "code": "// Voorspel voor jezelf\n// Maak een dataset\n// Cijfervoorspeller - EasyCodey\n// Voorspel een cijfer op basis van studiedagen.\n// Splits train en test\nconst gegevens = [12, 18, 7, 25, 14];\n\nconst gemiddelde = gegevens.reduce((a, b) => a + b, 0) / gegevens.length;\n// Train een lijn\nconst hoogste = Math.max(...gegevens);\nconst laagste = Math.min(...gegevens);\n// Test op nieuwe data\nconsole.log('Cijfervoorspeller');\nconsole.log({ gemiddelde, hoogste, laagste });\nconsole.log(gegevens.map(n => Math.round(n / hoogste * 100) + '%').join(' '));\n// Voorspel voor jezelf\n// Stap 5"
+      }
+    ],
+    "tips": [
+      "Meer en gevarieerdere data geven een betrouwbaarder model.",
+      "Een voorspelling is geen belofte; toon de foutmarge."
+    ],
+    "next": [
+      "budget-tracker",
+      "sudoku-oplosser"
+    ],
+    "custom": false
+  },
+  {
+    "id": "reactiespel",
+    "title": "Reactiespel",
+    "emoji": "⚡",
+    "category": "Games",
+    "level": "Beginner",
+    "time": "40 min",
+    "summary": "Meet hoe snel je reageert op een kleurwissel.",
+    "description": "Je leert tijd meten en een eenvoudige GUI-besturing maken. Het spel wacht een willekeurige tijd en meet daarna jouw reactie.",
+    "learn": [
+      "HTML en JavaScript",
+      "time",
+      "random",
+      "events"
+    ],
+    "steps": [
+      {
+        "title": "Maak een wachtvenster",
+        "text": "Een groot label wordt later groen.",
+        "code": "// Maak een wachtvenster\nconst project = 'Reactiespel';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Start na een willekeurige tijd",
+        "text": "setTimeout() voorkomt dat je precies kunt voorspellen wanneer het groen wordt.",
+        "code": "// Start na een willekeurige tijd\nconst voorbeeldData = [3, 7, 12, 5, 9];\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Meet de reactie",
+        "text": "Bereken het verschil tussen nu en de starttijd.",
+        "code": "// Begin opnieuw\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Begin opnieuw",
+        "text": "Reset de starttijd en plan een nieuwe ronde.",
+        "code": "// Begin opnieuw\n// Maak een wachtvenster\n// Reactiespel - EasyCodey\n// Meet hoe snel je reageert op een kleurwissel.\n\nconst spel = { naam: 'Reactiespel', score: 0, levens: 3 };\n// Start na een willekeurige tijd\nfunction speelBeurt() {\n  const punten = Math.floor(Math.random() * 10) + 1;\n  spel.score += punten;\n// Meet de reactie\nconsole.log(`${spel.naam}: +${punten} punten (totaal ${spel.score})`);\n}\n\nfor (let beurt = 1; beurt <= 3; beurt++) speelBeurt();\n// Begin opnieuw\nconsole.log(`Einde spel. Score: ${spel.score}`);"
+      }
+    ],
+    "tips": [
+      "Test op een rustige computer; achtergrondtaken beïnvloeden de meting.",
+      "Toon een duidelijke melding bij een te vroege klik."
+    ],
+    "next": [
+      "raad-het-getal",
+      "steen-papier-schaar"
+    ],
+    "custom": false
+  },
+  {
+    "id": "yahtzee-lite",
+    "title": "Dobbelpuzzel",
+    "emoji": "🎲",
+    "category": "Games",
+    "level": "Beginner",
+    "time": "45 min",
+    "summary": "Gooi vijf dobbelstenen en zoek de beste combinatie.",
+    "description": "Je leert lijsten tellen en combinaties herkennen. Je bouwt een kleine variant van yahtzee met vaste scores.",
+    "learn": [
+      "random",
+      "lijsten",
+      "tellen",
+      "spel"
+    ],
+    "steps": [
+      {
+        "title": "Gooi de stenen",
+        "text": "Genereer vijf waarden tussen 1 en 6.",
+        "code": "// Gooi de stenen\nconst project = 'Dobbelpuzzel';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Bereken de score",
+        "text": "Tel dubbele waarden en kleine straten.",
+        "code": "// Bereken de score\nconst voorbeeldData = [3, 7, 12, 5, 9];\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Laat de speler kiezen",
+        "text": "Eén worp per ronde houdt het simpel.",
+        "code": "// Bewaar de hoogste score\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Bewaar de hoogste score",
+        "text": "Houd de beste worp bij.",
+        "code": "// Bewaar de hoogste score\n// Gooi de stenen\n// Dobbelpuzzel - EasyCodey\n// Gooi vijf dobbelstenen en zoek de beste combinatie.\n\nconst spel = { naam: 'Dobbelpuzzel', score: 0, levens: 3 };\n// Bereken de score\nfunction speelBeurt() {\n  const punten = Math.floor(Math.random() * 10) + 1;\n  spel.score += punten;\n// Laat de speler kiezen\nconsole.log(`${spel.naam}: +${punten} punten (totaal ${spel.score})`);\n}\n\nfor (let beurt = 1; beurt <= 3; beurt++) speelBeurt();\n// Bewaar de hoogste score\nconsole.log(`Einde spel. Score: ${spel.score}`);"
+      }
+    ],
+    "tips": [
+      "Test de combinaties met vaste dobbelsteenwaarden.",
+      "Maak de regels zichtbaar voor de speler."
+    ],
+    "next": [
+      "raad-het-getal",
+      "steen-papier-schaar"
+    ],
+    "custom": false
+  },
+  {
+    "id": "woordpuzzel",
+    "title": "Woordpuzzel",
+    "emoji": "🔤",
+    "category": "Games",
+    "level": "Gemiddeld",
+    "time": "60 min",
+    "summary": "Raad een woord met letters op de juiste plek.",
+    "description": "Je leert strings vergelijken en feedback geven per letter. Je bouwt een Wordle-achtig spel in de terminal.",
+    "learn": [
+      "strings",
+      "lussen",
+      "feedback",
+      "spel"
+    ],
+    "steps": [
+      {
+        "title": "Kies een geheim woord",
+        "text": "Gebruik een vaste lijst met woorden van vijf letters.",
+        "code": "// Kies een geheim woord\nconst project = 'Woordpuzzel';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Geef feedback per letter",
+        "text": "Groen is goed op de juiste plek, geel bestaat maar staat elders.",
+        "code": "// Geef feedback per letter\nconst voorbeeldData = [3, 7, 12, 5, 9];\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Voer het spel uit",
+        "text": "Geef de speler zes pogingen.",
+        "code": "// Verbeter dubbele letters\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Verbeter dubbele letters",
+        "text": "Tel eerst hoeveel keer een letter voorkomt voordat je geel geeft.",
+        "code": "// Verbeter dubbele letters\n// Kies een geheim woord\n// Woordpuzzel - EasyCodey\n// Raad een woord met letters op de juiste plek.\n\nconst spel = { naam: 'Woordpuzzel', score: 0, levens: 3 };\n// Geef feedback per letter\nfunction speelBeurt() {\n  const punten = Math.floor(Math.random() * 10) + 1;\n  spel.score += punten;\n// Voer het spel uit\nconsole.log(`${spel.naam}: +${punten} punten (totaal ${spel.score})`);\n}\n\nfor (let beurt = 1; beurt <= 3; beurt++) speelBeurt();\n// Verbeter dubbele letters\nconsole.log(`Einde spel. Score: ${spel.score}`);"
+      }
+    ],
+    "tips": [
+      "Test met woorden met dubbele letters.",
+      "Gebruik alleen woorden uit een lijst die je zelf kent."
+    ],
+    "next": [
+      "raad-het-getal",
+      "steen-papier-schaar"
+    ],
+    "custom": false
+  },
+  {
+    "id": "sokoban",
+    "title": "Sokoban",
+    "emoji": "📦",
+    "category": "Games",
+    "level": "Gevorderd",
+    "time": "2 uur",
+    "summary": "Duw kisten naar de juiste plek in een doolhof.",
+    "description": "Je leert een raster als spelbord gebruiken en bewegingen valideren. Je bouwt een klein puzzelspel met vaste levels.",
+    "learn": [
+      "raster",
+      "tekenen",
+      "spellogica",
+      "levels"
+    ],
+    "steps": [
+      {
+        "title": "Maak een level",
+        "text": "Een string met tekens is makkelijk aan te passen.",
+        "code": "// Maak een level\nconst project = 'Sokoban';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Zoek de speler",
+        "text": "Bewaar de positie als rij en kolom.",
+        "code": "// Zoek de speler\nconst voorbeeldData = [3, 7, 12, 5, 9];\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Beweeg de speler",
+        "text": "Controleer muren en kisten voordat je verplaatst.",
+        "code": "// Beweeg de speler\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Controleer de winst",
+        "text": "Alle kisten moeten op een doel staan.",
+        "code": "// Controleer de winst\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Teken het bord",
+        "text": "Print het bord na elke zet.",
+        "code": "// Teken het bord\n// Maak een level\n// Sokoban - EasyCodey\n// Duw kisten naar de juiste plek in een doolhof.\n// Zoek de speler\nconst spel = { naam: 'Sokoban', score: 0, levens: 3 };\n\nfunction speelBeurt() {\n// Beweeg de speler\nconst punten = Math.floor(Math.random() * 10) + 1;\n  spel.score += punten;\n  console.log(`${spel.naam}: +${punten} punten (totaal ${spel.score})`);\n// Controleer de winst\n}\n\nfor (let beurt = 1; beurt <= 3; beurt++) speelBeurt();\n// Teken het bord\nconsole.log(`Einde spel. Score: ${spel.score}`);"
+      }
+    ],
+    "tips": [
+      "Houd levels klein; grotere levels vragen meer logica.",
+      "Test eerst met één kist."
+    ],
+    "next": [
+      "raad-het-getal",
+      "steen-papier-schaar"
+    ],
+    "custom": false
+  },
+  {
+    "id": "spel-2048",
+    "title": "2048",
+    "emoji": "🔢",
+    "category": "Games",
+    "level": "Gevorderd",
+    "time": "2 uur",
+    "summary": "Schuif getallen en maak vakjes van 2048.",
+    "description": "Je leert een lijst als raster gebruiken en rijen comprimeren. Je bouwt de kern van het bekende schuifspel.",
+    "learn": [
+      "raster",
+      "lijsten",
+      "spellogica",
+      "getallen"
+    ],
+    "steps": [
+      {
+        "title": "Maak een bord",
+        "text": "Een 4x4-raster met nullen en twee startwaarden.",
+        "code": "// Maak een bord\nconst project = '2048';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Compress een rij",
+        "text": "Schuif nullen weg en voeg gelijke buren samen.",
+        "code": "// Compress een rij\nconst voorbeeldData = [3, 7, 12, 5, 9];\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Schuif naar links",
+        "text": "Pas comprimeren toe op elke rij.",
+        "code": "// Schuif naar links\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Draai het bord",
+        "text": "Met draaien kun je dezelfde functie voor alle richtingen gebruiken.",
+        "code": "// Draai het bord\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Toon het bord",
+        "text": "Print het resultaat na elke zet.",
+        "code": "// Toon het bord\n// Maak een bord\n// 2048 - EasyCodey\n// Schuif getallen en maak vakjes van 2048.\n// Compress een rij\nconst spel = { naam: '2048', score: 0, levens: 3 };\n\nfunction speelBeurt() {\n// Schuif naar links\nconst punten = Math.floor(Math.random() * 10) + 1;\n  spel.score += punten;\n  console.log(`${spel.naam}: +${punten} punten (totaal ${spel.score})`);\n// Draai het bord\n}\n\nfor (let beurt = 1; beurt <= 3; beurt++) speelBeurt();\n// Toon het bord\nconsole.log(`Einde spel. Score: ${spel.score}`);"
+      }
+    ],
+    "tips": [
+      "Test comprimeren los met vaste rijen.",
+      "Voeg pas een nieuw vakje toe nadat een zet echt iets veranderde."
+    ],
+    "next": [
+      "raad-het-getal",
+      "steen-papier-schaar"
+    ],
+    "custom": false
+  },
+  {
+    "id": "torens-van-hanoi",
+    "title": "Torens van Hanoi",
+    "emoji": "🗼",
+    "category": "Games",
+    "level": "Beginner",
+    "time": "40 min",
+    "summary": "Verplaats een stapel schijven volgens de regels.",
+    "description": "Je leert recursie en het oplossen van een klassiek probleem. Je print elke zet en controleert daarna de oplossing.",
+    "learn": [
+      "recursie",
+      "lijsten",
+      "algoritme",
+      "puzzel"
+    ],
+    "steps": [
+      {
+        "title": "Maak drie torens",
+        "text": "De eerste toren bevat alle schijven.",
+        "code": "// Maak drie torens\nconst project = 'Torens van Hanoi';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Controleer een zet",
+        "text": "Je mag alleen een kleinere schijf op een grotere leggen.",
+        "code": "// Controleer een zet\nconst voorbeeldData = [3, 7, 12, 5, 9];\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Los recursief op",
+        "text": "Verplaats n-1 schijven, dan de grootste, dan weer n-1.",
+        "code": "// Tel de zetten\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Tel de zetten",
+        "text": "Het minimum aantal zetten is 2^n - 1.",
+        "code": "// Tel de zetten\nfunction hanoi(n, van, naar, via) {\n  if (n === 0) return;\n  hanoi(n - 1, van, via, naar);\n  console.log(`Verplaats schijf ${n}: ${van} -> ${naar}`);\n  hanoi(n - 1, via, naar, van);\n}\nhanoi(3, 'A', 'C', 'B');"
+      }
+    ],
+    "tips": [
+      "Teken de torens na elke zet om het algoritme te begrijpen.",
+      "Begin met drie schijven."
+    ],
+    "next": [
+      "raad-het-getal",
+      "steen-papier-schaar"
+    ],
+    "custom": false
+  },
+  {
+    "id": "ruimteschietspel",
+    "title": "Ruimteschietspel",
+    "emoji": "🚀",
+    "category": "Games",
+    "level": "Gemiddeld",
+    "time": "2 uur",
+    "summary": "Beweeg een schip en schiet op vallende vijanden.",
+    "description": "Je leert Canvas gebruiken: een game-loop, toetsenbord, botsingen en een score. Je bouwt een compact arcadespel.",
+    "learn": [
+      "Canvas",
+      "game-loop",
+      "collisions",
+      "score"
+    ],
+    "steps": [
+      {
+        "title": "Start Canvas",
+        "text": "Maak een venster en een klok voor een vaste framerate.",
+        "code": "// Start Canvas\nconst project = 'Ruimteschietspel';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Beweeg het schip",
+        "text": "Lees de toetsen en houd het schip binnen het scherm.",
+        "code": "// Beweeg het schip\nconst voorbeeldData = [3, 7, 12, 5, 9];\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Schiet kogels",
+        "text": "Een lijst met rechthoeken houdt alle kogels bij.",
+        "code": "// Schiet kogels\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Laat vijanden vallen",
+        "text": "Beweeg vijanden en verwijder ze onderaan.",
+        "code": "// Laat vijanden vallen\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Tel de score",
+        "text": "Verhoog de score bij een botsing.",
+        "code": "// Tel de score\n// Start Canvas\n// Ruimteschietspel - EasyCodey\n// Beweeg een schip en schiet op vallende vijanden.\n// Beweeg het schip\nconst spel = { naam: 'Ruimteschietspel', score: 0, levens: 3 };\n\nfunction speelBeurt() {\n// Schiet kogels\nconst punten = Math.floor(Math.random() * 10) + 1;\n  spel.score += punten;\n  console.log(`${spel.naam}: +${punten} punten (totaal ${spel.score})`);\n// Laat vijanden vallen\n}\n\nfor (let beurt = 1; beurt <= 3; beurt++) speelBeurt();\n// Tel de score\nconsole.log(`Einde spel. Score: ${spel.score}`);"
+      }
+    ],
+    "tips": [
+      "Begin met één vijand en voeg daarna meer toe.",
+      "Gebruik rects voor botsingen; dat is snel en eenvoudig."
+    ],
+    "next": [
+      "raad-het-getal",
+      "steen-papier-schaar"
+    ],
+    "custom": false
+  },
+  {
+    "id": "katten-rennen",
+    "title": "Eindeloze renner",
+    "emoji": "🐈",
+    "category": "Games",
+    "level": "Gemiddeld",
+    "time": "90 min",
+    "summary": "Laat een kat springen over obstakels.",
+    "description": "Je leert zwaartekracht simuleren met een verticale snelheid. Je bouwt een eindeloze renner met een score en herstart.",
+    "learn": [
+      "Canvas",
+      "zwaartekracht",
+      "obstakels",
+      "score"
+    ],
+    "steps": [
+      {
+        "title": "Maak de speler",
+        "text": "Een rechthoek met een y-snelheid is genoeg.",
+        "code": "// Maak de speler\nconst project = 'Eindeloze renner';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Voeg zwaartekracht toe",
+        "text": "De speler valt tot hij de grond raakt.",
+        "code": "// Voeg zwaartekracht toe\nconst voorbeeldData = [3, 7, 12, 5, 9];\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Beweeg de kat",
+        "text": "Werk de positie bij en stop op de grond.",
+        "code": "// Beweeg de kat\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Laat obstakels komen",
+        "text": "Beweeg een blok naar links en reset het voorbij de rand.",
+        "code": "// Laat obstakels komen\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Tel de score en herstart",
+        "text": "Stop bij een botsing en toon de score.",
+        "code": "// Tel de score en herstart\n// Maak de speler\n// Eindeloze renner - EasyCodey\n// Laat een kat springen over obstakels.\n// Voeg zwaartekracht toe\nconst spel = { naam: 'Eindeloze renner', score: 0, levens: 3 };\n\nfunction speelBeurt() {\n// Beweeg de kat\nconst punten = Math.floor(Math.random() * 10) + 1;\n  spel.score += punten;\n  console.log(`${spel.naam}: +${punten} punten (totaal ${spel.score})`);\n// Laat obstakels komen\n}\n\nfor (let beurt = 1; beurt <= 3; beurt++) speelBeurt();\n// Tel de score en herstart\nconsole.log(`Einde spel. Score: ${spel.score}`);"
+      }
+    ],
+    "tips": [
+      "Test de spronghoogte los van de obstakels.",
+      "Houd de zwaartekracht en sprongkracht als constanten."
+    ],
+    "next": [
+      "raad-het-getal",
+      "steen-papier-schaar"
+    ],
+    "custom": false
+  },
+  {
+    "id": "zwaartekracht-simulatie",
+    "title": "Zwaartekracht-simulatie",
+    "emoji": "🪐",
+    "category": "Wetenschap",
+    "level": "Gemiddeld",
+    "time": "75 min",
+    "summary": "Simuleer vallende objecten met echte natuurkunde.",
+    "description": "Je leert snelheid en versnelling integreren. Je vergelijkt een simulatie met de formule voor vrije val.",
+    "learn": [
+      "natuurkunde",
+      "simulatie",
+      "snelheid",
+      "grafiek"
+    ],
+    "steps": [
+      {
+        "title": "Stel de beginwaarden in",
+        "text": "Hoogte, snelheid en tijd beginnen bij nul.",
+        "code": "// Stel de beginwaarden in\nconst project = 'Zwaartekracht-simulatie';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Simuleer de val",
+        "text": "Versnel en werk de positie bij.",
+        "code": "// Simuleer de val\nconst voorbeeldData = [1.2, 2.4, 3.1, 4.8, 5.0];\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Vergelijk met de formule",
+        "text": "De theoretische valtijd is wortel van 2h/g.",
+        "code": "// Maak een grafiek\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Maak een grafiek",
+        "text": "Print een eenvoudige tekstgrafiek of gebruik Canvas-grafieken.",
+        "code": "// Maak een grafiek\n// Stel de beginwaarden in\n// Zwaartekracht-simulatie - EasyCodey\n// Simuleer vallende objecten met echte natuurkunde.\n// Simuleer de val\nconst metingen = [1.2, 2.4, 3.1, 4.8, 5.0];\n\nfunction voorspel(x) {\n// Vergelijk met de formule\nreturn 2 * x + 1;\n}\n// Maak een grafiek\nmetingen.forEach((m, i) => {\n  console.log(`Meting ${i + 1}: ${m} -> ${voorspel(m).toFixed(2)}`);\n});"
+      }
+    ],
+    "tips": [
+      "Kleinere tijdstappen geven een nauwkeuriger resultaat.",
+      "Vergelijk altijd met een handmatige berekening."
+    ],
+    "next": [
+      "priemgetallen",
+      "fibonacci"
+    ],
+    "custom": false
+  },
+  {
+    "id": "plantengroei",
+    "title": "Plantengroei simuleren",
+    "emoji": "🌱",
+    "category": "Wetenschap",
+    "level": "Gemiddeld",
+    "time": "70 min",
+    "summary": "Modelleer hoe een plant groeit met licht en water.",
+    "description": "Je leert exponentiële groei en beperkende factoren. Je bouwt een model waarin te weinig water of licht de groei stopt.",
+    "learn": [
+      "simulatie",
+      "wiskunde",
+      "modellen",
+      "grafiek"
+    ],
+    "steps": [
+      {
+        "title": "Kies de groeivoet",
+        "text": "Een plant groeit sneller als er meer bladeren zijn.",
+        "code": "// Kies de groeivoet\nconst project = 'Plantengroei simuleren';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Simuleer per dag",
+        "text": "Beperk de groei door de kleinste factor.",
+        "code": "// Simuleer per dag\nconst voorbeeldData = [1.2, 2.4, 3.1, 4.8, 5.0];\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Voeg een maximum toe",
+        "text": "Planten groeien niet eindeloos.",
+        "code": "// Vergelijk omstandigheden\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Vergelijk omstandigheden",
+        "text": "Test weinig water versus veel licht.",
+        "code": "// Vergelijk omstandigheden\n// Kies de groeivoet\n// Plantengroei simuleren - EasyCodey\n// Modelleer hoe een plant groeit met licht en water.\n// Simuleer per dag\nconst metingen = [1.2, 2.4, 3.1, 4.8, 5.0];\n\nfunction voorspel(x) {\n// Voeg een maximum toe\nreturn 2 * x + 1;\n}\n// Vergelijk omstandigheden\nmetingen.forEach((m, i) => {\n  console.log(`Meting ${i + 1}: ${m} -> ${voorspel(m).toFixed(2)}`);\n});"
+      }
+    ],
+    "tips": [
+      "Noteer je aannames.",
+      "Gebruik een grafiek om de groei over tijd te zien."
+    ],
+    "next": [
+      "priemgetallen",
+      "fibonacci"
+    ],
+    "custom": false
+  },
+  {
+    "id": "exoplaneet-transit",
+    "title": "Exoplaneet-transit",
+    "emoji": "🌑",
+    "category": "Wetenschap",
+    "level": "Gevorderd",
+    "time": "2 uur",
+    "summary": "Simuleer een dip in het licht van een ster.",
+    "description": "Je leert hoe astronomen planeten vinden door helderheidsdips. Je bouwt een lichtcurve met een periodieke transit.",
+    "learn": [
+      "astronomie",
+      "lichtcurve",
+      "wiskunde",
+      "data"
+    ],
+    "steps": [
+      {
+        "title": "Modelleer de ster",
+        "text": "De helderheid is bijna constant.",
+        "code": "// Modelleer de ster\nconst project = 'Exoplaneet-transit';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Voeg een transit toe",
+        "text": "Als de planeet voor de ster langs gaat, daalt de helderheid.",
+        "code": "// Voeg een transit toe\nconst voorbeeldData = [1.2, 2.4, 3.1, 4.8, 5.0];\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Maak een lichtcurve",
+        "text": "Print de waarden als een grafiek in de terminal.",
+        "code": "// Bereken de periode\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Bereken de periode",
+        "text": "Herhaal de dip en meet de afstand tussen twee dips.",
+        "code": "// Bereken de periode\n// Modelleer de ster\n// Exoplaneet-transit - EasyCodey\n// Simuleer een dip in het licht van een ster.\n// Voeg een transit toe\nconst metingen = [1.2, 2.4, 3.1, 4.8, 5.0];\n\nfunction voorspel(x) {\n// Maak een lichtcurve\nreturn 2 * x + 1;\n}\n// Bereken de periode\nmetingen.forEach((m, i) => {\n  console.log(`Meting ${i + 1}: ${m} -> ${voorspel(m).toFixed(2)}`);\n});"
+      }
+    ],
+    "tips": [
+      "Een echte transit is veel kleiner; dit is een vereenvoudigd model.",
+      "Voeg ruis toe om realistische data na te bootsen."
+    ],
+    "next": [
+      "priemgetallen",
+      "fibonacci"
+    ],
+    "custom": false
+  },
+  {
+    "id": "ph-simulator",
+    "title": "pH-simulator",
+    "emoji": "🧪",
+    "category": "Wetenschap",
+    "level": "Gemiddeld",
+    "time": "60 min",
+    "summary": "Bereken de pH van een oplossing en toon de kleur.",
+    "description": "Je leert de pH-schaal en het verband met waterstofionen. Je maakt een eenvoudige indicator met kleuren per bereik.",
+    "learn": [
+      "chemie",
+      "wiskunde",
+      "logaritme",
+      "kleuren"
+    ],
+    "steps": [
+      {
+        "title": "Bereken de pH",
+        "text": "pH is het negatieve logaritme van de concentratie H+.",
+        "code": "// Bereken de pH\nconst project = 'pH-simulator';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Kies een kleur",
+        "text": "Elk pH-bereik krijgt een eigen kleur.",
+        "code": "// Kies een kleur\nconst voorbeeldData = [1.2, 2.4, 3.1, 4.8, 5.0];\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Test bekende waarden",
+        "text": "Maagzuur, water en zeep hebben verschillende pH's.",
+        "code": "// Maak een schaal\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Maak een schaal",
+        "text": "Toon de volledige pH-schaal van 0 tot 14.",
+        "code": "// Maak een schaal\n// Bereken de pH\n// pH-simulator - EasyCodey\n// Bereken de pH van een oplossing en toon de kleur.\n// Kies een kleur\nconst metingen = [1.2, 2.4, 3.1, 4.8, 5.0];\n\nfunction voorspel(x) {\n// Test bekende waarden\nreturn 2 * x + 1;\n}\n// Maak een schaal\nmetingen.forEach((m, i) => {\n  console.log(`Meting ${i + 1}: ${m} -> ${voorspel(m).toFixed(2)}`);\n});"
+      }
+    ],
+    "tips": [
+      "Gebruik alleen veilige, verzonnen concentraties.",
+      "pH is temperatuur-afhankelijk; vermeld je aannames."
+    ],
+    "next": [
+      "priemgetallen",
+      "fibonacci"
+    ],
+    "custom": false
+  },
+  {
+    "id": "projectielbaan",
+    "title": "Projectielbaan",
+    "emoji": "🏹",
+    "category": "Wetenschap",
+    "level": "Gemiddeld",
+    "time": "75 min",
+    "summary": "Bereken waar een bal landt bij een schuine worp.",
+    "description": "Je leert ontbinden in x- en y-richting. Je simuleert de baan en vergelijkt met de analytische formule.",
+    "learn": [
+      "natuurkunde",
+      "sinus",
+      "cosinus",
+      "simulatie"
+    ],
+    "steps": [
+      {
+        "title": "Stel de beginsnelheid in",
+        "text": "Splits de snelheid in horizontaal en verticaal.",
+        "code": "// Stel de beginsnelheid in\nconst project = 'Projectielbaan';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Simuleer de baan",
+        "text": "De horizontale snelheid blijft gelijk; de verticale verandert.",
+        "code": "// Simuleer de baan\nconst voorbeeldData = [1.2, 2.4, 3.1, 4.8, 5.0];\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Vergelijk met de formule",
+        "text": "De theoretische afstand is v² sin(2θ) / g.",
+        "code": "// Maak een baan\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Maak een baan",
+        "text": "Print de baan als tekstgrafiek.",
+        "code": "// Maak een baan\n// Stel de beginsnelheid in\n// Projectielbaan - EasyCodey\n// Bereken waar een bal landt bij een schuine worp.\n// Simuleer de baan\nconst metingen = [1.2, 2.4, 3.1, 4.8, 5.0];\n\nfunction voorspel(x) {\n// Vergelijk met de formule\nreturn 2 * x + 1;\n}\n// Maak een baan\nmetingen.forEach((m, i) => {\n  console.log(`Meting ${i + 1}: ${m} -> ${voorspel(m).toFixed(2)}`);\n});"
+      }
+    ],
+    "tips": [
+      "Laat wrijving weg in de eerste versie en vermeld dat.",
+      "Test met een hoek van 45 graden voor het maximale bereik."
+    ],
+    "next": [
+      "priemgetallen",
+      "fibonacci"
+    ],
+    "custom": false
+  },
+  {
+    "id": "ecosysteem",
+    "title": "Ecosysteem simuleren",
+    "emoji": "🦊",
+    "category": "Wetenschap",
+    "level": "Gevorderd",
+    "time": "2 uur",
+    "summary": "Simuleer prooien en roofdieren in een eenvoudig ecosysteem.",
+    "description": "Je leert differentievergelijkingen en terugkoppeling. Je ziet hoe populaties oscilleren en soms uitsterven.",
+    "learn": [
+      "simulatie",
+      "populaties",
+      "wiskunde",
+      "modellen"
+    ],
+    "steps": [
+      {
+        "title": "Kies de parameters",
+        "text": "Prooien groeien; roofdieren eten prooien.",
+        "code": "// Kies de parameters\nconst project = 'Ecosysteem simuleren';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Werk één stap bij",
+        "text": "De Lotka-Volterra-vergelijkingen beschrijven de verandering.",
+        "code": "// Werk één stap bij\nconst voorbeeldData = [1.2, 2.4, 3.1, 4.8, 5.0];\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Voeg een ondergrens toe",
+        "text": "Populaties kunnen niet negatief worden.",
+        "code": "// Test een andere startwaarde\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Test een andere startwaarde",
+        "text": "Kleine veranderingen kunnen grote gevolgen hebben.",
+        "code": "// Test een andere startwaarde\n// Kies de parameters\n// Ecosysteem simuleren - EasyCodey\n// Simuleer prooien en roofdieren in een eenvoudig ecosysteem.\n// Werk één stap bij\nconst metingen = [1.2, 2.4, 3.1, 4.8, 5.0];\n\nfunction voorspel(x) {\n// Voeg een ondergrens toe\nreturn 2 * x + 1;\n}\n// Test een andere startwaarde\nmetingen.forEach((m, i) => {\n  console.log(`Meting ${i + 1}: ${m} -> ${voorspel(m).toFixed(2)}`);\n});"
+      }
+    ],
+    "tips": [
+      "Dit model is een vereenvoudiging; echte ecosystemen zijn complexer.",
+      "Plot de populaties om oscillaties te zien."
+    ],
+    "next": [
+      "priemgetallen",
+      "fibonacci"
+    ],
+    "custom": false
+  },
+  {
+    "id": "molecuulmassa",
+    "title": "Molecuulmassa berekenen",
+    "emoji": "⚗️",
+    "category": "Wetenschap",
+    "level": "Beginner",
+    "time": "45 min",
+    "summary": "Bereken de massa van een molecuul uit een formule.",
+    "description": "Je leert een dictionary met atoommassa's en een eenvoudige parser. Je berekent de molaire massa van bekende stoffen.",
+    "learn": [
+      "chemie",
+      "object",
+      "parsen",
+      "rekenen"
+    ],
+    "steps": [
+      {
+        "title": "Maak een atoomtabel",
+        "text": "De waarden zijn afgeronde atoommassa's.",
+        "code": "// Maak een atoomtabel\nconst project = 'Molecuulmassa berekenen';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Lees een formule",
+        "text": "Ondersteun letters en kleine getallen.",
+        "code": "// Lees een formule\nconst voorbeeldData = [1.2, 2.4, 3.1, 4.8, 5.0];\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Bereken de massa",
+        "text": "Vermenigvuldig elk atoom met zijn aantal.",
+        "code": "// Test meerdere stoffen\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Test meerdere stoffen",
+        "text": "Controleer of de uitkomsten kloppen.",
+        "code": "// Test meerdere stoffen\n// Maak een atoomtabel\n// Molecuulmassa berekenen - EasyCodey\n// Bereken de massa van een molecuul uit een formule.\n// Lees een formule\nconst metingen = [1.2, 2.4, 3.1, 4.8, 5.0];\n\nfunction voorspel(x) {\n// Bereken de massa\nreturn 2 * x + 1;\n}\n// Test meerdere stoffen\nmetingen.forEach((m, i) => {\n  console.log(`Meting ${i + 1}: ${m} -> ${voorspel(m).toFixed(2)}`);\n});"
+      }
+    ],
+    "tips": [
+      "Gebruik haakjes in formules pas als je parser ze ondersteunt.",
+      "Controleer je atoommassa's met een betrouwbare tabel."
+    ],
+    "next": [
+      "priemgetallen",
+      "fibonacci"
+    ],
+    "custom": false
+  },
+  {
+    "id": "warmteverspreiding",
+    "title": "Warmteverspreiding",
+    "emoji": "🌡️",
+    "category": "Wetenschap",
+    "level": "Gevorderd",
+    "time": "2 uur",
+    "summary": "Simuleer hoe warmte zich verspreidt door een plaat.",
+    "description": "Je leert een raster bijwerken met de warmtevergelijking. Je ziet hoe warmte van hete naar koude plekken stroomt.",
+    "learn": [
+      "simulatie",
+      "raster",
+      "warmte",
+      "wiskunde"
+    ],
+    "steps": [
+      {
+        "title": "Maak een raster",
+        "text": "Een lijst met rijen bevat temperaturen.",
+        "code": "// Maak een raster\nconst project = 'Warmteverspreiding';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Werk één stap bij",
+        "text": "Elke cel wordt het gemiddelde van zijn buren.",
+        "code": "// Werk één stap bij\nconst voorbeeldData = [1.2, 2.4, 3.1, 4.8, 5.0];\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Herhaal en toon",
+        "text": "Na veel stappen is de warmte verdeeld.",
+        "code": "// Voeg een warmtebron toe\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Voeg een warmtebron toe",
+        "text": "Houd één cel op een vaste temperatuur.",
+        "code": "// Voeg een warmtebron toe\n// Maak een raster\n// Warmteverspreiding - EasyCodey\n// Simuleer hoe warmte zich verspreidt door een plaat.\n// Werk één stap bij\nconst metingen = [1.2, 2.4, 3.1, 4.8, 5.0];\n\nfunction voorspel(x) {\n// Herhaal en toon\nreturn 2 * x + 1;\n}\n// Voeg een warmtebron toe\nmetingen.forEach((m, i) => {\n  console.log(`Meting ${i + 1}: ${m} -> ${voorspel(m).toFixed(2)}`);\n});"
+      }
+    ],
+    "tips": [
+      "Dit is een diffusiemodel, geen volledige warmteberekening.",
+      "Kleinere rasters zijn sneller om te testen."
+    ],
+    "next": [
+      "priemgetallen",
+      "fibonacci"
+    ],
+    "custom": false
+  },
+  {
+    "id": "nieuwsbrief-aanmelding",
+    "title": "Nieuwsbrief-aanmelding",
+    "emoji": "📨",
+    "category": "Web",
+    "level": "Beginner",
+    "time": "50 min",
+    "summary": "Verzamel e-mailadressen via een webpagina-formulier.",
+    "description": "Je leert formulieren verwerken, invoer controleren en aanmeldingen opslaan. Je schrijft alleen geldige adressen naar een bestand.",
+    "learn": [
+      "webpagina",
+      "forms",
+      "validatie",
+      "bestanden"
+    ],
+    "steps": [
+      {
+        "title": "Toon het formulier",
+        "text": "Een eenvoudig formulier met een e-mailveld.",
+        "code": "// Toon het formulier\nconst project = 'Nieuwsbrief-aanmelding';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Controleer het adres",
+        "text": "Een simpele controle op een apenstaart en een punt.",
+        "code": "// Controleer het adres\nconst voorbeeldData = { titel: 'Mijn pagina', bezoekers: 5 };\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Sla de aanmelding op",
+        "text": "Voorkom dubbele adressen.",
+        "code": "// Toon het aantal aanmeldingen\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Toon het aantal aanmeldingen",
+        "text": "Een beheerroute geeft inzicht.",
+        "code": "// Toon het aantal aanmeldingen\n// Toon het formulier\n// Nieuwsbrief-aanmelding - EasyCodey\n// Verzamel e-mailadressen via een webpagina-formulier.\n// Controleer het adres\nconst pagina = { titel: 'Nieuwsbrief-aanmelding', bezoekers: 0 };\n\nfunction render() {\n// Sla de aanmelding op\nconsole.log(`<h1>${pagina.titel}</h1>`);\n  console.log(`Bezoekers: ${pagina.bezoekers}`);\n}\n// Toon het aantal aanmeldingen\npagina.bezoekers++;\nrender();"
+      }
+    ],
+    "tips": [
+      "Verstuur geen echte nieuwsbrief zonder toestemming.",
+      "Gebruik voor productie een database en dubbele opt-in."
+    ],
+    "next": [
+      "weer-app",
+      "webscraper"
+    ],
+    "custom": false
+  },
+  {
+    "id": "flask-favorieten",
+    "title": "Favorieten bewaren",
+    "emoji": "⭐",
+    "category": "Web",
+    "level": "Gemiddeld",
+    "time": "70 min",
+    "summary": "Laat bezoekers favorieten opslaan in een cookie.",
+    "description": "Je leert een lijst in een sessie bewaren en toggle-knoppen maken. Je begrijpt dat een cookie per browser geldt.",
+    "learn": [
+      "webpagina",
+      "sessies",
+      "cookies",
+      "lijsten"
+    ],
+    "steps": [
+      {
+        "title": "Maak een itemlijst",
+        "text": "Een paar voorbeelditems met een id.",
+        "code": "// Maak een itemlijst\nconst project = 'Favorieten bewaren';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Toon de items",
+        "text": "Elk item krijgt een knop om te favorieten.",
+        "code": "// Toon de items\nconst voorbeeldData = { titel: 'Mijn pagina', bezoekers: 5 };\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Wissel de favoriet",
+        "text": "Voeg toe of verwijder uit de sessielijst.",
+        "code": "// Toon alleen favorieten\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Toon alleen favorieten",
+        "text": "Een filterroute maakt de lijst bruikbaar.",
+        "code": "// Toon alleen favorieten\n// Maak een itemlijst\n// Favorieten bewaren - EasyCodey\n// Laat bezoekers favorieten opslaan in een cookie.\n// Toon de items\nconst pagina = { titel: 'Favorieten bewaren', bezoekers: 0 };\n\nfunction render() {\n// Wissel de favoriet\nconsole.log(`<h1>${pagina.titel}</h1>`);\n  console.log(`Bezoekers: ${pagina.bezoekers}`);\n}\n// Toon alleen favorieten\npagina.bezoekers++;\nrender();"
+      }
+    ],
+    "tips": [
+      "Sessies verdwijnen als de browser cookies wist.",
+      "Bewaar geen gevoelige gegevens in een cookie."
+    ],
+    "next": [
+      "weer-app",
+      "webscraper"
+    ],
+    "custom": false
+  },
+  {
+    "id": "sitemap-generator",
+    "title": "Sitemap maken",
+    "emoji": "🗺️",
+    "category": "Web",
+    "level": "Gemiddeld",
+    "time": "60 min",
+    "summary": "Genereer een sitemap.xml voor je website.",
+    "description": "Je leert XML opbouwen en URL's netjes escapen. Zoekmachines gebruiken een sitemap om je pagina's te vinden.",
+    "learn": [
+      "xml",
+      "urls",
+      "bestanden",
+      "seo"
+    ],
+    "steps": [
+      {
+        "title": "Verzamel je pagina's",
+        "text": "Een lijst met paden is genoeg.",
+        "code": "// Verzamel je pagina's\nconst project = 'Sitemap maken';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Bouw de XML",
+        "text": "Elke URL krijgt een loc en een prioriteit.",
+        "code": "// Bouw de XML\nconst voorbeeldData = { titel: 'Mijn pagina', bezoekers: 5 };\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Schrijf het bestand",
+        "text": "Sla de sitemap op in je webmap.",
+        "code": "// Valideer de XML\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Valideer de XML",
+        "text": "Gebruik een parser om te controleren of het bestand klopt.",
+        "code": "// Valideer de XML\n// Verzamel je pagina's\n// Sitemap maken - EasyCodey\n// Genereer een sitemap.xml voor je website.\n// Bouw de XML\nconst pagina = { titel: 'Sitemap maken', bezoekers: 0 };\n\nfunction render() {\n// Schrijf het bestand\nconsole.log(`<h1>${pagina.titel}</h1>`);\n  console.log(`Bezoekers: ${pagina.bezoekers}`);\n}\n// Valideer de XML\npagina.bezoekers++;\nrender();"
+      }
+    ],
+    "tips": [
+      "Gebruik volledige URL's met https.",
+      "Verwijs alleen naar pagina's die echt bestaan."
+    ],
+    "next": [
+      "weer-app",
+      "webscraper"
+    ],
+    "custom": false
+  },
+  {
+    "id": "webhook-ontvanger",
+    "title": "Webhook-ontvanger",
+    "emoji": "🔔",
+    "category": "Web",
+    "level": "Gevorderd",
+    "time": "90 min",
+    "summary": "Ontvang JSON-berichten van een andere dienst.",
+    "description": "Je leert POST-verzoeken zonder formulier verwerken en een gedeeld geheim controleren. Je logt alleen wat nodig is.",
+    "learn": [
+      "webpagina",
+      "json",
+      "webhooks",
+      "beveiliging"
+    ],
+    "steps": [
+      {
+        "title": "Maak een endpoint",
+        "text": "Accepteer alleen POST met JSON.",
+        "code": "// Maak een endpoint\nconst project = 'Webhook-ontvanger';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Controleer een geheim",
+        "text": "Een gedeeld token in de header voorkomt misbruik.",
+        "code": "// Controleer een geheim\nconst voorbeeldData = { titel: 'Mijn pagina', bezoekers: 5 };\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Log het bericht",
+        "text": "Schrijf een paar veilige velden naar een logbestand.",
+        "code": "// Test lokaal\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Test lokaal",
+        "text": "Gebruik curl of fetch om een bericht te sturen.",
+        "code": "// Test lokaal\n// Maak een endpoint\n// Webhook-ontvanger - EasyCodey\n// Ontvang JSON-berichten van een andere dienst.\n// Controleer een geheim\nconst pagina = { titel: 'Webhook-ontvanger', bezoekers: 0 };\n\nfunction render() {\n// Log het bericht\nconsole.log(`<h1>${pagina.titel}</h1>`);\n  console.log(`Bezoekers: ${pagina.bezoekers}`);\n}\n// Test lokaal\npagina.bezoekers++;\nrender();"
+      }
+    ],
+    "tips": [
+      "Gebruik een lange, willekeurige secret uit je omgeving.",
+      "Log geen wachtwoorden of persoonlijke gegevens."
+    ],
+    "next": [
+      "weer-app",
+      "webscraper"
+    ],
+    "custom": false
+  },
+  {
+    "id": "csv-upload",
+    "title": "CSV uploaden",
+    "emoji": "📤",
+    "category": "Web",
+    "level": "Gemiddeld",
+    "time": "75 min",
+    "summary": "Laat een gebruiker een CSV uploaden en toon een samenvatting.",
+    "description": "Je leert bestanduploads veilig verwerken en CSV parsen. Je toont alleen een voorbeeld en slaat het bestand tijdelijk op.",
+    "learn": [
+      "webpagina",
+      "csv",
+      "upload",
+      "validatie"
+    ],
+    "steps": [
+      {
+        "title": "Maak een uploadformulier",
+        "text": "Gebruik multipart en beperk de bestandstypes.",
+        "code": "// Maak een uploadformulier\nconst project = 'CSV uploaden';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Lees de CSV",
+        "text": "Decodeer als utf-8 en gebruik DictReader.",
+        "code": "// Lees de CSV\nconst voorbeeldData = { titel: 'Mijn pagina', bezoekers: 5 };\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Toon een voorbeeld",
+        "text": "Laat de eerste regels zien in een tabel.",
+        "code": "// Beperk de grootte\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Beperk de grootte",
+        "text": "Voorkom dat iemand een enorm bestand uploadt.",
+        "code": "// Beperk de grootte\n// Maak een uploadformulier\n// CSV uploaden - EasyCodey\n// Laat een gebruiker een CSV uploaden en toon een samenvatting.\n// Lees de CSV\nconst pagina = { titel: 'CSV uploaden', bezoekers: 0 };\n\nfunction render() {\n// Toon een voorbeeld\nconsole.log(`<h1>${pagina.titel}</h1>`);\n  console.log(`Bezoekers: ${pagina.bezoekers}`);\n}\n// Beperk de grootte\npagina.bezoekers++;\nrender();"
+      }
+    ],
+    "tips": [
+      "Escape celwaarden voordat je ze in HTML zet.",
+      "Bewaar uploads niet permanent zonder opschoning."
+    ],
+    "next": [
+      "weer-app",
+      "webscraper"
+    ],
+    "custom": false
+  },
+  {
+    "id": "eigen-404",
+    "title": "Eigen foutpagina's",
+    "emoji": "🚧",
+    "category": "Web",
+    "level": "Beginner",
+    "time": "40 min",
+    "summary": "Maak vriendelijke 404- en 500-pagina's.",
+    "description": "Je leert foutafhandeling in webpagina en het verschil tussen een foutpagina en een crash. Je houdt de site bruikbaar als er iets misgaat.",
+    "learn": [
+      "webpagina",
+      "errors",
+      "templates",
+      "statuscodes"
+    ],
+    "steps": [
+      {
+        "title": "Maak een 404-pagina",
+        "text": "Registreer een handler voor not found.",
+        "code": "// Maak een 404-pagina\nconst project = 'Eigen foutpagina\\'s';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Maak de template",
+        "text": "Een korte uitleg en een link terug naar huis.",
+        "code": "// Maak de template\nconst voorbeeldData = { titel: 'Mijn pagina', bezoekers: 5 };\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Vang serverfouten op",
+        "text": "Toon nooit interne foutdetails aan bezoekers.",
+        "code": "// Test de routes\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Test de routes",
+        "text": "Vraag een onbekend pad op en controleer de statuscode.",
+        "code": "// Test de routes\n// Maak een 404-pagina\n// Eigen foutpagina's - EasyCodey\n// Maak vriendelijke 404- en 500-pagina's.\n// Maak de template\nconst pagina = { titel: 'Eigen foutpagina\\'s', bezoekers: 0 };\n\nfunction render() {\n// Vang serverfouten op\nconsole.log(`<h1>${pagina.titel}</h1>`);\n  console.log(`Bezoekers: ${pagina.bezoekers}`);\n}\n// Test de routes\npagina.bezoekers++;\nrender();"
+      }
+    ],
+    "tips": [
+      "Log fouten server-side, maar toon ze niet aan de gebruiker.",
+      "Test ook een route die bewust een fout veroorzaakt."
+    ],
+    "next": [
+      "weer-app",
+      "webscraper"
+    ],
+    "custom": false
+  },
+  {
+    "id": "veilige-bestandsnaam",
+    "title": "Veilige bestandsnamen",
+    "emoji": "🛡️",
+    "category": "Security",
+    "level": "Beginner",
+    "time": "45 min",
+    "summary": "Maak gebruikersinvoer veilig voor bestandsnamen.",
+    "description": "Je leert path traversal herkennen en bestandsnamen opschonen. Je voorkomt dat iemand met ../ bij systeembestanden komt.",
+    "learn": [
+      "pathlib",
+      "strings",
+      "security",
+      "validatie"
+    ],
+    "steps": [
+      {
+        "title": "Zie het gevaar",
+        "text": "Een naam met .. kan buiten de bedoelde map wijzen.",
+        "code": "// Zie het gevaar\nconst project = 'Veilige bestandsnamen';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Schoon de naam op",
+        "text": "Behoud alleen letters, cijfers, punt, streep en underscore.",
+        "code": "// Schoon de naam op\nconst voorbeeldData = 'Welkom123';\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Controleer de eindmap",
+        "text": "De opgeloste locatie moet binnen de uploadmap blijven.",
+        "code": "// Test aanvallen\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Test aanvallen",
+        "text": "Probeer paden met .. en met schuine strepen.",
+        "code": "// Test aanvallen\n// Zie het gevaar\n// Veilige bestandsnamen - EasyCodey\n// Maak gebruikersinvoer veilig voor bestandsnamen.\n// Schoon de naam op\nfunction controleerInvoer(tekst) {\n  const veilig = /^[a-zA-Z0-9 ]+$/.test(tekst);\n  return veilig ? 'Veilig' : 'Bevat ongebruikelijke tekens';\n// Controleer de eindmap\n}\n\nconst voorbeelden = ['Hallo123', '<script>'];\n// Test aanvallen\nvoorbeelden.forEach(v => console.log(v + ': ' + controleerInvoer(v)));"
+      }
+    ],
+    "tips": [
+      "Gebruik nooit de originele bestandsnaam zonder controle.",
+      "Test op Windows en Linux als je beide ondersteunt."
+    ],
+    "next": [
+      "wachtwoord-sterkt",
+      "caesar-cipher"
+    ],
+    "custom": false
+  },
+  {
+    "id": "log-maskeren",
+    "title": "Gevoelige data maskeren",
+    "emoji": "🕶️",
+    "category": "Security",
+    "level": "Gemiddeld",
+    "time": "60 min",
+    "summary": "Verwijder e-mailadressen en tokens uit logregels.",
+    "description": "Je leert regex gebruiken om gevoelige gegevens te herkennen. Je maakt logbestanden deelbaar zonder privégegevens weg te geven.",
+    "learn": [
+      "regex",
+      "privacy",
+      "loggen",
+      "security"
+    ],
+    "steps": [
+      {
+        "title": "Maak testregels",
+        "text": "Gebruik verzonnen gegevens.",
+        "code": "// Maak testregels\nconst project = 'Gevoelige data maskeren';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Maskeer e-mailadressen",
+        "text": "Vervang het deel voor de apenstaart.",
+        "code": "// Maskeer e-mailadressen\nconst voorbeeldData = 'Welkom123';\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Maskeer tokens",
+        "text": "Vervang waarden achter token= of password=.",
+        "code": "// Maskeer tokens\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Verwerk het log",
+        "text": "Pas beide filters toe en schrijf een schoner bestand.",
+        "code": "// Verwerk het log\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Controleer het resultaat",
+        "text": "Zoek naar apenstaarten en tokenwaarden.",
+        "code": "// Controleer het resultaat\n// Maak testregels\n// Gevoelige data maskeren - EasyCodey\n// Verwijder e-mailadressen en tokens uit logregels.\n// Maskeer e-mailadressen\nfunction controleerInvoer(tekst) {\n// Maskeer tokens\nconst veilig = /^[a-zA-Z0-9 ]+$/.test(tekst);\n  return veilig ? 'Veilig' : 'Bevat ongebruikelijke tekens';\n// Verwerk het log\n}\n// Controleer het resultaat\nconst voorbeelden = ['Hallo123', '<script>'];\nvoorbeelden.forEach(v => console.log(v + ': ' + controleerInvoer(v)));"
+      }
+    ],
+    "tips": [
+      "Test je regex op valse positieven.",
+      "Verwijder logs met geheimen liever helemaal."
+    ],
+    "next": [
+      "wachtwoord-sterkt",
+      "caesar-cipher"
+    ],
+    "custom": false
+  },
+  {
+    "id": "hash-kraken",
+    "title": "Hash kraken (demo)",
+    "emoji": "🔓",
+    "category": "Security",
+    "level": "Gemiddeld",
+    "time": "70 min",
+    "summary": "Laat zien waarom korte wachtwoorden onveilig zijn.",
+    "description": "Je leert een woordenlijstaanval op een hash simuleren. Je gebruikt alleen zelfgemaakte hashes en verzonnen wachtwoorden.",
+    "learn": [
+      "hashlib",
+      "woordenlijst",
+      "security",
+      "demo"
+    ],
+    "steps": [
+      {
+        "title": "Maak een doelhash",
+        "text": "Hash een zwak testwachtwoord.",
+        "code": "// Maak een doelhash\nconst project = 'Hash kraken (demo)';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Probeer woorden",
+        "text": "Hash elk woord uit een kleine lijst en vergelijk.",
+        "code": "// Probeer woorden\nconst voorbeeldData = 'Welkom123';\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Voeg cijfers toe",
+        "text": "Echte aanvallers proberen ook varianten.",
+        "code": "// Trek de les\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Trek de les",
+        "text": "Lange wachtwoorden en een salt maken dit veel moeilijker.",
+        "code": "// Trek de les\n// Maak een doelhash\n// Hash kraken (demo) - EasyCodey\n// Laat zien waarom korte wachtwoorden onveilig zijn.\n// Probeer woorden\nfunction controleerInvoer(tekst) {\n  const veilig = /^[a-zA-Z0-9 ]+$/.test(tekst);\n  return veilig ? 'Veilig' : 'Bevat ongebruikelijke tekens';\n// Voeg cijfers toe\n}\n\nconst voorbeelden = ['Hallo123', '<script>'];\n// Trek de les\nvoorbeelden.forEach(v => console.log(v + ': ' + controleerInvoer(v)));"
+      }
+    ],
+    "tips": [
+      "Kraak alleen je eigen testhashes.",
+      "Gebruik geen echte wachtwoorden of hashes van anderen."
+    ],
+    "next": [
+      "wachtwoord-sterkt",
+      "caesar-cipher"
+    ],
+    "custom": false
+  },
+  {
+    "id": "twee-factor-demo",
+    "title": "Twee-factor demo",
+    "emoji": "📱",
+    "category": "Security",
+    "level": "Gevorderd",
+    "time": "2 uur",
+    "summary": "Simuleer een tijdelijke code met HMAC.",
+    "description": "Je leert hoe tijdgebaseerde codes werken: een geheim plus de tijd, gehasht met HMAC. Je vergelijkt codes veilig met compare_digest.",
+    "learn": [
+      "hmac",
+      "tijd",
+      "security",
+      "codes"
+    ],
+    "steps": [
+      {
+        "title": "Maak een geheim",
+        "text": "De sleutel blijft op de server en in de authenticator-app.",
+        "code": "// Maak een geheim\nconst project = 'Twee-factor demo';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Bereken een code",
+        "text": "Gebruik een tijdvak van 30 seconden.",
+        "code": "// Bereken een code\nconst voorbeeldData = 'Welkom123';\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Controleer de code",
+        "text": "Vergelijk in constante tijd en accepteer één tijdvak speling.",
+        "code": "// Test de demo\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Test de demo",
+        "text": "Print de code en controleer hem direct.",
+        "code": "// Test de demo\n// Maak een geheim\n// Twee-factor demo - EasyCodey\n// Simuleer een tijdelijke code met HMAC.\n// Bereken een code\nfunction controleerInvoer(tekst) {\n  const veilig = /^[a-zA-Z0-9 ]+$/.test(tekst);\n  return veilig ? 'Veilig' : 'Bevat ongebruikelijke tekens';\n// Controleer de code\n}\n\nconst voorbeelden = ['Hallo123', '<script>'];\n// Test de demo\nvoorbeelden.forEach(v => console.log(v + ': ' + controleerInvoer(v)));"
+      }
+    ],
+    "tips": [
+      "Dit is een leerproject; gebruik in productie een bewezen TOTP-bibliotheek.",
+      "Toon het geheim nooit in een log."
+    ],
+    "next": [
+      "wachtwoord-sterkt",
+      "caesar-cipher"
+    ],
+    "custom": false
+  },
+  {
+    "id": "kleurenkiezer",
+    "title": "Kleurenkiezer",
+    "emoji": "🌈",
+    "category": "GUI",
+    "level": "Beginner",
+    "time": "40 min",
+    "summary": "Kies een kleur en kopieer de hexcode.",
+    "description": "Je leert kleuren mengen met schuifjes en hexcodes maken. Je bouwt een handig hulpmiddel voor webdesign.",
+    "learn": [
+      "HTML en JavaScript",
+      "rgb",
+      "hex",
+      "schuifjes"
+    ],
+    "steps": [
+      {
+        "title": "Maak drie schuifjes",
+        "text": "Rood, groen en blauw lopen van 0 tot 255.",
+        "code": "// Maak drie schuifjes\nconst project = 'Kleurenkiezer';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Toon de kleur",
+        "text": "Een label met een achtergrondkleur laat het resultaat zien.",
+        "code": "// Toon de kleur\nconst voorbeeldData = { titel: 'Mijn venster', breedte: 400, hoogte: 300 };\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Werk de hexcode bij",
+        "text": "Maak een hexcode en toon die.",
+        "code": "// Kopieer de code\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Kopieer de code",
+        "text": "Een knop zet de hexcode op het klembord.",
+        "code": "// Kopieer de code\nconst r = Math.floor(Math.random() * 256);\nconst g = Math.floor(Math.random() * 256);\nconst b = Math.floor(Math.random() * 256);\nconsole.log(`rgb(${r}, ${g}, ${b})`);\nconsole.log(`#${[r, g, b].map(v => v.toString(16).padStart(2, '0')).join('')}`);\n// 4"
+      }
+    ],
+    "tips": [
+      "Test de kleur op een witte en een donkere achtergrond.",
+      "Controleer het contrast voordat je de kleur gebruikt."
+    ],
+    "next": [
+      "pomodoro-timer",
+      "rekenmachine-gui"
+    ],
+    "custom": false
+  },
+  {
+    "id": "stopwatch-gui",
+    "title": "Stopwatch",
+    "emoji": "⏱️",
+    "category": "GUI",
+    "level": "Beginner",
+    "time": "45 min",
+    "summary": "Bouw een stopwatch met start, stop en reset.",
+    "description": "Je leert tijd opslaan en een label elke 100 milliseconden verversen. Je oefent met knoppen en eenvoudige state.",
+    "learn": [
+      "HTML en JavaScript",
+      "tijd",
+      "after",
+      "knoppen"
+    ],
+    "steps": [
+      {
+        "title": "Maak het scherm",
+        "text": "Een groot label toont de tijd.",
+        "code": "// Maak het scherm\nconst project = 'Stopwatch';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Start de timer",
+        "text": "Bewaar de starttijd en een vlag.",
+        "code": "// Start de timer\nconst voorbeeldData = { titel: 'Mijn venster', breedte: 400, hoogte: 300 };\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Werk de weergave bij",
+        "text": "Bereken de verstreken tijd elke 100 ms.",
+        "code": "// Stop en reset\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Stop en reset",
+        "text": "Stop de lus en zet de tijd terug.",
+        "code": "// Stop en reset\n// Maak het scherm\n// Stopwatch - EasyCodey\n// Bouw een stopwatch met start, stop en reset.\n\nconst venster = { titel: 'Stopwatch', breedte: 400, hoogte: 300 };\n// Start de timer\nfunction teken() {\n  console.log(`${venster.titel} (${venster.breedte}x${venster.hoogte})`);\n}\n// Werk de weergave bij\nfunction voegKnop(label) {\n  console.log('Knop toegevoegd: ' + label);\n}\n// Stop en reset\nteken();\nvoegKnop('Start');"
+      }
+    ],
+    "tips": [
+      "Test de stopwatch na een minuut.",
+      "Gebruik perf_counter voor korte metingen."
+    ],
+    "next": [
+      "pomodoro-timer",
+      "rekenmachine-gui"
+    ],
+    "custom": false
+  },
+  {
+    "id": "mp3-speler",
+    "title": "Muziekspeler",
+    "emoji": "🎧",
+    "category": "GUI",
+    "level": "Gemiddeld",
+    "time": "90 min",
+    "summary": "Beluister een lokaal muziekbestand met knoppen.",
+    "description": "Je leert Canvas.mixer gebruiken en een bestandsdialoog openen. Je bouwt een eenvoudige speler voor je eigen muziek.",
+    "learn": [
+      "Canvas",
+      "mixer",
+      "filedialog",
+      "knoppen"
+    ],
+    "steps": [
+      {
+        "title": "Start de mixer",
+        "text": "Canvas.mixer kan mp3 en ogg afspelen.",
+        "code": "// Start de mixer\nconst project = 'Muziekspeler';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Laad een bestand",
+        "text": "Vraag de gebruiker om een muziekbestand.",
+        "code": "// Laad een bestand\nconst voorbeeldData = { titel: 'Mijn venster', breedte: 400, hoogte: 300 };\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Voeg bediening toe",
+        "text": "Stop, pauze en hervat met knoppen.",
+        "code": "// Voeg bediening toe\nfunction telOp(a, b) {\n  return a + b;\n}\nconsole.log(telOp(2, 3));"
+      },
+      {
+        "title": "Stel het volume in",
+        "text": "Het volume loopt van 0.0 tot 1.0.",
+        "code": "// Stel het volume in\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Start de app",
+        "text": "Houd het venster open.",
+        "code": "// Start de app\n// Start de mixer\n// Muziekspeler - EasyCodey\n// Beluister een lokaal muziekbestand met knoppen.\n// Laad een bestand\nconst venster = { titel: 'Muziekspeler', breedte: 400, hoogte: 300 };\n\nfunction teken() {\n// Voeg bediening toe\nconsole.log(`${venster.titel} (${venster.breedte}x${venster.hoogte})`);\n}\n// Stel het volume in\nfunction voegKnop(label) {\n  console.log('Knop toegevoegd: ' + label);\n}\n// Start de app\nteken();\nvoegKnop('Start');"
+      }
+    ],
+    "tips": [
+      "Test met een kort bestand.",
+      "Gebruik alleen muziek die je mag afspelen."
+    ],
+    "next": [
+      "pomodoro-timer",
+      "rekenmachine-gui"
+    ],
+    "custom": false
+  },
+  {
+    "id": "bmi-app",
+    "title": "BMI-app",
+    "emoji": "⚖️",
+    "category": "GUI",
+    "level": "Beginner",
+    "time": "45 min",
+    "summary": "Bereken je BMI en toon een categorie.",
+    "description": "Je leert invoer omzetten naar floats en een berekening tonen. Je voegt een duidelijke waarschuwing toe dat BMI een ruwe maat is.",
+    "learn": [
+      "HTML en JavaScript",
+      "floats",
+      "berekenen",
+      "gezondheid"
+    ],
+    "steps": [
+      {
+        "title": "Maak de invoervelden",
+        "text": "Vraag lengte in centimeters en gewicht in kilo's.",
+        "code": "// Maak de invoervelden\nconst project = 'BMI-app';\nconsole.log('Project: ' + project);"
+      },
+      {
+        "title": "Bereken de BMI",
+        "text": "Deel gewicht door lengte in meters in het kwadraat.",
+        "code": "// Bereken de BMI\nconst voorbeeldData = { titel: 'Mijn venster', breedte: 400, hoogte: 300 };\nconsole.log(voorbeeldData);"
+      },
+      {
+        "title": "Voeg een categorie toe",
+        "text": "Gebruik de officiële grenzen als ruwe indicatie.",
+        "code": "// Toon een waarschuwing\nfor (let i = 1; i <= 5; i++) {\n  console.log('Stap ' + i);\n}"
+      },
+      {
+        "title": "Toon een waarschuwing",
+        "text": "BMI houdt geen rekening met spier massa of leeftijd.",
+        "code": "// Toon een waarschuwing\nconst lengte = Number(prompt('Lengte in meters:') || 1.7);\nconst gewicht = Number(prompt('Gewicht in kg:') || 70);\nconst bmi = gewicht / (lengte * lengte);\nconsole.log('BMI: ' + bmi.toFixed(1));\nconsole.log(bmi < 18.5 ? 'Ondergewicht' : bmi < 25 ? 'Gezond gewicht' : 'Boven gewicht');\n// 4"
+      }
+    ],
+    "tips": [
+      "Test met een geldige en een ongeldige invoer.",
+      "Vraag bij twijfel altijd advies aan een professional."
+    ],
+    "next": [
+      "pomodoro-timer",
+      "rekenmachine-gui"
+    ],
+    "custom": false
+  }
+];

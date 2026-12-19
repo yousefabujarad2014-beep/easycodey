@@ -1,165 +1,835 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="nl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EasyCodey - Kies wat je wil leren</title>
-  <meta name="description" content="EasyCodey: kies of je Python, JavaScript of Scratch wil leren. Maak een profiel, volg je voortgang en leer stap voor stap." />
-  <meta name="theme-color" content="#1f6a45" />
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <script>
+    if (location.hostname === "yousefabujarad2014-beep.github.io") {
+      location.replace("https://easycodey.com/" + location.search + location.hash);
+    }
+    if (location.protocol === "http:" && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
+      location.replace("https://" + location.host + location.pathname + location.search + location.hash);
+    }
+  </script>
+  <meta name="google-site-verification" content="uVww2pg_nyIECJzQ3jJlGrz5WuS2giXLCmTHseHZ_Fk" />
+  <title>EasyCodey - Leer Python met projecten (Nederlands)</title>
+  <meta name="description" content="EasyCodey is een gratis Nederlandstalige website om Python te leren met 161 projecten. Met stap-voor-stap uitleg, code, een editor in je browser en een AI-coach." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="author" content="EasyCodey" />
+  <meta name="theme-color" content="#f7f5ef" />
+  <script>
+    /* Zet het gekozen thema al vóór de eerste tekening, zodat de pagina
+       niet kort licht flitst als je donker hebt gekozen. */
+    (function () {
+      try {
+        var raw = localStorage.getItem("easycodey.v1") || localStorage.getItem("easycode.v1");
+        var stored = raw ? JSON.parse(raw).theme : null;
+        var dark = stored === "dark" || (!stored && window.matchMedia("(prefers-color-scheme: dark)").matches);
+        document.documentElement.dataset.theme = dark ? "dark" : "light";
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute("content", dark ? "#12110f" : "#f7f5ef");
+      } catch (error) {
+        // Zonder opslag start de app gewoon in het lichte thema.
+      }
+    })();
+  </script>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="EasyCodey" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <link rel="canonical" href="https://easycodey.com/" />
+  <meta property="og:title" content="EasyCodey - Leer Python met projecten" />
+  <meta property="og:description" content="161 Python-projecten, stap voor stap uitgelegd. Met voortgang, een programmeer-editor en een AI-coach." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://easycodey.com/" />
+  <meta property="og:site_name" content="EasyCodey" />
+  <meta property="og:locale" content="nl_NL" />
+  <meta property="og:image" content="https://easycodey.com/assets/covers/games.svg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="EasyCodey - Leer Python met projecten" />
+  <meta name="twitter:description" content="161 Python-projecten, stap voor stap uitgelegd. Programmeer direct in je browser." />
+  <meta name="twitter:image" content="https://easycodey.com/assets/covers/games.svg" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "EasyCodey",
+      "alternateName": "EasyCodey Python",
+      "url": "https://easycodey.com/",
+      "description": "Nederlandstalige leerwebsite met 161 Python-projecten, stap-voor-stap uitleg, een programmeer-editor in de browser en een AI-coach.",
+      "inLanguage": "nl-NL"
+    }
+  </script>
+  <link rel="preconnect" href="https://text.pollinations.ai" crossorigin />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="preconnect" href="https://abacus.jasoncameron.dev" crossorigin />
+  <link rel="preload" href="assets/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "EasyCodey",
+      "alternateName": ["EasyCodey", "EasyCodey Python", "easycodey.com"],
+      "url": "https://easycodey.com/",
+      "inLanguage": "nl",
+      "description": "161 Python-projecten met uitleg, code en een stappenplan. Leer programmeren door te bouwen.",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://easycodey.com/#/?q={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    }
+  </script>
   <link rel="stylesheet" href="assets/fonts/fonts.css" />
   <link rel="stylesheet" href="styles.css" />
-  <style>
-    body{margin:0;background:#f7f5ef;color:#1d1b16;font-family:Plus Jakarta Sans,system-ui,sans-serif}
-    .wrap{max-width:1100px;margin:0 auto;padding:24px}
-    .top{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
-    .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;font-weight:800;font-size:1.3rem}
-    .mark{width:42px;height:42px;border-radius:12px;background:#1f6a45;color:#fff;display:grid;place-items:center;font-weight:800}
-    .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:stretch}
-    @media(max-width:900px){.hero{grid-template-columns:1fr}}
-    .panel{background:#fff;border:1px solid #e5ddd0;border-radius:24px;padding:24px;box-shadow:0 8px 24px rgba(0,0,0,.04)}
-    .eyebrow{font-weight:800;color:#1f6a45;margin:0 0 8px;font-size:.9rem;letter-spacing:.02em}
-    h1{font-size:clamp(2rem,5vw,3.6rem);line-height:1.05;margin:0 0 12px}
-    .lead{font-size:1.08rem;line-height:1.7;color:#4f4a40;max-width:680px}
-    .choices{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
-    @media(max-width:900px){.choices{grid-template-columns:1fr}}
-    .choice{border:1px solid #ddd5c8;border-radius:18px;padding:18px;background:#fcfaf6;cursor:pointer;text-align:left;transition:.15s transform,.15s border-color}
-    .choice:hover{transform:translateY(-2px);border-color:#9bc0a8}
-    .choice.selected{border-color:#1f6a45;background:#f0f8f3;box-shadow:0 0 0 2px rgba(31,106,69,.08)}
-    .choice .icon{font-size:1.8rem;display:block;margin-bottom:8px}
-    .choice h3{margin:0 0 6px;font-size:1.15rem}
-    .choice p{margin:0;color:#5a564d;line-height:1.5;font-size:.95rem}
-    .choice small{display:inline-block;margin-top:10px;font-weight:800;color:#1f6a45}
-    .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 18px;border-radius:12px;border:1px solid #d9d2c3;background:#fff;color:inherit;text-decoration:none;font-weight:700;cursor:pointer;font:inherit}
-    .btn.brand{background:#1f6a45;color:#fff;border-color:#1f6a45}
-    .btn.block{width:100%;justify-content:center}
-    .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
-    label{display:block;font-weight:700;margin:10px 0 6px}
-    input,select{width:100%;padding:13px 14px;border-radius:12px;border:1px solid #d9d2c3;font:inherit;background:#fff;box-sizing:border-box}
-    .muted{color:#5a564d}
-    .note{margin-top:14px;padding:14px 16px;border-radius:14px;background:#f2ede3;color:#4f4a40;line-height:1.6}
-    .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-    @media(max-width:700px){.row{grid-template-columns:1fr}}
-    .pro-box{margin-top:16px;padding:16px;border:1px solid #eadfbc;background:#fffaf0;border-radius:16px}
-    .pro-box h3{margin:0 0 6px}
-    .small-links{display:flex;gap:14px;flex-wrap:wrap;margin-top:14px}
-    .small-links a{color:#1f6a45;font-weight:700}
-    .status{margin-top:10px;color:#1f6a45;font-weight:700;min-height:1.2em}
-  </style>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png" />
 </head>
 <body>
-  <div class="wrap">
-    <div class="top">
-      <a class="brand" href="./">
-        <span class="mark">E</span>
-        <span>EasyCodey</span>
+  <div class="page-glow" aria-hidden="true"></div>
+
+  <noscript>
+    <section class="noscript-intro">
+      <h1>EasyCodey — Leer Python door te bouwen</h1>
+      <p>
+        EasyCodey is een Nederlandstalige website met 161 Python-projecten voor beginners en gevorderden.
+        Elk project heeft uitleg, code, een stappenplan en tips. Je kunt je voortgang bewaren,
+        Python direct in je browser uitproberen, zelf programma's schrijven in de editor en de AI-coach om hulp vragen.
+      </p>
+      <p>Zet JavaScript aan om alle projecten, de programmeer-editor en de AI-coach te gebruiken.</p>
+    </section>
+  </noscript>
+
+  <a class="skip-link" href="#app">Ga naar de inhoud</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="logo" href="#/" aria-label="EasyCodey home">
+        <span class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 44 44" width="24" height="24" fill="none">
+            <text x="20" y="31" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="27" font-weight="500" fill="currentColor">E</text>
+            <circle cx="33.5" cy="11.5" r="2.3" fill="#e3bd6a"></circle>
+          </svg>
+        </span>
+        <span class="logo-text">Easy<strong>Codey</strong></span>
       </a>
-      <div class="small-links">
-        <a href="python/" target="_blank" rel="noopener">Python</a>
-        <a href="javascript/" target="_blank" rel="noopener">JavaScript</a>
-        <a href="scratch/" target="_blank" rel="noopener">Scratch</a>
+
+      <nav class="main-nav" aria-label="Hoofdnavigatie">
+        <a href="#/" data-nav="home" data-i18n="Projecten">Projecten</a>
+        <a href="#/leerpad" data-nav="leerpad" data-i18n="Leerpad">Leerpad</a>
+        <a href="#/programmeren" data-nav="programmeren" data-i18n="Programmeren">Programmeren</a>
+        <a href="#/bugjacht" data-nav="bugjacht" data-i18n="Bug-jacht">Bug-jacht</a>
+        <a href="#/vrienden" data-nav="vrienden" data-i18n="Vrienden">Vrienden</a>
+        <a href="#/pro" data-nav="pro" class="nav-pro">✦ Pro</a>
+        <button class="nav-ai" type="button" data-action="open-ai" aria-controls="ai-panel" aria-expanded="false">
+          <span class="ai-spark">✦</span> <span data-i18n="AI-coach">AI-coach</span>
+        </button>
+        <span class="nav-track-switch" aria-label="Andere routes">
+          <a class="nav-track-link is-active" href="python/" target="_blank" rel="noopener" title="Python">Py</a>
+          <a class="nav-track-link" href="javascript/" target="_blank" rel="noopener" title="JavaScript">JS</a>
+          <a class="nav-track-link" href="scratch/" target="_blank" rel="noopener" title="Scratch">S</a>
+        <a class="nav-track-link" href="start/" target="_blank" rel="noopener" title="Kies wat je wil leren">Kies</a></span>
+      </nav>
+
+      <div class="header-tools">
+        <button class="icon-btn" id="settings-header" type="button" data-action="settings" aria-label="Instellingen, account en app" title="Instellingen">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1 1 0 0 0 .2 1.8l.1.1a2 2 0 0 1-2.8 2.8l-.1-.1a1 1 0 0 0-1.8.2 1 1 0 0 0-.2.6V21a2 2 0 0 1-4 0v-.1a1 1 0 0 0-1.8-.2 1 1 0 0 0-1.8-.2l-.1.1a2 2 0 0 1-2.8-2.8l.1-.1a1 1 0 0 0-.2-1.8 1 1 0 0 0-.6-.2H3a2 2 0 0 1 0-4h.1a1 1 0 0 0 .2-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1 1 0 0 0 1.8-.2 1 1 0 0 0 .2-.6V3a2 2 0 0 1 4 0v.1a1 1 0 0 0 1.8.2 1 1 0 0 0 1.8.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1 1 0 0 0 .2 1.8 1 1 0 0 0 .6.2H21a2 2 0 0 1 0 4h-.1a1 1 0 0 0-.6.2Z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="app" tabindex="-1"></main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p><strong>EasyCodey</strong> — leren door te bouwen. Optioneel account, geen reclame.</p>
+      <p class="muted">Je voortgang en eigen projecten worden lokaal in je browser opgeslagen.</p>
+      <p class="footer-trust">
+        <span class="trust-dot" aria-hidden="true"></span>
+        <span id="footer-security">Beveiligde verbinding</span>
+        <span aria-hidden="true">·</span>
+        <span>Geen advertenties of trackers</span>
+        <span aria-hidden="true">·</span>
+        <span>Je gegevens blijven op dit apparaat</span>
+      </p>
+      <p class="footer-actions">
+        <a class="link-btn" href="projecten/">?? Alle projecten</a>
+        <span aria-hidden="true">?</span>
+        <a class="link-btn" href="#/voortgang">?? Voortgang</a>
+        <span aria-hidden="true">?</span>
+        <a class="link-btn" href="#/bugjacht">?? Bug-jacht</a>
+        <span aria-hidden="true">?</span>
+        <a class="link-btn" href="#/vrienden">?? Vrienden</a>
+        <span aria-hidden="true">?</span>
+        <a class="link-btn" href="#/pro">? Pro</a>
+        <span aria-hidden="true">?</span>
+        <a class="link-btn" href="download/">?? Android-app</a>
+        <span aria-hidden="true">?</span>
+        <a class="link-btn" href="contact/">? Contact</a>
+        <span aria-hidden="true">?</span>
+        <a class="link-btn" href="privacy/">?? Privacy</a>
+        <span aria-hidden="true">?</span>
+        <button class="link-btn" type="button" data-action="settings">? Instellingen</button>
+      </p>
+      <p class="footer-domain"><a class="link-btn" href="https://easycodey.com/">?? easycodey.com</a></p>
+    </div>
+  </footer>
+
+  <button class="chat-fab" id="chat-fab" type="button" data-action="open-ai" aria-label="Chat met EasyCoach" aria-controls="ai-panel" aria-expanded="false" hidden>
+    <span class="chat-fab-icon" aria-hidden="true">✦</span>
+    <span class="chat-fab-label">Chat</span>
+  </button>
+
+  <!-- AI paneel -->
+  <div class="ai-backdrop" data-action="close-ai" aria-hidden="true"></div>
+  <aside class="ai-panel" id="ai-panel" aria-label="AI-coach" aria-hidden="true">
+    <div class="ai-head">
+      <div class="ai-title">
+        <span class="ai-avatar">✦</span>
+        <div>
+          <strong>EasyCoach <span class="ai-version" title="Verbeterde chatassistent">v2</span></strong>
+          <span class="ai-status" id="ai-status"><span class="dot"></span> AI-coach</span>
+        </div>
+      </div>
+      <div class="ai-head-tools">
+        <button class="icon-btn small ai-voice-toggle" id="ai-voice-toggle" type="button" data-action="toggle-voice-replies" aria-label="Spreek antwoorden uit" aria-pressed="false" title="Spreek antwoorden uit">🔊</button>
+        <button class="icon-btn small" type="button" data-action="settings" aria-label="AI-instellingen" title="AI-instellingen">⚙</button>
+        <button class="icon-btn small" type="button" data-action="clear-chat" aria-label="Gesprek wissen" title="Gesprek wissen">↺</button>
+        <button class="icon-btn small" type="button" data-action="close-ai" aria-label="Sluit AI-coach">✕</button>
       </div>
     </div>
 
-    <div class="hero">
-      <section class="panel">
-        <p class="eyebrow">EASYCODEY STARTPAGINA</p>
-        <h1>Kies wat je wil leren.</h1>
-        <p class="lead">Maak een profiel, kies je route en begin meteen. Je kan later altijd wisselen in instellingen.</p>
+    <div class="ai-context" id="ai-context" hidden></div>
+    <div class="ai-setup" id="ai-setup" hidden>
+      <p>De <strong>offline coach</strong> staat aan. Die geeft je een algemeen stappenplan.</p>
+      <p>Wil je duidelijke antwoorden op jouw vraag? Zet de online AI-coach aan. Dat is gratis en je hebt geen account nodig.</p>
+      <button class="btn tiny" type="button" data-action="settings">Online AI aanzetten</button>
+    </div>
 
-        <div class="choices" id="choices">
-          <button class="choice" data-track="python" type="button">
-            <span class="icon">🐍</span>
-            <h3>Python</h3>
-            <p>Schrijven met echte code. Goed voor programma's, tools, games en AI.</p>
-            <small>Python</small>
-          </button>
-          <button class="choice" data-track="javascript" type="button">
-            <span class="icon">🟨</span>
-            <h3>JavaScript</h3>
-            <p>Code voor websites en interactieve apps. Werkt meteen in je browser.</p>
-            <small>JavaScript</small>
-          </button>
-          <button class="choice" data-track="scratch" type="button">
-            <span class="icon">🐱</span>
-            <h3>Scratch</h3>
-            <p>Leren met blokken. Perfect om logisch denken op te bouwen.</p>
-            <small>Scratch</small>
-          </button>
-        </div>
+    <div class="ai-messages" id="ai-messages" aria-live="polite"></div>
 
-        <div class="actions">
-          <button class="btn brand" id="start-btn" type="button">Start leren →</button>
-          <a class="btn" id="open-selected" href="python/" target="_blank" rel="noopener">Open gekozen route</a>
-        </div>
-        <div class="status" id="status"></div>
+    <div class="ai-quick" id="ai-quick">
+      <button type="button" data-action="quick-prompt" data-prompt="Help me kiezen welk project bij me past. Stel maximaal twee vragen en geef daarna een advies.">Project kiezen</button>
+      <button type="button" data-action="quick-prompt" data-prompt="Leg het begin van Python uit met één klein voorbeeld en een eerste oefening.">Leg basis uit</button>
+      <button type="button" data-action="quick-prompt" data-prompt="Ik heb een foutmelding. Vraag me om de code en de fout, en help daarna stap voor stap.">Fout oplossen</button>
+      <button type="button" data-action="quick-prompt" data-prompt="Maak een kort leerplan voor één week met kleine, haalbare stappen.">Weekplan</button>
+      <button type="button" data-action="open-generator">✦ Eigen idee</button>
+    </div>
+
+    <div class="ai-intake" id="ai-intake">
+      <span class="ai-intake-label">Waar heb je hulp bij nodig?</span>
+      <div class="ai-intake-row">
+        <button type="button" data-action="quick-prompt" data-prompt="Ik heb een vraag over Python. Geef meteen een kort antwoord met één voorbeeld.">Stel een vraag</button>
+        <button type="button" data-action="quick-prompt" data-prompt="Ik zit vast in mijn project. Kijk mee met de stap en de code en geef de kleinste fix.">Ik zit vast</button>
+        <button type="button" data-action="quick-prompt" data-prompt="Leg dit begrip uit alsof ik net begin, met één mini-voorbeeld.">Leg het eenvoudig uit</button>
+        <button type="button" data-action="quick-prompt" data-prompt="Maak van mijn idee een haalbaar plan in drie stappen.">Maak een plan</button>
+      </div>
+    </div>
+
+    <form class="ai-composer" id="ai-form">
+      <button class="mic-btn" id="ai-mic" type="button" data-action="toggle-voice-input" aria-label="Praat je bericht in" aria-pressed="false" title="Praat je bericht in">🎙</button>
+      <textarea id="ai-input" rows="1" placeholder="Praat of typ je bericht…" aria-label="Bericht aan AI-coach"></textarea>
+      <button type="submit" class="send-btn" id="ai-send" aria-label="Verstuur bericht">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m22 2-7 20-4-9-9-4Z"></path><path d="M22 2 11 13"></path>
+        </svg>
+      </button>
+    </form>
+    <p class="ai-note">EasyCoach praat met je mee, geeft eerst antwoord in gewone taal en kijkt mee met je project, stap en code. Spraak gaat via je browser; EasyCodey slaat je stem niet op. AI kan fouten maken. Test je code altijd zelf. Je bericht gaat alleen naar de AI-dienst als de online coach aan staat.</p>
+  </aside>
+
+  <!-- Instellingen -->
+  <div class="modal-backdrop" id="settings-modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+      <div class="modal-head">
+        <h2 id="settings-title">Instellingen</h2>
+        <button class="icon-btn small" type="button" data-action="close-settings" aria-label="Sluiten">✕</button>
+      </div>
+      <section class="settings-section" aria-labelledby="settings-account-title">
+        <h3 id="settings-account-title">Account</h3>
+        <div id="settings-account" class="settings-account">Account laden…</div>
       </section>
 
-      <section class="panel">
-        <p class="eyebrow">JOUW PROFIEL</p>
-        <h2 style="margin:0 0 8px">Account / naam</h2>
-        <p class="muted">Dit wordt lokaal op dit toestel bewaard. Zo onthouden we je keuze.</p>
+      <section class="settings-section" aria-labelledby="settings-friends-title">
+        <h3 id="settings-friends-title">Vrienden</h3>
+        <p class="settings-help">
+          Vrienden en duels horen bij je account. Nodig iemand uit met één link. Je vriend hoeft
+          geen code te typen: één klik en jullie zijn vrienden.
+        </p>
+        <div id="settings-invite" class="settings-invite">Uitnodiging laden…</div>
+      </section>
 
-        <label for="name">Naam</label>
-        <input id="name" placeholder="Bijv. Sam" maxlength="40" />
-
-        <label for="track">Ik wil leren</label>
-        <select id="track">
-          <option value="python">Python</option>
-          <option value="javascript">JavaScript</option>
-          <option value="scratch">Scratch</option>
-        </select>
-
-        <div class="actions">
-          <button class="btn brand" id="save" type="button">Opslaan</button>
-          <button class="btn" id="reset" type="button">Reset keuze</button>
+      <section class="settings-section" aria-labelledby="settings-look-title">
+        <h3 id="settings-look-title">Uiterlijk</h3>
+        <div class="theme-choice" role="group" aria-label="Thema">
+          <button class="chip" type="button" data-action="theme-mode" data-theme="light">☀ Licht</button>
+          <button class="chip" type="button" data-action="theme-mode" data-theme="dark">☾ Donker</button>
         </div>
+        <label class="field">
+          <span>Taal</span>
+          <select id="cfg-locale" class="field-select">
+            <option value="nl">Nederlands</option>
+            <option value="en">English</option>
+            <option value="fr">Français</option>
+          </select>
+          <small>Kies de taal van EasyCodey. De interface en de projectlessen veranderen mee.</small>
+        </label>
+        <label class="field">
+          <span>Tekstgrootte</span>
+          <select id="cfg-text-size" class="field-select">
+            <option value="normaal">Normaal</option>
+            <option value="groot">Groot</option>
+            <option value="extra">Extra groot</option>
+          </select>
+          <small>Grotere letters zijn prettig op een telefoon of als je minder goed ziet.</small>
+        </label>
+      </section>
 
-        <div class="pro-box">
-          <h3>✨ Pro (optioneel)</h3>
-          <p class="muted" style="margin:0 0 10px">Wil je meer functies/supporten? Je kan Pro aanvragen via EasyCodey.</p>
-          <a class="btn" href="python/#/pro" target="_blank" rel="noopener">Bekijk Pro</a>
-        </div>
-
-        <div class="note">
-          <strong>Instellingen:</strong> je kan je naam en route hier altijd aanpassen. De gekozen route wordt onthouden voor de volgende keer.
+      <section class="settings-section" aria-labelledby="settings-app-title">
+        <h3 id="settings-app-title">Snel naar</h3>
+        <div class="settings-actions">
+          <button class="btn ghost tiny" type="button" data-action="install-app">📲 Installeer als app</button>
+          <a class="btn ghost tiny" href="#/voortgang">📊 Voortgang</a>
+          <a class="btn ghost tiny" href="#/diploma">🎓 Diploma</a>
+          <a class="btn ghost tiny" href="#/mijn-ideeen">💡 Mijn ideeën</a>
+          <a class="btn ghost tiny" href="projecten/">📚 Alle projecten</a>
+          <a class="btn ghost tiny" href="download/">⬇ Android-app</a>
+          <a class="btn ghost tiny" href="contact/">✉ Contact</a>
         </div>
       </section>
+
+      <section class="settings-section" aria-labelledby="settings-donate-title">
+        <h3 id="settings-donate-title">Steun EasyCodey</h3>
+        <p class="settings-help">
+          EasyCodey blijft gratis en zonder advertenties. Een donatie helpt om nieuwe projecten
+          en uitleg te maken.
+        </p>
+        <div class="settings-actions">
+          <button class="btn ghost tiny" type="button" data-action="open-donate">♥ Doneer aan EasyCodey</button>
+          <a class="btn ghost tiny" href="doneren/">Meer over doneren</a>
+        </div>
+      </section>
+
+      <details class="settings-advanced" id="settings-ai">
+        <summary>AI-coach instellingen</summary>
+        <p class="settings-help">
+          De AI-coach gebruikt standaard een gratis online dienst. Je hebt geen account en geen
+          sleutel nodig. Alleen je vraag en de projectcontext worden verstuurd, nooit je voortgang.
+        </p>
+        <label class="profile-check">
+          <input type="checkbox" id="cfg-online" checked />
+          <span><strong>Online AI-coach gebruiken</strong> — duidelijkere antwoorden op jouw vraag</span>
+        </label>
+        <details class="settings-advanced settings-advanced-inner">
+          <summary>Geavanceerd: eigen sleutel en model</summary>
+          <p class="settings-help">
+            Alleen nodig als je een eigen AI-sleutel wilt gebruiken. Laat alles leeg voor de gratis coach.
+          </p>
+          <label class="field">
+            <span>Eigen OpenAI-sleutel (optioneel)</span>
+            <input type="password" id="cfg-key" placeholder="sk-…" autocomplete="off" spellcheck="false" />
+            <small id="cfg-key-hint">Leeg laten = gratis online AI-coach gebruiken.</small>
+          </label>
+          <div class="field-row">
+            <label class="field">
+              <span>Model</span>
+              <input type="text" id="cfg-model" placeholder="gpt-4o-mini" autocomplete="off" spellcheck="false" />
+            </label>
+            <label class="field">
+              <span>API-basis-URL</span>
+              <input type="text" id="cfg-base" placeholder="https://api.openai.com/v1" autocomplete="off" spellcheck="false" />
+            </label>
+          </div>
+          <label class="field">
+            <span>Toegangscode (optioneel)</span>
+            <input type="password" id="cfg-access" placeholder="Alleen nodig als de server erom vraagt" autocomplete="off" spellcheck="false" />
+          </label>
+        </details>
+      </details>
+
+      <div class="modal-actions">
+        <button class="btn ghost" type="button" data-action="close-settings">Annuleren</button>
+        <button class="btn" type="button" data-action="save-settings">Opslaan</button>
+      </div>
+
+      <section class="settings-privacy" aria-labelledby="settings-privacy-title">
+        <h3 id="settings-privacy-title">Jouw gegevens op dit toestel</h3>
+        <p class="modal-lead">
+          EasyCodey bewaart je voortgang, je code, je gesprek en je lokale account in deze browser.
+          Hieronder zie je precies wat er op dit toestel staat.
+        </p>
+        <div class="privacy-summary" id="privacy-summary">Overzicht laden…</div>
+        <p class="static-note">
+          Bij een Pro-aankoop sturen we je code, plan, datum en e-mailadres automatisch naar de eigenaar om de betaling te controleren en je code te sturen. Je voortgang wordt niet meegestuurd.
+        </p>
+        <div class="profile-actions">
+          <button class="btn ghost tiny" type="button" data-action="profile-backup">⤓ Back-up downloaden</button>
+          <button class="btn ghost tiny owner-danger" type="button" data-action="wipe-data">🧹 Al mijn gegevens wissen</button>
+          <a class="btn ghost tiny" href="privacy/">Lees het privacybeleid</a>
+        </div>
+      </section>
+      <p class="modal-fineprint">
+        Je gegevens blijven op dit toestel. Maak af en toe een back-up, dan ben je je voortgang
+        nooit kwijt als je je browsergeschiedenis wist.
+      </p>
     </div>
   </div>
 
-<script>
-(function(){
-  const KEY='easycodey-start-v1';
-  const routes={python:'python/', javascript:'javascript/', scratch:'scratch/'};
-  const names={python:'Python', javascript:'JavaScript', scratch:'Scratch'};
-  const $=id=>document.getElementById(id);
-  function load(){ try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch{return{}} }
-  function save(v){ localStorage.setItem(KEY, JSON.stringify(v)); }
-  function getTrack(){ return load().track || 'python'; }
-  function setTrack(t){
-    const v=load(); v.track=t; save(v);
-    document.querySelectorAll('.choice').forEach(el=>el.classList.toggle('selected', el.dataset.track===t));
-    $('track').value=t;
-    $('open-selected').href = routes[t];
-    $('status').textContent = 'Gekozen: ' + names[t] + (v.name? ' · Profiel: '+v.name : '');
-  }
-  function setName(name){ const v=load(); v.name=name.trim(); save(v); setTrack(v.track||'python'); }
+  <!-- AI-idee generator -->
+  <div class="modal-backdrop" id="generator-modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="generator-title">
+      <div class="modal-head">
+        <h2 id="generator-title">AI-idee maken</h2>
+        <button class="icon-btn small" type="button" data-action="close-generator" aria-label="Sluiten">✕</button>
+      </div>
+      <p class="modal-lead">
+        Beschrijf kort wat je wilt maken. EasyCoach maakt een compleet project met uitleg, code en stappen.
+        Het project wordt daarna in je eigen lijst opgeslagen.
+      </p>
+      <form id="generator-form">
+        <label class="field">
+          <span>Wat wil je maken?</span>
+          <input id="gen-topic" type="text" placeholder="bijv. een budget-app, een game of een weer-dashboard" maxlength="120" required />
+        </label>
+        <div class="field-row">
+          <label class="field">
+            <span>Niveau</span>
+            <select id="gen-level" class="field-select">
+              <option>Beginner</option>
+              <option>Gemiddeld</option>
+              <option>Gevorderd</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Beschikbare tijd</span>
+            <select id="gen-time" class="field-select">
+              <option>30 min</option>
+              <option selected>45 min</option>
+              <option>60 min</option>
+              <option>90 min</option>
+              <option>2 uur</option>
+            </select>
+          </label>
+        </div>
+        <label class="field">
+          <span>Categorie (optioneel)</span>
+          <select id="gen-category" class="field-select">
+            <option value="">Laat EasyCoach kiezen</option>
+            <option>Games</option>
+            <option>Web</option>
+            <option>GUI</option>
+            <option>Data &amp; AI</option>
+            <option>Handige tools</option>
+            <option>Automatisering</option>
+            <option>Security</option>
+            <option>Wetenschap</option>
+            <option>Kunst &amp; Creatief</option>
+            <option>Onderwijs</option>
+          </select>
+        </label>
+        <p class="gen-status" id="gen-status" role="status" aria-live="polite"></p>
+        <div class="modal-actions">
+          <button class="btn ghost" type="button" data-action="close-generator">Annuleren</button>
+          <button class="btn brand" id="gen-submit" type="submit">✦ Maak project</button>
+        </div>
+      </form>
+      <p class="modal-fineprint">
+        Zonder API-sleutel gebruikt EasyCodey de offline generator. Je project blijft lokaal in deze browser bewaard.
+      </p>
+    </div>
+  </div>
 
-  document.querySelectorAll('.choice').forEach(el=>el.addEventListener('click', ()=>setTrack(el.dataset.track)));
-  $('track').addEventListener('change', e=>setTrack(e.target.value));
-  $('save').addEventListener('click', ()=>{ setName($('name').value); $('status').textContent = 'Opgeslagen.'; setTrack(getTrack()); });
-  $('reset').addEventListener('click', ()=>{ localStorage.removeItem(KEY); $('name').value=''; setTrack('python'); $('status').textContent='Gerest.'; });
-  $('start-btn').addEventListener('click', ()=>{
-    const name=$('name').value.trim();
-    const v=load(); v.name=name; v.track=getTrack(); save(v);
-    window.open(routes[v.track], '_blank', 'noopener');
-  });
+  <!-- Doneer-modal -->
+  <div class="modal-backdrop" id="donate-modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="donate-title">
+      <div class="modal-head">
+        <h2 id="donate-title">Steun EasyCodey</h2>
+        <button class="icon-btn small" type="button" data-action="close-donate" aria-label="Sluiten">✕</button>
+      </div>
+      <p class="modal-lead">
+        EasyCodey is gratis en blijft dat. Geen account, geen advertenties en geen verkoop van gegevens.
+        Een donatie helpt om de site online te houden en nieuwe projecten toe te voegen.
+      </p>
+      <div class="donate-options" id="donate-options" hidden>
+        <a class="btn brand donate-main" id="donate-main" href="#" target="_blank" rel="noopener noreferrer">♥ Doneer</a>
+        <p class="donate-note" id="donate-note"></p>
+      </div>
+      <div class="paypal-slot" id="paypal-modal-slot" hidden>
+        <div class="paypal-slot-copy"><strong>Betaal met PayPal</strong><p>Kies je bedrag in PayPal. Daarna is je donatie klaar.</p></div>
+        <div class="paypal-slot-button" id="paypal-modal-button" aria-live="polite"></div>
+      </div>
+      <div class="donate-iban donate-monthly" id="donate-monthly" hidden>
+        <p class="donate-iban-label">Automatisch steunen</p>
+        <p class="donate-note">Eens per maand via Ko-fi. Je stopt het wanneer je wilt.</p>
+        <a class="btn brand donate-main" id="donate-monthly-link" href="#" target="_blank" rel="noopener noreferrer">♥ Steun maandelijks</a>
+      </div>
+      <div class="donate-iban" id="donate-iban" hidden>
+        <p class="donate-iban-label" id="donate-iban-label">Rechtstreeks overschrijven</p>
+        <div class="donate-amounts" id="donate-amounts" role="group" aria-label="Kies een bedrag">
+          <button type="button" class="donate-amount" data-action="donate-amount" data-amount="3">€ 3</button>
+          <button type="button" class="donate-amount is-active" data-action="donate-amount" data-amount="5">€ 5</button>
+          <button type="button" class="donate-amount" data-action="donate-amount" data-amount="10">€ 10</button>
+          <button type="button" class="donate-amount" data-action="donate-amount" data-amount="25">€ 25</button>
+        </div>
+        <div class="donate-qr" id="donate-qr" aria-live="polite"></div>
+        <p class="donate-qr-hint" id="donate-qr-hint">Scan de QR met je bankapp. Bedrag en mededeling staan al klaar.</p>
+        <div class="donate-iban-row">
+          <code class="donate-iban-value" id="donate-iban-value">BE69 0638 3621 2278</code>
+          <button class="btn ghost tiny" type="button" data-action="copy-iban">Kopieer IBAN</button>
+          <button class="btn ghost tiny" type="button" data-action="copy-donation">Kopieer gegevens</button>
+        </div>
+        <p class="donate-bank" id="donate-bank"></p>
+        <ol class="donate-steps">
+          <li>Scan de QR met je bankapp of kopieer de gegevens.</li>
+          <li>Controleer het bedrag en de mededeling <strong>EasyCodey donatie</strong>.</li>
+          <li>Bevestig in je bankapp. Klaar — je hoeft niets terug te sturen.</li>
+        </ol>
+        <a class="btn ghost tiny" href="doneren/">Meer over steunen</a>
+      </div>
+      <p class="donate-empty" id="donate-empty" hidden>
+        Doneren kan binnenkort ook online. Stuur ons gerust al een bericht als je wilt helpen.
+      </p>
+      <p class="modal-fineprint">
+        Een eenmalige overschrijving loopt rechtstreeks via jouw bank.
+        <span id="donate-monthly-note" hidden>Maandelijks steunen loopt via Ko-fi.</span>
+        EasyCodey ontvangt of bewaart zelf geen betaalgegevens.
+      </p>
+    </div>
+  </div>
 
-  const v=load();
-  $('name').value=v.name||'';
-  setTrack(v.track||'python');
-})();
-</script>
+  <!-- Python-uitvoer -->
+  <div class="modal-backdrop" id="playground-modal" hidden>
+    <div class="modal modal-wide" role="dialog" aria-modal="true" aria-labelledby="playground-title">
+      <div class="modal-head">
+        <h2 id="playground-title">Probeer Python</h2>
+        <button class="icon-btn small" type="button" data-action="close-playground" aria-label="Sluiten">✕</button>
+      </div>
+      <p class="modal-lead">
+        Typ Python en klik op <strong>Uitvoeren</strong>. De eerste keer wordt Python in je browser geladen
+        (ongeveer 10 MB). Je code wordt niet naar een server gestuurd.
+      </p>
+      <div class="input-help" role="note">
+        <span class="input-help-icon" aria-hidden="true">⌨</span>
+        <p>
+          <strong>Moet je iets typen?</strong> Sommige projecten vragen om invoer. Er verschijnt dan
+          <strong>bovenaan je scherm</strong> een venster met de vraag van het programma en een tekstvak.
+          Typ je antwoord daar en druk op <kbd>Enter</kbd>. Zonder antwoord blijft het programma wachten.
+        </p>
+      </div>
+      <div class="playground-toolbar">
+        <label class="field playground-example-field">
+          <span>Voorbeeld</span>
+          <select id="playground-example" class="field-select">
+            <option value="hallo">Hallo wereld</option>
+            <option value="rekenen">Rekenen en variabelen</option>
+            <option value="loop">Herhalen met een loop</option>
+            <option value="lijst">Lijsten en sorteren</option>
+            <option value="functie">Een functie maken</option>
+            <option value="raad">Raad het getal (zonder input)</option>
+          </select>
+        </label>
+        <button class="btn ghost" type="button" data-action="playground-example">Voorbeeld laden</button>
+      </div>
+      <textarea id="playground-code" class="playground-code" spellcheck="false" aria-label="Python-code">print("Hallo EasyCodey!")</textarea>
+      <div class="playground-actions">
+        <button class="btn brand" id="playground-run" type="button" data-action="run-playground">▶ Uitvoeren</button>
+        <button class="btn ghost" type="button" data-action="clear-playground">Wissen</button>
+        <button class="btn ghost tiny" type="button" data-action="prepare-python" data-source="playground">📥 Offline klaarzetten</button>
+        <span class="playground-status" id="playground-status" role="status" aria-live="polite"></span>
+      </div>
+      <pre class="playground-output" id="playground-output" aria-live="polite">Uitvoer verschijnt hier.</pre>
+      <div class="code-check" id="playground-check" hidden></div>
+      <div class="python-error-actions">
+        <button class="btn ghost tiny" type="button" id="playground-ai-help" data-action="ask-error" data-source="playground" hidden>✦ Vraag EasyCoach om hulp</button>
+        <button class="btn ghost tiny" type="button" id="playground-jump-error" data-action="jump-error-line" data-source="playground" hidden>Bekijk regel</button>
+        <span class="python-offline-badge" data-python-ready hidden>✅ Python werkt nu ook offline</span>
+      </div>
+      <p class="modal-fineprint">
+        Python draait via <code>Pyodide</code> (WebAssembly) in je browser. Bij <code>input()</code> typ je
+        je antwoord in het venster dat bovenaan verschijnt. Vermijd oneindige loops; die kun je alleen
+        stoppen door het venster te sluiten. Gebruik <strong>🚀 Voer uit</strong> bij een codeblok om dat stuk
+        code direct uit te proberen.
+      </p>
+    </div>
+  </div>
+
+  <!-- App installeren -->
+  <div class="modal-backdrop" id="install-modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="install-title">
+      <div class="modal-head">
+        <h2 id="install-title">EasyCodey als app</h2>
+        <button class="icon-btn small" type="button" data-action="close-install" aria-label="Sluiten">✕</button>
+      </div>
+      <p class="modal-lead">
+        Zet EasyCodey op je computer of telefoon. De app krijgt een eigen icoon, opent in een eigen venster
+        en werkt na de eerste keer ook offline. Je voortgang blijft gewoon bewaard.
+      </p>
+      <div class="trust-strip" role="note">
+        <span class="trust-lock" aria-hidden="true">🔒</span>
+        <div>
+          <strong>Veilige verbinding</strong>
+          <span>HTTPS-versleuteling, geen advertenties of trackers. Je voortgang en account blijven op dit apparaat. Dit blokkeert de installatie niet.</span>
+        </div>
+      </div>
+      <p class="install-warning" data-install-inapp hidden></p>
+      <p class="install-note" data-install-state hidden></p>
+      <p class="install-browser" data-install-browser hidden></p>
+      <ol class="install-steps">
+        <li data-platform="desktop">
+          <strong>Chrome of Edge op de computer</strong>
+          Kijk rechts in de adresbalk naar het <strong>installatie-icoon</strong> (een klein scherm met een pijl).
+          Zie je het niet? Klik op <strong>⋮</strong> → <em>Cast, opslaan en delen</em> → <em>App installeren</em>.
+          In Edge: <strong>⋯</strong> → <em>Apps</em> → <em>Deze site als app installeren</em>.
+        </li>
+        <li data-platform="android">
+          <strong>Android (Chrome)</strong>
+          Menu ⋮ → <em>App installeren</em> of <em>Toevoegen aan startscherm</em>.
+        </li>
+        <li data-platform="ios">
+          <strong>iPhone of iPad (Safari)</strong>
+          Tik op <em>Deel</em> → <em>Zet op beginscherm</em>.
+        </li>
+      </ol>
+      <p class="install-note">
+        Zodra je browser de app kan installeren, verschijnt hieronder de knop <strong>Installeer nu</strong>.
+        Python werkt offline nadat je het één keer hebt gebruikt.
+        <a href="installeren/">Bekijk de volledige installatie-uitleg</a>.
+      </p>
+      <p class="install-note">
+        EasyCodey controleert automatisch op updates en werkt zichzelf bij zodra je online bent.
+        Je voortgang en accounts blijven daarbij bewaard. Je hoeft zelf niets te doen.
+      </p>
+      <p class="install-note">
+        Installeer EasyCodey altijd via de beveiligde link
+        <strong>https://easycodey.com/</strong>.
+        Heb je nog een oude app of snelkoppeling die een waarschuwing geeft? Verwijder die en installeer
+        opnieuw via de beveiligde link. <a href="installeren/#oude-app">Zo verwijder je een oude versie</a>.
+      </p>
+      <p class="install-note">
+        Liever de echte Android-app als bestand? <a href="download/">Download de APK</a> — gratis,
+        zonder Google Play en zonder account.
+      </p>
+      <details class="install-help">
+        <summary>Lukt installeren niet? Probeer dit</summary>
+        <ul>
+          <li>
+            <strong>Op de computer zie je geen installatie-icoon.</strong> Klik op <strong>⋮</strong> →
+            <em>Cast, opslaan en delen</em> → <em>App installeren</em>, of gebruik Edge:
+            <strong>⋯</strong> → <em>Apps</em> → <em>Deze site als app installeren</em>.
+          </li>
+          <li>
+            <strong>Je gebruikt Firefox of Safari op de computer.</strong> Die browsers kunnen geen
+            webapp installeren. Open EasyCodey in <strong>Chrome</strong> of <strong>Microsoft Edge</strong>.
+          </li>
+          <li>
+            <strong>Je hebt de APK op de computer gedownload.</strong> De APK is alleen voor Android.
+            Op Windows of macOS gebruik je de webapp via de knop hierboven; je hoeft niets te installeren.
+          </li>
+          <li>
+            <strong>De app staat misschien al geïnstalleerd.</strong> Typ <em>EasyCodey</em> in het
+            startmenu of in Spotlight en open de app daar.
+          </li>
+          <li>
+            <strong>Je ziet “Beveiligd en privé” of een slotje.</strong> Dat is juist goed: de verbinding
+            is veilig. Het blokkeert de installatie niet.
+          </li>
+          <li>
+            <strong>Je opent de site in WhatsApp, Instagram of Facebook.</strong> Daarin kun je niet
+            installeren. Tik op ⋯ of ⋮ en kies <em>Openen in Chrome</em> (Android) of <em>Open in Safari</em> (iPhone).
+          </li>
+          <li>
+            <strong>Android blokkeert de APK met Play Protect.</strong> Tik op <em>Meer details</em> →
+            <em>Toch installeren</em>. Zet eventueel <em>Onbekende apps installeren</em> aan voor Chrome.
+          </li>
+          <li>
+            <strong>Er staat nog een oude EasyCodey op je toestel.</strong> Verwijder die eerst en
+            installeer daarna opnieuw via de beveiligde link.
+          </li>
+        </ul>
+      </details>
+      <p class="install-check" data-install-check role="status" aria-live="polite" hidden></p>
+      <div class="modal-actions">
+        <button class="btn brand" type="button" id="install-now" data-action="install-now" hidden>📲 Installeer nu</button>
+        <button class="btn ghost" type="button" data-action="check-install">✅ Is het gelukt?</button>
+        <a class="btn ghost" href="https://easycodey.com/" target="_blank" rel="noopener">Open de website ↗</a>
+        <button class="btn ghost" type="button" data-action="close-install">Sluiten</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="network-badge" id="network-badge" role="status" aria-live="polite" hidden></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <style>
+    .boot-fallback {
+      max-width: 640px;
+      margin: 32px auto;
+      padding: 28px;
+      border-radius: 20px;
+      background: #f7f5ef;
+      color: #12261c;
+      border: 1px solid rgba(18, 38, 28, 0.12);
+      box-shadow: 0 18px 40px rgba(18, 38, 28, 0.12);
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      line-height: 1.55;
+    }
+    .boot-fallback h1 {
+      font-family: Fraunces, Georgia, serif;
+      font-size: 1.55rem;
+      margin: 0 0 12px;
+    }
+    .boot-fallback p {
+      margin: 0 0 12px;
+    }
+    .boot-fallback .boot-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 0 0 14px;
+    }
+    .boot-fallback button {
+      font: inherit;
+      cursor: pointer;
+      border-radius: 999px;
+      padding: 11px 18px;
+      border: 1px solid #12261c;
+      background: #12261c;
+      color: #f7f5ef;
+    }
+    .boot-fallback button.secondary {
+      background: transparent;
+      color: #12261c;
+    }
+    .boot-fallback .boot-small {
+      font-size: 0.92rem;
+      margin: 0;
+      color: #40544a;
+    }
+    .boot-fallback a {
+      color: #12261c;
+    }
+    @media (prefers-color-scheme: dark) {
+      .boot-fallback {
+        background: #12110f;
+        color: #f4efe3;
+        border-color: rgba(244, 239, 227, 0.16);
+      }
+      .boot-fallback button {
+        background: #e3bd6a;
+        border-color: #e3bd6a;
+        color: #12110f;
+      }
+      .boot-fallback button.secondary {
+        background: transparent;
+        color: #f4efe3;
+        border-color: rgba(244, 239, 227, 0.4);
+      }
+      .boot-fallback .boot-small,
+      .boot-fallback a {
+        color: #cfc7b6;
+      }
+    }
+  </style>
+  <script>
+    (function () {
+      var timer = null;
+      var shown = false;
+
+      function showFallback() {
+        if (shown || window.__easycodeyBooted) return;
+        var main = document.getElementById("app");
+        if (!main || main.children.length) return;
+        shown = true;
+        var offline = navigator.onLine === false;
+        var message = offline
+          ? "Je toestel lijkt offline. Zet wifi of mobiele data aan en probeer opnieuw."
+          : "De app-bestanden zijn niet volledig binnengehaald. Meestal helpt opnieuw laden of een schone start.";
+        main.innerHTML =
+          '<section class="boot-fallback" role="alert">' +
+          "<h1>EasyCodey laden lukt even niet</h1>" +
+          "<p>" + message + "</p>" +
+          "<p>Je voortgang en je projecten blijven bewaard. Je hoeft niets opnieuw te doen.</p>" +
+          '<p class="boot-actions">' +
+          '<button type="button" id="boot-retry">Opnieuw proberen</button>' +
+          '<button type="button" class="secondary" id="boot-reset">App-cache wissen en herladen</button>' +
+          "</p>" +
+          '<p class="boot-small">Blijft het misgaan? Open <a href="projecten/">alle projecten</a> of de <a href="installeren/">installatie-uitleg</a>.</p>' +
+          "</section>";
+
+        var retry = document.getElementById("boot-retry");
+        if (retry) retry.addEventListener("click", function () { window.location.reload(); });
+
+        var reset = document.getElementById("boot-reset");
+        if (reset) {
+          reset.addEventListener("click", function () {
+            reset.disabled = true;
+            reset.textContent = "Bezig met opruimen…";
+            var jobs = [];
+            try {
+              if ("serviceWorker" in navigator) {
+                jobs.push(
+                  navigator.serviceWorker.getRegistrations().then(function (regs) {
+                    return Promise.all(regs.map(function (reg) { return reg.unregister(); }));
+                  })
+                );
+              }
+              if (window.caches) {
+                jobs.push(
+                  caches.keys().then(function (keys) {
+                    return Promise.all(keys.map(function (key) { return caches.delete(key); }));
+                  })
+                );
+              }
+            } catch (error) {}
+            Promise.all(jobs).catch(function () {}).then(function () {
+              window.location.reload();
+            });
+          });
+        }
+      }
+
+      window.__easycodeyBoot = function () {
+        window.__easycodeyBooted = true;
+        try { sessionStorage.removeItem("easycodey.boot.retry"); } catch (e) {}
+        if (timer) clearTimeout(timer);
+      };
+      window.__easycodeyBootFail = function () {
+        try {
+          var key = "easycodey.boot.retry";
+          if (!sessionStorage.getItem(key)) {
+            sessionStorage.setItem(key, "1");
+            window.location.reload();
+            return;
+          }
+        } catch (e) {}
+        showFallback();
+      };
+      timer = window.setTimeout(showFallback, 15000);
+    })();
+  </script>
+  <script>
+    /* Chrome en Edge geven het installatievenster maar één keer. Bewaar het
+       meteen, ook als app.js nog aan het laden is. Zo blijft de knop werken. */
+    (function () {
+      window.__easycodeyInstallPrompt = null;
+      window.addEventListener("beforeinstallprompt", function (event) {
+        event.preventDefault();
+        window.__easycodeyInstallPrompt = event;
+        window.dispatchEvent(new Event("easycodey-installprompt"));
+      });
+      window.addEventListener("appinstalled", function () {
+        window.__easycodeyInstallPrompt = null;
+      });
+    })();
+  </script>
+  <script src="js/qrcode-generator.js"></script>
+  <script type="module" src="app.js" onerror="window.__easycodeyBootFail && window.__easycodeyBootFail()"></script>
 </body>
 </html>
