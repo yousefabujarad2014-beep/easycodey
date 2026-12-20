@@ -313,7 +313,7 @@ bal_snelheid = [4, 3]`
 from bs4 import BeautifulSoup
 
 url = "https://news.ycombinator.com/"
-headers = {"User-Agent": "EasyCodeyLeerproject/1.0 (leerproject)"}
+headers = {"User-Agent": "EASYCODEYLeerproject/1.0 (leerproject)"}
 
 pagina = requests.get(url, headers=headers, timeout=10)
 soep = BeautifulSoup(pagina.text, "html.parser")

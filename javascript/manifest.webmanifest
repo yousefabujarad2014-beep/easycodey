@@ -1,18 +1,25 @@
 {
   "id": "./",
-  "name": "EasyCodey — Leer JavaScript door te bouwen",
-  "short_name": "EasyCodey",
-  "description": "161 Nederlandstalige JavaScript-projecten met uitleg, code en een stappenplan. Bekijk elk idee direct, programmeer zelf in de browser en werk offline verder.",
+  "name": "EASYCODEY — JavaScript",
+  "short_name": "EASYCODEY",
+  "description": "EASYCODEY JavaScript — leer programmeren met projecten.",
   "lang": "nl",
   "dir": "ltr",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "display_override": ["standalone", "minimal-ui"],
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
   "orientation": "any",
   "background_color": "#f7f5ef",
   "theme_color": "#f7f5ef",
-  "categories": ["education", "productivity", "developer"],
+  "categories": [
+    "education",
+    "productivity",
+    "developer"
+  ],
   "icons": [
     {
       "src": "./assets/icons/icon-192.png",
@@ -45,7 +52,7 @@
       "sizes": "720x1600",
       "type": "image/jpeg",
       "form_factor": "narrow",
-      "label": "Kies een JavaScript-project op je telefoon"
+      "label": "Kies een Python-project op je telefoon"
     },
     {
       "src": "./assets/screenshots/home-desktop.jpg",
@@ -62,9 +69,15 @@
     {
       "name": "Programmeren",
       "short_name": "Programmeren",
-      "description": "Open de JavaScript-editor",
+      "description": "Open de Python-editor",
       "url": "./#/programmeren",
-      "icons": [{ "src": "./assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+      "icons": [
+        {
+          "src": "./assets/icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
     },
     {
       "name": "Leerpad",

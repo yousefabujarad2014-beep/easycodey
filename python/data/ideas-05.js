@@ -606,7 +606,7 @@ for i in range(120):
     print("| " + " ".join(tekst.upper()) + " |")
     print(rand)
 
-banner("EasyCodey")`),
+banner("EASYCODEY")`),
       step("Lees tekst van de gebruiker", "Gebruik een korte vraag en val terug op een standaardtekst.", `tekst = input("Tekst: ").strip() or "Python"
 banner(tekst)`),
       step("Maak een patroon", "Combineer meerdere tekens tot een herhaalbaar motief.", `motief = ["/\\", "\\/"]

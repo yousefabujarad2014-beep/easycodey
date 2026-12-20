@@ -455,7 +455,7 @@ const server = http.createServer(async (req, res) => {
 
 server.listen(PORT, HOST, () => {
   console.log("");
-  console.log("  EasyCodey draait op  http://localhost:" + PORT);
+  console.log("  EASYCODEY draait op  http://localhost:" + PORT);
   console.log(
     "  AI-coach:           " +
       (process.env.OPENAI_API_KEY ? "server-sleutel gevonden" : "offline coach (voeg een sleutel toe in de site)")

@@ -763,7 +763,7 @@ function offlineSmallTalkReply(question) {
   }
 
   if (/(wie ben je|wat ben je|wat kun je|wat doe je)/.test(text)) {
-    return "Ik ben EasyCoach, je gratis Python-coach in EasyCodey. Ik kan uitleg geven, meekijken met je code en ook gewoon even chatten.";
+    return "Ik ben EasyCoach, je gratis Python-coach in EASYCODEY. Ik kan uitleg geven, meekijken met je code en ook gewoon even chatten.";
   }
 
   if (/(tot ziens|tot later|doei|bye|ciao)/.test(text)) {

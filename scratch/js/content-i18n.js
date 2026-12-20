@@ -86,7 +86,7 @@ function commentIndex(line) {
   return -1;
 }
 
-/* Vertaalt alleen de comments in Scratch-code; de code zelf blijft intact. */
+/* Vertaalt alleen de comments in Python-code; de code zelf blijft intact. */
 export function ctCode(code) {
   const source = String(code ?? "");
   if (!dictionary || !source) return source;

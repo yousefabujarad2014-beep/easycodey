@@ -140,7 +140,7 @@ function normalizeIdeaList(raw) {
       time: String(rawIdea.time || "30 min"),
       summary: String(rawIdea.summary || ""),
       description: String(rawIdea.description || rawIdea.summary || ""),
-      learn: cleanList(rawIdea.learn).length ? cleanList(rawIdea.learn) : ["javascript"],
+      learn: cleanList(rawIdea.learn).length ? cleanList(rawIdea.learn) : ["python"],
       steps,
       tips: cleanList(rawIdea.tips).length
         ? cleanList(rawIdea.tips)

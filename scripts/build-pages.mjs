@@ -12,10 +12,50 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { IDEAS, CATEGORY_META, coverFor, minutesOf } from "../data/index.js";
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+/* EASYCODEY heeft één keuzescherm en drie lessen-sites.
+   Zet EASYCODEY_TRACK=scratch|python|javascript om de pagina's van die
+   lessen-site te bouwen. Zonder deze variabele bouwt het script de oude
+   hoofdmap (achterwaartse compatibiliteit). */
+const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const TRACK = (process.env.EASYCODEY_TRACK || "").trim();
+const TRACK_LABEL = { python: "Python", scratch: "Scratch", javascript: "JavaScript" }[TRACK] || "Python";
+const TRACK_CODE = TRACK || "python";
+const root = TRACK ? path.join(repoRoot, TRACK) : repoRoot;
 const SITE = "https://easycodey.com";
+const SITE_BASE = TRACK ? SITE + "/" + TRACK : SITE;
+const SHARED = TRACK ? "../" : "";
+const HOME_URL = TRACK ? "../" : "";
+
+const { IDEAS, CATEGORY_META, coverFor, minutesOf } = TRACK
+  ? await import(`../${TRACK}/data/index.js`)
+  : await import("../data/index.js");
+
+const TRACK_ORDER = [
+  { id: "scratch", label: "Scratch", mark: "S", color: "#ff8a4c" },
+  { id: "python", label: "Python", mark: "Py", color: "#ffd43b" },
+  { id: "javascript", label: "JavaScript", mark: "JS", color: "#7dd3fc" }
+];
+
+function routeCard(idea) {
+  const items = TRACK_ORDER.map((item, index) => {
+    const current = item.id === (TRACK || "python");
+    return `<li class="route-step${current ? " is-current" : ""}">
+        <a href="${SITE}/${item.id}/idee/${idea.id}/"${current ? ' aria-current="page"' : ""}>
+          <span class="route-index">0${index + 1}</span>
+          <span class="route-mark" style="--route-color:${item.color}" aria-hidden="true">${item.mark}</span>
+          <span class="route-name">${item.label}</span>
+          <span class="route-arrow" aria-hidden="true">${current ? "•" : "→"}</span>
+        </a>
+      </li>`;
+  }).join("");
+
+  return `<div class="side-card route-card">
+        <h3>Leerroute in 3 stappen</h3>
+        <p class="route-intro">Eerst Scratch, dan Python, daarna JavaScript. Zelfde project, andere taal.</p>
+        <ol class="route-steps">${items}</ol>
+      </div>`;
+}
 const CONTACT_PHONE_DISPLAY = "+32 466 47 66 52";
 const CONTACT_PHONE_TEL = "+32466476652";
 const CONTACT_WHATSAPP = "https://wa.me/32466476652";
@@ -32,7 +72,7 @@ const siteConfig = (() => {
 })();
 const configValue = (value, fallback) => String(value || "").trim() || fallback;
 const DONATE_IBAN = configValue(siteConfig.donateIban, "BE69 0638 3621 2278");
-const DONATE_NAME = configValue(siteConfig.donateName, "Yousef Abujarad (EasyCodey)");
+const DONATE_NAME = configValue(siteConfig.donateName, "Yousef Abujarad (EASYCODEY)");
 const DONATE_BANK = configValue(siteConfig.donateBank, "Belfius");
 const DONATE_BIC = "GKCCBEBB";
 // Maandelijks steunen loopt via een externe provider (bijvoorbeeld Ko-fi).
@@ -108,7 +148,7 @@ function head({ title, description, canonical, image, prefix, extraLd }) {
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
-  <meta name="author" content="EasyCodey" />
+  <meta name="author" content="EASYCODEY" />
   <link rel="canonical" href="${esc(canonical)}" />
   <link rel="manifest" href="${prefix}manifest.webmanifest" />
   <link rel="apple-touch-icon" href="${prefix}assets/icons/apple-touch-icon.png" />
@@ -118,7 +158,7 @@ function head({ title, description, canonical, image, prefix, extraLd }) {
   <meta property="og:description" content="${esc(description)}" />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="${esc(canonical)}" />
-  <meta property="og:site_name" content="EasyCodey" />
+  <meta property="og:site_name" content="EASYCODEY" />
   <meta property="og:locale" content="nl_NL" />
   <meta property="og:image" content="${esc(image)}" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -152,23 +192,24 @@ function header(prefix) {
   return `<a class="skip-link" href="#main">Naar de inhoud</a>
   <header class="site-header">
     <div class="header-inner">
-      <a class="logo" href="${prefix}" aria-label="EasyCodey home">
+      <a class="logo" href="${prefix}${HOME_URL}" aria-label="EASYCODEY home">
         <span class="logo-mark" aria-hidden="true">
           <svg viewBox="0 0 44 44" width="24" height="24" fill="none">
             <text x="20" y="31" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="27" font-weight="500" fill="currentColor">E</text>
             <circle cx="33.5" cy="11.5" r="2.3" fill="#e3bd6a"></circle>
           </svg>
         </span>
-        <span class="logo-text">Easy<strong>Codey</strong></span>
+        <span class="logo-text">EASY<strong>CODEY</strong></span>
       </a>
       <nav class="main-nav" aria-label="Hoofdnavigatie">
-        <a href="${prefix}">Home</a>
+        <a href="${prefix}${HOME_URL}">Home</a>
+        ${TRACK ? `<a href="${prefix}${HOME_URL}">Kies taal</a>` : ""}
         <a href="${prefix}projecten/">Projecten</a>
         <a href="${prefix}#/leerpad">Leerpad</a>
         <a href="${prefix}#/programmeren">Programmeren</a>
         <a href="${prefix}#/mijn-ideeen">Mijn ideeën</a>
         <a href="${prefix}#/voortgang">Voortgang</a>
-        <a href="${prefix}contact/">Contact</a>
+        <a href="${prefix}${SHARED}contact/">Contact</a>
       </nav>
       <div class="header-tools">
         <a class="icon-btn" href="${prefix}#/profiel" aria-label="Mijn profiel" title="Mijn profiel">
@@ -177,7 +218,7 @@ function header(prefix) {
             <path d="M4 21a8 8 0 0 1 16 0"></path>
           </svg>
         </a>
-        <a class="icon-btn" href="${prefix}installeren/" aria-label="Installeer EasyCodey als app" title="Installeer als app">
+        <a class="icon-btn" href="${prefix}${SHARED}installeren/" aria-label="Installeer EASYCODEY als app" title="Installeer als app">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect x="3" y="3" width="18" height="18" rx="4"></rect>
             <path d="M12 7v7"></path>
@@ -196,7 +237,7 @@ function header(prefix) {
 function footer(prefix) {
   return `<footer class="site-footer">
     <div class="footer-inner">
-      <p><strong>EasyCodey</strong> — leren door te bouwen. Optioneel account, geen reclame.</p>
+      <p><strong>EASYCODEY</strong> — leren door te bouwen. Optioneel account, geen reclame.</p>
       <p class="muted">Je voortgang en eigen projecten worden lokaal in je browser opgeslagen.</p>
       <p class="footer-trust">
         <span class="trust-dot" aria-hidden="true"></span>
@@ -207,13 +248,13 @@ function footer(prefix) {
         <span>Je gegevens blijven op dit apparaat</span>
       </p>
       <p class="footer-actions">
-        <a class="link-btn" href="${prefix}">🏠 Startpagina</a>
+        <a class="link-btn" href="${prefix}${HOME_URL}">🏠 Startpagina</a>
         <span aria-hidden="true">·</span>
         <a class="link-btn" href="${prefix}projecten/">📚 Alle projecten</a>
         <span aria-hidden="true">·</span>
-        <a class="link-btn" href="${prefix}installeren/">📲 Installeren</a>
+        <a class="link-btn" href="${prefix}${SHARED}installeren/">📲 Installeren</a>
         <span aria-hidden="true">·</span>
-        <a class="link-btn" href="${prefix}download/">⬇ Android-app</a>
+        <a class="link-btn" href="${prefix}${SHARED}download/">⬇ Android-app</a>
         <span aria-hidden="true">·</span>
         <a class="link-btn" href="${prefix}#/profiel">👤 Mijn profiel</a>
         <span aria-hidden="true">·</span>
@@ -221,13 +262,13 @@ function footer(prefix) {
         <span aria-hidden="true">·</span>
         <a class="link-btn" href="${prefix}#/diploma">🎓 Diploma</a>
         <span aria-hidden="true">·</span>
-        <a class="link-btn" href="${prefix}doneren/" aria-label="Doneer aan EasyCodey" title="Doneer aan EasyCodey">♥</a>
-        <span aria-hidden="true">?</span>
-        <a class="link-btn" href="https://easycodey.com/">?? easycodey.com</a>
+        <a class="link-btn" href="${prefix}${SHARED}doneren/" aria-label="Doneer aan EASYCODEY" title="Doneer aan EASYCODEY">♥</a>
         <span aria-hidden="true">·</span>
-        <a class="link-btn" href="${prefix}contact/">✉ Contact</a>
+        <a class="link-btn" href="${SITE_BASE}/">↗ easycodey.com</a>
         <span aria-hidden="true">·</span>
-        <a class="link-btn" href="${prefix}privacy/">🔒 Privacy</a>
+        <a class="link-btn" href="${prefix}${SHARED}contact/">✉ Contact</a>
+        <span aria-hidden="true">·</span>
+        <a class="link-btn" href="${prefix}${SHARED}privacy/">🔒 Privacy</a>
         <span aria-hidden="true">·</span>
         <a class="link-btn" href="${prefix}#/programmeren">⌨ Programmeer zelf</a>
       </p>
@@ -259,7 +300,7 @@ const THEME_SCRIPT = `<script>
         var secure = location.protocol === "https:";
         security.textContent = secure ? "Beveiligde HTTPS-verbinding" : "Lokale ontwikkelversie";
         security.title = secure
-          ? "Je verbinding met EasyCodey is versleuteld."
+          ? "Je verbinding met EASYCODEY is versleuteld."
           : "Je bekijkt de lokale versie. De live app gebruikt HTTPS.";
       }
 
@@ -322,22 +363,22 @@ const THEME_SCRIPT = `<script>
 function renderCode(code) {
   if (!code) return "";
   return `<div class="code-block project-code-only">
-            <div class="code-head"><span class="code-lang">python</span></div>
+            <div class="code-head"><span class="code-lang">${TRACK_CODE}</span></div>
             <pre><code>${esc(code)}</code></pre>
           </div>`;
 }
 
 function renderProjectPage(idea) {
   const prefix = "../../";
-  const canonical = `${SITE}/idee/${idea.id}/`;
-  const cover = `${SITE}/${coverFor(idea)}`;
+  const canonical = `${SITE_BASE}/idee/${idea.id}/`;
+  const cover = `${SITE_BASE}/${coverFor(idea)}`;
   const meta = CATEGORY_META[idea.category] || { emoji: "🧰" };
   const categorySlug = slug(idea.category);
   const description = trim(
-    `${idea.summary} ${idea.description} Leer het stap voor stap in EasyCodey met uitleg, code en tips.`,
+    `${idea.summary} ${idea.description} Leer het stap voor stap in EASYCODEY met uitleg, code en tips.`,
     155
   );
-  const title = `${idea.title} — Python-project — EasyCodey`;
+  const title = `${idea.title} — ${TRACK_LABEL}-project — EASYCODEY`;
 
   const steps = idea.steps
     .map(
@@ -389,15 +430,15 @@ function renderProjectPage(idea) {
         teaches: idea.learn,
         timeRequired: `PT${minutesOf(idea)}M`,
         isAccessibleForFree: true,
-        isPartOf: { "@type": "WebSite", name: "EasyCodey", url: `${SITE}/` },
-        author: { "@type": "Organization", name: "EasyCodey", url: `${SITE}/` },
+        isPartOf: { "@type": "WebSite", name: "EASYCODEY", url: `${SITE_BASE}/` },
+        author: { "@type": "Organization", name: "EASYCODEY", url: `${SITE_BASE}/` },
         offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" }
       },
       {
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "EasyCodey", item: `${SITE}/` },
-          { "@type": "ListItem", position: 2, name: "Alle projecten", item: `${SITE}/projecten/` },
+          { "@type": "ListItem", position: 1, name: "EASYCODEY", item: `${SITE_BASE}/` },
+          { "@type": "ListItem", position: 2, name: "Alle projecten", item: `${SITE_BASE}/projecten/` },
           { "@type": "ListItem", position: 3, name: idea.title, item: canonical }
         ]
       }
@@ -415,7 +456,7 @@ function renderProjectPage(idea) {
 
   <main id="main" class="static-main">
     <nav class="breadcrumb" aria-label="Kruimelpad">
-      <a href="${prefix}">EasyCodey</a>
+      <a href="${prefix}">EASYCODEY</a>
       <span aria-hidden="true">›</span>
       <a href="${prefix}projecten/">Alle projecten</a>
       <span aria-hidden="true">›</span>
@@ -442,12 +483,12 @@ function renderProjectPage(idea) {
           <p class="detail-summary">${esc(idea.summary)}</p>
           <div class="static-actions">
             <a class="btn brand" href="#project-view">👀 Bekijk de demo</a>
-            <a class="btn ghost" href="${prefix}#/idee/${idea.id}">Open in EasyCodey</a>
+            <a class="btn ghost" href="${prefix}#/idee/${idea.id}">Open in EASYCODEY</a>
           </div>
           <p class="static-note">
             <strong>Bekijk de demo</strong> laat meteen zien wat dit project doet, ook offline.
             <strong>Bekijk de code</strong> toont alle code en uitleg.
-            <strong>Gebruik de code</strong> start het echte Python-programma.
+            <strong>Gebruik de code</strong> start het echte ${TRACK_LABEL}-programma.
             Je voortgang wordt lokaal in je browser bewaard.
             <br />
             <strong>Moet je iets typen?</strong> Vraagt dit project om invoer, dan verschijnt bovenaan je
@@ -511,6 +552,8 @@ function renderProjectPage(idea) {
             <div class="side-fact"><span>Stappen</span><strong>${idea.steps.length}</strong></div>
           </div>
 
+          ${routeCard(idea)}
+
           ${
             next
               ? `<div class="side-card">
@@ -524,7 +567,7 @@ function renderProjectPage(idea) {
 
           <div class="side-card static-side-cta">
             <h3>Zelf proberen</h3>
-            <p>Start het echte Python-programma en vink je stappen af.</p>
+            <p>Start het echte ${TRACK_LABEL}-programma en vink je stappen af.</p>
             <a class="btn brand" href="${prefix}#/idee/${idea.id}?play=1">🚀 Gebruik de code</a>
           </div>
         </aside>
@@ -545,10 +588,10 @@ function renderProjectPage(idea) {
 
 function renderOverviewPage() {
   const prefix = "../";
-  const canonical = `${SITE}/projecten/`;
-  const title = `Alle ${IDEAS.length} Python-projecten — EasyCodey`;
+  const canonical = `${SITE_BASE}/projecten/`;
+  const title = `Alle ${IDEAS.length} ${TRACK_LABEL}-projecten - EASYCODEY`;
   const description = trim(
-    `Blader door alle ${IDEAS.length} Nederlandstalige Python-projecten van EasyCodey: games, web, GUI, data, tools, security, wetenschap en meer. Met uitleg, code en een stappenplan.`,
+    `Blader door alle ${IDEAS.length} Nederlandstalige ${TRACK_LABEL}-projecten van EASYCODEY: games, web, GUI, data, tools, security, wetenschap en meer. Met uitleg, code en een stappenplan.`,
     155
   );
 
@@ -592,7 +635,7 @@ function renderOverviewPage() {
     description,
     url: canonical,
     inLanguage: "nl-NL",
-    isPartOf: { "@type": "WebSite", name: "EasyCodey", url: `${SITE}/` },
+    isPartOf: { "@type": "WebSite", name: "EASYCODEY", url: `${SITE_BASE}/` },
     mainEntity: {
       "@type": "ItemList",
       numberOfItems: IDEAS.length,
@@ -600,7 +643,7 @@ function renderOverviewPage() {
         "@type": "ListItem",
         position: index + 1,
         name: idea.title,
-        url: `${SITE}/idee/${idea.id}/`
+        url: `${SITE_BASE}/idee/${idea.id}/`
       }))
     }
   };
@@ -608,7 +651,7 @@ function renderOverviewPage() {
   return `<!DOCTYPE html>
 <html lang="nl">
 <head>
-  ${head({ title, description, canonical, image: `${SITE}/assets/covers/games.svg`, prefix, extraLd: ld })}
+  ${head({ title, description, canonical, image: `${SITE_BASE}/assets/covers/games.svg`, prefix, extraLd: ld })}
 </head>
 <body>
   <div class="page-glow" aria-hidden="true"></div>
@@ -616,14 +659,14 @@ function renderOverviewPage() {
 
   <main id="main" class="static-main">
     <nav class="breadcrumb" aria-label="Kruimelpad">
-      <a href="${prefix}">EasyCodey</a>
+      <a href="${prefix}">EASYCODEY</a>
       <span aria-hidden="true">›</span>
       <span aria-current="page">Alle projecten</span>
     </nav>
 
     <header class="static-page-head">
       <p class="eyebrow">Projectbibliotheek</p>
-      <h1>Alle ${IDEAS.length} Python-projecten</h1>
+      <h1>Alle ${IDEAS.length} ${TRACK_LABEL}-projecten</h1>
       <p class="static-lead">
         Elk project heeft uitleg, code, een stappenplan en tips. Kies een project en open het in de app
         om de code te spelen, je voortgang bij te houden of zelf verder te programmeren.
@@ -787,11 +830,11 @@ function renderOverviewPage() {
 
 function renderDownloadPage() {
   const prefix = "../";
-  const canonical = `${SITE}/download/`;
-  const apkUrl = `${SITE}/download/${APK_FILE}`;
-  const title = "Download EasyCodey voor Android (APK) — gratis";
+  const canonical = `${SITE_BASE}/download/`;
+  const apkUrl = `${SITE_BASE}/download/${APK_FILE}`;
+  const title = "Download EASYCODEY voor Android (APK) — gratis";
   const description = trim(
-    `Download de gratis Android-app van EasyCodey als APK. Versie ${APK_VERSION}, ${APK_SIZE}, geen Google Play-account nodig. Controleer de SHA-256 en installeer veilig.`,
+    `Download de gratis Android-app van EASYCODEY als APK. Versie ${APK_VERSION}, ${APK_SIZE}, geen Google Play-account nodig. Controleer de SHA-256 en installeer veilig.`,
     155
   );
 
@@ -800,7 +843,7 @@ function renderDownloadPage() {
     "@graph": [
       {
         "@type": "SoftwareApplication",
-        name: "EasyCodey",
+        name: "EASYCODEY",
         operatingSystem: "Android 7.0 of nieuwer",
         applicationCategory: "EducationalApplication",
         softwareVersion: APK_VERSION,
@@ -816,7 +859,7 @@ function renderDownloadPage() {
       {
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "EasyCodey", item: `${SITE}/` },
+          { "@type": "ListItem", position: 1, name: "EASYCODEY", item: `${SITE_BASE}/` },
           { "@type": "ListItem", position: 2, name: "Download", item: canonical }
         ]
       }
@@ -826,7 +869,7 @@ function renderDownloadPage() {
   return `<!DOCTYPE html>
 <html lang="nl">
 <head>
-  ${head({ title, description, canonical, image: `${SITE}/assets/icons/icon-512.png`, prefix, extraLd: ld })}
+  ${head({ title, description, canonical, image: `${SITE_BASE}/assets/icons/icon-512.png`, prefix, extraLd: ld })}
 </head>
 <body>
   <div class="page-glow" aria-hidden="true"></div>
@@ -834,14 +877,14 @@ function renderDownloadPage() {
 
   <main id="main" class="static-main">
     <nav class="breadcrumb" aria-label="Kruimelpad">
-      <a href="${prefix}">EasyCodey</a>
+      <a href="${prefix}">EASYCODEY</a>
       <span aria-hidden="true">›</span>
       <span aria-current="page">Download</span>
     </nav>
 
     <header class="static-page-head">
       <p class="eyebrow">Android-app</p>
-      <h1>Download EasyCodey voor Android</h1>
+      <h1>Download EASYCODEY voor Android</h1>
       <p class="static-lead">
         De echte Android-app, zonder Google Play en zonder account. Gratis, ${esc(
           APK_SIZE
@@ -853,7 +896,7 @@ function renderDownloadPage() {
     <div class="install-hero">
       <section class="panel install-qr download-card">
         <span class="download-emoji" aria-hidden="true">🤖</span>
-        <h2>EasyCodey ${esc(APK_VERSION)}</h2>
+        <h2>EASYCODEY ${esc(APK_VERSION)}</h2>
         <p>Android 7.0 of nieuwer · ${esc(APK_SIZE)}</p>
         <a class="btn brand btn-block" href="${prefix}download/${esc(APK_FILE)}" download>⬇ Download de APK</a>
         <p class="static-note">
@@ -927,7 +970,7 @@ function renderDownloadPage() {
           <em>Toch installeren</em>. De app is ondertekend en bevat geen advertenties.
         </li>
         <li>
-          <strong>Open EasyCodey</strong>
+          <strong>Open EASYCODEY</strong>
           Het icoon staat nu op je startscherm. De eerste keer heb je internet nodig; daarna werkt de
           app ook offline.
         </li>
@@ -963,7 +1006,7 @@ function renderDownloadPage() {
       <details class="faq-item">
         <summary>Ik zie “App niet geïnstalleerd”. Wat nu?</summary>
         <p>
-          Meestal staat er nog een oude EasyCodey of snelkoppeling op je toestel, of is er te weinig
+          Meestal staat er nog een oude EASYCODEY of snelkoppeling op je toestel, of is er te weinig
           vrije ruimte. Verwijder de oude versie, controleer je opslag en probeer opnieuw. Zet ook
           <em>Onbekende apps installeren</em> aan voor Chrome of je browser. Lukt het daarna nog niet?
           Gebruik de webapp: open de site in Chrome en kies <em>Menu ⋮ → App installeren</em>.
@@ -973,7 +1016,7 @@ function renderDownloadPage() {
       <details class="faq-item">
         <summary>Kan ik de APK ook op iPhone of iPad installeren?</summary>
         <p>
-          Nee, een APK is alleen voor Android. Op iPhone en iPad zet je EasyCodey via Safari op je
+          Nee, een APK is alleen voor Android. Op iPhone en iPad zet je EASYCODEY via Safari op je
           beginscherm: tik op <em>Deel</em> → <em>Zet op beginscherm</em>. Dat werkt hetzelfde,
           is gratis en je krijgt ook een eigen icoon.
         </p>
@@ -981,7 +1024,7 @@ function renderDownloadPage() {
       <details class="faq-item">
         <summary>Is dit veilig?</summary>
         <p>
-          Ja. De APK is ondertekend met de eigen uploadsleutel van EasyCodey en opent alleen
+          Ja. De APK is ondertekend met de eigen uploadsleutel van EASYCODEY en opent alleen
           <strong>https://easycodey.com/</strong>. Er zit geen reclame,
           geen tracker en geen verborgen code in. Je kunt de hash controleren.
         </p>
@@ -989,7 +1032,7 @@ function renderDownloadPage() {
       <details class="faq-item">
         <summary>Waarom staat de app niet in Google Play?</summary>
         <p>
-          Google vraagt een eenmalige registratievergoeding van $25 voor de Play Store. EasyCodey is
+          Google vraagt een eenmalige registratievergoeding van $25 voor de Play Store. EASYCODEY is
           gratis en blijft gratis; daarom bieden we de APK rechtstreeks aan. Later kan de app alsnog
           naar Play, zonder dat je iets opnieuw hoeft te bouwen.
         </p>
@@ -1021,12 +1064,12 @@ function renderDownloadPage() {
     <section class="panel install-section">
       <h2><span class="h2-num">✓</span> Liever geen APK?</h2>
       <p class="static-lead">
-        Je kunt EasyCodey ook als webapp installeren. Dat werkt op Android, iPhone, iPad, computer en
+        Je kunt EASYCODEY ook als webapp installeren. Dat werkt op Android, iPhone, iPad, computer en
         Chromebook, zonder download en met automatische updates.
       </p>
       <div class="static-actions">
         <a class="btn brand" href="${prefix}installeren/">📲 Installeren als webapp</a>
-        <a class="btn ghost" href="${prefix}">▶ Open EasyCodey</a>
+        <a class="btn ghost" href="${prefix}">▶ Open EASYCODEY</a>
       </div>
     </section>
   </main>
@@ -1160,20 +1203,20 @@ function SITE_TRACKING(prefix) {
 
 function renderInstallPage() {
   const prefix = "../";
-  const canonical = `${SITE}/installeren/`;
-  const title = "EasyCodey installeren als app — Android, iPhone en computer";
+  const canonical = `${SITE_BASE}/installeren/`;
+  const title = "EASYCODEY installeren als app — Android, iPhone en computer";
   const description = trim(
-    "Installeer EasyCodey gratis als app op je Android-telefoon, iPhone, iPad, computer of Chromebook. Eigen icoon, eigen venster en offline Python. Geen winkel of account nodig.",
+    "Installeer EASYCODEY gratis als app op je Android-telefoon, iPhone, iPad, computer of Chromebook. Eigen icoon, eigen venster en offline Python. Geen winkel of account nodig.",
     155
   );
-  const qr = `${SITE}/assets/qr/easycodey-install.svg`;
+  const qr = `${SITE_BASE}/assets/qr/easycodey-install.svg`;
 
   const ld = {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "HowTo",
-        name: "EasyCodey als app installeren",
+        name: "EASYCODEY als app installeren",
         description,
         inLanguage: "nl-NL",
         totalTime: "PT2M",
@@ -1181,7 +1224,7 @@ function renderInstallPage() {
           {
             "@type": "HowToStep",
             position: 1,
-            name: "Open EasyCodey",
+            name: "Open EASYCODEY",
             text: "Open https://easycodey.com/ in Chrome of Safari."
           },
           {
@@ -1194,14 +1237,14 @@ function renderInstallPage() {
             "@type": "HowToStep",
             position: 3,
             name: "Bevestig",
-            text: "EasyCodey krijgt een eigen icoon en opent daarna in een eigen venster."
+            text: "EASYCODEY krijgt een eigen icoon en opent daarna in een eigen venster."
           }
         ]
       },
       {
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "EasyCodey", item: `${SITE}/` },
+          { "@type": "ListItem", position: 1, name: "EASYCODEY", item: `${SITE_BASE}/` },
           { "@type": "ListItem", position: 2, name: "Installeren", item: canonical }
         ]
       }
@@ -1219,16 +1262,16 @@ function renderInstallPage() {
 
   <main id="main" class="static-main">
     <nav class="breadcrumb" aria-label="Kruimelpad">
-      <a href="${prefix}">EasyCodey</a>
+      <a href="${prefix}">EASYCODEY</a>
       <span aria-hidden="true">›</span>
       <span aria-current="page">Installeren</span>
     </nav>
 
     <header class="static-page-head">
       <p class="eyebrow">Installeren</p>
-      <h1>Zet EasyCodey op je apparaat</h1>
+      <h1>Zet EASYCODEY op je apparaat</h1>
       <p class="static-lead">
-        EasyCodey is een installeerbare webapp. Je krijgt een eigen icoon en een eigen venster,
+        EASYCODEY is een installeerbare webapp. Je krijgt een eigen icoon en een eigen venster,
         en na de eerste keer werkt de site ook offline. Geen app-store, account of download nodig.
       </p>
     </header>
@@ -1236,7 +1279,7 @@ function renderInstallPage() {
     <div class="install-hero">
       <section class="panel install-qr">
         <h2>Scan met je telefoon</h2>
-        <img src="${prefix}assets/qr/easycodey-install.svg" width="220" height="220" alt="QR-code die naar EasyCodey wijst" />
+        <img src="${prefix}assets/qr/easycodey-install.svg" width="220" height="220" alt="QR-code die naar EASYCODEY wijst" />
         <p>Open de camera of Google Lens, scan de code en open de link in Chrome of Safari.</p>
         <code>easycodey.com</code>
       </section>
@@ -1250,7 +1293,7 @@ function renderInstallPage() {
           <li>Gratis, zonder account en zonder reclame.</li>
         </ul>
         <div class="static-actions">
-          <a class="btn brand" href="${prefix}">▶ Open EasyCodey</a>
+          <a class="btn brand" href="${prefix}">▶ Open EASYCODEY</a>
           <a class="btn ghost" href="${prefix}projecten/">📚 Alle projecten</a>
           <a class="btn ghost" href="${prefix}download/">⬇ Android-app (APK)</a>
         </div>
@@ -1271,7 +1314,7 @@ function renderInstallPage() {
     <section class="panel install-section install-security" id="veiligheid">
       <h2><span class="h2-num">✓</span> Veilig en privé</h2>
       <p class="static-lead">
-        EasyCodey is gemaakt om veilig te voelen: een beveiligde verbinding, geen advertenties,
+        EASYCODEY is gemaakt om veilig te voelen: een beveiligde verbinding, geen advertenties,
         geen trackers en geen account op een server.
       </p>
       <div class="trust-grid">
@@ -1288,7 +1331,7 @@ function renderInstallPage() {
         <div class="trust-card">
           <span class="trust-card-icon" aria-hidden="true">🚫</span>
           <strong>Geen advertenties of trackers</strong>
-          <p>EasyCodey verkoopt niets en volgt je niet. Er zijn geen advertentienetwerken. Alleen anonieme, cookieloze bezoekcijfers als de eigenaar dat instelt — en die kun je zelf uitzetten.</p>
+          <p>EASYCODEY verkoopt niets en volgt je niet. Er zijn geen advertentienetwerken. Alleen anonieme, cookieloze bezoekcijfers als de eigenaar dat instelt — en die kun je zelf uitzetten.</p>
         </div>
         <div class="trust-card">
           <span class="trust-card-icon" aria-hidden="true">🔄</span>
@@ -1315,7 +1358,7 @@ function renderInstallPage() {
         </li>
         <li>
           <strong>Bevestig</strong>
-          EasyCodey staat nu tussen je apps en opent in een eigen venster.
+          EASYCODEY staat nu tussen je apps en opent in een eigen venster.
         </li>
       </ol>
       <p class="install-note">
@@ -1337,7 +1380,7 @@ function renderInstallPage() {
         </li>
         <li>
           <strong>Kies Zet op beginscherm</strong>
-          Tik op <em>Voeg toe</em>. EasyCodey verschijnt op je beginscherm.
+          Tik op <em>Voeg toe</em>. EASYCODEY verschijnt op je beginscherm.
         </li>
       </ol>
       <p class="install-note">iOS toont geen installatieprompt; <em>Zet op beginscherm</em> is de juiste manier.</p>
@@ -1358,7 +1401,7 @@ function renderInstallPage() {
         </li>
         <li>
           <strong>Bevestig</strong>
-          EasyCodey komt in het startmenu of in Launchpad en opent in een eigen venster.
+          EASYCODEY komt in het startmenu of in Launchpad en opent in een eigen venster.
         </li>
       </ol>
       <p class="static-note">
@@ -1381,7 +1424,7 @@ function renderInstallPage() {
         </li>
         <li>
           <strong>Open de app</strong>
-          EasyCodey staat in het launcher-menu en werkt daarna ook offline.
+          EASYCODEY staat in het launcher-menu en werkt daarna ook offline.
         </li>
       </ol>
     </section>
@@ -1389,11 +1432,11 @@ function renderInstallPage() {
     <section class="panel install-section" id="gelukt">
       <h2><span class="h2-num">✓</span> Is het gelukt?</h2>
       <p class="static-lead">
-        Kijk op je startscherm, in je app-lijst of in je startmenu. Staat EasyCodey ertussen? Dan ben je klaar.
+        Kijk op je startscherm, in je app-lijst of in je startmenu. Staat EASYCODEY ertussen? Dan ben je klaar.
       </p>
       <div class="install-check warn" id="install-check" hidden></div>
       <div class="static-actions">
-        <button class="btn brand" type="button" id="install-yes">✅ Ik zie EasyCodey in mijn apps</button>
+        <button class="btn brand" type="button" id="install-yes">✅ Ik zie EASYCODEY in mijn apps</button>
         <button class="btn ghost" type="button" id="install-no" hidden>Nog niet gelukt</button>
       </div>
     </section>
@@ -1427,13 +1470,13 @@ function renderInstallPage() {
         <li>Gebruik Chrome, Edge of Safari. Firefox en Safari op de computer kunnen geen webapp installeren; in-app browsers zoals WhatsApp ook niet.</li>
         <li>Sluit incognito en open de site in een normaal tabblad.</li>
         <li>Installeer altijd via de beveiligde link <strong>https://easycodey.com/</strong>, niet via een lokaal bestand of een oude snelkoppeling.</li>
-        <li>EasyCodey controleert zelf op updates en werkt zich automatisch bij zodra je online bent. Je hoeft niets te doen.</li>
+        <li>EASYCODEY controleert zelf op updates en werkt zich automatisch bij zodra je online bent. Je hoeft niets te doen.</li>
         <li>Bezoek de site één keer online en wacht een paar seconden, zodat de service worker klaar is.</li>
         <li>Werk je browser bij via de Play Store of App Store en herstart hem.</li>
         <li>Je voortgang staat per apparaat en per browser. Maak een optioneel profiel voor meerdere gebruikers op hetzelfde apparaat, of gebruik een back-up om je voortgang te verhuizen.</li>
       </ul>
       <div class="static-actions">
-        <a class="btn brand" href="${prefix}">▶ Open EasyCodey</a>
+        <a class="btn brand" href="${prefix}">▶ Open EASYCODEY</a>
         <a class="btn ghost" href="${prefix}projecten/">📚 Alle projecten</a>
       </div>
     </section>
@@ -1448,12 +1491,12 @@ function renderInstallPage() {
       <ol class="install-steps">
         <li>
           <strong>Verwijder de oude app</strong>
-          Houd het EasyCodey-icoon ingedrukt en kies <em>Verwijderen</em> (Android/iPhone) of ga op de
-          computer naar <em>Instellingen → Apps → EasyCodey → Verwijderen</em>.
+          Houd het EASYCODEY-icoon ingedrukt en kies <em>Verwijderen</em> (Android/iPhone) of ga op de
+          computer naar <em>Instellingen → Apps → EASYCODEY → Verwijderen</em>.
         </li>
         <li>
           <strong>Wis de oude sitegegevens</strong>
-          Chrome: <em>Instellingen → Privacy en beveiliging → Site-instellingen → Alle sites → EasyCodey
+          Chrome: <em>Instellingen → Privacy en beveiliging → Site-instellingen → Alle sites → EASYCODEY
           → Gegevens wissen</em>. Safari: <em>Instellingen → Safari → Geavanceerd → Websitegegevens</em>.
         </li>
         <li>
@@ -1467,7 +1510,7 @@ function renderInstallPage() {
         </li>
       </ol>
       <p class="static-note">
-        Gebruik altijd <strong>https</strong> en de slash aan het einde. Open EasyCodey niet als los
+        Gebruik altijd <strong>https</strong> en de slash aan het einde. Open EASYCODEY niet als los
         bestand en gebruik geen oude bladwijzer met <code>http://</code>.
       </p>
     </section>
@@ -1487,7 +1530,7 @@ function renderInstallPage() {
         box.hidden = false;
         box.className = "install-check " + (ok ? "ok" : "warn");
         box.innerHTML = ok
-          ? "<strong>✅ Gelukt!</strong> EasyCodey staat op je apparaat. Je hoeft niets meer te doen."
+          ? "<strong>✅ Gelukt!</strong> EASYCODEY staat op je apparaat. Je hoeft niets meer te doen."
           : "<strong>Nog niet gelukt.</strong> Gebruik Chrome, Edge of Safari en volg de drie stappen hierboven opnieuw.";
         yes.hidden = ok;
         no.hidden = !ok;
@@ -1512,14 +1555,14 @@ function renderInstallPage() {
 
 function renderContactPage() {
   const prefix = "../";
-  const canonical = `${SITE}/contact/`;
-  const title = "Contact — EasyCodey";
+  const canonical = `${SITE_BASE}/contact/`;
+  const title = "Contact — EASYCODEY";
   const description = trim(
-    `Vragen, feedback of een idee voor EasyCodey? Mail ${CONTACT_EMAIL}, stuur een WhatsApp of bel ${CONTACT_PHONE_DISPLAY}.`,
+    `Vragen, feedback of een idee voor EASYCODEY? Mail ${CONTACT_EMAIL}, stuur een WhatsApp of bel ${CONTACT_PHONE_DISPLAY}.`,
     155
   );
-  const whatsappHref = `${CONTACT_WHATSAPP}?text=${encodeURIComponent("Hallo EasyCodey, ik heb een vraag.")}`;
-  const mailHref = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("EasyCodey")}`;
+  const whatsappHref = `${CONTACT_WHATSAPP}?text=${encodeURIComponent("Hallo EASYCODEY, ik heb een vraag.")}`;
+  const mailHref = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("EASYCODEY")}`;
 
   const ld = {
     "@context": "https://schema.org",
@@ -1530,12 +1573,12 @@ function renderContactPage() {
         description,
         url: canonical,
         inLanguage: "nl-NL",
-        isPartOf: { "@type": "WebSite", name: "EasyCodey", url: `${SITE}/` }
+        isPartOf: { "@type": "WebSite", name: "EASYCODEY", url: `${SITE_BASE}/` }
       },
       {
         "@type": "Organization",
-        name: "EasyCodey",
-        url: `${SITE}/`,
+        name: "EASYCODEY",
+        url: `${SITE_BASE}/`,
         email: CONTACT_EMAIL,
         contactPoint: [
           {
@@ -1550,7 +1593,7 @@ function renderContactPage() {
       {
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "EasyCodey", item: `${SITE}/` },
+          { "@type": "ListItem", position: 1, name: "EASYCODEY", item: `${SITE_BASE}/` },
           { "@type": "ListItem", position: 2, name: "Contact", item: canonical }
         ]
       }
@@ -1560,7 +1603,7 @@ function renderContactPage() {
   return `<!DOCTYPE html>
 <html lang="nl">
 <head>
-  ${head({ title, description, canonical, image: `${SITE}/assets/icons/icon-512.png`, prefix, extraLd: ld })}
+  ${head({ title, description, canonical, image: `${SITE_BASE}/assets/icons/icon-512.png`, prefix, extraLd: ld })}
 </head>
 <body>
   <div class="page-glow" aria-hidden="true"></div>
@@ -1621,10 +1664,10 @@ function renderContactPage() {
         <li>Ik antwoord meestal binnen één tot twee werkdagen.</li>
         <li>Vermeld bij een fout je browser, je apparaat en het project waar het om gaat.</li>
         <li>Je gegevens worden alleen gebruikt om je bericht te beantwoorden.</li>
-        <li>EasyCodey is gratis en heeft geen account nodig.</li>
+        <li>EASYCODEY is gratis en heeft geen account nodig.</li>
       </ul>
       <div class="static-actions">
-        <a class="btn brand" href="${prefix}">▶ Open EasyCodey</a>
+        <a class="btn brand" href="${prefix}">▶ Open EASYCODEY</a>
         <a class="btn ghost" href="${prefix}projecten/">📚 Alle projecten</a>
         <a class="btn ghost" href="${prefix}installeren/">📲 Installeren</a>
       </div>
@@ -1641,10 +1684,10 @@ function renderContactPage() {
 
 function renderPrivacyPage() {
   const prefix = "../";
-  const canonical = `${SITE}/privacy/`;
-  const title = "Privacybeleid — EasyCodey";
+  const canonical = `${SITE_BASE}/privacy/`;
+  const title = "Privacybeleid — EASYCODEY";
   const description = trim(
-    "Lees hoe EasyCodey met je gegevens omgaat: alles blijft lokaal op je apparaat, zonder advertenties, trackers of verkoop van gegevens.",
+    "Lees hoe EASYCODEY met je gegevens omgaat: alles blijft lokaal op je apparaat, zonder advertenties, trackers of verkoop van gegevens.",
     155
   );
 
@@ -1657,12 +1700,12 @@ function renderPrivacyPage() {
         description,
         url: canonical,
         inLanguage: "nl-NL",
-        isPartOf: { "@type": "WebSite", name: "EasyCodey", url: `${SITE}/` }
+        isPartOf: { "@type": "WebSite", name: "EASYCODEY", url: `${SITE_BASE}/` }
       },
       {
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "EasyCodey", item: `${SITE}/` },
+          { "@type": "ListItem", position: 1, name: "EASYCODEY", item: `${SITE_BASE}/` },
           { "@type": "ListItem", position: 2, name: "Privacy", item: canonical }
         ]
       }
@@ -1672,7 +1715,7 @@ function renderPrivacyPage() {
   return `<!DOCTYPE html>
 <html lang="nl">
 <head>
-  ${head({ title, description, canonical, image: `${SITE}/assets/icons/icon-512.png`, prefix, extraLd: ld })}
+  ${head({ title, description, canonical, image: `${SITE_BASE}/assets/icons/icon-512.png`, prefix, extraLd: ld })}
 </head>
 <body>
   <div class="page-glow" aria-hidden="true"></div>
@@ -1689,7 +1732,7 @@ function renderPrivacyPage() {
       <p class="eyebrow">Privacy</p>
       <h1>Privacybeleid</h1>
       <p class="static-lead">
-        EasyCodey is gemaakt om veilig en privé te voelen. Je voortgang, profielen en eigen projecten
+        EASYCODEY is gemaakt om veilig en privé te voelen. Je voortgang, profielen en eigen projecten
         blijven op je eigen apparaat. Er is geen server die je gegevens bewaart.
       </p>
       <p class="static-note">Laatst bijgewerkt: 13 december 2026</p>
@@ -1698,7 +1741,7 @@ function renderPrivacyPage() {
     <section class="panel">
       <h2>Wie is verantwoordelijk?</h2>
       <p class="profile-text">
-        EasyCodey is een project van <strong>Yousef Abujarad (EasyCodey)</strong>.
+        EASYCODEY is een project van <strong>Yousef Abujarad (EASYCODEY)</strong>.
         Je kunt contact opnemen via <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>,
         telefoon of WhatsApp <a href="tel:${CONTACT_PHONE_TEL}">${CONTACT_PHONE_DISPLAY}</a>.
       </p>
@@ -1707,7 +1750,7 @@ function renderPrivacyPage() {
     <section class="panel">
       <h2>Welke gegevens worden bewaard?</h2>
       <p class="profile-text">
-        EasyCodey bewaart alleen wat nodig is om de app te laten werken. Dit staat in de opslag
+        EASYCODEY bewaart alleen wat nodig is om de app te laten werken. Dit staat in de opslag
         van je eigen browser (<code>localStorage</code>) en wordt niet naar een server gestuurd:
       </p>
       <ul class="tips">
@@ -1736,18 +1779,18 @@ function renderPrivacyPage() {
     <section class="panel">
       <h2>Geen server, geen verkoop</h2>
       <p class="profile-text">
-        EasyCodey heeft geen database en geen account op een server. Je gegevens worden niet verkocht,
+        EASYCODEY heeft geen database en geen account op een server. Je gegevens worden niet verkocht,
         niet verhuurd en niet gebruikt voor advertenties. Er zijn geen advertentienetwerken en geen
         trackers.
       </p>
       <p class="profile-text">
-        EasyCodey telt <strong>anoniem</strong> hoe vaak de app wordt geopend, hoeveel unieke
+        EASYCODEY telt <strong>anoniem</strong> hoe vaak de app wordt geopend, hoeveel unieke
         toestellen of browsers de site bezoeken, hoe vaak de app als app start (installatie), hoeveel
         apps er vandaag actief zijn en hoe vaak de APK wordt gedownload. Dat gebeurt met een eigen
         teller zonder cookies, zonder vingerafdruk en zonder persoonsgegevens. Alleen een getal per
         onderwerp gaat heen en weer; er is geen account nodig, dus ook een installatie zonder account
         telt mee. Een “unieke bezoeker” is dus één toestel of browser, geen echte persoon: iemand met
-        twee toestellen of gewiste opslag telt opnieuw. “Actieve apps” zijn toestellen die EasyCodey
+        twee toestellen of gewiste opslag telt opnieuw. “Actieve apps” zijn toestellen die EASYCODEY
         vandaag gebruikten. Het toestel van de eigenaar telt nooit mee, zodat de cijfers
         van echte bezoekers zuiver blijven.
       </p>
@@ -1769,14 +1812,14 @@ function renderPrivacyPage() {
         De website staat online op easycodey.com. De lettertypen worden met de site meegeleverd en
         komen dus niet van een externe dienst. Python wordt geladen via jsDelivr (Pyodide). Daarbij
         kunnen technische gegevens zoals je IP-adres en browsergegevens bij die aanbieder
-        terechtkomen. EasyCodey verstuurt zelf geen inhoud van
+        terechtkomen. EASYCODEY verstuurt zelf geen inhoud van
         je projecten of profielen naar deze diensten. De ingebouwde teller (Abacus) ontvangt alleen
         een anoniem getal voor bezoeken, unieke bezoekers, installaties, actieve apps en
         APK-downloads. Er is geen andere meetdienst en er wordt geen enkel meetscript van een derde
         partij geladen.
       </p>
       <p class="profile-text">
-        <strong>Pro-bevestiging.</strong> Als je EasyCodey Pro activeert, stuurt de app automatisch
+        <strong>Pro-bevestiging.</strong> Als je EASYCODEY Pro activeert, stuurt de app automatisch
         je code, het gekozen plan, het bedrag, de datum en je e-mailadres naar de eigenaar via
         <a href="https://formsubmit.co" target="_blank" rel="noopener noreferrer">FormSubmit</a>.
         Zo kan de betaling gecontroleerd worden en krijg je je code per e-mail.
@@ -1787,7 +1830,7 @@ function renderPrivacyPage() {
         AI-dienst (Pollinations). Alleen wanneer je een bericht stuurt, gaan je vraag, het gesprek en
         de context van het project dat je bekijkt naar die dienst. Je voortgang, je account en je
         contactgegevens worden nooit meegestuurd. Zet je de online coach uit in de instellingen, dan
-        gebruikt EasyCodey alleen de offline coach en gaat er niets naar een AI-dienst.
+        gebruikt EASYCODEY alleen de offline coach en gaat er niets naar een AI-dienst.
       </p>
       <p class="static-note">
         De eigenaar kan ook een eigen server of OpenAI-sleutel koppelen. In dat geval gaan je
@@ -1800,7 +1843,7 @@ function renderPrivacyPage() {
       <p class="profile-text">
         Je gegevens blijven staan tot je ze zelf verwijdert: via je profiel, via het beheerscherm of
         door de sitegegevens van je browser te wissen. Een back-upbestand dat je downloadt, bewaar
-        je zelf; EasyCodey heeft daar geen kopie van.
+        je zelf; EASYCODEY heeft daar geen kopie van.
       </p>
     </section>
 
@@ -1817,7 +1860,7 @@ function renderPrivacyPage() {
     <section class="panel">
       <h2>Kinderen en jongeren</h2>
       <p class="profile-text">
-        EasyCodey is bedoeld om te leren programmeren en vraagt niet om een account. Een e-mailadres
+        EASYCODEY is bedoeld om te leren programmeren en vraagt niet om een account. Een e-mailadres
         of telefoonnummer is optioneel en wordt niet verplicht. Omdat er geen gegevens naar een server
         gaan, blijft de drempel laag. Ouders of begeleiders kunnen de lokale gegevens via het
         beheerscherm bekijken en verwijderen.
@@ -1860,10 +1903,10 @@ function renderPrivacyPage() {
 
 function renderDonatePage() {
   const prefix = "../";
-  const canonical = `${SITE}/doneren/`;
-  const title = "Doneren — Steun EasyCodey";
+  const canonical = `${SITE_BASE}/doneren/`;
+  const title = "Doneren — Steun EASYCODEY";
   const description = trim(
-    `Steun EasyCodey met een vrijwillige overschrijving naar IBAN ${DONATE_IBAN} op naam van ${DONATE_NAME} bij ${DONATE_BANK}. Zo blijft de site gratis en advertentievrij.`,
+    `Steun EASYCODEY met een vrijwillige overschrijving naar IBAN ${DONATE_IBAN} op naam van ${DONATE_NAME} bij ${DONATE_BANK}. Zo blijft de site gratis en advertentievrij.`,
     155
   );
 
@@ -1881,12 +1924,12 @@ function renderDonatePage() {
     <section class="panel install-section donate-monthly" id="maandelijks">
       <h2>Maandelijks steunen via Ko-fi</h2>
       <p>
-        Wil je EasyCodey elke maand een klein bedrag geven? Dat kan via Ko-fi. Je kiest zelf
+        Wil je EASYCODEY elke maand een klein bedrag geven? Dat kan via Ko-fi. Je kiest zelf
         het bedrag en de frequentie; Ko-fi regelt de betaling en jij stopt wanneer je wilt.
       </p>
       <a class="btn brand donate-main" href="${esc(DONATE_MONTHLY_URL)}" target="_blank" rel="noopener noreferrer">♥ ${esc(DONATE_MONTHLY_LABEL)}</a>
       <p class="static-note">
-        De maandelijkse betaling loopt volledig via Ko-fi. EasyCodey ontvangt of bewaart zelf geen kaart- of betaalgegevens.
+        De maandelijkse betaling loopt volledig via Ko-fi. EASYCODEY ontvangt of bewaart zelf geen kaart- of betaalgegevens.
       </p>
     </section>
     `
@@ -1901,23 +1944,23 @@ function renderDonatePage() {
         description,
         url: canonical,
         inLanguage: "nl-NL",
-        isPartOf: { "@type": "WebSite", name: "EasyCodey", url: `${SITE}/` }
+        isPartOf: { "@type": "WebSite", name: "EASYCODEY", url: `${SITE_BASE}/` }
       },
       {
         "@type": "DonateAction",
-        name: "Doneer aan EasyCodey",
+        name: "Doneer aan EASYCODEY",
         description: "Vrijwillige donatie per bankoverschrijving.",
         url: canonical,
         recipient: {
           "@type": "Organization",
-          name: "EasyCodey",
-          url: `${SITE}/`
+          name: "EASYCODEY",
+          url: `${SITE_BASE}/`
         }
       },
       {
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "EasyCodey", item: `${SITE}/` },
+          { "@type": "ListItem", position: 1, name: "EASYCODEY", item: `${SITE_BASE}/` },
           { "@type": "ListItem", position: 2, name: "Doneren", item: canonical }
         ]
       }
@@ -1927,7 +1970,7 @@ function renderDonatePage() {
   return `<!DOCTYPE html>
 <html lang="nl">
 <head>
-  ${head({ title, description, canonical, image: `${SITE}/assets/icons/icon-512.png`, prefix, extraLd: ld })}
+  ${head({ title, description, canonical, image: `${SITE_BASE}/assets/icons/icon-512.png`, prefix, extraLd: ld })}
 </head>
 <body>
   <div class="page-glow" aria-hidden="true"></div>
@@ -1942,9 +1985,9 @@ function renderDonatePage() {
 
     <header class="static-page-head">
       <p class="eyebrow">Doneren</p>
-      <h1>Steun EasyCodey</h1>
+      <h1>Steun EASYCODEY</h1>
       <p class="static-lead">
-        EasyCodey is gratis en blijft gratis: geen account, geen advertenties en geen verkoop van gegevens.
+        EASYCODEY is gratis en blijft gratis: geen account, geen advertenties en geen verkoop van gegevens.
         Een vrijwillige donatie helpt om de site online te houden, het domein te betalen en nieuwe projecten te maken.
       </p>
     </header>
@@ -1981,10 +2024,10 @@ function renderDonatePage() {
           </div>
           <p class="donate-bank"><strong>${esc(DONATE_BANK)}</strong> · ${esc(DONATE_NAME)}</p>
           <p class="donate-bank">BIC: <strong>${esc(DONATE_BIC)}</strong></p>
-          <p class="donate-bank">Mededeling: <strong>EasyCodey donatie</strong></p>
+          <p class="donate-bank">Mededeling: <strong>EASYCODEY donatie</strong></p>
         </div>
         <p class="static-note">
-          Je overschrijving loopt rechtstreeks via jouw bank. EasyCodey verwerkt zelf geen betalingen
+          Je overschrijving loopt rechtstreeks via jouw bank. EASYCODEY verwerkt zelf geen betalingen
           en bewaart geen betaalgegevens.
         </p>
       </section>
@@ -1995,7 +2038,7 @@ ${monthlySection}
       <ol class="donate-steps">
         <li>Open de app van je bank en kies <strong>Overschrijven</strong> of <strong>Nieuwe betaling</strong>.</li>
         <li>Vul het IBAN <strong>${esc(DONATE_IBAN)}</strong> in. De naam van de rekeninghouder is <strong>${esc(DONATE_NAME)}</strong>.</li>
-        <li>Vul zelf een bedrag in en zet eventueel <strong>EasyCodey donatie</strong> als mededeling.</li>
+        <li>Vul zelf een bedrag in en zet eventueel <strong>EASYCODEY donatie</strong> als mededeling.</li>
         <li>Controleer de gegevens en bevestig met je bankapp of kaartlezer.</li>
       </ol>
       <p class="static-note">Je bank bevestigt de overschrijving. Bewaar die bevestiging als bewijs voor jezelf.</p>
@@ -2009,7 +2052,7 @@ ${monthlySection}
         </thead>
         <tbody>
           <tr><td>Website online houden</td><td>De hosting wordt zo goedkoop mogelijk gehouden. Donaties helpen de site online te houden.</td></tr>
-          <tr><td>Eigen domein</td><td>Optioneel: <strong>easycodey.com</strong>, zodat je alleen "EasyCodey" hoeft te typen.</td></tr>
+          <tr><td>Eigen domein</td><td>Optioneel: <strong>easycodey.com</strong>, zodat je alleen "EASYCODEY" hoeft te typen.</td></tr>
           <tr><td>Ontwikkeling</td><td>Nieuwe projecten, uitleg, tests en onderhoud van de code.</td></tr>
           <tr><td>App en offline werking</td><td>Iconen, service worker en lokale opslag blijven gratis voor iedereen.</td></tr>
         </tbody>
@@ -2019,11 +2062,11 @@ ${monthlySection}
     <section class="panel install-section">
       <h2><span class="h2-num">3</span> Transparantie</h2>
       <ul class="tips">
-        <li>Donaties zijn vrijwillig. Je kunt EasyCodey gratis blijven gebruiken, met of zonder donatie.</li>
+        <li>Donaties zijn vrijwillig. Je kunt EASYCODEY gratis blijven gebruiken, met of zonder donatie.</li>
         ${transparencyIncasso}
         <li>De site verwerkt geen betalingen en bewaart geen IBAN-, kaart- of betaalgegevens van bezoekers.</li>
         <li>Er is geen tegenprestatie: je krijgt geen extra functies, geen reclame verwijderd en geen fiscaal attest.</li>
-        <li>EasyCodey is geen vzw, stichting of erkend goed doel. Het is een persoonlijk project van ${esc(DONATE_NAME)}.</li>
+        <li>EASYCODEY is geen vzw, stichting of erkend goed doel. Het is een persoonlijk project van ${esc(DONATE_NAME)}.</li>
         <li>De naam en het IBAN staan openbaar op deze pagina. Dat is nodig om te kunnen overschrijven.</li>
         <li>Een donatie wordt niet automatisch terugbetaald. Stuur een bericht als er iets misgaat.</li>
       </ul>
@@ -2033,7 +2076,7 @@ ${monthlySection}
       <h2><span class="h2-num">4</span> Veelgestelde vragen</h2>
       <div class="donate-faq">
         <details>
-          <summary>Is EasyCodey echt gratis?</summary>
+          <summary>Is EASYCODEY echt gratis?</summary>
           <p>Ja. Alle projecten, de editor en de app zijn gratis. Er is geen account en geen betaalmuur.</p>
         </details>
         <details>
@@ -2046,15 +2089,15 @@ ${monthlySection}
         </details>
         <details>
           <summary>Krijg ik een bevestiging of factuur?</summary>
-          <p>De bevestiging van je bank is je bewijs. EasyCodey stuurt geen aparte factuur.</p>
+          <p>De bevestiging van je bank is je bewijs. EASYCODEY stuurt geen aparte factuur.</p>
         </details>
         <details>
           <summary>Waarom staat er een persoonlijke naam?</summary>
-          <p>EasyCodey is een persoonlijk project. De rekening staat op naam van ${esc(DONATE_NAME)}.</p>
+          <p>EASYCODEY is een persoonlijk project. De rekening staat op naam van ${esc(DONATE_NAME)}.</p>
         </details>
         <details>
           <summary>Is mijn donatie aftrekbaar?</summary>
-          <p>Nee. EasyCodey is geen erkende vzw of goed doel, dus je krijgt geen fiscaal attest.</p>
+          <p>Nee. EASYCODEY is geen erkende vzw of goed doel, dus je krijgt geen fiscaal attest.</p>
         </details>
         <details>
           <summary>Wat als ik per ongeluk te veel heb gestuurd?</summary>
@@ -2064,7 +2107,7 @@ ${monthlySection}
     </section>
 
     <div class="static-actions">
-      <a class="btn brand" href="${prefix}">▶ Open EasyCodey</a>
+      <a class="btn brand" href="${prefix}">▶ Open EASYCODEY</a>
       <a class="btn ghost" href="${prefix}contact/">✉ Stel een vraag</a>
       <a class="btn ghost" href="${prefix}projecten/">📚 Alle projecten</a>
     </div>
@@ -2096,38 +2139,47 @@ function cleanStaleProjects(validIds) {
   return removed;
 }
 
-const validIds = new Set(IDEAS.map((idea) => idea.id));
-const removed = cleanStaleProjects(validIds);
+let removed = 0;
+let urls = [];
 
-for (const idea of IDEAS) {
-  writeFile(path.join(IDEAS_DIR, idea.id, "index.html"), renderProjectPage(idea));
+if (TRACK) {
+  const validIds = new Set(IDEAS.map((idea) => idea.id));
+  removed = cleanStaleProjects(validIds);
+
+  for (const idea of IDEAS) {
+    writeFile(path.join(IDEAS_DIR, idea.id, "index.html"), renderProjectPage(idea));
+  }
+  writeFile(path.join(OVERVIEW_DIR, "index.html"), renderOverviewPage());
+
+  urls = [
+    { loc: `${SITE_BASE}/`, priority: "1.0", changefreq: "weekly" },
+    { loc: `${SITE_BASE}/projecten/`, priority: "0.9", changefreq: "weekly" },
+    { loc: `${SITE}/installeren/`, priority: "0.7", changefreq: "monthly" },
+    { loc: `${SITE}/download/`, priority: "0.7", changefreq: "monthly" },
+    { loc: `${SITE}/contact/`, priority: "0.6", changefreq: "yearly" },
+    { loc: `${SITE}/doneren/`, priority: "0.6", changefreq: "yearly" },
+    { loc: `${SITE}/privacy/`, priority: "0.4", changefreq: "yearly" },
+    ...IDEAS.map((idea) => ({
+      loc: `${SITE_BASE}/idee/${idea.id}/`,
+      priority: "0.8",
+      changefreq: "monthly"
+    }))
+  ];
+} else {
+  // De hoofdmap is het keuzescherm. Alleen de gedeelde pagina's worden hier
+  // gegenereerd; /idee/* en /projecten/* blijven doorstuurpagina's.
+  writeFile(path.join(INSTALL_DIR, "index.html"), renderInstallPage());
+  writeFile(path.join(CONTACT_DIR, "index.html"), renderContactPage());
+  writeFile(path.join(DONATE_DIR, "index.html"), renderDonatePage());
+  writeFile(path.join(PRIVACY_DIR, "index.html"), renderPrivacyPage());
+  writeFile(path.join(DOWNLOAD_DIR, "index.html"), renderDownloadPage());
 }
 
-writeFile(path.join(OVERVIEW_DIR, "index.html"), renderOverviewPage());
-writeFile(path.join(INSTALL_DIR, "index.html"), renderInstallPage());
-writeFile(path.join(CONTACT_DIR, "index.html"), renderContactPage());
-writeFile(path.join(DONATE_DIR, "index.html"), renderDonatePage());
-writeFile(path.join(PRIVACY_DIR, "index.html"), renderPrivacyPage());
-writeFile(path.join(DOWNLOAD_DIR, "index.html"), renderDownloadPage());
-
-const urls = [
-  { loc: `${SITE}/`, priority: "1.0", changefreq: "weekly" },
-  { loc: `${SITE}/projecten/`, priority: "0.9", changefreq: "weekly" },
-  { loc: `${SITE}/installeren/`, priority: "0.7", changefreq: "monthly" },
-  { loc: `${SITE}/download/`, priority: "0.7", changefreq: "monthly" },
-  { loc: `${SITE}/contact/`, priority: "0.6", changefreq: "yearly" },
-  { loc: `${SITE}/doneren/`, priority: "0.6", changefreq: "yearly" },
-  { loc: `${SITE}/privacy/`, priority: "0.4", changefreq: "yearly" },
-  ...IDEAS.map((idea) => ({
-    loc: `${SITE}/idee/${idea.id}/`,
-    priority: "0.8",
-    changefreq: "monthly"
-  }))
-];
+const allUrls = urls;
 
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls
+${allUrls
   .map(
     (url) => `  <url>
     <loc>${url.loc}</loc>
@@ -2140,14 +2192,18 @@ ${urls
 </urlset>
 `;
 
-writeFile(path.join(root, "sitemap.xml"), sitemap);
+if (TRACK) writeFile(path.join(root, "sitemap.xml"), sitemap);
 
-console.log(`Projectpagina's: ${IDEAS.length}`);
-console.log(`Overzicht:       projecten/index.html`);
-console.log(`Installeren:     installeren/index.html`);
-console.log(`Download:        download/index.html (${APK_FILE})`);
-console.log(`Contact:         contact/index.html`);
-console.log(`Doneren:         doneren/index.html`);
-console.log(`Privacy:         privacy/index.html`);
-console.log(`Sitemap:         ${urls.length} URL's`);
+if (TRACK) {
+  console.log(`${TRACK_LABEL}: projectpagina's: ${IDEAS.length}`);
+  console.log(`Overzicht:       projecten/index.html`);
+} else {
+  console.log("Hoofdmap:        gedeelde pagina's (keuzescherm blijft index.html)");
+  console.log(`Installeren:     installeren/index.html`);
+  console.log(`Download:        download/index.html (${APK_FILE})`);
+  console.log(`Contact:         contact/index.html`);
+  console.log(`Doneren:         doneren/index.html`);
+  console.log(`Privacy:         privacy/index.html`);
+}
+if (TRACK) console.log(`Sitemap:         ${allUrls.length} URL's`);
 if (removed) console.log(`Opgeruimd:       ${removed} verouderde projectmap(pen)`);

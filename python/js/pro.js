@@ -1,4 +1,4 @@
-/* EasyCodey Pro: vrije projecten, Pro-status, toegangscodes en de AI-daglimiet.
+/* EASYCODEY Pro: vrije projecten, Pro-status, toegangscodes en de AI-daglimiet.
    Alles blijft lokaal op dit profiel. Een echt betaalaccount kan later via de
    betaalprovider worden toegevoegd; de code hier is bewust eenvoudig. */
 
@@ -161,7 +161,7 @@ export function validateProCode(input) {
   const planLetter = body[0];
 
   if (planLetter !== "Y" && planLetter !== "L" && planLetter !== "M") {
-    return { ok: false, error: "Deze code hoort niet bij EasyCodey Pro." };
+    return { ok: false, error: "Deze code hoort niet bij EASYCODEY Pro." };
   }
   if (![...raw].every((character) => ALPHABET.includes(character))) {
     return { ok: false, error: "De code bevat een teken dat niet bestaat." };

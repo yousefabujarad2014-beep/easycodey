@@ -137,7 +137,7 @@ export function renderMarkdown(value) {
     parts.push({ type: "text", value: source.slice(lastIndex, match.index) });
     parts.push({
       type: "code",
-      language: match[1].trim() || "scratch",
+      language: match[1].trim() || "python",
       value: match[2].replace(/\n$/, "")
     });
     lastIndex = pattern.lastIndex;
@@ -508,7 +508,7 @@ const GLOSSARY = [
   {
     match: /(f-?string|format string)/,
     title: "Een f-string",
-    text: "Een f-string is een tekst waarin je variabelen tussen accolades zet. Scratch vult ze meteen in. Zet een **f** voor de aanhalingstekens.",
+    text: "Een f-string is een tekst waarin je variabelen tussen accolades zet. Python vult ze meteen in. Zet een **f** voor de aanhalingstekens.",
     code: `naam = "Yousef"\nleeftijd = 11\nprint(f"Hallo {naam}, je bent {leeftijd} jaar.")`
   },
   {
@@ -574,7 +574,7 @@ const GLOSSARY = [
   {
     match: /(import|module|bibliotheek)/,
     title: "Importeren",
-    text: "Met import gebruik je code die al in Scratch zit of die je hebt geïnstalleerd. Zet imports altijd bovenaan je bestand.",
+    text: "Met import gebruik je code die al in Python zit of die je hebt geïnstalleerd. Zet imports altijd bovenaan je bestand.",
     code: `import random\n\nprint(random.randint(1, 6))`
   },
   {
@@ -595,13 +595,13 @@ const ERROR_HELP = [
   {
     match: /nameerror/i,
     title: "NameError",
-    text: "Scratch kent een naam niet. Meestal is de variabele nog niet gemaakt, staat er een typfout, of gebruik je hem vóór de regel waarin je hem maakt.",
+    text: "Python kent een naam niet. Meestal is de variabele nog niet gemaakt, staat er een typfout, of gebruik je hem vóór de regel waarin je hem maakt.",
     code: `# Fout:\nprint(kleur)\n\n# Goed:\nkleur = "rood"\nprint(kleur)`
   },
   {
     match: /syntaxerror/i,
     title: "SyntaxError",
-    text: "Er staat iets in de code dat Scratch niet kan lezen. Kijk naar de regel die genoemd wordt en naar de regel erboven. Meestal ontbreekt een dubbele punt, haakje of aanhalingsteken.",
+    text: "Er staat iets in de code dat Python niet kan lezen. Kijk naar de regel die genoemd wordt en naar de regel erboven. Meestal ontbreekt een dubbele punt, haakje of aanhalingsteken.",
     code: `# Fout: dubbele punt ontbreekt\nif 5 > 3\n    print("ja")\n\n# Goed:\nif 5 > 3:\n    print("ja")`
   },
   {
@@ -625,7 +625,7 @@ const ERROR_HELP = [
   {
     match: /modulenotfounderror|importerror/i,
     title: "ModuleNotFoundError",
-    text: "Scratch vindt een module niet. Controleer de spelling en of je de module hebt geïnstalleerd met pip. Gebruik bij voorkeur de standaardbibliotheek.",
+    text: "Python vindt een module niet. Controleer de spelling en of je de module hebt geïnstalleerd met pip. Gebruik bij voorkeur de standaardbibliotheek.",
     code: `# In de terminal:\n# pip install requests\n\nimport requests   # daarna werkt dit`
   },
   {
@@ -656,7 +656,7 @@ const ERROR_HELP = [
     match: /filenotfounderror/i,
     title: "FileNotFoundError",
     text: "Het bestand staat niet op de plek die je opgeeft. Controleer de naam, de map en of je het bestand eerst hebt gemaakt.",
-    code: `import os\n\nprint(os.getcwd())      # waar zoekt Scratch?\nprint(os.listdir("."))  # wat staat er?`
+    code: `import os\n\nprint(os.getcwd())      # waar zoekt Python?\nprint(os.listdir("."))  # wat staat er?`
   }
 ];
 
@@ -684,12 +684,12 @@ ${step.text}
 
 ${why ? "De belangrijkste regel" : "Zo ziet de code eruit"}:
 
-\`\`\`scratch
+\`\`\`python
 ${step.code || "# Deze stap heeft geen codevoorbeeld."}
 \`\`\`
 
 ### Probeer dit nu
-1. Voer de code uit in de **Scratch-ruimte**.
+1. Voer de code uit in de **Python-ruimte**.
 2. Verander één getal of één woord.
 3. Kijk wat er verandert in de uitvoer. Dat is hoe je begrijpt wat de regel doet.
 
@@ -703,7 +703,7 @@ function offlineErrorReply(question) {
 
 ${found.text}
 
-\`\`\`scratch
+\`\`\`python
 ${found.code}
 \`\`\`
 
@@ -722,7 +722,7 @@ Een foutmelding is een aanwijzing, geen ramp. Doe dit in deze volgorde:
 3. **Print tussenresultaten** met \`print()\` vlak voor die regel.
 4. **Maak het klein.** Haal code weg tot de fout verdwijnt, dan weet je waar het zit.
 
-\`\`\`scratch
+\`\`\`python
 # Handig om te zien wat een waarde echt is:
 print(type(mijn_waarde), repr(mijn_waarde))
 \`\`\`
@@ -737,7 +737,7 @@ function offlineConceptReply(question) {
 
 ${found.text}
 
-\`\`\`scratch
+\`\`\`python
 ${found.code}
 \`\`\`
 
@@ -751,7 +751,7 @@ function offlineSmallTalkReply(question) {
   if (!text) return null;
 
   if (/^(hoi|hallo|hey|hi|hello|goedemorgen|goedemiddag|goedenavond|dag)\b/.test(text)) {
-    return "Hoi! 👋 Leuk dat je er bent. Ik kan even meepraten, of meekijken met je Scratch-project.";
+    return "Hoi! 👋 Leuk dat je er bent. Ik kan even meepraten, of meekijken met je Python-project.";
   }
 
   if (/(dank|bedankt|thanks|merci)/.test(text)) {
@@ -763,7 +763,7 @@ function offlineSmallTalkReply(question) {
   }
 
   if (/(wie ben je|wat ben je|wat kun je|wat doe je)/.test(text)) {
-    return "Ik ben EasyCoach, je gratis Scratch-coach in EasyCodey. Ik kan uitleg geven, meekijken met je code en ook gewoon even chatten.";
+    return "Ik ben EasyCoach, je gratis Python-coach in EASYCODEY. Ik kan uitleg geven, meekijken met je code en ook gewoon even chatten.";
   }
 
   if (/(tot ziens|tot later|doei|bye|ciao)/.test(text)) {
@@ -825,11 +825,11 @@ Programmeren is stapjes geven aan de computer. Ik leg het graag zo klein mogelij
 
 Je kunt me van alles vragen. Ik antwoord eerst in gewone taal en geef alleen code als die echt helpt.
 
-Vertel me kort wat je bezig bent: een vraag over Scratch, je project, of een foutmelding. Ik kijk mee en geef een kleine volgende stap als die nodig is.${offlineNote()}`;
+Vertel me kort wat je bezig bent: een vraag over Python, je project, of een foutmelding. Ik kijk mee en geef een kleine volgende stap als die nodig is.${offlineNote()}`;
 }
 
 export function buildProjectRequest({ topic, level, time, category }) {
-  return `Maak een compleet Scratch-projectidee.
+  return `Maak een compleet Python-projectidee.
 
 Onderwerp: ${topic || "een verrassend beginnersproject"}
 Niveau: ${level || "Beginner"}
@@ -850,7 +850,7 @@ Antwoord met ALLEEN geldige JSON, zonder markdown of uitleg eromheen. Gebruik ex
     {
       "title": "titel van de stap",
       "text": "uitleg in 1-3 zinnen",
-      "code": "werkende Scratch-code als tekst met \\n voor nieuwe regels"
+      "code": "werkende Python-code als tekst met \\n voor nieuwe regels"
     }
   ],
   "tips": ["tip 1", "tip 2"]
@@ -859,14 +859,14 @@ Antwoord met ALLEEN geldige JSON, zonder markdown of uitleg eromheen. Gebruik ex
 Regels:
 - Nederlands.
 - Minimaal 3 en maximaal 5 stappen.
-- Elke stap bevat echte, uitvoerbare Scratch-code.
+- Elke stap bevat echte, uitvoerbare Python-code.
 - Geen externe API-sleutels of betaalde diensten vereisen.
 - Houd het project haalbaar binnen de opgegeven tijd.`;
 }
 
 export function offlineGenerateIdea({ topic, level, time, category }) {
   const cleanTopic = String(topic || "").trim() || "mijn eigen project";
-  const title = `${capitalize(cleanTopic)} in Scratch`;
+  const title = `${capitalize(cleanTopic)} in Python`;
   const chosenCategory = category || guessCategory(cleanTopic);
   const finalLevel = ["Beginner", "Gemiddeld", "Gevorderd"].includes(level) ? level : "Beginner";
 
@@ -876,7 +876,7 @@ export function offlineGenerateIdea({ topic, level, time, category }) {
     category: chosenCategory,
     level: finalLevel,
     time: time || "45 min",
-    summary: `Een klein, werkend Scratch-project rond "${cleanTopic}".`,
+    summary: `Een klein, werkend Python-project rond "${cleanTopic}".`,
     description: `Je bouwt stap voor stap een programma rond "${cleanTopic}". Je begint met een eenvoudige gegevensstructuur, voegt daarna invoer en acties toe en sluit af met opslag en foutafhandeling.`,
     learn: ["functies", "lijsten", "while", "json"],
     steps: [

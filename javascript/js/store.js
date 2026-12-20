@@ -73,7 +73,7 @@ const DEFAULT_STATE = {
     difficult: {},
     last: null
   },
-  /* EasyCodey Pro: lokaal op dit profiel. De eigenaar krijgt Pro automatisch. */
+  /* EASYCODEY Pro: lokaal op dit profiel. De eigenaar krijgt Pro automatisch. */
   pro: {
     plan: "",
     code: "",
@@ -91,7 +91,7 @@ const DEFAULT_STATE = {
   bugHunt: {
     solved: []
   },
-  /* Dagelijkse JavaScript-uitdaging: het gekozen antwoord per dag. */
+  /* Dagelijkse Python-uitdaging: het gekozen antwoord per dag. */
   daily: {
     done: {}
   }
@@ -623,7 +623,7 @@ export function registerProfile(name, password, options = {}) {
     return { ok: false, error: "Er bestaat al een account met deze naam." };
   }
   if (cleanName.toLowerCase() === OWNER_NAME.toLowerCase() && !isOwnerCredentials(cleanName, cleanPassword)) {
-    return { ok: false, error: "Deze naam is voorbehouden voor de eigenaar van EasyCodey." };
+    return { ok: false, error: "Deze naam is voorbehouden voor de eigenaar van EASYCODEY." };
   }
 
   const guestData = options.copyGuest === false ? clone(DEFAULT_STATE) : readStateFromKey(STORAGE_KEY);
@@ -827,7 +827,7 @@ export function deleteProfile(id, password) {
 export function exportBackup() {
   const profile = getActiveProfile();
   return {
-    app: "EasyCodey",
+    app: "EASYCODEY",
     version: 1,
     exportedAt: new Date().toISOString(),
     profile: profile?.name || "Gast",
@@ -838,7 +838,7 @@ export function exportBackup() {
 export function importBackup(value) {
   const source = value && typeof value === "object" && value.data && typeof value.data === "object" ? value.data : value;
   if (!source || typeof source !== "object") {
-    return { ok: false, error: "Dit bestand lijkt geen EasyCodey-back-up." };
+    return { ok: false, error: "Dit bestand lijkt geen EASYCODEY-back-up." };
   }
 
   const normalized = normalizeState(source);
@@ -1031,7 +1031,7 @@ export function getDailyStats() {
 
 const EASYCODEY_PREFIXES = ["easycodey.", "easycode."];
 
-function isEasyCodeyKey(key) {
+function isEASYCODEYKey(key) {
   return EASYCODEY_PREFIXES.some((prefix) => key.startsWith(prefix));
 }
 
@@ -1044,7 +1044,7 @@ export function getLocalDataSummary() {
   try {
     for (let index = 0; index < localStorage.length; index += 1) {
       const key = localStorage.key(index);
-      if (!key || !isEasyCodeyKey(key)) continue;
+      if (!key || !isEASYCODEYKey(key)) continue;
       keys += 1;
       bytes += key.length + String(localStorage.getItem(key) || "").length;
     }
@@ -1066,7 +1066,7 @@ export function getLocalDataSummary() {
   };
 }
 
-/* Wist alle EasyCodey-gegevens op dit toestel: profielen, voortgang, editor,
+/* Wist alle EASYCODEY-gegevens op dit toestel: profielen, voortgang, editor,
    chat, instellingen, teller-vlaggen en de eigenaarssessie. De app-bestanden
    in de offline-cache blijven staan, zodat de app blijft werken. */
 export function clearAllLocalData() {
@@ -1074,7 +1074,7 @@ export function clearAllLocalData() {
     const keys = [];
     for (let index = 0; index < localStorage.length; index += 1) {
       const key = localStorage.key(index);
-      if (key && isEasyCodeyKey(key)) keys.push(key);
+      if (key && isEASYCODEYKey(key)) keys.push(key);
     }
     keys.forEach((key) => localStorage.removeItem(key));
   } catch {
@@ -1401,7 +1401,7 @@ export function importCustomIdeas(ideas) {
 
 export function exportCustomIdeas() {
   return {
-    app: "EasyCodey",
+    app: "EASYCODEY",
     version: 1,
     exportedAt: new Date().toISOString(),
     ideas: getCustomIdeas()
@@ -1479,7 +1479,7 @@ export function deleteProfileAsOwner(id) {
 
 export function exportAllLocalData() {
   return {
-    app: "EasyCodey",
+    app: "EASYCODEY",
     version: 1,
     exportedAt: new Date().toISOString(),
     scope: "local-device",

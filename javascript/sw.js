@@ -1,9 +1,9 @@
-﻿/* EasyCodey service worker — installeerbare app en offline modus.
+/* EASYCODEY service worker - installeerbare app en offline modus.
    Bij een grote wijziging: verhoog VERSION, dan wordt de oude cache opgeruimd. */
 
-const VERSION = "easycodey-v51";
+const VERSION = "easycodey-v53";
 const SHELL_CACHE = `${VERSION}-shell`;
-/* De JavaScript-runtime is groot (ongeveer 10 MB). Bewaar hem in een vaste cache,
+/* De Python-runtime is groot (ongeveer 10 MB). Bewaar hem in een vaste cache,
    zodat een app-update hem niet opnieuw hoeft te downloaden. */
 const RUNTIME_CACHE = "easycodey-runtime-v1";
 
@@ -17,13 +17,14 @@ const SHELL = [
   "./assets/fonts/jetbrains-mono.woff2",
   "./assets/fonts/plus-jakarta-sans.woff2",
   "./styles.css",
+  "./assets/landing.css",
   "./site-config.json",
   "./app.js",
   "./js/ai.js",
   "./js/prompts.js",
   "./js/i18n.js",
   "./js/content-i18n.js",
-  "./js/javascript-errors.js",
+  "./js/python-errors.js",
   "./js/store.js",
   "./js/pro.js",
   "./js/qrcode-generator.js",
@@ -74,7 +75,7 @@ self.addEventListener("install", (event) => {
   event.waitUntil(
     (async () => {
       const cache = await caches.open(SHELL_CACHE);
-      // Eén ontbrekend bestand mag de installatie niet blokkeren.
+      // Een ontbrekend bestand mag de installatie niet blokkeren.
       await Promise.allSettled(
         SHELL.map((url) =>
           cache.add(new Request(new URL(url, self.location.href).href, { cache: "reload" }))
@@ -232,7 +233,7 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // De JavaScript-runtime (Pyodide) wordt pas bij gebruik bewaard, zodat de app
+  // De Python-runtime (Pyodide) wordt pas bij gebruik bewaard, zodat de app
   // daarna ook zonder internet werkt. De lettertypen staan lokaal in de app.
   const cdnHosts = ["cdn.jsdelivr.net"];
   if (cdnHosts.includes(url.hostname)) {

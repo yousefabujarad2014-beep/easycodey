@@ -1,4 +1,4 @@
-/* EasyCodey — interactieve app-previews.
+/* EASYCODEY — interactieve app-previews.
    Elk project krijgt een schone "app"-weergave die past bij wat het project is.
    De previews zijn kleine, offline demo's: geen Python nodig, geen externe libraries.
    De echte code blijft gewoon in de pagina staan (alleen visueel verborgen in de app-stand). */
@@ -2496,7 +2496,7 @@ function passwordGeneratorPreview(idea) {
 
 function textCounterPreview(idea) {
   const area = textarea({ rows: "6", placeholder: "Typ of plak je tekst…" });
-  area.value = "EasyCodey helpt je stap voor stap om Python te leren. Probeer gerust eens iets nieuws!";
+  area.value = "EASYCODEY helpt je stap voor stap om Python te leren. Probeer gerust eens iets nieuws!";
   const charsEl = h("strong", { text: "0" });
   const wordsEl = h("strong", { text: "0" });
   const linesEl = h("strong", { text: "0" });
@@ -2593,7 +2593,7 @@ function converterPreview(idea) {
 
 function jsonPreview(idea) {
   const area = textarea({ rows: "6", spellcheck: "false" });
-  area.value = '{"naam":"EasyCodey","projecten":161,"talen":["Python","JavaScript"],"gratis":true}';
+  area.value = '{"naam":"EASYCODEY","projecten":161,"talen":["Python","JavaScript"],"gratis":true}';
   const output = h("pre", { class: "pv-code-output", text: "" });
   const stateEl = h("span", { class: "pv-state", text: "Klaar" });
 
@@ -2700,7 +2700,7 @@ function markdownToHtml(markdown) {
 
 function markdownPreview(idea) {
   const area = textarea({ rows: "7" });
-  area.value = "# Hallo EasyCodey\n\nDit is **vet**, dit is *cursief* en dit is `code`.\n\n- Eerste punt\n- Tweede punt\n\n[Bezoek EasyCodey](https://easycodey.be)";
+  area.value = "# Hallo EASYCODEY\n\nDit is **vet**, dit is *cursief* en dit is `code`.\n\n- Eerste punt\n- Tweede punt\n\n[Bezoek EASYCODEY](https://easycodey.be)";
   const preview = h("div", { class: "pv-markdown" });
 
   function render() {
@@ -2990,7 +2990,7 @@ function chatbotPreview(idea) {
   const replies = [
     { keys: ["hallo", "hoi", "hey"], reply: "Hoi! Waar kan ik je mee helpen?" },
     { keys: ["python", "code"], reply: "Python is een geweldige taal om mee te beginnen. Probeer eens print('Hallo!')." },
-    { keys: ["project", "idee"], reply: "Er staan 161 projecten op EasyCodey. Begin met Snake of Raad het getal!" },
+    { keys: ["project", "idee"], reply: "Er staan 161 projecten op EASYCODEY. Begin met Snake of Raad het getal!" },
     { keys: ["snake", "spel"], reply: "Snake maak je met pygame. Je bestuurt de slang met de pijltjestoetsen." },
     { keys: ["fout", "error"], reply: "Lees de foutmelding van onder naar boven. Vaak staat de oplossing in de laatste regel." },
     { keys: ["bedankt", "thanks"], reply: "Graag gedaan! Veel plezier met programmeren. 🐍" }
@@ -3014,7 +3014,7 @@ function chatbotPreview(idea) {
   }
 
   inputEl.addEventListener("keydown", (event) => { if (event.key === "Enter") send(); });
-  add("Hoi! Ik ben de EasyCodey-coach. Vraag me iets over Python.", "bot");
+  add("Hoi! Ik ben de EASYCODEY-coach. Vraag me iets over Python.", "bot");
 
   return frame(idea, {
     theme: "data",
@@ -3532,7 +3532,7 @@ function projectilePreview(idea) {
 /* ------------------------------ Wachtwoordsterkte ------------------------------ */
 
 function passwordStrengthPreview(idea) {
-  const inputEl = input({ type: "text", value: "EasyCodey2026!", "aria-label": "Wachtwoord" });
+  const inputEl = input({ type: "text", value: "EASYCODEY2026!", "aria-label": "Wachtwoord" });
   const bar = h("div", { class: "pv-strength-bar" }, h("i"));
   const scoreEl = h("strong", { text: "Sterk" });
   const tipsEl = h("ul", { class: "pv-tips" });
@@ -3581,7 +3581,7 @@ function passwordStrengthPreview(idea) {
 /* ------------------------------ Caesar-vercijfering ------------------------------ */
 
 function caesarPreview(idea) {
-  const textInput = input({ type: "text", value: "Hallo EasyCodey", "aria-label": "Tekst" });
+  const textInput = input({ type: "text", value: "Hallo EASYCODEY", "aria-label": "Tekst" });
   const shiftInput = input({ type: "range", min: "1", max: "25", value: "3", "aria-label": "Verschuiving" });
   const shiftEl = h("strong", { text: "3" });
   const output = h("code", { class: "pv-caesar-output", text: "" });
@@ -3639,8 +3639,8 @@ async function sha256(text) {
 }
 
 function hashComparePreview(idea) {
-  const first = input({ type: "text", value: "EasyCodey", "aria-label": "Eerste tekst" });
-  const second = input({ type: "text", value: "EasyCodey", "aria-label": "Tweede tekst" });
+  const first = input({ type: "text", value: "EASYCODEY", "aria-label": "Eerste tekst" });
+  const second = input({ type: "text", value: "EASYCODEY", "aria-label": "Tweede tekst" });
   const firstHash = h("code", { class: "pv-hash", text: "…" });
   const secondHash = h("code", { class: "pv-hash", text: "…" });
   const resultEl = h("span", { class: "pv-state", text: "Vergelijk de hashes" });
@@ -3971,7 +3971,7 @@ function palettePreview(idea) {
 /* ------------------------------ ASCII-kunst ------------------------------ */
 
 function asciiPreview(idea) {
-  const textInput = input({ type: "text", value: "EasyCodey", "aria-label": "Tekst" });
+  const textInput = input({ type: "text", value: "EASYCODEY", "aria-label": "Tekst" });
   const output = h("pre", { class: "pv-ascii" });
   const chars = " .:-=+*#%@";
 
@@ -3986,7 +3986,7 @@ function asciiPreview(idea) {
     context.font = "700 64px 'Plus Jakarta Sans', sans-serif";
     context.textAlign = "center";
     context.textBaseline = "middle";
-    context.fillText(textInput.value || "EasyCodey", off.width / 2, off.height / 2);
+    context.fillText(textInput.value || "EASYCODEY", off.width / 2, off.height / 2);
     const data = context.getImageData(0, 0, off.width, off.height).data;
     let result = "";
     const stepX = 4;
@@ -4184,7 +4184,7 @@ function poemPreview(idea) {
       h("p", { text: pick(openers) }),
       h("p", { text: pick(middles) }),
       h("p", { text: pick(closers) }),
-      h("span", { class: "pv-poem-sign", text: "— EasyCodey" })
+      h("span", { class: "pv-poem-sign", text: "— EASYCODEY" })
     );
   }
 
@@ -4205,7 +4205,7 @@ function poemPreview(idea) {
 
 function posterPreview(idea) {
   const titleInput = input({ type: "text", value: "Leer Python", "aria-label": "Titel" });
-  const subtitleInput = input({ type: "text", value: "Met EasyCodey", "aria-label": "Ondertitel" });
+  const subtitleInput = input({ type: "text", value: "Met EASYCODEY", "aria-label": "Ondertitel" });
   const palette = select(["Diepgroen", "Zonsondergang", "Nacht", "Citroen"], { "aria-label": "Kleurpalet" });
   const poster = h("div", { class: "pv-poster" });
 
@@ -4547,7 +4547,7 @@ function gradePreview(idea) {
 
 function readabilityPreview(idea) {
   const area = textarea({ rows: "5" });
-  area.value = "EasyCodey maakt programmeren leuk. Je leert stap voor stap nieuwe dingen. Probeer het zelf eens!";
+  area.value = "EASYCODEY maakt programmeren leuk. Je leert stap voor stap nieuwe dingen. Probeer het zelf eens!";
   const wordsEl = h("strong", { text: "0" });
   const sentencesEl = h("strong", { text: "0" });
   const avgEl = h("strong", { text: "0" });
@@ -4853,7 +4853,7 @@ function scraperPreview(idea) {
   const headlines = [
     "Nieuwe Python-versie brengt snellere start",
     "Studenten bouwen eerste game met pygame",
-    "EasyCodey bereikt 161 projecten",
+    "EASYCODEY bereikt 161 projecten",
     "AI helpt beginners met debuggen",
     "Belgische school wint programmeerwedstrijd"
   ];
@@ -5456,7 +5456,7 @@ function invoicePreview(idea) {
 /* ------------------------------ Screenshot-automatisering ------------------------------ */
 
 function screenshotPreview(idea) {
-  const stage = h("div", { class: "pv-shot-stage" }, h("div", { class: "pv-shot-window" }, h("span", { text: "🖥️" }), h("span", { text: "EasyCodey" })));
+  const stage = h("div", { class: "pv-shot-stage" }, h("div", { class: "pv-shot-window" }, h("span", { text: "🖥️" }), h("span", { text: "EASYCODEY" })));
   const stateEl = h("span", { class: "pv-state", text: "Klaar om een screenshot te maken" });
   const countEl = h("strong", { text: "0" });
   let count = 0;
@@ -6989,9 +6989,9 @@ function portScannerPreview(idea) {
 
 function integrityPreview(idea) {
   const a = textarea({ rows: 2, "aria-label": "Origineel" });
-  a.value = "Hallo EasyCodey!";
+  a.value = "Hallo EASYCODEY!";
   const b = textarea({ rows: 2, "aria-label": "Controle" });
-  b.value = "Hallo EasyCodey!";
+  b.value = "Hallo EASYCODEY!";
   const resultEl = h("div", { class: "pv-feedback", text: "" });
   const hashEl = h("code", { class: "pv-hash", text: "" });
 
@@ -7531,8 +7531,8 @@ function genericSchool(idea) {
 }
 
 function genericTool(idea) {
-  const value = input({ type: "text", value: "EasyCodey", placeholder: "Typ iets…" });
-  const output = h("div", { class: "pv-output", text: "EasyCodey" });
+  const value = input({ type: "text", value: "EASYCODEY", placeholder: "Typ iets…" });
+  const output = h("div", { class: "pv-output", text: "EASYCODEY" });
   const action = btn("Verwerk", () => {
     output.textContent = value.value.trim() || "—";
   }, "pv-btn-primary");

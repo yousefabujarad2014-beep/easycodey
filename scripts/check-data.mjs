@@ -15,6 +15,12 @@ const SITE = "https://easycodey.com";
 const errors = [];
 const warnings = [];
 
+const TRACKS = [
+  { id: "python", label: "Python", ideas: IDEAS },
+  { id: "scratch", label: "Scratch", ideas: (await import("../scratch/data/index.js")).IDEAS },
+  { id: "javascript", label: "JavaScript", ideas: (await import("../javascript/data/index.js")).IDEAS }
+];
+
 /* Donatiegegevens uit site-config.json: dezelfde bron als de generator. */
 const siteConfig = (() => {
   try {
@@ -25,7 +31,7 @@ const siteConfig = (() => {
 })();
 const configValue = (value, fallback) => String(value || "").trim() || fallback;
 const DONATE_IBAN = configValue(siteConfig.donateIban, "BE69 0638 3621 2278");
-const DONATE_NAME = configValue(siteConfig.donateName, "Yousef Abujarad (EasyCodey)");
+const DONATE_NAME = configValue(siteConfig.donateName, "Yousef Abujarad (EASYCODEY)");
 const DONATE_BANK = configValue(siteConfig.donateBank, "Belfius");
 const DONATE_BIC = "GKCCBEBB";
 
@@ -54,8 +60,6 @@ function escapeHtml(value) {
 const requiredStrings = ["id", "title", "emoji", "category", "level", "time", "summary", "description"];
 const validLevels = new Set(LEVELS);
 const validCategories = new Set(CATEGORIES);
-const ids = new Set();
-const duplicateIds = new Set();
 const MOJIBAKE = /Ã[\u0080-\u00bf]|Â[\u0080-\u00bf]|â€|ðŸ|ï¿½|\uFFFD/;
 
 function fail(message) {
@@ -66,77 +70,68 @@ function hasText(value) {
   return typeof value === "string" && value.trim().length > 0;
 }
 
-for (const idea of IDEAS) {
-  const label = idea?.id ? `Project "${idea.id}"` : "Project zonder id";
+for (const track of TRACKS) {
+  const ids = new Set();
+  const duplicateIds = new Set();
 
-  if (!idea || typeof idea !== "object") {
-    fail("Er staat een ongeldig project in de lijst.");
-    continue;
-  }
+  for (const idea of track.ideas) {
+    const label = `${track.label} / ${idea?.id ? `"${idea.id}"` : "project zonder id"}`;
 
-  for (const field of requiredStrings) {
-    if (!hasText(idea[field])) fail(`${label}: veld "${field}" ontbreekt of is leeg.`);
-  }
-
-  if (ids.has(idea.id)) duplicateIds.add(idea.id);
-  ids.add(idea.id);
-
-  if (!/^[a-z0-9-]+$/.test(String(idea.id || ""))) {
-    fail(`${label}: id mag alleen kleine letters, cijfers en streepjes bevatten.`);
-  }
-
-  if (!validCategories.has(idea.category)) {
-    fail(`${label}: onbekende categorie "${idea.category}".`);
-  }
-
-  if (!validLevels.has(idea.level)) {
-    fail(`${label}: onbekend niveau "${idea.level}".`);
-  }
-
-  if (!Array.isArray(idea.learn) || idea.learn.filter(hasText).length < 3) {
-    fail(`${label}: minimaal 3 geldige leerdoelen nodig.`);
-  }
-
-  if (!Array.isArray(idea.steps) || idea.steps.length < 3) {
-    fail(`${label}: minimaal 3 stappen nodig (nu ${idea.steps?.length || 0}).`);
-  } else {
-    idea.steps.forEach((step, index) => {
-      if (!step || !hasText(step.title)) fail(`${label}: stap ${index + 1} heeft geen titel.`);
-      if (!step || !hasText(step.text)) fail(`${label}: stap ${index + 1} heeft geen uitleg.`);
-      if (!step || !hasText(step.code)) fail(`${label}: stap ${index + 1} heeft geen code.`);
-    });
-  }
-
-  if (!Array.isArray(idea.tips) || idea.tips.filter(hasText).length < 1) {
-    fail(`${label}: minimaal 1 tip nodig.`);
-  }
-
-  if (!Array.isArray(idea.next) || idea.next.length < 1) {
-    fail(`${label}: minimaal 1 next-link nodig.`);
-  } else {
-    for (const nextId of idea.next) {
-      if (!IDEAS.some((other) => other.id === nextId)) {
-        fail(`${label}: next-link "${nextId}" verwijst naar een onbekend project.`);
-      }
-      if (nextId === idea.id) fail(`${label}: next-link verwijst naar zichzelf.`);
+    if (!idea || typeof idea !== "object") {
+      fail(`${label}: ongeldig project.`);
+      continue;
     }
+
+    for (const field of requiredStrings) {
+      if (!hasText(idea[field])) fail(`${label}: veld "${field}" ontbreekt of is leeg.`);
+    }
+
+    if (ids.has(idea.id)) duplicateIds.add(idea.id);
+    ids.add(idea.id);
+
+    if (!/^[a-z0-9-]+$/.test(String(idea.id || ""))) {
+      fail(`${label}: id mag alleen kleine letters, cijfers en streepjes bevatten.`);
+    }
+    if (!validCategories.has(idea.category)) fail(`${label}: onbekende categorie "${idea.category}".`);
+    if (!validLevels.has(idea.level)) fail(`${label}: onbekend niveau "${idea.level}".`);
+
+    if (!Array.isArray(idea.learn) || idea.learn.filter(hasText).length < 3) {
+      fail(`${label}: minimaal 3 geldige leerdoelen nodig.`);
+    }
+
+    if (!Array.isArray(idea.steps) || idea.steps.length < 3) {
+      fail(`${label}: minimaal 3 stappen nodig (nu ${idea.steps?.length || 0}).`);
+    } else {
+      idea.steps.forEach((step, index) => {
+        if (!step || !hasText(step.title)) fail(`${label}: stap ${index + 1} heeft geen titel.`);
+        if (!step || !hasText(step.text)) fail(`${label}: stap ${index + 1} heeft geen uitleg.`);
+        if (!step || !hasText(step.code)) fail(`${label}: stap ${index + 1} heeft geen code.`);
+      });
+    }
+
+    if (!Array.isArray(idea.tips) || idea.tips.filter(hasText).length < 1) {
+      fail(`${label}: minimaal 1 tip nodig.`);
+    }
+    if (!Array.isArray(idea.next) || idea.next.length < 1) {
+      fail(`${label}: minimaal 1 next-link nodig.`);
+    } else {
+      for (const nextId of idea.next) {
+        if (!track.ideas.some((other) => other.id === nextId)) {
+          fail(`${label}: next-link "${nextId}" verwijst naar een onbekend project.`);
+        }
+        if (nextId === idea.id) fail(`${label}: next-link verwijst naar zichzelf.`);
+      }
+    }
+
+    if (idea.image && typeof idea.image !== "string") fail(`${label}: image moet een pad als tekst zijn.`);
+    if (hasText(idea.image) && !existsSync(path.join(root, track.id, idea.image))) {
+      fail(`${label}: afbeelding "${idea.image}" bestaat niet.`);
+    }
+    if (MOJIBAKE.test(JSON.stringify(idea))) fail(`${label}: kapotte tekencodering gevonden (mojibake).`);
   }
 
-  if (idea.image && typeof idea.image !== "string") {
-    fail(`${label}: image moet een pad als tekst zijn.`);
-  }
-
-  if (hasText(idea.image) && !existsSync(path.join(root, idea.image))) {
-    fail(`${label}: afbeelding "${idea.image}" bestaat niet.`);
-  }
-
-  const searchable = JSON.stringify(idea);
-  if (MOJIBAKE.test(searchable)) {
-    fail(`${label}: kapotte tekencodering gevonden (mojibake).`);
-  }
+  for (const id of duplicateIds) fail(`${track.label}: dubbel id "${id}".`);
 }
-
-for (const id of duplicateIds) fail(`Dubbel id: "${id}".`);
 
 for (const category of CATEGORIES) {
   const cover = CATEGORY_COVERS[category];
@@ -222,43 +217,50 @@ if (!shellBlock) {
   }
 }
 
-/* Vaste projectpagina's, overzicht en sitemap. */
+/* Vaste projectpagina's, overzichten en sitemaps van alle drie de tracks. */
 
-const ideasDir = path.join(root, "idee");
-const overviewFile = path.join(root, "projecten", "index.html");
 let pageCount = 0;
 let sitemapCount = 0;
 
-for (const idea of IDEAS) {
-  const file = path.join(ideasDir, idea.id, "index.html");
-  if (!existsSync(file)) {
-    fail(`Projectpagina ontbreekt: idee/${idea.id}/index.html (voer npm run pages uit).`);
-    continue;
-  }
-  pageCount += 1;
-  const html = readFileSync(file, "utf8");
-  const canonical = `${SITE}/idee/${idea.id}/`;
-  if (!html.includes(`<link rel="canonical" href="${canonical}"`)) {
-    fail(`Projectpagina ${idea.id} heeft niet de juiste canonical.`);
-  }
-  const expectedTitle = escapeHtml(`${idea.title} — Python-project — EasyCodey`);
-  if (!html.includes(`<title>${expectedTitle}</title>`)) {
-    fail(`Projectpagina ${idea.id} heeft niet de juiste <title>.`);
-  }
-  if (!/<meta name="description" content="[^"]+"/.test(html)) {
-    fail(`Projectpagina ${idea.id} mist een meta-description.`);
-  }
-  if (!html.includes("<h1>")) fail(`Projectpagina ${idea.id} mist een <h1>.`);
-  if (!html.includes('type="application/ld+json"')) fail(`Projectpagina ${idea.id} mist JSON-LD.`);
-}
+for (const track of TRACKS) {
+  const ideasDir = path.join(root, track.id, "idee");
+  const overviewFile = path.join(root, track.id, "projecten", "index.html");
 
-if (!existsSync(overviewFile)) {
-  fail("Overzichtspagina projecten/index.html ontbreekt (voer npm run pages uit).");
-} else {
-  const overview = readFileSync(overviewFile, "utf8");
-  for (const idea of IDEAS) {
-    if (!overview.includes(`href="../idee/${idea.id}/"`)) {
-      fail(`Overzichtspagina mist een link naar ${idea.id}.`);
+  for (const idea of track.ideas) {
+    const file = path.join(ideasDir, idea.id, "index.html");
+    if (!existsSync(file)) {
+      fail(`${track.label}: projectpagina ontbreekt: ${track.id}/idee/${idea.id}/index.html (voer npm run pages uit).`);
+      continue;
+    }
+    pageCount += 1;
+    const html = readFileSync(file, "utf8");
+    const canonical = `${SITE}/${track.id}/idee/${idea.id}/`;
+    if (!html.includes(`<link rel="canonical" href="${canonical}"`)) {
+      fail(`${track.label} / ${idea.id}: niet de juiste canonical.`);
+    }
+    const expectedTitle = escapeHtml(`${idea.title} — ${track.label}-project — EASYCODEY`);
+    if (!html.includes(`<title>${expectedTitle}</title>`)) {
+      fail(`${track.label} / ${idea.id}: niet de juiste <title>.`);
+    }
+    if (!/<meta name="description" content="[^"]+"/.test(html)) {
+      fail(`${track.label} / ${idea.id}: mist een meta-description.`);
+    }
+    if (!html.includes("<h1>")) fail(`${track.label} / ${idea.id}: mist een <h1>.`);
+    if (!html.includes('type="application/ld+json"')) fail(`${track.label} / ${idea.id}: mist JSON-LD.`);
+    if (!html.includes('class="side-card route-card"')) fail(`${track.label} / ${idea.id}: mist de 3-stappen-leerroute.`);
+    if (!html.includes(`<span class="code-lang">${track.id}</span>`)) {
+      fail(`${track.label} / ${idea.id}: code-taal is niet "${track.id}".`);
+    }
+  }
+
+  if (!existsSync(overviewFile)) {
+    fail(`${track.label}: overzichtspagina ${track.id}/projecten/index.html ontbreekt (voer npm run pages uit).`);
+  } else {
+    const overview = readFileSync(overviewFile, "utf8");
+    for (const idea of track.ideas) {
+      if (!overview.includes(`href="../idee/${idea.id}/"`)) {
+        fail(`${track.label}: overzicht mist een link naar ${idea.id}.`);
+      }
     }
   }
 }
@@ -305,7 +307,7 @@ if (!existsSync(donateFile)) {
   if (!donate.includes(`<link rel="canonical" href="${SITE}/doneren/"`)) {
     fail("Doneerpagina heeft niet de juiste canonical.");
   }
-  for (const value of [DONATE_IBAN, DONATE_NAME, DONATE_BANK, DONATE_BIC, "EasyCodey donatie"]) {
+  for (const value of [DONATE_IBAN, DONATE_NAME, DONATE_BANK, DONATE_BIC, "EASYCODEY donatie"]) {
     if (!donate.includes(value)) fail(`Doneerpagina mist ${value}.`);
   }
   if (!ibanValid(DONATE_IBAN)) fail(`Het donatie-IBAN in site-config.json is ongeldig: ${DONATE_IBAN}.`);
@@ -396,22 +398,32 @@ if (!existsSync(sitemapFile)) {
   fail("sitemap.xml ontbreekt.");
 } else {
   const sitemap = readFileSync(sitemapFile, "utf8");
-  sitemapCount = (sitemap.match(/<loc>/g) || []).length;
-  if (!sitemap.includes(`<loc>${SITE}/</loc>`)) fail("Sitemap mist de startpagina.");
-  if (!sitemap.includes(`<loc>${SITE}/projecten/</loc>`)) fail("Sitemap mist de overzichtspagina.");
-  if (!sitemap.includes(`<loc>${SITE}/installeren/</loc>`)) fail("Sitemap mist de installatiepagina.");
-  if (!sitemap.includes(`<loc>${SITE}/download/</loc>`)) fail("Sitemap mist de downloadpagina.");
-  if (!sitemap.includes(`<loc>${SITE}/contact/</loc>`)) fail("Sitemap mist de contactpagina.");
-  if (!sitemap.includes(`<loc>${SITE}/doneren/</loc>`)) fail("Sitemap mist de doneerpagina.");
-  if (!sitemap.includes(`<loc>${SITE}/privacy/</loc>`)) fail("Sitemap mist de privacypagina.");
-  for (const idea of IDEAS) {
-    if (!sitemap.includes(`<loc>${SITE}/idee/${idea.id}/</loc>`)) {
-      fail(`Sitemap mist het project ${idea.id}.`);
-    }
+  const rootCount = (sitemap.match(/<loc>/g) || []).length;
+  if (!sitemap.includes(`<loc>${SITE}/</loc>`)) fail("Sitemap mist het keuzescherm.");
+  for (const track of TRACKS) {
+    if (!sitemap.includes(`<loc>${SITE}/${track.id}/</loc>`)) fail(`Hoofdsitemap mist ${track.label}.`);
+    if (!sitemap.includes(`<loc>${SITE}/${track.id}/projecten/</loc>`)) fail(`Hoofdsitemap mist ${track.label}-projecten.`);
   }
-  const expectedUrls = IDEAS.length + 7;
-  if (sitemapCount !== expectedUrls) {
-    fail(`Sitemap heeft ${sitemapCount} URL's; verwacht ${expectedUrls}.`);
+  if (rootCount !== 12) fail(`Hoofdsitemap heeft ${rootCount} URL's; verwacht 12.`);
+
+  for (const track of TRACKS) {
+    const file = path.join(root, track.id, "sitemap.xml");
+    if (!existsSync(file)) {
+      fail(`${track.label}: sitemap.xml ontbreekt.`);
+      continue;
+    }
+    const xml = readFileSync(file, "utf8");
+    const count = (xml.match(/<loc>/g) || []).length;
+    sitemapCount += count;
+    if (!xml.includes(`<loc>${SITE}/${track.id}/</loc>`)) fail(`${track.label}: sitemap mist de startpagina.`);
+    if (!xml.includes(`<loc>${SITE}/${track.id}/projecten/</loc>`)) fail(`${track.label}: sitemap mist het overzicht.`);
+    for (const idea of track.ideas) {
+      if (!xml.includes(`<loc>${SITE}/${track.id}/idee/${idea.id}/</loc>`)) {
+        fail(`${track.label}: sitemap mist het project ${idea.id}.`);
+      }
+    }
+    const expected = track.ideas.length + 7;
+    if (count !== expected) fail(`${track.label}: sitemap heeft ${count} URL's; verwacht ${expected}.`);
   }
 }
 
@@ -457,19 +469,22 @@ const scannedFiles = scanTextFiles();
 const counts = {};
 for (const idea of IDEAS) counts[idea.category] = (counts[idea.category] || 0) + 1;
 
-if (IDEAS.length < 150) {
-  warnings.push(`Er staan ${IDEAS.length} projecten in; het doel is 150+.`);
+for (const track of TRACKS) {
+  if (track.ideas.length < 150) {
+    warnings.push(`Er staan ${track.ideas.length} projecten in ${track.label}; het doel is 150+.`);
+  }
 }
 
 console.log("");
-console.log("EasyCodey datacontrole");
+console.log("EASYCODEY datacontrole");
 console.log("=====================");
-console.log(`Projecten: ${IDEAS.length}`);
-console.log(`Stappen:   ${IDEAS.reduce((sum, idea) => sum + (idea.steps?.length || 0), 0)}`);
+for (const track of TRACKS) {
+  console.log(`${track.label.padEnd(10)} projecten: ${String(track.ideas.length).padStart(3)}  stappen: ${String(track.ideas.reduce((sum, idea) => sum + (idea.steps?.length || 0), 0)).padStart(3)}`);
+}
 console.log(`App:       manifest + service worker (${offlineFileCount} offline-bestanden)`);
 console.log(`Tekst:     ${scannedFiles} bestanden gecontroleerd op beschadigde tekens`);
-console.log(`Pagina's:  ${pageCount} projectpagina's + overzicht + installeren + download + contact + doneren + privacy`);
-console.log(`Sitemap:   ${sitemapCount} URL's`);
+console.log(`Pagina's:  ${pageCount} projectpagina's + 3 overzichten + gedeelde pagina's`);
+console.log(`Sitemap:   12 hoofd-URL's + ${sitemapCount} track-URL's`);
 console.log("");
 for (const category of CATEGORIES) {
   console.log(`  ${String(counts[category] || 0).padStart(3)}  ${CATEGORY_META[category].emoji} ${category}`);

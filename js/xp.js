@@ -1,4 +1,4 @@
-/* XP, levels en badges voor EasyCodey.
+/* XP, levels en badges voor EASYCODEY.
    Alles wordt afgeleid uit wat de leerling al deed. Zo is er geen aparte
    puntentelling die uit de pas kan lopen met de voortgang. */
 

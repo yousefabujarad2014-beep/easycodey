@@ -1,4 +1,4 @@
-/* EasyCodey meertaligheid: Nederlands (standaard), Engels en Frans.
+/* EASYCODEY meertaligheid: Nederlands (standaard), Engels en Frans.
    De sleutels zijn de bestaande Nederlandse teksten. Zo blijft de app ook
    zonder vertaling werken: onbekende teksten blijven gewoon Nederlands. */
 
@@ -80,30 +80,30 @@ const PAIRS = {
   "Kies je bedrag in PayPal. Daarna is je donatie klaar.": ["Choose your amount in PayPal. Your donation is then complete.", "Choisis ton montant dans PayPal. Ton don est ensuite terminé."],
   "Alles": ["All", "Tout"],
   "Alle projecten": ["All projects", "Tous les projets"],
-  "Alle projecten — EasyCodey": ["All projects — EasyCodey", "Tous les projets — EasyCodey"],
-  "Alle JavaScript-projecten": ["All JavaScript projects", "Tous les projets JavaScript"],
+  "Alle projecten — EASYCODEY": ["All projects — EASYCODEY", "Tous les projets — EASYCODEY"],
+  "Alle Python-projecten": ["All Python projects", "Tous les projets Python"],
   "Home": ["Home", "Accueil"],
   "Startpagina": ["Home", "Accueil"],
   "Profiel": ["Profile", "Profil"],
   "Mijn profiel": ["My profile", "Mon profil"],
-  "Mijn profiel — EasyCodey": ["My profile — EasyCodey", "Mon profil — EasyCodey"],
+  "Mijn profiel — EASYCODEY": ["My profile — EASYCODEY", "Mon profil — EASYCODEY"],
   "Voortgang": ["Progress", "Progression"],
   "Jouw voortgang": ["Your progress", "Votre progression"],
-  "Jouw voortgang — EasyCodey": ["Your progress — EasyCodey", "Votre progression — EasyCodey"],
-  "Mijn EasyCodey-voortgang": ["My EasyCodey progress", "Ma progression EasyCodey"],
+  "Jouw voortgang — EASYCODEY": ["Your progress — EASYCODEY", "Votre progression — EASYCODEY"],
+  "Mijn EASYCODEY-voortgang": ["My EASYCODEY progress", "Ma progression EASYCODEY"],
   "Diploma": ["Diploma", "Diplôme"],
-  "Diploma — EasyCodey": ["Diploma — EasyCodey", "Diplôme — EasyCodey"],
+  "Diploma — EASYCODEY": ["Diploma — EASYCODEY", "Diplôme — EASYCODEY"],
   "Bekijk je diploma": ["View your diploma", "Voir votre diplôme"],
   "Mijn ideeën": ["My ideas", "Mes idées"],
-  "Mijn ideeën — EasyCodey": ["My ideas — EasyCodey", "Mes idées — EasyCodey"],
+  "Mijn ideeën — EASYCODEY": ["My ideas — EASYCODEY", "Mes idées — EASYCODEY"],
   "Instellingen": ["Settings", "Paramètres"],
   "Instellingen opgeslagen.": ["Settings saved.", "Paramètres enregistrés."],
   "Taal": ["Language", "Langue"],
   "Taalkeuze": ["Language", "Choix de la langue"],
   "Op dit apparaat bewaard.": ["Saved on this device.", "Enregistré sur cet appareil."],
   "Doneren": ["Donate", "Faire un don"],
-  "Doneer aan EasyCodey": ["Donate to EasyCodey", "Faire un don à EasyCodey"],
-  "Steun EasyCodey": ["Support EasyCodey", "Soutenir EasyCodey"],
+  "Doneer aan EASYCODEY": ["Donate to EASYCODEY", "Faire un don à EASYCODEY"],
+  "Steun EASYCODEY": ["Support EASYCODEY", "Soutenir EASYCODEY"],
   "Steun maandelijks": ["Support monthly", "Soutenir chaque mois"],
   "Rechtstreeks overschrijven": ["Bank transfer", "Virement bancaire"],
   "Meer over steunen": ["More about supporting", "En savoir plus sur le soutien"],
@@ -137,9 +137,9 @@ const PAIRS = {
   "Alle tijden": ["All durations", "Toutes les durées"],
 
   /* --- home / projecten --- */
-  "161 JavaScript-projecten, stap voor stap uitgelegd. Met voortgang, een programmeer-editor en een AI-coach.": ["161 JavaScript projects explained step by step. With progress, a code editor and an AI coach.", "161 projets JavaScript expliqués étape par étape. Avec progression, un éditeur de code et un coach IA."],
-  "161 JavaScript-projecten, stap voor stap uitgelegd. Programmeer direct in je browser.": ["161 JavaScript projects explained step by step. Code right in your browser.", "161 projets JavaScript expliqués étape par étape. Codez directement dans votre navigateur."],
-  "Leer gratis JavaScript met 161 projecten op EasyCodey.": ["Learn JavaScript for free with 161 projects on EasyCodey.", "Apprenez JavaScript gratuitement avec 161 projets sur EasyCodey."],
+  "161 Python-projecten, stap voor stap uitgelegd. Met voortgang, een programmeer-editor en een AI-coach.": ["161 Python projects explained step by step. With progress, a code editor and an AI coach.", "161 projets Python expliqués étape par étape. Avec progression, un éditeur de code et un coach IA."],
+  "161 Python-projecten, stap voor stap uitgelegd. Programmeer direct in je browser.": ["161 Python projects explained step by step. Code right in your browser.", "161 projets Python expliqués étape par étape. Codez directement dans votre navigateur."],
+  "Leer gratis Python met 161 projecten op EASYCODEY.": ["Learn Python for free with 161 projects on EASYCODEY.", "Apprenez Python gratuitement avec 161 projets sur EASYCODEY."],
   "Nieuw hier?": ["New here?", "Nouveau ici ?"],
   "Begin met één klein project.": ["Start with one small project.", "Commencez par un petit projet."],
   "Begin met een project": ["Start with a project", "Commencez par un projet"],
@@ -181,8 +181,8 @@ const PAIRS = {
   "📖 Bekijk de code": ["📖 View the code", "📖 Voir le code"],
   "🚀 Gebruik de code": ["🚀 Use the code", "🚀 Utiliser le code"],
   "🚀 Voer uit": ["🚀 Run", "🚀 Exécuter"],
-  "JavaScript-uitvoer": ["JavaScript output", "Sortie JavaScript"],
-  "JavaScript-ruimte": ["JavaScript playground", "Espace JavaScript"],
+  "Python-uitvoer": ["Python output", "Sortie Python"],
+  "Python-ruimte": ["Python playground", "Espace Python"],
   "Code-kleuren konden niet worden getekend.": ["Code colours could not be rendered.", "Les couleurs du code n'ont pas pu être affichées."],
   "Uitvoer verschijnt hier.": ["Output appears here.", "La sortie apparaît ici."],
   "(geen uitvoer)": ["(no output)", "(aucune sortie)"],
@@ -203,17 +203,17 @@ const PAIRS = {
   "Je code is gedownload.": ["Your code has been downloaded.", "Votre code a été téléchargé."],
   "Downloaden lukte niet. Controleer je internet en probeer opnieuw.": ["Download failed. Check your internet and try again.", "Échec du téléchargement. Vérifiez votre connexion et réessayez."],
 
-  /* --- javascript / editor --- */
-  "JavaScript-uitvoer": ["JavaScript output", "Sortie JavaScript"],
-  "JavaScript-ruimte": ["JavaScript playground", "Espace JavaScript"],
-  "JavaScript wordt gedownload (eenmalig, ±10 MB)…": ["JavaScript is downloading (once, ~10 MB)…", "Téléchargement de JavaScript (une fois, ~10 Mo)…"],
-  "JavaScript laden (eenmalig, ±10 MB)…": ["Loading JavaScript (once, ~10 MB)…", "Chargement de JavaScript (une fois, ~10 Mo)…"],
-  "JavaScript kon niet worden gedownload. Probeer het later opnieuw.": ["JavaScript could not be downloaded. Try again later.", "JavaScript n'a pas pu être téléchargé. Réessayez plus tard."],
+  /* --- python / editor --- */
+  "Python-uitvoer": ["Python output", "Sortie Python"],
+  "Python-ruimte": ["Python playground", "Espace Python"],
+  "Python wordt gedownload (eenmalig, ±10 MB)…": ["Python is downloading (once, ~10 MB)…", "Téléchargement de Python (une fois, ~10 Mo)…"],
+  "Python laden (eenmalig, ±10 MB)…": ["Loading Python (once, ~10 MB)…", "Chargement de Python (une fois, ~10 Mo)…"],
+  "Python kon niet worden gedownload. Probeer het later opnieuw.": ["Python could not be downloaded. Try again later.", "Python n'a pas pu être téléchargé. Réessayez plus tard."],
   "Pyodide kon niet worden geladen.": ["Pyodide could not be loaded.", "Pyodide n'a pas pu être chargé."],
   "Pyodide kon niet worden geladen. Controleer je internetverbinding.": ["Pyodide could not be loaded. Check your internet connection.", "Pyodide n'a pas pu être chargé. Vérifiez votre connexion Internet."],
-  "JavaScript is klaar voor offline gebruik.": ["JavaScript is ready for offline use.", "JavaScript est prêt pour une utilisation hors ligne."],
-  "JavaScript is al klaar voor offline gebruik.": ["JavaScript is already ready for offline use.", "JavaScript est déjà prêt pour une utilisation hors ligne."],
-  "Klaar: JavaScript werkt nu ook zonder internet.": ["Done: JavaScript now works offline too.", "Terminé : JavaScript fonctionne aussi hors ligne."],
+  "Python is klaar voor offline gebruik.": ["Python is ready for offline use.", "Python est prêt pour une utilisation hors ligne."],
+  "Python is al klaar voor offline gebruik.": ["Python is already ready for offline use.", "Python est déjà prêt pour une utilisation hors ligne."],
+  "Klaar: Python werkt nu ook zonder internet.": ["Done: Python now works offline too.", "Terminé : Python fonctionne aussi hors ligne."],
   "Sneltoetsen voor code": ["Keyboard shortcuts for code", "Raccourcis clavier pour le code"],
   "Tekens in je editor": ["Characters in your editor", "Caractères dans votre éditeur"],
   "Weet je zeker dat je je code wilt wissen?": ["Are you sure you want to clear your code?", "Voulez-vous vraiment effacer votre code ?"],
@@ -238,7 +238,7 @@ const PAIRS = {
   "Profiel niet gevonden.": ["Profile not found.", "Profil introuvable."],
   "Account verwijderd.": ["Account deleted.", "Compte supprimé."],
   "Het eigenaarsaccount kan niet verwijderd worden.": ["The owner account cannot be deleted.", "Le compte propriétaire ne peut pas être supprimé."],
-  "Deze naam is voorbehouden voor de eigenaar van EasyCodey.": ["This name is reserved for the owner of EasyCodey.", "Ce nom est réservé au propriétaire d'EasyCodey."],
+  "Deze naam is voorbehouden voor de eigenaar van EASYCODEY.": ["This name is reserved for the owner of EASYCODEY.", "Ce nom est réservé au propriétaire d'EASYCODEY."],
   "Vul je naam in.": ["Enter your name.", "Saisissez votre nom."],
   "Kies een naam van minstens 2 tekens.": ["Choose a name of at least 2 characters.", "Choisissez un nom d'au moins 2 caractères."],
   "Kies een wachtwoord van minstens 4 tekens.": ["Choose a password of at least 4 characters.", "Choisissez un mot de passe d'au moins 4 caractères."],
@@ -296,12 +296,12 @@ const PAIRS = {
   "Je hebt vandaag al geoefend. Mooi bezig — je serie blijft groeien!": ["You have already practised today. Well done — your streak keeps growing!", "Vous vous êtes déjà entraîné aujourd'hui. Bravo — votre série continue de grandir !"],
   "Oefen vandaag om je serie te verlengen.": ["Practise today to extend your streak.", "Entraînez-vous aujourd'hui pour prolonger votre série."],
   "Op weg naar je diploma": ["On your way to your diploma", "En route vers votre diplôme"],
-  "Groot EasyCodey-diploma": ["Large EasyCodey diploma", "Grand diplôme EasyCodey"],
+  "Groot EASYCODEY-diploma": ["Large EASYCODEY diploma", "Grand diplôme EASYCODEY"],
   "Je grote diploma is klaar om te printen.": ["Your large diploma is ready to print.", "Votre grand diplôme est prêt à imprimer."],
-  "Voor de oprichter en eigenaar van EasyCodey: voor het bouwen, beheren en blijven verbeteren van een gratis leerplek voor iedereen.": ["For the founder and owner of EasyCodey: for building, managing and continuously improving a free learning place for everyone.", "Pour le fondateur et propriétaire d'EasyCodey : pour construire, gérer et améliorer sans cesse un lieu d'apprentissage gratuit pour tous."],
-  "Je hebt 10 JavaScript-projecten helemaal afgerond en laten zien dat je stap voor stap kunt bouwen, testen en verbeteren.": ["You have completed 10 JavaScript projects and shown that you can build, test and improve step by step.", "Vous avez terminé 10 projets JavaScript et montré que vous savez construire, tester et améliorer étape par étape."],
+  "Voor de oprichter en eigenaar van EASYCODEY: voor het bouwen, beheren en blijven verbeteren van een gratis leerplek voor iedereen.": ["For the founder and owner of EASYCODEY: for building, managing and continuously improving a free learning place for everyone.", "Pour le fondateur et propriétaire d'EASYCODEY : pour construire, gérer et améliorer sans cesse un lieu d'apprentissage gratuit pour tous."],
+  "Je hebt 10 Python-projecten helemaal afgerond en laten zien dat je stap voor stap kunt bouwen, testen en verbeteren.": ["You have completed 10 Python projects and shown that you can build, test and improve step by step.", "Vous avez terminé 10 projets Python et montré que vous savez construire, tester et améliorer étape par étape."],
   "Diploma Bedrijfseigenaar": ["Business Owner Diploma", "Diplôme de propriétaire d'entreprise"],
-  "EasyCodey-diploma": ["EasyCodey diploma", "Diplôme EasyCodey"],
+  "EASYCODEY-diploma": ["EASYCODEY diploma", "Diplôme EASYCODEY"],
   "Voortgang gewist.": ["Progress cleared.", "Progression effacée."],
   "Voortgang gereset.": ["Progress reset.", "Progression réinitialisée."],
   "Alles is gewist. Je begint met een lege app.": ["Everything has been cleared. You start with an empty app.", "Tout a été effacé. Vous partez d'une application vide."],
@@ -368,7 +368,7 @@ const PAIRS = {
   "Alleen nodig als de server erom vraagt": ["Only needed if the server asks for it", "Uniquement si le serveur le demande"],
   "Leg deze stap simpeler uit.": ["Explain this step more simply.", "Expliquez cette étape plus simplement."],
   "Leg dit simpeler uit.": ["Explain this more simply.", "Expliquez cela plus simplement."],
-  "Leg uit hoe ik een begin maak met JavaScript en wat ik nodig heb.": ["Explain how to get started with JavaScript and what I need.", "Expliquez comment débuter avec JavaScript et ce dont j'ai besoin."],
+  "Leg uit hoe ik een begin maak met Python en wat ik nodig heb.": ["Explain how to get started with Python and what I need.", "Expliquez comment débuter avec Python et ce dont j'ai besoin."],
   "Waarom werkt deze code?": ["Why does this code work?", "Pourquoi ce code fonctionne-t-il ?"],
   "Waar moet ik op letten bij dit project?": ["What should I watch out for in this project?", "À quoi dois-je faire attention dans ce projet ?"],
   "Ik bedoelde iets anders.": ["I meant something else.", "Je voulais dire autre chose."],
@@ -386,33 +386,33 @@ const PAIRS = {
   "Voeg een actie toe": ["Add an action", "Ajouter une action"],
   "Dit bestand is geen geldige JSON.": ["This file is not valid JSON.", "Ce fichier n'est pas un JSON valide."],
   "Dit bestand kon niet worden geïmporteerd.": ["This file could not be imported.", "Ce fichier n'a pas pu être importé."],
-  "Dit bestand lijkt geen EasyCodey-back-up.": ["This file does not look like an EasyCodey backup.", "Ce fichier ne semble pas être une sauvegarde EasyCodey."],
+  "Dit bestand lijkt geen EASYCODEY-back-up.": ["This file does not look like an EASYCODEY backup.", "Ce fichier ne semble pas être une sauvegarde EASYCODEY."],
   "Je eigen projecten zijn geëxporteerd.": ["Your own projects have been exported.", "Vos propres projets ont été exportés."],
   "Lokale gegevens gedownload.": ["Local data downloaded.", "Données locales téléchargées."],
 
   /* --- installatie / netwerk --- */
   "Installeer als app": ["Install as app", "Installer comme application"],
-  "Installeer EasyCodey als app": ["Install EasyCodey as app", "Installer EasyCodey comme application"],
+  "Installeer EASYCODEY als app": ["Install EASYCODEY as app", "Installer EASYCODEY comme application"],
   "📲 Zo installeer je": ["📲 How to install", "📲 Comment installer"],
-  "EasyCodey als app": ["EasyCodey as an app", "EasyCodey comme application"],
-  "EasyCodey staat als app op je apparaat.": ["EasyCodey is installed as an app on your device.", "EasyCodey est installé comme application sur votre appareil."],
-  "Ja! EasyCodey staat als app op je apparaat.": ["Yes! EasyCodey is installed as an app on your device.", "Oui ! EasyCodey est installé comme application sur votre appareil."],
-  "Mooi! Je hebt bevestigd dat EasyCodey als app op je apparaat staat.": ["Great! You confirmed EasyCodey is installed as an app on your device.", "Super ! Vous avez confirmé que EasyCodey est installé comme application sur votre appareil."],
-  "EasyCodey wordt geïnstalleerd.": ["EasyCodey is being installed.", "EasyCodey est en cours d'installation."],
+  "EASYCODEY als app": ["EASYCODEY as an app", "EASYCODEY comme application"],
+  "EASYCODEY staat als app op je apparaat.": ["EASYCODEY is installed as an app on your device.", "EASYCODEY est installé comme application sur votre appareil."],
+  "Ja! EASYCODEY staat als app op je apparaat.": ["Yes! EASYCODEY is installed as an app on your device.", "Oui ! EASYCODEY est installé comme application sur votre appareil."],
+  "Mooi! Je hebt bevestigd dat EASYCODEY als app op je apparaat staat.": ["Great! You confirmed EASYCODEY is installed as an app on your device.", "Super ! Vous avez confirmé que EASYCODEY est installé comme application sur votre appareil."],
+  "EASYCODEY wordt geïnstalleerd.": ["EASYCODEY is being installed.", "EASYCODEY est en cours d'installation."],
   "Installatie geannuleerd. Je kunt het later opnieuw proberen.": ["Installation cancelled. You can try again later.", "Installation annulée. Vous pouvez réessayer plus tard."],
   "Je browser toont geen installatievenster. Volg de stappen hierboven of open de uitleg.": ["Your browser does not show an install prompt. Follow the steps above or open the guide.", "Votre navigateur n'affiche pas d'invite d'installation. Suivez les étapes ci-dessus ou ouvrez le guide."],
   "iPhone of iPad": ["iPhone or iPad", "iPhone ou iPad"],
-  "Bekijk de EasyCodey-website": ["Visit the EasyCodey website", "Visiter le site EasyCodey"],
+  "Bekijk de EASYCODEY-website": ["Visit the EASYCODEY website", "Visiter le site EASYCODEY"],
   "Bekijk de website ↗": ["Visit the website ↗", "Visiter le site ↗"],
   "Open de website ↗": ["Open the website ↗", "Ouvrir le site ↗"],
-  "Open EasyCodey in je browser": ["Open EasyCodey in your browser", "Ouvrez EasyCodey dans votre navigateur"],
+  "Open EASYCODEY in je browser": ["Open EASYCODEY in your browser", "Ouvrez EASYCODEY dans votre navigateur"],
   "App-info en website": ["App info and website", "Infos sur l'application et site web"],
   "App-info en website openen": ["Open app info and website", "Ouvrir les infos et le site web"],
   "Je bent weer online.": ["You are back online.", "Vous êtes de nouveau en ligne."],
   "Je toestel lijkt offline. Zet wifi of mobiele data aan en probeer opnieuw.": ["Your device seems offline. Turn on Wi-Fi or mobile data and try again.", "Votre appareil semble hors ligne. Activez le Wi-Fi ou les données mobiles et réessayez."],
   "Je bekijkt de lokale versie. De live app gebruikt HTTPS.": ["You are viewing the local version. The live app uses HTTPS.", "Vous consultez la version locale. L'application en ligne utilise HTTPS."],
   "Beveiligde HTTPS-verbinding": ["Secure HTTPS connection", "Connexion HTTPS sécurisée"],
-  "Je verbinding met EasyCodey is versleuteld.": ["Your connection to EasyCodey is encrypted.", "Votre connexion à EasyCodey est chiffrée."],
+  "Je verbinding met EASYCODEY is versleuteld.": ["Your connection to EASYCODEY is encrypted.", "Votre connexion à EASYCODEY est chiffrée."],
   "Nieuwe versie gevonden. De app wordt bijgewerkt…": ["New version found. The app is updating…", "Nouvelle version trouvée. Mise à jour de l'application…"],
   "Anonieme statistieken staan aan.": ["Anonymous statistics are on.", "Les statistiques anonymes sont activées."],
   "Anonieme statistieken staan uit.": ["Anonymous statistics are off.", "Les statistiques anonymes sont désactivées."],
@@ -421,8 +421,8 @@ const PAIRS = {
   "Delen lukt hier niet. Kopieer de link uit de adresbalk.": ["Sharing is not available here. Copy the link from the address bar.", "Le partage n'est pas disponible ici. Copiez le lien dans la barre d'adresse."],
   "Deel je voortgang": ["Share your progress", "Partagez votre progression"],
   "Deel je diploma": ["Share your diploma", "Partagez votre diplôme"],
-  "Doe mee met EasyCodey.": ["Join EasyCodey.", "Rejoignez EasyCodey."],
-  "EasyCodey — Leer JavaScript door te bouwen": ["EasyCodey — Learn JavaScript by building", "EasyCodey — Apprenez JavaScript en créant"],
+  "Doe mee met EASYCODEY.": ["Join EASYCODEY.", "Rejoignez EASYCODEY."],
+  "EASYCODEY — Leer Python door te bouwen": ["EASYCODEY — Learn Python by building", "EASYCODEY — Apprenez Python en créant"],
   "Je voortgang, eigen projecten en editor-code staan klaar. Je coach is één tik weg.": ["Your progress, own projects and editor code are ready. Your coach is one tap away.", "Votre progression, vos projets et votre code sont prêts. Votre coach est à un clic."],
   "Rekenen en variabelen": ["Arithmetic and variables", "Calculs et variables"],
   "Lijsten en sorteren": ["Lists and sorting", "Listes et tri"],
@@ -435,14 +435,14 @@ const PAIRS = {
   "een verrassend beginnersproject": ["a surprising beginner project", "un projet débutant surprenant"],
   "Toon wachtwoord": ["Show password", "Afficher le mot de passe"],
 
-  /* --- foutmeldingen javascript --- */
+  /* --- foutmeldingen python --- */
   "Er ging iets mis": ["Something went wrong", "Une erreur s'est produite"],
   "De code is niet geldig (SyntaxError)": ["The code is not valid (SyntaxError)", "Le code n'est pas valide (SyntaxError)"],
-  "De regel is geen geldige JavaScript (SyntaxError)": ["The line is not valid JavaScript (SyntaxError)", "La ligne n'est pas du JavaScript valide (SyntaxError)"],
+  "De regel is geen geldige Python (SyntaxError)": ["The line is not valid Python (SyntaxError)", "La ligne n'est pas du Python valide (SyntaxError)"],
   "Haakje of aanhalingsteken vergeten (SyntaxError)": ["Missing bracket or quote (SyntaxError)", "Parenthèse ou guillemet manquant (SyntaxError)"],
   "De inspringing klopt niet (IndentationError)": ["The indentation is wrong (IndentationError)", "L'indentation est incorrecte (IndentationError)"],
   "Te veel inspringing (IndentationError)": ["Too much indentation (IndentationError)", "Trop d'indentation (IndentationError)"],
-  "Deze regel staat verder naar rechts dan JavaScript verwacht.": ["This line is further right than JavaScript expects.", "Cette ligne est plus à droite que prévu par JavaScript."],
+  "Deze regel staat verder naar rechts dan Python verwacht.": ["This line is further right than Python expects.", "Cette ligne est plus à droite que prévu par Python."],
   "Zet de regel eronder 4 spaties naar rechts. Gebruik spaties, geen tabs.": ["Indent the line below by 4 spaces. Use spaces, not tabs.", "Décalez la ligne suivante de 4 espaces. Utilisez des espaces, pas des tabulations."],
   "Gebruik altijd 4 spaties per niveau en meng geen tabs met spaties.": ["Always use 4 spaces per level and don't mix tabs with spaces.", "Utilisez toujours 4 espaces par niveau et ne mélangez pas tabulations et espaces."],
   "Haal de extra spaties weg, zodat de regel op dezelfde hoogte staat als de code eromheen.": ["Remove the extra spaces so the line lines up with the surrounding code.", "Supprimez les espaces supplémentaires pour aligner la ligne avec le code environnant."],
@@ -450,14 +450,14 @@ const PAIRS = {
   "Controleer dubbele punten, komma's, haakjes en aanhalingstekens. Let ook op een Nederlandse komma in plaats van een punt.": ["Check colons, commas, brackets and quotes. Also watch for a comma instead of a decimal point.", "Vérifiez les deux-points, virgules, crochets et guillemets. Attention aussi à une virgule à la place d'un point décimal."],
   "Tel de haakjes en aanhalingstekens op de genoemde regel. Elk haakje dat opengaat, moet ook weer dicht.": ["Count the brackets and quotes on the mentioned line. Every opening bracket must close again.", "Comptez les parenthèses et guillemets sur la ligne indiquée. Chaque ouverture doit être refermée."],
   "Kijk naar de regel die genoemd wordt en naar de regel erboven. Test daarna opnieuw.": ["Look at the mentioned line and the one above it. Then test again.", "Regardez la ligne indiquée et celle du dessus. Testez ensuite à nouveau."],
-  "Lees de laatste regel van de foutmelding. Daar staat meestal wat JavaScript niet begrijpt.": ["Read the last line of the error. It usually says what JavaScript does not understand.", "Lisez la dernière ligne de l'erreur. Elle indique généralement ce que JavaScript ne comprend pas."],
+  "Lees de laatste regel van de foutmelding. Daar staat meestal wat Python niet begrijpt.": ["Read the last line of the error. It usually says what Python does not understand.", "Lisez la dernière ligne de l'erreur. Elle indique généralement ce que Python ne comprend pas."],
   "Lees de laatste regel van de technische foutmelding. Kijk naar de genoemde regel en test daarna opnieuw.": ["Read the last line of the technical error. Look at the mentioned line and test again.", "Lisez la dernière ligne de l'erreur technique. Regardez la ligne indiquée et testez à nouveau."],
-  "JavaScript kan deze regel niet lezen.": ["JavaScript cannot read this line.", "JavaScript ne peut pas lire cette ligne."],
-  "Er staat een teken of woord dat JavaScript op deze plek niet verwacht. Kijk naar de regel zelf en naar de regel erboven.": ["There is a character or word JavaScript does not expect here. Look at the line itself and the one above it.", "Il y a un caractère ou un mot que JavaScript n'attend pas ici. Regardez la ligne et celle du dessus."],
+  "Python kan deze regel niet lezen.": ["Python cannot read this line.", "Python ne peut pas lire cette ligne."],
+  "Er staat een teken of woord dat Python op deze plek niet verwacht. Kijk naar de regel zelf en naar de regel erboven.": ["There is a character or word Python does not expect here. Look at the line itself and the one above it.", "Il y a un caractère ou un mot que Python n'attend pas ici. Regardez la ligne et celle du dessus."],
   "De soorten waarden kloppen niet (TypeError)": ["The value types do not match (TypeError)", "Les types de valeurs ne correspondent pas (TypeError)"],
   "Twee soorten waarden passen niet bij elkaar (TypeError)": ["Two kinds of values do not go together (TypeError)", "Deux types de valeurs ne vont pas ensemble (TypeError)"],
   "Tekst en getal opgeteld (TypeError)": ["Text and number added together (TypeError)", "Texte et nombre additionnés (TypeError)"],
-  "Je plakt tekst en een getal aan elkaar met +. JavaScript wil dan aan beide kanten tekst.": ["You join text and a number with +. JavaScript wants text on both sides.", "Vous concaténez du texte et un nombre avec +. JavaScript veut du texte des deux côtés."],
+  "Je plakt tekst en een getal aan elkaar met +. Python wil dan aan beide kanten tekst.": ["You join text and a number with +. Python wants text on both sides.", "Vous concaténez du texte et un nombre avec +. Python veut du texte des deux côtés."],
   "Dit is geen functie (TypeError)": ["This is not a function (TypeError)", "Ceci n'est pas une fonction (TypeError)"],
   "Deze functie hoort niet bij dit soort waarde (TypeError)": ["This function does not belong to this kind of value (TypeError)", "Cette fonction ne convient pas à ce type de valeur (TypeError)"],
   "Je gebruikt een functie die niet bij dit soort waarde hoort.": ["You are using a function that does not belong to this kind of value.", "Vous utilisez une fonction qui ne convient pas à ce type de valeur."],
@@ -468,7 +468,7 @@ const PAIRS = {
   "De waarde klopt niet (ValueError)": ["The value is wrong (ValueError)", "La valeur est incorrecte (ValueError)"],
   "Dit is geen getal (ValueError)": ["This is not a number (ValueError)", "Ceci n'est pas un nombre (ValueError)"],
   "Dit is geen kommagetal (ValueError)": ["This is not a decimal number (ValueError)", "Ceci n'est pas un nombre décimal (ValueError)"],
-  "JavaScript kon de tekst niet omzetten naar een getal met float().": ["JavaScript could not convert the text to a number with float().", "JavaScript n'a pas pu convertir le texte en nombre avec float()."],
+  "Python kon de tekst niet omzetten naar een getal met float().": ["Python could not convert the text to a number with float().", "Python n'a pas pu convertir le texte en nombre avec float()."],
   "Gebruik een punt in plaats van een komma, bijvoorbeeld `1.5`, of vervang eerst de komma door een punt.": ["Use a point instead of a comma, e.g. `1.5`, or replace the comma with a point first.", "Utilisez un point au lieu d'une virgule, par exemple `1.5`, ou remplacez d'abord la virgule par un point."],
   "Controleer wat de gebruiker invult of wat er in de variabele zit. Gebruik zo nodig try en except ValueError.": ["Check what the user enters or what is in the variable. Use try and except ValueError if needed.", "Vérifiez ce que l'utilisateur saisit ou ce que contient la variable. Utilisez try et except ValueError si nécessaire."],
   "Vraag alleen om een getal, of vang de fout op met try en except ValueError.": ["Only ask for a number, or catch the error with try and except ValueError.", "Demandez uniquement un nombre, ou interceptez l'erreur avec try et except ValueError."],
@@ -476,7 +476,7 @@ const PAIRS = {
   "Je probeert meer waarden in variabelen te stoppen dan er beschikbaar zijn.": ["You are trying to put more values into variables than are available.", "Vous essayez d'affecter plus de valeurs à des variables qu'il n'y en a."],
   "Naam nog geen waarde (UnboundLocalError)": ["Name has no value yet (UnboundLocalError)", "Le nom n'a pas encore de valeur (UnboundLocalError)"],
   "Je gebruikt een variabele in een functie voordat je hem daar een waarde geeft.": ["You use a variable in a function before giving it a value there.", "Vous utilisez une variable dans une fonction avant de lui donner une valeur."],
-  "Deze naam is voorbehouden voor de eigenaar van EasyCodey.": ["This name is reserved for the owner of EasyCodey.", "Ce nom est réservé au propriétaire d'EasyCodey."],
+  "Deze naam is voorbehouden voor de eigenaar van EASYCODEY.": ["This name is reserved for the owner of EASYCODEY.", "Ce nom est réservé au propriétaire d'EASYCODEY."],
   "Niet aan deze naam toewijzen (SyntaxError)": ["Cannot assign to this name (SyntaxError)", "Impossible d'assigner ce nom (SyntaxError)"],
   "Deze sleutel staat niet in de dictionary (KeyError)": ["This key is not in the dictionary (KeyError)", "Cette clé n'est pas dans le dictionnaire (KeyError)"],
   "Je zoekt een sleutel op die niet in de dictionary staat.": ["You are looking up a key that is not in the dictionary.", "Vous cherchez une clé qui n'est pas dans le dictionnaire."],
@@ -490,7 +490,7 @@ const PAIRS = {
   "De functie roept zichzelf te vaak aan (RecursionError)": ["The function calls itself too often (RecursionError)", "La fonction s'appelle trop souvent (RecursionError)"],
   "Een functie blijft zichzelf aanroepen en stopt nooit.": ["A function keeps calling itself and never stops.", "Une fonction continue de s'appeler elle-même et ne s'arrête jamais."],
   "Deze module is niet gevonden (ModuleNotFoundError)": ["This module was not found (ModuleNotFoundError)", "Ce module est introuvable (ModuleNotFoundError)"],
-  "JavaScript vindt een module of onderdeel niet.": ["JavaScript cannot find a module or part of one.", "JavaScript ne trouve pas un module ou une de ses parties."],
+  "Python vindt een module of onderdeel niet.": ["Python cannot find a module or part of one.", "Python ne trouve pas un module ou une de ses parties."],
   "Het bestand is niet gevonden (FileNotFoundError)": ["The file was not found (FileNotFoundError)", "Le fichier est introuvable (FileNotFoundError)"],
   "Het bestand staat niet op de plek die je opgeeft.": ["The file is not at the location you specify.", "Le fichier n'est pas à l'emplacement indiqué."],
   "Het bestand staat niet op de plek die je opgeeft. Controleer de naam, de map en of je het bestand eerst hebt gemaakt.": ["The file is not at the location you specify. Check the name, folder and whether you created the file first.", "Le fichier n'est pas à l'emplacement indiqué. Vérifiez le nom, le dossier et si vous avez d'abord créé le fichier."],
@@ -501,11 +501,11 @@ const PAIRS = {
   "Het programma gebruikt te veel geheugen (MemoryError)": ["The program uses too much memory (MemoryError)", "Le programme utilise trop de mémoire (MemoryError)"],
   "Je maakt iets heel groots, bijvoorbeeld een lijst die steeds maar blijft groeien.": ["You are making something very large, e.g. a list that keeps growing.", "Vous créez quelque chose de très grand, par exemple une liste qui grossit sans cesse."],
   "Maak de lijst kleiner of stop met herhalen zodra je klaar bent.": ["Make the list smaller or stop repeating once you are done.", "Réduisez la liste ou arrêtez de répéter une fois terminé."],
-  "JavaScript stopte met een fout die niet in een standaardcategorie past.": ["JavaScript stopped with an error that does not fit a standard category.", "JavaScript s'est arrêté avec une erreur qui ne correspond à aucune catégorie standard."],
+  "Python stopte met een fout die niet in een standaardcategorie past.": ["Python stopped with an error that does not fit a standard category.", "Python s'est arrêté avec une erreur qui ne correspond à aucune catégorie standard."],
   "Controleer of je de juiste functienaam gebruikt en of je geen variabele dezelfde naam hebt gegeven.": ["Check that you use the right function name and that no variable has the same name.", "Vérifiez que vous utilisez le bon nom de fonction et qu'aucune variable ne porte le même nom."],
   "Controleer de spelling en zet de regel waarin je de variabele maakt boven de regel waar je hem gebruikt.": ["Check the spelling and put the line where you create the variable above the line where you use it.", "Vérifiez l'orthographe et placez la ligne de création de la variable avant celle où vous l'utilisez."],
-  "JavaScript kent een naam in je code nog niet. Meestal staat er een typfout, of je gebruikt de variabele te vroeg.": ["JavaScript does not yet know a name in your code. Usually there is a typo or you use the variable too early.", "JavaScript ne connaît pas encore un nom dans votre code. Il y a souvent une faute ou vous utilisez la variable trop tôt."],
-  "JavaScript kent een naam niet. Meestal is de variabele nog niet gemaakt, staat er een typfout, of gebruik je hem vóór de regel waarin je hem maakt.": ["JavaScript does not know a name. Usually the variable was not created yet, there is a typo, or you use it before the line that creates it.", "JavaScript ne connaît pas un nom. Généralement, la variable n'a pas encore été créée, il y a une faute, ou vous l'utilisez avant sa création."],
+  "Python kent een naam in je code nog niet. Meestal staat er een typfout, of je gebruikt de variabele te vroeg.": ["Python does not yet know a name in your code. Usually there is a typo or you use the variable too early.", "Python ne connaît pas encore un nom dans votre code. Il y a souvent une faute ou vous utilisez la variable trop tôt."],
+  "Python kent een naam niet. Meestal is de variabele nog niet gemaakt, staat er een typfout, of gebruik je hem vóór de regel waarin je hem maakt.": ["Python does not know a name. Usually the variable was not created yet, there is a typo, or you use it before the line that creates it.", "Python ne connaît pas un nom. Généralement, la variable n'a pas encore été créée, il y a une faute, ou vous l'utilisez avant sa création."],
 
   /* --- eigenaar --- */
   "eigenaar": ["owner", "propriétaire"],
@@ -524,13 +524,13 @@ const PAIRS = {
   "Contact": ["Contact", "Contact"],
   "Wissel licht/donker thema": ["Switch light/dark theme", "Changer le thème clair/sombre"],
   "Taal wisselen": ["Switch language", "Changer de langue"],
-  "EasyCodey — leren door te bouwen. Optioneel account, geen reclame.": ["EasyCodey — learn by building. Optional account, no ads.", "EasyCodey — apprenez en créant. Compte facultatif, pas de publicité."],
+  "EASYCODEY — leren door te bouwen. Optioneel account, geen reclame.": ["EASYCODEY — learn by building. Optional account, no ads.", "EASYCODEY — apprenez en créant. Compte facultatif, pas de publicité."],
   "Je voortgang en eigen projecten worden lokaal in je browser opgeslagen.": ["Your progress and own projects are stored locally in your browser.", "Votre progression et vos projets sont enregistrés localement dans votre navigateur."],
   "Beveiligde verbinding": ["Secure connection", "Connexion sécurisée"],
   "Geen advertenties of trackers": ["No ads or trackers", "Pas de publicité ni de traceurs"],
   "Je gegevens blijven op dit apparaat": ["Your data stays on this device", "Vos données restent sur cet appareil"],
   "⌨ Programmeer zelf": ["⌨ Code yourself", "⌨ Codez vous-même"],
-  "▶ Probeer JavaScript": ["▶ Try JavaScript", "▶ Essayez JavaScript"],
+  "▶ Probeer Python": ["▶ Try Python", "▶ Essayez Python"],
   "⬇ Android-app": ["⬇ Android app", "⬇ Application Android"],
   "✉ Contact": ["✉ Contact", "✉ Contact"],
   "🔒 Privacy": ["🔒 Privacy", "🔒 Confidentialité"],
@@ -569,7 +569,7 @@ const PAIRS = {
   "De beheerder kan de AI achter een toegangscode zetten.": ["The admin can put the AI behind an access code.", "L'administrateur peut protéger l'IA par un code d'accès."],
   "Opslaan": ["Save", "Enregistrer"],
   "Jouw gegevens op dit toestel": ["Your data on this device", "Vos données sur cet appareil"],
-  "EasyCodey bewaart je voortgang, je code, je gesprek en je account alleen in deze browser. Er is geen server die meeleest. Hieronder zie je precies wat er staat.": ["EasyCodey stores your progress, code, conversation and account only in this browser. No server is reading along. Below you see exactly what is stored.", "EasyCodey enregistre votre progression, votre code, votre conversation et votre compte uniquement dans ce navigateur. Aucun serveur ne lit ces données. Vous voyez ci-dessous exactement ce qui est enregistré."],
+  "EASYCODEY bewaart je voortgang, je code, je gesprek en je account alleen in deze browser. Er is geen server die meeleest. Hieronder zie je precies wat er staat.": ["EASYCODEY stores your progress, code, conversation and account only in this browser. No server is reading along. Below you see exactly what is stored.", "EASYCODEY enregistre votre progression, votre code, votre conversation et votre compte uniquement dans ce navigateur. Aucun serveur ne lit ces données. Vous voyez ci-dessous exactement ce qui est enregistré."],
   "Overzicht laden…": ["Loading overview…", "Chargement de l'aperçu…"],
   "🧹 Al mijn gegevens wissen": ["🧹 Clear all my data", "🧹 Effacer toutes mes données"],
   "Lees het privacybeleid": ["Read the privacy policy", "Lire la politique de confidentialité"],
@@ -594,10 +594,10 @@ const PAIRS = {
   "Gekopieerd!": ["Copied!", "Copié !"],
   "Verberg": ["Hide", "Masquer"],
   "Toon": ["Show", "Afficher"],
-  "Niet gevonden — EasyCodey": ["Not found — EasyCodey", "Introuvable — EasyCodey"],
-  "Beheer — EasyCodey": ["Manage — EasyCodey", "Gérer — EasyCodey"],
-  "Leerpad — EasyCodey": ["Learning path — EasyCodey", "Parcours d'apprentissage — EasyCodey"],
-  "Programmeren — EasyCodey": ["Coding — EasyCodey", "Programmation — EasyCodey"],
+  "Niet gevonden — EASYCODEY": ["Not found — EASYCODEY", "Introuvable — EASYCODEY"],
+  "Beheer — EASYCODEY": ["Manage — EASYCODEY", "Gérer — EASYCODEY"],
+  "Leerpad — EASYCODEY": ["Learning path — EASYCODEY", "Parcours d'apprentissage — EASYCODEY"],
+  "Programmeren — EASYCODEY": ["Coding — EASYCODEY", "Programmation — EASYCODEY"],
   "Mededeling sluiten": ["Dismiss notice", "Fermer la notification"],
   "Naar alle projecten": ["Go to all projects", "Voir tous les projets"],
 
@@ -619,9 +619,9 @@ const PAIRS = {
   "Leg dit simpeler uit.": ["Explain this more simply.", "Explique ça plus simplement."],
   "Waarom gaat dit mis?": ["Why is this going wrong?", "Pourquoi est-ce que ça ne marche pas ?"],
   "Geef de kleinste fix.": ["Give the smallest fix.", "Donne la correction minimale."],
-  "EasyCoach praat met je mee, geeft eerst antwoord in gewone taal en kijkt mee met je project, stap en code. Spraak gaat via je browser; EasyCodey slaat je stem niet op. AI kan fouten maken. Test je code altijd zelf. Je bericht gaat alleen naar de AI-dienst als de online coach aan staat.": [
-    "EasyCoach chats with you, answers in plain language first and follows your project, step and code. Speech goes through your browser; EasyCodey does not store your voice. AI can make mistakes. Always test your code. Your message is only sent to the AI service when the online coach is on.",
-    "EasyCoach discute avec toi, répond d'abord en langage clair et suit ton projet, ton étape et ton code. La voix passe par ton navigateur ; EasyCodey ne stocke pas ta voix. L'IA peut se tromper. Teste toujours ton code. Ton message n'est envoyé au service IA que lorsque le coach en ligne est actif."
+  "EasyCoach praat met je mee, geeft eerst antwoord in gewone taal en kijkt mee met je project, stap en code. Spraak gaat via je browser; EASYCODEY slaat je stem niet op. AI kan fouten maken. Test je code altijd zelf. Je bericht gaat alleen naar de AI-dienst als de online coach aan staat.": [
+    "EasyCoach chats with you, answers in plain language first and follows your project, step and code. Speech goes through your browser; EASYCODEY does not store your voice. AI can make mistakes. Always test your code. Your message is only sent to the AI service when the online coach is on.",
+    "EasyCoach discute avec toi, répond d'abord en langage clair et suit ton projet, ton étape et ton code. La voix passe par ton navigateur ; EASYCODEY ne stocke pas ta voix. L'IA peut se tromper. Teste toujours ton code. Ton message n'est envoyé au service IA que lorsque le coach en ligne est actif."
   ],
 
   /* --- gericht oefenen / slimme herhaling --- */
@@ -640,11 +640,11 @@ const PAIRS = {
     "Your difficult steps are not due yet. Come back later or view them all.",
     "Tes étapes difficiles ne sont pas encore dues. Reviens plus tard ou vois-les toutes."
   ],
-  "Er zijn nog geen lastige stappen. Voer code uit in de JavaScript-ruimte; als een stap fout gaat, komt hij hier terecht.": [
-    "There are no difficult steps yet. Run code in the JavaScript space; if a step fails, it will appear here.",
-    "Il n'y a pas encore d'étapes difficiles. Exécute du code dans l'espace JavaScript ; si une étape échoue, elle apparaîtra ici."
+  "Er zijn nog geen lastige stappen. Voer code uit in de Python-ruimte; als een stap fout gaat, komt hij hier terecht.": [
+    "There are no difficult steps yet. Run code in the Python space; if a step fails, it will appear here.",
+    "Il n'y a pas encore d'étapes difficiles. Exécute du code dans l'espace Python ; si une étape échoue, elle apparaîtra ici."
   ],
-  "EasyCodey · gericht oefenen": ["EasyCodey · focused practice", "EasyCodey · entraînement ciblé"],
+  "EASYCODEY · gericht oefenen": ["EASYCODEY · focused practice", "EASYCODEY · entraînement ciblé"],
   "Voortgang van deze oefensessie": ["Progress in this session", "Progression de cette séance"],
   "stappen in deze sessie": ["steps in this session", "étapes dans cette séance"],
   "Nu aan de beurt": ["Up next", "À toi de jouer"],
@@ -674,9 +674,9 @@ const PAIRS = {
   "Lijst met lastige stappen gewist.": ["Difficult steps list cleared.", "Liste des étapes difficiles effacée."],
   "🎯 Oefen dit project": ["🎯 Practise this project", "🎯 Entraîne-toi sur ce projet"],
   "Voortgang per concept": ["Progress per concept", "Progression par concept"],
-  "Zo zie je welke onderdelen van JavaScript al goed gaan en welke nog aandacht nodig hebben.": [
-    "See which JavaScript topics are going well and which ones still need attention.",
-    "Vois quels sujets JavaScript vont bien et lesquels nécessitent encore de l'attention."
+  "Zo zie je welke onderdelen van Python al goed gaan en welke nog aandacht nodig hebben.": [
+    "See which Python topics are going well and which ones still need attention.",
+    "Vois quels sujets Python vont bien et lesquels nécessitent encore de l'attention."
   ],
   "Nog geen concepten gemeten. Begin met een project en vink stappen af.": [
     "No concepts measured yet. Start a project and tick off steps.",
@@ -692,9 +692,9 @@ const PAIRS = {
     "Everything that was hard is not due right now. Nice work!",
     "Tout ce qui était difficile n'est pas à revoir maintenant. Bravo !"
   ],
-  "Nog geen lastige stappen. Voer code uit in de JavaScript-ruimte; een foutmelding zet de stap hier automatisch bij.": [
-    "No difficult steps yet. Run code in the JavaScript space; an error adds the step here automatically.",
-    "Aucune étape difficile. Exécute du code dans l'espace JavaScript ; une erreur ajoute l'étape ici automatiquement."
+  "Nog geen lastige stappen. Voer code uit in de Python-ruimte; een foutmelding zet de stap hier automatisch bij.": [
+    "No difficult steps yet. Run code in the Python space; an error adds the step here automatically.",
+    "Aucune étape difficile. Exécute du code dans l'espace Python ; une erreur ajoute l'étape ici automatiquement."
   ],
   "Oefen nu": ["Practise now", "Entraîne-toi maintenant"],
   "Exporteer lijst": ["Export list", "Exporter la liste"],
@@ -714,7 +714,7 @@ const PAIRS = {
   "Toon de code": ["Show the code", "Voir le code"],
   "Antwoord": ["Answer", "Réponse"],
   "Sessie afsluiten": ["Finish session", "Terminer la séance"],
-  "EasyCodey · sessie klaar": ["EasyCodey · session complete", "EasyCodey · séance terminée"],
+  "EASYCODEY · sessie klaar": ["EASYCODEY · session complete", "EASYCODEY · séance terminée"],
   "Mooi gewerkt!": ["Nice work!", "Bravo !"],
   "Je hebt weer een paar stappen geoefend. Elke korte sessie helpt.": [
     "You practised a few more steps. Every short session helps.",
@@ -734,12 +734,12 @@ const PAIRS = {
   "Ik denk aan een getal tussen 1 en 100.": ["I'm thinking of a number between 1 and 100.", "Je pense à un nombre entre 1 et 100."],
   "Tip: begin in het midden (50) en halveer steeds.": ["Tip: start in the middle (50) and keep halving.", "Astuce : commencez au milieu (50) et divisez par deux à chaque fois."],
   "in je browser. De eerste keer wordt ongeveer 10 MB geladen.": ["in your browser. The first time, about 10 MB is loaded.", "dans votre navigateur. La première fois, environ 10 Mo sont chargés."],
-  ". De eerste keer wordt JavaScript in je browser geladen\n        (ongeveer 10 MB). Je code wordt niet naar een server gestuurd.": [". The first time, JavaScript is loaded in your browser (about 10 MB). Your code is not sent to a server.", ". La première fois, JavaScript est chargé dans votre navigateur (environ 10 Mo). Votre code n'est pas envoyé à un serveur."],
+  ". De eerste keer wordt Python in je browser geladen\n        (ongeveer 10 MB). Je code wordt niet naar een server gestuurd.": [". The first time, Python is loaded in your browser (about 10 MB). Your code is not sent to a server.", ". La première fois, Python est chargé dans votre navigateur (environ 10 Mo). Votre code n'est pas envoyé à un serveur."],
   "Bouw het echt.": ["Build it for real.", "Construisez-le pour de vrai."],
   "# Jij kiest, wij leggen uit.": ["# You choose, we explain.", "# Vous choisissez, nous expliquons."],
 
-  /* --- dagelijkse JavaScript-uitdaging --- */
-  "Dagelijkse JavaScript-uitdaging": ["Daily JavaScript challenge", "Défi JavaScript du jour"],
+  /* --- dagelijkse Python-uitdaging --- */
+  "Dagelijkse Python-uitdaging": ["Daily Python challenge", "Défi Python du jour"],
   "Elke dag één kleine puzzel. Antwoord en je leerserie groeit.": [
     "One small puzzle every day. Answer it and your streak grows.",
     "Une petite énigme chaque jour. Réponds et ta série grandit."
@@ -785,13 +785,13 @@ const PAIRS = {
   "Commentaar": ["Comments", "Commentaires"],
 
   /* --- dagelijkse puzzels: uitleg --- */
-  "JavaScript doet eerst 3 * 4 = 12 en telt daarna 2 op. Het antwoord is 14.": [
-    "JavaScript first does 3 * 4 = 12, then adds 2. The answer is 14.",
-    "JavaScript fait d'abord 3 * 4 = 12, puis ajoute 2. La réponse est 14."
+  "Python doet eerst 3 * 4 = 12 en telt daarna 2 op. Het antwoord is 14.": [
+    "Python first does 3 * 4 = 12, then adds 2. The answer is 14.",
+    "Python fait d'abord 3 * 4 = 12, puis ajoute 2. La réponse est 14."
   ],
-  "Met + plak je twee teksten aan elkaar. Samen wordt dat JavaScript.": [
-    "With + you glue two texts together. Together they become JavaScript.",
-    "Avec +, tu colles deux textes ensemble. Ensemble, ils forment JavaScript."
+  "Met + plak je twee teksten aan elkaar. Samen wordt dat Python.": [
+    "With + you glue two texts together. Together they become Python.",
+    "Avec +, tu colles deux textes ensemble. Ensemble, ils forment Python."
   ],
   "range(3) geeft 0, 1 en 2. Het getal 3 zelf zit er niet bij.": [
     "range(3) gives 0, 1 and 2. The number 3 itself is not included.",
@@ -853,9 +853,9 @@ const PAIRS = {
     "% gives the remainder. 10 divided by 3 is 3 with remainder 1.",
     "% donne le reste. 10 divisé par 3 donne 3 avec un reste de 1."
   ],
-  "Een regel die met # begint is commentaar. JavaScript slaat hem over.": [
-    "A line starting with # is a comment. JavaScript skips it.",
-    "Une ligne qui commence par # est un commentaire. JavaScript l'ignore."
+  "Een regel die met # begint is commentaar. Python slaat hem over.": [
+    "A line starting with # is a comment. Python skips it.",
+    "Une ligne qui commence par # est un commentaire. Python l'ignore."
   ],
 
   /* --- XP, levels en badges --- */
@@ -917,14 +917,14 @@ const PAIRS = {
   "Een week volgehouden": ["A full week", "Une semaine entière"],
   "Zeven dagen na elkaar geoefend.": ["Practised seven days in a row.", "Tu t'es entraîné sept jours de suite."],
   "Vijf uitdagingen": ["Five challenges", "Cinq défis"],
-  "Vijf dagelijkse JavaScript-uitdagingen opgelost.": [
-    "Five daily JavaScript challenges solved.",
-    "Cinq défis JavaScript du jour résolus."
+  "Vijf dagelijkse Python-uitdagingen opgelost.": [
+    "Five daily Python challenges solved.",
+    "Cinq défis Python du jour résolus."
   ],
   "Twintig uitdagingen": ["Twenty challenges", "Vingt défis"],
-  "Twintig dagelijkse JavaScript-uitdagingen opgelost.": [
-    "Twenty daily JavaScript challenges solved.",
-    "Vingt défis JavaScript du jour résolus."
+  "Twintig dagelijkse Python-uitdagingen opgelost.": [
+    "Twenty daily Python challenges solved.",
+    "Vingt défis Python du jour résolus."
   ],
   "Eerste duel": ["First duel", "Premier duel"],
   "Je eerste snelheidsduel gespeeld.": ["You played your first speed duel.", "Tu as joué ton premier duel de vitesse."],
@@ -998,26 +998,26 @@ const PAIRS = {
     "The QR code could not be loaded. Email us for a code.",
     "Le QR n'a pas pu être chargé. Écris-nous pour un code."
   ],
-  "Betaal-QR voor EasyCodey Pro": ["Payment QR for EasyCodey Pro", "QR de paiement pour EasyCodey Pro"],
-  "Doneer-QR voor EasyCodey": ["Donation QR for EasyCodey", "QR de don pour EasyCodey"],
+  "Betaal-QR voor EASYCODEY Pro": ["Payment QR for EASYCODEY Pro", "QR de paiement pour EASYCODEY Pro"],
+  "Doneer-QR voor EASYCODEY": ["Donation QR for EASYCODEY", "QR de don pour EASYCODEY"],
   "Scan met je bankapp": ["Scan with your banking app", "Scanne avec ton app bancaire"],
   "De QR kon niet geladen worden. Gebruik de doneerknop.": [
     "The QR code could not be loaded. Use the donate button.",
     "Le QR n'a pas pu être chargé. Utilise le bouton de don."
   ],
   "Meer over doneren": ["More about donating", "En savoir plus sur les dons"],
-  "Steun EasyCodey": ["Support EasyCodey", "Soutenir EasyCodey"],
-  "EasyCodey blijft gratis voor iedereen. Een donatie helpt om de site online te houden en nieuwe projecten te maken.": [
-    "EasyCodey stays free for everyone. A donation helps keep the site online and create new projects.",
-    "EasyCodey reste gratuit pour tous. Un don aide à garder le site en ligne et à créer de nouveaux projets."
+  "Steun EASYCODEY": ["Support EASYCODEY", "Soutenir EASYCODEY"],
+  "EASYCODEY blijft gratis voor iedereen. Een donatie helpt om de site online te houden en nieuwe projecten te maken.": [
+    "EASYCODEY stays free for everyone. A donation helps keep the site online and create new projects.",
+    "EASYCODEY reste gratuit pour tous. Un don aide à garder le site en ligne et à créer de nouveaux projets."
   ],
   "Naam": ["Name", "Nom"],
   "IBAN": ["IBAN", "IBAN"],
   "Bedrag": ["Amount", "Montant"],
   "Mededeling": ["Message", "Communication"],
-  "EasyCodey Pro maand": ["EasyCodey Pro monthly", "EasyCodey Pro mensuel"],
-  "EasyCodey Pro jaar": ["EasyCodey Pro yearly", "EasyCodey Pro annuel"],
-  "EasyCodey Pro levenslang": ["EasyCodey Pro lifetime", "EasyCodey Pro à vie"],
+  "EASYCODEY Pro maand": ["EASYCODEY Pro monthly", "EASYCODEY Pro mensuel"],
+  "EASYCODEY Pro jaar": ["EASYCODEY Pro yearly", "EASYCODEY Pro annuel"],
+  "EASYCODEY Pro levenslang": ["EASYCODEY Pro lifetime", "EASYCODEY Pro à vie"],
   "Toegangscode activeren": ["Activate access code", "Activer un code d'accès"],
   "Heb je al een code gekregen? Vul hem hier in. De code begint met ECY.": [
     "Already received a code? Enter it here. The code starts with ECY.",
@@ -1076,9 +1076,9 @@ const PAIRS = {
     "A personal certificate you can print or share.",
     "Un certificat personnel que tu peux imprimer ou partager."
   ],
-  "De editor en JavaScript in je browser blijven gratis, ook zonder Pro.": [
-    "The editor and JavaScript in your browser stay free, even without Pro.",
-    "L'éditeur et JavaScript dans ton navigateur restent gratuits, même sans Pro."
+  "De editor en Python in je browser blijven gratis, ook zonder Pro.": [
+    "The editor and Python in your browser stay free, even without Pro.",
+    "L'éditeur et Python dans ton navigateur restent gratuits, même sans Pro."
   ],
   "De online betaalknop wordt binnenkort toegevoegd. Scan de QR of mail ons voor een persoonlijke toegangscode.": [
     "The online payment button is coming soon. Scan the QR code or email us for a personal access code.",
@@ -1126,9 +1126,9 @@ const PAIRS = {
     "Your code is below and Pro is active right away. Keep the code safe: you can enter it again later.",
     "Ton code est ci-dessous et Pro est actif tout de suite. Conserve bien le code : tu pourras le saisir à nouveau plus tard."
   ],
-  "Stuur nu de bevestiging naar EasyCodey met deze knop. Dan weten we dat je betaling gelukt is.": [
-    "Now send the confirmation to EasyCodey with this button. That way we know your payment succeeded.",
-    "Envoie maintenant la confirmation à EasyCodey avec ce bouton. Ainsi nous savons que ton paiement a réussi."
+  "Stuur nu de bevestiging naar EASYCODEY met deze knop. Dan weten we dat je betaling gelukt is.": [
+    "Now send the confirmation to EASYCODEY with this button. That way we know your payment succeeded.",
+    "Envoie maintenant la confirmation à EASYCODEY avec ce bouton. Ainsi nous savons que ton paiement a réussi."
   ],
   "Wij ontvangen je bevestiging automatisch. Je hoeft niets te doen.": [
     "We receive your confirmation automatically. You don't need to do anything.",
@@ -1424,9 +1424,9 @@ const PAIRS = {
     "Did this challenge in {time} and scored {score} points.",
     "A fait ce défi en {time} et a marqué {score} points."
   ],
-  "{name} nodigt je uit op EasyCodey. Voeg de vriendcode toe en daag elkaar uit.": [
-    "{name} invites you to EasyCodey. Add the friend code and challenge each other.",
-    "{name} t'invite sur EasyCodey. Ajoute le code d'ami et défiez-vous."
+  "{name} nodigt je uit op EASYCODEY. Voeg de vriendcode toe en daag elkaar uit.": [
+    "{name} invites you to EASYCODEY. Add the friend code and challenge each other.",
+    "{name} t'invite sur EASYCODEY. Ajoute le code d'ami et défiez-vous."
   ],
   "{name} daagt je uit: wie vindt de drie fouten het snelst?": [
     "{name} challenges you: who finds the three mistakes fastest?",
@@ -1438,13 +1438,13 @@ const PAIRS = {
   ],
 
   /* --- paginatitels --- */
-  "Vrienden — EasyCodey": ["Friends — EasyCodey", "Amis — EasyCodey"],
-  "Duel — EasyCodey": ["Duel — EasyCodey", "Duel — EasyCodey"],
-  "Snelheidsduel — EasyCodey": ["Speed duel — EasyCodey", "Duel de vitesse — EasyCodey"],
-  "Uitslag — EasyCodey": ["Result — EasyCodey", "Résultat — EasyCodey"],
-  "Instellingen — EasyCodey": ["Settings — EasyCodey", "Paramètres — EasyCodey"],
-  "Mini-quiz — EasyCodey": ["Mini quiz — EasyCodey", "Mini-quiz — EasyCodey"],
-  "Diploma — EasyCodey": ["Certificate — EasyCodey", "Diplôme — EasyCodey"],
+  "Vrienden — EASYCODEY": ["Friends — EASYCODEY", "Amis — EASYCODEY"],
+  "Duel — EASYCODEY": ["Duel — EASYCODEY", "Duel — EASYCODEY"],
+  "Snelheidsduel — EASYCODEY": ["Speed duel — EASYCODEY", "Duel de vitesse — EASYCODEY"],
+  "Uitslag — EASYCODEY": ["Result — EASYCODEY", "Résultat — EASYCODEY"],
+  "Instellingen — EASYCODEY": ["Settings — EASYCODEY", "Paramètres — EASYCODEY"],
+  "Mini-quiz — EASYCODEY": ["Mini quiz — EASYCODEY", "Mini-quiz — EASYCODEY"],
+  "Diploma — EASYCODEY": ["Certificate — EASYCODEY", "Diplôme — EASYCODEY"],
   "badges": ["badges", "badges"],
 
   /* --- bug-jacht: duelvragen --- */
@@ -1521,23 +1521,23 @@ const PAIRS = {
     "The AI coach uses a free online service by default. You do not need an account or a key. Only your question and the project context are sent, never your progress.",
     "Le coach IA utilise par défaut un service en ligne gratuit. Vous n'avez besoin ni d'un compte ni d'une clé. Seuls votre question et le contexte du projet sont envoyés, jamais votre progression."
   ],
-  "EasyCodey blijft gratis en zonder advertenties. Een donatie helpt om nieuwe projecten en uitleg te maken.": [
-    "EasyCodey stays free and ad-free. A donation helps create new projects and explanations.",
-    "EasyCodey reste gratuit et sans publicité. Un don aide à créer de nouveaux projets et explications."
+  "EASYCODEY blijft gratis en zonder advertenties. Een donatie helpt om nieuwe projecten en uitleg te maken.": [
+    "EASYCODEY stays free and ad-free. A donation helps create new projects and explanations.",
+    "EASYCODEY reste gratuit et sans publicité. Un don aide à créer de nouveaux projets et explications."
   ],
   "Uitnodiging laden…": ["Loading invitation…", "Chargement de l'invitation…"],
   "Account laden…": ["Loading account…", "Chargement du compte…"],
-  "Kies de taal van EasyCodey. De interface en de projectlessen veranderen mee.": [
-    "Choose the language of EasyCodey. The interface and project lessons change with it.",
-    "Choisissez la langue d'EasyCodey. L'interface et les leçons des projets changent aussi."
+  "Kies de taal van EASYCODEY. De interface en de projectlessen veranderen mee.": [
+    "Choose the language of EASYCODEY. The interface and project lessons change with it.",
+    "Choisissez la langue d'EASYCODEY. L'interface et les leçons des projets changent aussi."
   ],
   "Je gegevens blijven op dit toestel. Maak af en toe een back-up, dan ben je je voortgang nooit kwijt als je je browsergeschiedenis wist.": [
     "Your data stays on this device. Make a backup now and then, so you never lose your progress if you clear your browser history.",
     "Vos données restent sur cet appareil. Faites de temps en temps une sauvegarde pour ne jamais perdre votre progression si vous effacez l'historique de votre navigateur."
   ],
-  "EasyCodey bewaart je voortgang, je code, je gesprek en je lokale account in deze browser. Hieronder zie je precies wat er op dit toestel staat.": [
-    "EasyCodey saves your progress, your code, your conversation and your local account in this browser. Below you can see exactly what is on this device.",
-    "EasyCodey enregistre votre progression, votre code, votre conversation et votre compte local dans ce navigateur. Ci-dessous, vous voyez exactement ce qui se trouve sur cet appareil."
+  "EASYCODEY bewaart je voortgang, je code, je gesprek en je lokale account in deze browser. Hieronder zie je precies wat er op dit toestel staat.": [
+    "EASYCODEY saves your progress, your code, your conversation and your local account in this browser. Below you can see exactly what is on this device.",
+    "EASYCODEY enregistre votre progression, votre code, votre conversation et votre compte local dans ce navigateur. Ci-dessous, vous voyez exactement ce qui se trouve sur cet appareil."
   ],
   "Doneren kan binnenkort ook online. Stuur ons gerust al een bericht als je wilt helpen.": [
     "Online donations are coming soon. Feel free to send us a message if you want to help.",
@@ -1546,17 +1546,17 @@ const PAIRS = {
   "Instellingen, account en app": ["Settings, account and app", "Paramètres, compte et application"],
   "☀ Licht": ["☀ Light", "☀ Clair"],
   "☾ Donker": ["☾ Dark", "☾ Sombre"],
-  "♥ Doneer aan EasyCodey": ["♥ Donate to EasyCodey", "♥ Faire un don à EasyCodey"],
+  "♥ Doneer aan EASYCODEY": ["♥ Donate to EASYCODEY", "♥ Faire un don à EASYCODEY"],
   "⚙ Instellingen": ["⚙ Settings", "⚙ Paramètres"],
   "💡 Mijn ideeën": ["💡 My ideas", "💡 Mes idées"],
   "Bug-jacht": ["Bug hunt", "Chasse aux bugs"],
   "🐞 Bug-jacht": ["🐞 Bug hunt", "🐞 Chasse aux bugs"],
-  "✦ EasyCodey Pro": ["✦ EasyCodey Pro", "✦ EasyCodey Pro"],
+  "✦ EASYCODEY Pro": ["✦ EASYCODEY Pro", "✦ EASYCODEY Pro"],
   "✦ Pro": ["✦ Pro", "✦ Pro"],
 
-  "{name} nodigt je uit op EasyCodey. Klik op de link en jullie zijn vrienden. Een account is nodig, een code niet.": [
-    "{name} invites you to EasyCodey. Click the link and you are friends. An account is required, a code is not.",
-    "{name} vous invite sur EasyCodey. Cliquez sur le lien et vous êtes amis. Un compte est nécessaire, pas de code."
+  "{name} nodigt je uit op EASYCODEY. Klik op de link en jullie zijn vrienden. Een account is nodig, een code niet.": [
+    "{name} invites you to EASYCODEY. Click the link and you are friends. An account is required, a code is not.",
+    "{name} vous invite sur EASYCODEY. Cliquez sur le lien et vous êtes amis. Un compte est nécessaire, pas de code."
   ],
   "AI-coach · toegangscode nodig": ["AI coach · access code needed", "Coach IA · code d'accès requis"],
   "Offline coach · geen internet": ["Offline coach · no internet", "Coach hors ligne · pas d'internet"],
@@ -1577,7 +1577,7 @@ const PAIRS = {
     "La copie a échoué. Sélectionnez le lien et copiez-le vous-même."
   ],
   "Uitnodigingslink gekopieerd.": ["Invite link copied.", "Lien d'invitation copié."],
-  "Uitnodiging voor EasyCodey": ["Invitation to EasyCodey", "Invitation à EasyCodey"],
+  "Uitnodiging voor EASYCODEY": ["Invitation to EASYCODEY", "Invitation à EASYCODEY"],
   "Nodig een vriend uit met één link. Je vriend maakt een account aan en jullie zijn meteen vrienden. Daarna spelen jullie dezelfde drie bugs en wint wie de fouten het snelst vindt.": [
     "Invite a friend with one link. Your friend creates an account and you are friends right away. Then you both play the same three bugs and whoever finds the mistakes fastest wins.",
     "Invitez un ami avec un seul lien. Votre ami crée un compte et vous êtes amis tout de suite. Ensuite, vous jouez aux mêmes trois bugs et celui qui trouve les erreurs le plus vite gagne."
@@ -1651,7 +1651,7 @@ const PATTERNS = [
   { re: /^(\d+) projecten helemaal afronden\.$/, en: "Complete $1 projects.", fr: "Terminez $1 projets." },
   { re: /^(\d+) projecten in hetzelfde niveau afronden\.$/, en: "Complete $1 projects at the same level.", fr: "Terminez $1 projets du même niveau." },
   { re: /^Rond (\d+) projecten in hetzelfde niveau af\.$/, en: "Complete $1 projects at the same level.", fr: "Réalisez $1 projets du même niveau." },
-  { re: /^(\d+) JavaScript-projecten met uitleg, code en een stappenplan\.\s+Bewaar je voortgang, programmeer zelf in de browser en vraag de AI-coach om hulp\.$/, en: "$1 JavaScript projects with explanations, code and a step-by-step plan. Save your progress, code yourself in the browser and ask the AI coach for help.", fr: "$1 projets JavaScript avec des explications, du code et un plan étape par étape. Enregistrez votre progression, codez vous-même dans le navigateur et demandez de l'aide au coach IA." },
+  { re: /^(\d+) Python-projecten met uitleg, code en een stappenplan\.\s+Bewaar je voortgang, programmeer zelf in de browser en vraag de AI-coach om hulp\.$/, en: "$1 Python projects with explanations, code and a step-by-step plan. Save your progress, code yourself in the browser and ask the AI coach for help.", fr: "$1 projets Python avec des explications, du code et un plan étape par étape. Enregistrez votre progression, codez vous-même dans le navigateur et demandez de l'aide au coach IA." },
   { re: /^(\d+) stappen$/, en: "$1 steps", fr: "$1 étapes" },
   { re: /^(\d+) projecten$/, en: "$1 projects", fr: "$1 projets" },
   { re: /^(\d+) keer$/, en: "$1 times", fr: "$1 fois" },

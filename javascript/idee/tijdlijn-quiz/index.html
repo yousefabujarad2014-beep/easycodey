@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>
+    if (location.hostname === "yousefabujarad2014-beep.github.io") {
+      location.replace("https://easycodey.com/" + location.pathname.replace(/^/easycodey/?/, "/") + location.search + location.hash);
+    }
+    if (location.protocol === "http:" && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
+      location.replace("https://" + location.host + location.pathname + location.search + location.hash);
+    }
+  </script>
+  <meta name="theme-color" content="#f7f5ef" />
+  <title>Tijdlijn-quiz — JavaScript-project — EASYCODEY</title>
+  <meta name="description" content="Zet historische gebeurtenissen in de juiste volgorde. Je leert data sorteren, jaartallen vergelijken en een quiz maken. Je kunt dezelfde techniek…" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="author" content="EASYCODEY" />
+  <link rel="canonical" href="https://easycodey.com/javascript/idee/tijdlijn-quiz/" />
+  <link rel="manifest" href="../../manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/icons/logo.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="../../assets/icons/icon-192.png" />
+  <meta property="og:title" content="Tijdlijn-quiz — JavaScript-project — EASYCODEY" />
+  <meta property="og:description" content="Zet historische gebeurtenissen in de juiste volgorde. Je leert data sorteren, jaartallen vergelijken en een quiz maken. Je kunt dezelfde techniek…" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://easycodey.com/javascript/idee/tijdlijn-quiz/" />
+  <meta property="og:site_name" content="EASYCODEY" />
+  <meta property="og:locale" content="nl_NL" />
+  <meta property="og:image" content="https://easycodey.com/javascript/assets/covers/onderwijs.svg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Tijdlijn-quiz — JavaScript-project — EASYCODEY" />
+  <meta name="twitter:description" content="Zet historische gebeurtenissen in de juiste volgorde. Je leert data sorteren, jaartallen vergelijken en een quiz maken. Je kunt dezelfde techniek…" />
+  <meta name="twitter:image" content="https://easycodey.com/javascript/assets/covers/onderwijs.svg" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "name": "Tijdlijn-quiz",
+      "description": "Zet historische gebeurtenissen in de juiste volgorde.",
+      "url": "https://easycodey.com/javascript/idee/tijdlijn-quiz/",
+      "image": "https://easycodey.com/javascript/assets/covers/onderwijs.svg",
+      "inLanguage": "nl-NL",
+      "learningResourceType": "Project",
+      "educationalLevel": "Gemiddeld",
+      "teaches": [
+        "sorteren",
+        "lijsten",
+        "geschiedenis",
+        "quiz"
+      ],
+      "timeRequired": "PT60M",
+      "isAccessibleForFree": true,
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "EASYCODEY",
+        "url": "https://easycodey.com/javascript/"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "EASYCODEY",
+        "url": "https://easycodey.com/javascript/"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "EUR"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "EASYCODEY",
+          "item": "https://easycodey.com/javascript/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Alle projecten",
+          "item": "https://easycodey.com/javascript/projecten/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Tijdlijn-quiz",
+          "item": "https://easycodey.com/javascript/idee/tijdlijn-quiz/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <link rel="preload" href="../../assets/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="../../assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="../../styles.css" />
+  <script>
+    (function () {
+      try {
+        var raw = localStorage.getItem("easycodey.v1") || localStorage.getItem("easycode.v1");
+        var stored = raw ? JSON.parse(raw).theme : null;
+        var dark = stored === "dark" || (!stored && window.matchMedia("(prefers-color-scheme: dark)").matches);
+        document.documentElement.dataset.theme = dark ? "dark" : "light";
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute("content", dark ? "#12110f" : "#f7f5ef");
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute("content", dark ? "#12110f" : "#f7f5ef");
+      } catch (error) {}
+    })();
+  </script>
+</head>
+<body>
+  <div class="page-glow" aria-hidden="true"></div>
+  <a class="skip-link" href="#main">Naar de inhoud</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="logo" href="../../../" aria-label="EASYCODEY home">
+        <span class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 44 44" width="24" height="24" fill="none">
+            <text x="20" y="31" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="27" font-weight="500" fill="currentColor">E</text>
+            <circle cx="33.5" cy="11.5" r="2.3" fill="#e3bd6a"></circle>
+          </svg>
+        </span>
+        <span class="logo-text">EASY<strong>CODEY</strong></span>
+      </a>
+      <nav class="main-nav" aria-label="Hoofdnavigatie">
+        <a href="../../../">Home</a>
+        <a href="../../../">Kies taal</a>
+        <a href="../../projecten/">Projecten</a>
+        <a href="../../#/leerpad">Leerpad</a>
+        <a href="../../#/programmeren">Programmeren</a>
+        <a href="../../#/mijn-ideeen">Mijn ideeën</a>
+        <a href="../../#/voortgang">Voortgang</a>
+        <a href="../../../contact/">Contact</a>
+      </nav>
+      <div class="header-tools">
+        <a class="icon-btn" href="../../#/profiel" aria-label="Mijn profiel" title="Mijn profiel">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="8" r="4"></circle>
+            <path d="M4 21a8 8 0 0 1 16 0"></path>
+          </svg>
+        </a>
+        <a class="icon-btn" href="../../../installeren/" aria-label="Installeer EASYCODEY als app" title="Installeer als app">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="4"></rect>
+            <path d="M12 7v7"></path>
+            <path d="m9 11 3 3 3-3"></path>
+            <path d="M8 17h8"></path>
+          </svg>
+        </a>
+        <button class="icon-btn" type="button" id="static-theme" aria-label="Wissel licht/donker thema" title="Wissel thema">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"></path></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="static-main">
+    <nav class="breadcrumb" aria-label="Kruimelpad">
+      <a href="../../">EASYCODEY</a>
+      <span aria-hidden="true">›</span>
+      <a href="../../projecten/">Alle projecten</a>
+      <span aria-hidden="true">›</span>
+      <a href="../../projecten/#categorie-onderwijs">Onderwijs</a>
+      <span aria-hidden="true">›</span>
+      <span aria-current="page">Tijdlijn-quiz</span>
+    </nav>
+
+    <article class="static-project">
+      <header class="detail-hero static-hero">
+        <div class="detail-cover">
+          <img src="../../assets/covers/onderwijs.svg" alt="Omslagillustratie voor Tijdlijn-quiz" width="800" height="450" fetchpriority="high" decoding="async" />
+          <span class="detail-cover-emoji" aria-hidden="true">🏛️</span>
+          <span class="detail-cover-cat">🎓 Onderwijs</span>
+        </div>
+        <div class="detail-hero-body">
+          <h1>Tijdlijn-quiz</h1>
+          <div class="detail-meta">
+            <span class="meta-pill">🎓 Onderwijs</span>
+            <span class="meta-pill">🎚 Gemiddeld</span>
+            <span class="meta-pill">⏱ 60 min</span>
+            <span class="meta-pill">5 stappen</span>
+          </div>
+          <p class="detail-summary">Zet historische gebeurtenissen in de juiste volgorde.</p>
+          <div class="static-actions">
+            <a class="btn brand" href="#project-view">👀 Bekijk de demo</a>
+            <a class="btn ghost" href="../../#/idee/tijdlijn-quiz">Open in EASYCODEY</a>
+          </div>
+          <p class="static-note">
+            <strong>Bekijk de demo</strong> laat meteen zien wat dit project doet, ook offline.
+            <strong>Bekijk de code</strong> toont alle code en uitleg.
+            <strong>Gebruik de code</strong> start het echte JavaScript-programma.
+            Je voortgang wordt lokaal in je browser bewaard.
+            <br />
+            <strong>Moet je iets typen?</strong> Vraagt dit project om invoer, dan verschijnt bovenaan je
+            scherm een venster met de vraag en een tekstvak. Typ daar je antwoord en druk op
+            <kbd>Enter</kbd>.
+          </p>
+        </div>
+      </header>
+
+      <section class="project-view is-app" id="project-view" data-project-view data-idea-id="tijdlijn-quiz">
+        <div class="project-view-bar">
+          <div class="view-tabs" role="tablist" aria-label="Weergave">
+            <button type="button" class="view-tab is-active" role="tab" aria-selected="true" data-view-tab="app">👀 Bekijk de demo</button>
+            <button type="button" class="view-tab" role="tab" aria-selected="false" tabindex="-1" data-view-tab="code">📖 Bekijk de code</button>
+          </div>
+          <div class="view-extras">
+            <a class="btn brand" href="../../#/idee/tijdlijn-quiz?play=1">🚀 Gebruik de code</a>
+            <a class="btn ghost" href="../../#/programmeren?project=tijdlijn-quiz">⌨ Programmeer zelf</a>
+          </div>
+        </div>
+        <p class="view-hint" data-view-hint>De demo werkt meteen, ook offline. Wil je het echte programma? Kies <strong>🚀 Gebruik de code</strong>.</p>
+        <div class="preview-panel" data-view-panel="app">
+          <div class="preview-stage" data-preview-stage>
+            <div class="preview-fallback">
+              <span class="preview-fallback-emoji" aria-hidden="true">🏛️</span>
+              <strong>Tijdlijn-quiz</strong>
+              <p>Zet historische gebeurtenissen in de juiste volgorde.</p>
+            </div>
+          </div>
+          <p class="preview-caption"><strong>Dit is een korte demo.</strong> Alle code en uitleg staan bij <em>📖 Bekijk de code</em>. Het echte programma start je met <em>🚀 Gebruik de code</em>.</p>
+        </div>
+
+      <div class="detail-grid">
+        <div class="detail-main">
+          <section class="panel">
+            <h2><span class="h2-num">1</span> Waar gaat dit over?</h2>
+            <p>Je leert data sorteren, jaartallen vergelijken en een quiz maken. Je kunt dezelfde techniek gebruiken voor biologie of aardrijkskunde.</p>
+          </section>
+
+          <section class="panel">
+            <h2><span class="h2-num">2</span> Wat leer je?</h2>
+            <div class="learn-grid"><span class="learn-item">sorteren</span><span class="learn-item">lijsten</span><span class="learn-item">geschiedenis</span><span class="learn-item">quiz</span></div>
+          </section>
+
+          <section class="panel">
+            <h2><span class="h2-num">3</span> Stap voor stap</h2>
+            <div class="steps static-steps">
+          <article class="static-step" id="stap-1">
+            <div class="static-step-head">
+              <span class="step-num">Stap 1</span>
+              <h3 class="step-title">Verzamel gebeurtenissen</h3>
+            </div>
+            <p>Elke gebeurtenis heeft een jaar en een beschrijving.</p>
+            <div class="code-block project-code-only">
+            <div class="code-head"><span class="code-lang">javascript</span></div>
+            <pre><code>gebeurtenissen = [
+    (&quot;Uitvinding van de telefoon&quot;, 1876),
+    (&quot;Eerste maanlanding&quot;, 1969),
+    (&quot;Uitvinding van de boekdrukkunst&quot;, 1440),
+    (&quot;Eerste computer&quot;, 1946),
+]</code></pre>
+          </div>
+          </article>
+          <article class="static-step" id="stap-2">
+            <div class="static-step-head">
+              <span class="step-num">Stap 2</span>
+              <h3 class="step-title">Sorteer op jaar</h3>
+            </div>
+            <p>Sorted met een key sorteert tuples op de tweede waarde.</p>
+            <div class="code-block project-code-only">
+            <div class="code-head"><span class="code-lang">javascript</span></div>
+            <pre><code>juist = sorted(gebeurtenissen, key=lambda paar: paar[1])
+for naam, jaar in juist:
+    print(jaar, naam)</code></pre>
+          </div>
+          </article>
+          <article class="static-step" id="stap-3">
+            <div class="static-step-head">
+              <span class="step-num">Stap 3</span>
+              <h3 class="step-title">Maak een sleepvraag</h3>
+            </div>
+            <p>Toon de gebeurtenissen in willekeurige volgorde.</p>
+            <div class="code-block project-code-only">
+            <div class="code-head"><span class="code-lang">javascript</span></div>
+            <pre><code>import random
+
+door elkaar = gebeurtenissen[:]
+random.shuffle(door elkaar)
+for nummer, (naam, jaar) in enumerate(door elkaar, start=1):
+    print(nummer, naam)</code></pre>
+          </div>
+          </article>
+          <article class="static-step" id="stap-4">
+            <div class="static-step-head">
+              <span class="step-num">Stap 4</span>
+              <h3 class="step-title">Controleer de volgorde</h3>
+            </div>
+            <p>Vraag de gebruiker om de nummers in de juiste volgorde.</p>
+            <div class="code-block project-code-only">
+            <div class="code-head"><span class="code-lang">javascript</span></div>
+            <pre><code>antwoord = input(&quot;Geef de nummers van oud naar nieuw, gescheiden door komma&#39;s: &quot;)
+gekozen = [door elkaar[int(n) - 1] for n in antwoord.split(&quot;,&quot;)]
+print(&quot;Goed!&quot; if gekozen == juist else &quot;Niet helemaal.&quot;)</code></pre>
+          </div>
+          </article>
+          <article class="static-step" id="stap-5">
+            <div class="static-step-head">
+              <span class="step-num">Stap 5</span>
+              <h3 class="step-title">Voeg uitleg toe</h3>
+            </div>
+            <p>Bij elke gebeurtenis hoort een korte context.</p>
+            <div class="code-block project-code-only">
+            <div class="code-head"><span class="code-lang">javascript</span></div>
+            <pre><code>uitleg = {
+    &quot;Eerste maanlanding&quot;: &quot;Apollo 11 landde in 1969 op de maan.&quot;,
+}
+for naam, jaar in juist:
+    print(f&quot;{jaar}: {naam} - {uitleg.get(naam, &#39;&#39;)}&quot;)</code></pre>
+          </div>
+          </article>
+            </div>
+          </section>
+
+          <section class="panel">
+          <h2><span class="h2-num">4</span> Tips</h2>
+          <ul class="tips"><li>Test met drie gebeurtenissen voordat je er tien toevoegt.</li><li>Controleer jaartallen met een betrouwbare bron.</li></ul>
+        </section>
+        </div>
+
+        <aside class="detail-side">
+          <div class="side-card">
+            <h3>Over dit project</h3>
+            <div class="side-fact"><span>Categorie</span><strong>Onderwijs</strong></div>
+            <div class="side-fact"><span>Niveau</span><strong>Gemiddeld</strong></div>
+            <div class="side-fact"><span>Tijdsduur</span><strong>60 min</strong></div>
+            <div class="side-fact"><span>Stappen</span><strong>5</strong></div>
+          </div>
+
+          <div class="side-card route-card">
+        <h3>Leerroute in 3 stappen</h3>
+        <p class="route-intro">Eerst Scratch, dan Python, daarna JavaScript. Zelfde project, andere taal.</p>
+        <ol class="route-steps"><li class="route-step">
+        <a href="https://easycodey.com/scratch/idee/tijdlijn-quiz/">
+          <span class="route-index">01</span>
+          <span class="route-mark" style="--route-color:#ff8a4c" aria-hidden="true">S</span>
+          <span class="route-name">Scratch</span>
+          <span class="route-arrow" aria-hidden="true">→</span>
+        </a>
+      </li><li class="route-step">
+        <a href="https://easycodey.com/python/idee/tijdlijn-quiz/">
+          <span class="route-index">02</span>
+          <span class="route-mark" style="--route-color:#ffd43b" aria-hidden="true">Py</span>
+          <span class="route-name">Python</span>
+          <span class="route-arrow" aria-hidden="true">→</span>
+        </a>
+      </li><li class="route-step is-current">
+        <a href="https://easycodey.com/javascript/idee/tijdlijn-quiz/" aria-current="page">
+          <span class="route-index">03</span>
+          <span class="route-mark" style="--route-color:#7dd3fc" aria-hidden="true">JS</span>
+          <span class="route-name">JavaScript</span>
+          <span class="route-arrow" aria-hidden="true">•</span>
+        </a>
+      </li></ol>
+      </div>
+
+          <div class="side-card">
+            <h3>Hierna doen</h3>
+            <div class="next-list">
+            <a class="next-item" href="../tafels-oefenen/">
+              <span class="next-emoji" aria-hidden="true">✖️</span>
+              <span>Tafels oefenen</span>
+            </a>
+            <a class="next-item" href="../spelling-quiz/">
+              <span class="next-emoji" aria-hidden="true">🔠</span>
+              <span>Spellingquiz</span>
+            </a>
+            </div>
+          </div>
+
+          <div class="side-card static-side-cta">
+            <h3>Zelf proberen</h3>
+            <p>Start het echte JavaScript-programma en vink je stappen af.</p>
+            <a class="btn brand" href="../../#/idee/tijdlijn-quiz?play=1">🚀 Gebruik de code</a>
+          </div>
+        </aside>
+      </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p><strong>EASYCODEY</strong> — leren door te bouwen. Optioneel account, geen reclame.</p>
+      <p class="muted">Je voortgang en eigen projecten worden lokaal in je browser opgeslagen.</p>
+      <p class="footer-trust">
+        <span class="trust-dot" aria-hidden="true"></span>
+        <span id="footer-security">Beveiligde verbinding</span>
+        <span aria-hidden="true">·</span>
+        <span>Geen advertenties of trackers</span>
+        <span aria-hidden="true">·</span>
+        <span>Je gegevens blijven op dit apparaat</span>
+      </p>
+      <p class="footer-actions">
+        <a class="link-btn" href="../../../">🏠 Startpagina</a>
+        <span aria-hidden="true">·</span>
+        <a class="link-btn" href="../../projecten/">📚 Alle projecten</a>
+        <span aria-hidden="true">·</span>
+        <a class="link-btn" href="../../../installeren/">📲 Installeren</a>
+        <span aria-hidden="true">·</span>
+        <a class="link-btn" href="../../../download/">⬇ Android-app</a>
+        <span aria-hidden="true">·</span>
+        <a class="link-btn" href="../../#/profiel">👤 Mijn profiel</a>
+        <span aria-hidden="true">·</span>
+        <a class="link-btn" href="../../#/voortgang">📊 Voortgang</a>
+        <span aria-hidden="true">·</span>
+        <a class="link-btn" href="../../#/diploma">🎓 Diploma</a>
+        <span aria-hidden="true">·</span>
+        <a class="link-btn" href="../../../doneren/" aria-label="Doneer aan EASYCODEY" title="Doneer aan EASYCODEY">♥</a>
+        <span aria-hidden="true">·</span>
+        <a class="link-btn" href="https://easycodey.com/javascript/">↗ easycodey.com</a>
+        <span aria-hidden="true">·</span>
+        <a class="link-btn" href="../../../contact/">✉ Contact</a>
+        <span aria-hidden="true">·</span>
+        <a class="link-btn" href="../../../privacy/">🔒 Privacy</a>
+        <span aria-hidden="true">·</span>
+        <a class="link-btn" href="../../#/programmeren">⌨ Programmeer zelf</a>
+      </p>
+    </div>
+  </footer>
+  <noscript><style>.project-view.is-app .project-code-only{display:block}.project-view .preview-panel{display:none}</style></noscript>
+  <script type="module" src="../../js/previews.js"></script>
+  <script>
+  (async () => {
+    try {
+      if (localStorage.getItem("easycodey.analytics.optout.v1") === "1") return;
+      if (localStorage.getItem("easycodey.owner.device.v1") === "1") return;
+      if (["localhost", "127.0.0.1", "0.0.0.0", "::1", "[::1]"].includes(location.hostname)) return;
+      if (location.protocol === "file:") return;
+      const response = await fetch("../../site-config.json", { cache: "no-store" });
+      const config = await response.json();
+
+      const counter = String((config && config.publicCounter) || "")
+        .trim()
+        .toLowerCase()
+        .replace(/[^a-z0-9._-]/g, "");
+      const rawApi = String((config && config.counterApi) || "").trim().replace(/\/+$/, "");
+      const api = /^https:\/\/[^\s]+$/i.test(rawApi) ? rawApi : "";
+      if (!counter && !api) return;
+
+      /* Eén willekeurig nummer per toestel. De eigen teller bewaart daar
+         alleen een onleesbare hash van, zodat één toestel niet dubbel telt. */
+      let device = "";
+      try {
+        device = localStorage.getItem("easycodey.device.v1") || "";
+        if (!device && api) {
+          const bytes = new Uint8Array(16);
+          crypto.getRandomValues(bytes);
+          device = [...bytes].map((b) => b.toString(16).padStart(2, "0")).join("");
+          localStorage.setItem("easycodey.device.v1", device);
+        }
+      } catch (error) {}
+
+      const hit = (key, tries = 3) => {
+        const abacus =
+          "https://abacus.jasoncameron.dev/hit/" + encodeURIComponent(counter) + "/" + key;
+        const send = async () => {
+          if (api) {
+            try {
+              const own = await fetch(api + "/hit", {
+                method: "POST",
+                cache: "no-store",
+                keepalive: true,
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ key, device })
+              });
+              if (own.ok) return own;
+            } catch (error) {}
+          }
+          if (!counter) return null;
+          return fetch(abacus, { cache: "no-store", keepalive: true });
+        };
+        return new Promise((resolve) => {
+          const attempt = (left) => {
+            send()
+              .then((result) => resolve(result))
+              .catch(() => {
+                if (left > 0) setTimeout(() => attempt(left - 1), 1200);
+                else resolve(null);
+              });
+          };
+          attempt(tries - 1);
+        });
+      };
+
+      let seen = false;
+      try {
+        seen = sessionStorage.getItem("easycodey.counter.session.v2") === "1";
+      } catch (error) {}
+      if (!seen) {
+        hit("bezoeken-v1").then((result) => {
+          if (!result || !result.ok) return;
+          try {
+            sessionStorage.setItem("easycodey.counter.session.v2", "1");
+          } catch (error) {}
+        });
+      }
+
+      let unique = false;
+      try {
+        unique = localStorage.getItem("easycodey.uniqueVisitor.v2") === "1";
+      } catch (error) {}
+      if (!unique) {
+        hit("unieke-bezoekers-v1").then((result) => {
+          if (!result || !result.ok) return;
+          try {
+            localStorage.setItem("easycodey.uniqueVisitor.v2", "1");
+          } catch (error) {}
+        });
+      }
+
+    } catch (error) {}
+  })();
+</script>
+  <script>
+    (function () {
+      var button = document.getElementById("static-theme");
+      if (button) {
+        button.addEventListener("click", function () {
+          var root = document.documentElement;
+          var next = root.dataset.theme === "dark" ? "light" : "dark";
+          root.dataset.theme = next;
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute("content", next === "dark" ? "#12110f" : "#f7f5ef");
+          try {
+            var raw = localStorage.getItem("easycodey.v1") || localStorage.getItem("easycode.v1");
+            var state = raw ? JSON.parse(raw) : {};
+            state.theme = next;
+            localStorage.setItem("easycodey.v1", JSON.stringify(state));
+          } catch (error) {}
+        });
+      }
+
+      var security = document.getElementById("footer-security");
+      if (security) {
+        var secure = location.protocol === "https:";
+        security.textContent = secure ? "Beveiligde HTTPS-verbinding" : "Lokale ontwikkelversie";
+        security.title = secure
+          ? "Je verbinding met EASYCODEY is versleuteld."
+          : "Je bekijkt de lokale versie. De live app gebruikt HTTPS.";
+      }
+
+      document.querySelectorAll("[data-copy-iban]").forEach(function (copyButton) {
+        copyButton.addEventListener("click", function () {
+          var value = copyButton.getAttribute("data-copy-iban") || "";
+          var original = copyButton.textContent;
+          var done = function () {
+            copyButton.textContent = "Gekopieerd!";
+            setTimeout(function () { copyButton.textContent = original; }, 1800);
+          };
+          var fallback = function () {
+            var area = document.createElement("textarea");
+            area.value = value;
+            document.body.append(area);
+            area.select();
+            try { document.execCommand("copy"); } catch (error) {}
+            area.remove();
+            done();
+          };
+          if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(value).then(done, fallback);
+          } else {
+            fallback();
+          }
+        });
+      });
+
+      // Vangnet: als de preview-module niet laadt, tonen we de volledige code
+      // en zorgen we dat de App/Code-tabs toch blijven werken.
+      var projectView = document.querySelector("[data-project-view]");
+      if (projectView) {
+        var setProjectView = function (mode) {
+          var isCode = mode === "code";
+          projectView.classList.toggle("is-app", !isCode);
+          projectView.classList.toggle("is-code", isCode);
+          projectView.querySelectorAll("[data-view-tab]").forEach(function (tab) {
+            var active = tab.getAttribute("data-view-tab") === mode;
+            tab.classList.toggle("is-active", active);
+            tab.setAttribute("aria-selected", String(active));
+            tab.tabIndex = active ? 0 : -1;
+          });
+        };
+        window.setTimeout(function () {
+          var stage = projectView.querySelector("[data-preview-stage]");
+          if (stage && stage.getAttribute("data-mounted") === "1") return;
+          setProjectView("code");
+          var hint = projectView.querySelector("[data-view-hint]");
+          if (hint) hint.textContent = "De demo kon niet laden. Je ziet nu de volledige code.";
+          projectView.addEventListener("click", function (event) {
+            var tab = event.target.closest("[data-view-tab]");
+            if (!tab) return;
+            setProjectView(tab.getAttribute("data-view-tab") === "code" ? "code" : "app");
+          });
+        }, 4000);
+      }
+    })();
+  </script>
+</body>
+</html>

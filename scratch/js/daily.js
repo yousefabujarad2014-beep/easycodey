@@ -1,27 +1,171 @@
-/* Dagelijkse Scratch-uitdaging.
+/* Dagelijkse Python-uitdaging.
    Elke lokale dag krijgt precies één puzzel. De volgorde is vast, dus iedereen
    die dezelfde dag opent ziet dezelfde opgave. Er is geen server nodig: de
    datum bepaalt de index. Antwoorden en de reeks bewaart de app per profiel. */
 
 export const DAILY_PUZZLES = [
-  { id:"rekenvolgorde", title:"Rekenen", code:"maak [som] ((3) * (4))\nverander [som] met (2)", question:"Wat is de som?", options:["14","18","20"], correctIndex:0, explain:"3 keer 4 is 12, plus 2 is 14." },
-  { id:"tekst-plakken", title:"Tekst aan elkaar", code:"zeg [voeg [Ja] en [va] samen]", question:"Wat zegt de sprite?", options:["Ja va","Java","Foutmelding"], correctIndex:1, explain:"'voeg samen' plakt twee stukjes tekst aan elkaar." },
-  { id:"herhaal-drie", title:"Herhalen", code:"herhaal (3)\n  zeg [Hoi]", question:"Hoe vaak zegt de sprite Hoi?", options:["2","3","4"], correctIndex:1, explain:"Herhaal (3) doet de blokken eronder drie keer." },
-  { id:"groene-vlag", title:"Starten", code:"wanneer op groene vlag wordt geklikt\n  zeg [Start!]", question:"Wanneer zegt de sprite Start!", options:["Bij het klikken op de vlag","Altijd","Nooit"], correctIndex:0, explain:"Het blok 'wanneer groene vlag wordt geklikt' start het project." },
-  { id:"lijst-index", title:"Lijst", code:"maak lijst [namen]\nvoeg [Sam] aan [namen] toe\nzeg [item (1) van [namen]]", question:"Wat verschijnt er?", options:["Sam","Amina","niets"], correctIndex:0, explain:"Scratch lijsten beginnen bij 1." },
-  { id:"if-groter", title:"Beslissen", code:"als <(score) > [5]> dan\n  zeg [Hoog]", question:"Wanneer zegt de sprite Hoog?", options:["Als score groter is dan 5","Altijd","Nooit"], correctIndex:0, explain:"Het als-blok voert alleen uit als de voorwaarde waar is." },
-  { id:"variabele", title:"Variabele", code:"maak variabele [score]\nmaak [score] 0\nverander [score] met (1)", question:"Wat is de score?", options:["0","1","2"], correctIndex:1, explain:"De score begint op 0 en gaat met 1 omhoog." },
-  { id:"willekeurig", title:"Willekeurig", code:"maak [getal] (willekeurig getal tussen (1) en (10))", question:"Welke waarde kan het getal krijgen?", options:["Alleen 10","Tussen 1 en 10","Alleen 1"], correctIndex:1, explain:"'willekeurig getal tussen' kiest elk getal in dat bereik." },
-  { id:"beweging", title:"Bewegen", code:"wanneer op pijltje rechts\n  neem (10) stappen", question:"Wat gebeurt er?", options:["Sprite gaat 10 stappen naar rechts","Sprite draait","Sprite stopt"], correctIndex:0, explain:"'neem stappen' beweegt de sprite in de kijkrichting." },
-  { id:"uiterlijk", title:"Uiterlijk", code:"verander [kleur] effect met (25)", question:"Wat verandert er?", options:["De grootte","De kleur","De positie"], correctIndex:1, explain:"Het kleureffect verandert de kleur van de sprite." },
-  { id:"geluid", title:"Geluid", code:"start geluid [pop]", question:"Wat gebeurt er?", options:["Er klinkt een geluid","De sprite stopt","Er verschijnt tekst"], correctIndex:0, explain:"'start geluid' speelt een geluid af." },
-  { id:"kloon", title:"Klonen", code:"maak kloon van [bal]", question:"Wat gebeurt er?", options:["Er komt een extra bal","De bal verdwijnt","De bal wordt groter"], correctIndex:0, explain:"Met klonen maak je een kopie van een sprite." },
-  { id:"bericht", title:"Berichten", code:"zend [start] naar alle sprites\nwanneer ik [start] ontvang\n  zeg [Klaar]", question:"Wie zegt Klaar?", options:["Alleen de host","Alle sprites","Geen sprite"], correctIndex:1, explain:"'zend naar alle sprites' bereikt elke sprite." },
-  { id:"stop", title:"Stoppen", code:"als <(levens) = [0]> dan\n  stop alle", question:"Wat gebeurt er bij 0 levens?", options:["Het spel stopt","De sprite groeit","Niets"], correctIndex:0, explain:"'stop alle' beëindigt alle scripts." },
-  { id:"score", title:"Score", code:"wanneer op deze sprite geklikt\n  verander [score] met (1)", question:"Wat gebeurt er bij elke klik?", options:["Score gaat 1 omhoog","Score gaat 1 omlaag","Niets"], correctIndex:0, explain:"'verander met 1' telt één punt bij de score op." },
-  { id:"herhaal-tot", title:"Herhaal tot", code:"herhaal tot <(score) > [10]>\n  verander [score] met (1)", question:"Wanneer stopt de lus?", options:["Bij score 10","Bij score 11","Nooit"], correctIndex:1, explain:"De lus stopt zodra score groter is dan 10, dus bij 11." },
-  { id:"richting", title:"Richting", code:"wijzig richting met (15)", question:"Wat verandert er?", options:["De plek","De draairichting","De kleur"], correctIndex:1, explain:"'wijzig richting' draait de sprite." },
-  { id:"vraag", title:"Vraag", code:"vraag [Jouw naam?] en wacht\nzeg [antwoord]", question:"Wat zegt de sprite?", options:["Jouw naam?","Het ingetypte antwoord","Niets"], correctIndex:1, explain:"'antwoord' bevat wat de speler heeft getypt." }
+  {
+    id: "rekenvolgorde",
+    title: "Rekenvolgorde",
+    code: "print(3 * 4 + 2)",
+    question: "Wat verschijnt er?",
+    options: ["14", "18", "20"],
+    correctIndex: 0,
+    explain: "Python doet eerst 3 * 4 = 12 en telt daarna 2 op. Het antwoord is 14."
+  },
+  {
+    id: "tekst-plakken",
+    title: "Tekst aan elkaar",
+    code: 'print("Py" + "thon")',
+    question: "Wat verschijnt er?",
+    options: ["Py thon", "Python", "Foutmelding"],
+    correctIndex: 1,
+    explain: "Met + plak je twee teksten aan elkaar. Samen wordt dat Python."
+  },
+  {
+    id: "range-drie",
+    title: "Tellen met range",
+    code: "for i in range(3):\n    print(i)",
+    question: "Wat verschijnt er?",
+    options: ["1 2 3", "0 1 2", "0 1 2 3"],
+    correctIndex: 1,
+    explain: "range(3) geeft 0, 1 en 2. Het getal 3 zelf zit er niet bij."
+  },
+  {
+    id: "lengte-tekst",
+    title: "Hoe lang is de tekst?",
+    code: 'print(len("code"))',
+    question: "Wat verschijnt er?",
+    options: ["3", "4", "code"],
+    correctIndex: 1,
+    explain: "len() telt de tekens. c, o, d en e zijn samen 4 tekens."
+  },
+  {
+    id: "lijst-index",
+    title: "Kies uit een lijst",
+    code: 'kleuren = ["rood", "groen", "blauw"]\nprint(kleuren[1])',
+    question: "Wat verschijnt er?",
+    options: ["rood", "groen", "blauw"],
+    correctIndex: 1,
+    explain: "Een lijst begint bij index 0. Index 1 is dus het tweede element: groen."
+  },
+  {
+    id: "if-groter",
+    title: "Als het groter is",
+    code: 'x = 7\nif x > 5:\n    print("groot")',
+    question: "Wat verschijnt er?",
+    options: ["groot", "klein", "Niets"],
+    correctIndex: 0,
+    explain: "7 is groter dan 5, dus de code binnen de if wordt uitgevoerd."
+  },
+  {
+    id: "while-twee",
+    title: "De while-lus",
+    code: "i = 0\nwhile i < 2:\n    print(i)\n    i = i + 1",
+    question: "Wat verschijnt er?",
+    options: ["0 en 1", "1 en 2", "Eindeloos 0"],
+    correctIndex: 0,
+    explain: "De lus begint bij 0, print 0, wordt 1, print 1 en stopt daarna."
+  },
+  {
+    id: "dictionary",
+    title: "Opzoeken in een dictionary",
+    code: 'leeftijd = {"Mila": 11}\nprint(leeftijd["Mila"])',
+    question: "Wat verschijnt er?",
+    options: ["Mila", "11", "Foutmelding"],
+    correctIndex: 1,
+    explain: 'Met de sleutel "Mila" vraag je de waarde op. Die waarde is 11.'
+  },
+  {
+    id: "macht",
+    title: "Machten",
+    code: "print(2 ** 3)",
+    question: "Wat verschijnt er?",
+    options: ["6", "8", "9"],
+    correctIndex: 1,
+    explain: "** betekent tot de macht. 2 * 2 * 2 = 8."
+  },
+  {
+    id: "delen-zonder-rest",
+    title: "Delen zonder rest",
+    code: "print(7 // 2)",
+    question: "Wat verschijnt er?",
+    options: ["3", "3.5", "4"],
+    correctIndex: 0,
+    explain: "// deelt en gooit de rest weg. 7 // 2 is 3."
+  },
+  {
+    id: "functie-return",
+    title: "Een functie met return",
+    code: "def dubbel(n):\n    return n * 2\n\nprint(dubbel(4))",
+    question: "Wat verschijnt er?",
+    options: ["4", "6", "8"],
+    correctIndex: 2,
+    explain: "De functie krijgt 4, doet 4 * 2 en geeft 8 terug."
+  },
+  {
+    id: "en-of",
+    title: "En, of",
+    code: "print(5 > 3 and 2 > 4)",
+    question: "Wat verschijnt er?",
+    options: ["True", "False", "Foutmelding"],
+    correctIndex: 1,
+    explain: "5 > 3 klopt, maar 2 > 4 niet. Met and moet allebei kloppen, dus False."
+  },
+  {
+    id: "lijst-append",
+    title: "Iets toevoegen aan een lijst",
+    code: "getallen = [1]\ngetallen.append(2)\nprint(len(getallen))",
+    question: "Wat verschijnt er?",
+    options: ["1", "2", "3"],
+    correctIndex: 1,
+    explain: "append(2) voegt er één getal aan toe. De lijst heeft daarna 2 elementen."
+  },
+  {
+    id: "hoofdletters",
+    title: "Alles in hoofdletters",
+    code: 'print("easy".upper())',
+    question: "Wat verschijnt er?",
+    options: ["easy", "Easy", "EASY"],
+    correctIndex: 2,
+    explain: "upper() maakt alle letters hoofdletters: EASY."
+  },
+  {
+    id: "sorteren",
+    title: "Een lijst sorteren",
+    code: "print(sorted([3, 1, 2]))",
+    question: "Wat verschijnt er?",
+    options: ["[3, 1, 2]", "[1, 2, 3]", "[1, 2]"],
+    correctIndex: 1,
+    explain: "sorted() zet de getallen van klein naar groot: [1, 2, 3]."
+  },
+  {
+    id: "f-string",
+    title: "Een f-string",
+    code: 'naam = "Sam"\nprint(f"Hoi {naam}")',
+    question: "Wat verschijnt er?",
+    options: ["Hoi naam", "Hoi Sam", "Hoi {Sam}"],
+    correctIndex: 1,
+    explain: "De f voor de tekst zorgt dat {naam} wordt vervangen door Sam."
+  },
+  {
+    id: "rest",
+    title: "De rest na delen",
+    code: "print(10 % 3)",
+    question: "Wat verschijnt er?",
+    options: ["1", "3", "3.33"],
+    correctIndex: 0,
+    explain: "% geeft de rest. 10 gedeeld door 3 is 3 met rest 1."
+  },
+  {
+    id: "commentaar",
+    title: "Commentaar",
+    code: "# print(\"hallo\")\nprint(\"dag\")",
+    question: "Wat verschijnt er?",
+    options: ["hallo", "dag", "hallo en dag"],
+    correctIndex: 1,
+    explain: "Een regel die met # begint is commentaar. Python slaat hem over."
+  }
 ];
 
 const DAY_MS = 86400000;

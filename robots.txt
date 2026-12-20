@@ -3,3 +3,7 @@ Allow: /
 Disallow: /api/
 
 Sitemap: https://easycodey.com/sitemap.xml
+Sitemap: https://easycodey.com/scratch/sitemap.xml
+Sitemap: https://easycodey.com/python/sitemap.xml
+Sitemap: https://easycodey.com/javascript/sitemap.xml
+

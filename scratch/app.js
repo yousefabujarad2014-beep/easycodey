@@ -30,9 +30,9 @@ import {
   parseGeneratedIdea,
   guessCategory
 } from "./js/ai.js";
-import { formatScratchError, explainScratchError } from "./js/scratch-errors.js";
+import { formatPythonError, explainPythonError } from "./js/python-errors.js";
 import * as pro from "./js/pro.js";
-import { checkScratchCode } from "./js/code-check.js";
+import { checkPythonCode } from "./js/code-check.js";
 import { BUG_HUNT, findBug, normalizeOutput, outputMatches } from "./js/bug-hunt.js";
 import * as friends from "./js/friends.js";
 import * as daily from "./js/daily.js";
@@ -175,7 +175,7 @@ let searchFeedback = { scores: new Map(), fuzzy: [], suggestions: [] };
 let toastTimer = null;
 let donateAmount = 5;
 let roadCategory = "Alle";
-let lastScratchError = null;
+let lastPythonError = null;
 let pendingRunContext = null;
 let practiceSession = null;
 let practiceTimerId = null;
@@ -183,8 +183,8 @@ let quizSession = null;
 let bugHuntResult = null;
 let duelSession = null;
 let duelTimerId = null;
-/* Scratch in de browser wordt pas bij gebruik geladen; daarna werkt hij offline. */
-let scratchOfflineReady = false;
+/* Python in de browser wordt pas bij gebruik geladen; daarna werkt hij offline. */
+let pythonOfflineReady = false;
 let lastFocusedElement = null;
 let networkTimer = null;
 const performanceStats = { domReady: 0, load: 0, lcp: 0 };
@@ -263,7 +263,7 @@ function renderProBanner() {
   if (status.active) return "";
   return `<section class="pro-banner">
     <div class="pro-banner-copy">
-      <span class="pro-badge">✦ EasyCodey Pro</span>
+      <span class="pro-badge">✦ EASYCODEY Pro</span>
       <strong>${t("De eerste 50 projecten zijn gratis.")}</strong>
       <p>${t("Ontgrendel alle 161 projecten, een hogere AI-limiet en een Pro-certificaat.")}</p>
     </div>
@@ -274,17 +274,16 @@ function renderProBanner() {
   </section>`;
 }
 
-function codeBlock(code, language = "scratch", meta = {}) {
+function codeBlock(code, language = "python", meta = {}) {
   const attributes = [
     Number.isInteger(meta.stepIndex) ? `data-step-index="${meta.stepIndex}"` : "",
     meta.ideaId ? `data-idea-id="${e(meta.ideaId)}"` : ""
   ].filter(Boolean).join(" ");
   return `<div class="code-block project-code-only"${attributes ? ` ${attributes}` : ""}>
     <div class="code-head">
-      <span class="code-lang">Blokken</span>
+      <span class="code-lang">${e(language)}</span>
       <div class="code-tools">
-        <button class="code-play" type="button" data-action="play-code">Toon blokken</button>
-        <button class="code-copy" type="button" data-action="open-scratch">Open Scratch ?</button>
+        <button class="code-play" type="button" data-action="play-code">🚀 Voer uit</button>
         <button class="code-copy" type="button" data-action="copy-code">Kopieer</button>
       </div>
     </div>
@@ -295,7 +294,7 @@ function codeBlock(code, language = "scratch", meta = {}) {
 function combinedIdeaCode(idea) {
   if (!idea) return "";
   const header = [
-    `# ${ct(idea.title)} — EasyCodey`,
+    `# ${ct(idea.title)} — EASYCODEY`,
     `# ${ct(idea.summary)}`,
     `# ${idea.steps.length} ${t("stappen")} · ${ct(idea.level)} · ${ct(idea.time)}`,
     ""
@@ -349,7 +348,7 @@ async function shareMessage({ title, text, url }) {
   const shareUrl = url || LIVE_URL;
   if (typeof navigator.share === "function") {
     try {
-      await navigator.share({ title: title || "EasyCodey", text, url: shareUrl });
+      await navigator.share({ title: title || "EASYCODEY", text, url: shareUrl });
       return;
     } catch (error) {
       if (error && error.name === "AbortError") return;
@@ -369,32 +368,32 @@ function shareProgress() {
   const stats = store.getStats(allIdeas());
   const streak = store.getStreak();
   const lines = [
-    `Mijn EasyCodey-voortgang: ${stats.completed} van ${stats.total} projecten afgerond (${stats.percent}% van alle stappen).`
+    `Mijn EASYCODEY-voortgang: ${stats.completed} van ${stats.total} projecten afgerond (${stats.percent}% van alle stappen).`
   ];
   if (streak.current > 1) lines.push(`Ik ben al ${streak.current} dagen op rij aan het oefenen.`);
-  lines.push("Leer gratis Scratch met 161 projecten op EasyCodey.");
+  lines.push("Leer gratis Python met 161 projecten op EASYCODEY.");
   return shareMessage({
-    title: "Mijn EasyCodey-voortgang",
+    title: "Mijn EASYCODEY-voortgang",
     text: lines.join(" "),
     url: `${LIVE_URL}#/voortgang`
   });
 }
 
 /* Een diploma delen mag alleen als het echt verdiend is. De naam komt van het
-   lokale profiel; zonder account staat er "Scratch-programmeur". */
+   lokale profiel; zonder account staat er "Python-programmeur". */
 function shareDiploma(button) {
-  const title = button?.dataset.diplomaTitle || "EasyCodey-diploma";
+  const title = button?.dataset.diplomaTitle || "EASYCODEY-diploma";
   const id = button?.dataset.diplomaId || "";
   const kind = button?.dataset.diplomaKind || "";
   const active = store.getActiveProfile();
-  const name = active?.name?.trim() || "Scratch-programmeur";
+  const name = active?.name?.trim() || "Python-programmeur";
   const label = `het diploma "${title}"${id ? ` (${id})` : ""}`;
   const text =
     kind === "owner"
-      ? `${name} heeft ${label} ontvangen en is daarmee de oprichter en eigenaar van EasyCodey.`
-      : `${name} heeft ${label} van EasyCodey gehaald! Rond zelf 10 Scratch-projecten af en verdien ook een diploma.`;
+      ? `${name} heeft ${label} ontvangen en is daarmee de oprichter en eigenaar van EASYCODEY.`
+      : `${name} heeft ${label} van EASYCODEY gehaald! Rond zelf 10 Python-projecten af en verdien ook een diploma.`;
   return shareMessage({
-    title: `EasyCodey-diploma: ${title}`,
+    title: `EASYCODEY-diploma: ${title}`,
     text,
     url: `${LIVE_URL}#/diploma`
   });
@@ -787,7 +786,7 @@ function renderRoute() {
     setNav("");
     renderHome(new URLSearchParams());
     openSettings();
-    document.title = t("Instellingen — EasyCodey");
+    document.title = t("Instellingen — EASYCODEY");
     return;
   }
   if (segments[0] === "eigenaar") {
@@ -803,7 +802,7 @@ function renderRoute() {
     '<a class="btn" href="#/">Naar alle projecten</a>',
     1
   );
-  document.title = t("Niet gevonden — EasyCodey");
+  document.title = t("Niet gevonden — EASYCODEY");
 }
 
 /* ------------------------------ profiel ------------------------------ */
@@ -880,7 +879,7 @@ function renderProfile() {
           </div>
         </div>
         <p class="profile-text">
-          Stel een vraag over Scratch, je project of een foutmelding. Je kunt chatten op je
+          Stel een vraag over Python, je project of een foutmelding. Je kunt chatten op je
           laptop en op je telefoon, gewoon vanuit de app.
         </p>
         <button class="btn brand profile-chat-button" type="button" data-action="open-ai">
@@ -991,7 +990,7 @@ function renderProfile() {
     <section class="profile-hero ${active ? "profile-hero-in" : ""}">
       <div class="profile-hero-copy">
         <p class="eyebrow">${active ? "Welkom terug" : "Doe mee"}</p>
-        <h1>${active ? `Hoi, ${e(active.name)}.` : "Doe mee met EasyCodey."}</h1>
+        <h1>${active ? `Hoi, ${e(active.name)}.` : "Doe mee met EASYCODEY."}</h1>
         <p class="static-lead">
           ${
             active
@@ -1035,7 +1034,7 @@ function renderProfile() {
     <section class="panel profile-privacy">
       <h2>Privacy en statistieken</h2>
       <p class="profile-text">
-        EasyCodey bewaart je voortgang lokaal. Alleen anonieme getallen worden geteld: bezoeken,
+        EASYCODEY bewaart je voortgang lokaal. Alleen anonieme getallen worden geteld: bezoeken,
         unieke bezoekers, installaties, actieve apps en APK-downloads. Geen cookies, geen namen
         en geen profielgegevens in de tellers.
       </p>
@@ -1049,7 +1048,7 @@ function renderProfile() {
     </section>
   `;
 
-  document.title = t("Mijn profiel — EasyCodey");
+  document.title = t("Mijn profiel — EASYCODEY");
 }
 
 /* ------------------------------ eigenaar / beheer ------------------------------ */
@@ -1129,7 +1128,7 @@ function renderOwner() {
         </p>
       </section>
     `;
-    document.title = t("Beheer — EasyCodey");
+    document.title = t("Beheer — EASYCODEY");
     return;
   }
 
@@ -1265,7 +1264,7 @@ function renderOwner() {
           <p class="static-note" data-trend-note></p>
         </div>
         <p class="static-note" data-counter-note>
-          Actieve apps = toestellen die EasyCodey vandaag gebruikten. Unieke bezoekers =
+          Actieve apps = toestellen die EASYCODEY vandaag gebruikten. Unieke bezoekers =
           één per toestel/browser, geen echte personen. Bezoeken = nieuwe sessies. Unieke installaties
           = toestellen waarop de app als app start, ook zonder account. APK-downloads = klikken op de
           downloadknop. Jouw eigen toestel telt niet mee.
@@ -1280,7 +1279,7 @@ function renderOwner() {
           <span>Deel anonieme cijfers vanaf dit toestel</span>
         </label>
         <p class="static-note">
-          EasyCodey gebruikt alleen de ingebouwde, anonieme teller. Er is geen account, sitecode of
+          EASYCODEY gebruikt alleen de ingebouwde, anonieme teller. Er is geen account, sitecode of
           externe meetdienst nodig. Jouw eigen toestel telt nooit mee.
         </p>
       </div>
@@ -1289,7 +1288,7 @@ function renderOwner() {
     <section class="panel owner-panel">
       <h2>Pro-codes</h2>
       <p class="profile-text">
-        Genereer toegangscodes voor EasyCodey Pro. Deze codes werken in de app (formaat + controle).
+        Genereer toegangscodes voor EASYCODEY Pro. Deze codes werken in de app (formaat + controle).
         Er is nog geen server die bijhoudt of een code al gebruikt is, dus bewaar ze zelf veilig.
       </p>
       <div class="profile-actions">
@@ -1316,13 +1315,13 @@ function renderOwner() {
       </div>
       <p class="static-note">
         Wil je álle klanten van álle toestellen zien? Dat kan alleen met een echte server en database.
-        EasyCodey bewaart alles lokaal. Alleen de anonieme cijfers — unieke bezoekers, bezoeken,
+        EASYCODEY bewaart alles lokaal. Alleen de anonieme cijfers — unieke bezoekers, bezoeken,
         unieke installaties, actieve apps en APK-downloads — gaan naar de ingebouwde teller.
       </p>
     </section>
   `;
 
-  document.title = t("Beheer — EasyCodey");
+  document.title = t("Beheer — EASYCODEY");
   loadOwnerStatus();
   loadOwnerCounter();
 }
@@ -1660,7 +1659,7 @@ function syncSecurityBadge() {
   if (footer) {
     footer.textContent = secure ? "Beveiligde HTTPS-verbinding" : "Lokale ontwikkelversie";
     footer.title = secure
-      ? "Je verbinding met EasyCodey is versleuteld."
+      ? "Je verbinding met EASYCODEY is versleuteld."
       : "Je bekijkt de lokale versie. De live app gebruikt HTTPS.";
   }
 }
@@ -1965,11 +1964,11 @@ function renderDailyCard() {
     })
     .join("");
 
-  return `<section class="panel daily-card" id="daily-card" aria-label="${t("Dagelijkse Scratch-uitdaging")}">
+  return `<section class="panel daily-card" id="daily-card" aria-label="${t("Dagelijkse Python-uitdaging")}">
     <div class="daily-head">
       <span class="daily-icon" aria-hidden="true">📅</span>
       <div class="daily-head-copy">
-        <p class="profile-kicker">${t("Dagelijkse Scratch-uitdaging")}</p>
+        <p class="profile-kicker">${t("Dagelijkse Python-uitdaging")}</p>
         <h2>${e(t(puzzle.title))}</h2>
       </div>
       <span class="daily-streak" title="${t("Je leerserie")}">🔥 <strong>${streak.current}</strong> ${label}</span>
@@ -2159,10 +2158,10 @@ function renderHome(params) {
   app.innerHTML = `
     <section class="hero">
       <div class="hero-copy">
-        <p class="eyebrow">EasyCodey · leren door te bouwen</p>
+        <p class="eyebrow">EASYCODEY · leren door te bouwen</p>
         <h1>Kies een project.<br /><span class="grad">Bouw het echt.</span></h1>
         <p class="hero-sub">
-          ${ideas.length} Scratch-projecten met uitleg, code en een stappenplan.
+          ${ideas.length} Python-projecten met uitleg, code en een stappenplan.
           De eerste 50 zijn gratis. Bewaar je voortgang en programmeer zelf in de browser.
         </p>
         ${renderStreakChip()}
@@ -2192,7 +2191,7 @@ function renderHome(params) {
       <div class="hero-side">
         <div class="hero-aside">
           <div class="hero-aside-head"><i></i><i></i><i></i></div>
-          <pre><span class="cm">// easycodey-scratch.txt</span>
+          <pre><span class="cm"># easycodey.py</span>
 <span class="kw">def</span> <span class="fn">kies_project</span>():
     <span class="kw">return</span> <span class="st">"raad-het-getal"</span>
 
@@ -2215,33 +2214,33 @@ function renderHome(params) {
 
     <section class="panel home-track-card" aria-label="${t("Kies je leerroute")}">
       <div>
-        <p class="eyebrow">🧭 ${t("Kies je route")}</p>
+        <p class="eyebrow">?? ${t("Kies je route")}</p>
         <h2>${t("Python, JavaScript of Scratch?")}</h2>
         <p class="muted">${t("Kies de route die bij jou past. Je kan altijd wisselen.")}</p>
       </div>
       <div class="track-grid">
-        <a class="track-choice " href="../python/" target="_blank" rel="noopener">
+        <a class="track-choice is-active" href="./" >
           <strong>🐍 Python</strong>
           <span>${t("Schrijven met code. Goed voor echte programma's, games en tools.")}</span>
-          <small>${t("Aparte versie - werkt nu")}</small>
+          <small>${t("Aparte versie — werkt nu")}</small>
         </a>
-        <a class="track-choice " href="../javascript/" target="_blank" rel="noopener">
-          <strong>🌐 JavaScript</strong>
+        <a class="track-choice" href="../javascript/" target="_blank" rel="noopener">
+          <strong>🟨 JavaScript</strong>
           <span>${t("Code voor websites en interactieve apps.")}</span>
-          <small>${t("Aparte versie - werkt nu")}</small>
+          <small>${t("Aparte versie — werkt nu")}</small>
         </a>
-        <a class="track-choice is-active" href="./" >
-          <strong>🧩 Scratch</strong>
+        <a class="track-choice" href="../scratch/" target="_blank" rel="noopener">
+          <strong>🐱 Scratch</strong>
           <span>${t("Bouwen met blokken. Goed om logisch denken te leren zonder typen.")}</span>
-          <small>${t("Aparte versie - werkt nu")}</small>
+          <small>${t("Aparte versie — werkt nu")}</small>
         </a>
       </div>
     </section>
 
-    <section class="home-donate-card panel" aria-label="${t("Steun EasyCodey")}">
+    <section class="home-donate-card panel" aria-label="${t("Steun EASYCODEY")}">
       <div>
-        <p class="eyebrow">❤️ ${t("Steun EasyCodey")}</p>
-        <h2>${t("Help EasyCodey gratis te blijven")}</h2>
+        <p class="eyebrow">❤️ ${t("Steun EASYCODEY")}</p>
+        <h2>${t("Help EASYCODEY gratis te blijven")}</h2>
         <p class="muted">${t("Met een kleine donatie help je de site online te houden en nieuwe projecten toe te voegen.")}</p>
       </div>
       <div class="home-donate-actions">
@@ -2304,7 +2303,7 @@ function renderHome(params) {
     </section>
   `;
 
-  document.title = t("EasyCodey · Scratch");
+  document.title = t("EASYCODEY — Leer Python door te bouwen");
   const search = document.querySelector("#home-search");
   search.value = homeState.q;
   searchTyped = false;
@@ -2769,7 +2768,7 @@ function renderCard(idea) {
       <div class="card-badges">
         ${idea.custom ? '<span class="custom-flag">Eigen</span>' : ""}
         <span class="badge-level" data-level="${e(idea.level)}">${e(ct(idea.level))}</span>
-        ${unlocked ? "" : '<span class="card-lock" aria-label="EasyCodey Pro">🔒 Pro</span>'}
+        ${unlocked ? "" : '<span class="card-lock" aria-label="EASYCODEY Pro">🔒 Pro</span>'}
       </div>
     </div>
     <div class="card-body">
@@ -2795,7 +2794,7 @@ function renderCard(idea) {
 /* ------------------------------ detail ------------------------------ */
 
 function renderLockedDetail(idea) {
-  document.title = `${ct(idea.title)} — EasyCodey Pro`;
+  document.title = `${ct(idea.title)} — EASYCODEY Pro`;
   const priceCards = pro.PRO_PLANS.map(
     (plan) => `<div class="pro-price-card${plan.id === "levenslang" ? " is-featured" : ""}">
       <span class="pro-price-name">${e(t(plan.name))}</span>
@@ -2831,8 +2830,8 @@ function renderLockedDetail(idea) {
 
     <section class="panel paywall-panel">
       <span class="paywall-lock" aria-hidden="true">🔒</span>
-      <p class="eyebrow">EasyCodey Pro</p>
-      <h2>${t("Dit project zit in EasyCodey Pro.")}</h2>
+      <p class="eyebrow">EASYCODEY Pro</p>
+      <h2>${t("Dit project zit in EASYCODEY Pro.")}</h2>
       <p>${t("De eerste 50 projecten zijn gratis. Met Pro ontgrendel je alle 161 projecten met volledige uitleg, code en stappenplannen.")}</p>
       <ul class="pro-feature-list">
         <li>${t("Alle 161 projecten, ook na de eerste 50")}</li>
@@ -2846,7 +2845,7 @@ function renderLockedDetail(idea) {
         <a class="btn ghost" href="#/pro?code=1">${t("Ik heb al een code")}</a>
         <a class="btn ghost" href="#/">${t("Kies een gratis project")}</a>
       </div>
-      <p class="paywall-note">${t("Je voortgang en eigen projecten blijven van jou. EasyCodey verkoopt je gegevens nooit.")}</p>
+      <p class="paywall-note">${t("Je voortgang en eigen projecten blijven van jou. EASYCODEY verkoopt je gegevens nooit.")}</p>
     </section>
 
     <section class="panel">
@@ -2855,6 +2854,40 @@ function renderLockedDetail(idea) {
         .map((item) => `<span class="learn-item">${e(ctSkill(item))}</span>`)
         .join("")}</div>
     </section>
+  </div>`;
+}
+
+/* EASYCODEY — leerroute in 3 stappen: Scratch → Python → JavaScript. */
+function routeCard(ideaId) {
+  return `<div class="side-card route-card">
+    <h3>Leerroute in 3 stappen</h3>
+    <p class="route-intro">Eerst Scratch, dan Python, daarna JavaScript. Zelfde project, andere taal.</p>
+    <ol class="route-steps">
+      <li class="route-step">
+        <a href="/scratch/idee/${e(ideaId)}/">
+          <span class="route-index">01</span>
+          <span class="route-mark" style="--route-color:#ff8a4c" aria-hidden="true">S</span>
+          <span class="route-name">Scratch</span>
+          <span class="route-arrow" aria-hidden="true">→</span>
+        </a>
+      </li>
+      <li class="route-step is-current">
+        <a href="/python/idee/${e(ideaId)}/" aria-current="page">
+          <span class="route-index">02</span>
+          <span class="route-mark" style="--route-color:#ffd43b" aria-hidden="true">Py</span>
+          <span class="route-name">Python</span>
+          <span class="route-arrow" aria-hidden="true">•</span>
+        </a>
+      </li>
+      <li class="route-step">
+        <a href="/javascript/idee/${e(ideaId)}/">
+          <span class="route-index">03</span>
+          <span class="route-mark" style="--route-color:#7dd3fc" aria-hidden="true">JS</span>
+          <span class="route-name">JavaScript</span>
+          <span class="route-arrow" aria-hidden="true">→</span>
+        </a>
+      </li>
+    </ol>
   </div>`;
 }
 
@@ -2877,7 +2910,7 @@ function renderDetail(id) {
   // Onthoud dit project, zodat de homepagina "Verder waar je was" kan tonen.
   store.setLastProject(idea.id);
   const doneSet = new Set(store.getProgress(idea.id).steps);
-  document.title = `${ct(idea.title)} — EasyCodey`;
+  document.title = `${ct(idea.title)} — EASYCODEY`;
   const backHref = idea.custom ? "#/mijn-ideeen" : "#/";
   const backLabel = idea.custom ? "Mijn ideeën" : "Alle projecten";
 
@@ -2898,7 +2931,7 @@ function renderDetail(id) {
         </div>
         <div class="step-body">
           <p>${e(ct(step.text))}</p>
-          ${step.code ? codeBlock(step.code, "scratch", { ideaId: idea.id, stepIndex: index }) : ""}
+          ${step.code ? codeBlock(step.code, "python", { ideaId: idea.id, stepIndex: index }) : ""}
           <div class="step-actions">
             <button class="ask-ai" type="button" data-action="ask-step" data-idea-id="${e(
               idea.id
@@ -2963,7 +2996,7 @@ function renderDetail(id) {
           )}">⌨ Programmeer zelf</button>
           <button class="btn ghost" type="button" data-action="download-idea" data-idea-id="${e(
             idea.id
-          )}">⤓ Download .txt</button>
+          )}">⤓ Download .py</button>
           <a class="btn ghost" href="#/oefen?idee=${encodeURIComponent(idea.id)}&van=1&tot=${idea.steps.length}">🎯 Oefen dit project</a>
           <button class="btn ghost" type="button" data-action="copy-idea-code" data-idea-id="${e(
             idea.id
@@ -3035,6 +3068,8 @@ function renderDetail(id) {
             idea.id
           )}">Voortgang resetten</button>
         </div>
+
+        ${routeCard(idea.id)}
 
         <div class="side-card">
           <h3>Over dit project</h3>
@@ -3126,7 +3161,7 @@ function renderRoadmap(params = new URLSearchParams()) {
   }).join("");
 
   app.innerHTML = `<div class="road-hero">
-    <p class="eyebrow">EasyCodey · leerpad</p>
+    <p class="eyebrow">EASYCODEY · leerpad</p>
     <h1>Van eerste regel naar echt project.</h1>
     <p>Volg de niveaus op je eigen tempo. Je voortgang wordt per project bewaard.</p>
     <div class="hero-actions">
@@ -3147,7 +3182,7 @@ function renderRoadmap(params = new URLSearchParams()) {
   document.querySelectorAll("[data-road-category]").forEach((chip) => {
     chip.classList.toggle("active", chip.dataset.roadCategory === roadCategory);
   });
-  document.title = t("Leerpad — EasyCodey");
+  document.title = t("Leerpad — EASYCODEY");
 }
 
 /* ------------------------------ gericht oefenen ------------------------------ */
@@ -3240,7 +3275,7 @@ function renderPracticeSummary() {
   app.innerHTML = `<div class="practice-page" data-practice-summary>
     <a class="back-link" href="#/voortgang">← ${t("Terug naar voortgang")}</a>
     <section class="panel practice-summary">
-      <p class="eyebrow">${t("EasyCodey · sessie klaar")}</p>
+      <p class="eyebrow">${t("EASYCODEY · sessie klaar")}</p>
       <h1>${t("Mooi gewerkt!")}</h1>
       <p>${t("Je hebt weer een paar stappen geoefend. Elke korte sessie helpt.")}</p>
       <div class="practice-summary-stats">
@@ -3257,7 +3292,7 @@ function renderPracticeSummary() {
       </div>
     </section>
   </div>`;
-  document.title = `${t("Sessie klaar")} — EasyCodey`;
+  document.title = `${t("Sessie klaar")} — EASYCODEY`;
 }
 
 function renderPractice(params) {
@@ -3277,7 +3312,7 @@ function renderPractice(params) {
         t("Dit project bestaat niet meer of de link is oud."),
         '<a class="btn" href="#/">' + t("Naar alle projecten") + "</a>"
       );
-      document.title = t("Niet gevonden — EasyCodey");
+      document.title = t("Niet gevonden — EASYCODEY");
       return;
     }
     const { from, to } = practiceRange(params, idea);
@@ -3318,7 +3353,7 @@ function renderPractice(params) {
         t("Niets te oefenen op dit moment"),
         hasWaiting
           ? t("Je lastige stappen zijn nog even niet aan de beurt. Kom later terug of bekijk ze allemaal.")
-          : t("Er zijn nog geen lastige stappen. Voer code uit in de Scratch-ruimte; als een stap fout gaat, komt hij hier terecht."),
+          : t("Er zijn nog geen lastige stappen. Voer code uit in de Python-ruimte; als een stap fout gaat, komt hij hier terecht."),
         `<div class="hero-actions">
           ${
             hasWaiting
@@ -3329,7 +3364,7 @@ function renderPractice(params) {
         </div>`
       )}
     </div>`;
-    document.title = `${t("Gericht oefenen")} — EasyCodey`;
+    document.title = `${t("Gericht oefenen")} — EASYCODEY`;
     return;
   }
 
@@ -3361,7 +3396,7 @@ function renderPracticeScreen(title, lead) {
     : codeFirst
       ? t("Wat doet deze code?")
       : t("Schrijf de code bij deze uitleg.");
-  const codeMarkup = codeBlock(current.step.code, "scratch", {
+  const codeMarkup = codeBlock(current.step.code, "python", {
     ideaId: current.idea.id,
     stepIndex: current.index
   });
@@ -3392,7 +3427,7 @@ function renderPracticeScreen(title, lead) {
     <a class="back-link" href="#/voortgang">← ${t("Terug naar voortgang")}</a>
     <header class="practice-hero">
       <div>
-        <p class="eyebrow">${t("EasyCodey · gericht oefenen")}</p>
+        <p class="eyebrow">${t("EASYCODEY · gericht oefenen")}</p>
         <h1>${title}</h1>
         <p>${lead}</p>
       </div>
@@ -3454,7 +3489,7 @@ function renderPracticeScreen(title, lead) {
     </div>
   </div>`;
 
-  document.title = `${t("Gericht oefenen")} — EasyCodey`;
+  document.title = `${t("Gericht oefenen")} — EASYCODEY`;
 }
 
 function advancePractice() {
@@ -3618,7 +3653,7 @@ function renderProgressOverview() {
   app.innerHTML = `<div class="overview-page">
     <div class="overview-hero">
       <div class="overview-hero-copy">
-        <p class="eyebrow">EasyCodey · jouw voortgang</p>
+        <p class="eyebrow">EASYCODEY · jouw voortgang</p>
         <h1>Je ziet meteen hoe ver je bent.</h1>
         <p>Alles hier komt uit jouw eigen browser. Je voortgang wordt nooit verstuurd.</p>
         <div class="hero-actions">
@@ -3667,7 +3702,7 @@ function renderProgressOverview() {
         <h2>${t("Voortgang per concept")}</h2>
         <span class="overview-pill">${concepts.size}</span>
       </div>
-      <p class="panel-lead">${t("Zo zie je welke onderdelen van Scratch al goed gaan en welke nog aandacht nodig hebben.")}</p>
+      <p class="panel-lead">${t("Zo zie je welke onderdelen van Python al goed gaan en welke nog aandacht nodig hebben.")}</p>
       <div class="bar-chart">${
         conceptRows || `<p class="muted">${t("Nog geen concepten gemeten. Begin met een project en vink stappen af.")}</p>`
       }</div>
@@ -3685,7 +3720,7 @@ function renderProgressOverview() {
       }</p>
       ${
         difficultRows ||
-        `<p class="muted">${t("Nog geen lastige stappen. Voer code uit in de Scratch-ruimte; een foutmelding zet de stap hier automatisch bij.")}</p>`
+        `<p class="muted">${t("Nog geen lastige stappen. Voer code uit in de Python-ruimte; een foutmelding zet de stap hier automatisch bij.")}</p>`
       }
       ${
         difficult.length
@@ -3720,7 +3755,7 @@ function renderProgressOverview() {
     </section>
   </div>`;
 
-  document.title = t("Jouw voortgang — EasyCodey");
+  document.title = t("Jouw voortgang — EASYCODEY");
 }
 
 /* ------------------------------ diploma ------------------------------ */
@@ -3729,7 +3764,7 @@ function renderDiploma() {
   const ideas = allIdeas();
   const stats = store.getStats(ideas);
   const active = store.getActiveProfile();
-  const name = active?.name?.trim() || "Scratch-programmeur";
+  const name = active?.name?.trim() || "Python-programmeur";
   const today = new Date().toLocaleDateString(localeTag(), {
     day: "numeric",
     month: "long",
@@ -3761,7 +3796,7 @@ function renderDiploma() {
     }>
       <div class="diploma-inner">
         <div class="diploma-top">
-          <span class="diploma-brand">✦ EasyCodey</span>
+          <span class="diploma-brand">✦ EASYCODEY</span>
           <span class="diploma-id">${e(id)}</span>
         </div>
         <p class="diploma-kicker">${kind === "owner" ? "Eigenaarsdiploma" : "Diploma"}</p>
@@ -3800,9 +3835,9 @@ function renderDiploma() {
 
   const bigCertificate = certificate({
     id: `EC-${year}-PRO`,
-    title: "Groot EasyCodey-diploma",
+    title: "Groot EASYCODEY-diploma",
     unlocked: bigUnlocked,
-    text: "Je hebt 10 Scratch-projecten helemaal afgerond en laten zien dat je stap voor stap kunt bouwen, testen en verbeteren.",
+    text: "Je hebt 10 Python-projecten helemaal afgerond en laten zien dat je stap voor stap kunt bouwen, testen en verbeteren.",
     done: stats.completed,
     total: 10,
     need: bigNeed,
@@ -3813,10 +3848,10 @@ function renderDiploma() {
   const proCertificate = proStatus.active
     ? certificate({
         id: `EC-${year}-PLUS`,
-        title: "EasyCodey Pro-certificaat",
+        title: "EASYCODEY Pro-certificaat",
         unlocked: true,
         kind: "pro",
-        text: "Voor een nieuwsgierige bouwer die alle projecten openstelt, blijft oefenen en EasyCodey steunt in het maken van meer lessen.",
+        text: "Voor een nieuwsgierige bouwer die alle projecten openstelt, blijft oefenen en EASYCODEY steunt in het maken van meer lessen.",
         done: 1,
         total: 1,
         need: 0
@@ -3833,7 +3868,7 @@ function renderDiploma() {
         title: "Diploma Bedrijfseigenaar",
         unlocked: true,
         kind: "owner",
-        text: "Voor de oprichter en eigenaar van EasyCodey: voor het bouwen, beheren en blijven verbeteren van een gratis leerplek voor iedereen.",
+        text: "Voor de oprichter en eigenaar van EASYCODEY: voor het bouwen, beheren en blijven verbeteren van een gratis leerplek voor iedereen.",
         done: 1,
         total: 1,
         need: 0
@@ -3858,7 +3893,7 @@ function renderDiploma() {
 
   app.innerHTML = `<div class="diploma-page">
     <div class="diploma-hero">
-      <p class="eyebrow">EasyCodey · diploma</p>
+      <p class="eyebrow">EASYCODEY · diploma</p>
       <h1>Een diploma voor jouw doorzetten.</h1>
       <p>Rond projecten af en verdien een mooi diploma. Je kunt het printen of als pdf bewaren.</p>
       <div class="hero-actions">
@@ -3875,7 +3910,7 @@ function renderDiploma() {
       proCertificate
         ? `<div class="diploma-section-head">
       <h2>Als Pro-lid</h2>
-      <p>Dit certificaat hoort bij je actieve EasyCodey Pro.</p>
+      <p>Dit certificaat hoort bij je actieve EASYCODEY Pro.</p>
     </div>
     <div class="diploma-grid diploma-grid-main">
       ${proCertificate}
@@ -3906,7 +3941,7 @@ function renderDiploma() {
       <ul>
         <li><strong>Groot diploma:</strong> 10 projecten helemaal afronden.</li>
         <li><strong>Niveau-diploma:</strong> 5 projecten in hetzelfde niveau afronden.</li>
-        <li>Je naam komt van je profiel. Zonder account staat er <strong>Scratch-programmeur</strong>.</li>
+        <li>Je naam komt van je profiel. Zonder account staat er <strong>Python-programmeur</strong>.</li>
         <li>Je voortgang blijft op dit toestel. Er wordt niets verstuurd.</li>
         <li>Delen gaat via de deelknop van je toestel of zet de tekst op je klembord. Jij bepaalt zelf waar het naartoe gaat.</li>
       </ul>
@@ -3914,7 +3949,7 @@ function renderDiploma() {
     </section>
   </div>`;
 
-  document.title = t("Diploma — EasyCodey");
+  document.title = t("Diploma — EASYCODEY");
 }
 
 function printDiploma(button) {
@@ -3941,7 +3976,7 @@ function printDiploma(button) {
 function renderMyIdeas() {
   const ideas = store.getCustomIdeas().sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
   app.innerHTML = `<div class="road-hero">
-    <p class="eyebrow">EasyCodey ? ${t("Mijn projecten")}</p>
+    <p class="eyebrow">EASYCODEY ? ${t("Mijn projecten")}</p>
     <h1>${t("Mijn idee?n")}</h1>
     <p>${ideas.length ? (ideas.length + " " + t("eigen projecten. Ze staan lokaal op dit toestel bewaard.")) : t("Maak je eigen project met de AI-generator. Het wordt lokaal op dit toestel bewaard.")}</p>
     <div class="hero-actions">
@@ -3967,26 +4002,26 @@ function renderMyIdeas() {
         )
   }</div>`;
 
-  document.title = t("Mijn ideeën — EasyCodey");
+  document.title = t("Mijn ideeën — EASYCODEY");
 }
 
-/* ------------------------------ EasyCodey Pro ------------------------------ */
+/* ------------------------------ EASYCODEY Pro ------------------------------ */
 
 function payableHref(plan, url) {
   if (url) return url;
   const contact = serverConfig.proContactEmail || "yousefabujarad2014@gmail.com";
-  const subject = encodeURIComponent(`EasyCodey Pro — ${plan}`);
+  const subject = encodeURIComponent(`EASYCODEY Pro — ${plan}`);
   const body = encodeURIComponent(
-    `Hallo,\n\nIk wil graag EasyCodey Pro (${plan}) activeren. Stuur me een toegangscode.\n\nMijn naam: \n\nBedankt!`
+    `Hallo,\n\nIk wil graag EASYCODEY Pro (${plan}) activeren. Stuur me een toegangscode.\n\nMijn naam: \n\nBedankt!`
   );
   return `mailto:${contact}?subject=${subject}&body=${body}`;
 }
 
 function schoolHref() {
   const contact = serverConfig.proContactEmail || "yousefabujarad2014@gmail.com";
-  const subject = encodeURIComponent("EasyCodey schoolpakket");
+  const subject = encodeURIComponent("EASYCODEY schoolpakket");
   const body = encodeURIComponent(
-    `Hallo,\n\nIk wil graag een schoolpakket voor EasyCodey aanvragen.\n\nSchool: \nAantal leerlingen: \nGewenste startdatum: \nMijn naam: \n\nBedankt!`
+    `Hallo,\n\nIk wil graag een schoolpakket voor EASYCODEY aanvragen.\n\nSchool: \nAantal leerlingen: \nGewenste startdatum: \nMijn naam: \n\nBedankt!`
   );
   return `mailto:${contact}?subject=${subject}&body=${body}`;
 }
@@ -4078,12 +4113,12 @@ function payIban() {
 }
 
 function payName() {
-  return String(serverConfig.donateName || "Yousef Abujarad (EasyCodey)").slice(0, 70);
+  return String(serverConfig.donateName || "Yousef Abujarad (EASYCODEY)").slice(0, 70);
 }
 
 function epcPaymentPayload(plan) {
   const amount = Number(plan.price).toFixed(2);
-  const message = plan.id === "levenslang" ? "EasyCodey Pro levenslang" : plan.id === "maand" ? "EasyCodey Pro maand" : "EasyCodey Pro jaar";
+  const message = plan.id === "levenslang" ? "EASYCODEY Pro levenslang" : plan.id === "maand" ? "EASYCODEY Pro maand" : "EASYCODEY Pro jaar";
   return [
     "BCD",
     "002",
@@ -4099,14 +4134,14 @@ function epcPaymentPayload(plan) {
   ].join("\n");
 }
 
-/* Na een betaling vraagt de koper een code aan. EasyCodey stuurt die aanvraag
+/* Na een betaling vraagt de koper een code aan. EASYCODEY stuurt die aanvraag
    automatisch naar de eigenaar; de koper hoeft dus geen mailtje meer te sturen.
    De code wordt pas na controle verstuurd, zodat niemand gratis Pro krijgt. */
 async function sendPaymentConfirmation({ reference, email, plan }) {
   const endpoint = String(serverConfig.proConfirmEndpoint || "").trim();
   if (!/^https:\/\//i.test(endpoint)) return { ok: false, skipped: true };
   const payload = {
-    _subject: `EasyCodey Pro betaling - ${t(plan.name)}`,
+    _subject: `EASYCODEY Pro betaling - ${t(plan.name)}`,
     _template: "table",
     _captcha: "false",
     _replyto: email,
@@ -4142,9 +4177,9 @@ async function sendPaymentConfirmation({ reference, email, plan }) {
 
 function mailProHref(plan, email, reference) {
   const contact = serverConfig.proContactEmail || "yousefabujarad2014@gmail.com";
-  const subject = encodeURIComponent(`EasyCodey Pro - codeaanvraag ${reference}`);
+  const subject = encodeURIComponent(`EASYCODEY Pro - codeaanvraag ${reference}`);
   const body = encodeURIComponent(
-    `Hallo,\n\nIk heb betaald voor EasyCodey Pro (${t(plan.name)}, € ${pro.formatPrice(
+    `Hallo,\n\nIk heb betaald voor EASYCODEY Pro (${t(plan.name)}, € ${pro.formatPrice(
       plan.price
     )}).\n\nMijn e-mailadres: ${email}\nReferentie: ${reference}\nDatum: ${new Date().toLocaleString(
       localeTag()
@@ -4155,7 +4190,7 @@ function mailProHref(plan, email, reference) {
 
 function proRequestSummary(plan, email, reference) {
   return [
-    `EasyCodey Pro aanvraag`,
+    `EASYCODEY Pro aanvraag`,
     `Plan: ${t(plan.name)}`,
     `Bedrag: EUR ${pro.formatPrice(plan.price)}`,
     `E-mail: ${email}`,
@@ -4196,7 +4231,7 @@ function donationPayload(amount = 5) {
     `EUR${Number(amount).toFixed(2)}`,
     "",
     "",
-    "EasyCodey donatie",
+    "EASYCODEY donatie",
     ""
   ].join("\n");
 }
@@ -4267,12 +4302,12 @@ function renderPro(params = new URLSearchParams()) {
   const usesPaypal = method !== "bank";
   const bankQr = paymentQrSvg(chosenPlan);
   const paymentRef = chosenPlan.id === "levenslang"
-    ? "EasyCodey Pro levenslang"
+    ? "EASYCODEY Pro levenslang"
     : chosenPlan.id === "maand"
-      ? "EasyCodey Pro maand"
-      : "EasyCodey Pro jaar";
+      ? "EASYCODEY Pro maand"
+      : "EASYCODEY Pro jaar";
   const bankSummary = [
-    "EasyCodey Pro",
+    "EASYCODEY Pro",
     `${t("Plan")}: ${t(chosenPlan.name)}`,
     `${t("Bedrag")}: € ${pro.formatPrice(chosenPlan.price)}`,
     `${t("Naam")}: ${payName()}`,
@@ -4284,7 +4319,7 @@ function renderPro(params = new URLSearchParams()) {
     ? `<section class="pro-status-card is-active">
         <span class="pro-status-icon" aria-hidden="true">✦</span>
         <div>
-          <strong>${t("EasyCodey Pro is actief")}</strong>
+          <strong>${t("EASYCODEY Pro is actief")}</strong>
           <p>${
             status.owner
               ? t("Je bent ingelogd als eigenaar. Je hebt onbeperkt Pro.")
@@ -4321,7 +4356,7 @@ function renderPro(params = new URLSearchParams()) {
 
   app.innerHTML = `<div class="pro-page">
     <section class="pro-hero">
-      <p class="eyebrow">EasyCodey · Pro</p>
+      <p class="eyebrow">EASYCODEY · Pro</p>
       <h1>${t("Alle 161 projecten. Een hogere AI-limiet. Jouw tempo.")}</h1>
       <p>${t("De eerste 50 projecten en de offline editor blijven gratis. Pro ontgrendelt de rest en geeft je meer ruimte om te vragen, te proberen en te bouwen.")}</p>
       ${project ? `<p class="pro-context-note">🔒 ${t("Je wilde dit project openen:")} <strong>${e(ct(project.title))}</strong></p>` : ""}
@@ -4344,7 +4379,7 @@ function renderPro(params = new URLSearchParams()) {
         <div class="pro-feature"><span>✦</span><strong>${t("100 AI-vragen per dag")}</strong><p>${t("Stel meer vragen aan EasyCoach. De offline coach blijft altijd gratis.")}</p></div>
         <div class="pro-feature"><span>👥</span><strong>${t("Voor 3 personen")}</strong><p>${t("Gebruik dezelfde toegangscode op maximaal 3 profielen. De app toont of je code al gebruikt is.")}</p></div>
         <div class="pro-feature"><span>🎓</span><strong>${t("Pro-certificaat")}</strong><p>${t("Een persoonlijk certificaat dat je kunt printen of delen.")}</p></div>
-        <div class="pro-feature"><span>⌨</span><strong>${t("Offline editor")}</strong><p>${t("De editor en Scratch in je browser blijven gratis, ook zonder Pro.")}</p></div>
+        <div class="pro-feature"><span>⌨</span><strong>${t("Offline editor")}</strong><p>${t("De editor en Python in je browser blijven gratis, ook zonder Pro.")}</p></div>
       </div>
       <div class="pro-price-row">${priceCards}</div>
       <p class="pro-friends-cta">
@@ -4380,7 +4415,7 @@ function renderPro(params = new URLSearchParams()) {
               ${
                 bankQr
                   ? `<div class="pro-pay-qr" role="img" aria-label="${t(
-                      "Betaal-QR voor EasyCodey Pro"
+                      "Betaal-QR voor EASYCODEY Pro"
                     )} ${e(t(chosenPlan.name))}">${bankQr}</div>`
                   : `<p class="pro-pay-error">${t("De QR kon niet geladen worden. Herlaad de pagina of mail ons.")}</p>`
               }
@@ -4449,15 +4484,15 @@ function renderPro(params = new URLSearchParams()) {
       <div class="pro-donate-copy">
         <span class="pro-donate-icon" aria-hidden="true">♥</span>
         <div>
-          <h2>${t("Steun EasyCodey")}</h2>
-          <p>${t("EasyCodey blijft gratis voor iedereen. Een donatie helpt om de site online te houden en nieuwe projecten te maken.")}</p>
+          <h2>${t("Steun EASYCODEY")}</h2>
+          <p>${t("EASYCODEY blijft gratis voor iedereen. Een donatie helpt om de site online te houden en nieuwe projecten te maken.")}</p>
           <dl class="pro-pay-details">
-            <div><dt>${t("Naam")}</dt><dd>${e(serverConfig.donateName || "Yousef Abujarad (EasyCodey)")}</dd></div>
+            <div><dt>${t("Naam")}</dt><dd>${e(serverConfig.donateName || "Yousef Abujarad (EASYCODEY)")}</dd></div>
             <div><dt>${t("IBAN")}</dt><dd>${e(formatIban(serverConfig.donateIban || "BE69 0638 3621 2278"))}</dd></div>
-            <div><dt>${t("Mededeling")}</dt><dd>EasyCodey donatie</dd></div>
+            <div><dt>${t("Mededeling")}</dt><dd>EASYCODEY donatie</dd></div>
           </dl>
           <div class="profile-actions">
-            <button class="btn brand" type="button" data-action="open-donate">♥ ${t("Doneer aan EasyCodey")}</button>
+            <button class="btn brand" type="button" data-action="open-donate">♥ ${t("Doneer aan EASYCODEY")}</button>
             <a class="btn ghost" href="doneren/">${t("Meer over doneren")}</a>
           </div>
         </div>
@@ -4473,7 +4508,7 @@ function renderPro(params = new URLSearchParams()) {
       }
       <div class="pro-donate-qr">
         ${donateSvg
-          ? `<div role="img" aria-label="${t("Doneer-QR voor EasyCodey")}">${donateSvg}</div>
+          ? `<div role="img" aria-label="${t("Doneer-QR voor EASYCODEY")}">${donateSvg}</div>
              <strong>€ 5,00</strong>
              <span>${t("Scan met je bankapp")}</span>`
           : `<p class="pro-pay-error">${t("De QR kon niet geladen worden. Gebruik de doneerknop.")}</p>`}
@@ -4502,7 +4537,7 @@ function renderPro(params = new URLSearchParams()) {
     </section>
   </div>`;
 
-  document.title = t("EasyCodey Pro — alle projecten en een hogere AI-limiet");
+  document.title = t("EASYCODEY Pro — alle projecten en een hogere AI-limiet");
   if (method === "paypal") {
     const buttonId = paypalPlanButtonId(chosenPlan.id);
     if (buttonId) void mountPaypalButton(buttonId, document.querySelector("#paypal-pro-button"));
@@ -4582,7 +4617,7 @@ function activateProFromForm() {
   renderPro(new URLSearchParams());
 }
 
-/* Na de betaling vraagt de koper een code aan. EasyCodey verstuurt die aanvraag
+/* Na de betaling vraagt de koper een code aan. EASYCODEY verstuurt die aanvraag
    automatisch en pas daarna (na controle) komt de code per e-mail. Zo kan
    niemand met één klik gratis Pro krijgen. */
 async function requestProCode(planId) {
@@ -4653,7 +4688,7 @@ function renderQuiz(params = new URLSearchParams()) {
     const passed = store.getQuizState().passed;
     app.innerHTML = `<div class="quiz-page">
       <div class="quiz-hero">
-        <p class="eyebrow">EasyCodey · mini-quiz</p>
+        <p class="eyebrow">EASYCODEY · mini-quiz</p>
         <h1>${t("Even checken wat je geleerd hebt.")}</h1>
         <p>${
           stats.completed < 5
@@ -4663,7 +4698,7 @@ function renderQuiz(params = new URLSearchParams()) {
         <div class="hero-actions"><a class="btn" href="#/">${t("Kies een project")}</a></div>
       </div>
     </div>`;
-    document.title = t("Mini-quiz — EasyCodey");
+    document.title = t("Mini-quiz — EASYCODEY");
     return;
   }
 
@@ -4672,13 +4707,13 @@ function renderQuiz(params = new URLSearchParams()) {
     if (alreadyPassed && requested !== pending) {
       app.innerHTML = `<div class="quiz-page">
         <div class="quiz-hero">
-          <p class="eyebrow">EasyCodey · mini-quiz</p>
+          <p class="eyebrow">EASYCODEY · mini-quiz</p>
           <h1>${t("Deze quiz heb je al gehaald.")}</h1>
           <p>${t("Rond nog vijf projecten af voor een nieuwe quiz.")}</p>
           <div class="hero-actions"><a class="btn" href="#/">${t("Kies een project")}</a></div>
         </div>
       </div>`;
-      document.title = t("Mini-quiz — EasyCodey");
+      document.title = t("Mini-quiz — EASYCODEY");
       return;
     }
     quizSession = {
@@ -4765,7 +4800,7 @@ function renderQuiz(params = new URLSearchParams()) {
 
   app.innerHTML = `<div class="quiz-page">
     <div class="quiz-hero">
-      <p class="eyebrow">EasyCodey · mini-quiz</p>
+      <p class="eyebrow">EASYCODEY · mini-quiz</p>
       <h1>${t("Mini-quiz na")} ${quizSession.milestone} ${t("projecten")}</h1>
       <p>${t("Drie korte vragen over je laatste vijf afgeronde projecten. Je hebt")} ${QUIZ_PASS_SCORE} ${t("van de")} ${questions.length} ${t("goed nodig.")}</p>
       <a class="back-link" href="#/">← ${t("Terug naar de projecten")}</a>
@@ -4782,7 +4817,7 @@ function renderQuiz(params = new URLSearchParams()) {
     }
   </div>`;
 
-  document.title = `${t("Mini-quiz")} ${quizSession.milestone} — EasyCodey`;
+  document.title = `${t("Mini-quiz")} ${quizSession.milestone} — EASYCODEY`;
   if (submitted && result?.passed) {
     window.setTimeout(celebrate, 120);
   }
@@ -4847,7 +4882,7 @@ function renderBugHunt(params = new URLSearchParams()) {
 
   app.innerHTML = `<div class="bug-page">
     <div class="bug-hero">
-      <p class="eyebrow">EasyCodey · bug-jacht</p>
+      <p class="eyebrow">EASYCODEY · bug-jacht</p>
       <h1>${t("Vind de fout. Leer sneller debuggen.")}</h1>
       <p>${t("Elk stukje code heeft precies één duidelijke fout. Voer het uit, vergelijk de uitvoer en zoek de oplossing. Geen oneindige loops, beloofd.")}</p>
       <p class="bug-progress">${t("Opgelost:")} <strong>${solved.length}</strong> / ${BUG_HUNT.length}</p>
@@ -4857,7 +4892,7 @@ function renderBugHunt(params = new URLSearchParams()) {
     </div>
     <div class="bug-grid">${cards}</div>
   </div>`;
-  document.title = t("Bug-jacht — EasyCodey");
+  document.title = t("Bug-jacht — EASYCODEY");
 }
 
 function renderBugHuntDetail(bug) {
@@ -4903,7 +4938,7 @@ function renderBugHuntDetail(bug) {
       </section>
     </div>
   </div>`;
-  document.title = `${t(bug.title)} — EasyCodey`;
+  document.title = `${t(bug.title)} — EASYCODEY`;
 }
 
 async function runBugHunt(id) {
@@ -4927,7 +4962,7 @@ async function runBugHunt(id) {
   };
 
   try {
-    await executeScratch(bug.broken, append);
+    await executePython(bug.broken, append);
   } catch (error) {
     failed = true;
     const message = String(error?.message || error || t("Onbekende fout"));
@@ -4953,7 +4988,7 @@ async function runBugHunt(id) {
     resultEl.innerHTML = `<strong>${t("Nog niet goed.")}</strong>
       <p>${
         failed
-          ? t("Scratch stopte met een fout. Lees de foutmelding en bekijk de hint.")
+          ? t("Python stopte met een fout. Lees de foutmelding en bekijk de hint.")
           : t("De code loopt, maar de uitvoer is nog niet wat er verwacht wordt. Vergelijk regel voor regel.")
       }</p>`;
   }
@@ -5046,7 +5081,7 @@ function renderFriends(params = new URLSearchParams()) {
         (inviteCode ? t("Maak een account") : t("Naar mijn profiel")) +
         " →</a>"
     );
-    document.title = t("Vrienden — EasyCodey");
+    document.title = t("Vrienden — EASYCODEY");
     return;
   }
 
@@ -5069,11 +5104,11 @@ function renderFriends(params = new URLSearchParams()) {
 
   const inviteUrl = friendInviteUrl(myCode, myName);
   const inviteText = tFull(
-    "{name} nodigt je uit op EasyCodey. Klik op de link en jullie zijn vrienden. Een account is nodig, een code niet.",
+    "{name} nodigt je uit op EASYCODEY. Klik op de link en jullie zijn vrienden. Een account is nodig, een code niet.",
     { name: myName }
   );
   const whatsappHref = `https://wa.me/?text=${encodeURIComponent(`${inviteText} ${inviteUrl}`)}`;
-  const mailHref = `mailto:?subject=${encodeURIComponent(t("Uitnodiging voor EasyCodey"))}&body=${encodeURIComponent(
+  const mailHref = `mailto:?subject=${encodeURIComponent(t("Uitnodiging voor EASYCODEY"))}&body=${encodeURIComponent(
     `${inviteText}\n\n${inviteUrl}`
   )}`;
 
@@ -5101,7 +5136,7 @@ function renderFriends(params = new URLSearchParams()) {
 
   app.innerHTML = `<div class="friends-page">
     <section class="friends-hero">
-      <p class="eyebrow">EasyCodey · ${t("Vrienden")}</p>
+      <p class="eyebrow">EASYCODEY · ${t("Vrienden")}</p>
       <h1>${t("Leer samen. Daag elkaar uit.")}</h1>
       <p>${t("Nodig een vriend uit met één link. Je vriend maakt een account aan en jullie zijn meteen vrienden. Daarna spelen jullie dezelfde drie bugs en wint wie de fouten het snelst vindt.")}</p>
     </section>
@@ -5169,7 +5204,7 @@ function renderFriends(params = new URLSearchParams()) {
       ${t("Vrienden en uitslagen worden op dit toestel bewaard. Er is nog geen server die live bijhoudt wie eerst klaar is; daarom deel je je uitslag met een link of code.")}
     </p>
   </div>`;
-  document.title = t("Vrienden — EasyCodey");
+  document.title = t("Vrienden — EASYCODEY");
 }
 
 function handleFriendAdd() {
@@ -5221,7 +5256,7 @@ function renderDuel(params = new URLSearchParams()) {
   const seed = friends.normalizeDuelSeed(segments[1] || params.get("seed") || "");
   if (!seed) {
     app.innerHTML = emptyState(t("Deze uitdaging bestaat niet"), t("Vraag je vriend om de link opnieuw te delen."), '<a class="btn" href="#/vrienden">' + t("Naar vrienden") + "</a>");
-    document.title = t("Duel - EasyCodey");
+    document.title = t("Duel - EASYCODEY");
     return;
   }
   const questions = friends.buildDuel(seed);
@@ -5238,7 +5273,7 @@ function renderDuel(params = new URLSearchParams()) {
   app.innerHTML = `<div class="duel-page">
     <a class="back-link" href="#/vrienden">← ${t("Vrienden")}</a>
     <section class="duel-intro">
-      <p class="eyebrow">EasyCodey · ${t("Snelheidsduel")}</p>
+      <p class="eyebrow">EASYCODEY · ${t("Snelheidsduel")}</p>
       <h1>${t("Wie vindt de fout het eerst?")}</h1>
       <p>${t("Speel om de beurt op hetzelfde toestel. Jullie krijgen dezelfde bugs, maar iedereen antwoordt op zijn eigen beurt.")}</p>
       <div class="duel-rules">
@@ -5261,7 +5296,7 @@ function renderDuel(params = new URLSearchParams()) {
       </div>
     </section>
   </div>`;
-  document.title = t("Snelheidsduel - EasyCodey");
+  document.title = t("Snelheidsduel - EASYCODEY");
 }
 
 function renderDuelQuestion() {
@@ -5311,7 +5346,7 @@ function renderDuelHandoff() {
       <div class="profile-actions"><button class="btn brand" type="button" data-action="duel-continue">✅ ${t("Ik ben")} ${e(next.name)} — ${t("start mijn beurt")}</button></div>
     </section>
   </div>`;
-  document.title = t("Beurt wisselen - EasyCodey");
+  document.title = t("Beurt wisselen - EASYCODEY");
 }
 
 function startDuel(seed) {
@@ -5374,7 +5409,7 @@ function renderDuelResult() {
       <p class="static-note">${t("Elke speler kreeg om de beurt dezelfde vraag. Zo is het eerlijk.")}</p>
     </section>
   </div>`;
-  document.title = t("Uitslag - EasyCodey");
+  document.title = t("Uitslag - EASYCODEY");
 }
 
 function compareDuelResult() {
@@ -5719,7 +5754,7 @@ function ensureGreeting() {
     "assistant",
     `## ${hello}, ik ben EasyCoach
 
-Vraag me gewoon iets over Scratch, je project of een foutmelding. Je kunt ook even kletsen. Ik kijk mee met de stap en de code waar je nu naar kijkt, en geef een kleine volgende stap als die helpt.`,
+Vraag me gewoon iets over Python, je project of een foutmelding. Je kunt ook even kletsen. Ik kijk mee met de stap en de code waar je nu naar kijkt, en geef een kleine volgende stap als die helpt.`,
     { keep: false }
   );
 }
@@ -5829,9 +5864,9 @@ async function sendAIMessage(text, { skipUser = false } = {}) {
     const reply = cleanCoachReply(
       `${t("Je daglimiet is bereikt.")} ${t("Je gebruikte vandaag")} ${quota.used} ${t("van de")} ${quota.limit} ${t(
         "gratis AI-vragen."
-      )}\n\n${t("Met EasyCodey Pro krijg je 100 vragen per dag. De offline coach blijft altijd gratis.")}`
+      )}\n\n${t("Met EASYCODEY Pro krijg je 100 vragen per dag. De offline coach blijft altijd gratis.")}`
     );
-    body.innerHTML = `${renderMarkdown(reply)}<a class="btn tiny" href="#/pro">✦ ${t("Bekijk EasyCodey Pro")}</a>`;
+    body.innerHTML = `${renderMarkdown(reply)}<a class="btn tiny" href="#/pro">✦ ${t("Bekijk EASYCODEY Pro")}</a>`;
     aiMessages.push({ role: "assistant", content: reply });
     persistChatHistory();
     setAIBusy(false);
@@ -6151,12 +6186,12 @@ function renderDonationQr() {
 }
 
 function donationDetailsText() {
-  const name = String(serverConfig.donateName || "Yousef Abujarad (EasyCodey)").trim();
+  const name = String(serverConfig.donateName || "Yousef Abujarad (EASYCODEY)").trim();
   return [
     `IBAN: ${formatIban(serverConfig.donateIban)}`,
     `Naam: ${name}`,
     `Bedrag: € ${donateAmount},00`,
-    "Mededeling: EasyCodey donatie"
+    "Mededeling: EASYCODEY donatie"
   ].join("\n");
 }
 
@@ -6258,33 +6293,50 @@ function closeDonate() {
   restoreFocus();
 }
 
-/* ------------------------------ scratch-uitvoer ------------------------------ */
+/* ------------------------------ python-uitvoer ------------------------------ */
 
-const SCRATCH_EDITOR = "https://scratch.mit.edu/projects/editor/";
+const PYODIDE_VERSION = "0.28.3";
+const PYODIDE_BASE = `https://cdn.jsdelivr.net/pyodide/v${PYODIDE_VERSION}/full/`;
 
 const PLAYGROUND_EXAMPLES = {
-  hallo: '# Zeg [Hallo EasyCodey!] 2 sec',
-  rekenen: '# Maak variabele [antwoord]\n# Vraag [Wat is 2 + 3?] en wacht',
-  loop: '# Herhaal 5 keer\n#   Zeg [Stap] 1 sec',
-  lijst: '# Maak een lijst [projecten]\n# Voeg [Raad het getal] aan [projecten] toe',
-  functie: '# Maak een blok [begroetnaam]\n#   Zeg [Hallo!] 2 sec',
-  raad: '# Maak variabele [geheim]\n# Maak [geheim] (willekeurig getal 1 t/m 100)'
+  hallo: 'print("Hallo EASYCODEY!")',
+  rekenen: 'naam = "EASYCODEY"\nleeftijd = 1\nprint(f"{naam} is {leeftijd} jaar.")\nprint("2 + 3 =", 2 + 3)',
+  loop: 'for i in range(1, 6):\n    print("Stap", i)\n\nprint("Klaar!")',
+  lijst: 'projecten = ["Raad het getal", "Weer-app", "Pingpong"]\nprojecten.sort()\n\nfor project in projecten:\n    print("-", project)',
+  functie: 'def begroet(naam):\n    return f"Hallo, {naam}!"\n\nprint(begroet("Python"))\nprint(begroet("EASYCODEY"))',
+  raad: 'geheim = 7\n\nfor gok in [3, 7, 9]:\n    if gok < geheim:\n        print(gok, "is te laag")\n    elif gok > geheim:\n        print(gok, "is te hoog")\n    else:\n        print(gok, "is goed!")'
 };
 
-let runtimeLoaded = false;
-const SCRATCH_READY_KEY = "easycodey.scratch.ready.v1";
+let pyodidePromise = null;
+let pyodideLoaded = false;
+const PYTHON_READY_KEY = "easycodey.python.ready.v1";
 
-function setScratchReady(ready) {
-  scratchOfflineReady = true;
-  try { localStorage.setItem(SCRATCH_READY_KEY, "1"); } catch { /* zonder opslag werkt alles */ }
-  updateScratchBadges();
+function setPythonReady(ready) {
+  pythonOfflineReady = Boolean(ready);
+  try {
+    if (ready) localStorage.setItem(PYTHON_READY_KEY, "1");
+  } catch {
+    // Zonder opslag blijft Python gewoon werken.
+  }
+  updatePythonBadges();
 }
-function updateScratchBadges() {
-  document.querySelectorAll("[data-scratch-ready]").forEach(b => { b.hidden = false; });
-}
-function readScratchReady() { setScratchReady(true); }
 
-function scratchErrorElements(source) {
+function updatePythonBadges() {
+  document.querySelectorAll("[data-python-ready]").forEach((badge) => {
+    badge.hidden = !pythonOfflineReady;
+  });
+}
+
+function readPythonReady() {
+  try {
+    pythonOfflineReady = localStorage.getItem(PYTHON_READY_KEY) === "1";
+  } catch {
+    pythonOfflineReady = false;
+  }
+  updatePythonBadges();
+}
+
+function pythonErrorElements(source) {
   const editor = source === "editor";
   return {
     help: document.querySelector(editor ? "#editor-ai-help" : "#playground-ai-help"),
@@ -6292,26 +6344,26 @@ function scratchErrorElements(source) {
   };
 }
 
-function clearScratchError(source) {
-  lastScratchError = null;
-  const { help, jump } = scratchErrorElements(source);
+function clearPythonError(source) {
+  lastPythonError = null;
+  const { help, jump } = pythonErrorElements(source);
   if (help) help.hidden = true;
   if (jump) jump.hidden = true;
 }
 
-function showScratchError(error, code, output, source) {
-  const info = explainScratchError(error, code);
-  const friendly = formatScratchError(error, code);
+function showPythonError(error, code, output, source) {
+  const info = explainPythonError(error, code);
+  const friendly = formatPythonError(error, code);
   output.classList.add("error");
   output.textContent = friendly;
   const line = Number(info?.line) || 0;
-  lastScratchError = {
+  lastPythonError = {
     source,
     code: String(code || ""),
     message: String(error?.message || error || ""),
     line
   };
-  const { help, jump } = scratchErrorElements(source);
+  const { help, jump } = pythonErrorElements(source);
   if (help) help.hidden = false;
   if (jump) {
     jump.hidden = line <= 0;
@@ -6319,22 +6371,85 @@ function showScratchError(error, code, output, source) {
   }
 }
 
-async function prepareOfflineScratch(button) {
+async function prepareOfflinePython(button) {
   const source = button?.dataset?.source === "editor" ? "editor" : "playground";
   const status = document.querySelector(source === "editor" ? "#editor-status" : "#playground-status");
-  setScratchReady(true);
   if (status) {
-    status.className = "playground-status";
-    status.textContent = "Scratch werkt met blokken. Open de editor om je project te bouwen.";
+    status.className = "playground-status busy";
+    status.textContent = pythonOfflineReady ? "Python is al klaar voor offline gebruik." : "Python wordt gedownload (eenmalig, ±10 MB)…";
   }
-  toast("Scratch staat klaar in je browser.");
+  try {
+    const pyodide = await loadPyodideRuntime();
+    await pyodide.runPythonAsync("1 + 1");
+    setPythonReady(true);
+    if (status) {
+      status.className = "playground-status";
+      status.textContent = "Klaar: Python werkt nu ook zonder internet.";
+    }
+    toast("Python is klaar voor offline gebruik.");
+  } catch (error) {
+    if (status) {
+      status.className = "playground-status error";
+      status.textContent = "Downloaden lukte niet. Controleer je internet en probeer opnieuw.";
+    }
+    toast("Python kon niet worden gedownload. Probeer het later opnieuw.");
+  }
 }
 
-function startScratchLoadUI(statusEl) {
-  if (statusEl) { statusEl.className = "playground-status busy"; statusEl.textContent = "Bezig."; }
+const PYTHON_LOAD_FACTS = [
+  "Wist je dat? Python is genoemd naar Monty Python, niet naar de slang.",
+  "Wist je dat? Python wordt gebruikt door NASA, Google en Spotify.",
+  "Wist je dat? Met print() toon je tekst op het scherm.",
+  "Wist je dat? In Python is inspringen (spaties) heel belangrijk.",
+  "Wist je dat? Variabelen zijn doosjes waar je een waarde in bewaart.",
+  "Wist je dat? Met een for-lus kun je iets meerdere keren herhalen."
+];
+let pythonLoadTimer = null;
+function startPythonLoadUI(statusEl) {
+  if (!statusEl || pyodideLoaded) return;
+  const fact = PYTHON_LOAD_FACTS[Math.floor(Math.random() * PYTHON_LOAD_FACTS.length)];
+  let pct = 8;
+  statusEl.className = "playground-status busy";
+  statusEl.innerHTML = `<span class="py-load"><span class="py-load-top"><strong>Python laden...</strong><span class="py-load-pct">8%</span></span><span class="py-load-bar" aria-hidden="true"><i style="width:8%"></i></span><span class="py-load-fact">${fact}</span></span>`;
+  clearInterval(pythonLoadTimer);
+  pythonLoadTimer = setInterval(() => {
+    pct = Math.min(92, pct + Math.max(1, Math.round((95 - pct) / 8)));
+    const pctEl = statusEl.querySelector('.py-load-pct');
+    const bar = statusEl.querySelector('.py-load-bar i');
+    if (pctEl) pctEl.textContent = pct + '%';
+    if (bar) bar.style.width = pct + '%';
+  }, 700);
 }
-function finishScratchLoadUI(statusEl) {
-  if (statusEl) statusEl.className = "playground-status";
+function finishPythonLoadUI(statusEl, ok = true) {
+  clearInterval(pythonLoadTimer);
+  pythonLoadTimer = null;
+  if (!statusEl) return;
+  const bar = statusEl.querySelector('.py-load-bar i');
+  const pctEl = statusEl.querySelector('.py-load-pct');
+  if (bar) bar.style.width = '100%';
+  if (pctEl) pctEl.textContent = '100%';
+}
+
+function loadPyodideRuntime() {
+  if (!pyodidePromise) {
+    pyodidePromise = new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      script.src = `${PYODIDE_BASE}pyodide.js`;
+      script.onload = () => {
+        if (typeof window.loadPyodide !== "function") {
+          reject(new Error("Pyodide kon niet worden geladen."));
+          return;
+        }
+        window.loadPyodide({ indexURL: PYODIDE_BASE }).then(resolve, reject);
+      };
+      script.onerror = () => reject(new Error("Pyodide kon niet worden geladen. Controleer je internetverbinding."));
+      document.head.appendChild(script);
+    }).catch((error) => {
+      pyodidePromise = null;
+      throw error;
+    });
+  }
+  return pyodidePromise;
 }
 
 function loadPlaygroundExample() {
@@ -6352,7 +6467,7 @@ function openPlayground(initialCode = "", context = null) {
     loadPlaygroundExample();
   }
   playgroundModal.hidden = false;
-  updateScratchBadges();
+  updatePythonBadges();
   window.setTimeout(() => {
     playgroundCode.focus();
     playgroundCode.setSelectionRange(playgroundCode.value.length, playgroundCode.value.length);
@@ -6368,7 +6483,7 @@ function clearPlayground() {
   playgroundCode.value = "";
   playgroundOutput.textContent = "Uitvoer verschijnt hier.";
   playgroundOutput.classList.remove("error");
-  clearScratchError("playground");
+  clearPythonError("playground");
   playgroundStatus.textContent = "";
   playgroundStatus.className = "playground-status";
   const check = document.querySelector("#playground-check");
@@ -6387,23 +6502,49 @@ function askInBrowser(question) {
 
 window.easyCodeyAsk = askInBrowser;
 
-async function executeScratch(code, append) {
-  runtimeLoaded = true;
-  setScratchReady(true);
-  const blocks = String(code || '')
-    .split('\n')
-    .map(line => line.trim().replace(/^#\s*/, ''))
-    .filter(Boolean);
-  append("Dit zijn de Scratch-blokken voor deze stap:");
-  blocks.forEach((block, i) => append((i + 1) + '. ' + block));
-  append("Open de Scratch-editor om ze te gebruiken: " + SCRATCH_EDITOR);
+const INPUT_OVERRIDE_PY = `
+import builtins as _builtins
+from js import window as _window
+
+def _easycodey_input(prompt=""):
+    answer = _window.easyCodeyAsk("" if prompt is None else str(prompt))
+    if answer is None:
+        return ""
+    return str(answer)
+
+_builtins.input = _easycodey_input
+`;
+
+let inputOverrideInstalled = false;
+
+async function executePython(code, append) {
+  const pyodide = await loadPyodideRuntime();
+  pyodideLoaded = true;
+  setPythonReady(true);
+  pyodide.setStdout({ batched: append });
+  pyodide.setStderr({ batched: append });
+  pyodide.setStdin({
+    stdin: () => {
+      playgroundStatus.className = "playground-status busy";
+      playgroundStatus.textContent = "Typ je antwoord in het venster bovenaan…";
+      const value = window.prompt("Het programma vraagt om invoer.\n\nTyp je antwoord en druk op Enter:");
+      playgroundStatus.className = "playground-status busy";
+      playgroundStatus.textContent = "Bezig.";
+      return value === null ? "" : value;
+    }
+  });
+  if (!inputOverrideInstalled) {
+    await pyodide.runPythonAsync(INPUT_OVERRIDE_PY);
+    inputOverrideInstalled = true;
+  }
+  await pyodide.runPythonAsync(code);
 }
 
 const CODE_CHECK_ICONS = { error: "⛔", warning: "⚠️", tip: "💡" };
 
 function renderCodeCheck(container, code) {
   if (!container) return;
-  const result = checkScratchCode(code);
+  const result = checkPythonCode(code);
   if (!result.findings.length) {
     container.hidden = false;
     container.className = "code-check is-ok";
@@ -6455,10 +6596,10 @@ async function runPlayground() {
   playgroundOutput.textContent = "";
   playgroundOutput.classList.remove("error");
   playgroundOutput.setAttribute("aria-busy", "true");
-  clearScratchError("playground");
+  clearPythonError("playground");
   renderCodeCheck(document.querySelector("#playground-check"), playgroundCode.value);
   playgroundStatus.className = "playground-status busy";
-  playgroundStatus.textContent = runtimeLoaded ? "Bezig…" : "Bezig.";
+  playgroundStatus.textContent = pyodideLoaded ? "Bezig…" : "Python laden (eenmalig, ±10 MB)…";
 
   const runContext = pendingRunContext;
   let output = "";
@@ -6468,7 +6609,7 @@ async function runPlayground() {
   };
 
   try {
-    await executeScratch(playgroundCode.value, append);
+    await executePython(playgroundCode.value, append);
     if (!output.trim()) output = "(geen uitvoer)";
     playgroundOutput.textContent = output;
     playgroundStatus.className = "playground-status";
@@ -6480,7 +6621,7 @@ async function runPlayground() {
     }
   } catch (error) {
     const prefix = output.trim() ? `${output}\n` : "";
-    showScratchError(error, playgroundCode.value, playgroundOutput, "playground");
+    showPythonError(error, playgroundCode.value, playgroundOutput, "playground");
     playgroundOutput.textContent = prefix + playgroundOutput.textContent;
     playgroundStatus.className = "playground-status error";
     playgroundStatus.textContent = "Er ging iets mis. Lees de uitleg onder de uitvoer.";
@@ -6526,14 +6667,14 @@ function editorExampleOptions(selected = "hallo") {
 
 /* ------------------------------ editor-decoratie ------------------------------ */
 
-const SCRATCH_KEYWORDS = new Set([
+const PYTHON_KEYWORDS = new Set([
   "and", "as", "assert", "async", "await", "break", "class", "continue", "def", "del",
   "elif", "else", "except", "False", "finally", "for", "from", "global", "if", "import",
   "in", "is", "lambda", "None", "nonlocal", "not", "or", "pass", "raise", "return",
   "True", "try", "while", "with", "yield"
 ]);
 
-const SCRATCH_BUILTINS = new Set([
+const PYTHON_BUILTINS = new Set([
   "abs", "all", "any", "bool", "dict", "enumerate", "filter", "float", "format", "input",
   "int", "isinstance", "len", "list", "map", "max", "min", "open", "print", "range",
   "reversed", "round", "set", "sorted", "str", "sum", "tuple", "type", "zip"
@@ -6542,7 +6683,7 @@ const SCRATCH_BUILTINS = new Set([
 /* Kleurt de code zonder de textarea zelf aan te passen. De textarea blijft de
    echte invoer; de laag eronder toont alleen kleuren. Zo blijft typen, undo en
    selecteren precies werken zoals in een gewone textarea. */
-function highlightScratch(code) {
+function highlightPython(code) {
   const text = String(code ?? "");
   const length = text.length;
   let html = "";
@@ -6591,8 +6732,8 @@ function highlightScratch(code) {
       let end = index + 1;
       while (end < length && /[A-Za-z0-9_]/.test(text[end])) end += 1;
       const word = text.slice(index, end);
-      if (SCRATCH_KEYWORDS.has(word)) html += `<span class="tok-keyword">${e(word)}</span>`;
-      else if (SCRATCH_BUILTINS.has(word)) html += `<span class="tok-builtin">${e(word)}</span>`;
+      if (PYTHON_KEYWORDS.has(word)) html += `<span class="tok-keyword">${e(word)}</span>`;
+      else if (PYTHON_BUILTINS.has(word)) html += `<span class="tok-builtin">${e(word)}</span>`;
       else html += e(word);
       index = end;
       continue;
@@ -6649,7 +6790,7 @@ function updateEditorDecorations() {
   const code = textarea.value;
 
   try {
-    if (highlightCode) highlightCode.innerHTML = `${highlightScratch(code)}\n`;
+    if (highlightCode) highlightCode.innerHTML = `${highlightPython(code)}\n`;
     if (gutter) {
       const count = Math.max(code.split("\n").length, 1);
       let numbers = "";
@@ -6675,7 +6816,7 @@ function insertEditorText(text) {
   const end = textarea.selectionEnd;
 
   // Enter op een nieuwe regel: neem de inspringing over en zet na een
-  // dubbele punt automatisch vier spaties klaar. Dat is precies wat Scratch
+  // dubbele punt automatisch vier spaties klaar. Dat is precies wat Python
   // nodig heeft en scheelt beginners veel frustratie.
   if (insert === "\n" && start === end) {
     const value = textarea.value;
@@ -6756,20 +6897,20 @@ function renderEditor(params) {
   }
 
   document.title = project
-    ? `${project.title} ${t("programmeren")} — EasyCodey`
-    : t("Programmeren — EasyCodey");
+    ? `${project.title} ${t("programmeren")} — EASYCODEY`
+    : t("Programmeren — EASYCODEY");
 
   app.innerHTML = `<div class="editor-page">
     <header class="editor-hero">
       <div>
-        <p class="eyebrow">Jouw Scratch-ruimte</p>
-        <h1>Programmeer op EasyCodey</h1>
-        <p>Bouw met blokken, bekijk het resultaat en bewaar je project in deze browser. Geen account nodig.</p>
+        <p class="eyebrow">Jouw Python-ruimte</p>
+        <h1>Programmeer op EASYCODEY</h1>
+        <p>Schrijf Python, voer het meteen uit en bewaar je code in deze browser. Geen account nodig.</p>
       </div>
       <div class="editor-hero-actions">
         <button class="btn brand" type="button" data-action="editor-run">▶ Uitvoeren</button>
         <button class="btn ghost" type="button" data-action="editor-explain">🧠 Leg uit</button>
-        <button class="btn ghost" type="button" data-action="editor-download">⤓ Download .txt</button>
+        <button class="btn ghost" type="button" data-action="editor-download">⤓ Download .py</button>
         <button class="btn ghost" type="button" data-action="editor-copy">Kopieer</button>
       </div>
     </header>
@@ -6802,12 +6943,12 @@ function renderEditor(params) {
           <button class="btn ghost tiny" type="button" data-action="editor-load-example">Voorbeeld laden</button>
           <span class="editor-save-status" id="editor-save-status" role="status" aria-live="polite">Opgeslagen</span>
         </div>
-        <label class="editor-code-label" for="editor-code">Blokken</label>
+        <label class="editor-code-label" for="editor-code">Python-code</label>
         <div class="editor-code-wrap">
           <div class="editor-gutter" id="editor-gutter" aria-hidden="true"></div>
           <div class="editor-code-stack" id="editor-code-stack">
             <pre class="editor-highlight" id="editor-highlight" aria-hidden="true"><code></code></pre>
-            <textarea id="editor-code" class="editor-code" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off" aria-label="Blokken" aria-describedby="editor-cursor"></textarea>
+            <textarea id="editor-code" class="editor-code" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off" aria-label="Python-code" aria-describedby="editor-cursor"></textarea>
           </div>
         </div>
         <div class="editor-keys" role="toolbar" aria-label="Sneltoetsen voor code">
@@ -6835,20 +6976,20 @@ function renderEditor(params) {
           <h2>Uitvoer</h2>
           <div class="editor-output-tools">
             <span class="playground-status" id="editor-status" role="status" aria-live="polite"></span>
-            <button class="btn ghost tiny" type="button" data-action="prepare-scratch" data-source="editor">📥 Offline klaarzetten</button>
+            <button class="btn ghost tiny" type="button" data-action="prepare-python" data-source="editor">📥 Offline klaarzetten</button>
             <button class="btn ghost tiny" type="button" data-action="editor-clear-output">Wissen</button>
           </div>
         </div>
         <pre class="editor-output" id="editor-output" aria-live="polite">Uitvoer verschijnt hier.</pre>
         <div class="code-check" id="editor-check" hidden></div>
-        <div class="scratch-error-actions">
+        <div class="python-error-actions">
           <button class="btn ghost tiny" type="button" id="editor-ai-help" data-action="ask-error" data-source="editor" hidden>✦ Vraag EasyCoach om hulp</button>
           <button class="btn ghost tiny" type="button" id="editor-jump-error" data-action="jump-error-line" data-source="editor" hidden>Bekijk regel</button>
-          <span class="scratch-offline-badge" data-scratch-ready hidden>✅ Scratch werkt nu ook offline</span>
+          <span class="python-offline-badge" data-python-ready hidden>✅ Python werkt nu ook offline</span>
         </div>
         <div class="editor-explain" id="editor-explain" hidden></div>
         <div class="editor-note">
-          <p>Scratch werkt met blokken in de browser. Er hoeft niets te worden gedownload.</p>
+          <p>Python draait via <strong>Pyodide</strong> in je browser. De eerste keer wordt ongeveer 10 MB geladen.</p>
           <p><code>input()</code> opent een pop-up met de vraag van je programma. Typ je antwoord in dat venster en druk op Enter. Een oneindige loop stopt pas als je het tabblad sluit.</p>
         </div>
       </section>
@@ -6903,7 +7044,7 @@ function renderEditor(params) {
 
   if (project) toast(`Code van “${project.title}” staat in de editor.`);
   initEditorDecorations();
-  updateScratchBadges();
+  updatePythonBadges();
 }
 
 /* Uitleg van de code. Eerst lokaal en altijd beschikbaar; daarna vraagt de
@@ -7009,10 +7150,10 @@ async function runEditorCode() {
   output.textContent = "";
   output.classList.remove("error");
   output.setAttribute("aria-busy", "true");
-  clearScratchError("editor");
+  clearPythonError("editor");
   renderCodeCheck(document.querySelector("#editor-check"), textarea.value);
   status.className = "playground-status busy";
-  status.textContent = runtimeLoaded ? "Bezig…" : "Bezig.";
+  status.textContent = pyodideLoaded ? "Bezig…" : "Python laden (eenmalig, ±10 MB)…";
 
   let result = "";
   const append = (text) => {
@@ -7021,14 +7162,14 @@ async function runEditorCode() {
   };
 
   try {
-    await executeScratch(textarea.value, append);
+    await executePython(textarea.value, append);
     if (!result.trim()) result = "(geen uitvoer)";
     output.textContent = result;
     status.className = "playground-status";
     status.textContent = "Klaar.";
   } catch (error) {
     const prefix = result.trim() ? `${result}\n` : "";
-    showScratchError(error, textarea.value, output, "editor");
+    showPythonError(error, textarea.value, output, "editor");
     output.textContent = prefix + output.textContent;
     status.className = "playground-status error";
     status.textContent = "Er ging iets mis. Lees de uitleg onder de uitvoer.";
@@ -7049,7 +7190,7 @@ function loadEditorExample() {
   if (banner) {
     banner.remove();
     history.replaceState(null, "", "#/programmeren");
-    document.title = t("Programmeren — EasyCodey");
+    document.title = t("Programmeren — EASYCODEY");
   }
 
   textarea.dispatchEvent(new Event("input", { bubbles: true }));
@@ -7063,7 +7204,7 @@ function clearEditorOutput() {
     output.textContent = "Uitvoer verschijnt hier.";
     output.classList.remove("error");
   }
-  clearScratchError("editor");
+  clearPythonError("editor");
   const check = document.querySelector("#editor-check");
   if (check) check.hidden = true;
   if (status) {
@@ -7092,7 +7233,7 @@ function downloadEditorCode() {
 
   const projectId = new URLSearchParams(location.hash.split("?")[1] || "").get("project");
   const idea = projectId ? findIdea(projectId) : null;
-  downloadText(idea ? `${slugify(idea.title)}.txt` : "easycodey-programma.txt", textarea.value, "text/x-scratch");
+  downloadText(idea ? `${slugify(idea.title)}.py` : "easycodey-programma.py", textarea.value, "text/x-python");
   toast("Je code is gedownload.");
 }
 
@@ -7124,8 +7265,8 @@ function programIdea(ideaId) {
   analytics.trackEvent("programmeer-zelf");
   const draft = store.getEditorDraft();
   const looksLikeProjectCode =
-    draft.code.startsWith(`# ${idea.title} — EasyCodey`) ||
-    draft.code.startsWith(`# ${ct(idea.title)} — EasyCodey`);
+    draft.code.startsWith(`# ${idea.title} — EASYCODEY`) ||
+    draft.code.startsWith(`# ${ct(idea.title)} — EASYCODEY`);
   if (draft.projectId !== idea.id || !draft.code || !looksLikeProjectCode) {
     store.saveEditorDraft(combinedIdeaCode(idea), idea.id);
   }
@@ -7163,7 +7304,7 @@ function reloadEditorProject(ideaId) {
 function downloadIdeaCode(ideaId) {
   const idea = findIdea(ideaId);
   if (!idea) return;
-  downloadText(`${slugify(idea.title)}.txt`, combinedIdeaCode(idea), "text/x-scratch");
+  downloadText(`${slugify(idea.title)}.py`, combinedIdeaCode(idea), "text/x-python");
   toast("Projectcode gedownload.");
 }
 
@@ -7391,16 +7532,16 @@ document.addEventListener("click", async (event) => {
       retryAIMessage(actionEl.dataset.prompt || "");
     }
     if (action === "ask-error") {
-      if (!lastScratchError || !lastScratchError.message) {
+      if (!lastPythonError || !lastPythonError.message) {
         toast("Voer eerst je code uit. Daarna kan ik de fout uitleggen.");
         return;
       }
-      const info = explainScratchError(
-        { message: lastScratchError.message },
-        lastScratchError.code
+      const info = explainPythonError(
+        { message: lastPythonError.message },
+        lastPythonError.code
       );
-      const code = lastScratchError.code.slice(0, 2200);
-      const message = lastScratchError.message.slice(0, 1600);
+      const code = lastPythonError.code.slice(0, 2200);
+      const message = lastPythonError.message.slice(0, 1600);
       const type = (message.match(/([A-Za-z]+Error)/) || [])[1] || "";
       openAI({
         ...(currentContext || {}),
@@ -7408,13 +7549,13 @@ document.addEventListener("click", async (event) => {
         error: {
           type,
           message,
-          line: lastScratchError.line || 0,
+          line: lastPythonError.line || 0,
           hint: info?.hint || ""
         }
       });
       sendAIMessage("Deze code geeft een fout. Leg uit wat er mis is, geef de kleinste fix en zeg hoe ik het test.");
     }
-    if (action === "prepare-scratch") prepareOfflineScratch(actionEl);
+    if (action === "prepare-python") prepareOfflinePython(actionEl);
     if (action === "open-generator") openGenerator();
     if (action === "close-generator") closeGenerator();
     if (action === "open-donate") openDonate();
@@ -7491,9 +7632,9 @@ document.addEventListener("click", async (event) => {
       const code = actionEl.dataset.code || friends.getMyCode();
       const name = friends.getMyName();
       await shareMessage({
-        title: "EasyCodey",
+        title: "EASYCODEY",
         text: tFull(
-          "{name} nodigt je uit op EasyCodey. Klik op de link en jullie zijn vrienden. Een account is nodig, een code niet.",
+          "{name} nodigt je uit op EASYCODEY. Klik op de link en jullie zijn vrienden. Een account is nodig, een code niet.",
           { name: name || t("Een vriend") }
         ),
         url: friendInviteUrl(code, name)
@@ -7549,7 +7690,7 @@ document.addEventListener("click", async (event) => {
       const seed = friends.normalizeDuelSeed(actionEl.dataset.seed || "");
       if (!seed) return;
       await shareMessage({
-        title: "EasyCodey snelheidsduel",
+        title: "EASYCODEY snelheidsduel",
         text: tFull("{name} daagt je uit: wie vindt de drie fouten het snelst?", {
           name: friends.getMyName() || t("Een vriend")
         }),
@@ -7562,7 +7703,7 @@ document.addEventListener("click", async (event) => {
       const parsed = friends.parseResult(actionEl.dataset.code || "");
       if (!seed || !parsed) return;
       await shareMessage({
-        title: "EasyCodey snelheidsduel",
+        title: "EASYCODEY snelheidsduel",
         text: tFull("{name} haalde {score} punten in {time}. Speel jij sneller?", {
           name: friends.getMyName() || t("Een vriend"),
           score: parsed.score,
@@ -7725,10 +7866,6 @@ document.addEventListener("click", async (event) => {
     if (action === "playground-example") loadPlaygroundExample();
     if (action === "run-playground") runPlayground();
     if (action === "clear-playground") clearPlayground();
-    if (action === "open-scratch") {
-      window.open(SCRATCH_EDITOR, "_blank", "noopener");
-      return;
-    }
     if (action === "play-code") {
       const block = actionEl.closest(".code-block");
       const code = block?.querySelector("pre code")?.textContent || "";
@@ -7755,7 +7892,7 @@ document.addEventListener("click", async (event) => {
       const source = actionEl.dataset.source === "playground" ? "playground" : "editor";
       const textarea =
         source === "playground" ? playgroundCode : document.querySelector("#editor-code");
-      const line = lastScratchError?.line || 0;
+      const line = lastPythonError?.line || 0;
       if (textarea && line > 0) {
         if (source === "playground" && playgroundModal.hidden) playgroundModal.hidden = false;
         jumpTextareaToLine(textarea, line);
@@ -8281,7 +8418,7 @@ function confirmInstall() {
   // Ook zonder account telt deze installatie mee.
   counter.countInstall();
   counter.countActiveApp();
-  toast("Mooi! Je hebt bevestigd dat EasyCodey als app op je apparaat staat.");
+  toast("Mooi! Je hebt bevestigd dat EASYCODEY als app op je apparaat staat.");
 }
 
 function isInAppBrowser() {
@@ -8300,7 +8437,7 @@ function updateInstallUI() {
     installHeader.hidden = false;
     installHeader.setAttribute(
       "aria-label",
-      standalone ? "App-info en website openen" : "Installeer EasyCodey als app"
+      standalone ? "App-info en website openen" : "Installeer EASYCODEY als app"
     );
     installHeader.setAttribute("title", standalone ? "App-info en website" : "Installeer als app");
   }
@@ -8327,7 +8464,7 @@ function updateInstallUI() {
     warning.hidden = !inApp;
     if (inApp) {
       warning.innerHTML =
-        "<strong>Je opent EasyCodey in een app, bijvoorbeeld WhatsApp of Instagram.</strong> Daarin kun je de app niet installeren. Tik rechtsboven op ⋯ of ⋮ en kies <em>Openen in Chrome</em> (Android) of <em>Open in Safari</em> (iPhone). Open daarna deze pagina opnieuw.";
+        "<strong>Je opent EASYCODEY in een app, bijvoorbeeld WhatsApp of Instagram.</strong> Daarin kun je de app niet installeren. Tik rechtsboven op ⋯ of ⋮ en kies <em>Openen in Chrome</em> (Android) of <em>Open in Safari</em> (iPhone). Open daarna deze pagina opnieuw.";
     }
   }
 
@@ -8336,15 +8473,15 @@ function updateInstallUI() {
     state.hidden = false;
     if (standalone) {
       state.innerHTML =
-        "<strong>✅ Gelukt: je gebruikt EasyCodey al als app.</strong> Je hoeft niets meer te installeren. Open de website als je de browser-versie wilt.";
+        "<strong>✅ Gelukt: je gebruikt EASYCODEY al als app.</strong> Je hoeft niets meer te installeren. Open de website als je de browser-versie wilt.";
     } else if (inApp) {
       state.innerHTML =
         "<strong>Installeren kan alleen in Chrome of Safari.</strong> Open deze pagina eerst in je gewone browser met de knop hierboven.";
     } else if (confirmed) {
       state.innerHTML =
-        "<strong>✅ Je hebt bevestigd dat EasyCodey als app op je apparaat staat.</strong> Open de app via je startmenu, beginscherm of app-lijst. Je hoeft niets meer te doen.";
+        "<strong>✅ Je hebt bevestigd dat EASYCODEY als app op je apparaat staat.</strong> Open de app via je startmenu, beginscherm of app-lijst. Je hoeft niets meer te doen.";
     } else if (deferredInstallPrompt) {
-      state.innerHTML = `<strong>Klaar om te installeren.</strong> Tik hieronder op <em>Installeer nu</em> en bevestig. Daarna opent EasyCodey als app op je ${installPlatformName(
+      state.innerHTML = `<strong>Klaar om te installeren.</strong> Tik hieronder op <em>Installeer nu</em> en bevestig. Daarna opent EASYCODEY als app op je ${installPlatformName(
         platform
       )}.`;
     } else if (platform === "ios") {
@@ -8353,13 +8490,13 @@ function updateInstallUI() {
     } else if (platform === "desktop" && !browser.canInstall) {
       state.innerHTML = `<strong>${e(
         browser.name
-      )} kan op de computer geen apps installeren.</strong> Open EasyCodey in <strong>Chrome</strong> of <strong>Microsoft Edge</strong> en probeer het daar opnieuw. Je kunt de site in deze browser gewoon blijven gebruiken.`;
+      )} kan op de computer geen apps installeren.</strong> Open EASYCODEY in <strong>Chrome</strong> of <strong>Microsoft Edge</strong> en probeer het daar opnieuw. Je kunt de site in deze browser gewoon blijven gebruiken.`;
     } else if (platform === "desktop") {
       const menu =
         browser.name === "Microsoft Edge"
           ? "<strong>⋯</strong> → <em>Apps</em> → <em>Deze site als app installeren</em>"
           : "<strong>⋮</strong> → <em>Cast, opslaan en delen</em> → <em>App installeren</em>";
-      state.innerHTML = `<strong>Je browser toont nu geen installatievenster.</strong> Gebruik het menu ${menu}. Staat EasyCodey daar niet tussen? Dan is de app waarschijnlijk al geïnstalleerd. Typ <em>EasyCodey</em> in het startmenu om te controleren.`;
+      state.innerHTML = `<strong>Je browser toont nu geen installatievenster.</strong> Gebruik het menu ${menu}. Staat EASYCODEY daar niet tussen? Dan is de app waarschijnlijk al geïnstalleerd. Typ <em>EASYCODEY</em> in het startmenu om te controleren.`;
     } else {
       state.innerHTML =
         "<strong>Je browser toont nu geen installatievenster.</strong> Open het menu ⋮ en kies <em>App installeren</em> of <em>Toevoegen aan startscherm</em>.";
@@ -8372,7 +8509,7 @@ function updateInstallUI() {
   const entryWeb = document.querySelector("#app-entry-web");
   if (entryWeb) {
     entryWeb.textContent = standalone ? "Open de website ↗" : "Bekijk de website ↗";
-    entryWeb.setAttribute("aria-label", standalone ? "Open EasyCodey in je browser" : "Bekijk de EasyCodey-website");
+    entryWeb.setAttribute("aria-label", standalone ? "Open EASYCODEY in je browser" : "Bekijk de EASYCODEY-website");
   }
 }
 
@@ -8383,13 +8520,13 @@ function checkInstall() {
     result.hidden = false;
     result.className = `install-check ${ok ? "ok" : "warn"}`;
     result.innerHTML = ok
-      ? "<strong>✅ Gelukt!</strong> EasyCodey staat als app op je apparaat. Je hoeft niets meer te doen. Open de app via je startmenu, beginscherm of app-lijst."
-      : "<strong>Nog niet gelukt.</strong> Je zit nu in de browser. Volg de stap hierboven en probeer opnieuw. Zie je EasyCodey wel in je startmenu of app-lijst? Dan is het toch gelukt: <button class=\"btn ghost tiny\" type=\"button\" data-action=\"confirm-install\">Ik zie EasyCodey in mijn apps</button>";
+      ? "<strong>✅ Gelukt!</strong> EASYCODEY staat als app op je apparaat. Je hoeft niets meer te doen. Open de app via je startmenu, beginscherm of app-lijst."
+      : "<strong>Nog niet gelukt.</strong> Je zit nu in de browser. Volg de stap hierboven en probeer opnieuw. Zie je EASYCODEY wel in je startmenu of app-lijst? Dan is het toch gelukt: <button class=\"btn ghost tiny\" type=\"button\" data-action=\"confirm-install\">Ik zie EASYCODEY in mijn apps</button>";
     result.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
   toast(
     ok
-      ? "Ja! EasyCodey staat als app op je apparaat."
+      ? "Ja! EASYCODEY staat als app op je apparaat."
       : "Nog niet. Volg de stap hierboven en probeer opnieuw."
   );
 }
@@ -8422,7 +8559,7 @@ async function installApp() {
   updateInstallUI();
   if (choice?.outcome === "accepted") {
     installModal.hidden = true;
-    toast("EasyCodey wordt geïnstalleerd.");
+    toast("EASYCODEY wordt geïnstalleerd.");
   } else {
     toast("Installatie geannuleerd. Je kunt het later opnieuw proberen.");
   }
@@ -8519,14 +8656,14 @@ function initPWA() {
       result.hidden = false;
       result.className = "install-check ok";
       result.innerHTML =
-        "<strong>✅ Gelukt!</strong> EasyCodey staat als app op je apparaat. Je hoeft niets meer te doen.";
+        "<strong>✅ Gelukt!</strong> EASYCODEY staat als app op je apparaat. Je hoeft niets meer te doen.";
     }
     counter.countInstall().then((value) => {
       if (value !== null) analytics.trackEvent("app-geinstalleerd");
     });
     counter.countActiveApp();
     analytics.trackEvent("installatie");
-    toast("EasyCodey staat als app op je apparaat.");
+    toast("EASYCODEY staat als app op je apparaat.");
   });
 
   const standaloneQuery = window.matchMedia("(display-mode: standalone)");
@@ -8534,7 +8671,7 @@ function initPWA() {
     standaloneQuery.addEventListener("change", updateInstallUI);
   }
 
-  // Telt één keer per toestel dat EasyCodey als app (PWA of APK) wordt geopend.
+  // Telt één keer per toestel dat EASYCODEY als app (PWA of APK) wordt geopend.
   const openedAsApp =
     standaloneQuery.matches ||
     window.navigator.standalone === true ||
@@ -8580,7 +8717,7 @@ async function init() {
   initNetworkStatus();
   measurePerformance();
   initPWA();
-  readScratchReady();
+  readPythonReady();
   try {
     if (sessionStorage.getItem("easycodey.wiped.v1") === "1") {
       sessionStorage.removeItem("easycodey.wiped.v1");

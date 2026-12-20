@@ -1,4 +1,4 @@
-/* XP, levels en badges voor EasyCodey.
+/* XP, levels en badges voor EASYCODEY.
    Alles wordt afgeleid uit wat de leerling al deed. Zo is er geen aparte
    puntentelling die uit de pas kan lopen met de voortgang. */
 
@@ -133,14 +133,14 @@ export const BADGES = [
     id: "dag-5",
     icon: "📅",
     title: "Vijf uitdagingen",
-    description: "Vijf dagelijkse JavaScript-uitdagingen opgelost.",
+    description: "Vijf dagelijkse Python-uitdagingen opgelost.",
     check: (context) => context.dailyDays >= 5
   },
   {
     id: "dag-20",
     icon: "🗓️",
     title: "Twintig uitdagingen",
-    description: "Twintig dagelijkse JavaScript-uitdagingen opgelost.",
+    description: "Twintig dagelijkse Python-uitdagingen opgelost.",
     check: (context) => context.dailyDays >= 20
   },
   {

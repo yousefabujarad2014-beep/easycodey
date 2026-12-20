@@ -1,5 +1,5 @@
 /* ========================================================================
-   EasyCodey — styles
+   EASYCODEY — styles
    ======================================================================== */
 
 :root {
@@ -1794,7 +1794,7 @@ button { cursor: pointer; }
 
 .install-check .btn { margin-top: 8px; }
 
-.javascript-error-actions {
+.python-error-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -1802,14 +1802,14 @@ button { cursor: pointer; }
   margin-top: 10px;
 }
 
-.javascript-offline-badge {
+.python-offline-badge {
   font-size: 0.76rem;
   font-weight: 700;
   color: var(--green);
 }
 
-.javascript-offline-badge[hidden],
-.javascript-error-actions [hidden] {
+.python-offline-badge[hidden],
+.python-error-actions [hidden] {
   display: none;
 }
 
@@ -1975,7 +1975,7 @@ button { cursor: pointer; }
   border-radius: 4px;
 }
 
-/* ------------------------------ javascript-uitvoer ------------------------------ */
+/* ------------------------------ python-uitvoer ------------------------------ */
 
 .modal.modal-wide { width: min(720px, 100%); }
 
@@ -2603,7 +2603,7 @@ html[data-text-size="extra"] { font-size: 20px; }
   }
 }
 
-/* ------------------------------ EasyCodey extra's ------------------------------ */
+/* ------------------------------ EASYCODEY extra's ------------------------------ */
 
 .hero-side { display: flex; flex-direction: column; }
 
@@ -9937,7 +9937,7 @@ select.pv-input option {
 }
 
 /* ========================================================================
-   EasyCodey Pro, mini-quiz, bug-jacht en code-controle
+   EASYCODEY Pro, mini-quiz, bug-jacht en code-controle
    ======================================================================== */
 
 /* ------------------------------ Pro in de navigatie ------------------------------ */
@@ -11360,7 +11360,7 @@ select.pv-input option {
 .home-pro-card h2{margin:4px 0 6px;font-size:1.3rem}
 @media (max-width:700px){.home-pro-card{flex-direction:column;align-items:flex-start}}
 
-/* v48 javascript load */
+/* v48 python load */
 .py-load{display:grid;gap:6px;min-width:220px;max-width:420px}
 .py-load-top{display:flex;justify-content:space-between;gap:10px;font-size:.9rem}
 .py-load-bar{height:10px;border-radius:999px;background:rgba(0,0,0,.08);overflow:hidden}
@@ -11385,3 +11385,33 @@ select.pv-input option {
 .nav-track-link:hover{background:rgba(0,0,0,.04)}
 .nav-track-link.is-active{background:#eef7f1;border-color:#cfe3d6}
 @media(max-width:900px){.nav-track-switch{margin-left:0;padding-left:0;border-left:0}}
+
+
+/* EASYCODEY — leerroute in 3 stappen */
+.route-card { border-color: color-mix(in srgb, var(--accent) 34%, var(--line)) !important; }
+.route-intro { margin: 6px 0 13px; color: var(--muted); font-size: 0.82rem; line-height: 1.55; }
+.route-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
+.route-step a {
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 10px; border-radius: 12px;
+  border: 1px solid var(--line); background: var(--bg);
+  font-size: 0.86rem; color: var(--ink);
+  transition: transform 160ms ease, border-color 160ms ease, background 160ms ease;
+}
+.route-step a:hover { transform: translateX(3px); border-color: var(--accent); }
+.route-step.is-current a {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, var(--panel));
+}
+.route-index { font-family: var(--mono); font-size: 0.68rem; color: var(--muted); }
+.route-mark {
+  width: 27px; height: 27px; flex: 0 0 27px;
+  display: grid; place-items: center; border-radius: 8px;
+  font-family: var(--mono); font-size: 0.7rem; font-weight: 700;
+  color: var(--route-color);
+  border: 1px solid color-mix(in srgb, var(--route-color) 42%, transparent);
+  background: color-mix(in srgb, var(--route-color) 12%, transparent);
+}
+.route-name { flex: 1; font-weight: 600; }
+.route-arrow { font-family: var(--mono); color: var(--accent); }
+@media (prefers-reduced-motion: reduce) { .route-step a { transition: none; } }

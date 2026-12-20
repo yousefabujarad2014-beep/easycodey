@@ -23,7 +23,7 @@ export function explainLine(raw) {
   const line = clean(raw);
   const text = line.trim();
   if (!text) return "Lege regel: even ademruimte tussen stukken code.";
-  if (text.startsWith("#")) return `Commentaar: ${text.replace(/^#+\s*/, "")}. Scratch slaat dit over.`;
+  if (text.startsWith("#")) return `Commentaar: ${text.replace(/^#+\s*/, "")}. Python slaat dit over.`;
 
   const fn = nameFromFunction(text);
   if (fn) {
@@ -118,13 +118,13 @@ export function buildExplainPrompt(code, language = "nl") {
       : language === "fr"
         ? "Réponds en français."
         : "Antwoord in het Nederlands.";
-  return `Leg deze Scratch-code regel voor regel uit aan een beginner. ${languageLine}
+  return `Leg deze Python-code regel voor regel uit aan een beginner. ${languageLine}
 Gebruik korte, eenvoudige zinnen. Noem bij elke regel het regelnummer en wat die regel doet.
 Leg ook uit wat het programma samen doet. Verzin niets: staat iets niet in de code, zeg dat dan.
 Geef geen volledige oplossing voor een oefening, alleen uitleg.
 
 Code:
-\`\`\`scratch
+\`\`\`python
 ${snippet}
 \`\`\``;
 }

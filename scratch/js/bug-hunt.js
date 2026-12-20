@@ -3,70 +3,189 @@
    vraagt eventueel een hint en bekijkt daarna de oplossing. */
 
 export const BUG_HUNT = [
-  { id:"tekst-en-getal", duel:{ question:"Wat is de fout?", options:["Je voegt tekst en getal verkeerd samen.","De variabele score bestaat niet.","Zeg kan alleen getallen tonen."] },
-    title:"De score die niet klopt", emoji:"🔢", level:"Beginner",
-    intro:"Dit project wil de score tonen, maar er gaat iets mis.",
-    broken:"maak variabele [score]\nmaak [score] 10\nzeg [voeg [Score:] en (score) samen]",
-    expected:"Score: 10",
-    hint:"Gebruik het blok 'voeg ... samen' met een tekst en het getal.",
-    fix:"maak variabele [score]\nmaak [score] 10\nzeg [voeg [Score: ] en (score) samen]",
-    explanation:"Met 'voeg samen' maak je van tekst en getal één tekst." },
-  { id:"range-einde", duel:{ question:"Wat is de fout?", options:["De lus herhaalt 4 keer in plaats van 5.","De lus stopt meteen.","Er ontbreekt een blok."] },
-    title:"Eén keer te weinig", emoji:"1️⃣", level:"Beginner",
-    intro:"Je wilt 5 keer een stap tonen.",
-    broken:"herhaal (4)\n  zeg [Stap]",
-    expected:"Stap stap stap stap stap",
-    hint:"Zet het aantal herhalingen op 5.",
-    fix:"herhaal (5)\n  zeg [Stap]",
-    explanation:"Het getal in 'herhaal' is het aantal keren." },
-  { id:"enkele-is", duel:{ question:"Wat is de fout?", options:["Je vergelijkt met = in plaats van =.","De variabele bestaat niet.","Het als-blok staat verkeerd."] },
-    title:"De vergelijking", emoji:"⚖️", level:"Beginner",
-    intro:"Het programma moet controleren of de score 10 is.",
-    broken:"maak [score] 10\nals <(score) = [10]> dan\n  zeg [Geslaagd]",
-    expected:"Geslaagd",
-    hint:"Gebruik het vergelijkingsblok met een getal, zonder aanhalingstekens.",
-    fix:"maak [score] 10\nals <(score) = (10)> dan\n  zeg [Geslaagd]",
-    explanation:"Vergelijk getallen met het getallenblok, niet met tekst." },
-  { id:"vergeten-return", duel:{ question:"Wat is de fout?", options:["Het blok geeft niets terug.","Het blok heeft een verkeerde naam.","zeg ontbreekt."] },
-    title:"Het blok dat niets teruggeeft", emoji:"↩️", level:"Gemiddeld",
-    intro:"Je wilt dat een blok een antwoord geeft.",
-    broken:"maak blok [verdubbel]\n  (n) * (2)\nzeg [verdubbel (6)]",
-    expected:"12",
-    hint:"Gebruik het blok 'geef ... terug'.",
-    fix:"maak blok [verdubbel]\n  geef ((n) * (2)) terug\nzeg [verdubbel (6)]",
-    explanation:"Zonder 'geef terug' werkt een aangepast blok niet als antwoord." },
-  { id:"lijst-index", duel:{ question:"Wat is de fout?", options:["Lijsten beginnen bij 1.","Lijsten beginnen bij 0.","De lijst is leeg."] },
-    title:"Het verkeerde item", emoji:"📋", level:"Beginner",
-    intro:"Je wilt het eerste item van de lijst tonen.",
-    broken:"maak lijst [namen]\nvoeg [Sam] aan [namen] toe\nzeg [item (2) van [namen]]",
-    expected:"Sam",
-    hint:"Het eerste item zit op plek 1 in Scratch.",
-    fix:"maak lijst [namen]\nvoeg [Sam] aan [namen] toe\nzeg [item (1) van [namen]]",
-    explanation:"Scratch lijsten beginnen bij 1, arrays in andere talen vaak bij 0." },
-  { id:"herhaal-altijd", duel:{ question:"Wat is de fout?", options:["Er ontbreekt een stopblok.","De groene vlag ontbreekt.","Herhaal altijd kan niet."] },
-    title:"De lus die niet stopt", emoji:"🔁", level:"Gemiddeld",
-    intro:"Je programma blijft doorlopen.",
-    broken:"wanneer groene vlag\nherhaal altijd\n  verander [score] met 1",
-    expected:"stopt na 10",
-    hint:"Voeg een als-blok toe met 'stop alle'.",
-    fix:"wanneer groene vlag\nherhaal altijd\n  verander [score] met 1\n  als <(score) > [10]> dan\n    stop alle",
-    explanation:"Met 'stop alle' beëindig je een lus." },
-  { id:"botsing", duel:{ question:"Wat is de fout?", options:["Je gebruikt het verkeerde botsingsblok.","De sprite bestaat niet.","Kleur is niet belangrijk."] },
-    title:"De botsing die niet werkt", emoji:"💥", level:"Gemiddeld",
-    intro:"Je wilt dat het spel stopt bij een botsing.",
-    broken:"als <raak ik [kleur rood]?> dan\n  zeg [Game over]",
-    expected:"Game over",
-    hint:"Gebruik 'raak ik [sprite]?' in plaats van een kleur.",
-    fix:"als <raak ik [asteroïde]?> dan\n  zeg [Game over]\n  stop alle",
-    explanation:"Het blok 'raak ik [sprite]?' controleert botsingen." },
-  { id:"variabele", duel:{ question:"Wat is de fout?", options:["De variabele is niet gemaakt.","De waarde is verkeerd.","zeg kan geen variabelen tonen."] },
-    title:"De variabele die ontbreekt", emoji:"❓", level:"Beginner",
-    intro:"Je wilt de score tonen, maar er gaat iets mis.",
-    broken:"zeg [score]",
-    expected:"0",
-    hint:"Maak eerst de variabele [score] en zet hem op 0.",
-    fix:"maak variabele [score]\nmaak [score] 0\nzeg [score]",
-    explanation:"Een variabele moet bestaan voordat je hem kunt gebruiken." }
+  {
+    id: "tekst-en-getal",
+    duel: {
+      question: "Wat is de fout?",
+      options: [
+        "Het getal wordt niet omgezet naar tekst.",
+        "De variabele score bestaat niet.",
+        "print() kan alleen getallen tonen.",
+      ]
+    },
+    title: "De score die niet opgeteld wordt",
+    emoji: "🔢",
+    level: "Beginner",
+    intro: "Dit programma wil de score tonen, maar Python weigert. Voer het uit en kijk naar de fout.",
+    broken: `score = 10
+print("Score: " + score)`,
+    expected: "Score: 10",
+    hint: "Je plakt tekst aan een getal vast met +. Python wil dan twee stukjes tekst. Maak van het getal eerst tekst met str().",
+    fix: `score = 10
+print("Score: " + str(score))`,
+    explanation: "Met + voeg je twee teksten samen. str(score) maakt van het getal 10 de tekst \"10\"."
+  },
+  {
+    id: "range-einde",
+    duel: {
+      question: "Wat is de fout?",
+      options: [
+        "range() stopt net vóór het tweede getal.",
+        "De lus print alleen de eerste waarde.",
+        "Er ontbreekt een variabele in de lus.",
+      ]
+    },
+    title: "Eén getal te weinig",
+    emoji: "🔁",
+    level: "Beginner",
+    intro: "De bedoeling is om 1 tot en met 5 te tonen. Er ontbreekt steeds één getal.",
+    broken: `for getal in range(1, 5):
+    print(getal)`,
+    expected: "1\n2\n3\n4\n5",
+    hint: "range(1, 5) stopt vóór 5. Het tweede getal is niet meegeteld.",
+    fix: `for getal in range(1, 6):
+    print(getal)`,
+    explanation: "range(start, stop) telt tot en met stop - 1. Wil je tot 5, gebruik dan range(1, 6)."
+  },
+  {
+    id: "enkele-is",
+    duel: {
+      question: "Wat is de fout?",
+      options: [
+        "Er staat één = in plaats van ==.",
+        "De variabele score heeft de verkeerde naam.",
+        "print() hoort buiten de if te staan.",
+      ]
+    },
+    title: "De vergelijking die niet klopt",
+    emoji: "⚖️",
+    level: "Beginner",
+    intro: "Het programma moet vertellen of de score hoog genoeg is. Python stopt meteen met een fout.",
+    broken: `score = 10
+if score = 10:
+    print("Geslaagd")`,
+    expected: "Geslaagd",
+    hint: "In een if vergelijk je met twee gelijktekens. Eén gelijkteken maakt een variabele.",
+    fix: `score = 10
+if score == 10:
+    print("Geslaagd")`,
+    explanation: "= betekent 'bewaar deze waarde'. == betekent 'is dit gelijk aan elkaar?'."
+  },
+  {
+    id: "hoofdletter-sleutel",
+    duel: {
+      question: "Wat is de fout?",
+      options: [
+        "De sleutel heeft een hoofdletter: Naam in plaats van naam.",
+        "De dictionary is leeg.",
+        "print() kan geen dictionary tonen.",
+      ]
+    },
+    title: "De sleutel met een hoofdletter",
+    emoji: "🔑",
+    level: "Beginner",
+    intro: "De naam staat in de dictionary, maar Python vindt hem niet. Let goed op hoofdletters.",
+    broken: `persoon = {"naam": "Mila"}
+print(persoon["Naam"])`,
+    expected: "Mila",
+    hint: "Sleutels zijn hoofdlettergevoelig. \"naam\" en \"Naam\" zijn twee verschillende sleutels.",
+    fix: `persoon = {"naam": "Mila"}
+print(persoon["naam"])`,
+    explanation: "Gebruik precies dezelfde sleutel als bij het maken van de dictionary."
+  },
+  {
+    id: "vergeten-return",
+    duel: {
+      question: "Wat is de fout?",
+      options: [
+        "De functie mist return.",
+        "De optelling a + b is verkeerd.",
+        "print() hoort binnen de functie te staan.",
+      ]
+    },
+    title: "De functie die niets teruggeeft",
+    emoji: "📦",
+    level: "Gemiddeld",
+    intro: "De functie rekent goed, maar de uitvoer is None. Ontdek waarom.",
+    broken: `def optellen(a, b):
+    resultaat = a + b
+
+print(optellen(2, 3))`,
+    expected: "5",
+    hint: "Een functie moet het resultaat teruggeven met return. Alleen berekenen is niet genoeg.",
+    fix: `def optellen(a, b):
+    resultaat = a + b
+    return resultaat
+
+print(optellen(2, 3))`,
+    explanation: "Zonder return geeft een functie None terug. Met return stuur je de waarde naar de plek waar je de functie aanroept."
+  },
+  {
+    id: "lijst-index",
+    duel: {
+      question: "Wat is de fout?",
+      options: [
+        "Index 3 bestaat niet; de lijst heeft indexen 0, 1 en 2.",
+        "De lijst heeft te weinig kleuren.",
+        "print() telt vanaf 1.",
+      ]
+    },
+    title: "Voorbij het einde van de lijst",
+    emoji: "📋",
+    level: "Beginner",
+    intro: "De lijst heeft drie kleuren. Toch geeft Python een fout. Tel de posities mee vanaf nul.",
+    broken: `kleuren = ["rood", "groen", "blauw"]
+print(kleuren[3])`,
+    expected: "blauw",
+    hint: "De eerste plek is 0, de tweede 1 en de derde 2. Index 3 bestaat niet in een lijst van drie.",
+    fix: `kleuren = ["rood", "groen", "blauw"]
+print(kleuren[2])`,
+    explanation: "Bij een lijst van drie items zijn de geldige indexen 0, 1 en 2."
+  },
+  {
+    id: "inspringen",
+    duel: {
+      question: "Wat is de fout?",
+      options: [
+        "De regel binnen de functie is niet ingesprongen.",
+        "De functienaam hallo is gereserveerd.",
+        "Er ontbreekt een dubbele punt.",
+      ]
+    },
+    title: "De regel die buiten de functie valt",
+    emoji: "↪️",
+    level: "Beginner",
+    intro: "De functie zou Hallo moeten tonen, maar Python klaagt over de inspringing.",
+    broken: `def hallo():
+print("Hallo")`,
+    expected: "Hallo",
+    hint: "Alles wat bij de functie hoort, staat vier spaties verder naar rechts.",
+    fix: `def hallo():
+    print("Hallo")`,
+    explanation: "De regel binnen de functie moet ingesprongen staan. Vier spaties is de duidelijke gewoonte."
+  },
+  {
+    id: "verkeerde-methode",
+    duel: {
+      question: "Wat is de fout?",
+      options: [
+        "De methode heet upper(), niet uppercase().",
+        "Tekst kan niet in hoofdletters.",
+        "Je moet print() vervangen.",
+      ]
+    },
+    title: "De methode die niet bestaat",
+    emoji: "🔤",
+    level: "Gemiddeld",
+    intro: "Je wilt tekst in hoofdletters tonen. Python kent de methode niet.",
+    broken: `tekst = "easycodey"
+print(tekst.uppercase())`,
+    expected: "EASYCODEY",
+    hint: "De juiste methode voor hoofdletters is upper(), niet uppercase().",
+    fix: `tekst = "easycodey"
+print(tekst.upper())`,
+    explanation: "upper() geeft een nieuwe tekst met alle letters in hoofdletters."
+  }
 ];
 
 export function findBug(id) {
