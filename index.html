@@ -76,9 +76,10 @@
     <header class="landing-header">
       <a class="landing-logo" href="./" aria-label="EasyCodey home">
         <span class="landing-logo-mark" aria-hidden="true">E</span>
-        <span>EASY<strong>CODEY</strong></span>
+        <span>Easy<strong>Codey</strong></span>
       </a>
       <div class="landing-tools">
+        <button class="landing-account-btn" id="landing-account-btn" type="button" aria-haspopup="dialog">👤 <span>Inloggen / account</span></button>
         <button class="landing-theme" id="landing-theme" type="button" aria-label="Wissel tussen licht en donker" title="Licht / donker">◐</button>
       </div>
     </header>
@@ -145,6 +146,60 @@
     </footer>
   </div>
 
+  <dialog class="account-dialog" id="landing-account-dialog" aria-labelledby="account-dialog-title">
+    <div class="account-dialog-head">
+      <div>
+        <p class="landing-kicker">Mijn EasyCodey</p>
+        <h2 id="account-dialog-title">Inloggen of account maken</h2>
+      </div>
+      <button class="account-close" type="button" data-action="close-account" aria-label="Sluiten">×</button>
+    </div>
+
+    <p class="account-status" id="landing-account-status" hidden></p>
+
+    <div class="account-tabs" role="tablist" aria-label="Accountkeuze">
+      <button class="account-tab is-active" type="button" data-tab="login" role="tab" aria-selected="true">Inloggen</button>
+      <button class="account-tab" type="button" data-tab="register" role="tab" aria-selected="false">Nieuw account</button>
+    </div>
+
+    <form class="account-form" id="landing-login-form">
+      <label>Naam<input name="name" type="text" maxlength="40" autocomplete="username" placeholder="Jouw naam" required /></label>
+      <label>Wachtwoord<input name="password" type="password" autocomplete="current-password" placeholder="Jouw wachtwoord" required /></label>
+      <label class="account-check" id="landing-login-online-wrap" hidden>
+        <input name="online" type="checkbox" /> Online account op de server
+      </label>
+      <p class="account-error" data-error="login" role="alert" hidden></p>
+      <button class="account-submit" type="submit">Log in</button>
+    </form>
+
+    <form class="account-form" id="landing-register-form" hidden>
+      <label>Naam<input name="name" type="text" maxlength="40" autocomplete="nickname" placeholder="Bijv. Yousef" required /></label>
+      <label>Wachtwoord<input name="password" type="password" autocomplete="new-password" placeholder="Minstens 8 tekens, letters en cijfers" required /></label>
+      <label>E-mail of telefoon <span class="account-optional">(één is genoeg)</span><input name="email" type="email" maxlength="160" autocomplete="email" placeholder="naam@voorbeeld.be" /></label>
+      <label>Telefoon<input name="phone" type="tel" maxlength="40" autocomplete="tel" placeholder="+32 466 47 66 52" /></label>
+      <label class="account-check" id="landing-register-online-wrap" hidden>
+        <input name="online" type="checkbox" /> Online account (met verificatiecode)
+      </label>
+      <label class="account-check"><input name="copyGuest" type="checkbox" checked /> Neem mijn huidige voortgang over</label>
+      <p class="account-error" data-error="register" role="alert" hidden></p>
+      <button class="account-submit" type="submit">Maak mijn account</button>
+    </form>
+
+    <form class="account-form" id="landing-verify-form" hidden>
+      <p class="account-hint">Vul de verificatiecode in die je per e-mail of sms hebt gekregen.</p>
+      <label>Code<input name="code" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="000000" required /></label>
+      <p class="account-error" data-error="verify" role="alert" hidden></p>
+      <button class="account-submit" type="submit">Bevestig account</button>
+    </form>
+
+    <div class="account-footer" id="landing-account-footer" hidden>
+      <span>Ingelogd als <strong id="landing-account-name"></strong></span>
+      <button class="account-logout" type="button" data-action="logout">Uitloggen</button>
+    </div>
+    <p class="account-note">Zonder online account staat je voortgang op dit apparaat. Je kunt later altijd een back-up maken via Mijn profiel.</p>
+  </dialog>
+
+  <script type="module" src="assets/landing-accounts.js"></script>
   <script>
     (function () {
       var button = document.getElementById("landing-theme");
