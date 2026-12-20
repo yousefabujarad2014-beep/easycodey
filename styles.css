@@ -1,5 +1,5 @@
 /* ========================================================================
-   EASYCODEY — styles
+   EasyCodey — styles
    ======================================================================== */
 
 :root {
@@ -2603,7 +2603,7 @@ html[data-text-size="extra"] { font-size: 20px; }
   }
 }
 
-/* ------------------------------ EASYCODEY extra's ------------------------------ */
+/* ------------------------------ EasyCodey extra's ------------------------------ */
 
 .hero-side { display: flex; flex-direction: column; }
 
@@ -9937,7 +9937,7 @@ select.pv-input option {
 }
 
 /* ========================================================================
-   EASYCODEY Pro, mini-quiz, bug-jacht en code-controle
+   EasyCodey Pro, mini-quiz, bug-jacht en code-controle
    ======================================================================== */
 
 /* ------------------------------ Pro in de navigatie ------------------------------ */
@@ -11387,7 +11387,7 @@ select.pv-input option {
 @media(max-width:900px){.nav-track-switch{margin-left:0;padding-left:0;border-left:0}}
 
 
-/* EASYCODEY — leerroute in 3 stappen */
+/* EasyCodey — leerroute in 3 stappen */
 .route-card { border-color: color-mix(in srgb, var(--accent) 34%, var(--line)) !important; }
 .route-intro { margin: 6px 0 13px; color: var(--muted); font-size: 0.82rem; line-height: 1.55; }
 .route-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }

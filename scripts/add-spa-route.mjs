@@ -31,7 +31,7 @@ for (const track of ["python", "scratch", "javascript"]) {
       </li>`;
   }).join("\n");
 
-  const helper = `/* EASYCODEY — leerroute in 3 stappen: Scratch → Python → JavaScript. */
+  const helper = `/* EasyCodey — leerroute in 3 stappen: Scratch → Python → JavaScript. */
 function routeCard(ideaId) {
   return \`<div class="side-card route-card">
     <h3>Leerroute in 3 stappen</h3>

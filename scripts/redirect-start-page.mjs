@@ -1,4 +1,4 @@
-/* De oude keuzepagina /start/?kies=1 is vervangen door het EASYCODEY-keuzescherm
+/* De oude keuzepagina /start/?kies=1 is vervangen door het EasyCodey-keuzescherm
    op de hoofdpagina. Oude links blijven werken via een doorstuurpagina. */
 import fs from "node:fs";
 import path from "node:path";
@@ -15,13 +15,13 @@ fs.writeFileSync(
 <html lang="nl"><head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Kies je route — EASYCODEY</title>
+<title>Kies je route — EasyCodey</title>
 <link rel="canonical" href="https://easycodey.com/" />
 <meta http-equiv="refresh" content="0; url=${target}" />
 <script>location.replace(${JSON.stringify(target)} + location.search + location.hash);</script>
 <style>body{font-family:system-ui,sans-serif;background:#0b0c0e;color:#f6f4ee;display:grid;place-items:center;min-height:100vh;margin:0}a{color:#e3bd6a}</style>
-</head><body><p>EASYCODEY staat nu op <a href="${target}">de startpagina</a>.</p></body></html>
+</head><body><p>EasyCodey staat nu op <a href="${target}">de startpagina</a>.</p></body></html>
 `,
   "utf8"
 );
-console.log("/start/ stuurt door naar het EASYCODEY-keuzescherm.");
+console.log("/start/ stuurt door naar het EasyCodey-keuzescherm.");

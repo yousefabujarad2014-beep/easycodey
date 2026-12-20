@@ -1,4 +1,4 @@
-/* EASYCODEY — eenvoudige, anonieme teller.
+/* EasyCodey — eenvoudige, anonieme teller.
    Telt bezoeken, unieke bezoekers, installaties en APK-downloads zonder
    account en zonder cookie. Er gaat alleen een getal heen en weer; geen
    namen, geen e-mail, geen profielen en geen apparaat-id. De eigenaar kan

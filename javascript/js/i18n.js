@@ -1,4 +1,4 @@
-/* EASYCODEY meertaligheid: Nederlands (standaard), Engels en Frans.
+/* EasyCodey meertaligheid: Nederlands (standaard), Engels en Frans.
    De sleutels zijn de bestaande Nederlandse teksten. Zo blijft de app ook
    zonder vertaling werken: onbekende teksten blijven gewoon Nederlands. */
 
@@ -80,30 +80,30 @@ const PAIRS = {
   "Kies je bedrag in PayPal. Daarna is je donatie klaar.": ["Choose your amount in PayPal. Your donation is then complete.", "Choisis ton montant dans PayPal. Ton don est ensuite terminé."],
   "Alles": ["All", "Tout"],
   "Alle projecten": ["All projects", "Tous les projets"],
-  "Alle projecten — EASYCODEY": ["All projects — EASYCODEY", "Tous les projets — EASYCODEY"],
+  "Alle projecten — EasyCodey": ["All projects — EasyCodey", "Tous les projets — EasyCodey"],
   "Alle Python-projecten": ["All Python projects", "Tous les projets Python"],
   "Home": ["Home", "Accueil"],
   "Startpagina": ["Home", "Accueil"],
   "Profiel": ["Profile", "Profil"],
   "Mijn profiel": ["My profile", "Mon profil"],
-  "Mijn profiel — EASYCODEY": ["My profile — EASYCODEY", "Mon profil — EASYCODEY"],
+  "Mijn profiel — EasyCodey": ["My profile — EasyCodey", "Mon profil — EasyCodey"],
   "Voortgang": ["Progress", "Progression"],
   "Jouw voortgang": ["Your progress", "Votre progression"],
-  "Jouw voortgang — EASYCODEY": ["Your progress — EASYCODEY", "Votre progression — EASYCODEY"],
-  "Mijn EASYCODEY-voortgang": ["My EASYCODEY progress", "Ma progression EASYCODEY"],
+  "Jouw voortgang — EasyCodey": ["Your progress — EasyCodey", "Votre progression — EasyCodey"],
+  "Mijn EasyCodey-voortgang": ["My EasyCodey progress", "Ma progression EasyCodey"],
   "Diploma": ["Diploma", "Diplôme"],
-  "Diploma — EASYCODEY": ["Diploma — EASYCODEY", "Diplôme — EASYCODEY"],
+  "Diploma — EasyCodey": ["Diploma — EasyCodey", "Diplôme — EasyCodey"],
   "Bekijk je diploma": ["View your diploma", "Voir votre diplôme"],
   "Mijn ideeën": ["My ideas", "Mes idées"],
-  "Mijn ideeën — EASYCODEY": ["My ideas — EASYCODEY", "Mes idées — EASYCODEY"],
+  "Mijn ideeën — EasyCodey": ["My ideas — EasyCodey", "Mes idées — EasyCodey"],
   "Instellingen": ["Settings", "Paramètres"],
   "Instellingen opgeslagen.": ["Settings saved.", "Paramètres enregistrés."],
   "Taal": ["Language", "Langue"],
   "Taalkeuze": ["Language", "Choix de la langue"],
   "Op dit apparaat bewaard.": ["Saved on this device.", "Enregistré sur cet appareil."],
   "Doneren": ["Donate", "Faire un don"],
-  "Doneer aan EASYCODEY": ["Donate to EASYCODEY", "Faire un don à EASYCODEY"],
-  "Steun EASYCODEY": ["Support EASYCODEY", "Soutenir EASYCODEY"],
+  "Doneer aan EasyCodey": ["Donate to EasyCodey", "Faire un don à EasyCodey"],
+  "Steun EasyCodey": ["Support EasyCodey", "Soutenir EasyCodey"],
   "Steun maandelijks": ["Support monthly", "Soutenir chaque mois"],
   "Rechtstreeks overschrijven": ["Bank transfer", "Virement bancaire"],
   "Meer over steunen": ["More about supporting", "En savoir plus sur le soutien"],
@@ -139,7 +139,7 @@ const PAIRS = {
   /* --- home / projecten --- */
   "161 Python-projecten, stap voor stap uitgelegd. Met voortgang, een programmeer-editor en een AI-coach.": ["161 Python projects explained step by step. With progress, a code editor and an AI coach.", "161 projets Python expliqués étape par étape. Avec progression, un éditeur de code et un coach IA."],
   "161 Python-projecten, stap voor stap uitgelegd. Programmeer direct in je browser.": ["161 Python projects explained step by step. Code right in your browser.", "161 projets Python expliqués étape par étape. Codez directement dans votre navigateur."],
-  "Leer gratis Python met 161 projecten op EASYCODEY.": ["Learn Python for free with 161 projects on EASYCODEY.", "Apprenez Python gratuitement avec 161 projets sur EASYCODEY."],
+  "Leer gratis Python met 161 projecten op EasyCodey.": ["Learn Python for free with 161 projects on EasyCodey.", "Apprenez Python gratuitement avec 161 projets sur EasyCodey."],
   "Nieuw hier?": ["New here?", "Nouveau ici ?"],
   "Begin met één klein project.": ["Start with one small project.", "Commencez par un petit projet."],
   "Begin met een project": ["Start with a project", "Commencez par un projet"],
@@ -238,7 +238,7 @@ const PAIRS = {
   "Profiel niet gevonden.": ["Profile not found.", "Profil introuvable."],
   "Account verwijderd.": ["Account deleted.", "Compte supprimé."],
   "Het eigenaarsaccount kan niet verwijderd worden.": ["The owner account cannot be deleted.", "Le compte propriétaire ne peut pas être supprimé."],
-  "Deze naam is voorbehouden voor de eigenaar van EASYCODEY.": ["This name is reserved for the owner of EASYCODEY.", "Ce nom est réservé au propriétaire d'EASYCODEY."],
+  "Deze naam is voorbehouden voor de eigenaar van EasyCodey.": ["This name is reserved for the owner of EasyCodey.", "Ce nom est réservé au propriétaire d'EasyCodey."],
   "Vul je naam in.": ["Enter your name.", "Saisissez votre nom."],
   "Kies een naam van minstens 2 tekens.": ["Choose a name of at least 2 characters.", "Choisissez un nom d'au moins 2 caractères."],
   "Kies een wachtwoord van minstens 4 tekens.": ["Choose a password of at least 4 characters.", "Choisissez un mot de passe d'au moins 4 caractères."],
@@ -296,12 +296,12 @@ const PAIRS = {
   "Je hebt vandaag al geoefend. Mooi bezig — je serie blijft groeien!": ["You have already practised today. Well done — your streak keeps growing!", "Vous vous êtes déjà entraîné aujourd'hui. Bravo — votre série continue de grandir !"],
   "Oefen vandaag om je serie te verlengen.": ["Practise today to extend your streak.", "Entraînez-vous aujourd'hui pour prolonger votre série."],
   "Op weg naar je diploma": ["On your way to your diploma", "En route vers votre diplôme"],
-  "Groot EASYCODEY-diploma": ["Large EASYCODEY diploma", "Grand diplôme EASYCODEY"],
+  "Groot EasyCodey-diploma": ["Large EasyCodey diploma", "Grand diplôme EasyCodey"],
   "Je grote diploma is klaar om te printen.": ["Your large diploma is ready to print.", "Votre grand diplôme est prêt à imprimer."],
-  "Voor de oprichter en eigenaar van EASYCODEY: voor het bouwen, beheren en blijven verbeteren van een gratis leerplek voor iedereen.": ["For the founder and owner of EASYCODEY: for building, managing and continuously improving a free learning place for everyone.", "Pour le fondateur et propriétaire d'EASYCODEY : pour construire, gérer et améliorer sans cesse un lieu d'apprentissage gratuit pour tous."],
+  "Voor de oprichter en eigenaar van EasyCodey: voor het bouwen, beheren en blijven verbeteren van een gratis leerplek voor iedereen.": ["For the founder and owner of EasyCodey: for building, managing and continuously improving a free learning place for everyone.", "Pour le fondateur et propriétaire d'EasyCodey : pour construire, gérer et améliorer sans cesse un lieu d'apprentissage gratuit pour tous."],
   "Je hebt 10 Python-projecten helemaal afgerond en laten zien dat je stap voor stap kunt bouwen, testen en verbeteren.": ["You have completed 10 Python projects and shown that you can build, test and improve step by step.", "Vous avez terminé 10 projets Python et montré que vous savez construire, tester et améliorer étape par étape."],
   "Diploma Bedrijfseigenaar": ["Business Owner Diploma", "Diplôme de propriétaire d'entreprise"],
-  "EASYCODEY-diploma": ["EASYCODEY diploma", "Diplôme EASYCODEY"],
+  "EasyCodey-diploma": ["EasyCodey diploma", "Diplôme EasyCodey"],
   "Voortgang gewist.": ["Progress cleared.", "Progression effacée."],
   "Voortgang gereset.": ["Progress reset.", "Progression réinitialisée."],
   "Alles is gewist. Je begint met een lege app.": ["Everything has been cleared. You start with an empty app.", "Tout a été effacé. Vous partez d'une application vide."],
@@ -386,33 +386,33 @@ const PAIRS = {
   "Voeg een actie toe": ["Add an action", "Ajouter une action"],
   "Dit bestand is geen geldige JSON.": ["This file is not valid JSON.", "Ce fichier n'est pas un JSON valide."],
   "Dit bestand kon niet worden geïmporteerd.": ["This file could not be imported.", "Ce fichier n'a pas pu être importé."],
-  "Dit bestand lijkt geen EASYCODEY-back-up.": ["This file does not look like an EASYCODEY backup.", "Ce fichier ne semble pas être une sauvegarde EASYCODEY."],
+  "Dit bestand lijkt geen EasyCodey-back-up.": ["This file does not look like an EasyCodey backup.", "Ce fichier ne semble pas être une sauvegarde EasyCodey."],
   "Je eigen projecten zijn geëxporteerd.": ["Your own projects have been exported.", "Vos propres projets ont été exportés."],
   "Lokale gegevens gedownload.": ["Local data downloaded.", "Données locales téléchargées."],
 
   /* --- installatie / netwerk --- */
   "Installeer als app": ["Install as app", "Installer comme application"],
-  "Installeer EASYCODEY als app": ["Install EASYCODEY as app", "Installer EASYCODEY comme application"],
+  "Installeer EasyCodey als app": ["Install EasyCodey as app", "Installer EasyCodey comme application"],
   "📲 Zo installeer je": ["📲 How to install", "📲 Comment installer"],
-  "EASYCODEY als app": ["EASYCODEY as an app", "EASYCODEY comme application"],
-  "EASYCODEY staat als app op je apparaat.": ["EASYCODEY is installed as an app on your device.", "EASYCODEY est installé comme application sur votre appareil."],
-  "Ja! EASYCODEY staat als app op je apparaat.": ["Yes! EASYCODEY is installed as an app on your device.", "Oui ! EASYCODEY est installé comme application sur votre appareil."],
-  "Mooi! Je hebt bevestigd dat EASYCODEY als app op je apparaat staat.": ["Great! You confirmed EASYCODEY is installed as an app on your device.", "Super ! Vous avez confirmé que EASYCODEY est installé comme application sur votre appareil."],
-  "EASYCODEY wordt geïnstalleerd.": ["EASYCODEY is being installed.", "EASYCODEY est en cours d'installation."],
+  "EasyCodey als app": ["EasyCodey as an app", "EasyCodey comme application"],
+  "EasyCodey staat als app op je apparaat.": ["EasyCodey is installed as an app on your device.", "EasyCodey est installé comme application sur votre appareil."],
+  "Ja! EasyCodey staat als app op je apparaat.": ["Yes! EasyCodey is installed as an app on your device.", "Oui ! EasyCodey est installé comme application sur votre appareil."],
+  "Mooi! Je hebt bevestigd dat EasyCodey als app op je apparaat staat.": ["Great! You confirmed EasyCodey is installed as an app on your device.", "Super ! Vous avez confirmé que EasyCodey est installé comme application sur votre appareil."],
+  "EasyCodey wordt geïnstalleerd.": ["EasyCodey is being installed.", "EasyCodey est en cours d'installation."],
   "Installatie geannuleerd. Je kunt het later opnieuw proberen.": ["Installation cancelled. You can try again later.", "Installation annulée. Vous pouvez réessayer plus tard."],
   "Je browser toont geen installatievenster. Volg de stappen hierboven of open de uitleg.": ["Your browser does not show an install prompt. Follow the steps above or open the guide.", "Votre navigateur n'affiche pas d'invite d'installation. Suivez les étapes ci-dessus ou ouvrez le guide."],
   "iPhone of iPad": ["iPhone or iPad", "iPhone ou iPad"],
-  "Bekijk de EASYCODEY-website": ["Visit the EASYCODEY website", "Visiter le site EASYCODEY"],
+  "Bekijk de EasyCodey-website": ["Visit the EasyCodey website", "Visiter le site EasyCodey"],
   "Bekijk de website ↗": ["Visit the website ↗", "Visiter le site ↗"],
   "Open de website ↗": ["Open the website ↗", "Ouvrir le site ↗"],
-  "Open EASYCODEY in je browser": ["Open EASYCODEY in your browser", "Ouvrez EASYCODEY dans votre navigateur"],
+  "Open EasyCodey in je browser": ["Open EasyCodey in your browser", "Ouvrez EasyCodey dans votre navigateur"],
   "App-info en website": ["App info and website", "Infos sur l'application et site web"],
   "App-info en website openen": ["Open app info and website", "Ouvrir les infos et le site web"],
   "Je bent weer online.": ["You are back online.", "Vous êtes de nouveau en ligne."],
   "Je toestel lijkt offline. Zet wifi of mobiele data aan en probeer opnieuw.": ["Your device seems offline. Turn on Wi-Fi or mobile data and try again.", "Votre appareil semble hors ligne. Activez le Wi-Fi ou les données mobiles et réessayez."],
   "Je bekijkt de lokale versie. De live app gebruikt HTTPS.": ["You are viewing the local version. The live app uses HTTPS.", "Vous consultez la version locale. L'application en ligne utilise HTTPS."],
   "Beveiligde HTTPS-verbinding": ["Secure HTTPS connection", "Connexion HTTPS sécurisée"],
-  "Je verbinding met EASYCODEY is versleuteld.": ["Your connection to EASYCODEY is encrypted.", "Votre connexion à EASYCODEY est chiffrée."],
+  "Je verbinding met EasyCodey is versleuteld.": ["Your connection to EasyCodey is encrypted.", "Votre connexion à EasyCodey est chiffrée."],
   "Nieuwe versie gevonden. De app wordt bijgewerkt…": ["New version found. The app is updating…", "Nouvelle version trouvée. Mise à jour de l'application…"],
   "Anonieme statistieken staan aan.": ["Anonymous statistics are on.", "Les statistiques anonymes sont activées."],
   "Anonieme statistieken staan uit.": ["Anonymous statistics are off.", "Les statistiques anonymes sont désactivées."],
@@ -421,8 +421,8 @@ const PAIRS = {
   "Delen lukt hier niet. Kopieer de link uit de adresbalk.": ["Sharing is not available here. Copy the link from the address bar.", "Le partage n'est pas disponible ici. Copiez le lien dans la barre d'adresse."],
   "Deel je voortgang": ["Share your progress", "Partagez votre progression"],
   "Deel je diploma": ["Share your diploma", "Partagez votre diplôme"],
-  "Doe mee met EASYCODEY.": ["Join EASYCODEY.", "Rejoignez EASYCODEY."],
-  "EASYCODEY — Leer Python door te bouwen": ["EASYCODEY — Learn Python by building", "EASYCODEY — Apprenez Python en créant"],
+  "Doe mee met EasyCodey.": ["Join EasyCodey.", "Rejoignez EasyCodey."],
+  "EasyCodey — Leer Python door te bouwen": ["EasyCodey — Learn Python by building", "EasyCodey — Apprenez Python en créant"],
   "Je voortgang, eigen projecten en editor-code staan klaar. Je coach is één tik weg.": ["Your progress, own projects and editor code are ready. Your coach is one tap away.", "Votre progression, vos projets et votre code sont prêts. Votre coach est à un clic."],
   "Rekenen en variabelen": ["Arithmetic and variables", "Calculs et variables"],
   "Lijsten en sorteren": ["Lists and sorting", "Listes et tri"],
@@ -476,7 +476,7 @@ const PAIRS = {
   "Je probeert meer waarden in variabelen te stoppen dan er beschikbaar zijn.": ["You are trying to put more values into variables than are available.", "Vous essayez d'affecter plus de valeurs à des variables qu'il n'y en a."],
   "Naam nog geen waarde (UnboundLocalError)": ["Name has no value yet (UnboundLocalError)", "Le nom n'a pas encore de valeur (UnboundLocalError)"],
   "Je gebruikt een variabele in een functie voordat je hem daar een waarde geeft.": ["You use a variable in a function before giving it a value there.", "Vous utilisez une variable dans une fonction avant de lui donner une valeur."],
-  "Deze naam is voorbehouden voor de eigenaar van EASYCODEY.": ["This name is reserved for the owner of EASYCODEY.", "Ce nom est réservé au propriétaire d'EASYCODEY."],
+  "Deze naam is voorbehouden voor de eigenaar van EasyCodey.": ["This name is reserved for the owner of EasyCodey.", "Ce nom est réservé au propriétaire d'EasyCodey."],
   "Niet aan deze naam toewijzen (SyntaxError)": ["Cannot assign to this name (SyntaxError)", "Impossible d'assigner ce nom (SyntaxError)"],
   "Deze sleutel staat niet in de dictionary (KeyError)": ["This key is not in the dictionary (KeyError)", "Cette clé n'est pas dans le dictionnaire (KeyError)"],
   "Je zoekt een sleutel op die niet in de dictionary staat.": ["You are looking up a key that is not in the dictionary.", "Vous cherchez une clé qui n'est pas dans le dictionnaire."],
@@ -524,7 +524,7 @@ const PAIRS = {
   "Contact": ["Contact", "Contact"],
   "Wissel licht/donker thema": ["Switch light/dark theme", "Changer le thème clair/sombre"],
   "Taal wisselen": ["Switch language", "Changer de langue"],
-  "EASYCODEY — leren door te bouwen. Optioneel account, geen reclame.": ["EASYCODEY — learn by building. Optional account, no ads.", "EASYCODEY — apprenez en créant. Compte facultatif, pas de publicité."],
+  "EasyCodey — leren door te bouwen. Optioneel account, geen reclame.": ["EasyCodey — learn by building. Optional account, no ads.", "EasyCodey — apprenez en créant. Compte facultatif, pas de publicité."],
   "Je voortgang en eigen projecten worden lokaal in je browser opgeslagen.": ["Your progress and own projects are stored locally in your browser.", "Votre progression et vos projets sont enregistrés localement dans votre navigateur."],
   "Beveiligde verbinding": ["Secure connection", "Connexion sécurisée"],
   "Geen advertenties of trackers": ["No ads or trackers", "Pas de publicité ni de traceurs"],
@@ -569,7 +569,7 @@ const PAIRS = {
   "De beheerder kan de AI achter een toegangscode zetten.": ["The admin can put the AI behind an access code.", "L'administrateur peut protéger l'IA par un code d'accès."],
   "Opslaan": ["Save", "Enregistrer"],
   "Jouw gegevens op dit toestel": ["Your data on this device", "Vos données sur cet appareil"],
-  "EASYCODEY bewaart je voortgang, je code, je gesprek en je account alleen in deze browser. Er is geen server die meeleest. Hieronder zie je precies wat er staat.": ["EASYCODEY stores your progress, code, conversation and account only in this browser. No server is reading along. Below you see exactly what is stored.", "EASYCODEY enregistre votre progression, votre code, votre conversation et votre compte uniquement dans ce navigateur. Aucun serveur ne lit ces données. Vous voyez ci-dessous exactement ce qui est enregistré."],
+  "EasyCodey bewaart je voortgang, je code, je gesprek en je account alleen in deze browser. Er is geen server die meeleest. Hieronder zie je precies wat er staat.": ["EasyCodey stores your progress, code, conversation and account only in this browser. No server is reading along. Below you see exactly what is stored.", "EasyCodey enregistre votre progression, votre code, votre conversation et votre compte uniquement dans ce navigateur. Aucun serveur ne lit ces données. Vous voyez ci-dessous exactement ce qui est enregistré."],
   "Overzicht laden…": ["Loading overview…", "Chargement de l'aperçu…"],
   "🧹 Al mijn gegevens wissen": ["🧹 Clear all my data", "🧹 Effacer toutes mes données"],
   "Lees het privacybeleid": ["Read the privacy policy", "Lire la politique de confidentialité"],
@@ -594,10 +594,10 @@ const PAIRS = {
   "Gekopieerd!": ["Copied!", "Copié !"],
   "Verberg": ["Hide", "Masquer"],
   "Toon": ["Show", "Afficher"],
-  "Niet gevonden — EASYCODEY": ["Not found — EASYCODEY", "Introuvable — EASYCODEY"],
-  "Beheer — EASYCODEY": ["Manage — EASYCODEY", "Gérer — EASYCODEY"],
-  "Leerpad — EASYCODEY": ["Learning path — EASYCODEY", "Parcours d'apprentissage — EASYCODEY"],
-  "Programmeren — EASYCODEY": ["Coding — EASYCODEY", "Programmation — EASYCODEY"],
+  "Niet gevonden — EasyCodey": ["Not found — EasyCodey", "Introuvable — EasyCodey"],
+  "Beheer — EasyCodey": ["Manage — EasyCodey", "Gérer — EasyCodey"],
+  "Leerpad — EasyCodey": ["Learning path — EasyCodey", "Parcours d'apprentissage — EasyCodey"],
+  "Programmeren — EasyCodey": ["Coding — EasyCodey", "Programmation — EasyCodey"],
   "Mededeling sluiten": ["Dismiss notice", "Fermer la notification"],
   "Naar alle projecten": ["Go to all projects", "Voir tous les projets"],
 
@@ -619,9 +619,9 @@ const PAIRS = {
   "Leg dit simpeler uit.": ["Explain this more simply.", "Explique ça plus simplement."],
   "Waarom gaat dit mis?": ["Why is this going wrong?", "Pourquoi est-ce que ça ne marche pas ?"],
   "Geef de kleinste fix.": ["Give the smallest fix.", "Donne la correction minimale."],
-  "EasyCoach praat met je mee, geeft eerst antwoord in gewone taal en kijkt mee met je project, stap en code. Spraak gaat via je browser; EASYCODEY slaat je stem niet op. AI kan fouten maken. Test je code altijd zelf. Je bericht gaat alleen naar de AI-dienst als de online coach aan staat.": [
-    "EasyCoach chats with you, answers in plain language first and follows your project, step and code. Speech goes through your browser; EASYCODEY does not store your voice. AI can make mistakes. Always test your code. Your message is only sent to the AI service when the online coach is on.",
-    "EasyCoach discute avec toi, répond d'abord en langage clair et suit ton projet, ton étape et ton code. La voix passe par ton navigateur ; EASYCODEY ne stocke pas ta voix. L'IA peut se tromper. Teste toujours ton code. Ton message n'est envoyé au service IA que lorsque le coach en ligne est actif."
+  "EasyCoach praat met je mee, geeft eerst antwoord in gewone taal en kijkt mee met je project, stap en code. Spraak gaat via je browser; EasyCodey slaat je stem niet op. AI kan fouten maken. Test je code altijd zelf. Je bericht gaat alleen naar de AI-dienst als de online coach aan staat.": [
+    "EasyCoach chats with you, answers in plain language first and follows your project, step and code. Speech goes through your browser; EasyCodey does not store your voice. AI can make mistakes. Always test your code. Your message is only sent to the AI service when the online coach is on.",
+    "EasyCoach discute avec toi, répond d'abord en langage clair et suit ton projet, ton étape et ton code. La voix passe par ton navigateur ; EasyCodey ne stocke pas ta voix. L'IA peut se tromper. Teste toujours ton code. Ton message n'est envoyé au service IA que lorsque le coach en ligne est actif."
   ],
 
   /* --- gericht oefenen / slimme herhaling --- */
@@ -644,7 +644,7 @@ const PAIRS = {
     "There are no difficult steps yet. Run code in the Python space; if a step fails, it will appear here.",
     "Il n'y a pas encore d'étapes difficiles. Exécute du code dans l'espace Python ; si une étape échoue, elle apparaîtra ici."
   ],
-  "EASYCODEY · gericht oefenen": ["EASYCODEY · focused practice", "EASYCODEY · entraînement ciblé"],
+  "EasyCodey · gericht oefenen": ["EasyCodey · focused practice", "EasyCodey · entraînement ciblé"],
   "Voortgang van deze oefensessie": ["Progress in this session", "Progression de cette séance"],
   "stappen in deze sessie": ["steps in this session", "étapes dans cette séance"],
   "Nu aan de beurt": ["Up next", "À toi de jouer"],
@@ -714,7 +714,7 @@ const PAIRS = {
   "Toon de code": ["Show the code", "Voir le code"],
   "Antwoord": ["Answer", "Réponse"],
   "Sessie afsluiten": ["Finish session", "Terminer la séance"],
-  "EASYCODEY · sessie klaar": ["EASYCODEY · session complete", "EASYCODEY · séance terminée"],
+  "EasyCodey · sessie klaar": ["EasyCodey · session complete", "EasyCodey · séance terminée"],
   "Mooi gewerkt!": ["Nice work!", "Bravo !"],
   "Je hebt weer een paar stappen geoefend. Elke korte sessie helpt.": [
     "You practised a few more steps. Every short session helps.",
@@ -998,26 +998,26 @@ const PAIRS = {
     "The QR code could not be loaded. Email us for a code.",
     "Le QR n'a pas pu être chargé. Écris-nous pour un code."
   ],
-  "Betaal-QR voor EASYCODEY Pro": ["Payment QR for EASYCODEY Pro", "QR de paiement pour EASYCODEY Pro"],
-  "Doneer-QR voor EASYCODEY": ["Donation QR for EASYCODEY", "QR de don pour EASYCODEY"],
+  "Betaal-QR voor EasyCodey Pro": ["Payment QR for EasyCodey Pro", "QR de paiement pour EasyCodey Pro"],
+  "Doneer-QR voor EasyCodey": ["Donation QR for EasyCodey", "QR de don pour EasyCodey"],
   "Scan met je bankapp": ["Scan with your banking app", "Scanne avec ton app bancaire"],
   "De QR kon niet geladen worden. Gebruik de doneerknop.": [
     "The QR code could not be loaded. Use the donate button.",
     "Le QR n'a pas pu être chargé. Utilise le bouton de don."
   ],
   "Meer over doneren": ["More about donating", "En savoir plus sur les dons"],
-  "Steun EASYCODEY": ["Support EASYCODEY", "Soutenir EASYCODEY"],
-  "EASYCODEY blijft gratis voor iedereen. Een donatie helpt om de site online te houden en nieuwe projecten te maken.": [
-    "EASYCODEY stays free for everyone. A donation helps keep the site online and create new projects.",
-    "EASYCODEY reste gratuit pour tous. Un don aide à garder le site en ligne et à créer de nouveaux projets."
+  "Steun EasyCodey": ["Support EasyCodey", "Soutenir EasyCodey"],
+  "EasyCodey blijft gratis voor iedereen. Een donatie helpt om de site online te houden en nieuwe projecten te maken.": [
+    "EasyCodey stays free for everyone. A donation helps keep the site online and create new projects.",
+    "EasyCodey reste gratuit pour tous. Un don aide à garder le site en ligne et à créer de nouveaux projets."
   ],
   "Naam": ["Name", "Nom"],
   "IBAN": ["IBAN", "IBAN"],
   "Bedrag": ["Amount", "Montant"],
   "Mededeling": ["Message", "Communication"],
-  "EASYCODEY Pro maand": ["EASYCODEY Pro monthly", "EASYCODEY Pro mensuel"],
-  "EASYCODEY Pro jaar": ["EASYCODEY Pro yearly", "EASYCODEY Pro annuel"],
-  "EASYCODEY Pro levenslang": ["EASYCODEY Pro lifetime", "EASYCODEY Pro à vie"],
+  "EasyCodey Pro maand": ["EasyCodey Pro monthly", "EasyCodey Pro mensuel"],
+  "EasyCodey Pro jaar": ["EasyCodey Pro yearly", "EasyCodey Pro annuel"],
+  "EasyCodey Pro levenslang": ["EasyCodey Pro lifetime", "EasyCodey Pro à vie"],
   "Toegangscode activeren": ["Activate access code", "Activer un code d'accès"],
   "Heb je al een code gekregen? Vul hem hier in. De code begint met ECY.": [
     "Already received a code? Enter it here. The code starts with ECY.",
@@ -1126,9 +1126,9 @@ const PAIRS = {
     "Your code is below and Pro is active right away. Keep the code safe: you can enter it again later.",
     "Ton code est ci-dessous et Pro est actif tout de suite. Conserve bien le code : tu pourras le saisir à nouveau plus tard."
   ],
-  "Stuur nu de bevestiging naar EASYCODEY met deze knop. Dan weten we dat je betaling gelukt is.": [
-    "Now send the confirmation to EASYCODEY with this button. That way we know your payment succeeded.",
-    "Envoie maintenant la confirmation à EASYCODEY avec ce bouton. Ainsi nous savons que ton paiement a réussi."
+  "Stuur nu de bevestiging naar EasyCodey met deze knop. Dan weten we dat je betaling gelukt is.": [
+    "Now send the confirmation to EasyCodey with this button. That way we know your payment succeeded.",
+    "Envoie maintenant la confirmation à EasyCodey avec ce bouton. Ainsi nous savons que ton paiement a réussi."
   ],
   "Wij ontvangen je bevestiging automatisch. Je hoeft niets te doen.": [
     "We receive your confirmation automatically. You don't need to do anything.",
@@ -1424,9 +1424,9 @@ const PAIRS = {
     "Did this challenge in {time} and scored {score} points.",
     "A fait ce défi en {time} et a marqué {score} points."
   ],
-  "{name} nodigt je uit op EASYCODEY. Voeg de vriendcode toe en daag elkaar uit.": [
-    "{name} invites you to EASYCODEY. Add the friend code and challenge each other.",
-    "{name} t'invite sur EASYCODEY. Ajoute le code d'ami et défiez-vous."
+  "{name} nodigt je uit op EasyCodey. Voeg de vriendcode toe en daag elkaar uit.": [
+    "{name} invites you to EasyCodey. Add the friend code and challenge each other.",
+    "{name} t'invite sur EasyCodey. Ajoute le code d'ami et défiez-vous."
   ],
   "{name} daagt je uit: wie vindt de drie fouten het snelst?": [
     "{name} challenges you: who finds the three mistakes fastest?",
@@ -1438,13 +1438,13 @@ const PAIRS = {
   ],
 
   /* --- paginatitels --- */
-  "Vrienden — EASYCODEY": ["Friends — EASYCODEY", "Amis — EASYCODEY"],
-  "Duel — EASYCODEY": ["Duel — EASYCODEY", "Duel — EASYCODEY"],
-  "Snelheidsduel — EASYCODEY": ["Speed duel — EASYCODEY", "Duel de vitesse — EASYCODEY"],
-  "Uitslag — EASYCODEY": ["Result — EASYCODEY", "Résultat — EASYCODEY"],
-  "Instellingen — EASYCODEY": ["Settings — EASYCODEY", "Paramètres — EASYCODEY"],
-  "Mini-quiz — EASYCODEY": ["Mini quiz — EASYCODEY", "Mini-quiz — EASYCODEY"],
-  "Diploma — EASYCODEY": ["Certificate — EASYCODEY", "Diplôme — EASYCODEY"],
+  "Vrienden — EasyCodey": ["Friends — EasyCodey", "Amis — EasyCodey"],
+  "Duel — EasyCodey": ["Duel — EasyCodey", "Duel — EasyCodey"],
+  "Snelheidsduel — EasyCodey": ["Speed duel — EasyCodey", "Duel de vitesse — EasyCodey"],
+  "Uitslag — EasyCodey": ["Result — EasyCodey", "Résultat — EasyCodey"],
+  "Instellingen — EasyCodey": ["Settings — EasyCodey", "Paramètres — EasyCodey"],
+  "Mini-quiz — EasyCodey": ["Mini quiz — EasyCodey", "Mini-quiz — EasyCodey"],
+  "Diploma — EasyCodey": ["Certificate — EasyCodey", "Diplôme — EasyCodey"],
   "badges": ["badges", "badges"],
 
   /* --- bug-jacht: duelvragen --- */
@@ -1521,23 +1521,23 @@ const PAIRS = {
     "The AI coach uses a free online service by default. You do not need an account or a key. Only your question and the project context are sent, never your progress.",
     "Le coach IA utilise par défaut un service en ligne gratuit. Vous n'avez besoin ni d'un compte ni d'une clé. Seuls votre question et le contexte du projet sont envoyés, jamais votre progression."
   ],
-  "EASYCODEY blijft gratis en zonder advertenties. Een donatie helpt om nieuwe projecten en uitleg te maken.": [
-    "EASYCODEY stays free and ad-free. A donation helps create new projects and explanations.",
-    "EASYCODEY reste gratuit et sans publicité. Un don aide à créer de nouveaux projets et explications."
+  "EasyCodey blijft gratis en zonder advertenties. Een donatie helpt om nieuwe projecten en uitleg te maken.": [
+    "EasyCodey stays free and ad-free. A donation helps create new projects and explanations.",
+    "EasyCodey reste gratuit et sans publicité. Un don aide à créer de nouveaux projets et explications."
   ],
   "Uitnodiging laden…": ["Loading invitation…", "Chargement de l'invitation…"],
   "Account laden…": ["Loading account…", "Chargement du compte…"],
-  "Kies de taal van EASYCODEY. De interface en de projectlessen veranderen mee.": [
-    "Choose the language of EASYCODEY. The interface and project lessons change with it.",
-    "Choisissez la langue d'EASYCODEY. L'interface et les leçons des projets changent aussi."
+  "Kies de taal van EasyCodey. De interface en de projectlessen veranderen mee.": [
+    "Choose the language of EasyCodey. The interface and project lessons change with it.",
+    "Choisissez la langue d'EasyCodey. L'interface et les leçons des projets changent aussi."
   ],
   "Je gegevens blijven op dit toestel. Maak af en toe een back-up, dan ben je je voortgang nooit kwijt als je je browsergeschiedenis wist.": [
     "Your data stays on this device. Make a backup now and then, so you never lose your progress if you clear your browser history.",
     "Vos données restent sur cet appareil. Faites de temps en temps une sauvegarde pour ne jamais perdre votre progression si vous effacez l'historique de votre navigateur."
   ],
-  "EASYCODEY bewaart je voortgang, je code, je gesprek en je lokale account in deze browser. Hieronder zie je precies wat er op dit toestel staat.": [
-    "EASYCODEY saves your progress, your code, your conversation and your local account in this browser. Below you can see exactly what is on this device.",
-    "EASYCODEY enregistre votre progression, votre code, votre conversation et votre compte local dans ce navigateur. Ci-dessous, vous voyez exactement ce qui se trouve sur cet appareil."
+  "EasyCodey bewaart je voortgang, je code, je gesprek en je lokale account in deze browser. Hieronder zie je precies wat er op dit toestel staat.": [
+    "EasyCodey saves your progress, your code, your conversation and your local account in this browser. Below you can see exactly what is on this device.",
+    "EasyCodey enregistre votre progression, votre code, votre conversation et votre compte local dans ce navigateur. Ci-dessous, vous voyez exactement ce qui se trouve sur cet appareil."
   ],
   "Doneren kan binnenkort ook online. Stuur ons gerust al een bericht als je wilt helpen.": [
     "Online donations are coming soon. Feel free to send us a message if you want to help.",
@@ -1546,17 +1546,17 @@ const PAIRS = {
   "Instellingen, account en app": ["Settings, account and app", "Paramètres, compte et application"],
   "☀ Licht": ["☀ Light", "☀ Clair"],
   "☾ Donker": ["☾ Dark", "☾ Sombre"],
-  "♥ Doneer aan EASYCODEY": ["♥ Donate to EASYCODEY", "♥ Faire un don à EASYCODEY"],
+  "♥ Doneer aan EasyCodey": ["♥ Donate to EasyCodey", "♥ Faire un don à EasyCodey"],
   "⚙ Instellingen": ["⚙ Settings", "⚙ Paramètres"],
   "💡 Mijn ideeën": ["💡 My ideas", "💡 Mes idées"],
   "Bug-jacht": ["Bug hunt", "Chasse aux bugs"],
   "🐞 Bug-jacht": ["🐞 Bug hunt", "🐞 Chasse aux bugs"],
-  "✦ EASYCODEY Pro": ["✦ EASYCODEY Pro", "✦ EASYCODEY Pro"],
+  "✦ EasyCodey Pro": ["✦ EasyCodey Pro", "✦ EasyCodey Pro"],
   "✦ Pro": ["✦ Pro", "✦ Pro"],
 
-  "{name} nodigt je uit op EASYCODEY. Klik op de link en jullie zijn vrienden. Een account is nodig, een code niet.": [
-    "{name} invites you to EASYCODEY. Click the link and you are friends. An account is required, a code is not.",
-    "{name} vous invite sur EASYCODEY. Cliquez sur le lien et vous êtes amis. Un compte est nécessaire, pas de code."
+  "{name} nodigt je uit op EasyCodey. Klik op de link en jullie zijn vrienden. Een account is nodig, een code niet.": [
+    "{name} invites you to EasyCodey. Click the link and you are friends. An account is required, a code is not.",
+    "{name} vous invite sur EasyCodey. Cliquez sur le lien et vous êtes amis. Un compte est nécessaire, pas de code."
   ],
   "AI-coach · toegangscode nodig": ["AI coach · access code needed", "Coach IA · code d'accès requis"],
   "Offline coach · geen internet": ["Offline coach · no internet", "Coach hors ligne · pas d'internet"],
@@ -1577,7 +1577,7 @@ const PAIRS = {
     "La copie a échoué. Sélectionnez le lien et copiez-le vous-même."
   ],
   "Uitnodigingslink gekopieerd.": ["Invite link copied.", "Lien d'invitation copié."],
-  "Uitnodiging voor EASYCODEY": ["Invitation to EASYCODEY", "Invitation à EASYCODEY"],
+  "Uitnodiging voor EasyCodey": ["Invitation to EasyCodey", "Invitation à EasyCodey"],
   "Nodig een vriend uit met één link. Je vriend maakt een account aan en jullie zijn meteen vrienden. Daarna spelen jullie dezelfde drie bugs en wint wie de fouten het snelst vindt.": [
     "Invite a friend with one link. Your friend creates an account and you are friends right away. Then you both play the same three bugs and whoever finds the mistakes fastest wins.",
     "Invitez un ami avec un seul lien. Votre ami crée un compte et vous êtes amis tout de suite. Ensuite, vous jouez aux mêmes trois bugs et celui qui trouve les erreurs le plus vite gagne."

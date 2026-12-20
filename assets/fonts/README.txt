@@ -1,7 +1,7 @@
-EASYCODEY — lokale lettertypen
+EasyCodey — lokale lettertypen
 ================================
 
-Deze map bevat de lettertypen die EASYCODEY gebruikt. Ze worden met de site
+Deze map bevat de lettertypen die EasyCodey gebruikt. Ze worden met de site
 meegeleverd, zodat een bezoek geen verbinding met Google Fonts nodig heeft.
 
 - fraunces.woff2          Fraunces (variabel, gewicht 400-600)

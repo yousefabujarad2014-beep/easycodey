@@ -31,7 +31,7 @@ const siteConfig = (() => {
 })();
 const configValue = (value, fallback) => String(value || "").trim() || fallback;
 const DONATE_IBAN = configValue(siteConfig.donateIban, "BE69 0638 3621 2278");
-const DONATE_NAME = configValue(siteConfig.donateName, "Yousef Abujarad (EASYCODEY)");
+const DONATE_NAME = configValue(siteConfig.donateName, "Yousef Abujarad (EasyCodey)");
 const DONATE_BANK = configValue(siteConfig.donateBank, "Belfius");
 const DONATE_BIC = "GKCCBEBB";
 
@@ -238,7 +238,7 @@ for (const track of TRACKS) {
     if (!html.includes(`<link rel="canonical" href="${canonical}"`)) {
       fail(`${track.label} / ${idea.id}: niet de juiste canonical.`);
     }
-    const expectedTitle = escapeHtml(`${idea.title} — ${track.label}-project — EASYCODEY`);
+    const expectedTitle = escapeHtml(`${idea.title} — ${track.label}-project — EasyCodey`);
     if (!html.includes(`<title>${expectedTitle}</title>`)) {
       fail(`${track.label} / ${idea.id}: niet de juiste <title>.`);
     }
@@ -307,7 +307,7 @@ if (!existsSync(donateFile)) {
   if (!donate.includes(`<link rel="canonical" href="${SITE}/doneren/"`)) {
     fail("Doneerpagina heeft niet de juiste canonical.");
   }
-  for (const value of [DONATE_IBAN, DONATE_NAME, DONATE_BANK, DONATE_BIC, "EASYCODEY donatie"]) {
+  for (const value of [DONATE_IBAN, DONATE_NAME, DONATE_BANK, DONATE_BIC, "EasyCodey donatie"]) {
     if (!donate.includes(value)) fail(`Doneerpagina mist ${value}.`);
   }
   if (!ibanValid(DONATE_IBAN)) fail(`Het donatie-IBAN in site-config.json is ongeldig: ${DONATE_IBAN}.`);
@@ -476,7 +476,7 @@ for (const track of TRACKS) {
 }
 
 console.log("");
-console.log("EASYCODEY datacontrole");
+console.log("EasyCodey datacontrole");
 console.log("=====================");
 for (const track of TRACKS) {
   console.log(`${track.label.padEnd(10)} projecten: ${String(track.ideas.length).padStart(3)}  stappen: ${String(track.ideas.reduce((sum, idea) => sum + (idea.steps?.length || 0), 0)).padStart(3)}`);

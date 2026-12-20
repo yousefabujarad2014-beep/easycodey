@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "EASYCODEY — Scratch",
-  "short_name": "EASYCODEY",
-  "description": "EASYCODEY Scratch — leer programmeren met projecten.",
+  "name": "EasyCodey — Scratch",
+  "short_name": "EasyCodey",
+  "description": "EasyCodey Scratch — leer programmeren met projecten.",
   "lang": "nl",
   "dir": "ltr",
   "start_url": "./",

@@ -1,4 +1,4 @@
-/* Zet de drie lessen-sites op één merk: EASYCODEY.
+/* Zet de drie lessen-sites op één merk: EasyCodey.
    Reproduceerbaar: tekenreeksen zijn exact en komen meerdere keren voor. */
 import fs from "node:fs";
 import path from "node:path";
@@ -28,12 +28,12 @@ function filesIn(dir, extensions) {
 
 const brandChanges = [
   ["Easy<strong>Codey</strong>", "EASY<strong>CODEY</strong>"],
-  ["EasyJavaScripty", "EASYCODEY"],
-  ["EasyScratchy", "EASYCODEY"],
-  ["EasyPythony", "EASYCODEY"],
-  ["EasyCodey", "EASYCODEY"],
-  ["Easycodey", "EASYCODEY"],
-  ["Easycode", "EASYCODEY"]
+  ["EasyJavaScripty", "EasyCodey"],
+  ["EasyScratchy", "EasyCodey"],
+  ["EasyPythony", "EasyCodey"],
+  ["EasyCodey", "EasyCodey"],
+  ["Easycodey", "EasyCodey"],
+  ["Easycode", "EasyCodey"]
 ];
 
 for (const track of tracks) {
@@ -45,9 +45,9 @@ for (const track of tracks) {
   // Eén titel per lessen-site, in dezelfde stijl als het keuzescherm.
   const indexFile = path.join(dir, "index.html");
   const indexChanges = [
-    ["<title>EASYCODEY - Leer Python met projecten (Nederlands)</title>", `<title>EASYCODEY — ${labels[track]}</title>`],
-    ["<title>EASYCODEY — Scratch</title>", `<title>EASYCODEY — ${labels[track]}</title>`],
-    ["<title>EASYCODEY — JavaScript</title>", `<title>EASYCODEY — ${labels[track]}</title>`],
+    ["<title>EasyCodey - Leer Python met projecten (Nederlands)</title>", `<title>EasyCodey — ${labels[track]}</title>`],
+    ["<title>EasyCodey — Scratch</title>", `<title>EasyCodey — ${labels[track]}</title>`],
+    ["<title>EasyCodey — JavaScript</title>", `<title>EasyCodey — ${labels[track]}</title>`],
     ["href=\"javascript/\"", "href=\"../javascript/\""],
     ["href=\"scratch/\"", "href=\"../scratch/\""],
     ["href=\"../start/?kies=1\"", "href=\"../\""],
@@ -61,8 +61,8 @@ for (const track of tracks) {
 // De Python-site hadAFbeeldingen-achtige ??-labels in de route-switcher.
 edit(path.join(root, "python", "index.html"), [
   ["title=\"Python\">??</a>", "title=\"Python\">Py</a>"],
-  ["title=\"EASYCODEY (JavaScript)\">??</a>", "title=\"JavaScript\">JS</a>"],
-  ["title=\"EASYCODEY (Scratch)\">??</a>", "title=\"Scratch\">S</a>"],
+  ["title=\"EasyCodey (JavaScript)\">??</a>", "title=\"JavaScript\">JS</a>"],
+  ["title=\"EasyCodey (Scratch)\">??</a>", "title=\"Scratch\">S</a>"],
   ["<a class=\"nav-track-link is-active\" href=\"#/\" title=\"Python\">Py</a>",
    "<a class=\"nav-track-link is-active\" href=\"#/\" title=\"Python\">Py</a>"]
 ]);

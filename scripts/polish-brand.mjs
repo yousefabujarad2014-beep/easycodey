@@ -1,6 +1,6 @@
 /* Laatste merk- en structuurpolijsting:
    - alle drie de lessen-sites krijgen dezelfde titelstijl en route-switcher
-   - ook de gedeelde rootbestanden gebruiken EASYCODEY */
+   - ook de gedeelde rootbestanden gebruiken EasyCodey */
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -18,12 +18,12 @@ function edit(file, changes) {
 
 const brandChanges = [
   ["Easy<strong>Codey</strong>", "EASY<strong>CODEY</strong>"],
-  ["EasyJavaScripty", "EASYCODEY"],
-  ["EasyScratchy", "EASYCODEY"],
-  ["EasyPythony", "EASYCODEY"],
-  ["EasyCodey", "EASYCODEY"],
-  ["Easycodey", "EASYCODEY"],
-  ["Easycode", "EASYCODEY"]
+  ["EasyJavaScripty", "EasyCodey"],
+  ["EasyScratchy", "EasyCodey"],
+  ["EasyPythony", "EasyCodey"],
+  ["EasyCodey", "EasyCodey"],
+  ["Easycodey", "EasyCodey"],
+  ["Easycode", "EasyCodey"]
 ];
 
 /* Gedeelde rootbestanden: alleen zichtbare merknaam, geen paden of sleutels. */
@@ -60,14 +60,14 @@ for (const track of Object.keys(labels)) {
 }
 
 edit(path.join(root, "manifest.webmanifest"), [
-  ['"name": "EASYCODEY - Leer Python door te bouwen"', '"name": "EASYCODEY — leer programmeren met projecten"'],
-  ['"short_name": "EASYCODEY"', '"short_name": "EASYCODEY"']
+  ['"name": "EasyCodey - Leer Python door te bouwen"', '"name": "EasyCodey — leer programmeren met projecten"'],
+  ['"short_name": "EasyCodey"', '"short_name": "EasyCodey"']
 ]);
 edit(path.join(root, "404.html"), [
-  ["Ga terug naar EASYCODEY en vind een Python-project.", "Ga terug naar EASYCODEY en kies Scratch, Python of JavaScript."]
+  ["Ga terug naar EasyCodey en vind een Python-project.", "Ga terug naar EasyCodey en kies Scratch, Python of JavaScript."]
 ]);
 edit(path.join(root, "site-config.json"), [
-  ['"donateName": "Yousef Abujarad (EASYCODEY)"', '"donateName": "Yousef Abujarad (EASYCODEY)"']
+  ['"donateName": "Yousef Abujarad (EasyCodey)"', '"donateName": "Yousef Abujarad (EasyCodey)"']
 ]);
 
 /* Eén identieke route-switcher in de drie lessen-sites, in de volgorde
@@ -78,7 +78,7 @@ for (const [track, label] of Object.entries(labels)) {
 
   const titleBlock = /<title>[^<]*<\/title>/.exec(source);
   if (titleBlock) {
-    fs.writeFileSync(file, source.replace(titleBlock[0], `<title>EASYCODEY — ${label}</title>`), "utf8");
+    fs.writeFileSync(file, source.replace(titleBlock[0], `<title>EasyCodey — ${label}</title>`), "utf8");
   }
 
   const current = fs.readFileSync(file, "utf8");

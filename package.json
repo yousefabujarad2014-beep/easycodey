@@ -2,7 +2,7 @@
   "name": "easycodey",
   "version": "2.0.0",
   "private": true,
-  "description": "EASYCODEY - leer programmeren met projecten in Scratch, Python en JavaScript",
+  "description": "EasyCodey - leer programmeren met projecten in Scratch, Python en JavaScript",
   "type": "module",
   "scripts": {
     "start": "node server.js",

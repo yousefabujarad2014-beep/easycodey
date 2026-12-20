@@ -160,7 +160,7 @@ VOOR WIE?
 - Leerkrachten die Python in de klas willen gebruiken
 - Iedereen die snel iets wil bouwen zonder ingewikkelde setup
 
-WAAROM EASYCODEY?
+WAAROM EasyCodey?
 - Werkt op je telefoon, tablet en computer
 - Werkt ook offline, na de eerste keer laden
 - Optioneel account met gebruikersnaam, sterk wachtwoord en e-mailadres of telefoonnummer
@@ -178,7 +178,7 @@ Alles wat je maakt, staat lokaal op je apparaat. Er is geen database en geen ver
 Lees het volledige privacybeleid op:
 https://yousefabujarad2014-beep.github.io/easycodey/privacy/
 
-OVER EASYCODEY
+OVER EasyCodey
 EasyCodey is een project van Yousef Abujarad. Vragen of ideeën? Mail
 yousefabujarad2014@gmail.com of stuur een WhatsApp naar +32 466 47 66 52.
 ```

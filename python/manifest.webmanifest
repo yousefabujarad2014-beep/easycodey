@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "EASYCODEY — Python",
-  "short_name": "EASYCODEY",
-  "description": "EASYCODEY Python — leer programmeren met projecten.",
+  "name": "EasyCodey — Python",
+  "short_name": "EasyCodey",
+  "description": "EasyCodey Python — leer programmeren met projecten.",
   "lang": "nl",
   "dir": "ltr",
   "start_url": "./",

@@ -317,7 +317,7 @@ regels.insert(-1, "LOCATION:Thuis")`),
     [
       step("Haal de pagina op", "Gebruik een user-agent en een time-out.", `import requests
 
-HEADERS = {"User-Agent": "EASYCODEYMonitor/1.0"}
+HEADERS = {"User-Agent": "EasyCodeyMonitor/1.0"}
 
 def haal(url):
     response = requests.get(url, headers=HEADERS, timeout=15)
@@ -464,7 +464,7 @@ code.save("qr.png")`),
     border=3,
     error_correction=qrcode.constants.ERROR_CORRECT_M,
 )
-qr.add_data("Hallo EASYCODEY")
+qr.add_data("Hallo EasyCodey")
 qr.make(fit=True)
 
 afbeelding = qr.make_image(fill_color="#15150f", back_color="#fffefb")

@@ -4,7 +4,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const marker = "/* EASYCODEY — leerroute in 3 stappen */";
+const marker = "/* EasyCodey — leerroute in 3 stappen */";
 const css = `
 ${marker}
 .route-card { border-color: color-mix(in srgb, var(--accent) 34%, var(--line)) !important; }

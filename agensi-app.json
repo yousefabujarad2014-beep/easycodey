@@ -1,11 +1,11 @@
 {
   "id": "easycodey",
-  "name": "EASYCODEY",
+  "name": "EasyCodey",
   "type": "webapp",
   "version": "2.0.0",
   "language": ["nl", "en", "fr"],
   "summary": "Gratis leerplatform om Python te leren met 161 stap-voor-stap projecten, een offline editor en een AI-coach.",
-  "description": "EASYCODEY helpt beginners en gevorderden Python leren door echte projecten te bouwen. De app bevat 161 projecten, een browser-editor met Python-uitvoer en code-uitleg, automatische code-controle, bug-jacht, mini-quizzen, een dagelijkse Python-uitdaging, XP en badges, vrienden en snelheidsduels, voortgang en een AI-coach.",
+  "description": "EasyCodey helpt beginners en gevorderden Python leren door echte projecten te bouwen. De app bevat 161 projecten, een browser-editor met Python-uitvoer en code-uitleg, automatische code-controle, bug-jacht, mini-quizzen, een dagelijkse Python-uitdaging, XP en badges, vrienden en snelheidsduels, voortgang en een AI-coach.",
   "url": "https://yousefabujarad2014-beep.github.io/easycodey/",
   "localStart": "index.html",
   "category": ["education", "programming", "python"],

@@ -1,4 +1,4 @@
-/* Bouwt de volledige EASYCODEY-site:
+/* Bouwt de volledige EasyCodey-site:
    1. de drie lessen-sites (Scratch, Python, JavaScript) met elk 161 projectpagina's
    2. de gedeelde pagina's in de hoofdmap
    3. de oude root-URL's als doorstuurpagina's naar /python/ en /start/ naar / */
@@ -23,4 +23,4 @@ for (const track of ["scratch", "python", "javascript"]) {
 run(script, { EASYCODEY_TRACK: "" });
 run(path.join(root, "scripts", "redirect-root-pages.mjs"));
 run(path.join(root, "scripts", "redirect-start-page.mjs"));
-console.log("EASYCODEY-build klaar.");
+console.log("EasyCodey-build klaar.");

@@ -1,4 +1,4 @@
-/* Optionele serveraccounts voor EASYCODEY.
+/* Optionele serveraccounts voor EasyCodey.
    Alleen actief als ACCOUNTS_ENABLED aan staat. Wachtwoorden worden met scrypt
    gehasht; er staat geen leesbaar wachtwoord in de opslag. */
 

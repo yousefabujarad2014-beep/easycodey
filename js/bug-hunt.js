@@ -180,7 +180,7 @@ print("Hallo")`,
     intro: "Je wilt tekst in hoofdletters tonen. Python kent de methode niet.",
     broken: `tekst = "easycodey"
 print(tekst.uppercase())`,
-    expected: "EASYCODEY",
+    expected: "EasyCodey",
     hint: "De juiste methode voor hoofdletters is upper(), niet uppercase().",
     fix: `tekst = "easycodey"
 print(tekst.upper())`,

@@ -1,4 +1,4 @@
-/* EASYCODEY — privacy-instellingen.
+/* EasyCodey — privacy-instellingen.
    Er is geen externe meetdienst meer: alle cijfers komen van de ingebouwde,
    anonieme teller (js/counter.js). Dit bestand bewaart alleen de keuze van de
    bezoeker om mee te tellen of niet, plus de datum van de laatste update.

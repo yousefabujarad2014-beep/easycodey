@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "EASYCODEY — JavaScript",
-  "short_name": "EASYCODEY",
-  "description": "EASYCODEY JavaScript — leer programmeren met projecten.",
+  "name": "EasyCodey — JavaScript",
+  "short_name": "EasyCodey",
+  "description": "EasyCodey JavaScript — leer programmeren met projecten.",
   "lang": "nl",
   "dir": "ltr",
   "start_url": "./",

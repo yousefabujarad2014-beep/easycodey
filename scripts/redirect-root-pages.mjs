@@ -14,7 +14,7 @@ function redirectPage(target, title) {
 <html lang="nl"><head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>${title} — EASYCODEY</title>
+<title>${title} — EasyCodey</title>
 <link rel="canonical" href="${SITE}${target}" />
 <meta http-equiv="refresh" content="0; url=${target}" />
 <script>location.replace(${JSON.stringify(target)} + location.search + location.hash);</script>
