@@ -1,7 +1,7 @@
 /* EasyCodey service worker - installeerbare app en offline modus.
    Bij een grote wijziging: verhoog VERSION, dan wordt de oude cache opgeruimd. */
 
-const VERSION = "easycodey-v54";
+const VERSION = "easycodey-v55";
 const SHELL_CACHE = `${VERSION}-shell`;
 /* De Python-runtime is groot (ongeveer 10 MB). Bewaar hem in een vaste cache,
    zodat een app-update hem niet opnieuw hoeft te downloaden. */
@@ -10,6 +10,10 @@ const RUNTIME_CACHE = "easycodey-runtime-v1";
 const SHELL = [
   "./",
   "./index.html",
+  "../styles.css",
+  "../assets/fonts/fonts.css",
+  "../assets/icons/logo.svg",
+  "../assets/icons/icon-192.png",
   "./offline.html",
   "./manifest.webmanifest",
   "./assets/fonts/fonts.css",
@@ -39,6 +43,9 @@ const SHELL = [
   "./js/analytics.js",
   "./js/counter.js",
   "./js/previews.js",
+  "./js/block-defs.js",
+  "./js/block-sb3.js",
+  "./js/block-editor.js",
   "./data/index.js",
   "./data/helper.js",
   "./data/ideas-01.js",

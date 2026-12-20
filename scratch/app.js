@@ -49,6 +49,7 @@ import {
   LOCALE_NAMES
 } from "./js/i18n.js";
 import { loadContentTranslations, ct, ctSkill, ctCode } from "./js/content-i18n.js";
+import { mountBlockEditor } from "./js/block-editor.js";
 
 /* De preview-module is groot. We laden hem pas wanneer iemand een project opent,
    zodat een trage of mislukte download nooit de hele site kan blokkeren. */
@@ -6875,6 +6876,8 @@ function renderEditor(params) {
     renderLockedDetail(project);
     return;
   }
+  /* De Scratch-track programmeert met blokken, net als in Scratch zelf. */
+  if (mountBlockEditor(app, { project, t, toast })) return;
   const exampleKey = params.get("voorbeeld");
   const hasExample = Boolean(exampleKey && PLAYGROUND_EXAMPLES[exampleKey]);
   const editorProjectId = project ? project.id : "";
