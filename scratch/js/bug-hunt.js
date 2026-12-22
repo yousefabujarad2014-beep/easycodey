@@ -1,190 +1,214 @@
-/* Bug-jacht: korte, gecureerde stukjes code met precies één duidelijke fout.
-   De leerling voert de code uit, vergelijkt de uitvoer met wat er moest komen,
-   vraagt eventueel een hint en bekijkt daarna de oplossing. */
+/* Bug-jacht: korte Scratch-blokscripts met precies één duidelijke fout.
+   De leerling voert de blokken uit, vergelijkt de boodschappen op het podium
+   met wat er moest komen, vraagt eventueel een hint en bekijkt de oplossing. */
+
+import { newBlock } from "./block-defs.js";
+
+let bugBlockCounter = 0;
+
+function mk(type, values = {}, extra = {}) {
+  const block = newBlock(type);
+  if (!block) throw new Error(`Onbekend Scratch-blok: ${type}`);
+  block.id = `bug_${bugBlockCounter++}`;
+  Object.assign(block.v, values);
+  if (extra.c) block.c = extra.c;
+  if (extra.c2) block.c2 = extra.c2;
+  if (extra.e) block.e = extra.e;
+  return block;
+}
+
+function rep(name) {
+  return { id: `rep_${bugBlockCounter++}`, type: "varrep", v: { NAME: name }, e: {} };
+}
+
+function join(a, b) {
+  return mk("join", { A: a, B: b }, typeof b === "object" ? { e: { B: b } } : {});
+}
+
+const flag = () => mk("whenflag");
 
 export const BUG_HUNT = [
   {
-    id: "tekst-en-getal",
+    id: "score-samenvoegen",
     duel: {
-      question: "Wat is de fout?",
+      question: "Wat is de fout in dit Scratch-script?",
       options: [
-        "Het getal wordt niet omgezet naar tekst.",
-        "De variabele score bestaat niet.",
-        "print() kan alleen getallen tonen.",
+        "De variabele score zit niet in het zeg-blok.",
+        "Het blok 'zet score op 10' staat op de verkeerde plek.",
+        "De groene vlag is niet aangeklikt."
       ]
     },
-    title: "De score die niet opgeteld wordt",
+    title: "De score die niet meedoet",
     emoji: "🔢",
     level: "Beginner",
-    intro: "Dit programma wil de score tonen, maar Python weigert. Voer het uit en kijk naar de fout.",
-    broken: `score = 10
-print("Score: " + score)`,
+    intro: "De sprite moet 'Score: 10' zeggen, maar de score blijft weg. Voer de blokken uit en kijk naar het podium.",
+    broken: [flag(), mk("setvar", { VAR: "score", VAL: "10" }), mk("say", { MSG: "Score:" })],
     expected: "Score: 10",
-    hint: "Je plakt tekst aan een getal vast met +. Python wil dan twee stukjes tekst. Maak van het getal eerst tekst met str().",
-    fix: `score = 10
-print("Score: " + str(score))`,
-    explanation: "Met + voeg je twee teksten samen. str(score) maakt van het getal 10 de tekst \"10\"."
+    hint: "Gebruik het groene 'voeg ... en ... samen'-blok in het zeg-blok en zet daar de oranje variabele score bij.",
+    fix: [flag(), mk("setvar", { VAR: "score", VAL: "10" }), mk("say", {}, { e: { MSG: join("Score: ", rep("score")) } })],
+    explanation: "Met 'voeg ... en ... samen' plak je tekst en de waarde van een variabele aan elkaar. Zonder dat blok zegt de sprite alleen de vaste tekst."
   },
   {
-    id: "range-einde",
+    id: "herhaal-vier",
     duel: {
-      question: "Wat is de fout?",
+      question: "Wat is de fout in dit Scratch-script?",
       options: [
-        "range() stopt net vóór het tweede getal.",
-        "De lus print alleen de eerste waarde.",
-        "Er ontbreekt een variabele in de lus.",
+        "Het herhaal-blok staat op 4 in plaats van 5.",
+        "De variabele teller begint op 0 in plaats van 1.",
+        "Het verander-blok hoort buiten het herhaal-blok."
       ]
     },
     title: "Eén getal te weinig",
     emoji: "🔁",
     level: "Beginner",
-    intro: "De bedoeling is om 1 tot en met 5 te tonen. Er ontbreekt steeds één getal.",
-    broken: `for getal in range(1, 5):
-    print(getal)`,
+    intro: "De bedoeling is om 1 tot en met 5 te zeggen. Er ontbreekt steeds één getal aan het einde.",
+    broken: [flag(), mk("setvar", { VAR: "teller", VAL: "0" }), mk("repeat", { TIMES: "4" }, {
+      c: [mk("changevar", { VAR: "teller", VAL: "1" }), mk("say", {}, { e: { MSG: rep("teller") } })]
+    })],
     expected: "1\n2\n3\n4\n5",
-    hint: "range(1, 5) stopt vóór 5. Het tweede getal is niet meegeteld.",
-    fix: `for getal in range(1, 6):
-    print(getal)`,
-    explanation: "range(start, stop) telt tot en met stop - 1. Wil je tot 5, gebruik dan range(1, 6)."
+    hint: "Kijk naar het getal in het oranje herhaal-blok. Hoe vaak moet het binnenste blok precies lopen?",
+    fix: [flag(), mk("setvar", { VAR: "teller", VAL: "0" }), mk("repeat", { TIMES: "5" }, {
+      c: [mk("changevar", { VAR: "teller", VAL: "1" }), mk("say", {}, { e: { MSG: rep("teller") } })]
+    })],
+    explanation: "Een herhaal-blok voert zijn blokken precies zo vaak uit als het getal aangeeft. Voor 1 tot en met 5 heb je 5 herhalingen nodig."
   },
   {
-    id: "enkele-is",
+    id: "als-vergelijking",
     duel: {
-      question: "Wat is de fout?",
+      question: "Wat is de fout in dit Scratch-script?",
       options: [
-        "Er staat één = in plaats van ==.",
-        "De variabele score heeft de verkeerde naam.",
-        "print() hoort buiten de if te staan.",
+        "De voorwaarde vergelijkt score met 5 in plaats van 10.",
+        "Het als-blok moet een herhaal-blok zijn.",
+        "Het zeg-blok staat buiten de als-blok-holte."
       ]
     },
-    title: "De vergelijking die niet klopt",
+    title: "De voorwaarde die niet klopt",
     emoji: "⚖️",
     level: "Beginner",
-    intro: "Het programma moet vertellen of de score hoog genoeg is. Python stopt meteen met een fout.",
-    broken: `score = 10
-if score = 10:
-    print("Geslaagd")`,
+    intro: "De sprite moet 'Geslaagd' zeggen als de score 10 is. Nu blijft het stil. Vergelijk de waarde van score goed.",
+    broken: [flag(), mk("setvar", { VAR: "score", VAL: "10" }), mk("if", { COND: "score = 5" }, {
+      c: [mk("say", { MSG: "Geslaagd" })]
+    })],
     expected: "Geslaagd",
-    hint: "In een if vergelijk je met twee gelijktekens. Eén gelijkteken maakt een variabele.",
-    fix: `score = 10
-if score == 10:
-    print("Geslaagd")`,
-    explanation: "= betekent 'bewaar deze waarde'. == betekent 'is dit gelijk aan elkaar?'."
+    hint: "score staat op 10. Welk getal staat er in de voorwaarde van je als-blok?",
+    fix: [flag(), mk("setvar", { VAR: "score", VAL: "10" }), mk("if", { COND: "score = 10" }, {
+      c: [mk("say", { MSG: "Geslaagd" })]
+    })],
+    explanation: "De blokken binnen 'als' lopen alleen als de voorwaarde waar is. score = 5 is onwaar bij een score van 10."
   },
   {
-    id: "hoofdletter-sleutel",
+    id: "richting-links",
     duel: {
-      question: "Wat is de fout?",
+      question: "Wat is de fout in dit Scratch-script?",
       options: [
-        "De sleutel heeft een hoofdletter: Naam in plaats van naam.",
-        "De dictionary is leeg.",
-        "print() kan geen dictionary tonen.",
+        "De sprite richt naar 270 graden (links) in plaats van 90 graden (rechts).",
+        "Het herhaal-blok moet 30 keer lopen.",
+        "Het beweeg-blok moet 2 stappen nemen."
       ]
     },
-    title: "De sleutel met een hoofdletter",
-    emoji: "🔑",
+    title: "De sprite loopt de verkeerde kant op",
+    emoji: "🧭",
+    level: "Gemiddeld",
+    intro: "Drie keer 20 stappen rechts moet x: 60 opleveren. De sprite loopt nu naar links. Waar staat de richting verkeerd?",
+    broken: [flag(), mk("point", { DIR: "270" }), mk("repeat", { TIMES: "3" }, {
+      c: [mk("move", { STEPS: "20" })]
+    }), mk("say", {}, { e: { MSG: join("x: ", rep("x")) } })],
+    expected: "x: 60",
+    hint: "In Scratch is 90 graden rechts en 270 graden links. Kijk naar het 'richt naar'-blok.",
+    fix: [flag(), mk("point", { DIR: "90" }), mk("repeat", { TIMES: "3" }, {
+      c: [mk("move", { STEPS: "20" })]
+    }), mk("say", {}, { e: { MSG: join("x: ", rep("x")) } })],
+    explanation: "De richting bepaalt welke kant de sprite opgaat. Met 90 graden gaat de sprite rechts en komt hij uit op x: 60."
+  },
+  {
+    id: "formaat-krimpen",
+    duel: {
+      question: "Wat is de fout in dit Scratch-script?",
+      options: [
+        "Het formaat verandert met -10 in plaats van 10.",
+        "Het formaat wordt op 100 gezet in plaats van 50.",
+        "Het herhaal-blok hoort om het zeg-blok."
+      ]
+    },
+    title: "De sprite wordt kleiner in plaats van groter",
+    emoji: "🔍",
     level: "Beginner",
-    intro: "De naam staat in de dictionary, maar Python vindt hem niet. Let goed op hoofdletters.",
-    broken: `persoon = {"naam": "Mila"}
-print(persoon["Naam"])`,
-    expected: "Mila",
-    hint: "Sleutels zijn hoofdlettergevoelig. \"naam\" en \"Naam\" zijn twee verschillende sleutels.",
-    fix: `persoon = {"naam": "Mila"}
-print(persoon["naam"])`,
-    explanation: "Gebruik precies dezelfde sleutel als bij het maken van de dictionary."
+    intro: "Na drie keer groter worden moet het formaat 130 zijn. Nu krimpt de sprite. Let op het getal in het blok.",
+    broken: [flag(), mk("setsize", { N: "100" }), mk("repeat", { TIMES: "3" }, {
+      c: [mk("changesize", { N: "-10" })]
+    }), mk("say", {}, { e: { MSG: join("formaat: ", rep("size")) } })],
+    expected: "formaat: 130",
+    hint: "Een negatief getal maakt het formaat kleiner. Welk getal moet er bij 100 worden opgeteld?",
+    fix: [flag(), mk("setsize", { N: "100" }), mk("repeat", { TIMES: "3" }, {
+      c: [mk("changesize", { N: "10" })]
+    }), mk("say", {}, { e: { MSG: join("formaat: ", rep("size")) } })],
+    explanation: "'Verander formaat met 10' telt bij elke herhaling 10 op: 100 → 110 → 120 → 130. Met -10 trek je juist af."
   },
   {
-    id: "vergeten-return",
+    id: "verkeerde-variabele",
     duel: {
-      question: "Wat is de fout?",
+      question: "Wat is de fout in dit Scratch-script?",
       options: [
-        "De functie mist return.",
-        "De optelling a + b is verkeerd.",
-        "print() hoort binnen de functie te staan.",
+        "Er wordt 1 bij levens opgeteld in plaats van bij score.",
+        "De variabele levens bestaat niet.",
+        "Het zet-blok voor score moet helemaal weg."
       ]
     },
-    title: "De functie die niets teruggeeft",
+    title: "De verkeerde variabele wordt geteld",
     emoji: "📦",
     level: "Gemiddeld",
-    intro: "De functie rekent goed, maar de uitvoer is None. Ontdek waarom.",
-    broken: `def optellen(a, b):
-    resultaat = a + b
-
-print(optellen(2, 3))`,
-    expected: "5",
-    hint: "Een functie moet het resultaat teruggeven met return. Alleen berekenen is niet genoeg.",
-    fix: `def optellen(a, b):
-    resultaat = a + b
-    return resultaat
-
-print(optellen(2, 3))`,
-    explanation: "Zonder return geeft een functie None terug. Met return stuur je de waarde naar de plek waar je de functie aanroept."
+    intro: "De score moet met 1 omhoog gaan, maar blijft 0. Op welke variabele staat het verander-blok gericht?",
+    broken: [flag(), mk("setvar", { VAR: "score", VAL: "0" }), mk("setvar", { VAR: "levens", VAL: "3" }),
+      mk("changevar", { VAR: "levens", VAL: "1" }),
+      mk("say", {}, { e: { MSG: join("score: ", rep("score")) } })],
+    expected: "score: 1",
+    hint: "Kijk naar de naam in het oranje 'verander ... met (1)'-blok. Die moet overeenkomen met de score die je toont.",
+    fix: [flag(), mk("setvar", { VAR: "score", VAL: "0" }), mk("setvar", { VAR: "levens", VAL: "3" }),
+      mk("changevar", { VAR: "score", VAL: "1" }),
+      mk("say", {}, { e: { MSG: join("score: ", rep("score")) } })],
+    explanation: "Elk verander-blok werkt op de variabele die je kiest. Als je levens verandert, blijft score ongemoeid."
   },
   {
-    id: "lijst-index",
+    id: "stop-te-vroeg",
     duel: {
-      question: "Wat is de fout?",
+      question: "Wat is de fout in dit Scratch-script?",
       options: [
-        "Index 3 bestaat niet; de lijst heeft indexen 0, 1 en 2.",
-        "De lijst heeft te weinig kleuren.",
-        "print() telt vanaf 1.",
+        "Het 'stop alles'-blok staat vóór het laatste zeg-blok.",
+        "Het eerste zeg-blok hoort achter de groene vlag.",
+        "Er ontbreekt een herhaal-blok."
       ]
     },
-    title: "Voorbij het einde van de lijst",
-    emoji: "📋",
+    title: "Het script stopt te vroeg",
+    emoji: "🛑",
     level: "Beginner",
-    intro: "De lijst heeft drie kleuren. Toch geeft Python een fout. Tel de posities mee vanaf nul.",
-    broken: `kleuren = ["rood", "groen", "blauw"]
-print(kleuren[3])`,
-    expected: "blauw",
-    hint: "De eerste plek is 0, de tweede 1 en de derde 2. Index 3 bestaat niet in een lijst van drie.",
-    fix: `kleuren = ["rood", "groen", "blauw"]
-print(kleuren[2])`,
-    explanation: "Bij een lijst van drie items zijn de geldige indexen 0, 1 en 2."
+    intro: "De sprite moet 'Start' en daarna 'Klaar' zeggen. Na 'Start' gebeurt er niets meer. Welk blok zorgt daarvoor?",
+    broken: [flag(), mk("say", { MSG: "Start" }), mk("stop", { WHAT: "alles" }), mk("say", { MSG: "Klaar" })],
+    expected: "Start\nKlaar",
+    hint: "Het gele 'stop'-blok beëindigt het script meteen. Alles wat eronder staat wordt niet meer uitgevoerd.",
+    fix: [flag(), mk("say", { MSG: "Start" }), mk("say", { MSG: "Klaar" })],
+    explanation: "Met 'stop alles' of 'stop dit script' springt Scratch meteen uit het script. Verwijder het of zet het pas aan het einde neer."
   },
   {
-    id: "inspringen",
+    id: "verkeerde-volgorde",
     duel: {
-      question: "Wat is de fout?",
+      question: "Wat is de fout in dit Scratch-script?",
       options: [
-        "De regel binnen de functie is niet ingesprongen.",
-        "De functienaam hallo is gereserveerd.",
-        "Er ontbreekt een dubbele punt.",
+        "De score wordt pas op 0 gezet nádat er 1 bij is opgeteld.",
+        "Het getal 0 moet 1 zijn.",
+        "Het zeg-blok moet vóór het verander-blok staan."
       ]
     },
-    title: "De regel die buiten de functie valt",
-    emoji: "↪️",
-    level: "Beginner",
-    intro: "De functie zou Hallo moeten tonen, maar Python klaagt over de inspringing.",
-    broken: `def hallo():
-print("Hallo")`,
-    expected: "Hallo",
-    hint: "Alles wat bij de functie hoort, staat vier spaties verder naar rechts.",
-    fix: `def hallo():
-    print("Hallo")`,
-    explanation: "De regel binnen de functie moet ingesprongen staan. Vier spaties is de duidelijke gewoonte."
-  },
-  {
-    id: "verkeerde-methode",
-    duel: {
-      question: "Wat is de fout?",
-      options: [
-        "De methode heet upper(), niet uppercase().",
-        "Tekst kan niet in hoofdletters.",
-        "Je moet print() vervangen.",
-      ]
-    },
-    title: "De methode die niet bestaat",
-    emoji: "🔤",
+    title: "De blokken staan in de verkeerde volgorde",
+    emoji: "↕️",
     level: "Gemiddeld",
-    intro: "Je wilt tekst in hoofdletters tonen. Python kent de methode niet.",
-    broken: `tekst = "easycodey"
-print(tekst.uppercase())`,
-    expected: "EasyCodey",
-    hint: "De juiste methode voor hoofdletters is upper(), niet uppercase().",
-    fix: `tekst = "easycodey"
-print(tekst.upper())`,
-    explanation: "upper() geeft een nieuwe tekst met alle letters in hoofdletters."
+    intro: "De bedoeling is: begin bij 0, tel er 1 bij op en toon de score. Nu toont de sprite steeds 0. Waar ligt dat aan?",
+    broken: [flag(), mk("changevar", { VAR: "score", VAL: "1" }), mk("setvar", { VAR: "score", VAL: "0" }),
+      mk("say", {}, { e: { MSG: join("score: ", rep("score")) } })],
+    expected: "score: 1",
+    hint: "Scratch voert blokken van boven naar beneden uit. Zet 'zet score op 0' vóór 'verander score met 1'.",
+    fix: [flag(), mk("setvar", { VAR: "score", VAL: "0" }), mk("changevar", { VAR: "score", VAL: "1" }),
+      mk("say", {}, { e: { MSG: join("score: ", rep("score")) } })],
+    explanation: "'Zet score op 0' overschrijft de eerdere 1. Begin met het zet-blok en verander daarna de waarde."
   }
 ];
 

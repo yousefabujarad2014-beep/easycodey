@@ -34,6 +34,7 @@ import { formatPythonError, explainPythonError } from "./js/python-errors.js";
 import * as pro from "./js/pro.js";
 import { checkPythonCode } from "./js/code-check.js";
 import { BUG_HUNT, findBug, normalizeOutput, outputMatches } from "./js/bug-hunt.js";
+import { renderBugBlocks, runBugBlocks } from "./js/bug-runner.js";
 import * as friends from "./js/friends.js";
 import * as daily from "./js/daily.js";
 import * as xp from "./js/xp.js";
@@ -4889,7 +4890,7 @@ function renderBugHunt(params = new URLSearchParams()) {
     <div class="bug-hero">
       <p class="eyebrow">EasyCodey · bug-jacht</p>
       <h1>${t("Vind de fout. Leer sneller debuggen.")}</h1>
-      <p>${t("Elk stukje code heeft precies één duidelijke fout. Voer het uit, vergelijk de uitvoer en zoek de oplossing. Geen oneindige loops, beloofd.")}</p>
+      <p>${t("Elk blokscript heeft precies één duidelijke fout. Voer de blokken uit, vergelijk de boodschappen en zoek de oplossing. Geen oneindige lussen, beloofd.")}</p>
       <p class="bug-progress">${t("Opgelost:")} <strong>${solved.length}</strong> / ${BUG_HUNT.length}</p>
       <div class="profile-actions">
         <a class="btn brand" href="#/vrienden">⚔️ ${t("Daag een vriend uit")}</a>
@@ -4916,8 +4917,8 @@ function renderBugHuntDetail(bug) {
 
     <div class="bug-workbench">
       <section class="bug-pane">
-        <h2>${t("De code")}</h2>
-        <pre class="bug-code"><code>${e(bug.broken)}</code></pre>
+        <h2>${t("De blokken")}</h2>
+        ${renderBugBlocks(bug.broken)}
         <div class="bug-actions">
           <button class="btn brand" type="button" data-action="bughunt-run" data-bug-id="${e(bug.id)}">🚀 ${t("Voer uit")}</button>
           <button class="btn ghost" type="button" data-action="bughunt-hint">💡 ${t("Hint")}</button>
@@ -4929,16 +4930,16 @@ function renderBugHuntDetail(bug) {
         </div>
         <div class="bug-solution" id="bughunt-solution" hidden>
           <strong>${t("Oplossing")}</strong>
-          <pre class="bug-code"><code>${e(bug.fix)}</code></pre>
+          ${renderBugBlocks(bug.fix)}
           <p>${e(t(bug.explanation))}</p>
         </div>
       </section>
 
       <section class="bug-pane">
-        <h2>${t("Verwachte uitvoer")}</h2>
+        <h2>${t("Verwachte boodschappen")}</h2>
         <pre class="bug-expected"><code>${e(bug.expected)}</code></pre>
-        <h2>${t("Jouw uitvoer")}</h2>
-        <pre class="bug-output" id="bughunt-output" aria-live="polite">${t("Uitvoer verschijnt hier.")}</pre>
+        <h2>${t("Boodschappen op het podium")}</h2>
+        <pre class="bug-output" id="bughunt-output" aria-live="polite">${t("De boodschappen verschijnen hier.")}</pre>
         <div class="bug-result" id="bughunt-result" hidden></div>
       </section>
     </div>
@@ -4961,21 +4962,19 @@ async function runBugHunt(id) {
 
   let output = "";
   let failed = false;
-  const append = (text) => {
-    output += text + "\n";
-    outputEl.textContent = output;
-  };
 
   try {
-    await executePython(bug.broken, append);
+    const result = await runBugBlocks(bug.broken);
+    output = result.output;
+    failed = Boolean(result.error);
+    if (failed) output += `${output ? "\n" : ""}${result.error}`;
   } catch (error) {
     failed = true;
     const message = String(error?.message || error || t("Onbekende fout"));
     output += `${output ? "\n" : ""}${message}`;
-    outputEl.textContent = output;
   }
 
-  outputEl.textContent = output.trim() || t("(geen uitvoer)");
+  outputEl.textContent = output.trim() || t("(geen boodschappen)");
   const passed = !failed && outputMatches(output, bug.expected);
   resultEl.hidden = false;
 
@@ -4993,8 +4992,8 @@ async function runBugHunt(id) {
     resultEl.innerHTML = `<strong>${t("Nog niet goed.")}</strong>
       <p>${
         failed
-          ? t("Python stopte met een fout. Lees de foutmelding en bekijk de hint.")
-          : t("De code loopt, maar de uitvoer is nog niet wat er verwacht wordt. Vergelijk regel voor regel.")
+          ? t("Het script stopte met een fout. Lees de foutmelding en bekijk de hint.")
+          : t("De blokken lopen, maar de boodschappen zijn nog niet wat er verwacht wordt. Vergelijk blok voor blok.")
       }</p>`;
   }
   if (runButton) runButton.disabled = false;
@@ -5323,7 +5322,7 @@ function renderDuelQuestion() {
       <p class="eyebrow">${t("Vraag")} ${session.questionIndex + 1} / ${total} · ${t("Speler")} ${session.turnIndex + 1}/2</p>
       <h1>${e(t(question.question))}</h1>
       <p class="duel-vs"><strong>${e(player.name)}</strong>, ${t("jij bent aan de beurt. Kies de fout.")}</p>
-      <pre class="bug-code duel-code"><code>${e(question.bug.broken)}</code></pre>
+      ${renderBugBlocks(question.bug.broken)}
       <div class="duel-options" role="group" aria-label="${t("Kies de fout")}">
         ${question.options.map((option, index) => `<button class="duel-option" type="button" data-action="duel-answer" data-index="${index}">${e(t(option))}</button>`).join("")}
       </div>

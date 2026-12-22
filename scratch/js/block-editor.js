@@ -435,7 +435,8 @@ export function mountBlockEditor(app, { project = null, t = (s) => s, toast = ()
     const get = (key) => valueOf(block, key, ctx);
     switch (block.type) {
       case "move": {
-        const rad = sprite.direction * Math.PI / 180;
+        /* Scratch: 90° = rechts, 0° = omhoog, 180° = omlaag, 270° = links. */
+        const rad = (90 - sprite.direction) * Math.PI / 180;
         sprite.x = Math.max(-240, Math.min(240, sprite.x + Math.cos(rad) * num(get("STEPS"))));
         sprite.y = Math.max(-180, Math.min(180, sprite.y + Math.sin(rad) * num(get("STEPS"))));
         break;
@@ -580,11 +581,16 @@ export function mountBlockEditor(app, { project = null, t = (s) => s, toast = ()
       vars: {}, steps: 0, started: Date.now()
     };
     try {
-      const hats = model.blocks.filter((block) => BLOCKS[block.type]?.hat);
-      const scripts = hats.length ? hats : model.blocks;
+      /* Groepeer de platte blokkenlijst per beginblok: elk beginblok start
+         een script en alle blokken eronder horen bij diezelfde keten. */
+      const scripts = [];
+      for (const block of model.blocks) {
+        if (BLOCKS[block.type]?.hat || !scripts.length) scripts.push([block]);
+        else scripts[scripts.length - 1].push(block);
+      }
       for (const script of scripts) {
         if (stopFlag) break;
-        await execChain([script], ctx);
+        await execChain(script, ctx);
       }
       setStatus(stopFlag ? "Gestopt." : "Klaar.");
     } catch (error) {

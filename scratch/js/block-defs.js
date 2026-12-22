@@ -247,9 +247,11 @@ export function evalExpr(expr, ctx = {}) {
     if (/^[A-Za-z_][A-Za-z0-9_]*$/.test(name)) names[name] = Number(value) || 0;
   }
   try {
+    // true/false zijn taalwoorden en mogen geen parameternamen zijn.
+    const keys = Object.keys(names).filter((name) => name !== "true" && name !== "false");
     // eslint-disable-next-line no-new-func
-    const fn = new Function(...Object.keys(names), `"use strict"; return (${norm});`);
-    return Boolean(fn(...Object.values(names)));
+    const fn = new Function(...keys, `"use strict"; return (${norm});`);
+    return Boolean(fn(...keys.map((key) => names[key])));
   } catch {
     return false;
   }
