@@ -252,12 +252,11 @@
             <p>Path.home() geeft je gebruikersmap. Met iterdir() loop je door de inhoud. Print eerst alleen de namen: nog niets verplaatsen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>from pathlib import Path
-
-map = Path.home() / &quot;Downloads&quot;
-
-for bestand in map.iterdir():
-    print(bestand.name)</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+zet [map] op (Path.home() / &quot;Downloads)
+voor elk [bestand] in [map.iterdir()] {
+  zeg [bestand.name]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -268,18 +267,17 @@ for bestand in map.iterdir():
             <p>Een woordenboek koppelt elke extensie aan een mapnaam. Bestanden met een onbekende extensie laat je staan.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>doelen = {
-    &quot;.jpg&quot;: &quot;Afbeeldingen&quot;,
-    &quot;.jpeg&quot;: &quot;Afbeeldingen&quot;,
-    &quot;.png&quot;: &quot;Afbeeldingen&quot;,
-    &quot;.pdf&quot;: &quot;Documenten&quot;,
-    &quot;.docx&quot;: &quot;Documenten&quot;,
-    &quot;.txt&quot;: &quot;Documenten&quot;,
-    &quot;.zip&quot;: &quot;Archieven&quot;,
-    &quot;.mp4&quot;: &quot;Videos&quot;,
-}
-
-print(&quot;Aantal regels:&quot;, len(doelen))</code></pre>
+            <pre><code>zet [doelen] op ({)
+  // &quot;.jpg&quot;: &quot;Afbeeldingen&quot;,
+  // &quot;.jpeg&quot;: &quot;Afbeeldingen&quot;,
+  // &quot;.png&quot;: &quot;Afbeeldingen&quot;,
+  // &quot;.pdf&quot;: &quot;Documenten&quot;,
+  // &quot;.docx&quot;: &quot;Documenten&quot;,
+  // &quot;.txt&quot;: &quot;Documenten&quot;,
+  // &quot;.zip&quot;: &quot;Archieven&quot;,
+  // &quot;.mp4&quot;: &quot;Videos&quot;,
+// }
+zeg [Aantal regels:&quot;, lengte van [doelen]]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -290,15 +288,17 @@ print(&quot;Aantal regels:&quot;, len(doelen))</code></pre>
             <p>Print wat je zou verplaatsen zonder het echt te doen. Controleer de lijst goed. Dit voorkomt dat je per ongeluk bestanden kwijtraakt.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>for bestand in map.iterdir():
-    if not bestand.is_file():
-        continue
-
-    doel = doelen.get(bestand.suffix.lower())
-    if doel:
-        print(&quot;Zou verplaatsen:&quot;, bestand.name, &quot;-&gt;&quot;, doel)
-    else:
-        print(&quot;Overslaan:&quot;, bestand.name)</code></pre>
+            <pre><code>voor elk [bestand] in [map.iterdir()] {
+  als not bestand.is_file() dan {
+  }
+  zet [doel] op (doelen.get(bestand.suffix.lower()))
+  als doel dan {
+    zeg [Zou verplaatsen:&quot;, bestand.name, &quot;-&gt;&quot;, doel]
+  }
+  anders {
+    zeg [Overslaan:&quot;, bestand.name]
+  }
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -309,18 +309,17 @@ print(&quot;Aantal regels:&quot;, len(doelen))</code></pre>
             <p>Maak de doelmap aan met mkdir(exist_ok=True) en verplaats daarna elk bestand met rename(). Test dit eerst op een kopie van je map.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>for bestand in map.iterdir():
-    if not bestand.is_file():
-        continue
-
-    doel = doelen.get(bestand.suffix.lower())
-    if not doel:
-        continue
-
-    doel_map = map / doel
-    doel_map.mkdir(exist_ok=True)
-    bestand.rename(doel_map / bestand.name)
-    print(&quot;Verplaatst:&quot;, bestand.name)</code></pre>
+            <pre><code>voor elk [bestand] in [map.iterdir()] {
+  als not bestand.is_file() dan {
+  }
+  zet [doel] op (doelen.get(bestand.suffix.lower()))
+  als not doel dan {
+  }
+  zet [doel_map] op (map / doel)
+  // doel_map.mkdir(exist_ok=True)
+  // bestand.rename(doel_map / bestand.name)
+  zeg [Verplaatst:&quot;, bestand.name]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -331,16 +330,14 @@ print(&quot;Aantal regels:&quot;, len(doelen))</code></pre>
             <p>Schrijf voor elk verplaatst bestand de oude en nieuwe locatie naar een CSV. Zo kun je later terugzoeken waar iets naartoe is gegaan.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>import csv
-
-with open(&quot;verplaatsingen.csv&quot;, &quot;a&quot;, newline=&quot;&quot;, encoding=&quot;utf-8&quot;) as log:
-    schrijver = csv.writer(log)
-    schrijver.writerow([&quot;oud&quot;, &quot;nieuw&quot;])
-
-    # Binnen de loop, na het verplaatsen:
-    # schrijver.writerow([str(bestand), str(doel_map / bestand.name)])
-
-print(&quot;Logboek bijgewerkt.&quot;)</code></pre>
+            <pre><code>// with open(&quot;verplaatsingen.csv&quot;, &quot;a&quot;, newline=&quot;&quot;, encoding=&quot;utf-8&quot;) as lo
+  zet [schrijver] op (csv.writer(log))
+  // schrijver.writerow([&quot;oud&quot;, &quot;nieuw&quot;])
+  // Binnen de loop, na het verplaatsen:
+  }
+  // schrijver.writerow([str(bestand), str(doel_map / bestand.name)])
+}
+zeg [Logboek bijgewerkt.]</code></pre>
           </div>
           </article>
             </div>
@@ -348,7 +345,7 @@ print(&quot;Logboek bijgewerkt.&quot;)</code></pre>
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Test altijd op een tijdelijke map voordat je je echte Downloads-map sorteert.</li><li>Sla verborgen bestanden over, zoals .gitignore of configuratiebestanden.</li><li>Maak een undo-script dat het CSV-logboek terugleest.</li></ul>
+          <ul class="tips"><li>Maak een kopie van je script voordat je het aanpast.</li><li>Test met kleine getallen zodat je fouten snel ziet.</li></ul>
         </section>
         </div>
 

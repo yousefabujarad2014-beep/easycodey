@@ -251,17 +251,17 @@
             <p>ZipFile schrijft een archief met alle bestanden uit een map.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>from pathlib import Path
-import zipfile
-
-bron = Path(&quot;project&quot;)
-doel = Path(&quot;back-ups&quot;) / &quot;project.zip&quot;
-doel.parent.mkdir(exist_ok=True)
-
-with zipfile.ZipFile(doel, &quot;w&quot;, zipfile.ZIP_DEFLATED) as archief:
-    for bestand in bron.rglob(&quot;*&quot;):
-        if bestand.is_file():
-            archief.write(bestand, bestand.relative_to(bron))</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+zet [bron] op (Path(&quot;project&quot;))
+zet [doel] op (Path(&quot;back-ups&quot;) / &quot;project.zip)
+// doel.parent.mkdir(exist_ok=True)
+// with zipfile.ZipFile(doel, &quot;w&quot;, zipfile.ZIP_DEFLATED) as archief:
+  voor elk [bestand] in [bron.rglob(&quot;*&quot;)] {
+    als bestand.is_file() dan {
+      // archief.write(bestand, bestand.relative_to(bron))
+    }
+  }
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -272,10 +272,8 @@ with zipfile.ZipFile(doel, &quot;w&quot;, zipfile.ZIP_DEFLATED) as archief:
             <p>Zo overschrijf je nooit per ongeluk een oude back-up.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>from datetime import datetime
-
-stempel = datetime.now().strftime(&quot;%Y-%m-%d_%H-%M&quot;)
-doel = Path(&quot;back-ups&quot;) / f&quot;project-{stempel}.zip&quot;</code></pre>
+            <pre><code>zet [stempel] op (datetime.now().strftime(&quot;%Y-%m-%d_%H-%M&quot;))
+zet [doel] op (Path(&quot;back-ups&quot;) / f&quot;project-{stempel}.zip)</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -286,8 +284,9 @@ doel = Path(&quot;back-ups&quot;) / f&quot;project-{stempel}.zip&quot;</code></p
             <p>Een zip bevat alleen bestanden, dus controleer je invoer.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>if not any(bron.rglob(&quot;*&quot;)):
-    print(&quot;De bronmap is leeg.&quot;)</code></pre>
+            <pre><code>als not any(bron.rglob(&quot;*&quot;)) dan {
+  zeg [De bronmap is leeg.]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -298,9 +297,10 @@ doel = Path(&quot;back-ups&quot;) / f&quot;project-{stempel}.zip&quot;</code></p
             <p>Bewaar bijvoorbeeld de laatste tien archieven.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>backups = sorted(Path(&quot;back-ups&quot;).glob(&quot;project-*.zip&quot;))
-for oud in backups[:-10]:
-    oud.unlink()</code></pre>
+            <pre><code>zet [backups] op (sorted(Path(&quot;back-ups&quot;).glob(&quot;project-*.zip&quot;)))
+voor elk [oud] in [backups[:-10]] {
+  // oud.unlink()
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -311,10 +311,11 @@ for oud in backups[:-10]:
             <p>Controleer of je een bestand uit de zip kunt lezen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>with zipfile.ZipFile(doel) as archief:
-    namen = archief.namelist()
-    print(namen[:5])
-    archief.extract(namen[0], &quot;test-restore&quot;)</code></pre>
+            <pre><code>// with zipfile.ZipFile(doel) as archief:
+  zet [namen] op (archief.namelist())
+  zeg [namen[:5]]
+  // archief.extract(namen[0], &quot;test-restore&quot;)
+}</code></pre>
           </div>
           </article>
             </div>
@@ -322,7 +323,7 @@ for oud in backups[:-10]:
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Test het uitpakken voordat je op het script vertrouwt.</li><li>Bewaar back-ups op een andere schijf of in de cloud.</li></ul>
+          <ul class="tips"><li>Laat elk blok een korte boodschap zeggen tijdens het testen.</li><li>Begin met één herhaal-blok en breid daarna uit.</li></ul>
         </section>
         </div>
 

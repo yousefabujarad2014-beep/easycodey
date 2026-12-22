@@ -251,14 +251,13 @@
             <p>connect_ex geeft 0 als de verbinding lukt.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>import socket
-
-def is_open(host, poort, time-out=0.3):
-    with socket.socket() as sock:
-        sock.settimeout(time-out)
-        return sock.connect_ex((host, poort)) == 0
-
-print(is_open(&quot;127.0.0.1&quot;, 80))</code></pre>
+            <pre><code>wanneer ik [is_open] ontvang {
+  // with socket.socket() as sock:
+    // sock.settimeout(time-out)
+    zend [sock.connect_ex((host, poort)) == 0]
+  }
+}
+zeg [is_open(&quot;127.0.0.1&quot;, 80)]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -269,11 +268,12 @@ print(is_open(&quot;127.0.0.1&quot;, 80))</code></pre>
             <p>Beperk het aantal poorten zodat je niet onbedoeld veel verkeer maakt.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>poorten = [22, 80, 443, 3000, 4173, 5000, 8000]
-
-for poort in poorten:
-    if is_open(&quot;127.0.0.1&quot;, poort):
-        print(f&quot;Poort {poort} is open&quot;)</code></pre>
+            <pre><code>zet [poorten] op ([22, 80, 443, 3000, 4173, 5000, 8000])
+voor elk [poort] in [poorten] {
+  als is_open(&quot;127.0.0.1&quot;, poort) dan {
+    zeg [f&quot;Poort {poort} is open]
+  }
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -284,7 +284,12 @@ for poort in poorten:
             <p>Zonder time-out kan een scan lang blijven hangen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>sock.settimeout(0.3)</code></pre>
+            <pre><code>zet [score] op (0)
+herhaal (10) {
+  beweeg (10) stappen
+  verander [score] met (1)
+}
+zeg [score]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -295,14 +300,13 @@ for poort in poorten:
             <p>Sla de resultaten overzichtelijk op.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>import json
-
-resultaat = {&quot;host&quot;: &quot;127.0.0.1&quot;, &quot;open&quot;: []}
-for poort in poorten:
-    if is_open(&quot;127.0.0.1&quot;, poort):
-        resultaat[&quot;open&quot;].append(poort)
-
-print(json.dumps(resultaat, indent=2))</code></pre>
+            <pre><code>zet [resultaat] op ({&quot;host&quot;: &quot;127.0.0.1&quot;, &quot;open&quot;: []})
+voor elk [poort] in [poorten] {
+  als is_open(&quot;127.0.0.1&quot;, poort) dan {
+    // resultaat[&quot;open&quot;].append(poort)
+  }
+}
+zeg [json.dumps(resultaat, indent=2)]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -313,7 +317,12 @@ print(json.dumps(resultaat, indent=2))</code></pre>
             <p>Scannen mag alleen op systemen die je bezit of waarvoor je toestemming hebt.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>print(&quot;Scan alleen je eigen computer of een systeem met expliciete toestemming.&quot;)</code></pre>
+            <pre><code>zet [score] op (0)
+herhaal (10) {
+  beweeg (10) stappen
+  verander [score] met (1)
+}
+zeg [score]</code></pre>
           </div>
           </article>
             </div>
@@ -321,7 +330,7 @@ print(json.dumps(resultaat, indent=2))</code></pre>
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Scan nooit willekeurige websites of netwerken.</li><li>Een firewall kan een open poort alsnog blokkeren.</li></ul>
+          <ul class="tips"><li>Gebruik dit alleen op systemen waarvoor je toestemming hebt.</li><li>Deel nooit een wachtwoord via een zeg-blok.</li></ul>
         </section>
         </div>
 

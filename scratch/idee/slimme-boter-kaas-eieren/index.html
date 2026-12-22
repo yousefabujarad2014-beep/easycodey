@@ -248,22 +248,25 @@
               <span class="step-num">Stap 1</span>
               <h3 class="step-title">Maak het bord en de wincheck</h3>
             </div>
-            <p>Een 3x3-grid en een functie die kijkt of iemand drie op een rij heeft.</p>
+            <p>Een 3x3-grid en een blok die kijkt of iemand drie op een rij heeft.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>bord = [[&quot; &quot; for _ in range(3)] for _ in range(3)]
-
-def winnaar(speler):
-    for i in range(3):
-        if all(bord[i][j] == speler for j in range(3)):
-            return True
-        if all(bord[j][i] == speler for j in range(3)):
-            return True
-    if all(bord[i][i] == speler for i in range(3)):
-        return True
-    if all(bord[i][2 - i] == speler for i in range(3)):
-        return True
-    return False</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+zet [bord] op ([[&quot; &quot; for _ in range(3)] for _ in range(3)])
+wanneer ik [winnaar] ontvang {
+  herhaal (3) {
+    als all(bord[i][j] == speler for j in range(3)) dan {
+      zend [True]
+    }
+    als all(bord[j][i] == speler for j in range(3)) dan {
+      zend [True]
+    }
+  }
+  als all(bord[i][i] == speler for i in range(3)) dan {
+    zend [True]
+  }
+  als all(bord[i][2 - i] == speler for i in range(3)) dan {
+    zend [True]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -274,19 +277,22 @@ def winnaar(speler):
             <p>Probeer elke lege plek en kijk of de computer daarmee wint.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>def winnende_zet(speler):
-    for rij in range(3):
-        for kolom in range(3):
-            if bord[rij][kolom] == &quot; &quot;:
-                bord[rij][kolom] = speler
-                if winnaar(speler):
-                    bord[rij][kolom] = &quot; &quot;
-                    return (rij, kolom)
-                bord[rij][kolom] = &quot; &quot;
-    return None
-
-zet = winnende_zet(&quot;O&quot;)
-print(&quot;Winnende zet:&quot;, zet)</code></pre>
+            <pre><code>wanneer ik [winnende_zet] ontvang {
+  herhaal (3) {
+    herhaal (3) {
+      als bord[rij][kolom] == &quot; dan {
+        // bord[rij][kolom] = speler
+        als winnaar(speler) dan {
+          // bord[rij][kolom] = &quot; &quot;
+          zend [(rij, kolom)]
+        }
+        // bord[rij][kolom] = &quot; &quot;
+      }
+    }
+  }
+  zend [None]
+}
+zet [zet] op (winnende_zet(&quot;O&quot;))</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -297,23 +303,22 @@ print(&quot;Winnende zet:&quot;, zet)</code></pre>
             <p>Als de computer niet kan winnen, kijk dan of de speler dreigt te winnen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>def kies_zet():
-    for speler in (&quot;O&quot;, &quot;X&quot;):
-        zet = winnende_zet(speler)
-        if zet:
-            return zet
-
-    if bord[1][1] == &quot; &quot;:
-        return (1, 1)
-
-    for rij in range(3):
-        for kolom in range(3):
-            if bord[rij][kolom] == &quot; &quot;:
-                return (rij, kolom)
-
-    return None
-
-print(kies_zet())</code></pre>
+            <pre><code>wanneer ik [kies_zet] ontvang {
+  voor elk [speler] in [(&quot;O&quot;, &quot;X&quot;)] {
+    zet [zet] op (winnende_zet(speler))
+    als zet dan {
+      zend [zet]
+    }
+  }
+  als bord[1][1] == &quot; dan {
+    zend [(1, 1)]
+  }
+  herhaal (3) {
+    herhaal (3) {
+      als bord[rij][kolom] == &quot; dan {
+        zend [(rij, kolom)]
+      }
+    }</code></pre>
           </div>
           </article>
             </div>
@@ -321,7 +326,7 @@ print(kies_zet())</code></pre>
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Test de blokkering met een bijna-vol bord.</li><li>Breid later uit naar echte minimax.</li></ul>
+          <ul class="tips"><li>Test je spel eerst met een korte ronde.</li><li>Laat je script stoppen als het spel afgelopen is.</li></ul>
         </section>
         </div>
 

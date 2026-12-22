@@ -251,14 +251,14 @@
             <p>rglob zoekt in alle submappen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>from pathlib import Path
-
-map = Path.home() / &quot;Documenten&quot;
-zoekterm = &quot;verslag&quot;
-
-for bestand in map.rglob(&quot;*&quot;):
-    if bestand.is_file() and zoekterm.lower() in bestand.name.lower():
-        print(bestand)</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+zet [map] op (Path.home() / &quot;Documenten)
+zet [zoekterm] op (verslag)
+voor elk [bestand] in [map.rglob(&quot;*&quot;)] {
+  als bestand.is_file() and zoekterm.lower() in bestand.name.lower() dan {
+    zeg [bestand]
+  }
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -269,8 +269,9 @@ for bestand in map.rglob(&quot;*&quot;):
             <p>Filter op suffix en negeer hoofdletters.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>for bestand in map.rglob(&quot;*.pdf&quot;):
-    print(bestand)</code></pre>
+            <pre><code>voor elk [bestand] in [map.rglob(&quot;*.pdf&quot;)] {
+  zeg [bestand]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -281,15 +282,18 @@ for bestand in map.rglob(&quot;*&quot;):
             <p>Gebruik een teller en stop na 20 resultaten.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>resultaten = []
-for bestand in map.rglob(&quot;*&quot;):
-    if bestand.is_file() and zoekterm.lower() in bestand.name.lower():
-        resultaten.append(bestand)
-        if len(resultaten) &gt;= 20:
-            break
-
-for bestand in resultaten:
-    print(bestand, bestand.stat().st_size, &quot;bytes&quot;)</code></pre>
+            <pre><code>zet [resultaten] op ([])
+voor elk [bestand] in [map.rglob(&quot;*&quot;)] {
+  als bestand.is_file() and zoekterm.lower() in bestand.name.lower() dan {
+    voeg [bestand] toe aan [resultaten]
+    als lengte van [resultaten] &gt;= 20 dan {
+      stop dit script
+    }
+  }
+}
+voor elk [bestand] in [resultaten] {
+  zeg [bestand, bestand.stat().st_size, &quot;bytes]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -300,9 +304,10 @@ for bestand in resultaten:
             <p>Sorteer op wijzigingsdatum.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>nieuwste = sorted(resultaten, key=lambda p: p.stat().st_mtime, reverse=True)
-for bestand in nieuwste[:5]:
-    print(bestand.name)</code></pre>
+            <pre><code>zet [nieuwste] op (sorted(resultaten, key=lambda p: p.stat().st_mtime, reverse=True))
+voor elk [bestand] in [nieuwste[:5]] {
+  zeg [bestand.name]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -313,15 +318,13 @@ for bestand in nieuwste[:5]:
             <p>Met tkinter kun je de zoekterm en map kiezen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>from tkinter import Tk, Entry, Button, Listbox
-
-venster = Tk()
-invoer = Entry(venster)
-invoer.pack()
-Button(venster, text=&quot;Zoek&quot;).pack()
-lijst = Listbox(venster, width=80)
-lijst.pack()
-venster.mainloop()</code></pre>
+            <pre><code>zet [venster] op (Tk())
+zet [invoer] op (Entry(venster))
+// invoer.pack()
+// Button(venster, text=&quot;Zoek&quot;).pack()
+zet [lijst] op (Listbox(venster, width=80))
+// lijst.pack()
+// venster.mainloop()</code></pre>
           </div>
           </article>
             </div>
@@ -329,7 +332,7 @@ venster.mainloop()</code></pre>
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Zoek niet in systeemmappen als je niet weet wat je doet.</li><li>Toon paden volledig, zodat je weet waar een bestand staat.</li></ul>
+          <ul class="tips"><li>Maak een kopie van je script voordat je het aanpast.</li><li>Test met kleine getallen zodat je fouten snel ziet.</li></ul>
         </section>
         </div>
 

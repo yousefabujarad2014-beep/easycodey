@@ -251,11 +251,10 @@
             <p>Lees een CSV direct in een DataFrame.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code># pip install pandas
-import pandas as pd
-
-df = pd.read_csv(&quot;verkopen.csv&quot;)
-print(df.head())</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+// pip install pandas
+zet [df] op (pd.read_csv(&quot;verkopen.csv&quot;))
+zeg [df.head()]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -266,9 +265,9 @@ print(df.head())</code></pre>
             <p>Controleer kolommen, types en ontbrekende waarden.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>print(df.info())
-print(df.describe())
-print(df.isna().sum())</code></pre>
+            <pre><code>zeg [df.info()]
+zeg [df.describe()]
+zeg [df.isna().sum()]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -279,7 +278,12 @@ print(df.isna().sum())</code></pre>
             <p>Bereken omzet uit aantal en prijs.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>df[&quot;omzet&quot;] = df[&quot;aantal&quot;] * df[&quot;prijs&quot;]</code></pre>
+            <pre><code>zet [score] op (0)
+herhaal (10) {
+  beweeg (10) stappen
+  verander [score] met (1)
+}
+zeg [score]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -290,8 +294,8 @@ print(df.isna().sum())</code></pre>
             <p>Een groupby geeft totalen per product.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>per_product = df.groupby(&quot;product&quot;)[&quot;omzet&quot;].sum().sort_values(ascending=False)
-print(per_product)</code></pre>
+            <pre><code>zet [per_product] op (df.groupby(&quot;product&quot;)[&quot;omzet&quot;].sum().sort_values(ascending=False))
+zeg [per_product]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -302,8 +306,12 @@ print(per_product)</code></pre>
             <p>Sla het resultaat op als CSV.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>per_product.to_csv(&quot;omzet-per-product.csv&quot;)
-print(&quot;Klaar: omzet-per-product.csv&quot;)</code></pre>
+            <pre><code>zet [score] op (0)
+herhaal (10) {
+  beweeg (10) stappen
+  verander [score] met (1)
+}
+zeg [score]</code></pre>
           </div>
           </article>
             </div>
@@ -311,7 +319,7 @@ print(&quot;Klaar: omzet-per-product.csv&quot;)</code></pre>
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Controleer altijd of bedragen in dezelfde valuta staan.</li><li>Gebruik een kopie van je data bij het toevoegen van kolommen.</li></ul>
+          <ul class="tips"><li>Teken eerst één voorbeeld uit met blokken.</li><li>Controleer het resultaat met een handmatig voorbeeld.</li></ul>
         </section>
         </div>
 

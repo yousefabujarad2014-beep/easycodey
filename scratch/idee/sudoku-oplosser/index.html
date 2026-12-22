@@ -13,7 +13,7 @@
   </script>
   <meta name="theme-color" content="#f7f5ef" />
   <title>Sudoku-oplosser — Scratch-project — EasyCodey</title>
-  <meta name="description" content="Laat Python elke sudoku oplossen met backtracking. Dit is een echte algoritme-uitdaging. Je leert recursie en backtracking: proberen, vastlopen en…" />
+  <meta name="description" content="Laat Scratch elke sudoku oplossen met backtracking. Dit is een echte algoritme-uitdaging. Je leert recursie en backtracking: proberen, vastlopen en…" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="author" content="EasyCodey" />
   <link rel="canonical" href="https://easycodey.com/scratch/idee/sudoku-oplosser/" />
@@ -22,7 +22,7 @@
   <link rel="icon" type="image/svg+xml" href="../../assets/icons/logo.svg" />
   <link rel="icon" type="image/png" sizes="192x192" href="../../assets/icons/icon-192.png" />
   <meta property="og:title" content="Sudoku-oplosser — Scratch-project — EasyCodey" />
-  <meta property="og:description" content="Laat Python elke sudoku oplossen met backtracking. Dit is een echte algoritme-uitdaging. Je leert recursie en backtracking: proberen, vastlopen en…" />
+  <meta property="og:description" content="Laat Scratch elke sudoku oplossen met backtracking. Dit is een echte algoritme-uitdaging. Je leert recursie en backtracking: proberen, vastlopen en…" />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://easycodey.com/scratch/idee/sudoku-oplosser/" />
   <meta property="og:site_name" content="EasyCodey" />
@@ -30,7 +30,7 @@
   <meta property="og:image" content="https://easycodey.com/scratch/assets/covers/data-ai.svg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Sudoku-oplosser — Scratch-project — EasyCodey" />
-  <meta name="twitter:description" content="Laat Python elke sudoku oplossen met backtracking. Dit is een echte algoritme-uitdaging. Je leert recursie en backtracking: proberen, vastlopen en…" />
+  <meta name="twitter:description" content="Laat Scratch elke sudoku oplossen met backtracking. Dit is een echte algoritme-uitdaging. Je leert recursie en backtracking: proberen, vastlopen en…" />
   <meta name="twitter:image" content="https://easycodey.com/scratch/assets/covers/data-ai.svg" />
   <script type="application/ld+json">
 {
@@ -39,7 +39,7 @@
     {
       "@type": "LearningResource",
       "name": "Sudoku-oplosser",
-      "description": "Laat Python elke sudoku oplossen met backtracking.",
+      "description": "Laat Scratch elke sudoku oplossen met backtracking.",
       "url": "https://easycodey.com/scratch/idee/sudoku-oplosser/",
       "image": "https://easycodey.com/scratch/assets/covers/data-ai.svg",
       "inLanguage": "nl-NL",
@@ -50,7 +50,7 @@
         "backtracking",
         "2D-lijsten",
         "algoritmes",
-        "functies"
+        "blokken"
       ],
       "timeRequired": "PT90M",
       "isAccessibleForFree": true,
@@ -188,7 +188,7 @@
             <span class="meta-pill">⏱ 90 min</span>
             <span class="meta-pill">5 stappen</span>
           </div>
-          <p class="detail-summary">Laat Python elke sudoku oplossen met backtracking.</p>
+          <p class="detail-summary">Laat Scratch elke sudoku oplossen met backtracking.</p>
           <div class="static-actions">
             <a class="btn brand" href="#project-view">👀 Bekijk de demo</a>
             <a class="btn ghost" href="../../#/idee/sudoku-oplosser">Open in EasyCodey</a>
@@ -223,7 +223,7 @@
             <div class="preview-fallback">
               <span class="preview-fallback-emoji" aria-hidden="true">🧩</span>
               <strong>Sudoku-oplosser</strong>
-              <p>Laat Python elke sudoku oplossen met backtracking.</p>
+              <p>Laat Scratch elke sudoku oplossen met backtracking.</p>
             </div>
           </div>
           <p class="preview-caption"><strong>Dit is een korte demo.</strong> Alle code en uitleg staan bij <em>📖 Bekijk de code</em>. Het echte programma start je met <em>🚀 Gebruik de code</em>.</p>
@@ -238,7 +238,7 @@
 
           <section class="panel">
             <h2><span class="h2-num">2</span> Wat leer je?</h2>
-            <div class="learn-grid"><span class="learn-item">recursie</span><span class="learn-item">backtracking</span><span class="learn-item">2D-lijsten</span><span class="learn-item">algoritmes</span><span class="learn-item">functies</span></div>
+            <div class="learn-grid"><span class="learn-item">recursie</span><span class="learn-item">backtracking</span><span class="learn-item">2D-lijsten</span><span class="learn-item">algoritmes</span><span class="learn-item">blokken</span></div>
           </section>
 
           <section class="panel">
@@ -252,21 +252,22 @@
             <p>Een sudoku is een lijst van negen rijen, elk met negen getallen. Nul betekent een leeg vakje. Print het bord in een leesbaar rooster.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>bord = [
-    [5, 3, 0, 0, 7, 0, 0, 0, 0],
-    [6, 0, 0, 1, 9, 5, 0, 0, 0],
-    [0, 9, 8, 0, 0, 0, 0, 6, 0],
-    [8, 0, 0, 0, 6, 0, 0, 0, 3],
-    [4, 0, 0, 8, 0, 3, 0, 0, 1],
-    [7, 0, 0, 0, 2, 0, 0, 0, 6],
-    [0, 6, 0, 0, 0, 0, 2, 8, 0],
-    [0, 0, 0, 4, 1, 9, 0, 0, 5],
-    [0, 0, 0, 0, 8, 0, 0, 7, 9],
-]
-
-def toon_bord():
-    for rij in bord:
-        print(&quot; &quot;.join(str(getal) if getal else &quot;.&quot; for getal in rij))</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+zet [bord] op ([)
+  // [5, 3, 0, 0, 7, 0, 0, 0, 0],
+  // [6, 0, 0, 1, 9, 5, 0, 0, 0],
+  // [0, 9, 8, 0, 0, 0, 0, 6, 0],
+  // [8, 0, 0, 0, 6, 0, 0, 0, 3],
+  // [4, 0, 0, 8, 0, 3, 0, 0, 1],
+  // [7, 0, 0, 0, 2, 0, 0, 0, 6],
+  // [0, 6, 0, 0, 0, 0, 2, 8, 0],
+  // [0, 0, 0, 4, 1, 9, 0, 0, 5],
+  // [0, 0, 0, 0, 8, 0, 0, 7, 9],
+// ]
+wanneer ik [toon_bord] ontvang {
+  voor elk [rij] in [bord] {
+    zeg [&quot;.join(tekst van (getal) if getal else &quot;.&quot; for getal in rij)]
+  }</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -277,20 +278,22 @@ def toon_bord():
             <p>Een getal mag niet twee keer in dezelfde rij, kolom of 3x3-box staan. Bereken eerst waar de box begint en loop die daarna door.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>def geldig(rij, kolom, getal):
-    for i in range(9):
-        if bord[rij][i] == getal or bord[i][kolom] == getal:
-            return False
-
-    start_rij = (rij // 3) * 3
-    start_kolom = (kolom // 3) * 3
-
-    for r in range(start_rij, start_rij + 3):
-        for k in range(start_kolom, start_kolom + 3):
-            if bord[r][k] == getal:
-                return False
-
-    return True</code></pre>
+            <pre><code>wanneer ik [geldig] ontvang {
+  herhaal (9) {
+    als bord[rij][i] == getal or bord[i][kolom] == getal dan {
+      zend [False]
+    }
+  }
+  zet [start_rij] op ((rij // 3) * 3)
+  zet [start_kolom] op ((kolom // 3) * 3)
+  herhaal (start_rij, start_rij + 3) {
+    herhaal (start_kolom, start_kolom + 3) {
+      als bord[r][k] == getal dan {
+        zend [False]
+      }
+    }
+  }
+  zend [True]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -298,21 +301,25 @@ def toon_bord():
               <span class="step-num">Stap 3</span>
               <h3 class="step-title">Schrijf de backtracking-oplosser</h3>
             </div>
-            <p>Zoek een leeg vakje. Probeer de getallen 1 tot 9. Als een getal mag, zet je het neer en roep je de functie opnieuw aan. Loopt dat vast, dan zet je het vakje terug op 0. Dat is backtracking.</p>
+            <p>Zoek een leeg vakje. Probeer de getallen 1 tot 9. Als een getal mag, zet je het neer en roep je de blok opnieuw aan. Loopt dat vast, dan zet je het vakje terug op 0. Dat is backtracking.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>def los_op():
-    for rij in range(9):
-        for kolom in range(9):
-            if bord[rij][kolom] == 0:
-                for getal in range(1, 10):
-                    if geldig(rij, kolom, getal):
-                        bord[rij][kolom] = getal
-                        if los_op():
-                            return True
-                        bord[rij][kolom] = 0
-                return False
-    return True</code></pre>
+            <pre><code>wanneer ik [los_op] ontvang {
+  herhaal (9) {
+    herhaal (9) {
+      als bord[rij][kolom] == 0 dan {
+        herhaal (1, 10) {
+          als geldig(rij, kolom, getal) dan {
+            // bord[rij][kolom] = getal
+            als los_op() dan {
+              zend [True]
+            }
+            // bord[rij][kolom] = 0
+          }
+        }
+        zend [False]
+      }
+    }</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -320,13 +327,15 @@ def toon_bord():
               <span class="step-num">Stap 4</span>
               <h3 class="step-title">Los het bord op</h3>
             </div>
-            <p>Roep de functie aan en print het resultaat. Als er geen oplossing is, krijg je False terug. Probeer daarna een leeg bord of een moeilijkere sudoku.</p>
+            <p>Roep de blok aan en print het resultaat. Als er geen oplossing is, krijg je False terug. Probeer daarna een leeg bord of een moeilijkere sudoku.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>if los_op():
-    toon_bord()
-else:
-    print(&quot;Deze sudoku heeft geen oplossing.&quot;)</code></pre>
+            <pre><code>als los_op() dan {
+  // toon_bord()
+}
+anders {
+  zeg [Deze sudoku heeft geen oplossing.]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -337,21 +346,22 @@ else:
             <p>Als bonus kun je een sudoku maken: vul een leeg bord met de oplosser en haal daarna willekeurig cijfers weg. Controleer dat er nog steeds precies één oplossing is.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>import random
-
-def maak_puzzel():
-    # Vul eerst een leeg bord met de oplosser
-    for rij in range(9):
-        for kolom in range(9):
-            bord[rij][kolom] = 0
-
-    los_op()
-
-    # Haal 40 willekeurige cijfers weg
-    for _ in range(40):
-        rij = random.randrange(9)
-        kolom = random.randrange(9)
-        bord[rij][kolom] = 0</code></pre>
+            <pre><code>willekeurig van (1) tot (10)
+wanneer ik [maak_puzzel] ontvang {
+  // Vul eerst een leeg bord met de oplosser
+  herhaal (9) {
+    herhaal (9) {
+      // bord[rij][kolom] = 0
+    }
+  }
+  // los_op()
+  // Haal 40 willekeurige cijfers weg
+  herhaal (40) {
+    zet [rij] op (random.randrange(9))
+    zet [kolom] op (random.randrange(9))
+    // bord[rij][kolom] = 0
+  }
+}</code></pre>
           </div>
           </article>
             </div>
@@ -359,7 +369,7 @@ def maak_puzzel():
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Print het bord na elke stap tijdens het debuggen, dan zie je wat de recursie doet.</li><li>Begin met een bijna-af bord; dat is sneller te testen.</li><li>Een echte puzzelgenerator moet controleren of er nog maar één oplossing is.</li></ul>
+          <ul class="tips"><li>Teken eerst één voorbeeld uit met blokken.</li><li>Controleer het resultaat met een handmatig voorbeeld.</li></ul>
         </section>
         </div>
 

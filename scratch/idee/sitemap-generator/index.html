@@ -251,7 +251,8 @@
             <p>Een lijst met paden is genoeg.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>paden = [&quot;/&quot;, &quot;/over&quot;, &quot;/projecten&quot;, &quot;/contact&quot;]</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+zeg [Sitemap maken]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -262,15 +263,13 @@
             <p>Elke URL krijgt een loc en een prioriteit.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>basis = &quot;https://example.com&quot;
-
-regels = [&#39;&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;&#39;]
-regels.append(&#39;&lt;urlset xmlns=&quot;http://www.sitemaps.org/schemas/sitemap/0.9&quot;&gt;&#39;)
-
-for pad in paden:
-    regels.append(f&quot;  &lt;url&gt;&lt;loc&gt;{basis}{pad}&lt;/loc&gt;&lt;/url&gt;&quot;)
-
-regels.append(&quot;&lt;/urlset&gt;&quot;)</code></pre>
+            <pre><code>zet [basis] op (https://example.com)
+zet [regels] op ([&#39;&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;&#39;])
+voeg [&lt;urlset xmlns=&quot;http://www.sitemaps.org/schemas/sitemap/0.9&quot;&gt;] toe aan [regels]
+voor elk [pad] in [paden] {
+  voeg [f&quot;  &lt;url&gt;&lt;loc&gt;{basis}{pad}&lt;/loc&gt;&lt;/url&gt;] toe aan [regels]
+}
+voeg [&lt;/urlset&gt;] toe aan [regels]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -281,9 +280,12 @@ regels.append(&quot;&lt;/urlset&gt;&quot;)</code></pre>
             <p>Sla de sitemap op in je webmap.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>from pathlib import Path
-
-Path(&quot;sitemap.xml&quot;).write_text(&quot;\n&quot;.join(regels), encoding=&quot;utf-8&quot;)</code></pre>
+            <pre><code>zet [score] op (0)
+herhaal (10) {
+  beweeg (10) stappen
+  verander [score] met (1)
+}
+zeg [score]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -294,10 +296,12 @@ Path(&quot;sitemap.xml&quot;).write_text(&quot;\n&quot;.join(regels), encoding=&
             <p>Gebruik een parser om te controleren of het bestand klopt.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>import xml.etree.ElementTree as ET
-
-ET.parse(&quot;sitemap.xml&quot;)
-print(&quot;De sitemap is geldige XML.&quot;)</code></pre>
+            <pre><code>zet [score] op (0)
+herhaal (10) {
+  beweeg (10) stappen
+  verander [score] met (1)
+}
+zeg [score]</code></pre>
           </div>
           </article>
             </div>
@@ -305,7 +309,7 @@ print(&quot;De sitemap is geldige XML.&quot;)</code></pre>
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Gebruik volledige URL&#39;s met https.</li><li>Verwijs alleen naar pagina&#39;s die echt bestaan.</li></ul>
+          <ul class="tips"><li>Gebruik zeg-blokken om te tonen wat er gebeurt.</li><li>Bouw eerst één onderdeel en voeg daarna de rest toe.</li></ul>
         </section>
         </div>
 

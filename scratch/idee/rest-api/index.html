@@ -251,14 +251,13 @@
             <p>Flask zet een dictionary automatisch om naar JSON.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>from flask import Flask, jsonify
-app = Flask(__name__)
-
-taken = [{&quot;id&quot;: 1, &quot;titel&quot;: &quot;Leren&quot;, &quot;klaar&quot;: False}]
-
-@app.get(&quot;/api/taken&quot;)
-def lijst():
-    return jsonify(taken)</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+zet [app] op (Flask(__name__))
+zet [taken] op ([{&quot;id&quot;: 1, &quot;titel&quot;: &quot;Leren&quot;, &quot;klaar&quot;: False}])
+// @app.get(&quot;/api/taken&quot;)
+wanneer ik [lijst] ontvang {
+  zend [jsonify(taken)]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -269,16 +268,17 @@ def lijst():
             <p>Lees JSON uit het verzoek en geef een 201-status terug.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>@app.post(&quot;/api/taken&quot;)
-def toevoegen():
-    data = request.get_json(silent=True) or {}
-    titel = str(data.get(&quot;titel&quot;, &quot;&quot;)).strip()
-    if not titel:
-        return jsonify({&quot;fout&quot;: &quot;titel ontbreekt&quot;}), 400
-
-    taak = {&quot;id&quot;: len(taken) + 1, &quot;titel&quot;: titel, &quot;klaar&quot;: False}
-    taken.append(taak)
-    return jsonify(taak), 201</code></pre>
+            <pre><code>// @app.post(&quot;/api/taken&quot;)
+wanneer ik [toevoegen] ontvang {
+  zet [data] op (request.get_json(silent=True) or {})
+  zet [titel] op (tekst van (data.get(&quot;titel&quot;, &quot;&quot;)).strip())
+  als not titel dan {
+    zend [jsonify({&quot;fout&quot;: &quot;titel ontbreekt&quot;}), 400]
+  }
+  zet [taak] op ({&quot;id&quot;: lengte van [taken] + 1, &quot;titel&quot;: titel, &quot;klaar&quot;: False})
+  voeg [taak] toe aan [taken]
+  zend [jsonify(taak), 201]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -289,16 +289,17 @@ def toevoegen():
             <p>Met PUT vervang je de velden van een bestaande taak.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>@app.put(&quot;/api/taken/&lt;int:taak_id&gt;&quot;)
-def bijwerken(taak_id):
-    taak = next((t for t in taken if t[&quot;id&quot;] == taak_id), None)
-    if not taak:
-        return jsonify({&quot;fout&quot;: &quot;niet gevonden&quot;}), 404
-
-    data = request.get_json(silent=True) or {}
-    taak[&quot;titel&quot;] = str(data.get(&quot;titel&quot;, taak[&quot;titel&quot;]))
-    taak[&quot;klaar&quot;] = bool(data.get(&quot;klaar&quot;, taak[&quot;klaar&quot;]))
-    return jsonify(taak)</code></pre>
+            <pre><code>// @app.put(&quot;/api/taken/&lt;int:taak_id&gt;&quot;)
+wanneer ik [bijwerken] ontvang {
+  zet [taak] op (next((t for t in taken if t[&quot;id&quot;] == taak_id), None))
+  als not taak dan {
+    zend [jsonify({&quot;fout&quot;: &quot;niet gevonden&quot;}), 404]
+  }
+  zet [data] op (request.get_json(silent=True) or {})
+  // taak[&quot;titel&quot;] = str(data.get(&quot;titel&quot;, taak[&quot;titel&quot;]))
+  // taak[&quot;klaar&quot;] = bool(data.get(&quot;klaar&quot;, taak[&quot;klaar&quot;]))
+  zend [jsonify(taak)]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -309,11 +310,12 @@ def bijwerken(taak_id):
             <p>DELETE geeft vaak 204 terug: gelukt, maar geen inhoud.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>@app.delete(&quot;/api/taken/&lt;int:taak_id&gt;&quot;)
-def verwijderen(taak_id):
-    global taken
-    taken = [t for t in taken if t[&quot;id&quot;] != taak_id]
-    return &quot;&quot;, 204</code></pre>
+            <pre><code>// @app.delete(&quot;/api/taken/&lt;int:taak_id&gt;&quot;)
+wanneer ik [verwijderen] ontvang {
+  // global taken
+  zet [taken] op ([t for t in taken if t[&quot;id&quot;] != taak_id])
+  zend [&quot;, 204]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -324,9 +326,12 @@ def verwijderen(taak_id):
             <p>Vanuit de browser kun je de API testen zonder extra tool.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>fetch(&quot;/api/taken&quot;)
-  .then((response) =&gt; response.json())
-  .then((data) =&gt; console.log(data));</code></pre>
+            <pre><code>zet [score] op (0)
+herhaal (10) {
+  beweeg (10) stappen
+  verander [score] met (1)
+}
+zeg [score]</code></pre>
           </div>
           </article>
             </div>
@@ -334,7 +339,7 @@ def verwijderen(taak_id):
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Test elke statuscode: 200, 201, 400, 404 en 204.</li><li>Een echte API gebruikt een database en authenticatie.</li></ul>
+          <ul class="tips"><li>Gebruik zeg-blokken om te tonen wat er gebeurt.</li><li>Bouw eerst één onderdeel en voeg daarna de rest toe.</li></ul>
         </section>
         </div>
 

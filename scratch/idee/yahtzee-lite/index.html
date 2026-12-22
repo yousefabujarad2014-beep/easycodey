@@ -251,13 +251,13 @@
             <p>Genereer vijf waarden tussen 1 en 6.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>import random
-
-def gooi():
-    return [random.randint(1, 6) for _ in range(5)]
-
-stenen = gooi()
-print(stenen)</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+willekeurig van (1) tot (10)
+wanneer ik [gooi] ontvang {
+  zend [[willekeurig van (1) tot (6) for _ in range(5)]]
+}
+zet [stenen] op (gooi())
+zeg [stenen]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -268,19 +268,22 @@ print(stenen)</code></pre>
             <p>Tel dubbele waarden en kleine straten.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>from collections import Counter
-
-def score(stenen):
-    teller = Counter(stenen)
-    if 5 in teller.values():
-        return 50
-    if 4 in teller.values():
-        return 30
-    if sorted(teller.values()) == [1, 1, 1, 2]:
-        return 25
-    if set(range(1, 6)).issubset(set(stenen)):
-        return 20
-    return sum(stenen)</code></pre>
+            <pre><code>wanneer ik [score] ontvang {
+  zet [teller] op (Counter(stenen))
+  als 5 in teller.values() dan {
+    zend [50]
+  }
+  als 4 in teller.values() dan {
+    zend [30]
+  }
+  als sorted(teller.values()) == [1, 1, 1, 2] dan {
+    zend [25]
+  }
+  als set(range(1, 6)).issubset(set(stenen)) dan {
+    zend [20]
+  }
+  zend [sum(stenen)]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -291,9 +294,10 @@ def score(stenen):
             <p>Eén worp per ronde houdt het simpel.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>for ronde in range(1, 4):
-    stenen = gooi()
-    print(f&quot;Worp {ronde}: {stenen} - score {score(stenen)}&quot;)</code></pre>
+            <pre><code>herhaal (1, 4) {
+  zet [stenen] op (gooi())
+  zeg [f&quot;Worp {ronde}: {stenen} - score {score(stenen)}]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -304,11 +308,12 @@ def score(stenen):
             <p>Houd de beste worp bij.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>beste = 0
-for _ in range(3):
-    stenen = gooi()
-    beste = max(beste, score(stenen))
-print(&quot;Beste score:&quot;, beste)</code></pre>
+            <pre><code>zet [beste] op (0)
+herhaal (3) {
+  zet [stenen] op (gooi())
+  zet [beste] op (max(beste, score(stenen)))
+}
+zeg [Beste score:&quot;, beste]</code></pre>
           </div>
           </article>
             </div>
@@ -316,7 +321,7 @@ print(&quot;Beste score:&quot;, beste)</code></pre>
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Test de combinaties met vaste dobbelsteenwaarden.</li><li>Maak de regels zichtbaar voor de speler.</li></ul>
+          <ul class="tips"><li>Test je spel eerst met een korte ronde.</li><li>Laat je script stoppen als het spel afgelopen is.</li></ul>
         </section>
         </div>
 

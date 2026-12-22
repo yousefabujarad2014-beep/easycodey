@@ -251,11 +251,8 @@
             <p>Een dictionary koppelt een vraag aan een antwoord.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>kaarten = {
-    &quot;Wat is een variabele?&quot;: &quot;Een naam voor een waarde in het geheugen.&quot;,
-    &quot;Wat doet print()?&quot;: &quot;Het toont tekst in de console.&quot;,
-    &quot;Wat is een lijst?&quot;: &quot;Een geordende verzameling waarden.&quot;,
-}</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+zeg [Flashcards]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -266,10 +263,10 @@
             <p>Toon de vraag en wacht op de gebruiker.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>vraag = &quot;Wat doet print()?&quot;
-print(&quot;Vraag:&quot;, vraag)
-input(&quot;Druk op Enter om het antwoord te zien...&quot;)
-print(&quot;Antwoord:&quot;, kaarten[vraag])</code></pre>
+            <pre><code>zet [vraag] op (Wat doet prgetal van ()?)
+zeg [Vraag:&quot;, vraag]
+// input(&quot;Druk op Enter om het antwoord te zien...&quot;)
+zeg [Antwoord:&quot;, kaarten[vraag]]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -280,12 +277,14 @@ print(&quot;Antwoord:&quot;, kaarten[vraag])</code></pre>
             <p>Gebruik items() om vraag en antwoord samen te nemen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>for vraag, antwoord in kaarten.items():
-    print(&quot;\n&quot; + vraag)
-    input(&quot;Enter voor het antwoord...&quot;)
-    print(antwoord)
-    if input(&quot;Wist je het? (j/n): &quot;).lower() == &quot;n&quot;:
-        print(&quot;Herhaal deze kaart nog een keer.&quot;)</code></pre>
+            <pre><code>// for vraag, antwoord in kaarten.items():
+  zeg [\n&quot; + vraag]
+  // input(&quot;Enter voor het antwoord...&quot;)
+  zeg [antwoord]
+  als vraag (&quot;Wist je het? (j/n): &quot;).lower() == &quot;n dan {
+    zeg [Herhaal deze kaart nog een keer.]
+  }
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -296,14 +295,15 @@ print(&quot;Antwoord:&quot;, kaarten[vraag])</code></pre>
             <p>Bewaar lastige kaarten in een nieuwe lijst.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>moeilijk = []
-for vraag, antwoord in kaarten.items():
-    input(&quot;Enter...&quot;)
-    print(antwoord)
-    if input(&quot;Wist je het? (j/n): &quot;).lower() == &quot;n&quot;:
-        moeilijk.append(vraag)
-
-print(&quot;Nog oefenen:&quot;, moeilijk)</code></pre>
+            <pre><code>zet [moeilijk] op ([])
+// for vraag, antwoord in kaarten.items():
+  // input(&quot;Enter...&quot;)
+  zeg [antwoord]
+  als vraag (&quot;Wist je het? (j/n): &quot;).lower() == &quot;n dan {
+    voeg [vraag] toe aan [moeilijk]
+  }
+}
+zeg [Nog oefenen:&quot;, moeilijk]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -314,10 +314,12 @@ print(&quot;Nog oefenen:&quot;, moeilijk)</code></pre>
             <p>Zo kun je je eigen set aanpassen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>import json
-from pathlib import Path
-
-kaarten = json.loads(Path(&quot;kaarten.json&quot;).read_text(encoding=&quot;utf-8&quot;))</code></pre>
+            <pre><code>zet [score] op (0)
+herhaal (10) {
+  beweeg (10) stappen
+  verander [score] met (1)
+}
+zeg [score]</code></pre>
           </div>
           </article>
             </div>
@@ -325,7 +327,7 @@ kaarten = json.loads(Path(&quot;kaarten.json&quot;).read_text(encoding=&quot;utf
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Houd antwoorden kort en concreet.</li><li>Herhaal alleen de kaarten die je nog niet kent.</li></ul>
+          <ul class="tips"><li>Maak je uitleg kort en test hem met iemand anders.</li><li>Voeg na een fout meteen een herkansing toe.</li></ul>
         </section>
         </div>
 

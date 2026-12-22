@@ -251,18 +251,14 @@
             <p>Een invoerveld, een lijst en drie knoppen vormen de hele app.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>import tkinter as tk
-
-venster = tk.Tk()
-venster.title(&quot;Mijn taken&quot;)
-
-invoer = tk.Entry(venster, width=40)
-invoer.pack(padx=12, pady=8)
-
-lijst = tk.Listbox(venster, width=50, height=12)
-lijst.pack(padx=12, pady=8)
-
-venster.mainloop()</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+zet [venster] op (tk.Tk())
+// venster.title(&quot;Mijn taken&quot;)
+zet [invoer] op (tk.Entry(venster, width=40))
+// invoer.pack(padx=12, pady=8)
+zet [lijst] op (tk.Listbox(venster, width=50, height=12))
+// lijst.pack(padx=12, pady=8)
+// venster.mainloop()</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -273,14 +269,15 @@ venster.mainloop()</code></pre>
             <p>Lees de invoer, controleer op lege tekst en wis daarna het veld.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>def toevoegen(event=None):
-    taak = invoer.get().strip()
-    if taak:
-        lijst.insert(&quot;end&quot;, taak)
-        invoer.delete(0, &quot;end&quot;)
-
-invoer.bind(&quot;&lt;Return&gt;&quot;, toevoegen)
-tk.Button(venster, text=&quot;Toevoegen&quot;, command=toevoegen).pack()</code></pre>
+            <pre><code>wanneer ik [toevoegen] ontvang {
+  zet [taak] op (invoer.get().strip())
+  als taak dan {
+    // lijst.insert(&quot;end&quot;, taak)
+    // invoer.delete(0, &quot;end&quot;)
+  }
+}
+// invoer.bind(&quot;&lt;Return&gt;&quot;, toevoegen)
+// tk.Button(venster, text=&quot;Toevoegen&quot;, command=toevoegen).pack()</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -291,12 +288,13 @@ tk.Button(venster, text=&quot;Toevoegen&quot;, command=toevoegen).pack()</code><
             <p>Met curselection weet je welk item geselecteerd is.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>def verwijderen():
-    selectie = lijst.curselection()
-    if selectie:
-        lijst.delete(selectie[0])
-
-tk.Button(venster, text=&quot;Verwijderen&quot;, command=verwijderen).pack()</code></pre>
+            <pre><code>wanneer ik [verwijderen] ontvang {
+  zet [selectie] op (lijst.curselection())
+  als selectie dan {
+    // lijst.delete(selectie[0])
+  }
+}
+// tk.Button(venster, text=&quot;Verwijderen&quot;, command=verwijderen).pack()</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -307,16 +305,18 @@ tk.Button(venster, text=&quot;Verwijderen&quot;, command=verwijderen).pack()</co
             <p>Een prefix in de lijst is genoeg voor een eerste versie.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>def klaar():
-    selectie = lijst.curselection()
-    if selectie:
-        index = selectie[0]
-        tekst = lijst.get(index)
-        if not tekst.startswith(&quot;✓ &quot;):
-            lijst.delete(index)
-            lijst.insert(index, &quot;✓ &quot; + tekst)
-
-tk.Button(venster, text=&quot;Klaar&quot;, command=klaar).pack()</code></pre>
+            <pre><code>wanneer ik [klaar] ontvang {
+  zet [selectie] op (lijst.curselection())
+  als selectie dan {
+    zet [index] op (selectie[0])
+    zet [tekst] op (lijst.get(index))
+    als not tekst.startswith(&quot;✓ &quot;) dan {
+      // lijst.delete(index)
+      // lijst.insert(index, &quot;✓ &quot; + tekst)
+    }
+  }
+}
+// tk.Button(venster, text=&quot;Klaar&quot;, command=klaar).pack()</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -327,20 +327,19 @@ tk.Button(venster, text=&quot;Klaar&quot;, command=klaar).pack()</code></pre>
             <p>Sla de lijst op in een tekstbestand en lees hem bij het starten.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>from pathlib import Path
-
-BESTAND = Path(&quot;taken.txt&quot;)
-
-def laad():
-    if BESTAND.exists():
-        for regel in BESTAND.read_text(encoding=&quot;utf-8&quot;).splitlines():
-            lijst.insert(&quot;end&quot;, regel)
-
-def bewaar():
-    taken = lijst.get(0, &quot;end&quot;)
-    BESTAND.write_text(&quot;\n&quot;.join(taken), encoding=&quot;utf-8&quot;)
-
-venster.protocol(&quot;WM_DELETE_WINDOW&quot;, lambda: (bewaar(), venster.destroy()))</code></pre>
+            <pre><code>zet [BESTAND] op (Path(&quot;taken.txt&quot;))
+wanneer ik [laad] ontvang {
+  als BESTAND.exists() dan {
+    voor elk [regel] in [BESTAND.read_text(encoding=&quot;utf-8&quot;).splitlines()] {
+      // lijst.insert(&quot;end&quot;, regel)
+    }
+  }
+}
+wanneer ik [bewaar] ontvang {
+  zet [taken] op (lijst.get(0, &quot;end&quot;))
+  // BESTAND.write_text(&quot;\n&quot;.join(taken), encoding=&quot;utf-8&quot;)
+}
+// venster.protocol(&quot;WM_DELETE_WINDOW&quot;, lambda: (bewaar(), venster.destroy(</code></pre>
           </div>
           </article>
             </div>
@@ -348,7 +347,7 @@ venster.protocol(&quot;WM_DELETE_WINDOW&quot;, lambda: (bewaar(), venster.destro
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Test met een lege invoer en een lege lijst.</li><li>Gebruik een checkbox of prefix voor afgeronde taken.</li></ul>
+          <ul class="tips"><li>Houd je podium overzichtelijk tijdens het testen.</li><li>Laat een blok zien wanneer er iets verandert.</li></ul>
         </section>
         </div>
 

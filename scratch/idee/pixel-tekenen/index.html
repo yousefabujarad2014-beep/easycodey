@@ -251,19 +251,18 @@
             <p>Teken een grid van vierkanten op een Canvas.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>import tkinter as tk
-
-GROOTTE = 16
-VAK = 28
-
-venster = tk.Tk()
-canvas = tk.Canvas(venster, width=GROOTTE * VAK, height=GROOTTE * VAK, bg=&quot;white&quot;)
-canvas.pack()
-
-for x in range(GROOTTE):
-    for y in range(GROOTTE):
-        canvas.create_rectangle(x * VAK, y * VAK, (x + 1) * VAK, (y + 1) * VAK,
-                                outline=&quot;#dddddd&quot;)</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+zet [GROOTTE] op (16)
+zet [VAK] op (28)
+zet [venster] op (tk.Tk())
+zet [canvas] op (tk.Canvas(venster, width=GROOTTE * VAK, height=GROOTTE * VAK, bg=&quot;white&quot;)
+// canvas.pack()
+herhaal (GROOTTE) {
+  herhaal (GROOTTE) {
+    // canvas.create_rectangle(x * VAK, y * VAK, (x + 1) * VAK, (y + 1) * VAK,
+                zet [outline] op (#dddddd&quot;))
+  }
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -274,15 +273,14 @@ for x in range(GROOTTE):
             <p>Bereken het vakje op basis van de muispositie.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>kleur = &quot;#1f5eff&quot;
-
-def kleur_vak(event):
-    x = event.x // VAK
-    y = event.y // VAK
-    canvas.create_rectangle(x * VAK, y * VAK, (x + 1) * VAK, (y + 1) * VAK,
-                            fill=kleur, outline=&quot;#dddddd&quot;)
-
-canvas.bind(&quot;&lt;Button-1&gt;&quot;, kleur_vak)</code></pre>
+            <pre><code>zet [kleur] op (#1f5eff)
+wanneer ik [kleur_vak] ontvang {
+  zet [x] op (event.x // VAK)
+  zet [y] op (event.y // VAK)
+  // canvas.create_rectangle(x * VAK, y * VAK, (x + 1) * VAK, (y + 1) * VAK,
+              zet [fill] op (kleur, outline=&quot;#dddddd&quot;))
+}
+// canvas.bind(&quot;&lt;Button-1&gt;&quot;, kleur_vak)</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -293,10 +291,12 @@ canvas.bind(&quot;&lt;Button-1&gt;&quot;, kleur_vak)</code></pre>
             <p>Koppel ook de muisbeweging terwijl de knop ingedrukt is.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>def sleep(event):
-    kleur_vak(event)
-
-canvas.bind(&quot;&lt;B1-Motion&gt;&quot;, sleep)</code></pre>
+            <pre><code>zet [score] op (0)
+herhaal (10) {
+  beweeg (10) stappen
+  verander [score] met (1)
+}
+zeg [score]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -307,17 +307,16 @@ canvas.bind(&quot;&lt;B1-Motion&gt;&quot;, sleep)</code></pre>
             <p>Knoppen kiezen een kleur uit een kleine lijst.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>kleuren = [&quot;#1f5eff&quot;, &quot;#ff6b4a&quot;, &quot;#ffd43b&quot;, &quot;#0f9d58&quot;, &quot;#a21caf&quot;, &quot;#15150f&quot;]
-
-palet = tk.Frame(venster)
-palet.pack(pady=8)
-
-def kies(kleurwaarde):
-    global kleur
-    kleur = kleurwaarde
-
-for waarde in kleuren:
-    tk.Button(palet, bg=waarde, width=3, command=lambda w=waarde: kies(w)).pack(side=&quot;left&quot;, padx=3)</code></pre>
+            <pre><code>zet [kleuren] op ([&quot;#1f5eff&quot;, &quot;#ff6b4a&quot;, &quot;#ffd43b&quot;, &quot;#0f9d58&quot;, &quot;#a21caf&quot;, &quot;#15150f&quot;])
+zet [palet] op (tk.Frame(venster))
+// palet.pack(pady=8)
+wanneer ik [kies] ontvang {
+  // global kleur
+  zet [kleur] op (kleurwaarde)
+}
+voor elk [waarde] in [kleuren] {
+  // tk.Button(palet, bg=waarde, width=3, command=lambda w=waarde: kies(w)).p
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -328,7 +327,12 @@ for waarde in kleuren:
             <p>Een wis-knop maakt opnieuw beginnen mogelijk.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>tk.Button(venster, text=&quot;Wissen&quot;, command=lambda: canvas.delete(&quot;all&quot;)).pack(pady=4)</code></pre>
+            <pre><code>zet [score] op (0)
+herhaal (10) {
+  beweeg (10) stappen
+  verander [score] met (1)
+}
+zeg [score]</code></pre>
           </div>
           </article>
             </div>
@@ -336,7 +340,7 @@ for waarde in kleuren:
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Test op een hoge resolutie; gebruik vaste vakgroottes.</li><li>Bewaar je tekening later als afbeelding met de canvas-postscript.</li></ul>
+          <ul class="tips"><li>Houd je podium overzichtelijk tijdens het testen.</li><li>Laat een blok zien wanneer er iets verandert.</li></ul>
         </section>
         </div>
 

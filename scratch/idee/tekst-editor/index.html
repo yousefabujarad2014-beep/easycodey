@@ -251,16 +251,13 @@
             <p>Een Text-widget vult het venster en groeit mee.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>import tkinter as tk
-
-venster = tk.Tk()
-venster.title(&quot;Kladblok&quot;)
-venster.geometry(&quot;700x500&quot;)
-
-tekst = tk.Text(venster, wrap=&quot;word&quot;, undo=True, font=(&quot;Consolas&quot;, 12))
-tekst.pack(fill=&quot;both&quot;, expand=True)
-
-venster.mainloop()</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+zet [venster] op (tk.Tk())
+// venster.title(&quot;Kladblok&quot;)
+// venster.geometry(&quot;700x500&quot;)
+zet [tekst] op (tk.Text(venster, wrap=&quot;word&quot;, undo=True, font=(&quot;Consolas&quot;, 12)))
+// tekst.pack(fill=&quot;both&quot;, expand=True)
+// venster.mainloop()</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -271,14 +268,15 @@ venster.mainloop()</code></pre>
             <p>filedialog vraagt de gebruiker om een bestand.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>from tkinter import filedialog
-
-def openen():
-    pad = filedialog.askopenfilename(filetypes=[(&quot;Tekst&quot;, &quot;*.txt&quot;), (&quot;Alle bestanden&quot;, &quot;*.*&quot;)])
-    if pad:
-        with open(pad, encoding=&quot;utf-8&quot;) as bestand:
-            tekst.delete(&quot;1.0&quot;, &quot;end&quot;)
-            tekst.insert(&quot;1.0&quot;, bestand.read())</code></pre>
+            <pre><code>wanneer ik [openen] ontvang {
+  zet [pad] op (filedialog.askopenfilename(filetypes=[(&quot;Tekst&quot;, &quot;*.txt&quot;), (&quot;Alle bestand)
+  als pad dan {
+    // with open(pad, encoding=&quot;utf-8&quot;) as bestand:
+      // tekst.delete(&quot;1.0&quot;, &quot;end&quot;)
+      // tekst.insert(&quot;1.0&quot;, bestand.read())
+    }
+  }
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -289,11 +287,14 @@ def openen():
             <p>Vraag een pad en schrijf de inhoud weg.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>def opslaan():
-    pad = filedialog.asksaveasfilename(defaultextension=&quot;.txt&quot;)
-    if pad:
-        with open(pad, &quot;w&quot;, encoding=&quot;utf-8&quot;) as bestand:
-            bestand.write(tekst.get(&quot;1.0&quot;, &quot;end-1c&quot;))</code></pre>
+            <pre><code>wanneer ik [opslaan] ontvang {
+  zet [pad] op (filedialog.asksaveasfilename(defaultextension=&quot;.txt&quot;))
+  als pad dan {
+    // with open(pad, &quot;w&quot;, encoding=&quot;utf-8&quot;) as bestand:
+      // bestand.write(tekst.get(&quot;1.0&quot;, &quot;end-1c&quot;))
+    }
+  }
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -304,12 +305,12 @@ def openen():
             <p>Menu&#39;s houden de app overzichtelijk.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>menu = tk.Menu(venster)
-bestand_menu = tk.Menu(menu, tearoff=False)
-bestand_menu.add_command(label=&quot;Openen&quot;, command=openen)
-bestand_menu.add_command(label=&quot;Opslaan&quot;, command=opslaan)
-menu.add_cascade(label=&quot;Bestand&quot;, menu=bestand_menu)
-venster.config(menu=menu)</code></pre>
+            <pre><code>zet [menu] op (tk.Menu(venster))
+zet [bestand_menu] op (tk.Menu(menu, tearoff=False))
+// bestand_menu.add_command(label=&quot;Openen&quot;, command=openen)
+// bestand_menu.add_command(label=&quot;Opslaan&quot;, command=opslaan)
+// menu.add_cascade(label=&quot;Bestand&quot;, menu=bestand_menu)
+// venster.config(menu=menu)</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -320,13 +321,12 @@ venster.config(menu=menu)</code></pre>
             <p>Voorkom dat iemand per ongeluk werk verliest.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>from tkinter import messagebox
-
-def sluiten():
-    if messagebox.askyesno(&quot;Afsluiten&quot;, &quot;Wil je het venster sluiten?&quot;):
-        venster.destroy()
-
-venster.protocol(&quot;WM_DELETE_WINDOW&quot;, sluiten)</code></pre>
+            <pre><code>wanneer ik [sluiten] ontvang {
+  als messagebox.askyesno(&quot;Afsluiten&quot;, &quot;Wil je het venster sluiten?&quot;) dan {
+    // venster.destroy()
+  }
+}
+// venster.protocol(&quot;WM_DELETE_WINDOW&quot;, sluiten)</code></pre>
           </div>
           </article>
             </div>
@@ -334,7 +334,7 @@ venster.protocol(&quot;WM_DELETE_WINDOW&quot;, sluiten)</code></pre>
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Test met een bestand met emoji&#39;s en Nederlandse tekens.</li><li>Gebruik utf-8 bij lezen en schrijven.</li></ul>
+          <ul class="tips"><li>Houd je podium overzichtelijk tijdens het testen.</li><li>Laat een blok zien wanneer er iets verandert.</li></ul>
         </section>
         </div>
 

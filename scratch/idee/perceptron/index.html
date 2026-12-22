@@ -251,10 +251,8 @@
             <p>Twee klassen die lineair te scheiden zijn.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>data = [
-    ((0, 0), 0), ((0, 1), 0), ((1, 0), 0),
-    ((1, 1), 1), ((2, 1), 1), ((1, 2), 1),
-]</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+zeg [Een perceptron bouwen]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -265,10 +263,9 @@
             <p>Begin met kleine willekeurige waarden.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>import random
-
-gewichten = [random.uniform(-1, 1) for _ in range(2)]
-bias = random.uniform(-1, 1)</code></pre>
+            <pre><code>willekeurig van (1) tot (10)
+zet [gewichten] op ([random.uniform(-1, 1) for _ in range(2)])
+zet [bias] op (random.uniform(-1, 1))</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -279,9 +276,10 @@ bias = random.uniform(-1, 1)</code></pre>
             <p>Een stapfunctie bepaalt de klasse.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>def voorspel(x, y):
-    som = gewichten[0] * x + gewichten[1] * y + bias
-    return 1 if som &gt;= 0 else 0</code></pre>
+            <pre><code>wanneer ik [voorspel] ontvang {
+  zet [som] op (gewichten[0] * x + gewichten[1] * y + bias)
+  zend [1 if som &gt;= 0 else 0]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -292,19 +290,21 @@ bias = random.uniform(-1, 1)</code></pre>
             <p>Pas gewichten aan bij elke fout.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>LEERSNELHEID = 0.1
-
-for ronde in range(20):
-    fouten = 0
-    for (x, y), doel in data:
-        uitkomst = voorspel(x, y)
-        fout = doel - uitkomst
-        if fout != 0:
-            fouten += 1
-            gewichten[0] += LEERSNELHEID * fout * x
-            gewichten[1] += LEERSNELHEID * fout * y
-            bias += LEERSNELHEID * fout
-    print(f&quot;Ronde {ronde}: {fouten} fouten&quot;)</code></pre>
+            <pre><code>zet [LEERSNELHEID] op (0.1)
+herhaal (20) {
+  zet [fouten] op (0)
+  // for (x, y), doel in data:
+    zet [uitkomst] op (voorspel(x, y))
+    zet [fout] op (doel - uitkomst)
+    als fout != 0 dan {
+      verander [fouten] met (1)
+      // gewichten[0] += LEERSNELHEID * fout * x
+      // gewichten[1] += LEERSNELHEID * fout * y
+      verander [bias] met (LEERSNELHEID * fout)
+    }
+  }
+  zeg [f&quot;Ronde {ronde}: {fouten} fouten]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -315,8 +315,12 @@ for ronde in range(20):
             <p>Controleer alle voorbeelden na het trainen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>for punt, doel in data:
-    print(punt, &quot;voorspeld:&quot;, voorspel(*punt), &quot;echt:&quot;, doel)</code></pre>
+            <pre><code>zet [score] op (0)
+herhaal (10) {
+  beweeg (10) stappen
+  verander [score] met (1)
+}
+zeg [score]</code></pre>
           </div>
           </article>
             </div>
@@ -324,7 +328,7 @@ for ronde in range(20):
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Een perceptron werkt alleen voor lineair scheidbare data.</li><li>Te veel leersnelheid laat het model oscilleren.</li></ul>
+          <ul class="tips"><li>Teken eerst één voorbeeld uit met blokken.</li><li>Controleer het resultaat met een handmatig voorbeeld.</li></ul>
         </section>
         </div>
 

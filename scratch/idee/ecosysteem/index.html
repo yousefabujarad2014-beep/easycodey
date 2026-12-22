@@ -251,12 +251,13 @@
             <p>Prooien groeien; roofdieren eten prooien.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>prooien = 40
-roofdieren = 9
-alpha = 0.1
-beta = 0.01
-delta = 0.005
-gamma = 0.1</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+zet [prooien] op (40)
+zet [roofdieren] op (9)
+zet [alpha] op (0.1)
+zet [beta] op (0.01)
+zet [delta] op (0.005)
+zet [gamma] op (0.1)</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -267,13 +268,15 @@ gamma = 0.1</code></pre>
             <p>De Lotka-Volterra-vergelijkingen beschrijven de verandering.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>for dag in range(200):
-    groei_prooi = alpha * prooien - beta * prooien * roofdieren
-    groei_roof = delta * prooien * roofdieren - gamma * roofdieren
-    prooien += groei_prooi
-    roofdieren += groei_roof
-    if dag % 20 == 0:
-        print(dag, round(prooien, 1), round(roofdieren, 1))</code></pre>
+            <pre><code>herhaal (200) {
+  zet [groei_prooi] op (alpha * prooien - beta * prooien * roofdieren)
+  zet [groei_roof] op (delta * prooien * roofdieren - gamma * roofdieren)
+  verander [prooien] met (groei_prooi)
+  verander [roofdieren] met (groei_roof)
+  als dag % 20 == 0 dan {
+    zeg [dag, round(prooien, 1), round(roofdieren, 1)]
+  }
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -284,8 +287,8 @@ gamma = 0.1</code></pre>
             <p>Populaties kunnen niet negatief worden.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>prooien = max(0.0, prooien)
-roofdieren = max(0.0, roofdieren)</code></pre>
+            <pre><code>zet [prooien] op (max(0.0, prooien))
+zet [roofdieren] op (max(0.0, roofdieren))</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -296,7 +299,12 @@ roofdieren = max(0.0, roofdieren)</code></pre>
             <p>Kleine veranderingen kunnen grote gevolgen hebben.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code># Probeer prooien = 10 en roofdieren = 20.</code></pre>
+            <pre><code>zet [score] op (0)
+herhaal (10) {
+  beweeg (10) stappen
+  verander [score] met (1)
+}
+zeg [score]</code></pre>
           </div>
           </article>
             </div>
@@ -304,7 +312,7 @@ roofdieren = max(0.0, roofdieren)</code></pre>
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Dit model is een vereenvoudiging; echte ecosystemen zijn complexer.</li><li>Plot de populaties om oscillaties te zien.</li></ul>
+          <ul class="tips"><li>Noteer eerst wat je verwacht te zien.</li><li>Vergelijk je uitkomst met een handmatige berekening.</li></ul>
         </section>
         </div>
 

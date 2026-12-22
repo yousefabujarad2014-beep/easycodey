@@ -251,28 +251,22 @@
             <p>Met pijltjes verander je de horizontale snelheid.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>import pygame
-
-pygame.init()
-scherm = pygame.display.set_mode((800, 500))
-klok = pygame.time.Clock()
-speler = pygame.Rect(100, 350, 34, 44)
-snelheid_x = 0
-snelheid_y = 0
-
-while True:
-    for event in pygame.event.get():
-        if event.type == pygame.QUIT:
-            pygame.quit()
-            raise SystemExit
-
-    toetsen = pygame.key.get_pressed()
-    snelheid_x = (toetsen[pygame.K_RIGHT] - toetsen[pygame.K_LEFT]) * 4
-    speler.x += snelheid_x
-    scherm.fill((120, 180, 255))
-    pygame.draw.rect(scherm, (220, 90, 70), speler)
-    pygame.display.flip()
-    klok.tick(60)</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+// pygame.init()
+zet [scherm] op (pygame.display.set_mode((800, 500)))
+zet [klok] op (pygame.time.Clock())
+zet [speler] op (pygame.Rect(100, 350, 34, 44))
+zet [snelheid_x] op (0)
+zet [snelheid_y] op (0)
+herhaal tot True {
+  voor elk [event] in [pygame.event.get()] {
+    als event.type == pygame.QUIT dan {
+      // pygame.quit()
+      // raise SystemExit
+    }
+  }
+  zet [toetsen] op (pygame.key.get_pressed())
+  zet [snelheid_x] op ((toetsen[pygame.K_RIGHT] - toetsen[pygame.K_LEFT]) * 4)</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -283,14 +277,15 @@ while True:
             <p>De speler valt omlaag tot hij op een platform staat.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>platforms = [pygame.Rect(0, 450, 800, 50), pygame.Rect(300, 360, 180, 20)]
-snelheid_y += 0.8
-speler.y += snelheid_y
-
-for platform in platforms:
-    if speler.colliderect(platform) and snelheid_y &gt; 0:
-        speler.bottom = platform.top
-        snelheid_y = 0</code></pre>
+            <pre><code>zet [platforms] op ([pygame.Rect(0, 450, 800, 50), pygame.Rect(300, 360, 180, 20)])
+verander [snelheid_y] met (0.8)
+// speler.y += snelheid_y
+voor elk [platform] in [platforms] {
+  als speler.colliderect(platform) and snelheid_y &gt; 0 dan {
+    // speler.bottom = platform.top
+    zet [snelheid_y] op (0)
+  }
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -301,14 +296,14 @@ for platform in platforms:
             <p>Een sprong mag alleen als de speler op de grond staat.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>op_grond = any(speler.colliderect(p) and speler.bottom == p.top for p in platforms)
-
-if op_grond and toetsen[pygame.K_SPACE]:
-    snelheid_y = -14
-
-if speler.top &gt; 500:
-    print(&quot;Je bent gevallen!&quot;)
-    break</code></pre>
+            <pre><code>zet [op_grond] op (any(speler.colliderect(p) and speler.bottom == p.top for p in platforms))
+als op_grond and toetsen[pygame.K_SPACE] dan {
+  zet [snelheid_y] op (-14)
+}
+als speler.top &gt; 500 dan {
+  zeg [Je bent gevallen!]
+  stop dit script
+}</code></pre>
           </div>
           </article>
             </div>
@@ -316,7 +311,7 @@ if speler.top &gt; 500:
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Maak een level als lijst met rechthoeken.</li><li>Laat de camera meebewegen als de speler naar rechts loopt.</li></ul>
+          <ul class="tips"><li>Test je spel eerst met een korte ronde.</li><li>Laat je script stoppen als het spel afgelopen is.</li></ul>
         </section>
         </div>
 

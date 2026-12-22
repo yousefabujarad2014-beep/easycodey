@@ -251,11 +251,11 @@
             <p>Kies twee getallen en bereken het juiste antwoord.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>import random
-
-tafel = random.randint(2, 9)
-factor = random.randint(2, 9)
-antwoord = int(input(f&quot;Wat is {tafel} x {factor}? &quot;))</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+willekeurig van (1) tot (10)
+zet [tafel] op (willekeurig van (2) tot (9))
+zet [factor] op (willekeurig van (2) tot (9))
+zet [antwoord] op (getal van (vraag (f&quot;Wat is {tafel} x {factor}? &quot;)))</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -266,10 +266,12 @@ antwoord = int(input(f&quot;Wat is {tafel} x {factor}? &quot;))</code></pre>
             <p>Geef uitleg bij een fout antwoord.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>if antwoord == tafel * factor:
-    print(&quot;Goed!&quot;)
-else:
-    print(f&quot;Niet goed. {tafel} x {factor} = {tafel * factor}.&quot;)</code></pre>
+            <pre><code>als antwoord == tafel * factor dan {
+  zeg [Goed!]
+}
+anders {
+  zeg [f&quot;Niet goed. {tafel} x {factor} = {tafel * factor}.]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -280,18 +282,20 @@ else:
             <p>Herhaal tien vragen en houd de score bij.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>score = 0
-for _ in range(10):
-    tafel = random.randint(2, 9)
-    factor = random.randint(2, 9)
-    antwoord = int(input(f&quot;{tafel} x {factor} = &quot;))
-    if antwoord == tafel * factor:
-        score += 1
-        print(&quot;Goed!&quot;)
-    else:
-        print(f&quot;Helaas, het is {tafel * factor}.&quot;)
-
-print(f&quot;Score: {score}/10&quot;)</code></pre>
+            <pre><code>zet [score] op (0)
+herhaal (10) {
+  zet [tafel] op (willekeurig van (2) tot (9))
+  zet [factor] op (willekeurig van (2) tot (9))
+  zet [antwoord] op (getal van (vraag (f&quot;{tafel} x {factor} = &quot;)))
+  als antwoord == tafel * factor dan {
+    verander [score] met (1)
+    zeg [Goed!]
+  }
+  anders {
+    zeg [f&quot;Helaas, het is {tafel * factor}.]
+  }
+}
+zeg [f&quot;Score: {score}/10]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -302,12 +306,16 @@ print(f&quot;Score: {score}/10&quot;)</code></pre>
             <p>Vang fouten op als iemand letters typt.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>def vraag_getal(tekst):
-    while True:
-        try:
-            return int(input(tekst))
-        except ValueError:
-            print(&quot;Typ een getal.&quot;)</code></pre>
+            <pre><code>wanneer ik [vraag_getal] ontvang {
+  herhaal tot True {
+    // try:
+      zend [getal van (vraag (tekst))]
+    }
+    // except ValueError:
+      zeg [Typ een getal.]
+    }
+  }
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -318,8 +326,8 @@ print(f&quot;Score: {score}/10&quot;)</code></pre>
             <p>Beperk de getallen voor beginners.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>niveau = input(&quot;Makkelijk of moeilijk? &quot;).lower()
-maximum = 5 if niveau == &quot;makkelijk&quot; else 12</code></pre>
+            <pre><code>zet [niveau] op (vraag [Makkelijk of moeilijk? &quot;).lower(])
+zet [maximum] op (5 if niveau == &quot;makkelijk&quot; else 12)</code></pre>
           </div>
           </article>
             </div>
@@ -327,7 +335,7 @@ maximum = 5 if niveau == &quot;makkelijk&quot; else 12</code></pre>
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Toon altijd het juiste antwoord na een fout.</li><li>Gebruik een vaste seed om je test te herhalen.</li></ul>
+          <ul class="tips"><li>Maak je uitleg kort en test hem met iemand anders.</li><li>Voeg na een fout meteen een herkansing toe.</li></ul>
         </section>
         </div>
 

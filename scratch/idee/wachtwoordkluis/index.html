@@ -251,13 +251,11 @@
             <p>De master password wordt nooit opgeslagen; alleen de salt.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>import hashlib
-import secrets
-
-def maak_sleutel(master, salt, lengte=32):
-    return hashlib.pbkdf2_hmac(
-        &quot;sha256&quot;, master.encode(), salt, 200_000, dklen=lengte
-    )</code></pre>
+            <pre><code>wanneer ik [maak_sleutel] ontvang {
+  zend [hashlib.pbkdf2_hmac(]
+    // &quot;sha256&quot;, master.encode(), salt, 200_000, dklen=lengte
+  // )
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -268,8 +266,9 @@ def maak_sleutel(master, salt, lengte=32):
             <p>Voor een leerproject kun je een eenvoudige XOR-keystream gebruiken.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>def keystream(sleutel, lengte):
-    return hashlib.shake_256(sleutel).digest(lengte)</code></pre>
+            <pre><code>wanneer ik [keystream] ontvang {
+  zend [hashlib.shake_256(sleutel).digest(lengte)]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -280,12 +279,11 @@ def maak_sleutel(master, salt, lengte=32):
             <p>XOR de bytes van de tekst met de keystream.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>import base64
-
-def versleutel(tekst, sleutel):
-    data = tekst.encode()
-    stream = keystream(sleutel, len(data))
-    return base64.b64encode(bytes(a ^ b for a, b in zip(data, stream))).decode()</code></pre>
+            <pre><code>wanneer ik [versleutel] ontvang {
+  zet [data] op (tekst.encode())
+  zet [stream] op (keystream(sleutel, lengte van [data]))
+  zend [base64.b64encode(bytes(a ^ b for a, b in zip(data, stream))).decode()]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -296,10 +294,11 @@ def versleutel(tekst, sleutel):
             <p>Dezelfde bewerking draait XOR weer terug.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>def ontsleutel(geheim, sleutel):
-    data = base64.b64decode(geheim)
-    stream = keystream(sleutel, len(data))
-    return bytes(a ^ b for a, b in zip(data, stream)).decode()</code></pre>
+            <pre><code>wanneer ik [ontsleutel] ontvang {
+  zet [data] op (base64.b64decode(geheim))
+  zet [stream] op (keystream(sleutel, lengte van [data]))
+  zend [bytes(a ^ b for a, b in zip(data, stream)).decode()]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -310,14 +309,12 @@ def versleutel(tekst, sleutel):
             <p>Bewaar alleen salt en versleutelde gegevens in JSON.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>import json
-
-salt = secrets.token_bytes(16)
-sleutel = maak_sleutel(&quot;mijn-lange-master&quot;, salt)
-kluis = {&quot;salt&quot;: salt.hex(), &quot;items&quot;: [versleutel(&quot;geheim&quot;, sleutel)]}
-
-with open(&quot;kluis.json&quot;, &quot;w&quot;, encoding=&quot;utf-8&quot;) as bestand:
-    json.dump(kluis, bestand)</code></pre>
+            <pre><code>zet [salt] op (secrets.token_bytes(16))
+zet [sleutel] op (maak_sleutel(&quot;mijn-lange-master&quot;, salt))
+zet [kluis] op ({&quot;salt&quot;: salt.hex(), &quot;items&quot;: [versleutel(&quot;geheim&quot;, sleutel)]})
+// with open(&quot;kluis.json&quot;, &quot;w&quot;, encoding=&quot;utf-8&quot;) as bestand:
+  // json.dump(kluis, bestand)
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-6">
@@ -328,7 +325,12 @@ with open(&quot;kluis.json&quot;, &quot;w&quot;, encoding=&quot;utf-8&quot;) as 
             <p>XOR met een zelfgemaakte keystream is niet bestand tegen echte aanvallen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>print(&quot;Leerproject: gebruik voor echte geheimen een bewezen tool.&quot;)</code></pre>
+            <pre><code>zet [score] op (0)
+herhaal (10) {
+  beweeg (10) stappen
+  verander [score] met (1)
+}
+zeg [score]</code></pre>
           </div>
           </article>
             </div>
@@ -336,7 +338,7 @@ with open(&quot;kluis.json&quot;, &quot;w&quot;, encoding=&quot;utf-8&quot;) as 
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Verlies je master password niet: er is geen herstel.</li><li>Gebruik voor productie een bibliotheek zoals cryptography of een echte wachtwoordmanager.</li></ul>
+          <ul class="tips"><li>Gebruik dit alleen op systemen waarvoor je toestemming hebt.</li><li>Deel nooit een wachtwoord via een zeg-blok.</li></ul>
         </section>
         </div>
 

@@ -251,16 +251,18 @@
             <p>Een planeet heeft een positie, snelheid en massa.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>class Planeet:
-    def __init__(self, x, y, vx, vy, massa):
-        self.x = x
-        self.y = y
-        self.vx = vx
-        self.vy = vy
-        self.massa = massa
-
-aarde = Planeet(100, 0, 0, 6, 1)
-print(aarde.x, aarde.y)</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+// class Planeet:
+  wanneer ik [__init__] ontvang {
+    // self.x = x
+    // self.y = y
+    // self.vx = vx
+    // self.vy = vy
+    // self.massa = massa
+  }
+}
+zet [aarde] op (Planeet(100, 0, 0, 6, 1))
+zeg [aarde.x, aarde.y]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -271,13 +273,14 @@ print(aarde.x, aarde.y)</code></pre>
             <p>De kracht wijst naar de ster en wordt sterker als de afstand kleiner is.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>def versnel(planeet, ster=(0, 0), G=50):
-    dx = ster[0] - planeet.x
-    dy = ster[1] - planeet.y
-    afstand = (dx ** 2 + dy ** 2) ** 0.5
-    kracht = G / (afstand ** 2 + 1)
-    planeet.vx += kracht * dx / afstand
-    planeet.vy += kracht * dy / afstand</code></pre>
+            <pre><code>wanneer ik [versnel] ontvang {
+  zet [dx] op (ster[0] - planeet.x)
+  zet [dy] op (ster[1] - planeet.y)
+  zet [afstand] op ((dx ** 2 + dy ** 2) ** 0.5)
+  zet [kracht] op (G / (afstand ** 2 + 1))
+  // planeet.vx += kracht * dx / afstand
+  // planeet.vy += kracht * dy / afstand
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -288,11 +291,12 @@ print(aarde.x, aarde.y)</code></pre>
             <p>Werk de positie bij en print de baan als tekst.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>for _ in range(200):
-    versnel(aarde)
-    aarde.x += aarde.vx
-    aarde.y += aarde.vy
-    print(round(aarde.x), round(aarde.y))</code></pre>
+            <pre><code>herhaal (200) {
+  // versnel(aarde)
+  // aarde.x += aarde.vx
+  // aarde.y += aarde.vy
+  zeg [round(aarde.x), round(aarde.y)]
+}</code></pre>
           </div>
           </article>
             </div>
@@ -300,7 +304,7 @@ print(aarde.x, aarde.y)</code></pre>
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Teken de baan met matplotlib.</li><li>Voeg meerdere planeten met verschillende massa&#39;s toe.</li></ul>
+          <ul class="tips"><li>Noteer eerst wat je verwacht te zien.</li><li>Vergelijk je uitkomst met een handmatige berekening.</li></ul>
         </section>
         </div>
 

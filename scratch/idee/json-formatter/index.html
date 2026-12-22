@@ -248,14 +248,13 @@
               <span class="step-num">Stap 1</span>
               <h3 class="step-title">Lees JSON</h3>
             </div>
-            <p>json.loads zet tekst om naar Python-dictionaries en lijsten.</p>
+            <p>json.loads zet tekst om naar Scratch-dictionaries en lijsten.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>import json
-
-tekst = &#39;{&quot;naam&quot;:&quot;Sam&quot;,&quot;vakken&quot;:[&quot;wiskunde&quot;,&quot;engels&quot;]}&#39;
-data = json.loads(tekst)
-print(data[&quot;naam&quot;])</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+zet [tekst] op ({&quot;naam&quot;:&quot;Sam&quot;,&quot;vakken&quot;:[&quot;wiskunde&quot;,&quot;engels&quot;]})
+zet [data] op (json.loads(tekst))
+zeg [data[&quot;naam&quot;]]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -266,8 +265,8 @@ print(data[&quot;naam&quot;])</code></pre>
             <p>Met indent en ensure_ascii krijg je leesbare Nederlandse tekst.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>mooi = json.dumps(data, indent=2, ensure_ascii=False)
-print(mooi)</code></pre>
+            <pre><code>zet [mooi] op (json.dumps(data, indent=2, ensure_ascii=False))
+zeg [mooi]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -278,12 +277,15 @@ print(mooi)</code></pre>
             <p>JSONDecodeError vertelt waar het misgaat.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>def formatteer(tekst):
-    try:
-        data = json.loads(tekst)
-    except json.JSONDecodeError as fout:
-        return f&quot;Fout op regel {fout.lineno}, kolom {fout.colno}: {fout.msg}&quot;
-    return json.dumps(data, indent=2, ensure_ascii=False)</code></pre>
+            <pre><code>wanneer ik [formatteer] ontvang {
+  // try:
+    zet [data] op (json.loads(tekst))
+  }
+  // except json.JSONDecodeError as fout:
+    zend [f&quot;Fout op regel {fout.lineno}, kolom {fout.colno}: {fout.msg}]
+  }
+  zend [json.dumps(data, indent=2, ensure_ascii=False)]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -294,10 +296,12 @@ print(mooi)</code></pre>
             <p>Gebruik utf-8 en schrijf het resultaat naar een nieuw bestand.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>from pathlib import Path
-
-ruw = Path(&quot;data.json&quot;).read_text(encoding=&quot;utf-8&quot;)
-Path(&quot;data-mooi.json&quot;).write_text(formatteer(ruw), encoding=&quot;utf-8&quot;)</code></pre>
+            <pre><code>zet [score] op (0)
+herhaal (10) {
+  beweeg (10) stappen
+  verander [score] met (1)
+}
+zeg [score]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -308,7 +312,12 @@ Path(&quot;data-mooi.json&quot;).write_text(formatteer(ruw), encoding=&quot;utf-
             <p>Verwijder een komma of haakje en kijk naar de melding.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>print(formatteer(&#39;{&quot;naam&quot;: &quot;Sam&quot;,}&#39;))</code></pre>
+            <pre><code>zet [score] op (0)
+herhaal (10) {
+  beweeg (10) stappen
+  verander [score] met (1)
+}
+zeg [score]</code></pre>
           </div>
           </article>
             </div>
@@ -316,7 +325,7 @@ Path(&quot;data-mooi.json&quot;).write_text(formatteer(ruw), encoding=&quot;utf-
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Gebruik geen eval voor JSON.</li><li>Bewaar het originele bestand voordat je het overschrijft.</li></ul>
+          <ul class="tips"><li>Maak een kopie van je script voordat je het aanpast.</li><li>Test met kleine getallen zodat je fouten snel ziet.</li></ul>
         </section>
         </div>
 

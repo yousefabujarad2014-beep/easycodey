@@ -251,9 +251,8 @@
             <p>Een lijst met rijen bevat temperaturen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>BREEDTE, HOOGTE = 30, 20
-raster = [[0.0 for _ in range(BREEDTE)] for _ in range(HOOGTE)]
-raster[10][10] = 100.0</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+zeg [Warmteverspreiding]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -264,15 +263,18 @@ raster[10][10] = 100.0</code></pre>
             <p>Elke cel wordt het gemiddelde van zijn buren.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>def stap(raster):
-    nieuw = [rij[:] for rij in raster]
-    for y in range(1, HOOGTE - 1):
-        for x in range(1, BREEDTE - 1):
-            nieuw[y][x] = (
-                raster[y - 1][x] + raster[y + 1][x] +
-                raster[y][x - 1] + raster[y][x + 1]
-            ) / 4
-    return nieuw</code></pre>
+            <pre><code>wanneer ik [stap] ontvang {
+  zet [nieuw] op ([rij[:] for rij in raster])
+  herhaal (1, HOOGTE - 1) {
+    herhaal (1, BREEDTE - 1) {
+      // nieuw[y][x] = (
+        // raster[y - 1][x] + raster[y + 1][x] +
+        // raster[y][x - 1] + raster[y][x + 1]
+      // ) / 4
+    }
+  }
+  zend [nieuw]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -283,11 +285,12 @@ raster[10][10] = 100.0</code></pre>
             <p>Na veel stappen is de warmte verdeeld.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>for _ in range(50):
-    raster = stap(raster)
-
-for rij in raster[::2]:
-    print(&quot;&quot;.join(&quot;#&quot; if cel &gt; 20 else &quot;+&quot; if cel &gt; 5 else &quot;.&quot; for cel in rij))</code></pre>
+            <pre><code>herhaal (50) {
+  zet [raster] op (stap(raster))
+}
+voor elk [rij] in [raster[::2]] {
+  zeg [&quot;.join(&quot;#&quot; if cel &gt; 20 else &quot;+&quot; if cel &gt; 5 else &quot;.&quot; for cel in rij)]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -298,7 +301,12 @@ for rij in raster[::2]:
             <p>Houd één cel op een vaste temperatuur.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>raster[10][10] = 100.0</code></pre>
+            <pre><code>zet [score] op (0)
+herhaal (10) {
+  beweeg (10) stappen
+  verander [score] met (1)
+}
+zeg [score]</code></pre>
           </div>
           </article>
             </div>
@@ -306,7 +314,7 @@ for rij in raster[::2]:
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Dit is een diffusiemodel, geen volledige warmteberekening.</li><li>Kleinere rasters zijn sneller om te testen.</li></ul>
+          <ul class="tips"><li>Noteer eerst wat je verwacht te zien.</li><li>Vergelijk je uitkomst met een handmatige berekening.</li></ul>
         </section>
         </div>
 

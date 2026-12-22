@@ -251,14 +251,14 @@
             <p>Bewaar de taken in een lijst en render ze met een eenvoudige HTML-string.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>from flask import Flask, request, redirect
-app = Flask(__name__)
-taken = [&quot;Python leren&quot;]
-
-@app.route(&quot;/&quot;)
-def home():
-    items = &quot;&quot;.join(f&quot;&lt;li&gt;{taak}&lt;/li&gt;&quot; for taak in taken)
-    return f&quot;&lt;h1&gt;Taken&lt;/h1&gt;&lt;ul&gt;{items}&lt;/ul&gt;&quot;</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+zet [app] op (Flask(__name__))
+zet [taken] op ([&quot;Scratch leren&quot;])
+// @app.route(&quot;/&quot;)
+wanneer ik [home] ontvang {
+  zet [items] op (&quot;.join(f&quot;&lt;li&gt;{taak}&lt;/li&gt;&quot; for taak in taken))
+  zend [f&quot;&lt;h1&gt;Taken&lt;/h1&gt;&lt;ul&gt;{items}&lt;/ul&gt;]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -269,22 +269,22 @@ def home():
             <p>Een POST-formulier stuurt de invoer naar dezelfde route.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>@app.route(&quot;/&quot;, methods=[&quot;GET&quot;, &quot;POST&quot;])
-def home():
-    if request.method == &quot;POST&quot;:
-        taak = request.form.get(&quot;taak&quot;, &quot;&quot;).strip()
-        if taak:
-            taken.append(taak)
-        return redirect(&quot;/&quot;)
-
-    items = &quot;&quot;.join(f&quot;&lt;li&gt;{taak}&lt;/li&gt;&quot; for taak in taken)
-    return f&quot;&quot;&quot;
-      &lt;h1&gt;Taken&lt;/h1&gt;&lt;ul&gt;{items}&lt;/ul&gt;
-      &lt;form method=&quot;post&quot;&gt;
-        &lt;input name=&quot;taak&quot; required&gt;
-        &lt;button&gt;Toevoegen&lt;/button&gt;
-      &lt;/form&gt;
-    &quot;&quot;&quot;</code></pre>
+            <pre><code>// @app.route(&quot;/&quot;, methods=[&quot;GET&quot;, &quot;POST&quot;])
+wanneer ik [home] ontvang {
+  als request.method == &quot;POST dan {
+    zet [taak] op (request.form.get(&quot;taak&quot;, &quot;&quot;).strip())
+    als taak dan {
+      voeg [taak] toe aan [taken]
+    }
+    zend [redirect(&quot;/&quot;)]
+  }
+  zet [items] op (&quot;.join(f&quot;&lt;li&gt;{taak}&lt;/li&gt;&quot; for taak in taken))
+  zend [f&quot;&quot;]
+  // &lt;h1&gt;Taken&lt;/h1&gt;&lt;ul&gt;{items}&lt;/ul&gt;
+  // &lt;form method=&quot;post&quot;&gt;
+    // &lt;input name=&quot;taak&quot; required&gt;
+    // &lt;button&gt;Toevoegen&lt;/button&gt;
+  // &lt;/form&gt;</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -295,14 +295,16 @@ def home():
             <p>Geef elke taak een nummer en laat de gebruiker dat nummer verwijderen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>@app.route(&quot;/verwijder/&lt;int:nummer&gt;&quot;)
-def verwijder(nummer):
-    if 0 &lt;= nummer &lt; len(taken):
-        taken.pop(nummer)
-    return redirect(&quot;/&quot;)
-
-# In de lijst:
-# &lt;a href=&quot;/verwijder/{i}&quot;&gt;verwijder&lt;/a&gt;</code></pre>
+            <pre><code>// @app.route(&quot;/verwijder/&lt;int:nummer&gt;&quot;)
+wanneer ik [verwijder] ontvang {
+  als 0 &lt;= nummer &lt; lengte van [taken] dan {
+    // taken.pop(nummer)
+  }
+  zend [redirect(&quot;/&quot;)]
+}
+// In de lijst:
+}
+// &lt;a href=&quot;/verwijder/{i}&quot;&gt;verwijder&lt;/a&gt;</code></pre>
           </div>
           </article>
             </div>
@@ -310,7 +312,7 @@ def verwijder(nummer):
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Gebruik redirect na een POST, anders voegt verversen de taak opnieuw toe.</li><li>Bewaar taken later in een JSON-bestand als je ze wilt onthouden.</li></ul>
+          <ul class="tips"><li>Gebruik zeg-blokken om te tonen wat er gebeurt.</li><li>Bouw eerst één onderdeel en voeg daarna de rest toe.</li></ul>
         </section>
         </div>
 

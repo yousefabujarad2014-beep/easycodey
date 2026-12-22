@@ -50,7 +50,7 @@
         "string",
         "join()",
         "comprehensions",
-        "input()"
+        "vraag"
       ],
       "timeRequired": "PT30M",
       "isAccessibleForFree": true,
@@ -238,7 +238,7 @@
 
           <section class="panel">
             <h2><span class="h2-num">2</span> Wat leer je?</h2>
-            <div class="learn-grid"><span class="learn-item">secrets</span><span class="learn-item">string</span><span class="learn-item">join()</span><span class="learn-item">comprehensions</span><span class="learn-item">input()</span></div>
+            <div class="learn-grid"><span class="learn-item">secrets</span><span class="learn-item">string</span><span class="learn-item">join()</span><span class="learn-item">comprehensions</span><span class="learn-item">vraag</span></div>
           </section>
 
           <section class="panel">
@@ -252,17 +252,14 @@
             <p>Gebruik secrets in plaats van random: secrets is gemaakt voor wachtwoorden en is niet voorspelbaar. join() plakt de losse tekens aan elkaar.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>import secrets
-import string
-
-letters = string.ascii_letters
-cijfers = string.digits
-symbolen = &quot;!@#$%^&amp;*()-_=+&quot;
-alles = letters + cijfers + symbolen
-
-lengte = int(input(&quot;Hoeveel tekens? &quot;))
-wachtwoord = &quot;&quot;.join(secrets.choice(alles) for _ in range(lengte))
-print(wachtwoord)</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+zet [letters] op (string.ascii_letters)
+zet [cijfers] op (string.digits)
+zet [symbolen] op (!@#$%^&amp;*()-_=+)
+zet [alles] op (letters + cijfers + symbolen)
+zet [lengte] op (getal van (vraag (&quot;Hoeveel tekens? &quot;)))
+zet [wachtwoord] op (&quot;.join(secrets.choice(alles) for _ in range(lengte)))
+zeg [wachtwoord]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -273,17 +270,15 @@ print(wachtwoord)</code></pre>
             <p>Als je alleen willekeurig kiest, kan het gebeuren dat er geen cijfer in zit. Plaats daarom eerst één teken van elk type en vul de rest willekeurig aan.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>delen = [
-    secrets.choice(letters),
-    secrets.choice(cijfers),
-    secrets.choice(symbolen),
-]
-
-rest = [secrets.choice(alles) for _ in range(lengte - len(delen))]
-wachtwoord = delen + rest
-secrets.SystemRandom().shuffle(wachtwoord)
-
-print(&quot;&quot;.join(wachtwoord))</code></pre>
+            <pre><code>zet [delen] op ([)
+  // secrets.choice(letters),
+  // secrets.choice(cijfers),
+  // secrets.choice(symbolen),
+// ]
+zet [rest] op ([secrets.choice(alles) for _ in range(lengte - lengte van [delen])])
+zet [wachtwoord] op (delen + rest)
+// secrets.SystemRandom().shuffle(wachtwoord)
+zeg [&quot;.join(wachtwoord)]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -294,10 +289,9 @@ print(&quot;&quot;.join(wachtwoord))</code></pre>
             <p>Een passzin van vier willekeurige woorden is sterk én te onthouden. Dit is vaak beter dan een kort wachtwoord met veel symbolen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>woorden = [&quot;appel&quot;, &quot;tijger&quot;, &quot;fiets&quot;, &quot;regen&quot;, &quot;planeet&quot;, &quot;koffie&quot;, &quot;zomer&quot;, &quot;raket&quot;]
-
-passzin = &quot;-&quot;.join(secrets.choice(woorden) for _ in range(4))
-print(passzin)</code></pre>
+            <pre><code>zet [woorden] op ([&quot;appel&quot;, &quot;tijger&quot;, &quot;fiets&quot;, &quot;regen&quot;, &quot;planeet&quot;, &quot;koffie&quot;, &quot;zomer&quot;, &quot;rak)
+zet [passzin] op (-&quot;.join(secrets.choice(woorden) for _ in range(4)))
+zeg [passzin]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -305,23 +299,22 @@ print(passzin)</code></pre>
               <span class="step-num">Stap 4</span>
               <h3 class="step-title">Kies zelf het soort wachtwoord</h3>
             </div>
-            <p>Met een klein menu laat je de gebruiker kiezen. Zo oefen je met functies en if-statements tegelijk.</p>
+            <p>Met een klein menu laat je de gebruiker kiezen. Zo oefen je met blokken en if-statements tegelijk.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>def maak_wachtwoord(lengte):
-    return &quot;&quot;.join(secrets.choice(alles) for _ in range(lengte))
-
-
-def maak_passzin(aantal):
-    return &quot;-&quot;.join(secrets.choice(woorden) for _ in range(aantal))
-
-
-soort = input(&quot;Wachtwoord (w) of passzin (p)? &quot;).lower()
-
-if soort == &quot;w&quot;:
-    print(maak_wachtwoord(16))
-else:
-    print(maak_passzin(4))</code></pre>
+            <pre><code>wanneer ik [maak_wachtwoord] ontvang {
+  zend [&quot;.join(secrets.choice(alles) for _ in range(lengte))]
+}
+wanneer ik [maak_passzin] ontvang {
+  zend [-&quot;.join(secrets.choice(woorden) for _ in range(aantal))]
+}
+zet [soort] op (vraag [Wachtwoord (w) of passzin (p)? &quot;).lower(])
+als soort == &quot;w dan {
+  zeg [maak_wachtwoord(16)]
+}
+anders {
+  zeg [maak_passzin(4)]
+}</code></pre>
           </div>
           </article>
             </div>
@@ -329,7 +322,7 @@ else:
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Gebruik nooit random voor wachtwoorden; die reeks is voorspelbaar.</li><li>Sla gegenereerde wachtwoorden niet op in een gewoon tekstbestand.</li><li>Laat de lengte minimaal 12 zijn en toon een waarschuwing bij korter.</li></ul>
+          <ul class="tips"><li>Maak een kopie van je script voordat je het aanpast.</li><li>Test met kleine getallen zodat je fouten snel ziet.</li></ul>
         </section>
         </div>
 

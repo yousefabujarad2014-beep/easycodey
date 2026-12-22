@@ -251,15 +251,17 @@
             <p>De Mandelbrot-set herhaalt z = z² + c en kijkt of z ontsnapt.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>def iteraties(c, maximum=50):
-    z = 0
-    for n in range(maximum):
-        z = z * z + c
-        if abs(z) &gt; 2:
-            return n
-    return maximum
-
-print(iteraties(complex(0, 0)))</code></pre>
+            <pre><code>wanneer ik [iteraties] ontvang {
+  zet [z] op (0)
+  herhaal (maximum) {
+    zet [z] op (z * z + c)
+    als abs(z) &gt; 2 dan {
+      zend [n]
+    }
+  }
+  zend [maximum]
+}
+zeg [iteraties(complex(0, 0))]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -270,11 +272,13 @@ print(iteraties(complex(0, 0)))</code></pre>
             <p>Koppel het aantal iteraties aan een kleur.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>def kleur(n, maximum=50):
-    if n == maximum:
-        return (10, 10, 15)
-    deel = n / maximum
-    return (int(255 * deel), int(120 * (1 - deel)), int(255 * (1 - deel)))</code></pre>
+            <pre><code>wanneer ik [kleur] ontvang {
+  als n == maximum dan {
+    zend [(10, 10, 15)]
+  }
+  zet [deel] op (n / maximum)
+  zend [(getal van (255 * deel), getal van (120 * (1 - deel)), getal van (255 * ]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -285,15 +289,16 @@ print(iteraties(complex(0, 0)))</code></pre>
             <p>Een lus over pixels is genoeg voor een eerste versie.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>BREEDTE, HOOGTE = 240, 160
-rijen = []
-
-for y in range(HOOGTE):
-    rij = []
-    for x in range(BREEDTE):
-        c = complex(-2.2 + 3.0 * x / BREEDTE, -1.2 + 2.4 * y / HOOGTE)
-        rij.append(kleur(iteraties(c)))
-    rijen.append(rij)</code></pre>
+            <pre><code>// BREEDTE, HOOGTE = 240, 160
+zet [rijen] op ([])
+herhaal (HOOGTE) {
+  zet [rij] op ([])
+  herhaal (BREEDTE) {
+    zet [c] op (complex(-2.2 + 3.0 * x / BREEDTE, -1.2 + 2.4 * y / HOOGTE))
+    voeg [kleur(iteraties(c))] toe aan [rij]
+  }
+  voeg [rij] toe aan [rijen]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -304,12 +309,12 @@ for y in range(HOOGTE):
             <p>PPM is een simpel tekstformaat dat veel viewers openen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>with open(&quot;fractal.ppm&quot;, &quot;w&quot;, encoding=&quot;ascii&quot;) as bestand:
-    bestand.write(f&quot;P3\n{BREEDTE} {HOOGTE}\n255\n&quot;)
-    for rij in rijen:
-        for r, g, b in rij:
-            bestand.write(f&quot;{r} {g} {b} &quot;)
-        bestand.write(&quot;\n&quot;)</code></pre>
+            <pre><code>zet [score] op (0)
+herhaal (10) {
+  beweeg (10) stappen
+  verander [score] met (1)
+}
+zeg [score]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -320,8 +325,12 @@ for y in range(HOOGTE):
             <p>Verklein het bereik rond een interessant punt.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code># Probeer: x van -0.8 tot -0.7, y van 0.05 tot 0.15
-# Meer iteraties geven meer detail, maar kosten tijd.</code></pre>
+            <pre><code>zet [score] op (0)
+herhaal (10) {
+  beweeg (10) stappen
+  verander [score] met (1)
+}
+zeg [score]</code></pre>
           </div>
           </article>
             </div>
@@ -329,7 +338,7 @@ for y in range(HOOGTE):
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Begin klein: 240 bij 160 pixels is snel genoeg.</li><li>Verhoog het maximum aantal iteraties alleen als je meer detail nodig hebt.</li></ul>
+          <ul class="tips"><li>Bewaar een tussenversie van je script om te experimenteren.</li><li>Begin klein en vergroot je uiterlijk daarna.</li></ul>
         </section>
         </div>
 

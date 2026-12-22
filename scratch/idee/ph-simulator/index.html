@@ -251,12 +251,12 @@
             <p>pH is het negatieve logaritme van de concentratie H+.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>import math
-
-def ph(concentratie):
-    if concentratie &lt;= 0:
-        raise ValueError(&quot;Concentratie moet positief zijn&quot;)
-    return -math.log10(concentratie)</code></pre>
+            <pre><code>wanneer ik [ph] ontvang {
+  als concentratie &lt;= 0 dan {
+    // raise ValueError(&quot;Concentratie moet positief zijn&quot;)
+  }
+  zend [-math.log10(concentratie)]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -267,16 +267,21 @@ def ph(concentratie):
             <p>Elk pH-bereik krijgt een eigen kleur.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>def kleur(pH):
-    if pH &lt; 3:
-        return &quot;rood&quot;
-    if pH &lt; 7:
-        return &quot;oranje&quot;
-    if pH == 7:
-        return &quot;groen&quot;
-    if pH &lt; 11:
-        return &quot;blauw&quot;
-    return &quot;paars&quot;</code></pre>
+            <pre><code>wanneer ik [kleur] ontvang {
+  als pH &lt; 3 dan {
+    zend [rood]
+  }
+  als pH &lt; 7 dan {
+    zend [oranje]
+  }
+  als pH == 7 dan {
+    zend [groen]
+  }
+  als pH &lt; 11 dan {
+    zend [blauw]
+  }
+  zend [paars]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -287,8 +292,12 @@ def ph(concentratie):
             <p>Maagzuur, water en zeep hebben verschillende pH&#39;s.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>for naam, waarde in [(&quot;maagzuur&quot;, 0.01), (&quot;water&quot;, 1e-7), (&quot;zeep&quot;, 0.001)]:
-    print(naam, round(ph(waarde), 1), kleur(ph(waarde)))</code></pre>
+            <pre><code>zet [score] op (0)
+herhaal (10) {
+  beweeg (10) stappen
+  verander [score] met (1)
+}
+zeg [score]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -299,8 +308,9 @@ def ph(concentratie):
             <p>Toon de volledige pH-schaal van 0 tot 14.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>for waarde in range(15):
-    print(waarde, kleur(waarde))</code></pre>
+            <pre><code>herhaal (15) {
+  zeg [waarde, kleur(waarde)]
+}</code></pre>
           </div>
           </article>
             </div>
@@ -308,7 +318,7 @@ def ph(concentratie):
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Gebruik alleen veilige, verzonnen concentraties.</li><li>pH is temperatuur-afhankelijk; vermeld je aannames.</li></ul>
+          <ul class="tips"><li>Noteer eerst wat je verwacht te zien.</li><li>Vergelijk je uitkomst met een handmatige berekening.</li></ul>
         </section>
         </div>
 

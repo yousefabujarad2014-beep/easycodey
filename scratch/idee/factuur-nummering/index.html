@@ -251,14 +251,14 @@
             <p>Begin bij 1 als het bestand nog niet bestaat.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>from pathlib import Path
-
-TELLER = Path(&quot;factuur-teller.txt&quot;)
-
-def laatste_nummer():
-    if not TELLER.exists():
-        return 0
-    return int(TELLER.read_text().strip() or &quot;0&quot;)</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+zet [TELLER] op (Path(&quot;factuur-teller.txt&quot;))
+wanneer ik [laatste_nummer] ontvang {
+  als not TELLER.exists() dan {
+    zend [0]
+  }
+  zend [getal van (TELLER.read_text().strip() or &quot;0&quot;)]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -269,10 +269,11 @@ def laatste_nummer():
             <p>Verhoog de teller en schrijf hem direct terug.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>def nieuw_nummer():
-    nummer = laatste_nummer() + 1
-    TELLER.write_text(str(nummer), encoding=&quot;utf-8&quot;)
-    return f&quot;F{nummer:05d}&quot;</code></pre>
+            <pre><code>wanneer ik [nieuw_nummer] ontvang {
+  zet [nummer] op (laatste_nummer() + 1)
+  // TELLER.write_text(str(nummer), encoding=&quot;utf-8&quot;)
+  zend [f&quot;F{nummer:05d}]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -283,9 +284,9 @@ def laatste_nummer():
             <p>Test of de nummers netjes oplopen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>print(nieuw_nummer())
-print(nieuw_nummer())
-print(nieuw_nummer())</code></pre>
+            <pre><code>zeg [nieuw_nummer()]
+zeg [nieuw_nummer()]
+zeg [nieuw_nummer()]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -296,12 +297,11 @@ print(nieuw_nummer())</code></pre>
             <p>Veel administraties gebruiken een jaartal in het nummer.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>from datetime import date
-
-def nieuw_jaarnummer():
-    nummer = laatste_nummer() + 1
-    TELLER.write_text(str(nummer), encoding=&quot;utf-8&quot;)
-    return f&quot;{date.today().year}-{nummer:04d}&quot;</code></pre>
+            <pre><code>wanneer ik [nieuw_jaarnummer] ontvang {
+  zet [nummer] op (laatste_nummer() + 1)
+  // TELLER.write_text(str(nummer), encoding=&quot;utf-8&quot;)
+  zend [f&quot;{date.today().year}-{nummer:04d}]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -312,7 +312,12 @@ def nieuw_jaarnummer():
             <p>Kopieer de teller voordat je hem voor echt gebruikt.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code># Kopieer factuur-teller.txt naar een veilige plek.</code></pre>
+            <pre><code>zet [score] op (0)
+herhaal (10) {
+  beweeg (10) stappen
+  verander [score] met (1)
+}
+zeg [score]</code></pre>
           </div>
           </article>
             </div>
@@ -320,7 +325,7 @@ def nieuw_jaarnummer():
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Gebruik dit niet als officiële boekhouding zonder controle.</li><li>Maak een back-up van je tellerbestand.</li></ul>
+          <ul class="tips"><li>Laat elk blok een korte boodschap zeggen tijdens het testen.</li><li>Begin met één herhaal-blok en breid daarna uit.</li></ul>
         </section>
         </div>
 

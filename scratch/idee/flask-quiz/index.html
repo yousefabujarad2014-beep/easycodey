@@ -251,10 +251,8 @@
             <p>Bewaar vraag, opties en het juiste antwoord.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>vragen = [
-    {&quot;vraag&quot;: &quot;Wat doet print()?&quot;, &quot;antwoord&quot;: &quot;tekst tonen&quot;},
-    {&quot;vraag&quot;: &quot;Welk type is 3.14?&quot;, &quot;antwoord&quot;: &quot;float&quot;},
-]</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+zeg [Online quiz]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -265,20 +263,21 @@
             <p>Gebruik de sessie om de huidige vraag bij te houden.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>@app.get(&quot;/&quot;)
-def quiz():
-    nummer = session.get(&quot;nummer&quot;, 0)
-    if nummer &gt;= len(vragen):
-        return f&quot;Klaar! Score: {session.get(&#39;score&#39;, 0)}&quot;
-
-    vraag = vragen[nummer]
-    return f&quot;&quot;&quot;
-      &lt;p&gt;{vraag[&#39;vraag&#39;]}&lt;/p&gt;
-      &lt;form method=&quot;post&quot;&gt;
-        &lt;input name=&quot;antwoord&quot; required&gt;
-        &lt;button&gt;Antwoord&lt;/button&gt;
-      &lt;/form&gt;
-    &quot;&quot;&quot;</code></pre>
+            <pre><code>// @app.get(&quot;/&quot;)
+wanneer ik [quiz] ontvang {
+  zet [nummer] op (session.get(&quot;nummer&quot;, 0))
+  als nummer &gt;= lengte van [vragen] dan {
+    zend [f&quot;Klaar! Score: {session.get(&#39;score&#39;, 0)}]
+  }
+  zet [vraag] op (vragen[nummer])
+  zend [f&quot;&quot;]
+  // &lt;p&gt;{vraag[&#39;vraag&#39;]}&lt;/p&gt;
+  // &lt;form method=&quot;post&quot;&gt;
+    // &lt;input name=&quot;antwoord&quot; required&gt;
+    // &lt;button&gt;Antwoord&lt;/button&gt;
+  // &lt;/form&gt;
+  // &quot;&quot;&quot;
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -289,17 +288,17 @@ def quiz():
             <p>Vergelijk zonder hoofdletters en spaties en werk de score bij.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>@app.post(&quot;/&quot;)
-def antwoord():
-    nummer = session.get(&quot;nummer&quot;, 0)
-    gegeven = request.form.get(&quot;antwoord&quot;, &quot;&quot;).strip().lower()
-    juist = vragen[nummer][&quot;antwoord&quot;].lower()
-
-    if gegeven == juist:
-        session[&quot;score&quot;] = session.get(&quot;score&quot;, 0) + 1
-
-    session[&quot;nummer&quot;] = nummer + 1
-    return redirect(&quot;/&quot;)</code></pre>
+            <pre><code>// @app.post(&quot;/&quot;)
+wanneer ik [antwoord] ontvang {
+  zet [nummer] op (session.get(&quot;nummer&quot;, 0))
+  zet [gegeven] op (request.form.get(&quot;antwoord&quot;, &quot;&quot;).strip().lower())
+  zet [juist] op (vragen[nummer][&quot;antwoord&quot;].lower())
+  als gegeven == juist dan {
+    // session[&quot;score&quot;] = session.get(&quot;score&quot;, 0) + 1
+  }
+  // session[&quot;nummer&quot;] = nummer + 1
+  zend [redirect(&quot;/&quot;)]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -310,10 +309,11 @@ def antwoord():
             <p>Een reset-route maakt de quiz opnieuw bruikbaar voor de volgende gebruiker.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>@app.get(&quot;/reset&quot;)
-def reset():
-    session.clear()
-    return redirect(&quot;/&quot;)</code></pre>
+            <pre><code>// @app.get(&quot;/reset&quot;)
+wanneer ik [reset] ontvang {
+  // session.clear()
+  zend [redirect(&quot;/&quot;)]
+}</code></pre>
           </div>
           </article>
             </div>
@@ -321,7 +321,7 @@ def reset():
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Toon na elk antwoord of het goed was.</li><li>Voeg meerkeuzevragen toe met radio buttons.</li></ul>
+          <ul class="tips"><li>Gebruik zeg-blokken om te tonen wat er gebeurt.</li><li>Bouw eerst één onderdeel en voeg daarna de rest toe.</li></ul>
         </section>
         </div>
 

@@ -251,12 +251,12 @@
             <p>Een hexcode bestaat uit drie paren: rood, groen en blauw.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>import random
-
-def hexkleur(rood, groen, blauw):
-    return f&quot;#{rood:02x}{groen:02x}{blauw:02x}&quot;
-
-print(hexkleur(31, 94, 255))</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+willekeurig van (1) tot (10)
+wanneer ik [hexkleur] ontvang {
+  zend [f&quot;#{rood:02x}{groen:02x}{blauw:02x}]
+}
+zeg [hexkleur(31, 94, 255)]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -267,10 +267,10 @@ print(hexkleur(31, 94, 255))</code></pre>
             <p>Kies willekeurige waarden tussen 0 en 255.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>def basiskleur():
-    return tuple(random.randint(40, 220) for _ in range(3))
-
-print(basiskleur())</code></pre>
+            <pre><code>wanneer ik [basiskleur] ontvang {
+  zend [tuple(willekeurig van (40) tot (220) for _ in range(3))]
+}
+zeg [basiskleur()]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -281,16 +281,18 @@ print(basiskleur())</code></pre>
             <p>Verschuif de basiskleur per stap en houd de waarden binnen bereik.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>def palet(basis, aantal=5):
-    kleuren = []
-    for stap in range(aantal):
-        deel = stap / (aantal - 1)
-        kleur = tuple(round(k + (255 - k) * deel * 0.7) for k in basis)
-        kleuren.append(kleur)
-    return kleuren
-
-for kleur in palet(basiskleur()):
-    print(hexkleur(*kleur))</code></pre>
+            <pre><code>wanneer ik [palet] ontvang {
+  zet [kleuren] op ([])
+  herhaal (aantal) {
+    zet [deel] op (stap / (aantal - 1))
+    zet [kleur] op (tuple(round(k + (255 - k) * deel * 0.7) for k in basis))
+    voeg [kleur] toe aan [kleuren]
+  }
+  zend [kleuren]
+}
+voor elk [kleur] in [palet(basiskleur())] {
+  zeg [hexkleur(*kleur)]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -301,9 +303,10 @@ for kleur in palet(basiskleur()):
             <p>Een blok met blokjes maakt het resultaat zichtbaar in de terminal.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>for kleur in palet(basiskleur()):
-    blok = &quot;  &quot; * 12
-    print(f&quot;\033[48;2;{kleur[0]};{kleur[1]};{kleur[2]}m{blok}\033[0m {hexkleur(*kleur)}&quot;)</code></pre>
+            <pre><code>voor elk [kleur] in [palet(basiskleur())] {
+  zet [blok] op (&quot; * 12)
+  zeg [f&quot;\033[48;2;{kleur[0]};{kleur[1]};{kleur[2]}m{blok}\033[0m {hexkleur(*kl]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -314,9 +317,12 @@ for kleur in palet(basiskleur()):
             <p>Bewaar de hexcodes in een tekstbestand.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>with open(&quot;palet.txt&quot;, &quot;w&quot;, encoding=&quot;utf-8&quot;) as bestand:
-    for kleur in palet(basiskleur()):
-        bestand.write(hexkleur(*kleur) + &quot;\n&quot;)</code></pre>
+            <pre><code>zet [score] op (0)
+herhaal (10) {
+  beweeg (10) stappen
+  verander [score] met (1)
+}
+zeg [score]</code></pre>
           </div>
           </article>
             </div>
@@ -324,7 +330,7 @@ for kleur in palet(basiskleur()):
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Test je palet op leesbaarheid: donkere tekst op lichte kleuren.</li><li>Gebruik een vaste seed als je hetzelfde palet opnieuw wilt maken.</li></ul>
+          <ul class="tips"><li>Bewaar een tussenversie van je script om te experimenteren.</li><li>Begin klein en vergroot je uiterlijk daarna.</li></ul>
         </section>
         </div>
 

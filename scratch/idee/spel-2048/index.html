@@ -251,15 +251,16 @@
             <p>Een 4x4-raster met nullen en twee startwaarden.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>import random
-
-bord = [[0] * 4 for _ in range(4)]
-
-def nieuw_vakje():
-    leeg = [(y, x) for y in range(4) for x in range(4) if bord[y][x] == 0]
-    if leeg:
-        y, x = random.choice(leeg)
-        bord[y][x] = 2</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+willekeurig van (1) tot (10)
+zet [bord] op ([[0] * 4 for _ in range(4)])
+wanneer ik [nieuw_vakje] ontvang {
+  zet [leeg] op ([(y, x) for y in range(4) for x in range(4) if bord[y][x] == 0])
+  als leeg dan {
+    // y, x = random.choice(leeg)
+    // bord[y][x] = 2
+  }
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -270,15 +271,19 @@ def nieuw_vakje():
             <p>Schuif nullen weg en voeg gelijke buren samen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>def comprimeer(rij):
-    waarden = [n for n in rij if n]
-    uitkomst = []
-    for n in waarden:
-        if uitkomst and uitkomst[-1] == n:
-            uitkomst[-1] *= 2
-        else:
-            uitkomst.append(n)
-    return uitkomst + [0] * (4 - len(uitkomst))</code></pre>
+            <pre><code>wanneer ik [comprimeer] ontvang {
+  zet [waarden] op ([n for n in rij if n])
+  zet [uitkomst] op ([])
+  voor elk [n] in [waarden] {
+    als uitkomst and uitkomst[-1] == n dan {
+      // uitkomst[-1] *= 2
+    }
+    anders {
+      voeg [n] toe aan [uitkomst]
+    }
+  }
+  zend [uitkomst + [0] * (4 - lengte van [uitkomst])]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -289,9 +294,11 @@ def nieuw_vakje():
             <p>Pas comprimeren toe op elke rij.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>def links():
-    for y in range(4):
-        bord[y] = comprimeer(bord[y])</code></pre>
+            <pre><code>wanneer ik [links] ontvang {
+  herhaal (4) {
+    // bord[y] = comprimeer(bord[y])
+  }
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -299,12 +306,13 @@ def nieuw_vakje():
               <span class="step-num">Stap 4</span>
               <h3 class="step-title">Draai het bord</h3>
             </div>
-            <p>Met draaien kun je dezelfde functie voor alle richtingen gebruiken.</p>
+            <p>Met draaien kun je dezelfde blok voor alle richtingen gebruiken.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>def draai():
-    global bord
-    bord = [list(rij) for rij in zip(*bord[::-1])]</code></pre>
+            <pre><code>wanneer ik [draai] ontvang {
+  // global bord
+  zet [bord] op ([list(rij) for rij in zip(*bord[::-1])])
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -315,8 +323,9 @@ def nieuw_vakje():
             <p>Print het resultaat na elke zet.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>for rij in bord:
-    print(rij)</code></pre>
+            <pre><code>voor elk [rij] in [bord] {
+  zeg [rij]
+}</code></pre>
           </div>
           </article>
             </div>
@@ -324,7 +333,7 @@ def nieuw_vakje():
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Test comprimeren los met vaste rijen.</li><li>Voeg pas een nieuw vakje toe nadat een zet echt iets veranderde.</li></ul>
+          <ul class="tips"><li>Test je spel eerst met een korte ronde.</li><li>Laat je script stoppen als het spel afgelopen is.</li></ul>
         </section>
         </div>
 

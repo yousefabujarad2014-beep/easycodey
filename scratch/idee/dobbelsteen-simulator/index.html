@@ -251,10 +251,11 @@
             <p>random.randint(1, 6) geeft een geheel getal van 1 tot en met 6.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>import random
-
-for _ in range(5):
-    print(random.randint(1, 6))</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+willekeurig van (1) tot (10)
+herhaal (5) {
+  zeg [willekeurig van (1) tot (6)]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -265,13 +266,12 @@ for _ in range(5):
             <p>Gebruik een dictionary om per uitkomst te tellen hoe vaak die voorkomt.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>telling = {ogen: 0 for ogen in range(1, 7)}
-
-for _ in range(1000):
-    worp = random.randint(1, 6)
-    telling[worp] += 1
-
-print(telling)</code></pre>
+            <pre><code>zet [telling] op ({ogen: 0 for ogen in range(1, 7)})
+herhaal (1000) {
+  zet [worp] op (willekeurig van (1) tot (6))
+  // telling[worp] += 1
+}
+zeg [telling]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -282,9 +282,12 @@ print(telling)</code></pre>
             <p>Print per getal een eenvoudige balk. Zo zie je meteen of de verdeling ongeveer gelijk is.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>for ogen, aantal in sorted(telling.items()):
-    balk = &quot;#&quot; * (aantal // 20)
-    print(f&quot;{ogen}: {balk} ({aantal})&quot;)</code></pre>
+            <pre><code>zet [score] op (0)
+herhaal (10) {
+  beweeg (10) stappen
+  verander [score] met (1)
+}
+zeg [score]</code></pre>
           </div>
           </article>
             </div>
@@ -292,7 +295,7 @@ print(telling)</code></pre>
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Gooi eerst 10 keer en daarna 10000 keer; vergelijk de verdeling.</li><li>Voeg meerdere dobbelstenen toe.</li></ul>
+          <ul class="tips"><li>Test je spel eerst met een korte ronde.</li><li>Laat je script stoppen als het spel afgelopen is.</li></ul>
         </section>
         </div>
 

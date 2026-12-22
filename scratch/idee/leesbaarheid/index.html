@@ -251,14 +251,12 @@
             <p>Splits op spaties en op zinseinden.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>import re
-
-def analyseer(tekst):
-    woorden = re.findall(r&quot;\b\w+\b&quot;, tekst)
-    zinnen = [zin for zin in re.split(r&quot;[.!?]+&quot;, tekst) if zin.strip()]
-    return len(woorden), len(zinnen)
-
-print(analyseer(&quot;Dit is een zin. Dit is nog een zin!&quot;))</code></pre>
+            <pre><code>wanneer ik [analyseer] ontvang {
+  zet [woorden] op (re.findall(r&quot;\b\w+\b&quot;, tekst))
+  zet [zinnen] op ([zin for zin in re.split(r&quot;[.!?]+&quot;, tekst) if zin.strip()])
+  zend [lengte van [woorden], lengte van [zinnen]]
+}
+zeg [analyseer(&quot;Dit is een zin. Dit is nog een zin!&quot;)]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -269,9 +267,10 @@ print(analyseer(&quot;Dit is een zin. Dit is nog een zin!&quot;))</code></pre>
             <p>Een ruwe schatting telt klinkergroepen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>def lettergrepen(woord):
-    groepen = re.findall(r&quot;[aeiouy]+&quot;, woord.lower())
-    return max(1, len(groepen))</code></pre>
+            <pre><code>wanneer ik [lettergrepen] ontvang {
+  zet [groepen] op (re.findall(r&quot;[aeiouy]+&quot;, woord.lower()))
+  zend [max(1, lengte van [groepen])]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -282,14 +281,16 @@ print(analyseer(&quot;Dit is een zin. Dit is nog een zin!&quot;))</code></pre>
             <p>De Flesch-Douma-score werkt met gemiddelde woorden en lettergrepen per zin.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>def leesbaarheid(tekst):
-    woorden = re.findall(r&quot;\b\w+\b&quot;, tekst)
-    zinnen = [zin for zin in re.split(r&quot;[.!?]+&quot;, tekst) if zin.strip()]
-    if not woorden or not zinnen:
-        return 0
-    asl = len(woorden) / len(zinnen)
-    asw = sum(lettergrepen(w) for w in woorden) / len(woorden)
-    return 206.84 - 0.93 * asl - 77 * asw</code></pre>
+            <pre><code>wanneer ik [leesbaarheid] ontvang {
+  zet [woorden] op (re.findall(r&quot;\b\w+\b&quot;, tekst))
+  zet [zinnen] op ([zin for zin in re.split(r&quot;[.!?]+&quot;, tekst) if zin.strip()])
+  als not woorden or not zinnen dan {
+    zend [0]
+  }
+  zet [asl] op (lengte van [woorden] / lengte van [zinnen])
+  zet [asw] op (sum(lettergrepen(w) for w in woorden) / lengte van [woorden])
+  zend [206.84 - 0.93 * asl - 77 * asw]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -300,15 +301,17 @@ print(analyseer(&quot;Dit is een zin. Dit is nog een zin!&quot;))</code></pre>
             <p>Een score alleen zegt niet veel; voeg een interpretatie toe.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>score = leesbaarheid(tekst)
-if score &gt; 70:
-    label = &quot;makkelijk&quot;
-elif score &gt; 50:
-    label = &quot;redelijk&quot;
-else:
-    label = &quot;moeilijk&quot;
-
-print(f&quot;Score: {score:.0f} ({label})&quot;)</code></pre>
+            <pre><code>zet [score] op (leesbaarheid(tekst))
+als score &gt; 70 dan {
+  zet [label] op (makkelijk)
+}
+anders als score &gt; 50 dan {
+  zet [label] op (redelijk)
+}
+anders {
+  zet [label] op (moeilijk)
+}
+zeg [f&quot;Score: {score:.0f} ({label})]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -319,9 +322,9 @@ print(f&quot;Score: {score:.0f} ({label})&quot;)</code></pre>
             <p>Vergelijk een kinderboek met een krantenartikel.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>kort = &quot;De hond rent. De kat slaapt.&quot;
-lang = &quot;De ingewikkelde maatschappelijke discussie vereist een zorgvuldige afweging.&quot;
-print(leesbaarheid(kort), leesbaarheid(lang))</code></pre>
+            <pre><code>zet [kort] op (De hond rent. De kat slaapt.)
+zet [lang] op (De ingewikkelde maatschappelijke discussie vereist een zorgvuldige afweg)
+zeg [leesbaarheid(kort), leesbaarheid(lang)]</code></pre>
           </div>
           </article>
             </div>
@@ -329,7 +332,7 @@ print(leesbaarheid(kort), leesbaarheid(lang))</code></pre>
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Lettergrepen tellen blijft een benadering in het Nederlands.</li><li>Gebruik teksten van ongeveer gelijke lengte om te vergelijken.</li></ul>
+          <ul class="tips"><li>Maak je uitleg kort en test hem met iemand anders.</li><li>Voeg na een fout meteen een herkansing toe.</li></ul>
         </section>
         </div>
 

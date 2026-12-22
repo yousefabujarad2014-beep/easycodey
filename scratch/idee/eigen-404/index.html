@@ -251,13 +251,12 @@
             <p>Registreer een handler voor not found.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>from flask import Flask, render_template
-
-app = Flask(__name__)
-
-@app.errorhandler(404)
-def niet_gevonden(fout):
-    return render_template(&quot;404.html&quot;), 404</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+zet [app] op (Flask(__name__))
+// @app.errorhandler(404)
+wanneer ik [niet_gevonden] ontvang {
+  zend [render_template(&quot;404.html&quot;), 404]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -268,10 +267,12 @@ def niet_gevonden(fout):
             <p>Een korte uitleg en een link terug naar huis.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>&lt;!-- templates/404.html --&gt;
-&lt;h1&gt;Deze pagina bestaat niet&lt;/h1&gt;
-&lt;p&gt;Controleer de link of ga terug naar de homepage.&lt;/p&gt;
-&lt;a href=&quot;/&quot;&gt;Terug naar home&lt;/a&gt;</code></pre>
+            <pre><code>zet [score] op (0)
+herhaal (10) {
+  beweeg (10) stappen
+  verander [score] met (1)
+}
+zeg [score]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -282,9 +283,10 @@ def niet_gevonden(fout):
             <p>Toon nooit interne foutdetails aan bezoekers.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>@app.errorhandler(500)
-def serverfout(fout):
-    return render_template(&quot;500.html&quot;), 500</code></pre>
+            <pre><code>// @app.errorhandler(500)
+wanneer ik [serverfout] ontvang {
+  zend [render_template(&quot;500.html&quot;), 500]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -295,8 +297,12 @@ def serverfout(fout):
             <p>Vraag een onbekend pad op en controleer de statuscode.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code># Open http://localhost:5000/bestaat-niet
-# De browser toont de 404-pagina.</code></pre>
+            <pre><code>zet [score] op (0)
+herhaal (10) {
+  beweeg (10) stappen
+  verander [score] met (1)
+}
+zeg [score]</code></pre>
           </div>
           </article>
             </div>
@@ -304,7 +310,7 @@ def serverfout(fout):
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Log fouten server-side, maar toon ze niet aan de gebruiker.</li><li>Test ook een route die bewust een fout veroorzaakt.</li></ul>
+          <ul class="tips"><li>Gebruik zeg-blokken om te tonen wat er gebeurt.</li><li>Bouw eerst één onderdeel en voeg daarna de rest toe.</li></ul>
         </section>
         </div>
 

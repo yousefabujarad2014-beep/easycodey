@@ -251,12 +251,8 @@
             <p>Bewaar Nederlandse en Engelse woorden als paren.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>woorden = {
-    &quot;appel&quot;: &quot;apple&quot;,
-    &quot;fiets&quot;: &quot;bicycle&quot;,
-    &quot;school&quot;: &quot;school&quot;,
-    &quot;vriend&quot;: &quot;friend&quot;,
-}</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+zeg [Woordjes overhoren]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -267,10 +263,9 @@
             <p>Kies een willekeurig woord en vraag de vertaling.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>import random
-
-nederlands = random.choice(list(woorden))
-antwoord = input(f&quot;Vertaal &#39;{nederlands}&#39; naar het Engels: &quot;)</code></pre>
+            <pre><code>willekeurig van (1) tot (10)
+zet [nederlands] op (random.choice(list(woorden)))
+zet [antwoord] op (vraag [f&quot;Vertaal &#39;{nederlands}&#39; naar het Engels:])</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -281,11 +276,13 @@ antwoord = input(f&quot;Vertaal &#39;{nederlands}&#39; naar het Engels: &quot;)<
             <p>Negeer hoofdletters en extra spaties.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>juist = woorden[nederlands]
-if antwoord.strip().lower() == juist.lower():
-    print(&quot;Goed!&quot;)
-else:
-    print(f&quot;Niet goed. Het is &#39;{juist}&#39;.&quot;)</code></pre>
+            <pre><code>zet [juist] op (woorden[nederlands])
+als antwoord.strip().lower() == juist.lower() dan {
+  zeg [Goed!]
+}
+anders {
+  zeg [f&quot;Niet goed. Het is &#39;{juist}&#39;.]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -296,12 +293,14 @@ else:
             <p>Herhaal alle woorden en houd de score bij.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>score = 0
-for nederlands, juist in woorden.items():
-    antwoord = input(f&quot;{nederlands}: &quot;)
-    if antwoord.strip().lower() == juist.lower():
-        score += 1
-print(f&quot;Score: {score}/{len(woorden)}&quot;)</code></pre>
+            <pre><code>zet [score] op (0)
+// for nederlands, juist in woorden.items():
+  zet [antwoord] op (vraag [f&quot;{nederlands}:])
+  als antwoord.strip().lower() == juist.lower() dan {
+    verander [score] met (1)
+  }
+}
+zeg [f&quot;Score: {score}/{lengte van [woorden]}]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -312,10 +311,11 @@ print(f&quot;Score: {score}/{len(woorden)}&quot;)</code></pre>
             <p>Wissel Nederlands en Engels af.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>richting = random.choice([&quot;nl-en&quot;, &quot;en-nl&quot;])
-if richting == &quot;en-nl&quot;:
-    engels, nederlands = random.choice(list(woorden.items()))
-    antwoord = input(f&quot;{engels}: &quot;)</code></pre>
+            <pre><code>zet [richting] op (random.choice([&quot;nl-en&quot;, &quot;en-nl&quot;]))
+als richting == &quot;en-nl dan {
+  // engels, nederlands = random.choice(list(woorden.items()))
+  zet [antwoord] op (vraag [f&quot;{engels}:])
+}</code></pre>
           </div>
           </article>
             </div>
@@ -323,7 +323,7 @@ if richting == &quot;en-nl&quot;:
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Accepteer kleine spelfouten pas als je dat bewust wilt.</li><li>Gebruik een lijst uit je eigen lesboek.</li></ul>
+          <ul class="tips"><li>Maak je uitleg kort en test hem met iemand anders.</li><li>Voeg na een fout meteen een herkansing toe.</li></ul>
         </section>
         </div>
 

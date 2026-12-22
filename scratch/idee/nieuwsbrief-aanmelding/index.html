@@ -251,19 +251,18 @@
             <p>Een eenvoudig formulier met een e-mailveld.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>from flask import Flask
-
-app = Flask(__name__)
-
-@app.get(&quot;/&quot;)
-def home():
-    return &quot;&quot;&quot;
-      &lt;h1&gt;Nieuwsbrief&lt;/h1&gt;
-      &lt;form method=&quot;post&quot;&gt;
-        &lt;input type=&quot;email&quot; name=&quot;email&quot; required&gt;
-        &lt;button&gt;Aanmelden&lt;/button&gt;
-      &lt;/form&gt;
-    &quot;&quot;&quot;</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+zet [app] op (Flask(__name__))
+// @app.get(&quot;/&quot;)
+wanneer ik [home] ontvang {
+  zend [&quot;]
+  // &lt;h1&gt;Nieuwsbrief&lt;/h1&gt;
+  // &lt;form method=&quot;post&quot;&gt;
+    // &lt;input type=&quot;email&quot; name=&quot;email&quot; required&gt;
+    // &lt;button&gt;Aanmelden&lt;/button&gt;
+  // &lt;/form&gt;
+  // &quot;&quot;&quot;
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -274,8 +273,9 @@ def home():
             <p>Een simpele controle op een apenstaart en een punt.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>def geldig(email):
-    return &quot;@&quot; in email and &quot;.&quot; in email.split(&quot;@&quot;)[-1]</code></pre>
+            <pre><code>wanneer ik [geldig] ontvang {
+  zend [@&quot; in email and &quot;.&quot; in email.split(&quot;@&quot;)[-1]]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -286,22 +286,21 @@ def home():
             <p>Voorkom dubbele adressen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>from pathlib import Path
-
-BESTAND = Path(&quot;aanmeldingen.txt&quot;)
-
-@app.post(&quot;/&quot;)
-def aanmelden():
-    email = request.form.get(&quot;email&quot;, &quot;&quot;).strip().lower()
-    if not geldig(email):
-        return &quot;Ongeldig e-mailadres&quot;, 400
-
-    bekend = BESTAND.read_text(encoding=&quot;utf-8&quot;).splitlines() if BESTAND.exists() else []
-    if email not in bekend:
-        with BESTAND.open(&quot;a&quot;, encoding=&quot;utf-8&quot;) as bestand:
-            bestand.write(email + &quot;\n&quot;)
-
-    return &quot;Bedankt voor je aanmelding!&quot;</code></pre>
+            <pre><code>zet [BESTAND] op (Path(&quot;aanmeldingen.txt&quot;))
+// @app.post(&quot;/&quot;)
+wanneer ik [aanmelden] ontvang {
+  zet [email] op (request.form.get(&quot;email&quot;, &quot;&quot;).strip().lower())
+  als not geldig(email) dan {
+    zend [Ongeldig e-mailadres&quot;, 400]
+  }
+  zet [bekend] op (BESTAND.read_text(encoding=&quot;utf-8&quot;).splitlines() if BESTAND.exists() els)
+  als email not in bekend dan {
+    // with BESTAND.open(&quot;a&quot;, encoding=&quot;utf-8&quot;) as bestand:
+      // bestand.write(email + &quot;\n&quot;)
+    }
+  }
+  zend [Bedankt voor je aanmelding!]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -312,10 +311,11 @@ def aanmelden():
             <p>Een beheerroute geeft inzicht.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>@app.get(&quot;/aantal&quot;)
-def aantal():
-    regels = BESTAND.read_text(encoding=&quot;utf-8&quot;).splitlines() if BESTAND.exists() else []
-    return f&quot;Aantal aanmeldingen: {len(regels)}&quot;</code></pre>
+            <pre><code>// @app.get(&quot;/aantal&quot;)
+wanneer ik [aantal] ontvang {
+  zet [regels] op (BESTAND.read_text(encoding=&quot;utf-8&quot;).splitlines() if BESTAND.exists() els)
+  zend [f&quot;Aantal aanmeldingen: {lengte van [regels]}]
+}</code></pre>
           </div>
           </article>
             </div>
@@ -323,7 +323,7 @@ def aantal():
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Verstuur geen echte nieuwsbrief zonder toestemming.</li><li>Gebruik voor productie een database en dubbele opt-in.</li></ul>
+          <ul class="tips"><li>Gebruik zeg-blokken om te tonen wat er gebeurt.</li><li>Bouw eerst één onderdeel en voeg daarna de rest toe.</li></ul>
         </section>
         </div>
 

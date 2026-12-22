@@ -251,9 +251,8 @@
             <p>Elke ster heeft een x-, y- en helderheidswaarde.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>sterren = [
-    (1, 2, 8), (3, 5, 4), (6, 1, 9), (8, 7, 3), (4, 4, 6),
-]</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+zeg [Sterrenkaart]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -264,15 +263,12 @@
             <p>Gebruik een scatterplot met de helderheid als grootte.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>import matplotlib.pyplot as plt
-
-x = [ster[0] for ster in sterren]
-y = [ster[1] for ster in sterren]
-grootte = [ster[2] * 20 for ster in sterren]
-
-plt.scatter(x, y, s=grootte, c=&quot;white&quot;)
-plt.gca().set_facecolor(&quot;#0c0c1a&quot;)
-plt.show()</code></pre>
+            <pre><code>zet [x] op ([ster[0] for ster in sterren])
+zet [y] op ([ster[1] for ster in sterren])
+zet [grootte] op ([ster[2] * 20 for ster in sterren])
+// plt.scatter(x, y, s=grootte, c=&quot;white&quot;)
+// plt.gca().set_facecolor(&quot;#0c0c1a&quot;)
+// plt.show()</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -283,11 +279,12 @@ plt.show()</code></pre>
             <p>Voeg een titel en een donkere achtergrond toe en verberg de assen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>plt.style.use(&quot;dark_background&quot;)
-plt.scatter(x, y, s=grootte, c=&quot;gold&quot;, alpha=0.9)
-plt.title(&quot;Mijn sterrenkaart&quot;)
-plt.axis(&quot;off&quot;)
-plt.show()</code></pre>
+            <pre><code>zet [score] op (0)
+herhaal (10) {
+  beweeg (10) stappen
+  verander [score] met (1)
+}
+zeg [score]</code></pre>
           </div>
           </article>
             </div>
@@ -295,7 +292,7 @@ plt.show()</code></pre>
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Lees echte sterrendata uit een CSV-bestand.</li><li>Kleur sterren op basis van temperatuur.</li></ul>
+          <ul class="tips"><li>Noteer eerst wat je verwacht te zien.</li><li>Vergelijk je uitkomst met een handmatige berekening.</li></ul>
         </section>
         </div>
 

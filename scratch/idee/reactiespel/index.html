@@ -251,12 +251,11 @@
             <p>Een groot label wordt later groen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>import tkinter as tk
-
-venster = tk.Tk()
-venster.geometry(&quot;500x300&quot;)
-label = tk.Label(venster, text=&quot;Wacht...&quot;, font=(&quot;Segoe UI&quot;, 28), bg=&quot;#e11d48&quot;, fg=&quot;white&quot;)
-label.pack(fill=&quot;both&quot;, expand=True)</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+zet [venster] op (tk.Tk())
+// venster.geometry(&quot;500x300&quot;)
+zet [label] op (tk.Label(venster, text=&quot;Wacht...&quot;, font=(&quot;Segoe UI&quot;, 28), bg=&quot;#e11d48&quot;, )
+// label.pack(fill=&quot;both&quot;, expand=True)</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -267,17 +266,14 @@ label.pack(fill=&quot;both&quot;, expand=True)</code></pre>
             <p>after() voorkomt dat je precies kunt voorspellen wanneer het groen wordt.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>import random
-import time
-
-start = 0
-
-def maak_groen():
-    global start
-    label.config(text=&quot;KLIK!&quot;, bg=&quot;#0f9d58&quot;)
-    start = time.perf_counter()
-
-venster.after(random.randint(1500, 4000), maak_groen)</code></pre>
+            <pre><code>willekeurig van (1) tot (10)
+zet [start] op (0)
+wanneer ik [maak_groen] ontvang {
+  // global start
+  // label.config(text=&quot;KLIK!&quot;, bg=&quot;#0f9d58&quot;)
+  zet [start] op (time.perf_counter())
+}
+// venster.after(random.randint(1500, 4000), maak_groen)</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -288,14 +284,15 @@ venster.after(random.randint(1500, 4000), maak_groen)</code></pre>
             <p>Bereken het verschil tussen nu en de starttijd.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>def klik(event):
-    if start == 0:
-        label.config(text=&quot;Te vroeg!&quot;, bg=&quot;#e11d48&quot;)
-        return
-    ms = (time.perf_counter() - start) * 1000
-    label.config(text=f&quot;{ms:.0f} ms&quot;, bg=&quot;#1f5eff&quot;)
-
-label.bind(&quot;&lt;Button-1&gt;&quot;, klik)</code></pre>
+            <pre><code>wanneer ik [klik] ontvang {
+  als start == 0 dan {
+    // label.config(text=&quot;Te vroeg!&quot;, bg=&quot;#e11d48&quot;)
+    // return
+  }
+  zet [ms] op ((time.perf_counter() - start) * 1000)
+  // label.config(text=f&quot;{ms:.0f} ms&quot;, bg=&quot;#1f5eff&quot;)
+}
+// label.bind(&quot;&lt;Button-1&gt;&quot;, klik)</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -306,13 +303,13 @@ label.bind(&quot;&lt;Button-1&gt;&quot;, klik)</code></pre>
             <p>Reset de starttijd en plan een nieuwe ronde.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>def opnieuw(event=None):
-    global start
-    start = 0
-    label.config(text=&quot;Wacht...&quot;, bg=&quot;#e11d48&quot;)
-    venster.after(random.randint(1500, 4000), maak_groen)
-
-venster.bind(&quot;&lt;space&gt;&quot;, opnieuw)</code></pre>
+            <pre><code>wanneer ik [opnieuw] ontvang {
+  // global start
+  zet [start] op (0)
+  // label.config(text=&quot;Wacht...&quot;, bg=&quot;#e11d48&quot;)
+  // venster.after(random.randint(1500, 4000), maak_groen)
+}
+// venster.bind(&quot;&lt;space&gt;&quot;, opnieuw)</code></pre>
           </div>
           </article>
             </div>
@@ -320,7 +317,7 @@ venster.bind(&quot;&lt;space&gt;&quot;, opnieuw)</code></pre>
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Test op een rustige computer; achtergrondtaken beïnvloeden de meting.</li><li>Toon een duidelijke melding bij een te vroege klik.</li></ul>
+          <ul class="tips"><li>Test je spel eerst met een korte ronde.</li><li>Laat je script stoppen als het spel afgelopen is.</li></ul>
         </section>
         </div>
 

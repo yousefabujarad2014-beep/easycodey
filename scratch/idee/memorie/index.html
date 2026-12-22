@@ -49,7 +49,7 @@
         "lists",
         "random.shuffle",
         "for",
-        "functies"
+        "blokken"
       ],
       "timeRequired": "PT45M",
       "isAccessibleForFree": true,
@@ -237,7 +237,7 @@
 
           <section class="panel">
             <h2><span class="h2-num">2</span> Wat leer je?</h2>
-            <div class="learn-grid"><span class="learn-item">lists</span><span class="learn-item">random.shuffle</span><span class="learn-item">for</span><span class="learn-item">functies</span></div>
+            <div class="learn-grid"><span class="learn-item">lists</span><span class="learn-item">random.shuffle</span><span class="learn-item">for</span><span class="learn-item">blokken</span></div>
           </section>
 
           <section class="panel">
@@ -251,12 +251,12 @@
             <p>Bouw een lijst met elk symbool twee keer en schud hem. Zo liggen de paren willekeurig door elkaar.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>import random
-
-symbolen = [&quot;A&quot;, &quot;B&quot;, &quot;C&quot;, &quot;D&quot;]
-kaarten = symbolen * 2
-random.shuffle(kaarten)
-print(kaarten)</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+willekeurig van (1) tot (10)
+zet [symbolen] op ([&quot;A&quot;, &quot;B&quot;, &quot;C&quot;, &quot;D&quot;])
+zet [kaarten] op (symbolen * 2)
+// random.shuffle(kaarten)
+zeg [kaarten]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -267,12 +267,12 @@ print(kaarten)</code></pre>
             <p>Vraag de speler om twee posities. Controleer daarna of de symbolen gelijk zijn.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>def draai(kaarten, a, b):
-    print(f&quot;Kaart {a}: {kaarten[a]}&quot;)
-    print(f&quot;Kaart {b}: {kaarten[b]}&quot;)
-    return kaarten[a] == kaarten[b]
-
-print(draai(kaarten, 0, 1))</code></pre>
+            <pre><code>wanneer ik [draai] ontvang {
+  zeg [f&quot;Kaart {a}: {kaarten[a]}]
+  zeg [f&quot;Kaart {b}: {kaarten[b]}]
+  zend [kaarten[a] == kaarten[b]]
+}
+zeg [draai(kaarten, 0, 1)]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -283,20 +283,20 @@ print(draai(kaarten, 0, 1))</code></pre>
             <p>Houd bij welke paren al gevonden zijn en stop wanneer alles open is.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>gevonden = set()
-
-while len(gevonden) &lt; len(kaarten):
-    a = int(input(&quot;Eerste kaart (0-7): &quot;))
-    b = int(input(&quot;Tweede kaart (0-7): &quot;))
-
-    if draai(kaarten, a, b):
-        gevonden.add(a)
-        gevonden.add(b)
-        print(&quot;Paar gevonden!&quot;)
-    else:
-        print(&quot;Helaas, probeer opnieuw.&quot;)
-
-print(&quot;Alles gevonden!&quot;)</code></pre>
+            <pre><code>zet [gevonden] op (set())
+herhaal tot lengte van [gevonden] &lt; lengte van [kaarten] {
+  zet [a] op (getal van (vraag (&quot;Eerste kaart (0-7): &quot;)))
+  zet [b] op (getal van (vraag (&quot;Tweede kaart (0-7): &quot;)))
+  als draai(kaarten, a, b) dan {
+    // gevonden.add(a)
+    // gevonden.add(b)
+    zeg [Paar gevonden!]
+  }
+  anders {
+    zeg [Helaas, probeer opnieuw.]
+  }
+}
+zeg [Alles gevonden!]</code></pre>
           </div>
           </article>
             </div>
@@ -304,7 +304,7 @@ print(&quot;Alles gevonden!&quot;)</code></pre>
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Print de stapel tijdens het testen, dan zie je of het schudden werkt.</li><li>Voeg een beurtenteller toe.</li></ul>
+          <ul class="tips"><li>Test je spel eerst met een korte ronde.</li><li>Laat je script stoppen als het spel afgelopen is.</li></ul>
         </section>
         </div>
 

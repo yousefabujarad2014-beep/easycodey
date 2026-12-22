@@ -49,7 +49,7 @@
         "tkinter",
         "grid",
         "lambda",
-        "functies"
+        "blokken"
       ],
       "timeRequired": "PT60M",
       "isAccessibleForFree": true,
@@ -237,7 +237,7 @@
 
           <section class="panel">
             <h2><span class="h2-num">2</span> Wat leer je?</h2>
-            <div class="learn-grid"><span class="learn-item">tkinter</span><span class="learn-item">grid</span><span class="learn-item">lambda</span><span class="learn-item">functies</span></div>
+            <div class="learn-grid"><span class="learn-item">tkinter</span><span class="learn-item">grid</span><span class="learn-item">lambda</span><span class="learn-item">blokken</span></div>
           </section>
 
           <section class="panel">
@@ -248,18 +248,15 @@
               <span class="step-num">Stap 1</span>
               <h3 class="step-title">Maak het venster</h3>
             </div>
-            <p>tkinter zit standaard bij Python. Maak eerst een venster met een titel en een invoerveld.</p>
+            <p>tkinter zit standaard bij Scratch. Maak eerst een venster met een titel en een invoerveld.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>import tkinter as tk
-
-venster = tk.Tk()
-venster.title(&quot;Rekenmachine&quot;)
-
-scherm = tk.Entry(venster, font=(&quot;Segoe UI&quot;, 20), justify=&quot;right&quot;)
-scherm.grid(row=0, column=0, columnspan=4, sticky=&quot;nsew&quot;, padx=8, pady=8)
-
-venster.mainloop()</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+zet [venster] op (tk.Tk())
+// venster.title(&quot;Rekenmachine&quot;)
+zet [scherm] op (tk.Entry(venster, font=(&quot;Segoe UI&quot;, 20), justify=&quot;right&quot;))
+// scherm.grid(row=0, column=0, columnspan=4, sticky=&quot;nsew&quot;, padx=8, pady=8
+// venster.mainloop()</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -270,17 +267,17 @@ venster.mainloop()</code></pre>
             <p>Een grid met rijen en kolommen houdt de knoppen netjes uitgelijnd.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>def voeg_in(teken):
-    scherm.insert(&quot;end&quot;, teken)
-
-knoppen = [&quot;7&quot;, &quot;8&quot;, &quot;9&quot;, &quot;/&quot;, &quot;4&quot;, &quot;5&quot;, &quot;6&quot;, &quot;*&quot;, &quot;1&quot;, &quot;2&quot;, &quot;3&quot;, &quot;-&quot;, &quot;0&quot;, &quot;.&quot;, &quot;=&quot;, &quot;+&quot;]
-
-for index, label in enumerate(knoppen):
-    rij = index // 4 + 1
-    kolom = index % 4
-    knop = tk.Button(venster, text=label, font=(&quot;Segoe UI&quot;, 16),
-                     command=lambda t=label: voeg_in(t))
-    knop.grid(row=rij, column=kolom, sticky=&quot;nsew&quot;, padx=4, pady=4)</code></pre>
+            <pre><code>wanneer ik [voeg_in] ontvang {
+  // scherm.insert(&quot;end&quot;, teken)
+}
+zet [knoppen] op ([&quot;7&quot;, &quot;8&quot;, &quot;9&quot;, &quot;/&quot;, &quot;4&quot;, &quot;5&quot;, &quot;6&quot;, &quot;*&quot;, &quot;1&quot;, &quot;2&quot;, &quot;3&quot;, &quot;-&quot;, &quot;0&quot;, &quot;.&quot;, &quot;)
+// for index, label in enumerate(knoppen):
+  zet [rij] op (index // 4 + 1)
+  zet [kolom] op (index % 4)
+  zet [knop] op (tk.Button(venster, text=label, font=(&quot;Segoe UI&quot;, 16),)
+          zet [command] op (lambda t=label: voeg_in(t)))
+  // knop.grid(row=rij, column=kolom, sticky=&quot;nsew&quot;, padx=4, pady=4)
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -291,18 +288,21 @@ for index, label in enumerate(knoppen):
             <p>eval is hier alleen veilig omdat je zelf de invoer via knoppen beperkt. Controleer de tekens extra.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>def bereken():
-    tekst = scherm.get()
-    if not all(teken in &quot;0123456789.+-*/&quot; for teken in tekst):
-        return
-    try:
-        uitkomst = eval(tekst, {&quot;__builtins__&quot;: {}}, {})
-    except ZeroDivisionError:
-        uitkomst = &quot;delen door 0&quot;
-    scherm.delete(0, &quot;end&quot;)
-    scherm.insert(0, str(uitkomst))
-
-# Koppel de = knop aan bereken()</code></pre>
+            <pre><code>wanneer ik [bereken] ontvang {
+  zet [tekst] op (scherm.get())
+  als not all(teken in &quot;0123456789.+-*/&quot; for teken in tekst) dan {
+    // return
+  }
+  // try:
+    zet [uitkomst] op (eval(tekst, {&quot;__builtins__&quot;: {}}, {}))
+  }
+  // except ZeroDivisionError:
+    zet [uitkomst] op (delen door 0)
+  }
+  // scherm.delete(0, &quot;end&quot;)
+  // scherm.insert(0, str(uitkomst))
+}
+// Koppel de = knop aan bereken()</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -313,11 +313,12 @@ for index, label in enumerate(knoppen):
             <p>Met weight krijgen rijen en kolommen dezelfde ruimte.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>for i in range(4):
-    venster.columnconfigure(i, weight=1)
-
-for i in range(1, 6):
-    venster.rowconfigure(i, weight=1)</code></pre>
+            <pre><code>herhaal (4) {
+  // venster.columnconfigure(i, weight=1)
+}
+herhaal (1, 6) {
+  // venster.rowconfigure(i, weight=1)
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -328,9 +329,12 @@ for i in range(1, 6):
             <p>Een extra knop maakt de rekenmachine bruikbaar.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>tk.Button(venster, text=&quot;C&quot;, command=lambda: scherm.delete(0, &quot;end&quot;)).grid(
-    row=6, column=0, columnspan=4, sticky=&quot;nsew&quot;, padx=4, pady=4
-)</code></pre>
+            <pre><code>zet [score] op (0)
+herhaal (10) {
+  beweeg (10) stappen
+  verander [score] met (1)
+}
+zeg [score]</code></pre>
           </div>
           </article>
             </div>
@@ -338,7 +342,7 @@ for i in range(1, 6):
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Gebruik nooit eval op vrije tekst van een gebruiker.</li><li>Test ook delen door nul en meerdere punten.</li></ul>
+          <ul class="tips"><li>Houd je podium overzichtelijk tijdens het testen.</li><li>Laat een blok zien wanneer er iets verandert.</li></ul>
         </section>
         </div>
 

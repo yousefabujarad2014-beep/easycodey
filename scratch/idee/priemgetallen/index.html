@@ -251,9 +251,10 @@
             <p>Begin met alle getallen van 2 tot en met de grens.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>grens = 50
-kandidaten = list(range(2, grens + 1))
-print(kandidaten)</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+zet [grens] op (50)
+zet [kandidaten] op (list(range(2, grens + 1)))
+zeg [kandidaten]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -264,13 +265,16 @@ print(kandidaten)</code></pre>
             <p>Voor elk priemgetal streep je alle veelvouden weg.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>for getal in range(2, int(grens ** 0.5) + 1):
-    if getal in kandidaten:
-        for veelvoud in range(getal * getal, grens + 1, getal):
-            if veelvoud in kandidaten:
-                kandidaten.remove(veelvoud)
-
-print(kandidaten)</code></pre>
+            <pre><code>voor elk [getal] in [range(2, getal van (grens ** 0.5) + 1)] {
+  als getal in kandidaten dan {
+    herhaal (getal * getal, grens + 1, getal) {
+      als veelvoud in kandidaten dan {
+        // kandidaten.remove(veelvoud)
+      }
+    }
+  }
+}
+zeg [kandidaten]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -281,8 +285,8 @@ print(kandidaten)</code></pre>
             <p>Toon hoeveel priemgetallen je hebt gevonden.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>print(&quot;Aantal:&quot;, len(kandidaten))
-print(&quot;Priemgetallen:&quot;, &quot;, &quot;.join(str(n) for n in kandidaten))</code></pre>
+            <pre><code>zeg [Aantal:&quot;, lengte van [kandidaten]]
+zeg [Priemgetallen:&quot;, &quot;, &quot;.join(tekst van (n) for n in kandidaten)]</code></pre>
           </div>
           </article>
             </div>
@@ -290,7 +294,7 @@ print(&quot;Priemgetallen:&quot;, &quot;, &quot;.join(str(n) for n in kandidaten
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Vergelijk de zeef met een simpele deler-test.</li><li>Probeer de grens 100000 en meet de tijd.</li></ul>
+          <ul class="tips"><li>Noteer eerst wat je verwacht te zien.</li><li>Vergelijk je uitkomst met een handmatige berekening.</li></ul>
         </section>
         </div>
 

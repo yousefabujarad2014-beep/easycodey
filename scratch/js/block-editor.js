@@ -19,6 +19,9 @@ function storageKey(project) {
 }
 
 function starterModel(project) {
+  if (Array.isArray(project?.blocks) && project.blocks.length) {
+    return JSON.parse(JSON.stringify({ blocks: project.blocks, vars: project.vars || ["score"] }));
+  }
   const hat = newBlock("whenflag");
   const say = newBlock("say");
   say.v.MSG = project ? `Ik ga ${project.title} maken!` : "Hallo van EasyCodey!";

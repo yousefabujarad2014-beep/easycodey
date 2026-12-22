@@ -251,23 +251,21 @@
             <p>Zwaartekracht verhoogt de valsnelheid. Een sprong zet de snelheid omlaag.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>import pygame
-
-pygame.init()
-scherm = pygame.display.set_mode((480, 640))
-klok = pygame.time.Clock()
-
-vogel = pygame.Rect(100, 300, 34, 34)
-snelheid = 0
-zwaartekracht = 0.5
-
-while True:
-    snelheid += zwaartekracht
-    vogel.y += snelheid
-    scherm.fill((110, 190, 255))
-    pygame.draw.rect(scherm, (255, 210, 60), vogel)
-    pygame.display.flip()
-    klok.tick(60)</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+// pygame.init()
+zet [scherm] op (pygame.display.set_mode((480, 640)))
+zet [klok] op (pygame.time.Clock())
+zet [vogel] op (pygame.Rect(100, 300, 34, 34))
+zet [snelheid] op (0)
+zet [zwaartekracht] op (0.5)
+herhaal tot True {
+  verander [snelheid] met (zwaartekracht)
+  // vogel.y += snelheid
+  // scherm.fill((110, 190, 255))
+  // pygame.draw.rect(scherm, (255, 210, 60), vogel)
+  // pygame.display.flip()
+  // klok.tick(60)
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -278,12 +276,15 @@ while True:
             <p>Bij een toetsaanslag krijgt de vogel een negatieve snelheid.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>for event in pygame.event.get():
-    if event.type == pygame.QUIT:
-        pygame.quit()
-        raise SystemExit
-    if event.type == pygame.KEYDOWN and event.key == pygame.K_SPACE:
-        snelheid = -8</code></pre>
+            <pre><code>voor elk [event] in [pygame.event.get()] {
+  als event.type == pygame.QUIT dan {
+    // pygame.quit()
+    // raise SystemExit
+  }
+  als event.type == pygame.KEYDOWN and event.key == pygame.K_SPACE dan {
+    zet [snelheid] op (-8)
+  }
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -294,23 +295,22 @@ while True:
             <p>Beweeg buizen naar links en tel een punt als de vogel er langs komt.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>buizen = [pygame.Rect(480, 200, 70, 260)]
-score = 0
-
-for buis in buizen:
-    buis.x -= 3
-    pygame.draw.rect(scherm, (80, 170, 80), buis)
-
-    if vogel.colliderect(buis) or vogel.bottom &gt;= 640:
-        print(&quot;Game over. Score:&quot;, score)
-        break
-
-    if not hasattr(buis, &quot;geteld&quot;) and buis.right &lt; vogel.left:
-        score += 1
-        buis.geteld = True
-
-if buizen and buizen[-1].x &lt; 240:
-    buizen.append(pygame.Rect(480, 150, 70, 220))</code></pre>
+            <pre><code>zet [buizen] op ([pygame.Rect(480, 200, 70, 260)])
+zet [score] op (0)
+voor elk [buis] in [buizen] {
+  // buis.x -= 3
+  // pygame.draw.rect(scherm, (80, 170, 80), buis)
+  als vogel.colliderect(buis) or vogel.bottom &gt;= 640 dan {
+    zeg [Game over. Score:&quot;, score]
+    stop dit script
+  }
+  als not hasattr(buis, &quot;geteld&quot;) and buis.right &lt; vogel.left dan {
+    verander [score] met (1)
+    // buis.geteld = True
+  }
+}
+als buizen and buizen[-1].x &lt; 240 dan {
+  voeg [pygame.Rect(480, 150, 70, 220)] toe aan [buizen]</code></pre>
           </div>
           </article>
             </div>
@@ -318,7 +318,7 @@ if buizen and buizen[-1].x &lt; 240:
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Begin zonder buizen en test eerst alleen de sprong.</li><li>Gebruik een lijst met dictionaries voor buisposities.</li></ul>
+          <ul class="tips"><li>Test je spel eerst met een korte ronde.</li><li>Laat je script stoppen als het spel afgelopen is.</li></ul>
         </section>
         </div>
 

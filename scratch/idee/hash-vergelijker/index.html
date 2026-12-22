@@ -251,12 +251,10 @@
             <p>Een hash is een vaste vingerafdruk van je invoer.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>import hashlib
-
-def sha256(tekst):
-    return hashlib.sha256(tekst.encode()).hexdigest()
-
-print(sha256(&quot;appel&quot;))</code></pre>
+            <pre><code>wanneer ik [sha256] ontvang {
+  zend [hashlib.sha256(tekst.encode()).hexdigest()]
+}
+zeg [sha256(&quot;appel&quot;)]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -267,8 +265,8 @@ print(sha256(&quot;appel&quot;))</code></pre>
             <p>Kleine verschillen geven een compleet andere hash.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>print(sha256(&quot;appel&quot;))
-print(sha256(&quot;Appel&quot;))</code></pre>
+            <pre><code>zeg [sha256(&quot;appel&quot;)]
+zeg [sha256(&quot;Appel&quot;)]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -279,14 +277,12 @@ print(sha256(&quot;Appel&quot;))</code></pre>
             <p>Door een willekeurige salt toe te voegen wordt elke hash anders.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>import secrets
-
-def met_salt(wachtwoord):
-    salt = secrets.token_hex(8)
-    hashwaarde = hashlib.sha256((salt + wachtwoord).encode()).hexdigest()
-    return f&quot;{salt}${hashwaarde}&quot;
-
-print(met_salt(&quot;appel&quot;))</code></pre>
+            <pre><code>wanneer ik [met_salt] ontvang {
+  zet [salt] op (secrets.token_hex(8))
+  zet [hashwaarde] op (hashlib.sha256((salt + wachtwoord).encode()).hexdigest())
+  zend [f&quot;{salt}${hashwaarde}]
+}
+zeg [met_salt(&quot;appel&quot;)]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -297,10 +293,11 @@ print(met_salt(&quot;appel&quot;))</code></pre>
             <p>Bewaar de salt en hash samen en vergelijk opnieuw.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>def controleer(wachtwoord, opgeslagen):
-    salt, oude_hash = opgeslagen.split(&quot;$&quot;)
-    nieuwe_hash = hashlib.sha256((salt + wachtwoord).encode()).hexdigest()
-    return nieuwe_hash == oude_hash</code></pre>
+            <pre><code>wanneer ik [controleer] ontvang {
+  // salt, oude_hash = opgeslagen.split(&quot;$&quot;)
+  zet [nieuwe_hash] op (hashlib.sha256((salt + wachtwoord).encode()).hexdigest())
+  zend [nieuwe_hash == oude_hash]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -311,10 +308,11 @@ print(met_salt(&quot;appel&quot;))</code></pre>
             <p>Voor wachtwoorden is een langzame hash met veel iteraties beter.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>def pbkdf2(wachtwoord, salt):
-    return hashlib.pbkdf2_hmac(
-        &quot;sha256&quot;, wachtwoord.encode(), salt.encode(), 200_000
-    ).hex()</code></pre>
+            <pre><code>wanneer ik [pbkdf2] ontvang {
+  zend [hashlib.pbkdf2_hmac(]
+    // &quot;sha256&quot;, wachtwoord.encode(), salt.encode(), 200_000
+  // ).hex()
+}</code></pre>
           </div>
           </article>
             </div>
@@ -322,7 +320,7 @@ print(met_salt(&quot;appel&quot;))</code></pre>
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Gebruik hashes om te controleren, niet om tekst terug te lezen.</li><li>Voor echte wachtwoorden gebruik je een gespecialiseerde library of PBKDF2/argon2.</li></ul>
+          <ul class="tips"><li>Gebruik dit alleen op systemen waarvoor je toestemming hebt.</li><li>Deel nooit een wachtwoord via een zeg-blok.</li></ul>
         </section>
         </div>
 

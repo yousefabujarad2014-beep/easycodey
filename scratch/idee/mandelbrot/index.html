@@ -251,15 +251,17 @@
             <p>Herhaal de formule z = z*z + c en kijk of z ontsnapt.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>def in_mandelbrot(c, max_iter=30):
-    z = 0
-    for _ in range(max_iter):
-        z = z * z + c
-        if abs(z) &gt; 2:
-            return False
-    return True
-
-print(in_mandelbrot(0))</code></pre>
+            <pre><code>wanneer ik [in_mandelbrot] ontvang {
+  zet [z] op (0)
+  herhaal (max_iter) {
+    zet [z] op (z * z + c)
+    als abs(z) &gt; 2 dan {
+      zend [False]
+    }
+  }
+  zend [True]
+}
+zeg [in_mandelbrot(0)]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -270,12 +272,14 @@ print(in_mandelbrot(0))</code></pre>
             <p>Loop over een rooster en print een teken voor elk punt.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>for y in range(-12, 13):
-    rij = &quot;&quot;
-    for x in range(-39, 21):
-        c = complex(x / 20, y / 10)
-        rij += &quot;#&quot; if in_mandelbrot(c) else &quot; &quot;
-    print(rij)</code></pre>
+            <pre><code>herhaal (-12, 13) {
+  zet [rij] op ()
+  herhaal (-39, 21) {
+    zet [c] op (complex(x / 20, y / 10))
+    verander [rij] met (#&quot; if in_mandelbrot(c) else &quot;)
+  }
+  zeg [rij]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -286,12 +290,14 @@ print(in_mandelbrot(0))</code></pre>
             <p>Vergroot het aantal iteraties en het bereik voor meer detail.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>for y in range(-20, 21):
-    rij = &quot;&quot;
-    for x in range(-60, 21):
-        c = complex(x / 30 - 0.5, y / 15)
-        rij += &quot;#&quot; if in_mandelbrot(c, 60) else &quot; &quot;
-    print(rij)</code></pre>
+            <pre><code>herhaal (-20, 21) {
+  zet [rij] op ()
+  herhaal (-60, 21) {
+    zet [c] op (complex(x / 30 - 0.5, y / 15))
+    verander [rij] met (#&quot; if in_mandelbrot(c, 60) else &quot;)
+  }
+  zeg [rij]
+}</code></pre>
           </div>
           </article>
             </div>
@@ -299,7 +305,7 @@ print(in_mandelbrot(0))</code></pre>
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Gebruik matplotlib voor een kleurenversie.</li><li>Zoom in op een interessant randgebied.</li></ul>
+          <ul class="tips"><li>Noteer eerst wat je verwacht te zien.</li><li>Vergelijk je uitkomst met een handmatige berekening.</li></ul>
         </section>
         </div>
 

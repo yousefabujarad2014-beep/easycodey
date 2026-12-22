@@ -252,18 +252,19 @@
             <p>Een while True-loop toont steeds hetzelfde menu. Met break stop je het programma. Zo werkt bijna elke terminal-app.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>taken = []
-
-while True:
-    print()
-    print(&quot;1. Taken bekijken&quot;)
-    print(&quot;2. Taak toevoegen&quot;)
-    print(&quot;3. Stoppen&quot;)
-    keuze = input(&quot;Kies: &quot;)
-
-    if keuze == &quot;3&quot;:
-        print(&quot;Tot de volgende keer!&quot;)
-        break</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+zet [taken] op ([])
+herhaal tot True {
+  zeg []
+  zeg [1. Taken bekijken]
+  zeg [2. Taak toevoegen]
+  zeg [3. Stoppen]
+  zet [keuze] op (vraag [Kies:])
+  als keuze == &quot;3 dan {
+    zeg [Tot de volgende keer!]
+    stop dit script
+  }
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -274,12 +275,16 @@ while True:
             <p>enumerate() geeft bij elk item ook een nummer. Met start=1 begin je bij 1 in plaats van 0, dat leest prettiger.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>if keuze == &quot;1&quot;:
-    if not taken:
-        print(&quot;Je lijst is nog leeg.&quot;)
-    else:
-        for nummer, taak in enumerate(taken, start=1):
-            print(nummer, &quot;-&quot;, taak)</code></pre>
+            <pre><code>als keuze == &quot;1 dan {
+  als not taken dan {
+    zeg [Je lijst is nog leeg.]
+  }
+  anders {
+    // for nummer, taak in enumerate(taken, start=1):
+      zeg [nummer, &quot;-&quot;, taak]
+    }
+  }
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -290,11 +295,13 @@ while True:
             <p>Vraag om de tekst en voeg die toe met append(). Een lege invoer sla je over, anders krijg je lege regels in je lijst.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>if keuze == &quot;2&quot;:
-    nieuwe_taak = input(&quot;Wat wil je doen? &quot;).strip()
-    if nieuwe_taak:
-        taken.append(nieuwe_taak)
-        print(&quot;Toegevoegd!&quot;)</code></pre>
+            <pre><code>als keuze == &quot;2 dan {
+  zet [nieuwe_taak] op (vraag [Wat wil je doen? &quot;).strip(])
+  als nieuwe_taak dan {
+    voeg [nieuwe_taak] toe aan [taken]
+    zeg [Toegevoegd!]
+  }
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -302,16 +309,19 @@ while True:
               <span class="step-num">Stap 4</span>
               <h3 class="step-title">Verwijder een taak</h3>
             </div>
-            <p>De speler kiest een nummer. In Python begint een lijst bij 0, dus trek je 1 af. Controleer eerst of het nummer wel bestaat.</p>
+            <p>De speler kiest een nummer. In Scratch begint een lijst bij 0, dus trek je 1 af. Controleer eerst of het nummer wel bestaat.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>if keuze == &quot;4&quot;:
-    nummer = int(input(&quot;Welk nummer verwijderen? &quot;))
-    if 1 &lt;= nummer &lt;= len(taken):
-        verwijderd = taken.pop(nummer - 1)
-        print(&quot;Verwijderd:&quot;, verwijderd)
-    else:
-        print(&quot;Dat nummer bestaat niet.&quot;)</code></pre>
+            <pre><code>als keuze == &quot;4 dan {
+  zet [nummer] op (getal van (vraag (&quot;Welk nummer verwijderen? &quot;)))
+  als 1 &lt;= nummer &lt;= lengte van [taken] dan {
+    zet [verwijderd] op (taken.pop(nummer - 1))
+    zeg [Verwijderd:&quot;, verwijderd]
+  }
+  anders {
+    zeg [Dat nummer bestaat niet.]
+  }
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -322,18 +332,16 @@ while True:
             <p>Met json.dump() schrijf je de lijst naar een bestand en met json.load() lees je hem terug. Bij de start van je programma laad je de lijst, zodat je verder kunt waar je gebleven was.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>import json
-from pathlib import Path
-
-bestand = Path(&quot;taken.json&quot;)
-
-if bestand.exists():
-    taken = json.loads(bestand.read_text(encoding=&quot;utf-8&quot;))
-else:
-    taken = []
-
-# ... na elke wijziging:
-bestand.write_text(json.dumps(taken, indent=2, ensure_ascii=False), encoding=&quot;utf-8&quot;)</code></pre>
+            <pre><code>zet [bestand] op (Path(&quot;taken.json&quot;))
+als bestand.exists() dan {
+  zet [taken] op (json.loads(bestand.read_text(encoding=&quot;utf-8&quot;)))
+}
+anders {
+  zet [taken] op ([])
+}
+// ... na elke wijziging:
+}
+// bestand.write_text(json.dumps(taken, indent=2, ensure_ascii=False), enco</code></pre>
           </div>
           </article>
             </div>
@@ -341,7 +349,7 @@ bestand.write_text(json.dumps(taken, indent=2, ensure_ascii=False), encoding=&qu
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Gebruik strip() op invoer zodat spaties aan het begin en eind verdwijnen.</li><li>Voeg een optie &#39;klaar&#39; toe met een aparte lijst voor afgeronde taken.</li><li>Maak van de menu-acties losse functies zodra je code langer wordt.</li></ul>
+          <ul class="tips"><li>Maak een kopie van je script voordat je het aanpast.</li><li>Test met kleine getallen zodat je fouten snel ziet.</li></ul>
         </section>
         </div>
 

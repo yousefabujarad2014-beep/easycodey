@@ -251,12 +251,13 @@
             <p>Een paar levende cellen is genoeg om te beginnen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>grootte = 12
-grid = [[0 for _ in range(grootte)] for _ in range(grootte)]
-grid[5][5] = grid[5][6] = grid[5][7] = 1
-
-for rij in grid:
-    print(&quot;&quot;.join(&quot;█&quot; if cel else &quot;·&quot; for cel in rij))</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+zet [grootte] op (12)
+zet [grid] op ([[0 for _ in range(grootte)] for _ in range(grootte)])
+// grid[5][5] = grid[5][6] = grid[5][7] = 1
+voor elk [rij] in [grid] {
+  zeg [&quot;.join(&quot;█&quot; if cel else &quot;·&quot; for cel in rij)]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -267,16 +268,20 @@ for rij in grid:
             <p>Elke cel kijkt naar de acht omliggende cellen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>def buren(rij, kolom):
-    totaal = 0
-    for dr in (-1, 0, 1):
-        for dk in (-1, 0, 1):
-            if dr == 0 and dk == 0:
-                continue
-            r, k = rij + dr, kolom + dk
-            if 0 &lt;= r &lt; grootte and 0 &lt;= k &lt; grootte:
-                totaal += grid[r][k]
-    return totaal</code></pre>
+            <pre><code>wanneer ik [buren] ontvang {
+  zet [totaal] op (0)
+  voor elk [dr] in [(-1, 0, 1)] {
+    voor elk [dk] in [(-1, 0, 1)] {
+      als dr == 0 and dk == 0 dan {
+      }
+      // r, k = rij + dr, kolom + dk
+      als 0 &lt;= r &lt; grootte and 0 &lt;= k &lt; grootte dan {
+        verander [totaal] met (grid[r][k])
+      }
+    }
+  }
+  zend [totaal]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -287,20 +292,22 @@ for rij in grid:
             <p>Pas de drie regels toe en print het nieuwe grid.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>def volgende():
-    nieuw = [[0] * grootte for _ in range(grootte)]
-    for rij in range(grootte):
-        for kolom in range(grootte):
-            aantal = buren(rij, kolom)
-            if grid[rij][kolom] == 1 and aantal in (2, 3):
-                nieuw[rij][kolom] = 1
-            elif grid[rij][kolom] == 0 and aantal == 3:
-                nieuw[rij][kolom] = 1
-    return nieuw
-
-grid = volgende()
-for rij in grid:
-    print(&quot;&quot;.join(&quot;█&quot; if cel else &quot;·&quot; for cel in rij))</code></pre>
+            <pre><code>wanneer ik [volgende] ontvang {
+  zet [nieuw] op ([[0] * grootte for _ in range(grootte)])
+  herhaal (grootte) {
+    herhaal (grootte) {
+      zet [aantal] op (buren(rij, kolom))
+      als grid[rij][kolom] == 1 and aantal in (2, 3) dan {
+        // nieuw[rij][kolom] = 1
+      }
+      anders als grid[rij][kolom] == 0 and aantal == 3 dan {
+        // nieuw[rij][kolom] = 1
+      }
+    }
+  }
+  zend [nieuw]
+}
+zet [grid] op (volgende())</code></pre>
           </div>
           </article>
             </div>
@@ -308,7 +315,7 @@ for rij in grid:
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Begin met een blok, een knipperlicht en een glider.</li><li>Maak een oneindig grid met wrap-around randen.</li></ul>
+          <ul class="tips"><li>Test je spel eerst met een korte ronde.</li><li>Laat je script stoppen als het spel afgelopen is.</li></ul>
         </section>
         </div>
 

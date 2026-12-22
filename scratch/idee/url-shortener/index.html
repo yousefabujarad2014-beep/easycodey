@@ -246,19 +246,18 @@
           <article class="static-step" id="stap-1">
             <div class="static-step-head">
               <span class="step-num">Stap 1</span>
-              <h3 class="step-title">Maak een korte code</h3>
+              <h3 class="step-title">Maak een korte blokken</h3>
             </div>
-            <p>Gebruik letters en cijfers om een unieke code te maken.</p>
+            <p>Gebruik letters en cijfers om een unieke blokken te maken.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>import random
-import string
-
-def maak_code(lengte=6):
-    tekens = string.ascii_letters + string.digits
-    return &quot;&quot;.join(random.choice(tekens) for _ in range(lengte))
-
-print(maak_code())</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+willekeurig van (1) tot (10)
+wanneer ik [maak_code] ontvang {
+  zet [tekens] op (string.ascii_letters + string.digits)
+  zend [&quot;.join(random.choice(tekens) for _ in range(lengte))]
+}
+zeg [maak_code()]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -266,26 +265,25 @@ print(maak_code())</code></pre>
               <span class="step-num">Stap 2</span>
               <h3 class="step-title">Bewaar de link</h3>
             </div>
-            <p>Een dictionary koppelt de korte code aan de lange URL.</p>
+            <p>Een dictionary koppelt de korte blokken aan de lange URL.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>links = {}
-
-@app.route(&quot;/&quot;, methods=[&quot;GET&quot;, &quot;POST&quot;])
-def home():
-    korte_link = &quot;&quot;
-    if request.method == &quot;POST&quot;:
-        url = request.form.get(&quot;url&quot;, &quot;&quot;).strip()
-        code = maak_code()
-        links[code] = url
-        korte_link = f&quot;http://localhost:5000/{code}&quot;
-    return f&quot;&quot;&quot;
-      &lt;form method=&quot;post&quot;&gt;
-        &lt;input name=&quot;url&quot; placeholder=&quot;https://...&quot; required&gt;
-        &lt;button&gt;Verkort&lt;/button&gt;
-      &lt;/form&gt;
-      &lt;p&gt;{korte_link}&lt;/p&gt;
-    &quot;&quot;&quot;</code></pre>
+            <pre><code>zet [links] op ({})
+// @app.route(&quot;/&quot;, methods=[&quot;GET&quot;, &quot;POST&quot;])
+wanneer ik [home] ontvang {
+  zet [korte_link] op ()
+  als request.method == &quot;POST dan {
+    zet [url] op (request.form.get(&quot;url&quot;, &quot;&quot;).strip())
+    zet [code] op (maak_code())
+    // links[code] = url
+    zet [korte_link] op (f&quot;http://localhost:5000/{code})
+  }
+  zend [f&quot;&quot;]
+  // &lt;form method=&quot;post&quot;&gt;
+    // &lt;input name=&quot;url&quot; placeholder=&quot;https://...&quot; required&gt;
+    // &lt;button&gt;Verkort&lt;/button&gt;
+  // &lt;/form&gt;
+  // &lt;p&gt;{korte_link}&lt;/p&gt;</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -293,17 +291,17 @@ def home():
               <span class="step-num">Stap 3</span>
               <h3 class="step-title">Verwijs door</h3>
             </div>
-            <p>De route leest de code en stuurt de browser naar de opgeslagen URL.</p>
+            <p>De route leest de blokken en stuurt de browser naar de opgeslagen URL.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>from flask import redirect
-
-@app.route(&quot;/&lt;code&gt;&quot;)
-def doorsturen(code):
-    url = links.get(code)
-    if not url:
-        return &quot;Onbekende link&quot;, 404
-    return redirect(url)</code></pre>
+            <pre><code>// @app.route(&quot;/&lt;code&gt;&quot;)
+wanneer ik [doorsturen] ontvang {
+  zet [url] op (links.get(code))
+  als not url dan {
+    zend [Onbekende link&quot;, 404]
+  }
+  zend [redirect(url)]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -314,11 +312,10 @@ def doorsturen(code):
             <p>Controleer of de invoer met http:// of https:// begint voordat je hem opslaat.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>from urllib.parse import urlparse
-
-def geldige_url(url):
-    parsed = urlparse(url)
-    return parsed.scheme in (&quot;http&quot;, &quot;https&quot;) and bool(parsed.netloc)</code></pre>
+            <pre><code>wanneer ik [geldige_url] ontvang {
+  zet [parsed] op (urlparse(url))
+  zend [parsed.scheme in (&quot;http&quot;, &quot;https&quot;) and bool(parsed.netloc)]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -329,10 +326,11 @@ def geldige_url(url):
             <p>Een beheerpagina maakt je project makkelijker te testen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>@app.route(&quot;/links&quot;)
-def overzicht():
-    regels = &quot;&quot;.join(f&quot;&lt;li&gt;{code} → {url}&lt;/li&gt;&quot; for code, url in links.items())
-    return f&quot;&lt;h1&gt;Alle links&lt;/h1&gt;&lt;ul&gt;{regels}&lt;/ul&gt;&quot;</code></pre>
+            <pre><code>// @app.route(&quot;/links&quot;)
+wanneer ik [overzicht] ontvang {
+  zet [regels] op (&quot;.join(f&quot;&lt;li&gt;{code} → {url}&lt;/li&gt;&quot; for code, url in links.items()))
+  zend [f&quot;&lt;h1&gt;Alle links&lt;/h1&gt;&lt;ul&gt;{regels}&lt;/ul&gt;]
+}</code></pre>
           </div>
           </article>
             </div>
@@ -340,7 +338,7 @@ def overzicht():
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Gebruik geen echte wachtwoorden of privélinks in je testdata.</li><li>Een echte dienst zou links in een database opslaan.</li></ul>
+          <ul class="tips"><li>Gebruik zeg-blokken om te tonen wat er gebeurt.</li><li>Bouw eerst één onderdeel en voeg daarna de rest toe.</li></ul>
         </section>
         </div>
 

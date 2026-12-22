@@ -251,11 +251,12 @@
             <p>Hoogte, snelheid en tijd beginnen bij nul.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>hoogte = 100.0
-snelheid = 0.0
-tijd = 0.0
-G = 9.81
-dt = 0.05</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+zet [hoogte] op (100.0)
+zet [snelheid] op (0.0)
+zet [tijd] op (0.0)
+zet [G] op (9.81)
+zet [dt] op (0.05)</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -266,13 +267,13 @@ dt = 0.05</code></pre>
             <p>Versnel en werk de positie bij.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>hoogtepunten = []
-
-while hoogte &gt; 0:
-    snelheid += G * dt
-    hoogte -= snelheid * dt
-    tijd += dt
-    hoogtepunten.append((tijd, max(0, hoogte)))</code></pre>
+            <pre><code>zet [hoogtepunten] op ([])
+herhaal tot hoogte &gt; 0 {
+  verander [snelheid] met (G * dt)
+  // hoogte -= snelheid * dt
+  verander [tijd] met (dt)
+  voeg [(tijd, max(0, hoogte))] toe aan [hoogtepunten]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -283,10 +284,8 @@ while hoogte &gt; 0:
             <p>De theoretische valtijd is wortel van 2h/g.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>import math
-
-theorie = math.sqrt(2 * 100 / G)
-print(f&quot;Simulatie: {tijd:.2f} s, theorie: {theorie:.2f} s&quot;)</code></pre>
+            <pre><code>zet [theorie] op (math.sqrt(2 * 100 / G))
+zeg [f&quot;Simulatie: {tijd:.2f} s, theorie: {theorie:.2f} s]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -297,8 +296,12 @@ print(f&quot;Simulatie: {tijd:.2f} s, theorie: {theorie:.2f} s&quot;)</code></pr
             <p>Print een eenvoudige tekstgrafiek of gebruik matplotlib.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>for t, h in hoogtepunten[::20]:
-    print(f&quot;{t:4.1f}s &quot; + &quot;#&quot; * int(h // 5))</code></pre>
+            <pre><code>zet [score] op (0)
+herhaal (10) {
+  beweeg (10) stappen
+  verander [score] met (1)
+}
+zeg [score]</code></pre>
           </div>
           </article>
             </div>
@@ -306,7 +309,7 @@ print(f&quot;Simulatie: {tijd:.2f} s, theorie: {theorie:.2f} s&quot;)</code></pr
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Kleinere tijdstappen geven een nauwkeuriger resultaat.</li><li>Vergelijk altijd met een handmatige berekening.</li></ul>
+          <ul class="tips"><li>Noteer eerst wat je verwacht te zien.</li><li>Vergelijk je uitkomst met een handmatige berekening.</li></ul>
         </section>
         </div>
 

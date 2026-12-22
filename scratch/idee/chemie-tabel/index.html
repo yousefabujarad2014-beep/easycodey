@@ -251,12 +251,8 @@
             <p>Koppel elk symbool aan naam en atoomnummer.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>elementen = {
-    &quot;H&quot;: (&quot;Waterstof&quot;, 1),
-    &quot;He&quot;: (&quot;Helium&quot;, 2),
-    &quot;O&quot;: (&quot;Zuurstof&quot;, 8),
-    &quot;C&quot;: (&quot;Koolstof&quot;, 6),
-}</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+zeg [Periodiek systeem]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -267,13 +263,14 @@
             <p>Vraag om een symbool en toon de gegevens.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>symbool = input(&quot;Symbool: &quot;).capitalize()
-
-if symbool in elementen:
-    naam, nummer = elementen[symbool]
-    print(f&quot;{naam} heeft atoomnummer {nummer}.&quot;)
-else:
-    print(&quot;Onbekend element.&quot;)</code></pre>
+            <pre><code>zet [symbool] op (vraag [Symbool: &quot;).capitalize(])
+als symbool in elementen dan {
+  // naam, nummer = elementen[symbool]
+  zeg [f&quot;{naam} heeft atoomnummer {nummer}.]
+}
+anders {
+  zeg [Onbekend element.]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -284,18 +281,16 @@ else:
             <p>Tel de atoommassa&#39;s van de elementen in een formule.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>massa = {&quot;H&quot;: 1.008, &quot;C&quot;: 12.011, &quot;O&quot;: 15.999}
-
-formule = &quot;H2O&quot;
-totaal = 0
-
-for deel in formule.split():
-    pass
-
-for symbool, aantal in [(&quot;H&quot;, 2), (&quot;O&quot;, 1)]:
-    totaal += massa[symbool] * aantal
-
-print(f&quot;Molaire massa van water: {totaal:.2f} g/mol&quot;)</code></pre>
+            <pre><code>zet [massa] op ({&quot;H&quot;: 1.008, &quot;C&quot;: 12.011, &quot;O&quot;: 15.999})
+zet [formule] op (H2O)
+zet [totaal] op (0)
+voor elk [deel] in [formule.split()] {
+  // pass
+}
+// for symbool, aantal in [(&quot;H&quot;, 2), (&quot;O&quot;, 1)]:
+  verander [totaal] met (massa[symbool] * aantal)
+}
+zeg [f&quot;Molaire massa van water: {totaal:.2f} g/mol]</code></pre>
           </div>
           </article>
             </div>
@@ -303,7 +298,7 @@ print(f&quot;Molaire massa van water: {totaal:.2f} g/mol&quot;)</code></pre>
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Breid de database uit met alle elementen.</li><li>Parse een formule zoals C6H12O6 echt.</li></ul>
+          <ul class="tips"><li>Noteer eerst wat je verwacht te zien.</li><li>Vergelijk je uitkomst met een handmatige berekening.</li></ul>
         </section>
         </div>
 

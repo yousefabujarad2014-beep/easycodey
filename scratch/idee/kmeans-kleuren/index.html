@@ -232,7 +232,7 @@
         <div class="detail-main">
           <section class="panel">
             <h2><span class="h2-num">1</span> Waar gaat dit over?</h2>
-            <p>Je leert k-means stap voor stap: punten toewijzen, gemiddelden berekenen en herhalen. Je gebruikt alleen Python en Pillow.</p>
+            <p>Je leert k-means stap voor stap: punten toewijzen, gemiddelden berekenen en herhalen. Je gebruikt alleen Scratch en Pillow.</p>
           </section>
 
           <section class="panel">
@@ -251,12 +251,11 @@
             <p>Verklein de foto zodat het algoritme snel blijft.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>from PIL import Image
-
-foto = Image.open(&quot;foto.jpg&quot;).convert(&quot;RGB&quot;)
-foto.thumbnail((120, 120))
-pixels = list(foto.getdata())
-print(len(pixels))</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+zet [foto] op (Image.open(&quot;foto.jpg&quot;).convert(&quot;RGB&quot;))
+// foto.thumbnail((120, 120))
+zet [pixels] op (list(foto.getdata()))
+zeg [lengte van [pixels]]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -267,12 +266,11 @@ print(len(pixels))</code></pre>
             <p>Kies willekeurige pixels als beginnende clusters.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>import random
-
-def afstand(a, b):
-    return sum((x - y) ** 2 for x, y in zip(a, b))
-
-centra = random.sample(pixels, 5)</code></pre>
+            <pre><code>willekeurig van (1) tot (10)
+wanneer ik [afstand] ontvang {
+  zend [sum((x - y) ** 2 for x, y in zip(a, b))]
+}
+zet [centra] op (random.sample(pixels, 5))</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -283,12 +281,14 @@ centra = random.sample(pixels, 5)</code></pre>
             <p>Elke pixel hoort bij het dichtstbijzijnde centrum.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>def wijs_toe(pixels, centra):
-    groepen = [[] for _ in centra]
-    for pixel in pixels:
-        index = min(range(len(centra)), key=lambda i: afstand(pixel, centra[i]))
-        groepen[index].append(pixel)
-    return groepen</code></pre>
+            <pre><code>wanneer ik [wijs_toe] ontvang {
+  zet [groepen] op ([[] for _ in centra])
+  voor elk [pixel] in [pixels] {
+    zet [index] op (min(range(lengte van [centra]), key=lambda i: afstand(pixel, centra[i])))
+    // groepen[index].append(pixel)
+  }
+  zend [groepen]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -299,14 +299,16 @@ centra = random.sample(pixels, 5)</code></pre>
             <p>Het gemiddelde van een groep wordt het nieuwe centrum.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>def nieuwe_centra(groepen):
-    resultaat = []
-    for groep in groepen:
-        if not groep:
-            resultaat.append(random.choice(pixels))
-            continue
-        resultaat.append(tuple(sum(kanaal) // len(groep) for kanaal in zip(*groep)))
-    return resultaat</code></pre>
+            <pre><code>wanneer ik [nieuwe_centra] ontvang {
+  zet [resultaat] op ([])
+  voor elk [groep] in [groepen] {
+    als not groep dan {
+      voeg [random.choice(pixels)] toe aan [resultaat]
+    }
+    voeg [tuple(sum(kanaal) // lengte van [groep] for kanaal in zip(*groep))] toe aan [resultaat]
+  }
+  zend [resultaat]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -317,12 +319,13 @@ centra = random.sample(pixels, 5)</code></pre>
             <p>Na enkele rondes krijg je de dominante kleuren.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>for _ in range(8):
-    groepen = wijs_toe(pixels, centra)
-    centra = nieuwe_centra(groepen)
-
-for kleur in centra:
-    print(&quot;#{:02x}{:02x}{:02x}&quot;.format(*kleur))</code></pre>
+            <pre><code>herhaal (8) {
+  zet [groepen] op (wijs_toe(pixels, centra))
+  zet [centra] op (nieuwe_centra(groepen))
+}
+voor elk [kleur] in [centra] {
+  zeg [#{:02x}{:02x}{:02x}&quot;.format(*kleur)]
+}</code></pre>
           </div>
           </article>
             </div>
@@ -330,7 +333,7 @@ for kleur in centra:
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Gebruik een kleine afbeelding; k-means is rekenintensief.</li><li>Vaste random seeds maken je resultaat reproduceerbaar.</li></ul>
+          <ul class="tips"><li>Teken eerst één voorbeeld uit met blokken.</li><li>Controleer het resultaat met een handmatig voorbeeld.</li></ul>
         </section>
         </div>
 

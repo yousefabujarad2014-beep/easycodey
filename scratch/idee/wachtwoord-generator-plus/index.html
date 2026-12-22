@@ -251,12 +251,11 @@
             <p>Gebruik een brede set tekens.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>import string
-
-letters = string.ascii_letters
-cijfers = string.digits
-symbolen = &quot;!@#$%^&amp;*()-_=+&quot;
-alles = letters + cijfers + symbolen</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+zet [letters] op (string.ascii_letters)
+zet [cijfers] op (string.digits)
+zet [symbolen] op (!@#$%^&amp;*()-_=+)
+zet [alles] op (letters + cijfers + symbolen)</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -267,12 +266,10 @@ alles = letters + cijfers + symbolen</code></pre>
             <p>secrets.choice is gemaakt voor beveiliging.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>import secrets
-
-def maak_wachtwoord(lengte=16):
-    return &quot;&quot;.join(secrets.choice(alles) for _ in range(lengte))
-
-print(maak_wachtwoord())</code></pre>
+            <pre><code>wanneer ik [maak_wachtwoord] ontvang {
+  zend [&quot;.join(secrets.choice(alles) for _ in range(lengte))]
+}
+zeg [maak_wachtwoord()]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -283,17 +280,19 @@ print(maak_wachtwoord())</code></pre>
             <p>Zorg dat elk type teken minstens één keer voorkomt.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>def sterk_wachtwoord(lengte=16):
-    if lengte &lt; 8:
-        raise ValueError(&quot;Gebruik minimaal 8 tekens&quot;)
-    wachtwoord = [
-        secrets.choice(letters),
-        secrets.choice(cijfers),
-        secrets.choice(symbolen),
-    ]
-    wachtwoord += [secrets.choice(alles) for _ in range(lengte - 3)]
-    secrets.SystemRandom().shuffle(wachtwoord)
-    return &quot;&quot;.join(wachtwoord)</code></pre>
+            <pre><code>wanneer ik [sterk_wachtwoord] ontvang {
+  als lengte &lt; 8 dan {
+    // raise ValueError(&quot;Gebruik minimaal 8 tekens&quot;)
+  }
+  zet [wachtwoord] op ([)
+    // secrets.choice(letters),
+    // secrets.choice(cijfers),
+    // secrets.choice(symbolen),
+  // ]
+  verander [wachtwoord] met ([secrets.choice(alles) for _ in range(lengte - 3)])
+  // secrets.SystemRandom().shuffle(wachtwoord)
+  zend [&quot;.join(wachtwoord)]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -304,12 +303,13 @@ print(maak_wachtwoord())</code></pre>
             <p>Geef een ruwe indicatie op basis van lengte en variatie.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>def sterkte(wachtwoord):
-    score = len(wachtwoord)
-    score += any(c.isupper() for c in wachtwoord)
-    score += any(c.isdigit() for c in wachtwoord)
-    score += any(c in symbolen for c in wachtwoord)
-    return &quot;sterk&quot; if score &gt;= 20 else &quot;redelijk&quot;</code></pre>
+            <pre><code>wanneer ik [sterkte] ontvang {
+  zet [score] op (lengte van [wachtwoord])
+  verander [score] met (any(c.isupper() for c in wachtwoord))
+  verander [score] met (any(c.isdigit() for c in wachtwoord))
+  verander [score] met (any(c in symbolen for c in wachtwoord))
+  zend [sterk&quot; if score &gt;= 20 else &quot;redelijk]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -320,9 +320,10 @@ print(maak_wachtwoord())</code></pre>
             <p>Genereer een lijst voor meerdere accounts.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>for _ in range(5):
-    wachtwoord = sterk_wachtwoord(20)
-    print(wachtwoord, sterkte(wachtwoord))</code></pre>
+            <pre><code>herhaal (5) {
+  zet [wachtwoord] op (sterk_wachtwoord(20))
+  zeg [wachtwoord, sterkte(wachtwoord)]
+}</code></pre>
           </div>
           </article>
             </div>
@@ -330,7 +331,7 @@ print(maak_wachtwoord())</code></pre>
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Gebruik nooit random.choice voor wachtwoorden.</li><li>Bewaar gegenereerde wachtwoorden in een wachtwoordmanager.</li></ul>
+          <ul class="tips"><li>Maak een kopie van je script voordat je het aanpast.</li><li>Test met kleine getallen zodat je fouten snel ziet.</li></ul>
         </section>
         </div>
 

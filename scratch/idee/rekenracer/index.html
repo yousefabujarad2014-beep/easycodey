@@ -251,11 +251,10 @@
             <p>Onthoud de starttijd en bereken de resterende seconden.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>import time
-
-start = time.time()
-LIMIET = 60
-score = 0</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+zet [start] op (time.time())
+zet [LIMIET] op (60)
+zet [score] op (0)</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -266,17 +265,19 @@ score = 0</code></pre>
             <p>Kies een bewerking en twee getallen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>import random
-
-def som():
-    a = random.randint(1, 20)
-    b = random.randint(1, 20)
-    bewerking = random.choice([&quot;+&quot;, &quot;-&quot;, &quot;*&quot;])
-    if bewerking == &quot;+&quot;:
-        return f&quot;{a} + {b}&quot;, a + b
-    if bewerking == &quot;-&quot;:
-        return f&quot;{a} - {b}&quot;, a - b
-    return f&quot;{a} x {b}&quot;, a * b</code></pre>
+            <pre><code>willekeurig van (1) tot (10)
+wanneer ik [som] ontvang {
+  zet [a] op (willekeurig van (1) tot (20))
+  zet [b] op (willekeurig van (1) tot (20))
+  zet [bewerking] op (random.choice([&quot;+&quot;, &quot;-&quot;, &quot;*&quot;]))
+  als bewerking == &quot;+ dan {
+    zend [f&quot;{a} + {b}&quot;, a + b]
+  }
+  als bewerking == &quot;- dan {
+    zend [f&quot;{a} - {b}&quot;, a - b]
+  }
+  zend [f&quot;{a} x {b}&quot;, a * b]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -287,17 +288,19 @@ def som():
             <p>Controleer de tijd aan het begin van elke ronde.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>while time.time() - start &lt; LIMIET:
-    vraag, antwoord = som()
-    try:
-        gegeven = int(input(f&quot;{vraag} = &quot;))
-    except ValueError:
-        continue
-    if gegeven == antwoord:
-        score += 1
-        print(&quot;Goed!&quot;)
-
-print(f&quot;Tijd! Je score is {score}.&quot;)</code></pre>
+            <pre><code>herhaal tot time.time() - start &lt; LIMIET {
+  // vraag, antwoord = som()
+  // try:
+    zet [gegeven] op (getal van (vraag (f&quot;{vraag} = &quot;)))
+  }
+  // except ValueError:
+  }
+  als gegeven == antwoord dan {
+    verander [score] met (1)
+    zeg [Goed!]
+  }
+}
+zeg [f&quot;Tijd! Je score is {score}.]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -308,7 +311,12 @@ print(f&quot;Tijd! Je score is {score}.&quot;)</code></pre>
             <p>Gebruik een korte time-out per vraag in plaats van een harde stop.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code># Houd de tijd per vraag apart bij en stop pas na de huidige vraag.</code></pre>
+            <pre><code>zet [score] op (0)
+herhaal (10) {
+  beweeg (10) stappen
+  verander [score] met (1)
+}
+zeg [score]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -319,13 +327,12 @@ print(f&quot;Tijd! Je score is {score}.&quot;)</code></pre>
             <p>Sla de beste score op in een bestand.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>from pathlib import Path
-
-BESTAND = Path(&quot;highscore.txt&quot;)
-oud = int(BESTAND.read_text()) if BESTAND.exists() else 0
-if score &gt; oud:
-    BESTAND.write_text(str(score))
-    print(&quot;Nieuwe highscore!&quot;)</code></pre>
+            <pre><code>zet [BESTAND] op (Path(&quot;highscore.txt&quot;))
+zet [oud] op (getal van (BESTAND.read_text()) if BESTAND.exists() else 0)
+als score &gt; oud dan {
+  // BESTAND.write_text(str(score))
+  zeg [Nieuwe highscore!]
+}</code></pre>
           </div>
           </article>
             </div>
@@ -333,7 +340,7 @@ if score &gt; oud:
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Vang ValueError op bij invoer.</li><li>Test met een limiet van 5 seconden.</li></ul>
+          <ul class="tips"><li>Maak je uitleg kort en test hem met iemand anders.</li><li>Voeg na een fout meteen een herkansing toe.</li></ul>
         </section>
         </div>
 

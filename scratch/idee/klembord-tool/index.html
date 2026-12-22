@@ -251,18 +251,18 @@
             <p>tkinter kan tekst van het systeemklembord lezen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>import tkinter as tk
-
-venster = tk.Tk()
-venster.withdraw()
-
-def lees_klembord():
-    try:
-        return venster.clipboard_get()
-    except tk.TclError:
-        return &quot;&quot;
-
-print(lees_klembord())</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+zet [venster] op (tk.Tk())
+// venster.withdraw()
+wanneer ik [lees_klembord] ontvang {
+  // try:
+    zend [venster.clipboard_get()]
+  }
+  // except tk.TclError:
+    zend []
+  }
+}
+zeg [lees_klembord()]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -273,10 +273,12 @@ print(lees_klembord())</code></pre>
             <p>Met clipboard_clear en clipboard_append zet je nieuwe tekst.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>def schrijf_klembord(tekst):
-    venster.clipboard_clear()
-    venster.clipboard_append(tekst)
-    venster.update()</code></pre>
+            <pre><code>zet [score] op (0)
+herhaal (10) {
+  beweeg (10) stappen
+  verander [score] met (1)
+}
+zeg [score]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -287,10 +289,10 @@ print(lees_klembord())</code></pre>
             <p>Bewaar favorieten in een lijst en toon ze als knoppen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>favorieten = [&quot;Bedankt!&quot;, &quot;Ik kom eraan.&quot;, &quot;Tot morgen.&quot;]
-
-for tekst in favorieten:
-    tk.Button(venster, text=tekst, command=lambda t=tekst: schrijf_klembord(t)).pack()</code></pre>
+            <pre><code>zet [favorieten] op ([&quot;Bedankt!&quot;, &quot;Ik kom eraan.&quot;, &quot;Tot morgen.&quot;])
+voor elk [tekst] in [favorieten] {
+  // tk.Button(venster, text=tekst, command=lambda t=tekst: schrijf_klembord(
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -301,13 +303,12 @@ for tekst in favorieten:
             <p>Sla ze op in een JSON-bestand.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>import json
-from pathlib import Path
-
-Path(&quot;klembord.json&quot;).write_text(
-    json.dumps(favorieten, ensure_ascii=False, indent=2),
-    encoding=&quot;utf-8&quot;,
-)</code></pre>
+            <pre><code>zet [score] op (0)
+herhaal (10) {
+  beweeg (10) stappen
+  verander [score] met (1)
+}
+zeg [score]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -318,8 +319,12 @@ Path(&quot;klembord.json&quot;).write_text(
             <p>Bij een klembordtool is een klein venster genoeg.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>venster.deiconify()
-venster.mainloop()</code></pre>
+            <pre><code>zet [score] op (0)
+herhaal (10) {
+  beweeg (10) stappen
+  verander [score] met (1)
+}
+zeg [score]</code></pre>
           </div>
           </article>
             </div>
@@ -327,7 +332,7 @@ venster.mainloop()</code></pre>
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Test met tekst die emoji&#39;s bevat.</li><li>Gebruik geen klembordtool voor wachtwoorden.</li></ul>
+          <ul class="tips"><li>Maak een kopie van je script voordat je het aanpast.</li><li>Test met kleine getallen zodat je fouten snel ziet.</li></ul>
         </section>
         </div>
 

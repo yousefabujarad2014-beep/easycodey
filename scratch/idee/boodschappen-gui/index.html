@@ -251,18 +251,15 @@
             <p>Naam, aantal en prijs krijgen elk een eigen invoerveld.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>import tkinter as tk
-
-venster = tk.Tk()
-venster.title(&quot;Boodschappen&quot;)
-
-naam = tk.Entry(venster, width=24)
-aantal = tk.Entry(venster, width=6)
-prijs = tk.Entry(venster, width=8)
-
-naam.grid(row=0, column=0, padx=4, pady=4)
-aantal.grid(row=0, column=1)
-prijs.grid(row=0, column=2)</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+zet [venster] op (tk.Tk())
+// venster.title(&quot;Boodschappen&quot;)
+zet [naam] op (tk.Entry(venster, width=24))
+zet [aantal] op (tk.Entry(venster, width=6))
+zet [prijs] op (tk.Entry(venster, width=8))
+// naam.grid(row=0, column=0, padx=4, pady=4)
+// aantal.grid(row=0, column=1)
+// prijs.grid(row=0, column=2)</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -273,18 +270,21 @@ prijs.grid(row=0, column=2)</code></pre>
             <p>Zet de invoer om naar een getal en toon een regel.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>lijst = tk.Listbox(venster, width=46, height=10)
-lijst.grid(row=1, column=0, columnspan=3, padx=4, pady=4)
-
-def toevoegen():
-    product = naam.get().strip()
-    try:
-        aantal_waarde = int(aantal.get())
-        prijs_waarde = float(prijs.get().replace(&quot;,&quot;, &quot;.&quot;))
-    except ValueError:
-        return
-    if product:
-        lijst.insert(&quot;end&quot;, f&quot;{product} x{aantal_waarde} - € {prijs_waarde * aantal_waarde:.2f}&quot;)</code></pre>
+            <pre><code>zet [lijst] op (tk.Listbox(venster, width=46, height=10))
+// lijst.grid(row=1, column=0, columnspan=3, padx=4, pady=4)
+wanneer ik [toevoegen] ontvang {
+  zet [product] op (naam.get().strip())
+  // try:
+    zet [aantal_waarde] op (getal van (aantal.get()))
+    zet [prijs_waarde] op (float(prijs.get().replace(&quot;,&quot;, &quot;.&quot;)))
+  }
+  // except ValueError:
+    // return
+  }
+  als product dan {
+    // lijst.insert(&quot;end&quot;, f&quot;{product} x{aantal_waarde} - € {prijs_waarde * aan
+  }
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -295,15 +295,16 @@ def toevoegen():
             <p>Loop door de regels en tel de bedragen op.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>import re
-
-def totaal():
-    som = 0.0
-    for regel in lijst.get(0, &quot;end&quot;):
-        match = re.search(r&quot;€ ([0-9.]+)&quot;, regel)
-        if match:
-            som += float(match.group(1))
-    totaal_label.config(text=f&quot;Totaal: € {som:.2f}&quot;)</code></pre>
+            <pre><code>wanneer ik [totaal] ontvang {
+  zet [som] op (0.0)
+  voor elk [regel] in [lijst.get(0, &quot;end&quot;)] {
+    zet [match] op (re.search(r&quot;€ ([0-9.]+)&quot;, regel))
+    als match dan {
+      verander [som] met (float(match.group(1)))
+    }
+  }
+  // totaal_label.config(text=f&quot;Totaal: € {som:.2f}&quot;)
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -314,11 +315,12 @@ def totaal():
             <p>Een totaal-label en een wis-knop ronden de app af.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>totaal_label = tk.Label(venster, text=&quot;Totaal: € 0.00&quot;, font=(&quot;Segoe UI&quot;, 14, &quot;bold&quot;))
-totaal_label.grid(row=2, column=0, columnspan=2)
-
-tk.Button(venster, text=&quot;Bereken&quot;, command=totaal).grid(row=2, column=2)
-tk.Button(venster, text=&quot;Wis&quot;, command=lambda: lijst.delete(0, &quot;end&quot;)).grid(row=3, column=0, columnspan=3)</code></pre>
+            <pre><code>zet [score] op (0)
+herhaal (10) {
+  beweeg (10) stappen
+  verander [score] met (1)
+}
+zeg [score]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -329,8 +331,9 @@ tk.Button(venster, text=&quot;Wis&quot;, command=lambda: lijst.delete(0, &quot;e
             <p>Ondersteun zowel 1,50 als 1.50.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>def lees_prijs(tekst):
-    return float(tekst.replace(&quot;,&quot;, &quot;.&quot;))</code></pre>
+            <pre><code>wanneer ik [lees_prijs] ontvang {
+  zend [float(tekst.replace(&quot;,&quot;, &quot;.&quot;))]
+}</code></pre>
           </div>
           </article>
             </div>
@@ -338,7 +341,7 @@ tk.Button(venster, text=&quot;Wis&quot;, command=lambda: lijst.delete(0, &quot;e
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Test met een leeg veld en met tekst in het prijsveld.</li><li>Rond bedragen pas op het einde af.</li></ul>
+          <ul class="tips"><li>Houd je podium overzichtelijk tijdens het testen.</li><li>Laat een blok zien wanneer er iets verandert.</li></ul>
         </section>
         </div>
 

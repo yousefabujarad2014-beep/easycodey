@@ -251,8 +251,9 @@
             <p>Begin met een lijst met dagen en temperaturen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>dagen = list(range(1, 8))
-temperaturen = [12, 14, 13, 16, 18, 17, 15]</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+zet [dagen] op (list(range(1, 8)))
+zet [temperaturen] op ([12, 14, 13, 16, 18, 17, 15])</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -263,14 +264,12 @@ temperaturen = [12, 14, 13, 16, 18, 17, 15]</code></pre>
             <p>Matplotlib maakt van de lijsten een lijngrafiek.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>import matplotlib.pyplot as plt
-
-plt.plot(dagen, temperaturen, marker=&quot;o&quot;)
-plt.title(&quot;Temperatuur per dag&quot;)
-plt.xlabel(&quot;Dag&quot;)
-plt.ylabel(&quot;Graden Celsius&quot;)
-plt.grid(True)
-plt.show()</code></pre>
+            <pre><code>zet [score] op (0)
+herhaal (10) {
+  beweeg (10) stappen
+  verander [score] met (1)
+}
+zeg [score]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -281,10 +280,10 @@ plt.show()</code></pre>
             <p>Gebruik sum() en len() voor het gemiddelde en print de extremen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>gemiddelde = sum(temperaturen) / len(temperaturen)
-print(&quot;Gemiddeld:&quot;, round(gemiddelde, 1))
-print(&quot;Hoogste:&quot;, max(temperaturen))
-print(&quot;Laagste:&quot;, min(temperaturen))</code></pre>
+            <pre><code>zet [gemiddelde] op (sum(temperaturen) / lengte van [temperaturen])
+zeg [Gemiddeld:&quot;, round(gemiddelde, 1)]
+zeg [Hoogste:&quot;, max(temperaturen)]
+zeg [Laagste:&quot;, min(temperaturen)]</code></pre>
           </div>
           </article>
             </div>
@@ -292,7 +291,7 @@ print(&quot;Laagste:&quot;, min(temperaturen))</code></pre>
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Lees echte metingen uit een CSV-bestand.</li><li>Voeg een tweede lijn toe voor een andere stad.</li></ul>
+          <ul class="tips"><li>Noteer eerst wat je verwacht te zien.</li><li>Vergelijk je uitkomst met een handmatige berekening.</li></ul>
         </section>
         </div>
 

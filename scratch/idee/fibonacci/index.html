@@ -251,14 +251,14 @@
             <p>Elk getal is de som van de twee vorige.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>a, b = 0, 1
-reeks = []
-
-for _ in range(20):
-    reeks.append(a)
-    a, b = b, a + b
-
-print(reeks)</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+// a, b = 0, 1
+zet [reeks] op ([])
+herhaal (20) {
+  voeg [a] toe aan [reeks]
+  // a, b = b, a + b
+}
+zeg [reeks]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -269,9 +269,10 @@ print(reeks)</code></pre>
             <p>Deel elk getal door het vorige en print het resultaat.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>for i in range(2, len(reeks)):
-    verhouding = reeks[i] / reeks[i - 1]
-    print(reeks[i], round(verhouding, 6))</code></pre>
+            <pre><code>voor elk [i] in [range(2, lengte van [reeks])] {
+  zet [verhouding] op (reeks[i] / reeks[i - 1])
+  zeg [reeks[i], round(verhouding, 6)]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -282,9 +283,9 @@ print(reeks)</code></pre>
             <p>De verhouding nadert 1,6180339887.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>gulden_snede = (1 + 5 ** 0.5) / 2
-print(&quot;Gulden snede:&quot;, round(gulden_snede, 8))
-print(&quot;Laatste verhouding:&quot;, round(reeks[-1] / reeks[-2], 8))</code></pre>
+            <pre><code>zet [gulden_snede] op ((1 + 5 ** 0.5) / 2)
+zeg [Gulden snede:&quot;, round(gulden_snede, 8)]
+zeg [Laatste verhouding:&quot;, round(reeks[-1] / reeks[-2], 8)]</code></pre>
           </div>
           </article>
             </div>
@@ -292,7 +293,7 @@ print(&quot;Laatste verhouding:&quot;, round(reeks[-1] / reeks[-2], 8))</code></
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Probeer ook een recursieve versie en vergelijk de snelheid.</li><li>Maak een grafiek van de verhouding.</li></ul>
+          <ul class="tips"><li>Noteer eerst wat je verwacht te zien.</li><li>Vergelijk je uitkomst met een handmatige berekening.</li></ul>
         </section>
         </div>
 

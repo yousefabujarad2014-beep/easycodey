@@ -251,11 +251,8 @@
             <p>Bewaar de vraag, opties en het juiste antwoord in een dictionary.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>vragen = [
-    {&quot;vraag&quot;: &quot;Wat doet print()?&quot;, &quot;antwoord&quot;: &quot;tekst tonen&quot;},
-    {&quot;vraag&quot;: &quot;Welk type is 3.14?&quot;, &quot;antwoord&quot;: &quot;float&quot;},
-    {&quot;vraag&quot;: &quot;Waarmee herhaal je code?&quot;, &quot;antwoord&quot;: &quot;een loop&quot;},
-]</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+zeg [Quizduel]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -266,16 +263,16 @@
             <p>Toon de vraag en vergelijk het antwoord.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>import random
-
-vraag = random.choice(vragen)
-print(vraag[&quot;vraag&quot;])
-antwoord = input(&quot;Jouw antwoord: &quot;).lower()
-
-if antwoord == vraag[&quot;antwoord&quot;]:
-    print(&quot;Punt voor jou!&quot;)
-else:
-    print(&quot;De computer krijgt een punt.&quot;)</code></pre>
+            <pre><code>willekeurig van (1) tot (10)
+zet [vraag] op (random.choice(vragen))
+zeg [vraag[&quot;vraag&quot;]]
+zet [antwoord] op (vraag [Jouw antwoord: &quot;).lower(])
+als antwoord == vraag[&quot;antwoord&quot;] dan {
+  zeg [Punt voor jou!]
+}
+anders {
+  zeg [De computer krijgt een punt.]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -286,18 +283,19 @@ else:
             <p>Houd de scores bij en stop na vijf vragen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>speler_score = 0
-computer_score = 0
-
-for _ in range(5):
-    vraag = random.choice(vragen)
-    print(&quot;\n&quot; + vraag[&quot;vraag&quot;])
-    if input(&quot;Antwoord: &quot;).lower() == vraag[&quot;antwoord&quot;]:
-        speler_score += 1
-    else:
-        computer_score += 1
-
-print(f&quot;Jij: {speler_score} - Computer: {computer_score}&quot;)</code></pre>
+            <pre><code>zet [speler_score] op (0)
+zet [computer_score] op (0)
+herhaal (5) {
+  zet [vraag] op (random.choice(vragen))
+  zeg [\n&quot; + vraag[&quot;vraag&quot;]]
+  als vraag (&quot;Antwoord: &quot;).lower() == vraag[&quot;antwoord&quot;] dan {
+    verander [speler_score] met (1)
+  }
+  anders {
+    verander [computer_score] met (1)
+  }
+}
+zeg [f&quot;Jij: {speler_score} - Computer: {computer_score}]</code></pre>
           </div>
           </article>
             </div>
@@ -305,7 +303,7 @@ print(f&quot;Jij: {speler_score} - Computer: {computer_score}&quot;)</code></pre
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Voeg meerkeuzevragen met vier opties toe.</li><li>Maak de antwoorden minder streng met synonyms.</li></ul>
+          <ul class="tips"><li>Test je spel eerst met een korte ronde.</li><li>Laat je script stoppen als het spel afgelopen is.</li></ul>
         </section>
         </div>
 

@@ -49,7 +49,7 @@
         "lists",
         "random.choice()",
         "dict",
-        "functies",
+        "blokken",
         "for-loop"
       ],
       "timeRequired": "PT40M",
@@ -238,7 +238,7 @@
 
           <section class="panel">
             <h2><span class="h2-num">2</span> Wat leer je?</h2>
-            <div class="learn-grid"><span class="learn-item">lists</span><span class="learn-item">random.choice()</span><span class="learn-item">dict</span><span class="learn-item">functies</span><span class="learn-item">for-loop</span></div>
+            <div class="learn-grid"><span class="learn-item">lists</span><span class="learn-item">random.choice()</span><span class="learn-item">dict</span><span class="learn-item">blokken</span><span class="learn-item">for-loop</span></div>
           </section>
 
           <section class="panel">
@@ -252,12 +252,11 @@
             <p>Zet de drie opties in een lijst en laat random.choice() eentje kiezen. Zo hoef je geen lange if-keten te schrijven.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>import random
-
-keuzes = [&quot;steen&quot;, &quot;papier&quot;, &quot;schaar&quot;]
-computer = random.choice(keuzes)
-
-print(&quot;De computer koos:&quot;, computer)</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+willekeurig van (1) tot (10)
+zet [keuzes] op ([&quot;steen&quot;, &quot;papier&quot;, &quot;schaar&quot;])
+zet [computer] op (random.choice(keuzes))
+zeg [De computer koos:&quot;, computer]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -268,12 +267,13 @@ print(&quot;De computer koos:&quot;, computer)</code></pre>
             <p>lower() maakt van &#39;Steen&#39; netjes &#39;steen&#39;. Controleer daarna of de invoer echt in de lijst staat, anders kan de speler vals spelen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>speler = input(&quot;steen, papier of schaar? &quot;).lower()
-
-if speler not in keuzes:
-    print(&quot;Kies precies een van de drie opties.&quot;)
-else:
-    print(&quot;Jij koos:&quot;, speler)</code></pre>
+            <pre><code>zet [speler] op (vraag [steen, papier of schaar? &quot;).lower(])
+als speler not in keuzes dan {
+  zeg [Kies precies een van de drie opties.]
+}
+anders {
+  zeg [Jij koos:&quot;, speler]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -281,17 +281,19 @@ else:
               <span class="step-num">Stap 3</span>
               <h3 class="step-title">Bepaal wie wint</h3>
             </div>
-            <p>Een woordenboek legt vast wat wat verslaat. Zo is de spelregel één regel code in plaats van zes losse vergelijkingen.</p>
+            <p>Een woordenboek legt vast wat wat verslaat. Zo is de spelregel één regel blokken in plaats van zes losse vergelijkingen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>verslaat = {&quot;steen&quot;: &quot;schaar&quot;, &quot;schaar&quot;: &quot;papier&quot;, &quot;papier&quot;: &quot;steen&quot;}
-
-if speler == computer:
-    print(&quot;Gelijkspel&quot;)
-elif verslaat[speler] == computer:
-    print(&quot;Jij wint!&quot;)
-else:
-    print(&quot;De computer wint!&quot;)</code></pre>
+            <pre><code>zet [verslaat] op ({&quot;steen&quot;: &quot;schaar&quot;, &quot;schaar&quot;: &quot;papier&quot;, &quot;papier&quot;: &quot;steen&quot;})
+als speler == computer dan {
+  zeg [Gelijkspel]
+}
+anders als verslaat[speler] == computer dan {
+  zeg [Jij wint!]
+}
+anders {
+  zeg [De computer wint!]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -299,34 +301,25 @@ else:
               <span class="step-num">Stap 4</span>
               <h3 class="step-title">Vijf rondes met een score</h3>
             </div>
-            <p>Stop de spelronde in een functie en roep die vijf keer aan. De scores houd je bij in een woordenboek buiten de functie.</p>
+            <p>Stop de spelronde in een blok en roep die vijf keer aan. De scores houd je bij in een woordenboek buiten de blok.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>scores = {&quot;jij&quot;: 0, &quot;computer&quot;: 0}
-
-def ronde_uitvoeren():
-    speler = input(&quot;steen, papier of schaar? &quot;).lower()
-    computer = random.choice(keuzes)
-
-    if speler not in keuzes:
-        print(&quot;Ongeldige keuze, deze ronde telt niet.&quot;)
-        return
-
-    print(&quot;Computer:&quot;, computer)
-
-    if speler == computer:
-        print(&quot;Gelijkspel&quot;)
-    elif verslaat[speler] == computer:
-        print(&quot;Jij wint deze ronde!&quot;)
-        scores[&quot;jij&quot;] += 1
-    else:
-        print(&quot;Computer wint deze ronde!&quot;)
-        scores[&quot;computer&quot;] += 1
-
-for ronde in range(5):
-    print()
-    print(&quot;Ronde&quot;, ronde + 1)
-    ronde_uitvoeren()</code></pre>
+            <pre><code>zet [scores] op ({&quot;jij&quot;: 0, &quot;computer&quot;: 0})
+wanneer ik [ronde_uitvoeren] ontvang {
+  zet [speler] op (vraag [steen, papier of schaar? &quot;).lower(])
+  zet [computer] op (random.choice(keuzes))
+  als speler not in keuzes dan {
+    zeg [Ongeldige keuze, deze ronde telt niet.]
+    // return
+  }
+  zeg [Computer:&quot;, computer]
+  als speler == computer dan {
+    zeg [Gelijkspel]
+  }
+  anders als verslaat[speler] == computer dan {
+    zeg [Jij wint deze ronde!]
+    // scores[&quot;jij&quot;] += 1
+  }</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -337,17 +330,19 @@ for ronde in range(5):
             <p>Na de loop vergelijk je de scores en print je de winnaar. Dit is ook een mooi moment om de tussenstand na elke ronde te tonen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>print()
-print(&quot;Eindstand&quot;)
-print(&quot;Jij:&quot;, scores[&quot;jij&quot;])
-print(&quot;Computer:&quot;, scores[&quot;computer&quot;])
-
-if scores[&quot;jij&quot;] &gt; scores[&quot;computer&quot;]:
-    print(&quot;🏆 Jij bent de winnaar!&quot;)
-elif scores[&quot;jij&quot;] &lt; scores[&quot;computer&quot;]:
-    print(&quot;De computer wint.&quot;)
-else:
-    print(&quot;Gelijk spel!&quot;)</code></pre>
+            <pre><code>zeg []
+zeg [Eindstand]
+zeg [Jij:&quot;, scores[&quot;jij&quot;]]
+zeg [Computer:&quot;, scores[&quot;computer&quot;]]
+als scores[&quot;jij&quot;] &gt; scores[&quot;computer&quot;] dan {
+  zeg [🏆 Jij bent de winnaar!]
+}
+anders als scores[&quot;jij&quot;] &lt; scores[&quot;computer&quot;] dan {
+  zeg [De computer wint.]
+}
+anders {
+  zeg [Gelijk spel!]
+}</code></pre>
           </div>
           </article>
             </div>
@@ -355,7 +350,7 @@ else:
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Laat de computer niet met zichzelf spelen tijdens het testen: print de keuze altijd.</li><li>Voeg &#39;lizard&#39; en &#39;spock&#39; toe voor een uitgebreidere versie.</li><li>Bewaar de scores in een JSON-bestand als je een competitie wilt.</li></ul>
+          <ul class="tips"><li>Test je spel eerst met een korte ronde.</li><li>Laat je script stoppen als het spel afgelopen is.</li></ul>
         </section>
         </div>
 

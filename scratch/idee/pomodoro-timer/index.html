@@ -48,7 +48,7 @@
       "teaches": [
         "tkinter",
         "after()",
-        "functies",
+        "blokken",
         "global",
         "event loop"
       ],
@@ -238,7 +238,7 @@
 
           <section class="panel">
             <h2><span class="h2-num">2</span> Wat leer je?</h2>
-            <div class="learn-grid"><span class="learn-item">tkinter</span><span class="learn-item">after()</span><span class="learn-item">functies</span><span class="learn-item">global</span><span class="learn-item">event loop</span></div>
+            <div class="learn-grid"><span class="learn-item">tkinter</span><span class="learn-item">after()</span><span class="learn-item">blokken</span><span class="learn-item">global</span><span class="learn-item">event loop</span></div>
           </section>
 
           <section class="panel">
@@ -249,19 +249,16 @@
               <span class="step-num">Stap 1</span>
               <h3 class="step-title">Maak je eerste venster</h3>
             </div>
-            <p>tkinter zit standaard bij Python, je hoeft niets te installeren. Elk programma begint met een hoofdvenster en eindigt met mainloop(), dat het venster openhoudt.</p>
+            <p>tkinter zit standaard bij Scratch, je hoeft niets te installeren. Elk programma begint met een hoofdvenster en eindigt met mainloop(), dat het venster openhoudt.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>import tkinter as tk
-
-root = tk.Tk()
-root.title(&quot;Pomodoro&quot;)
-root.geometry(&quot;320x220&quot;)
-
-tijd = tk.Label(root, text=&quot;25:00&quot;, font=(&quot;Segoe UI&quot;, 42, &quot;bold&quot;))
-tijd.pack(pady=20)
-
-root.mainloop()</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+zet [root] op (tk.Tk())
+// root.title(&quot;Pomodoro&quot;)
+// root.geometry(&quot;320x220&quot;)
+zet [tijd] op (tk.Label(root, text=&quot;25:00&quot;, font=(&quot;Segoe UI&quot;, 42, &quot;bold&quot;)))
+// tijd.pack(pady=20)
+// root.mainloop()</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -272,21 +269,22 @@ root.mainloop()</code></pre>
             <p>after(1000, tick) vraagt tkinter om tick() over één seconde opnieuw aan te roepen. Zo blijft het venster reageren tijdens het aftellen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>seconden = 25 * 60
-loopt = False
-
-def tick():
-    global seconden
-    if not loopt:
-        return
-
-    if seconden &gt; 0:
-        seconden -= 1
-        minuten, rest = divmod(seconden, 60)
-        tijd.config(text=f&quot;{minuten:02d}:{rest:02d}&quot;)
-        root.after(1000, tick)
-    else:
-        tijd.config(text=&quot;Klaar!&quot;)</code></pre>
+            <pre><code>zet [seconden] op (25 * 60)
+zet [loopt] op (False)
+wanneer ik [tick] ontvang {
+  // global seconden
+  als not loopt dan {
+    // return
+  }
+  als seconden &gt; 0 dan {
+    // seconden -= 1
+    // minuten, rest = divmod(seconden, 60)
+    // tijd.config(text=f&quot;{minuten:02d}:{rest:02d}&quot;)
+    // root.after(1000, tick)
+  }
+  anders {
+    // tijd.config(text=&quot;Klaar!&quot;)
+  }</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -294,23 +292,22 @@ def tick():
               <span class="step-num">Stap 3</span>
               <h3 class="step-title">Voeg start- en stopknoppen toe</h3>
             </div>
-            <p>De knoppen roepen functies aan. Met de variabele loopt voorkom je dat er twee timers tegelijk lopen als je twee keer op start klikt.</p>
+            <p>De knoppen roepen blokken aan. Met de variabele loopt voorkom je dat er twee timers tegelijk lopen als je twee keer op start klikt.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>def start():
-    global loopt
-    if not loopt:
-        loopt = True
-        tick()
-
-
-def stop():
-    global loopt
-    loopt = False
-
-
-tk.Button(root, text=&quot;Start&quot;, width=10, command=start).pack(side=&quot;left&quot;, padx=24)
-tk.Button(root, text=&quot;Stop&quot;, width=10, command=stop).pack(side=&quot;right&quot;, padx=24)</code></pre>
+            <pre><code>wanneer ik [start] ontvang {
+  // global loopt
+  als not loopt dan {
+    zet [loopt] op (True)
+    // tick()
+  }
+}
+wanneer ik [stop] ontvang {
+  // global loopt
+  zet [loopt] op (False)
+}
+// tk.Button(root, text=&quot;Start&quot;, width=10, command=start).pack(side=&quot;left&quot;,
+// tk.Button(root, text=&quot;Stop&quot;, width=10, command=stop).pack(side=&quot;right&quot;, </code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -321,19 +318,21 @@ tk.Button(root, text=&quot;Stop&quot;, width=10, command=stop).pack(side=&quot;r
             <p>Na 25 minuten werken volgt 5 minuten pauze. Houd bij in welke fase je zit en reset de seconden als de fase voorbij is. Zo wordt het een echte pomodoro.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>werk_seconden = 25 * 60
-pauze_seconden = 5 * 60
-is_werk = True
-
-# In tick(), als seconden 0 is:
-if is_werk:
-    is_werk = False
-    seconden = pauze_seconden
-    tijd.config(text=&quot;Pauze&quot;)
-else:
-    is_werk = True
-    seconden = werk_seconden
-    tijd.config(text=&quot;Werken&quot;)</code></pre>
+            <pre><code>zet [werk_seconden] op (25 * 60)
+zet [pauze_seconden] op (5 * 60)
+zet [is_werk] op (True)
+// In tick(), als seconden 0 is:
+}
+als is_werk dan {
+  zet [is_werk] op (False)
+  zet [seconden] op (pauze_seconden)
+  // tijd.config(text=&quot;Pauze&quot;)
+}
+anders {
+  zet [is_werk] op (True)
+  zet [seconden] op (werk_seconden)
+  // tijd.config(text=&quot;Werken&quot;)
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -344,17 +343,16 @@ else:
             <p>Een venster dat piept of van kleur verandert voelt pas af. Op Windows kun je winsound gebruiken; op andere systemen print je een melding of gebruik je een belletje van tkinter.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>import sys
-
-def meld():
-    root.bell()
-    if sys.platform == &quot;win32&quot;:
-        import winsound
-        winsound.MessageBeep()
-
-# Roep meld() aan wanneer een fase eindigt:
-# tijd.config(text=&quot;Klaar!&quot;)
-# meld()</code></pre>
+            <pre><code>wanneer ik [meld] ontvang {
+  // root.bell()
+  als sys.platform == &quot;win32 dan {
+    // winsound.MessageBeep()
+  }
+}
+// Roep meld() aan wanneer een fase eindigt:
+}
+// tijd.config(text=&quot;Klaar!&quot;)
+// meld()</code></pre>
           </div>
           </article>
             </div>
@@ -362,7 +360,7 @@ def meld():
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Gebruik root.after() nooit in een lange while-loop, anders bevriest het venster.</li><li>Maak de timer instelbaar met een Entry-veld voor werk- en pauzetijd.</li><li>Test de timer met 5 seconden in plaats van 25 minuten.</li></ul>
+          <ul class="tips"><li>Houd je podium overzichtelijk tijdens het testen.</li><li>Laat een blok zien wanneer er iets verandert.</li></ul>
         </section>
         </div>
 

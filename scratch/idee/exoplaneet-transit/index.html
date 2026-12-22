@@ -251,8 +251,9 @@
             <p>De helderheid is bijna constant.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>basis = 1.0
-helderheid = []</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+zet [basis] op (1.0)
+zet [helderheid] op ([])</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -263,9 +264,10 @@ helderheid = []</code></pre>
             <p>Als de planeet voor de ster langs gaat, daalt de helderheid.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>for minuut in range(0, 600):
-    dip = 0.02 if 240 &lt; minuut &lt; 260 else 0.0
-    helderheid.append(basis - dip)</code></pre>
+            <pre><code>herhaal (0, 600) {
+  zet [dip] op (0.02 if 240 &lt; minuut &lt; 260 else 0.0)
+  voeg [basis - dip] toe aan [helderheid]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -276,10 +278,11 @@ helderheid = []</code></pre>
             <p>Print de waarden als een grafiek in de terminal.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>for minuut in range(0, 600, 10):
-    waarde = helderheid[minuut]
-    balk = &quot;#&quot; * int(waarde * 40)
-    print(f&quot;{minuut:3d} {balk}&quot;)</code></pre>
+            <pre><code>herhaal (0, 600, 10) {
+  zet [waarde] op (helderheid[minuut])
+  zet [balk] op (#&quot; * getal van (waarde * 40))
+  zeg [f&quot;{minuut:3d} {balk}]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -290,8 +293,8 @@ helderheid = []</code></pre>
             <p>Herhaal de dip en meet de afstand tussen twee dips.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>dips = [i for i, w in enumerate(helderheid) if w &lt; 0.99]
-print(&quot;Eerste dip op minuut&quot;, dips[0])</code></pre>
+            <pre><code>zet [dips] op ([i for i, w in enumerate(helderheid) if w &lt; 0.99])
+zeg [Eerste dip op minuut&quot;, dips[0]]</code></pre>
           </div>
           </article>
             </div>
@@ -299,7 +302,7 @@ print(&quot;Eerste dip op minuut&quot;, dips[0])</code></pre>
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Een echte transit is veel kleiner; dit is een vereenvoudigd model.</li><li>Voeg ruis toe om realistische data na te bootsen.</li></ul>
+          <ul class="tips"><li>Noteer eerst wat je verwacht te zien.</li><li>Vergelijk je uitkomst met een handmatige berekening.</li></ul>
         </section>
         </div>
 

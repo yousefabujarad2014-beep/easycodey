@@ -251,8 +251,8 @@
             <p>psutil leest systeeminformatie op Windows, macOS en Linux.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code># pip install psutil
-import psutil</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+zeg [Systeemdashboard]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -263,15 +263,16 @@ import psutil</code></pre>
             <p>Vraag CPU en geheugen op en maak ze leesbaar.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>def metingen():
-    cpu = psutil.cpu_percent(interval=None)
-    geheugen = psutil.virtual_memory()
-    schijf = psutil.disk_usage(&quot;/&quot;)
-    return {
-        &quot;cpu&quot;: cpu,
-        &quot;ram&quot;: geheugen.percent,
-        &quot;schijf&quot;: schijf.percent,
-    }</code></pre>
+            <pre><code>wanneer ik [metingen] ontvang {
+  zet [cpu] op (psutil.cpu_percent(interval=None))
+  zet [geheugen] op (psutil.virtual_memory())
+  zet [schijf] op (psutil.disk_usage(&quot;/&quot;))
+  zend [{]
+    // &quot;cpu&quot;: cpu,
+    // &quot;ram&quot;: geheugen.percent,
+    // &quot;schijf&quot;: schijf.percent,
+  // }
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -282,23 +283,19 @@ import psutil</code></pre>
             <p>Elke meting krijgt een label en een voortgangsbalk.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>import tkinter as tk
-from tkinter import ttk
-
-venster = tk.Tk()
-venster.title(&quot;Systeem&quot;)
-
-labels = {}
-balken = {}
-
-for rij, naam in enumerate([&quot;cpu&quot;, &quot;ram&quot;, &quot;schijf&quot;]):
-    tk.Label(venster, text=naam.upper()).grid(row=rij, column=0, padx=10, pady=6, sticky=&quot;w&quot;)
-    balk = ttk.Progressbar(venster, length=260, maximum=100)
-    balk.grid(row=rij, column=1, padx=10)
-    label = tk.Label(venster, text=&quot;0%&quot;)
-    label.grid(row=rij, column=2, padx=10)
-    labels[naam] = label
-    balken[naam] = balk</code></pre>
+            <pre><code>zet [venster] op (tk.Tk())
+// venster.title(&quot;Systeem&quot;)
+zet [labels] op ({})
+zet [balken] op ({})
+// for rij, naam in enumerate([&quot;cpu&quot;, &quot;ram&quot;, &quot;schijf&quot;]):
+  // tk.Label(venster, text=naam.upper()).grid(row=rij, column=0, padx=10, pa
+  zet [balk] op (ttk.Progressbar(venster, length=260, maximum=100))
+  // balk.grid(row=rij, column=1, padx=10)
+  zet [label] op (tk.Label(venster, text=&quot;0%&quot;))
+  // label.grid(row=rij, column=2, padx=10)
+  // labels[naam] = label
+  // balken[naam] = balk
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -309,14 +306,15 @@ for rij, naam in enumerate([&quot;cpu&quot;, &quot;ram&quot;, &quot;schijf&quot;
             <p>after() houdt de GUI responsief.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>def update():
-    data = metingen()
-    for naam, waarde in data.items():
-        balken[naam][&quot;value&quot;] = waarde
-        labels[naam].config(text=f&quot;{waarde:.0f}%&quot;)
-    venster.after(1000, update)
-
-update()</code></pre>
+            <pre><code>wanneer ik [update] ontvang {
+  zet [data] op (metingen())
+  // for naam, waarde in data.items():
+    // balken[naam][&quot;value&quot;] = waarde
+    // labels[naam].config(text=f&quot;{waarde:.0f}%&quot;)
+  }
+  // venster.after(1000, update)
+}
+// update()</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -327,13 +325,15 @@ update()</code></pre>
             <p>Kleur rood boven 85 procent.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>def update():
-    data = metingen()
-    for naam, waarde in data.items():
-        balken[naam][&quot;value&quot;] = waarde
-        labels[naam].config(text=f&quot;{waarde:.0f}%&quot;,
-                            fg=&quot;#e11d48&quot; if waarde &gt; 85 else &quot;#15150f&quot;)
-    venster.after(1000, update)</code></pre>
+            <pre><code>wanneer ik [update] ontvang {
+  zet [data] op (metingen())
+  // for naam, waarde in data.items():
+    // balken[naam][&quot;value&quot;] = waarde
+    // labels[naam].config(text=f&quot;{waarde:.0f}%&quot;,
+              zet [fg] op (#e11d48&quot; if waarde &gt; 85 else &quot;#15150f&quot;))
+  }
+  // venster.after(1000, update)
+}</code></pre>
           </div>
           </article>
             </div>
@@ -341,7 +341,7 @@ update()</code></pre>
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Gebruik interval=None alleen na de eerste meting; anders krijg je 0.</li><li>Test op je eigen computer, niet op een gedeelde server.</li></ul>
+          <ul class="tips"><li>Houd je podium overzichtelijk tijdens het testen.</li><li>Laat een blok zien wanneer er iets verandert.</li></ul>
         </section>
         </div>
 

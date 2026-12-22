@@ -251,12 +251,11 @@
             <p>Een groot label toont de tijd.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>import tkinter as tk
-
-venster = tk.Tk()
-venster.title(&quot;Stopwatch&quot;)
-label = tk.Label(venster, text=&quot;00:00.0&quot;, font=(&quot;Consolas&quot;, 40))
-label.pack(padx=30, pady=20)</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+zet [venster] op (tk.Tk())
+// venster.title(&quot;Stopwatch&quot;)
+zet [label] op (tk.Label(venster, text=&quot;00:00.0&quot;, font=(&quot;Consolas&quot;, 40)))
+// label.pack(padx=30, pady=20)</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -267,17 +266,16 @@ label.pack(padx=30, pady=20)</code></pre>
             <p>Bewaar de starttijd en een vlag.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>import time
-
-start = 0.0
-loopt = False
-
-def start_timer():
-    global start, loopt
-    if not loopt:
-        start = time.perf_counter()
-        loopt = True
-        update()</code></pre>
+            <pre><code>zet [start] op (0.0)
+zet [loopt] op (False)
+wanneer ik [start_timer] ontvang {
+  // global start, loopt
+  als not loopt dan {
+    zet [start] op (time.perf_counter())
+    zet [loopt] op (True)
+    // update()
+  }
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -288,11 +286,13 @@ def start_timer():
             <p>Bereken de verstreken tijd elke 100 ms.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>def update():
-    if loopt:
-        verstreken = time.perf_counter() - start
-        label.config(text=f&quot;{verstreken:05.1f}&quot;)
-        venster.after(100, update)</code></pre>
+            <pre><code>wanneer ik [update] ontvang {
+  als loopt dan {
+    zet [verstreken] op (time.perf_counter() - start)
+    // label.config(text=f&quot;{verstreken:05.1f}&quot;)
+    // venster.after(100, update)
+  }
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -303,18 +303,18 @@ def start_timer():
             <p>Stop de lus en zet de tijd terug.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>def stop():
-    global loopt
-    loopt = False
-
-def reset():
-    global loopt
-    loopt = False
-    label.config(text=&quot;00:00.0&quot;)
-
-tk.Button(venster, text=&quot;Start&quot;, command=start_timer).pack(side=&quot;left&quot;)
-tk.Button(venster, text=&quot;Stop&quot;, command=stop).pack(side=&quot;left&quot;)
-tk.Button(venster, text=&quot;Reset&quot;, command=reset).pack(side=&quot;left&quot;)</code></pre>
+            <pre><code>wanneer ik [stop] ontvang {
+  // global loopt
+  zet [loopt] op (False)
+}
+wanneer ik [reset] ontvang {
+  // global loopt
+  zet [loopt] op (False)
+  // label.config(text=&quot;00:00.0&quot;)
+}
+// tk.Button(venster, text=&quot;Start&quot;, command=start_timer).pack(side=&quot;left&quot;)
+// tk.Button(venster, text=&quot;Stop&quot;, command=stop).pack(side=&quot;left&quot;)
+// tk.Button(venster, text=&quot;Reset&quot;, command=reset).pack(side=&quot;left&quot;)</code></pre>
           </div>
           </article>
             </div>
@@ -322,7 +322,7 @@ tk.Button(venster, text=&quot;Reset&quot;, command=reset).pack(side=&quot;left&q
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Test de stopwatch na een minuut.</li><li>Gebruik perf_counter voor korte metingen.</li></ul>
+          <ul class="tips"><li>Houd je podium overzichtelijk tijdens het testen.</li><li>Laat een blok zien wanneer er iets verandert.</li></ul>
         </section>
         </div>
 

@@ -251,7 +251,8 @@
             <p>Bewaar de stemmen in een dictionary met een beginwaarde.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>opties = {&quot;Pizza&quot;: 0, &quot;Pasta&quot;: 0, &quot;Sushi&quot;: 0}</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+zeg [Stem-app]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -262,13 +263,16 @@
             <p>Elke optie wordt een knop met dezelfde naam.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>@app.route(&quot;/&quot;)
-def home():
-    knoppen = &quot;&quot;.join(
-        f&#39;&lt;button name=&quot;keuze&quot; value=&quot;{naam}&quot;&gt;{naam}&lt;/button&gt; &#39;
-        for naam in opties
-    )
-    return f&#39;&lt;form method=&quot;post&quot;&gt;{knoppen}&lt;/form&gt;&#39;</code></pre>
+            <pre><code>// @app.route(&quot;/&quot;)
+wanneer ik [home] ontvang {
+  zet [knoppen] op (&quot;.join()
+    // f&#39;&lt;button name=&quot;keuze&quot; value=&quot;{naam}&quot;&gt;{naam}&lt;/button&gt; &#39;
+    // for naam in opties
+    }
+  }
+  // )
+  zend [f&#39;&lt;form method=&quot;post&quot;&gt;{knoppen}&lt;/form&gt;]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -279,14 +283,17 @@ def home():
             <p>Lees de keuze uit het formulier en verhoog de teller.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>@app.route(&quot;/&quot;, methods=[&quot;GET&quot;, &quot;POST&quot;])
-def home():
-    if request.method == &quot;POST&quot;:
-        keuze = request.form.get(&quot;keuze&quot;)
-        if keuze in opties:
-            opties[keuze] += 1
-        return redirect(&quot;/&quot;)
-    # toon formulier</code></pre>
+            <pre><code>// @app.route(&quot;/&quot;, methods=[&quot;GET&quot;, &quot;POST&quot;])
+wanneer ik [home] ontvang {
+  als request.method == &quot;POST dan {
+    zet [keuze] op (request.form.get(&quot;keuze&quot;))
+    als keuze in opties dan {
+      // opties[keuze] += 1
+    }
+    zend [redirect(&quot;/&quot;)]
+  }
+  // toon formulier
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -297,14 +304,17 @@ def home():
             <p>Bereken het totaal en toon percentages.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>@app.route(&quot;/resultaten&quot;)
-def resultaten():
-    totaal = sum(opties.values()) or 1
-    regels = &quot;&quot;.join(
-        f&quot;&lt;li&gt;{naam}: {stemmen} ({stemmen / totaal:.0%})&lt;/li&gt;&quot;
-        for naam, stemmen in opties.items()
-    )
-    return f&quot;&lt;h1&gt;Resultaten&lt;/h1&gt;&lt;ul&gt;{regels}&lt;/ul&gt;&quot;</code></pre>
+            <pre><code>// @app.route(&quot;/resultaten&quot;)
+wanneer ik [resultaten] ontvang {
+  zet [totaal] op (sum(opties.values()) or 1)
+  zet [regels] op (&quot;.join()
+    // f&quot;&lt;li&gt;{naam}: {stemmen} ({stemmen / totaal:.0%})&lt;/li&gt;&quot;
+    // for naam, stemmen in opties.items()
+    }
+  }
+  // )
+  zend [f&quot;&lt;h1&gt;Resultaten&lt;/h1&gt;&lt;ul&gt;{regels}&lt;/ul&gt;]
+}</code></pre>
           </div>
           </article>
             </div>
@@ -312,7 +322,7 @@ def resultaten():
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Iedereen kan meerdere keren stemmen; dat is voor een leersite prima.</li><li>Bewaar stemmen in een bestand als je ze wilt bewaren na een herstart.</li></ul>
+          <ul class="tips"><li>Gebruik zeg-blokken om te tonen wat er gebeurt.</li><li>Bouw eerst één onderdeel en voeg daarna de rest toe.</li></ul>
         </section>
         </div>
 

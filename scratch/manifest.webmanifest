@@ -52,7 +52,7 @@
       "sizes": "720x1600",
       "type": "image/jpeg",
       "form_factor": "narrow",
-      "label": "Kies een Python-project op je telefoon"
+      "label": "Kies een Scratch-project op je telefoon"
     },
     {
       "src": "./assets/screenshots/home-desktop.jpg",
@@ -69,7 +69,7 @@
     {
       "name": "Programmeren",
       "short_name": "Programmeren",
-      "description": "Open de Python-editor",
+      "description": "Open de blokeditor",
       "url": "./#/programmeren",
       "icons": [
         {

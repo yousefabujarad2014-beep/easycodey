@@ -251,14 +251,16 @@
             <p>Een formulier met enctype multipart verstuurt bestanden.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>@app.route(&quot;/&quot;)
-def home():
-    return &quot;&quot;&quot;
-      &lt;form method=&quot;post&quot; enctype=&quot;multipart/form-data&quot;&gt;
-        &lt;input type=&quot;file&quot; name=&quot;foto&quot; accept=&quot;image/*&quot; required&gt;
-        &lt;button&gt;Uploaden&lt;/button&gt;
-      &lt;/form&gt;
-    &quot;&quot;&quot;</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+// @app.route(&quot;/&quot;)
+wanneer ik [home] ontvang {
+  zend [&quot;]
+  // &lt;form method=&quot;post&quot; enctype=&quot;multipart/form-data&quot;&gt;
+    // &lt;input type=&quot;file&quot; name=&quot;foto&quot; accept=&quot;image/*&quot; required&gt;
+    // &lt;button&gt;Uploaden&lt;/button&gt;
+  // &lt;/form&gt;
+  // &quot;&quot;&quot;
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -269,25 +271,22 @@ def home():
             <p>Controleer de extensie en sla het op in een uploads-map.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>from werkzeug.utils import secure_filename
-from pathlib import Path
-
-UPLOAD = Path(&quot;uploads&quot;)
-UPLOAD.mkdir(exist_ok=True)
-TOEGESTAAN = {&quot;.png&quot;, &quot;.jpg&quot;, &quot;.jpeg&quot;, &quot;.webp&quot;, &quot;.gif&quot;}
-
-@app.post(&quot;/&quot;)
-def upload():
-    foto = request.files.get(&quot;foto&quot;)
-    if not foto or not foto.filename:
-        return &quot;Geen bestand&quot;, 400
-
-    naam = secure_filename(foto.filename)
-    if Path(naam).suffix.lower() not in TOEGESTAAN:
-        return &quot;Alleen afbeeldingen&quot;, 400
-
-    foto.save(UPLOAD / naam)
-    return redirect(&quot;/&quot;)</code></pre>
+            <pre><code>zet [UPLOAD] op (Path(&quot;uploads&quot;))
+// UPLOAD.mkdir(exist_ok=True)
+zet [TOEGESTAAN] op ({&quot;.png&quot;, &quot;.jpg&quot;, &quot;.jpeg&quot;, &quot;.webp&quot;, &quot;.gif&quot;})
+// @app.post(&quot;/&quot;)
+wanneer ik [upload] ontvang {
+  zet [foto] op (request.files.get(&quot;foto&quot;))
+  als not foto or not foto.filename dan {
+    zend [Geen bestand&quot;, 400]
+  }
+  zet [naam] op (secure_filename(foto.filename))
+  als Path(naam).suffix.lower() not in TOEGESTAAN dan {
+    zend [Alleen afbeeldingen&quot;, 400]
+  }
+  // foto.save(UPLOAD / naam)
+  zend [redirect(&quot;/&quot;)]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -298,14 +297,18 @@ def upload():
             <p>Loop over de map en maak een img-tag per bestand.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>@app.get(&quot;/&quot;)
-def galerij():
-    fotos = &quot;&quot;.join(
-        f&#39;&lt;img src=&quot;/uploads/{foto.name}&quot; alt=&quot;{foto.stem}&quot; loading=&quot;lazy&quot;&gt;&#39;
-        for foto in UPLOAD.iterdir()
-        if foto.suffix.lower() in TOEGESTAAN
-    )
-    return f&quot;&lt;h1&gt;Galerij&lt;/h1&gt;{fotos}&quot;</code></pre>
+            <pre><code>// @app.get(&quot;/&quot;)
+wanneer ik [galerij] ontvang {
+  zet [fotos] op (&quot;.join()
+    // f&#39;&lt;img src=&quot;/uploads/{foto.name}&quot; alt=&quot;{foto.stem}&quot; loading=&quot;lazy&quot;&gt;&#39;
+    // for foto in UPLOAD.iterdir()
+    }
+    // if foto.suffix.lower() in TOEGESTAAN
+    }
+  }
+  // )
+  zend [f&quot;&lt;h1&gt;Galerij&lt;/h1&gt;{fotos}]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -316,11 +319,10 @@ def galerij():
             <p>Flask kan een map met statische bestanden serveren.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>from flask import send_from_directory
-
-@app.get(&quot;/uploads/&lt;naam&gt;&quot;)
-def upload_bestand(naam):
-    return send_from_directory(UPLOAD, naam)</code></pre>
+            <pre><code>// @app.get(&quot;/uploads/&lt;naam&gt;&quot;)
+wanneer ik [upload_bestand] ontvang {
+  zend [send_from_directory(UPLOAD, naam)]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -331,7 +333,12 @@ def upload_bestand(naam):
             <p>Grote uploads kunnen je schijf vullen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>app.config[&quot;MAX_CONTENT_LENGTH&quot;] = 5 * 1024 * 1024</code></pre>
+            <pre><code>zet [score] op (0)
+herhaal (10) {
+  beweeg (10) stappen
+  verander [score] met (1)
+}
+zeg [score]</code></pre>
           </div>
           </article>
             </div>
@@ -339,7 +346,7 @@ def upload_bestand(naam):
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Test met een kleine afbeelding.</li><li>Gebruik nooit de originele bestandsnaam zonder secure_filename().</li></ul>
+          <ul class="tips"><li>Gebruik zeg-blokken om te tonen wat er gebeurt.</li><li>Bouw eerst één onderdeel en voeg daarna de rest toe.</li></ul>
         </section>
         </div>
 

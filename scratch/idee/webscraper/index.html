@@ -252,16 +252,12 @@
             <p>Installeer de pakketten met pip install requests beautifulsoup4. Vraag de pagina op met een herkenbare User-Agent en een timeout.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>import requests
-from bs4 import BeautifulSoup
-
-url = &quot;https://news.ycombinator.com/&quot;
-headers = {&quot;User-Agent&quot;: &quot;EasyCodeyLeerproject/1.0 (leerproject)&quot;}
-
-pagina = requests.get(url, headers=headers, timeout=10)
-soep = BeautifulSoup(pagina.text, &quot;html.parser&quot;)
-
-print(soep.title.text)</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+zet [url] op (https://news.ycombinator.com/)
+zet [headers] op ({&quot;User-Agent&quot;: &quot;EasyCodeyLeerproject/1.0 (leerproject)&quot;})
+zet [pagina] op (requests.get(url, headers=headers, timeout=10))
+zet [soep] op (BeautifulSoup(pagina.text, &quot;html.parser&quot;))
+zeg [soep.title.text]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -272,10 +268,10 @@ print(soep.title.text)</code></pre>
             <p>Open de pagina in je browser en bekijk de HTML. De koppen staan in een span met class titleline. Met select() zoek je op CSS-selector.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>titels = soep.select(&quot;.titleline&quot;)
-
-for titel in titels[:10]:
-    print(&quot;-&quot;, titel.get_text())</code></pre>
+            <pre><code>zet [titels] op (soep.select(&quot;.titleline&quot;))
+voor elk [titel] in [titels[:10]] {
+  zeg [-&quot;, titel.get_text()]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -286,18 +282,19 @@ for titel in titels[:10]:
             <p>Elke titel bevat een link. Met find(&#39;a&#39;) pak je die link en met [&#39;href&#39;] lees je het adres. Zet de resultaten in een lijst met woordenboeken.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>koppen = []
-
-for titel in titels[:10]:
-    link = titel.find(&quot;a&quot;)
-    if link:
-        koppen.append({
-            &quot;titel&quot;: titel.get_text(),
-            &quot;url&quot;: link[&quot;href&quot;],
-        })
-
-for kop in koppen:
-    print(kop[&quot;titel&quot;])</code></pre>
+            <pre><code>zet [koppen] op ([])
+voor elk [titel] in [titels[:10]] {
+  zet [link] op (titel.find(&quot;a&quot;))
+  als link dan {
+    // koppen.append({
+      // &quot;titel&quot;: titel.get_text(),
+      // &quot;url&quot;: link[&quot;href&quot;],
+    // })
+  }
+}
+voor elk [kop] in [koppen] {
+  zeg [kop[&quot;titel&quot;]]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -308,14 +305,12 @@ for kop in koppen:
             <p>Met de csv-module maak je een bestand dat je in Excel of Google Sheets kunt openen. newline=&#39;&#39; voorkomt lege regels op Windows.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>import csv
-
-with open(&quot;koppen.csv&quot;, &quot;w&quot;, newline=&quot;&quot;, encoding=&quot;utf-8&quot;) as bestand:
-    schrijver = csv.DictWriter(bestand, fieldnames=[&quot;titel&quot;, &quot;url&quot;])
-    schrijver.writeheader()
-    schrijver.writerows(koppen)
-
-print(&quot;Opgeslagen in koppen.csv&quot;)</code></pre>
+            <pre><code>// with open(&quot;koppen.csv&quot;, &quot;w&quot;, newline=&quot;&quot;, encoding=&quot;utf-8&quot;) as bestand:
+  zet [schrijver] op (csv.DictWriter(bestand, fieldnames=[&quot;titel&quot;, &quot;url&quot;]))
+  // schrijver.writeheader()
+  // schrijver.writerows(koppen)
+}
+zeg [Opgeslagen in koppen.csv]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -326,15 +321,15 @@ print(&quot;Opgeslagen in koppen.csv&quot;)</code></pre>
             <p>Niet elke site wil dat je hem automatisch uitleest. Kijk altijd naar robots.txt en de gebruiksvoorwaarden. Doe rustig aan met verzoeken en zet geen persoonlijke gegevens in je User-Agent.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code># Controleer eerst:
-# https://news.ycombinator.com/robots.txt
-
-# Voeg een korte pauze toe tussen verzoeken:
-import time
-
-for pagina_nummer in range(1, 4):
-    print(&quot;Pagina&quot;, pagina_nummer, &quot;ophalen...&quot;)
-    time.sleep(1)  # wees vriendelijk voor de server</code></pre>
+            <pre><code>// Controleer eerst:
+}
+// https://news.ycombinator.com/robots.txt
+// Voeg een korte pauze toe tussen verzoeken:
+}
+herhaal (1, 4) {
+  zeg [Pagina&quot;, pagina_nummer, &quot;ophalen...]
+  // time.sleep(1)  # wees vriendelijk voor de server
+}</code></pre>
           </div>
           </article>
             </div>
@@ -342,7 +337,7 @@ for pagina_nummer in range(1, 4):
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Websites veranderen; als je selector niet werkt, bekijk dan opnieuw de HTML.</li><li>Scrape geen persoonlijke data en omzeil geen inlogmuren.</li><li>Bewaar ruwe HTML tijdens het ontwikkelen, dan hoef je niet steeds opnieuw te laden.</li></ul>
+          <ul class="tips"><li>Gebruik zeg-blokken om te tonen wat er gebeurt.</li><li>Bouw eerst één onderdeel en voeg daarna de rest toe.</li></ul>
         </section>
         </div>
 

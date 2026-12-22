@@ -251,11 +251,13 @@
             <p>Bij het eerste bezoek bestaat de teller nog niet.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>@app.get(&quot;/&quot;)
-def home():
-    bezoeken = session.get(&quot;bezoeken&quot;, 0) + 1
-    session[&quot;bezoeken&quot;] = bezoeken
-    return f&quot;Je hebt deze pagina {bezoeken} keer bekeken.&quot;</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+// @app.get(&quot;/&quot;)
+wanneer ik [home] ontvang {
+  zet [bezoeken] op (session.get(&quot;bezoeken&quot;, 0) + 1)
+  // session[&quot;bezoeken&quot;] = bezoeken
+  zend [f&quot;Je hebt deze pagina {bezoeken} keer bekeken.]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -266,10 +268,11 @@ def home():
             <p>Met een aparte route wis je de sessie.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>@app.get(&quot;/reset&quot;)
-def reset():
-    session.clear()
-    return redirect(&quot;/&quot;)</code></pre>
+            <pre><code>// @app.get(&quot;/reset&quot;)
+wanneer ik [reset] ontvang {
+  // session.clear()
+  zend [redirect(&quot;/&quot;)]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -280,12 +283,10 @@ def reset():
             <p>Een willekeurig id in de sessie laat zien dat cookies per browser werken.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>import secrets
-
-if &quot;bezoeker&quot; not in session:
-    session[&quot;bezoeker&quot;] = secrets.token_hex(4)
-
-return f&quot;Bezoeker {session[&#39;bezoeker&#39;]}: {bezoeken} keer bekeken.&quot;</code></pre>
+            <pre><code>als bezoeker&quot; not in session dan {
+  // session[&quot;bezoeker&quot;] = secrets.token_hex(4)
+}
+zend [f&quot;Bezoeker {session[&#39;bezoeker&#39;]}: {bezoeken} keer bekeken.]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -296,14 +297,15 @@ return f&quot;Bezoeker {session[&#39;bezoeker&#39;]}: {bezoeken} keer bekeken.&q
             <p>Een serverteller voor alle bezoekers vraagt gedeelde opslag, zoals een database.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code># Serverbrede teller (voor één proces):
-totaal = 0
-
-@app.get(&quot;/&quot;)
-def home():
-    global totaal
-    totaal += 1
-    return f&quot;Totaal: {totaal}&quot;</code></pre>
+            <pre><code>// Serverbrede teller (voor één proces):
+}
+zet [totaal] op (0)
+// @app.get(&quot;/&quot;)
+wanneer ik [home] ontvang {
+  // global totaal
+  verander [totaal] met (1)
+  zend [f&quot;Totaal: {totaal}]
+}</code></pre>
           </div>
           </article>
             </div>
@@ -311,7 +313,7 @@ def home():
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Sessies verdwijnen als je de cookie verwijdert.</li><li>Gebruik geen sessieteller voor echte analytics.</li></ul>
+          <ul class="tips"><li>Gebruik zeg-blokken om te tonen wat er gebeurt.</li><li>Bouw eerst één onderdeel en voeg daarna de rest toe.</li></ul>
         </section>
         </div>
 

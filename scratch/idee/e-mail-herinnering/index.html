@@ -13,7 +13,7 @@
   </script>
   <meta name="theme-color" content="#f7f5ef" />
   <title>E-mailherinnering — Scratch-project — EasyCodey</title>
-  <meta name="description" content="Verstuur een herinnering via e-mail zonder sleutels in je code. Je leert smtplib, e-mailopbouw en omgevingsvariabelen. Je slaat nooit een wachtwoord op…" />
+  <meta name="description" content="Verstuur een herinnering via e-mail zonder sleutels in je blokken. Je leert smtplib, e-mailopbouw en omgevingsvariabelen. Je slaat nooit een wachtwoord…" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="author" content="EasyCodey" />
   <link rel="canonical" href="https://easycodey.com/scratch/idee/e-mail-herinnering/" />
@@ -22,7 +22,7 @@
   <link rel="icon" type="image/svg+xml" href="../../assets/icons/logo.svg" />
   <link rel="icon" type="image/png" sizes="192x192" href="../../assets/icons/icon-192.png" />
   <meta property="og:title" content="E-mailherinnering — Scratch-project — EasyCodey" />
-  <meta property="og:description" content="Verstuur een herinnering via e-mail zonder sleutels in je code. Je leert smtplib, e-mailopbouw en omgevingsvariabelen. Je slaat nooit een wachtwoord op…" />
+  <meta property="og:description" content="Verstuur een herinnering via e-mail zonder sleutels in je blokken. Je leert smtplib, e-mailopbouw en omgevingsvariabelen. Je slaat nooit een wachtwoord…" />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://easycodey.com/scratch/idee/e-mail-herinnering/" />
   <meta property="og:site_name" content="EasyCodey" />
@@ -30,7 +30,7 @@
   <meta property="og:image" content="https://easycodey.com/scratch/assets/covers/automatisering.svg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="E-mailherinnering — Scratch-project — EasyCodey" />
-  <meta name="twitter:description" content="Verstuur een herinnering via e-mail zonder sleutels in je code. Je leert smtplib, e-mailopbouw en omgevingsvariabelen. Je slaat nooit een wachtwoord op…" />
+  <meta name="twitter:description" content="Verstuur een herinnering via e-mail zonder sleutels in je blokken. Je leert smtplib, e-mailopbouw en omgevingsvariabelen. Je slaat nooit een wachtwoord…" />
   <meta name="twitter:image" content="https://easycodey.com/scratch/assets/covers/automatisering.svg" />
   <script type="application/ld+json">
 {
@@ -39,7 +39,7 @@
     {
       "@type": "LearningResource",
       "name": "E-mailherinnering",
-      "description": "Verstuur een herinnering via e-mail zonder sleutels in je code.",
+      "description": "Verstuur een herinnering via e-mail zonder sleutels in je blokken.",
       "url": "https://easycodey.com/scratch/idee/e-mail-herinnering/",
       "image": "https://easycodey.com/scratch/assets/covers/automatisering.svg",
       "inLanguage": "nl-NL",
@@ -187,7 +187,7 @@
             <span class="meta-pill">⏱ 2 uur</span>
             <span class="meta-pill">5 stappen</span>
           </div>
-          <p class="detail-summary">Verstuur een herinnering via e-mail zonder sleutels in je code.</p>
+          <p class="detail-summary">Verstuur een herinnering via e-mail zonder sleutels in je blokken.</p>
           <div class="static-actions">
             <a class="btn brand" href="#project-view">👀 Bekijk de demo</a>
             <a class="btn ghost" href="../../#/idee/e-mail-herinnering">Open in EasyCodey</a>
@@ -222,7 +222,7 @@
             <div class="preview-fallback">
               <span class="preview-fallback-emoji" aria-hidden="true">📧</span>
               <strong>E-mailherinnering</strong>
-              <p>Verstuur een herinnering via e-mail zonder sleutels in je code.</p>
+              <p>Verstuur een herinnering via e-mail zonder sleutels in je blokken.</p>
             </div>
           </div>
           <p class="preview-caption"><strong>Dit is een korte demo.</strong> Alle code en uitleg staan bij <em>📖 Bekijk de code</em>. Het echte programma start je met <em>🚀 Gebruik de code</em>.</p>
@@ -251,12 +251,11 @@
             <p>Gebruik os.environ, niet een hardcoded wachtwoord.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>import os
-
-host = os.environ[&quot;SMTP_HOST&quot;]
-poort = int(os.environ.get(&quot;SMTP_PORT&quot;, &quot;587&quot;))
-gebruiker = os.environ[&quot;SMTP_USER&quot;]
-wachtwoord = os.environ[&quot;SMTP_PASSWORD&quot;]</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+zet [host] op (os.environ[&quot;SMTP_HOST&quot;])
+zet [poort] op (getal van (os.environ.get(&quot;SMTP_PORT&quot;, &quot;587&quot;)))
+zet [gebruiker] op (os.environ[&quot;SMTP_USER&quot;])
+zet [wachtwoord] op (os.environ[&quot;SMTP_PASSWORD&quot;])</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -267,13 +266,12 @@ wachtwoord = os.environ[&quot;SMTP_PASSWORD&quot;]</code></pre>
             <p>EmailMessage maakt een nette e-mail met onderwerp en tekst.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>from email.message import EmailMessage
-
-bericht = EmailMessage()
-bericht[&quot;Subject&quot;] = &quot;Herinnering: huiswerk inleveren&quot;
-bericht[&quot;From&quot;] = gebruiker
-bericht[&quot;To&quot;] = &quot;leerling@example.com&quot;
-bericht.set_content(&quot;Vergeet niet je opdracht voor vrijdag in te leveren.&quot;)</code></pre>
+            <pre><code>zet [score] op (0)
+herhaal (10) {
+  beweeg (10) stappen
+  verander [score] met (1)
+}
+zeg [score]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -284,12 +282,12 @@ bericht.set_content(&quot;Vergeet niet je opdracht voor vrijdag in te leveren.&q
             <p>Start TLS en log in met je app-wachtwoord.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>import smtplib
-
-with smtplib.SMTP(host, poort) as server:
-    server.starttls()
-    server.login(gebruiker, wachtwoord)
-    server.send_message(bericht)</code></pre>
+            <pre><code>zet [score] op (0)
+herhaal (10) {
+  beweeg (10) stappen
+  verander [score] met (1)
+}
+zeg [score]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -300,9 +298,9 @@ with smtplib.SMTP(host, poort) as server:
             <p>Print het bericht eerst en controleer alle velden.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>print(bericht[&quot;Subject&quot;])
-print(bericht[&quot;To&quot;])
-print(bericht.get_content())</code></pre>
+            <pre><code>zeg [bericht[&quot;Subject&quot;]]
+zeg [bericht[&quot;To&quot;]]
+zeg [bericht.get_content()]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -313,13 +311,12 @@ print(bericht.get_content())</code></pre>
             <p>Een mislukte verbinding mag je programma niet laten crashen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>try:
-    with smtplib.SMTP(host, poort, timeout=15) as server:
-        server.starttls()
-        server.login(gebruiker, wachtwoord)
-        server.send_message(bericht)
-except Exception as fout:
-    print(&quot;Versturen mislukt:&quot;, fout)</code></pre>
+            <pre><code>zet [score] op (0)
+herhaal (10) {
+  beweeg (10) stappen
+  verander [score] met (1)
+}
+zeg [score]</code></pre>
           </div>
           </article>
             </div>
@@ -327,7 +324,7 @@ except Exception as fout:
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Gebruik een app-wachtwoord, nooit je normale wachtwoord.</li><li>Test met je eigen adres en kleine aantallen.</li></ul>
+          <ul class="tips"><li>Laat elk blok een korte boodschap zeggen tijdens het testen.</li><li>Begin met één herhaal-blok en breid daarna uit.</li></ul>
         </section>
         </div>
 

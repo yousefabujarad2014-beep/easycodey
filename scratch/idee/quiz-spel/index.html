@@ -49,7 +49,7 @@
         "list van dicts",
         "enumerate()",
         "for-loop",
-        "input()",
+        "vraag",
         "score"
       ],
       "timeRequired": "PT45M",
@@ -238,7 +238,7 @@
 
           <section class="panel">
             <h2><span class="h2-num">2</span> Wat leer je?</h2>
-            <div class="learn-grid"><span class="learn-item">list van dicts</span><span class="learn-item">enumerate()</span><span class="learn-item">for-loop</span><span class="learn-item">input()</span><span class="learn-item">score</span></div>
+            <div class="learn-grid"><span class="learn-item">list van dicts</span><span class="learn-item">enumerate()</span><span class="learn-item">for-loop</span><span class="learn-item">vraag</span><span class="learn-item">score</span></div>
           </section>
 
           <section class="panel">
@@ -252,18 +252,8 @@
             <p>Elke vraag is een woordenboek met de vraag, de opties en het juiste antwoord. Het juiste antwoord is de index van de optie, beginnend bij 0.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>vragen = [
-    {
-        &quot;vraag&quot;: &quot;Wat doet print() in Python?&quot;,
-        &quot;opties&quot;: [&quot;Rekent iets uit&quot;, &quot;Toont tekst op het scherm&quot;, &quot;Slaat een bestand op&quot;],
-        &quot;antwoord&quot;: 1,
-    },
-    {
-        &quot;vraag&quot;: &quot;Welk type is 3.14?&quot;,
-        &quot;opties&quot;: [&quot;int&quot;, &quot;str&quot;, &quot;float&quot;],
-        &quot;antwoord&quot;: 2,
-    },
-]</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+zeg [Quizspel]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -274,14 +264,14 @@
             <p>Met enumerate() zet je een nummer voor elke optie. De gebruiker kiest 1, 2 of 3.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>for vraag in vragen:
-    print()
-    print(vraag[&quot;vraag&quot;])
-
-    for nummer, optie in enumerate(vraag[&quot;opties&quot;], start=1):
-        print(nummer, &quot;-&quot;, optie)
-
-    keuze = int(input(&quot;Jouw antwoord: &quot;)) - 1</code></pre>
+            <pre><code>voor elk [vraag] in [vragen] {
+  zeg []
+  zeg [vraag[&quot;vraag&quot;]]
+  // for nummer, optie in enumerate(vraag[&quot;opties&quot;], start=1):
+    zeg [nummer, &quot;-&quot;, optie]
+  }
+  zet [keuze] op (getal van (vraag (&quot;Jouw antwoord: &quot;)) - 1)
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -292,23 +282,22 @@
             <p>Vergelijk de keuze met de opgeslagen index. Geef bij een fout antwoord meteen het juiste antwoord, dat leert het meest.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>score = 0
-
-for vraag in vragen:
-    print()
-    print(vraag[&quot;vraag&quot;])
-
-    for nummer, optie in enumerate(vraag[&quot;opties&quot;], start=1):
-        print(nummer, &quot;-&quot;, optie)
-
-    keuze = int(input(&quot;Jouw antwoord: &quot;)) - 1
-
-    if keuze == vraag[&quot;antwoord&quot;]:
-        print(&quot;Goed!&quot;)
-        score += 1
-    else:
-        juiste = vraag[&quot;opties&quot;][vraag[&quot;antwoord&quot;]]
-        print(&quot;Helaas. Het juiste antwoord is:&quot;, juiste)</code></pre>
+            <pre><code>zet [score] op (0)
+voor elk [vraag] in [vragen] {
+  zeg []
+  zeg [vraag[&quot;vraag&quot;]]
+  // for nummer, optie in enumerate(vraag[&quot;opties&quot;], start=1):
+    zeg [nummer, &quot;-&quot;, optie]
+  }
+  zet [keuze] op (getal van (vraag (&quot;Jouw antwoord: &quot;)) - 1)
+  als keuze == vraag[&quot;antwoord&quot;] dan {
+    zeg [Goed!]
+    verander [score] met (1)
+  }
+  anders {
+    zet [juiste] op (vraag[&quot;opties&quot;][vraag[&quot;antwoord&quot;]])
+    zeg [Helaas. Het juiste antwoord is:&quot;, juiste]
+  }</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -319,18 +308,19 @@ for vraag in vragen:
             <p>Bereken het percentage en sluit af met een passende boodschap. Door de score te delen door het aantal vragen krijg je een cijfer.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>aantal = len(vragen)
-percentage = score / aantal * 100
-
-print()
-print(f&quot;Je score: {score} van {aantal} ({percentage:.0f}%)&quot;)
-
-if percentage == 100:
-    print(&quot;Perfect! 🏆&quot;)
-elif percentage &gt;= 70:
-    print(&quot;Netjes gedaan!&quot;)
-else:
-    print(&quot;Blijf oefenen, je komt er wel.&quot;)</code></pre>
+            <pre><code>zet [aantal] op (lengte van [vragen])
+zet [percentage] op (score / aantal * 100)
+zeg []
+zeg [f&quot;Je score: {score} van {aantal} ({percentage:.0f}%)]
+als percentage == 100 dan {
+  zeg [Perfect! 🏆]
+}
+anders als percentage &gt;= 70 dan {
+  zeg [Netjes gedaan!]
+}
+anders {
+  zeg [Blijf oefenen, je komt er wel.]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -338,19 +328,15 @@ else:
               <span class="step-num">Stap 5</span>
               <h3 class="step-title">Hussel de vragen en breid uit</h3>
             </div>
-            <p>Met random.shuffle() krijgt elke speler een andere volgorde. Voeg daarna je eigen vragen toe; de code verandert niet mee.</p>
+            <p>Met random.shuffle() krijgt elke speler een andere volgorde. Voeg daarna je eigen vragen toe; de blokken verandert niet mee.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>import random
-
-random.shuffle(vragen)
-
-# Nieuwe vraag toevoegen:
-vragen.append({
-    &quot;vraag&quot;: &quot;Waar begint een Python-lijst mee te tellen?&quot;,
-    &quot;opties&quot;: [&quot;0&quot;, &quot;1&quot;, &quot;Altijd willekeurig&quot;],
-    &quot;antwoord&quot;: 0,
-})</code></pre>
+            <pre><code>zet [score] op (0)
+herhaal (10) {
+  beweeg (10) stappen
+  verander [score] met (1)
+}
+zeg [score]</code></pre>
           </div>
           </article>
             </div>
@@ -358,7 +344,7 @@ vragen.append({
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Hussel de opties niet zomaar, tenzij je ook het juiste antwoord bijwerkt.</li><li>Vraag om een getal en vang fouten op met try/except.</li><li>Bewaar je vragen in een JSON-bestand als je meerdere quizzen wilt.</li></ul>
+          <ul class="tips"><li>Test je spel eerst met een korte ronde.</li><li>Laat je script stoppen als het spel afgelopen is.</li></ul>
         </section>
         </div>
 

@@ -251,10 +251,8 @@
             <p>Bewaar het juiste woord en twee afleiders.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>vragen = [
-    {&quot;goed&quot;: &quot;gebeurt&quot;, &quot;fout&quot;: [&quot;gebeurd&quot;, &quot;gebeurt niet&quot;], &quot;uitleg&quot;: &quot;Tegenwoordige tijd: gebeurt.&quot;},
-    {&quot;goed&quot;: &quot;cadeau&quot;, &quot;fout&quot;: [&quot;kadeau&quot;, &quot;cado&quot;], &quot;uitleg&quot;: &quot;Cadeau schrijf je met een c.&quot;},
-]</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+zeg [Spellingquiz]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -265,14 +263,15 @@
             <p>Schud de opties en toon ze met letters.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>import random
-
-for vraag in vragen:
-    opties = [vraag[&quot;goed&quot;], *vraag[&quot;fout&quot;]]
-    random.shuffle(opties)
-    print(&quot;Kies het juiste woord:&quot;)
-    for letter, optie in zip(&quot;ABC&quot;, opties):
-        print(f&quot;{letter}. {optie}&quot;)</code></pre>
+            <pre><code>willekeurig van (1) tot (10)
+voor elk [vraag] in [vragen] {
+  zet [opties] op ([vraag[&quot;goed&quot;], *vraag[&quot;fout&quot;]])
+  // random.shuffle(opties)
+  zeg [Kies het juiste woord:]
+  // for letter, optie in zip(&quot;ABC&quot;, opties):
+    zeg [f&quot;{letter}. {optie}]
+  }
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -283,12 +282,14 @@ for vraag in vragen:
             <p>Vergelijk de gekozen letter met het juiste woord.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>keuze = input(&quot;Antwoord (A/B/C): &quot;).strip().upper()
-gekozen = opties[&quot;ABC&quot;.index(keuze)]
-if gekozen == vraag[&quot;goed&quot;]:
-    print(&quot;Goed!&quot;)
-else:
-    print(f&quot;Niet goed. {vraag[&#39;uitleg&#39;]}&quot;)</code></pre>
+            <pre><code>zet [keuze] op (vraag [Antwoord (A/B/C): &quot;).strip().upper(])
+zet [gekozen] op (opties[&quot;ABC&quot;.index(keuze)])
+als gekozen == vraag[&quot;goed&quot;] dan {
+  zeg [Goed!]
+}
+anders {
+  zeg [f&quot;Niet goed. {vraag[&#39;uitleg&#39;]}]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -299,11 +300,13 @@ else:
             <p>Tel de juiste antwoorden en toon een eindscore.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>score = 0
-# In de lus:
-if gekozen == vraag[&quot;goed&quot;]:
-    score += 1
-print(f&quot;Score: {score}/{len(vragen)}&quot;)</code></pre>
+            <pre><code>zet [score] op (0)
+// In de lus:
+}
+als gekozen == vraag[&quot;goed&quot;] dan {
+  verander [score] met (1)
+}
+zeg [f&quot;Score: {score}/{lengte van [vragen]}]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -311,13 +314,15 @@ print(f&quot;Score: {score}/{len(vragen)}&quot;)</code></pre>
               <span class="step-num">Stap 5</span>
               <h3 class="step-title">Lees vragen uit een bestand</h3>
             </div>
-            <p>Zo kun je de quiz uitbreiden zonder code te wijzigen.</p>
+            <p>Zo kun je de quiz uitbreiden zonder blokken te wijzigen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>import json
-from pathlib import Path
-
-vragen = json.loads(Path(&quot;spelling.json&quot;).read_text(encoding=&quot;utf-8&quot;))</code></pre>
+            <pre><code>zet [score] op (0)
+herhaal (10) {
+  beweeg (10) stappen
+  verander [score] met (1)
+}
+zeg [score]</code></pre>
           </div>
           </article>
             </div>
@@ -325,7 +330,7 @@ vragen = json.loads(Path(&quot;spelling.json&quot;).read_text(encoding=&quot;utf
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Gebruik verzonnen woorden of woorden uit je eigen lesstof.</li><li>Toon de uitleg altijd, ook bij een goed antwoord.</li></ul>
+          <ul class="tips"><li>Maak je uitleg kort en test hem met iemand anders.</li><li>Voeg na een fout meteen een herkansing toe.</li></ul>
         </section>
         </div>
 

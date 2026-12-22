@@ -251,8 +251,9 @@
             <p>Positieve en negatieve woorden krijgen een gewicht.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>positief = {&quot;goed&quot;: 1, &quot;geweldig&quot;: 2, &quot;leuk&quot;: 1, &quot;mooi&quot;: 1, &quot;snel&quot;: 1}
-negatief = {&quot;slecht&quot;: 1, &quot;traag&quot;: 1, &quot;lelijk&quot;: 1, &quot;kapot&quot;: 2, &quot;teleurgesteld&quot;: 2}</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+zet [positief] op ({&quot;goed&quot;: 1, &quot;geweldig&quot;: 2, &quot;leuk&quot;: 1, &quot;mooi&quot;: 1, &quot;snel&quot;: 1})
+zet [negatief] op ({&quot;slecht&quot;: 1, &quot;traag&quot;: 1, &quot;lelijk&quot;: 1, &quot;kapot&quot;: 2, &quot;teleurgesteld&quot;: 2})</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -263,10 +264,9 @@ negatief = {&quot;slecht&quot;: 1, &quot;traag&quot;: 1, &quot;lelijk&quot;: 1, 
             <p>Verwijder leestekens en zet alles op kleine letters.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>import re
-
-def woorden(tekst):
-    return re.findall(r&quot;\b\w+\b&quot;, tekst.lower())</code></pre>
+            <pre><code>wanneer ik [woorden] ontvang {
+  zend [re.findall(r&quot;\b\w+\b&quot;, tekst.lower())]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -277,12 +277,14 @@ def woorden(tekst):
             <p>Tel positieve en negatieve gewichten op.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>def sentiment(tekst):
-    score = 0
-    for woord in woorden(tekst):
-        score += positief.get(woord, 0)
-        score -= negatief.get(woord, 0)
-    return score</code></pre>
+            <pre><code>wanneer ik [sentiment] ontvang {
+  zet [score] op (0)
+  voor elk [woord] in [woorden(tekst)] {
+    verander [score] met (positief.get(woord, 0))
+    // score -= negatief.get(woord, 0)
+  }
+  zend [score]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -293,12 +295,15 @@ def woorden(tekst):
             <p>Bij nul is de tekst neutraal.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>def label(score):
-    if score &gt; 0:
-        return &quot;positief&quot;
-    if score &lt; 0:
-        return &quot;negatief&quot;
-    return &quot;neutraal&quot;</code></pre>
+            <pre><code>wanneer ik [label] ontvang {
+  als score &gt; 0 dan {
+    zend [positief]
+  }
+  als score &lt; 0 dan {
+    zend [negatief]
+  }
+  zend [neutraal]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -309,15 +314,15 @@ def woorden(tekst):
             <p>Vergelijk korte en lange recensies.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>teksten = [
-    &quot;Dit is een geweldig product, snel geleverd.&quot;,
-    &quot;Traag en kapot aangekomen. Teleurgesteld.&quot;,
-    &quot;Het pakket is vandaag bezorgd.&quot;,
-]
-
-for tekst in teksten:
-    score = sentiment(tekst)
-    print(label(score), score, tekst)</code></pre>
+            <pre><code>zet [teksten] op ([)
+  // &quot;Dit is een geweldig product, snel geleverd.&quot;,
+  // &quot;Traag en kapot aangekomen. Teleurgesteld.&quot;,
+  // &quot;Het pakket is vandaag bezorgd.&quot;,
+// ]
+voor elk [tekst] in [teksten] {
+  zet [score] op (sentiment(tekst))
+  zeg [label(score), score, tekst]
+}</code></pre>
           </div>
           </article>
             </div>
@@ -325,7 +330,7 @@ for tekst in teksten:
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Woordenlijsten zijn taalafhankelijk; test Nederlandse teksten.</li><li>Ontkenningen zoals &#39;niet goed&#39; vragen extra regels.</li></ul>
+          <ul class="tips"><li>Teken eerst één voorbeeld uit met blokken.</li><li>Controleer het resultaat met een handmatig voorbeeld.</li></ul>
         </section>
         </div>
 

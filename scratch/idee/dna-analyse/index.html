@@ -251,9 +251,11 @@
             <p>Met count() tel je hoe vaak A, C, G en T voorkomen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>dna = &quot;ATGCGATACGCTTGA&quot;
-for base in &quot;ACGT&quot;:
-    print(base, dna.count(base))</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+zet [dna] op (ATGCGATACGCTTGA)
+voor elk [base] in [ACGT] {
+  zeg [base, dna.count(base)]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -264,13 +266,14 @@ for base in &quot;ACGT&quot;:
             <p>Met find() vind je de eerste positie van een stukje DNA.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>patroon = &quot;GCTA&quot;
-positie = dna.find(patroon)
-
-if positie &gt;= 0:
-    print(f&quot;Gevonden op positie {positie}&quot;)
-else:
-    print(&quot;Niet gevonden&quot;)</code></pre>
+            <pre><code>zet [patroon] op (GCTA)
+zet [positie] op (dna.find(patroon))
+als positie &gt;= 0 dan {
+  zeg [f&quot;Gevonden op positie {positie}]
+}
+anders {
+  zeg [Niet gevonden]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -281,9 +284,9 @@ else:
             <p>Het percentage G en C zegt iets over de stabiliteit van DNA.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>gc = dna.count(&quot;G&quot;) + dna.count(&quot;C&quot;)
-percentage = gc / len(dna) * 100
-print(f&quot;GC-inhoud: {percentage:.1f}%&quot;)</code></pre>
+            <pre><code>zet [gc] op (dna.count(&quot;G&quot;) + dna.count(&quot;C&quot;))
+zet [percentage] op (gc / lengte van [dna] * 100)
+zeg [f&quot;GC-inhoud: {percentage:.1f}%]</code></pre>
           </div>
           </article>
             </div>
@@ -291,7 +294,7 @@ print(f&quot;GC-inhoud: {percentage:.1f}%&quot;)</code></pre>
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Lees een FASTA-bestand in.</li><li>Zoek naar open reading frames met start- en stopcodons.</li></ul>
+          <ul class="tips"><li>Noteer eerst wat je verwacht te zien.</li><li>Vergelijk je uitkomst met een handmatige berekening.</li></ul>
         </section>
         </div>
 

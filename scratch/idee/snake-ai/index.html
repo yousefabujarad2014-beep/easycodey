@@ -251,25 +251,22 @@
             <p>Een lijst met lijsten is een simpel bord. Zet de slang en het voedsel erin.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>from collections import deque
-
-breedte, hoogte = 12, 8
-slang = deque([(3, 3), (2, 3), (1, 3)])
-voedsel = (7, 4)
-
-def toon():
-    for y in range(hoogte):
-        rij = &quot;&quot;
-        for x in range(breedte):
-            if (x, y) == voedsel:
-                rij += &quot;*&quot;
-            elif (x, y) in slang:
-                rij += &quot;o&quot;
-            else:
-                rij += &quot;.&quot;
-        print(rij)
-
-toon()</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+// breedte, hoogte = 12, 8
+zet [slang] op (deque([(3, 3), (2, 3), (1, 3)]))
+zet [voedsel] op ((7, 4))
+wanneer ik [toon] ontvang {
+  herhaal (hoogte) {
+    zet [rij] op ()
+    herhaal (breedte) {
+      als (x, y) == voedsel dan {
+        verander [rij] met (*)
+      }
+      anders als (x, y) in slang dan {
+        verander [rij] met (o)
+      }
+      anders {
+        verander [rij] met (.)</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -280,17 +277,17 @@ toon()</code></pre>
             <p>Voeg een nieuwe kop toe en verwijder de staart. Zo groeit de slang alleen als hij eet.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>def stap(richting):
-    kop_x, kop_y = slang[0]
-    dx, dy = richting
-    nieuwe_kop = (kop_x + dx, kop_y + dy)
-
-    slang.appendleft(nieuwe_kop)
-    if nieuwe_kop != voedsel:
-        slang.pop()
-
-stap((1, 0))
-toon()</code></pre>
+            <pre><code>wanneer ik [stap] ontvang {
+  // kop_x, kop_y = slang[0]
+  // dx, dy = richting
+  zet [nieuwe_kop] op ((kop_x + dx, kop_y + dy))
+  // slang.appendleft(nieuwe_kop)
+  als nieuwe_kop != voedsel dan {
+    // slang.pop()
+  }
+}
+// stap((1, 0))
+// toon()</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -301,22 +298,22 @@ toon()</code></pre>
             <p>Bereken het verschil tussen de kop en het voedsel. De AI kiest eerst de horizontale richting en daarna de verticale.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>def kies_richting():
-    kop_x, kop_y = slang[0]
-    voedsel_x, voedsel_y = voedsel
-
-    if kop_x &lt; voedsel_x:
-        return (1, 0)
-    if kop_x &gt; voedsel_x:
-        return (-1, 0)
-    if kop_y &lt; voedsel_y:
-        return (0, 1)
-    return (0, -1)
-
-for _ in range(10):
-    stap(kies_richting())
-    toon()
-    print()</code></pre>
+            <pre><code>wanneer ik [kies_richting] ontvang {
+  // kop_x, kop_y = slang[0]
+  // voedsel_x, voedsel_y = voedsel
+  als kop_x &lt; voedsel_x dan {
+    zend [(1, 0)]
+  }
+  als kop_x &gt; voedsel_x dan {
+    zend [(-1, 0)]
+  }
+  als kop_y &lt; voedsel_y dan {
+    zend [(0, 1)]
+  }
+  zend [(0, -1)]
+}
+herhaal (10) {
+  // stap(kies_richting())</code></pre>
           </div>
           </article>
             </div>
@@ -324,7 +321,7 @@ for _ in range(10):
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Voorkom dat de slang tegen de muur of zichzelf botsen.</li><li>Gebruik daarna BFS voor een slimmere route.</li></ul>
+          <ul class="tips"><li>Test je spel eerst met een korte ronde.</li><li>Laat je script stoppen als het spel afgelopen is.</li></ul>
         </section>
         </div>
 

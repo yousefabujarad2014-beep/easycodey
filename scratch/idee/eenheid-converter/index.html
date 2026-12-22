@@ -13,7 +13,7 @@
   </script>
   <meta name="theme-color" content="#f7f5ef" />
   <title>Eenheden omrekenen — Scratch-project — EasyCodey</title>
-  <meta name="description" content="Reken kilometers, kilo&#39;s en liters om. Je leert een dictionary met factoren gebruiken en invoer valideren. Je bouwt een converter die met één regel code…" />
+  <meta name="description" content="Reken kilometers, kilo&#39;s en liters om. Je leert een dictionary met factoren gebruiken en invoer valideren. Je bouwt een converter die met één regel…" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="author" content="EasyCodey" />
   <link rel="canonical" href="https://easycodey.com/scratch/idee/eenheid-converter/" />
@@ -22,7 +22,7 @@
   <link rel="icon" type="image/svg+xml" href="../../assets/icons/logo.svg" />
   <link rel="icon" type="image/png" sizes="192x192" href="../../assets/icons/icon-192.png" />
   <meta property="og:title" content="Eenheden omrekenen — Scratch-project — EasyCodey" />
-  <meta property="og:description" content="Reken kilometers, kilo&#39;s en liters om. Je leert een dictionary met factoren gebruiken en invoer valideren. Je bouwt een converter die met één regel code…" />
+  <meta property="og:description" content="Reken kilometers, kilo&#39;s en liters om. Je leert een dictionary met factoren gebruiken en invoer valideren. Je bouwt een converter die met één regel…" />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://easycodey.com/scratch/idee/eenheid-converter/" />
   <meta property="og:site_name" content="EasyCodey" />
@@ -30,7 +30,7 @@
   <meta property="og:image" content="https://easycodey.com/scratch/assets/covers/tools.svg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Eenheden omrekenen — Scratch-project — EasyCodey" />
-  <meta name="twitter:description" content="Reken kilometers, kilo&#39;s en liters om. Je leert een dictionary met factoren gebruiken en invoer valideren. Je bouwt een converter die met één regel code…" />
+  <meta name="twitter:description" content="Reken kilometers, kilo&#39;s en liters om. Je leert een dictionary met factoren gebruiken en invoer valideren. Je bouwt een converter die met één regel…" />
   <meta name="twitter:image" content="https://easycodey.com/scratch/assets/covers/tools.svg" />
   <script type="application/ld+json">
 {
@@ -232,7 +232,7 @@
         <div class="detail-main">
           <section class="panel">
             <h2><span class="h2-num">1</span> Waar gaat dit over?</h2>
-            <p>Je leert een dictionary met factoren gebruiken en invoer valideren. Je bouwt een converter die met één regel code nieuwe eenheden kan krijgen.</p>
+            <p>Je leert een dictionary met factoren gebruiken en invoer valideren. Je bouwt een converter die met één regel blokken nieuwe eenheden kan krijgen.</p>
           </section>
 
           <section class="panel">
@@ -251,12 +251,8 @@
             <p>Alles wordt eerst omgerekend naar de basiseenheid.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>FACTOREN = {
-    &quot;km&quot;: 1000,
-    &quot;m&quot;: 1,
-    &quot;cm&quot;: 0.01,
-    &quot;mm&quot;: 0.001,
-}</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+zeg [Eenheden omrekenen]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -267,12 +263,13 @@
             <p>Van bron naar basis en daarna naar doel.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>def omrekenen(waarde, van, naar):
-    if van not in FACTOREN or naar not in FACTOREN:
-        raise ValueError(&quot;Onbekende eenheid&quot;)
-    return waarde * FACTOREN[van] / FACTOREN[naar]
-
-print(omrekenen(2.5, &quot;km&quot;, &quot;m&quot;))</code></pre>
+            <pre><code>wanneer ik [omrekenen] ontvang {
+  als van not in FACTOREN or naar not in FACTOREN dan {
+    // raise ValueError(&quot;Onbekende eenheid&quot;)
+  }
+  zend [waarde * FACTOREN[van] / FACTOREN[naar]]
+}
+zeg [omrekenen(2.5, &quot;km&quot;, &quot;m&quot;)]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -283,13 +280,15 @@ print(omrekenen(2.5, &quot;km&quot;, &quot;m&quot;))</code></pre>
             <p>Vang fouten op en toon een duidelijke melding.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>try:
-    waarde = float(input(&quot;Waarde: &quot;).replace(&quot;,&quot;, &quot;.&quot;))
-    van = input(&quot;Van (km/m/cm/mm): &quot;).strip()
-    naar = input(&quot;Naar (km/m/cm/mm): &quot;).strip()
-    print(f&quot;{waarde} {van} = {omrekenen(waarde, van, naar)} {naar}&quot;)
-except ValueError as fout:
-    print(&quot;Fout:&quot;, fout)</code></pre>
+            <pre><code>// try:
+  zet [waarde] op (float(vraag (&quot;Waarde: &quot;).replace(&quot;,&quot;, &quot;.&quot;)))
+  zet [van] op (vraag [Van (km/m/cm/mm): &quot;).strip(])
+  zet [naar] op (vraag [Naar (km/m/cm/mm): &quot;).strip(])
+  zeg [f&quot;{waarde} {van} = {omrekenen(waarde, van, naar)} {naar}]
+}
+// except ValueError as fout:
+  zeg [Fout:&quot;, fout]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -300,10 +299,10 @@ except ValueError as fout:
             <p>Gebruik een tweede dictionary of een voorvoegsel.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>GEWICHT = {&quot;kg&quot;: 1000, &quot;g&quot;: 1, &quot;mg&quot;: 0.001}
-
-def gewicht_omrekenen(waarde, van, naar):
-    return waarde * GEWICHT[van] / GEWICHT[naar]</code></pre>
+            <pre><code>zet [GEWICHT] op ({&quot;kg&quot;: 1000, &quot;g&quot;: 1, &quot;mg&quot;: 0.001})
+wanneer ik [gewicht_omrekenen] ontvang {
+  zend [waarde * GEWICHT[van] / GEWICHT[naar]]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -314,8 +313,9 @@ def gewicht_omrekenen(waarde, van, naar):
             <p>Toon meerdere conversies in één keer.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>for eenheid in (&quot;m&quot;, &quot;cm&quot;, &quot;mm&quot;):
-    print(f&quot;1 km = {omrekenen(1, &#39;km&#39;, eenheid):.0f} {eenheid}&quot;)</code></pre>
+            <pre><code>voor elk [eenheid] in [(&quot;m&quot;, &quot;cm&quot;, &quot;mm&quot;)] {
+  zeg [f&quot;1 km = {omrekenen(1, &#39;km&#39;, eenheid):.0f} {eenheid}]
+}</code></pre>
           </div>
           </article>
             </div>
@@ -323,7 +323,7 @@ def gewicht_omrekenen(waarde, van, naar):
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Gebruik punt als decimaalteken in je berekening.</li><li>Test met nul en met negatieve waarden.</li></ul>
+          <ul class="tips"><li>Maak een kopie van je script voordat je het aanpast.</li><li>Test met kleine getallen zodat je fouten snel ziet.</li></ul>
         </section>
         </div>
 

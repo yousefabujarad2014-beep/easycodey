@@ -252,15 +252,12 @@
             <p>Open-Meteo heeft een aparte zoek-API. Stuur de stadsnaam mee als parameter en bekijk wat er terugkomt. Print de JSON eerst volledig, dan zie je de structuur.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>import requests
-
-plaats = input(&quot;Voor welke stad? &quot;)
-
-url = &quot;https://geocoding-api.open-meteo.com/v1/search&quot;
-params = {&quot;name&quot;: plaats, &quot;count&quot;: 1, &quot;language&quot;: &quot;nl&quot;, &quot;format&quot;: &quot;json&quot;}
-
-data = requests.get(url, params=params, timeout=10).json()
-print(data)</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+zet [plaats] op (vraag [Voor welke stad?])
+zet [url] op (https://geocoding-api.open-meteo.com/v1/search)
+zet [params] op ({&quot;name&quot;: plaats, &quot;count&quot;: 1, &quot;language&quot;: &quot;nl&quot;, &quot;format&quot;: &quot;json&quot;})
+zet [data] op (requests.get(url, params=params, timeout=10).json())
+zeg [data]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -271,13 +268,15 @@ print(data)</code></pre>
             <p>De API geeft een lijst results terug. Als die leeg is, bestaat de stad niet. Anders pak je het eerste resultaat met naam, land en coördinaten.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>if &quot;results&quot; not in data:
-    print(&quot;Ik kon die plaats niet vinden.&quot;)
-else:
-    plek = data[&quot;results&quot;][0]
-    print(plek[&quot;name&quot;], &quot;-&quot;, plek[&quot;country&quot;])
-    print(&quot;Breedte:&quot;, plek[&quot;latitude&quot;])
-    print(&quot;Lengte:&quot;, plek[&quot;longitude&quot;])</code></pre>
+            <pre><code>als results&quot; not in data dan {
+  zeg [Ik kon die plaats niet vinden.]
+}
+anders {
+  zet [plek] op (data[&quot;results&quot;][0])
+  zeg [plek[&quot;name&quot;], &quot;-&quot;, plek[&quot;country&quot;]]
+  zeg [Breedte:&quot;, plek[&quot;latitude&quot;]]
+  zeg [Lengte:&quot;, plek[&quot;longitude&quot;]]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -288,15 +287,14 @@ else:
             <p>Met de coördinaten vraag je het actuele weer op. De parameter current bepaalt welke velden je terugkrijgt.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>weer_url = &quot;https://api.open-meteo.com/v1/forecast&quot;
-weer_params = {
-    &quot;latitude&quot;: plek[&quot;latitude&quot;],
-    &quot;longitude&quot;: plek[&quot;longitude&quot;],
-    &quot;current&quot;: &quot;temperature_2m,wind_speed_10m,weather_code&quot;,
-}
-
-weer = requests.get(weer_url, params=weer_params, timeout=10).json()
-print(weer[&quot;current&quot;])</code></pre>
+            <pre><code>zet [weer_url] op (https://api.open-meteo.com/v1/forecast)
+zet [weer_params] op ({)
+  // &quot;latitude&quot;: plek[&quot;latitude&quot;],
+  // &quot;longitude&quot;: plek[&quot;longitude&quot;],
+  // &quot;current&quot;: &quot;temperature_2m,wind_speed_10m,weather_code&quot;,
+// }
+zet [weer] op (requests.get(weer_url, params=weer_params, timeout=10).json())
+zeg [weer[&quot;current&quot;]]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -304,27 +302,25 @@ print(weer[&quot;current&quot;])</code></pre>
               <span class="step-num">Stap 4</span>
               <h3 class="step-title">Maak de uitvoer leesbaar</h3>
             </div>
-            <p>De weercode is een getal. Met een kleine functie zet je die om naar gewone taal. Daarna print je één nette zin.</p>
+            <p>De weercode is een getal. Met een kleine blok zet je die om naar gewone taal. Daarna print je één nette zin.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>def beschrijf(code):
-    if code == 0:
-        return &quot;zonnig&quot;
-    if code in (1, 2, 3):
-        return &quot;half bewolkt&quot;
-    if code in (45, 48):
-        return &quot;mistig&quot;
-    if code in (61, 63, 65):
-        return &quot;regen&quot;
-    return &quot;wisselvallig&quot;
-
-
-nu = weer[&quot;current&quot;]
-temperatuur = nu[&quot;temperature_2m&quot;]
-wind = nu[&quot;wind_speed_10m&quot;]
-
-print(f&quot;Het is {temperatuur} °C en {beschrijf(nu[&#39;weather_code&#39;])}.&quot;)
-print(f&quot;De wind waait met {wind} km/u.&quot;)</code></pre>
+            <pre><code>wanneer ik [beschrijf] ontvang {
+  als code == 0 dan {
+    zend [zonnig]
+  }
+  als code in (1, 2, 3) dan {
+    zend [half bewolkt]
+  }
+  als code in (45, 48) dan {
+    zend [mistig]
+  }
+  als code in (61, 63, 65) dan {
+    zend [regen]
+  }
+  zend [wisselvallig]
+}
+zet [nu] op (weer[&quot;current&quot;])</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -335,11 +331,13 @@ print(f&quot;De wind waait met {wind} km/u.&quot;)</code></pre>
             <p>Een API kan traag zijn of offline. Met try/except voorkom je dat je programma crasht. Geef een duidelijke melding en stop netjes.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>try:
-    data = requests.get(url, params=params, timeout=10).json()
-except requests.RequestException:
-    print(&quot;Geen internet of de weer-dienst is niet bereikbaar.&quot;)
-    raise SystemExit</code></pre>
+            <pre><code>// try:
+  zet [data] op (requests.get(url, params=params, timeout=10).json())
+}
+// except requests.RequestException:
+  zeg [Geen internet of de weer-dienst is niet bereikbaar.]
+  // raise SystemExit
+}</code></pre>
           </div>
           </article>
             </div>
@@ -347,7 +345,7 @@ except requests.RequestException:
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Print de JSON één keer als je niet weet welk veld je nodig hebt.</li><li>Gebruik altijd een timeout, anders kan je script eindeloos wachten.</li><li>Open-Meteo vraagt geen sleutel; veel andere API&#39;s wel. Bewaar zo&#39;n sleutel nooit in je code.</li></ul>
+          <ul class="tips"><li>Gebruik zeg-blokken om te tonen wat er gebeurt.</li><li>Bouw eerst één onderdeel en voeg daarna de rest toe.</li></ul>
         </section>
         </div>
 

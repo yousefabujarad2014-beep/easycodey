@@ -251,11 +251,9 @@
             <p>Lees bij het starten een JSON-bestand of begin met een lege lijst.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>import json
-from pathlib import Path
-
-BESTAND = Path(&quot;recepten.json&quot;)
-recepten = json.loads(BESTAND.read_text(encoding=&quot;utf-8&quot;)) if BESTAND.exists() else []</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+zet [BESTAND] op (Path(&quot;recepten.json&quot;))
+zet [recepten] op (json.loads(BESTAND.read_text(encoding=&quot;utf-8&quot;)) if BESTAND.exists() else)</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -266,13 +264,16 @@ recepten = json.loads(BESTAND.read_text(encoding=&quot;utf-8&quot;)) if BESTAND.
             <p>Maak een lijst met links naar elk recept.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>@app.get(&quot;/&quot;)
-def home():
-    items = &quot;&quot;.join(
-        f&#39;&lt;li&gt;&lt;a href=&quot;/recept/{i}&quot;&gt;{r[&quot;naam&quot;]}&lt;/a&gt;&lt;/li&gt;&#39;
-        for i, r in enumerate(recepten)
-    )
-    return f&quot;&lt;h1&gt;Recepten&lt;/h1&gt;&lt;ul&gt;{items}&lt;/ul&gt;&quot;</code></pre>
+            <pre><code>// @app.get(&quot;/&quot;)
+wanneer ik [home] ontvang {
+  zet [items] op (&quot;.join()
+    // f&#39;&lt;li&gt;&lt;a href=&quot;/recept/{i}&quot;&gt;{r[&quot;naam&quot;]}&lt;/a&gt;&lt;/li&gt;&#39;
+    // for i, r in enumerate(recepten)
+    }
+  }
+  // )
+  zend [f&quot;&lt;h1&gt;Recepten&lt;/h1&gt;&lt;ul&gt;{items}&lt;/ul&gt;]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -283,14 +284,16 @@ def home():
             <p>Lees de velden en voeg een dictionary toe aan de lijst.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>@app.post(&quot;/nieuw&quot;)
-def nieuw():
-    naam = request.form.get(&quot;naam&quot;, &quot;&quot;).strip()
-    ingredienten = request.form.get(&quot;ingredienten&quot;, &quot;&quot;).strip()
-    if naam and ingredienten:
-        recepten.append({&quot;naam&quot;: naam, &quot;ingredienten&quot;: ingredienten})
-        BESTAND.write_text(json.dumps(recepten, ensure_ascii=False, indent=2), encoding=&quot;utf-8&quot;)
-    return redirect(&quot;/&quot;)</code></pre>
+            <pre><code>// @app.post(&quot;/nieuw&quot;)
+wanneer ik [nieuw] ontvang {
+  zet [naam] op (request.form.get(&quot;naam&quot;, &quot;&quot;).strip())
+  zet [ingredienten] op (request.form.get(&quot;ingredienten&quot;, &quot;&quot;).strip())
+  als naam and ingredienten dan {
+    voeg [{&quot;naam&quot;: naam, &quot;ingredienten&quot;: ingredienten}] toe aan [recepten]
+    // BESTAND.write_text(json.dumps(recepten, ensure_ascii=False, indent=2), e
+  }
+  zend [redirect(&quot;/&quot;)]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -301,12 +304,14 @@ def nieuw():
             <p>Controleer de index voordat je een recept opzoekt.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>@app.get(&quot;/recept/&lt;int:index&gt;&quot;)
-def detail(index):
-    if not 0 &lt;= index &lt; len(recepten):
-        return &quot;Recept niet gevonden&quot;, 404
-    recept = recepten[index]
-    return f&quot;&lt;h1&gt;{recept[&#39;naam&#39;]}&lt;/h1&gt;&lt;p&gt;{recept[&#39;ingredienten&#39;]}&lt;/p&gt;&quot;</code></pre>
+            <pre><code>// @app.get(&quot;/recept/&lt;int:index&gt;&quot;)
+wanneer ik [detail] ontvang {
+  als not 0 &lt;= index &lt; lengte van [recepten] dan {
+    zend [Recept niet gevonden&quot;, 404]
+  }
+  zet [recept] op (recepten[index])
+  zend [f&quot;&lt;h1&gt;{recept[&#39;naam&#39;]}&lt;/h1&gt;&lt;p&gt;{recept[&#39;ingredienten&#39;]}&lt;/p&gt;]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -317,11 +322,12 @@ def detail(index):
             <p>Een klein formulier op de homepage maakt toevoegen mogelijk.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>&lt;form method=&quot;post&quot; action=&quot;/nieuw&quot;&gt;
-  &lt;input name=&quot;naam&quot; placeholder=&quot;Naam&quot; required&gt;
-  &lt;textarea name=&quot;ingredienten&quot; required&gt;&lt;/textarea&gt;
-  &lt;button&gt;Opslaan&lt;/button&gt;
-&lt;/form&gt;</code></pre>
+            <pre><code>zet [score] op (0)
+herhaal (10) {
+  beweeg (10) stappen
+  verander [score] met (1)
+}
+zeg [score]</code></pre>
           </div>
           </article>
             </div>
@@ -329,7 +335,7 @@ def detail(index):
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Maak een back-up van recepten.json voordat je het formaat wijzigt.</li><li>Valideer invoer ook als je later een echte database gebruikt.</li></ul>
+          <ul class="tips"><li>Gebruik zeg-blokken om te tonen wat er gebeurt.</li><li>Bouw eerst één onderdeel en voeg daarna de rest toe.</li></ul>
         </section>
         </div>
 

@@ -13,7 +13,7 @@
   </script>
   <meta name="theme-color" content="#f7f5ef" />
   <title>Wachtwoordsterkte meten — Scratch-project — EasyCodey</title>
-  <meta name="description" content="Beoordeel hoe sterk een wachtwoord is. Je schrijft een functie die lengte, cijfers, hoofdletters en symbolen controleert. Je leert waarom sommige…" />
+  <meta name="description" content="Beoordeel hoe sterk een wachtwoord is. Je schrijft een blok die lengte, cijfers, hoofdletters en symbolen controleert. Je leert waarom sommige…" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="author" content="EasyCodey" />
   <link rel="canonical" href="https://easycodey.com/scratch/idee/wachtwoord-sterkt/" />
@@ -22,7 +22,7 @@
   <link rel="icon" type="image/svg+xml" href="../../assets/icons/logo.svg" />
   <link rel="icon" type="image/png" sizes="192x192" href="../../assets/icons/icon-192.png" />
   <meta property="og:title" content="Wachtwoordsterkte meten — Scratch-project — EasyCodey" />
-  <meta property="og:description" content="Beoordeel hoe sterk een wachtwoord is. Je schrijft een functie die lengte, cijfers, hoofdletters en symbolen controleert. Je leert waarom sommige…" />
+  <meta property="og:description" content="Beoordeel hoe sterk een wachtwoord is. Je schrijft een blok die lengte, cijfers, hoofdletters en symbolen controleert. Je leert waarom sommige…" />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://easycodey.com/scratch/idee/wachtwoord-sterkt/" />
   <meta property="og:site_name" content="EasyCodey" />
@@ -30,7 +30,7 @@
   <meta property="og:image" content="https://easycodey.com/scratch/assets/covers/security.svg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Wachtwoordsterkte meten — Scratch-project — EasyCodey" />
-  <meta name="twitter:description" content="Beoordeel hoe sterk een wachtwoord is. Je schrijft een functie die lengte, cijfers, hoofdletters en symbolen controleert. Je leert waarom sommige…" />
+  <meta name="twitter:description" content="Beoordeel hoe sterk een wachtwoord is. Je schrijft een blok die lengte, cijfers, hoofdletters en symbolen controleert. Je leert waarom sommige…" />
   <meta name="twitter:image" content="https://easycodey.com/scratch/assets/covers/security.svg" />
   <script type="application/ld+json">
 {
@@ -47,7 +47,7 @@
       "educationalLevel": "Beginner",
       "teaches": [
         "strings",
-        "functies",
+        "blokken",
         "regex",
         "security"
       ],
@@ -232,12 +232,12 @@
         <div class="detail-main">
           <section class="panel">
             <h2><span class="h2-num">1</span> Waar gaat dit over?</h2>
-            <p>Je schrijft een functie die lengte, cijfers, hoofdletters en symbolen controleert. Je leert waarom sommige wachtwoorden snel te raden zijn.</p>
+            <p>Je schrijft een blok die lengte, cijfers, hoofdletters en symbolen controleert. Je leert waarom sommige wachtwoorden snel te raden zijn.</p>
           </section>
 
           <section class="panel">
             <h2><span class="h2-num">2</span> Wat leer je?</h2>
-            <div class="learn-grid"><span class="learn-item">strings</span><span class="learn-item">functies</span><span class="learn-item">regex</span><span class="learn-item">security</span></div>
+            <div class="learn-grid"><span class="learn-item">strings</span><span class="learn-item">blokken</span><span class="learn-item">regex</span><span class="learn-item">security</span></div>
           </section>
 
           <section class="panel">
@@ -251,15 +251,17 @@
             <p>Lengte is de belangrijkste factor, maar niet de enige.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>def score(wachtwoord):
-    punten = 0
-    if len(wachtwoord) &gt;= 8:
-        punten += 1
-    if len(wachtwoord) &gt;= 14:
-        punten += 1
-    return punten
-
-print(score(&quot;appel&quot;))</code></pre>
+            <pre><code>wanneer ik [score] ontvang {
+  zet [punten] op (0)
+  als lengte van [wachtwoord] &gt;= 8 dan {
+    verander [punten] met (1)
+  }
+  als lengte van [wachtwoord] &gt;= 14 dan {
+    verander [punten] met (1)
+  }
+  zend [punten]
+}
+zeg [score(&quot;appel&quot;)]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -270,15 +272,15 @@ print(score(&quot;appel&quot;))</code></pre>
             <p>Gebruik any() om te kijken of er cijfers, hoofdletters en symbolen zijn.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>def heeft_soorten(wachtwoord):
-    return {
-        &quot;cijfer&quot;: any(t.isdigit() for t in wachtwoord),
-        &quot;hoofdletter&quot;: any(t.isupper() for t in wachtwoord),
-        &quot;kleine letter&quot;: any(t.islower() for t in wachtwoord),
-        &quot;symbool&quot;: any(not t.isalnum() for t in wachtwoord),
-    }
-
-print(heeft_soorten(&quot;Appel123!&quot;))</code></pre>
+            <pre><code>wanneer ik [heeft_soorten] ontvang {
+  zend [{]
+    // &quot;cijfer&quot;: any(t.isdigit() for t in wachtwoord),
+    // &quot;hoofdletter&quot;: any(t.isupper() for t in wachtwoord),
+    // &quot;kleine letter&quot;: any(t.islower() for t in wachtwoord),
+    // &quot;symbool&quot;: any(not t.isalnum() for t in wachtwoord),
+  // }
+}
+zeg [heeft_soorten(&quot;Appel123!&quot;)]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -289,17 +291,18 @@ print(heeft_soorten(&quot;Appel123!&quot;))</code></pre>
             <p>Tel de soorten tekens op en geef een label terug.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>def beoordeel(wachtwoord):
-    soorten = heeft_soorten(wachtwoord)
-    punten = len(wachtwoord) // 4 + sum(soorten.values())
-
-    if punten &gt;= 7:
-        return &quot;sterk&quot;
-    if punten &gt;= 5:
-        return &quot;redelijk&quot;
-    return &quot;zwak&quot;
-
-print(beoordeel(&quot;Appel123!&quot;))</code></pre>
+            <pre><code>wanneer ik [beoordeel] ontvang {
+  zet [soorten] op (heeft_soorten(wachtwoord))
+  zet [punten] op (lengte van [wachtwoord] // 4 + sum(soorten.values()))
+  als punten &gt;= 7 dan {
+    zend [sterk]
+  }
+  als punten &gt;= 5 dan {
+    zend [redelijk]
+  }
+  zend [zwak]
+}
+zeg [beoordeel(&quot;Appel123!&quot;)]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -310,10 +313,10 @@ print(beoordeel(&quot;Appel123!&quot;))</code></pre>
             <p>Een lang wachtwoord kan alsnog in een lijst met bekende wachtwoorden staan.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>veelgebruikt = {&quot;wachtwoord&quot;, &quot;123456&quot;, &quot;qwerty&quot;, &quot;welkom123&quot;}
-
-def is_veelgebruikt(wachtwoord):
-    return wachtwoord.lower() in veelgebruikt</code></pre>
+            <pre><code>zet [veelgebruikt] op ({&quot;wachtwoord&quot;, &quot;123456&quot;, &quot;qwerty&quot;, &quot;welkom123&quot;})
+wanneer ik [is_veelgebruikt] ontvang {
+  zend [wachtwoord.lower() in veelgebruikt]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -324,12 +327,15 @@ def is_veelgebruikt(wachtwoord):
             <p>Geef concrete tips in plaats van alleen een cijfer.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>if is_veelgebruikt(wachtwoord):
-    advies = &quot;Kies een ander wachtwoord; deze staat in bekende lijsten.&quot;
-elif beoordeel(wachtwoord) == &quot;zwak&quot;:
-    advies = &quot;Maak het langer en voeg een cijfer en symbool toe.&quot;
-else:
-    advies = &quot;Goed bezig. Gebruik per site een uniek wachtwoord.&quot;</code></pre>
+            <pre><code>als is_veelgebruikt(wachtwoord) dan {
+  zet [advies] op (Kies een ander wachtwoord; deze staat in bekende lijsten.)
+}
+anders als beoordeel(wachtwoord) == &quot;zwak dan {
+  zet [advies] op (Maak het langer en voeg een cijfer en symbool toe.)
+}
+anders {
+  zet [advies] op (Goed bezig. Gebruik per site een uniek wachtwoord.)
+}</code></pre>
           </div>
           </article>
             </div>
@@ -337,7 +343,7 @@ else:
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Test met een paar voorbeelden en controleer de uitkomst handmatig.</li><li>Gebruik nooit een echt wachtwoord in je testbestand.</li></ul>
+          <ul class="tips"><li>Gebruik dit alleen op systemen waarvoor je toestemming hebt.</li><li>Deel nooit een wachtwoord via een zeg-blok.</li></ul>
         </section>
         </div>
 

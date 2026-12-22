@@ -251,12 +251,11 @@
             <p>DictReader maakt van elke rij een dictionary.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>import csv
-
-with open(&quot;cijfers.csv&quot;, encoding=&quot;utf-8&quot;, newline=&quot;&quot;) as bestand:
-    rijen = list(csv.DictReader(bestand))
-
-print(rijen[0])</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+// with open(&quot;cijfers.csv&quot;, encoding=&quot;utf-8&quot;, newline=&quot;&quot;) as bestand:
+  zet [rijen] op (list(csv.DictReader(bestand)))
+}
+zeg [rijen[0]]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -267,11 +266,10 @@ print(rijen[0])</code></pre>
             <p>Bewaar de cijfers per vak in een dictionary.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>from collections import defaultdict
-
-per_vak = defaultdict(list)
-for rij in rijen:
-    per_vak[rij[&quot;vak&quot;]].append(float(rij[&quot;cijfer&quot;]))</code></pre>
+            <pre><code>zet [per_vak] op (defaultdict(list))
+voor elk [rij] in [rijen] {
+  // per_vak[rij[&quot;vak&quot;]].append(float(rij[&quot;cijfer&quot;]))
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -282,9 +280,10 @@ for rij in rijen:
             <p>Deel de som door het aantal.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>for vak, cijfers in per_vak.items():
-    gemiddelde = sum(cijfers) / len(cijfers)
-    print(f&quot;{vak}: {gemiddelde:.1f} ({len(cijfers)} cijfers)&quot;)</code></pre>
+            <pre><code>// for vak, cijfers in per_vak.items():
+  zet [gemiddelde] op (sum(cijfers) / lengte van [cijfers])
+  zeg [f&quot;{vak}: {gemiddelde:.1f} ({lengte van [cijfers]} cijfers)]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -295,11 +294,12 @@ for rij in rijen:
             <p>Toon het hoogste gemiddelde eerst.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>rapport = [
-    (vak, sum(cijfers) / len(cijfers)) for vak, cijfers in per_vak.items()
-]
-for vak, gemiddelde in sorted(rapport, key=lambda paar: paar[1], reverse=True):
-    print(f&quot;{vak:&lt;12} {gemiddelde:.1f}&quot;)</code></pre>
+            <pre><code>zet [rapport] op ([)
+  // (vak, sum(cijfers) / len(cijfers)) for vak, cijfers in per_vak.items()
+// ]
+// for vak, gemiddelde in sorted(rapport, key=lambda paar: paar[1], reverse
+  zeg [f&quot;{vak:&lt;12} {gemiddelde:.1f}]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -310,11 +310,14 @@ for vak, gemiddelde in sorted(rapport, key=lambda paar: paar[1], reverse=True):
             <p>Sla rijen met een ongeldig cijfer over.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>def lees_cijfer(waarde):
-    try:
-        return float(waarde.replace(&quot;,&quot;, &quot;.&quot;))
-    except ValueError:
-        return None</code></pre>
+            <pre><code>wanneer ik [lees_cijfer] ontvang {
+  // try:
+    zend [float(waarde.replace(&quot;,&quot;, &quot;.&quot;))]
+  }
+  // except ValueError:
+    zend [None]
+  }
+}</code></pre>
           </div>
           </article>
             </div>
@@ -322,7 +325,7 @@ for vak, gemiddelde in sorted(rapport, key=lambda paar: paar[1], reverse=True):
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Open je CSV eerst in een teksteditor en controleer de kolomnamen.</li><li>Gebruik Decimal als je met geld rekent.</li></ul>
+          <ul class="tips"><li>Teken eerst één voorbeeld uit met blokken.</li><li>Controleer het resultaat met een handmatig voorbeeld.</li></ul>
         </section>
         </div>
 

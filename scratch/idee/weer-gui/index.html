@@ -251,18 +251,14 @@
             <p>Een titel, een knop en een tekstvak zijn genoeg.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>import tkinter as tk
-
-venster = tk.Tk()
-venster.title(&quot;Weer&quot;)
-
-titel = tk.Label(venster, text=&quot;Weer in Amsterdam&quot;, font=(&quot;Segoe UI&quot;, 18, &quot;bold&quot;))
-titel.pack(padx=20, pady=12)
-
-uitvoer = tk.Label(venster, text=&quot;Klik op vernieuwen&quot;, font=(&quot;Segoe UI&quot;, 14))
-uitvoer.pack(padx=20, pady=12)
-
-venster.mainloop()</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+zet [venster] op (tk.Tk())
+// venster.title(&quot;Weer&quot;)
+zet [titel] op (tk.Label(venster, text=&quot;Weer in Amsterdam&quot;, font=(&quot;Segoe UI&quot;, 18, &quot;bold&quot;)
+// titel.pack(padx=20, pady=12)
+zet [uitvoer] op (tk.Label(venster, text=&quot;Klik op vernieuwen&quot;, font=(&quot;Segoe UI&quot;, 14)))
+// uitvoer.pack(padx=20, pady=12)
+// venster.mainloop()</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -273,14 +269,13 @@ venster.mainloop()</code></pre>
             <p>Open-Meteo heeft geen sleutel nodig. Gebruik een korte time-out.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>import requests
-
-def haal_weer():
-    url = &quot;https://api.open-meteo.com/v1/forecast&quot;
-    params = {&quot;latitude&quot;: 52.37, &quot;longitude&quot;: 4.89, &quot;current&quot;: &quot;temperature_2m,wind_speed_10m&quot;}
-    response = requests.get(url, params=params, timeout=10)
-    response.raise_for_status()
-    return response.json()[&quot;current&quot;]</code></pre>
+            <pre><code>wanneer ik [haal_weer] ontvang {
+  zet [url] op (https://api.open-meteo.com/v1/forecast)
+  zet [params] op ({&quot;latitude&quot;: 52.37, &quot;longitude&quot;: 4.89, &quot;current&quot;: &quot;temperature_2m,wind_s)
+  zet [response] op (requests.get(url, params=params, timeout=10))
+  // response.raise_for_status()
+  zend [response.json()[&quot;current&quot;]]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -291,19 +286,20 @@ def haal_weer():
             <p>Doe het netwerkverzoek in een thread, anders bevriest het venster.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>import threading
-
-def vernieuw():
-    uitvoer.config(text=&quot;Laden...&quot;)
-    threading.Thread(target=laad, daemon=True).start()
-
-def laad():
-    try:
-        data = haal_weer()
-        tekst = f&quot;{data[&#39;temperature_2m&#39;]} °C, wind {data[&#39;wind_speed_10m&#39;]} km/u&quot;
-    except Exception:
-        tekst = &quot;Weer niet beschikbaar&quot;
-    uitvoer.config(text=tekst)</code></pre>
+            <pre><code>wanneer ik [vernieuw] ontvang {
+  // uitvoer.config(text=&quot;Laden...&quot;)
+  // threading.Thread(target=laad, daemon=True).start()
+}
+wanneer ik [laad] ontvang {
+  // try:
+    zet [data] op (haal_weer())
+    zet [tekst] op (f&quot;{data[&#39;temperature_2m&#39;]} °C, wind {data[&#39;wind_speed_10m&#39;]} km/u)
+  }
+  // except Exception:
+    zet [tekst] op (Weer niet beschikbaar)
+  }
+  // uitvoer.config(text=tekst)
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -314,7 +310,12 @@ def laad():
             <p>Een knop start het vernieuwen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>tk.Button(venster, text=&quot;Vernieuwen&quot;, command=vernieuw).pack(pady=(0, 16))</code></pre>
+            <pre><code>zet [score] op (0)
+herhaal (10) {
+  beweeg (10) stappen
+  verander [score] met (1)
+}
+zeg [score]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -325,10 +326,12 @@ def laad():
             <p>Een tijdstempel maakt de gegevens betrouwbaarder.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>from datetime import datetime
-
-tijd = tk.Label(venster, text=&quot;&quot;, font=(&quot;Segoe UI&quot;, 10), fg=&quot;#6f6d62&quot;)
-tijd.pack(pady=(0, 12))</code></pre>
+            <pre><code>zet [score] op (0)
+herhaal (10) {
+  beweeg (10) stappen
+  verander [score] met (1)
+}
+zeg [score]</code></pre>
           </div>
           </article>
             </div>
@@ -336,7 +339,7 @@ tijd.pack(pady=(0, 12))</code></pre>
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Test de foutmelding door de URL tijdelijk fout te typen.</li><li>Roep een API niet bij elke toetsaanslag aan.</li></ul>
+          <ul class="tips"><li>Houd je podium overzichtelijk tijdens het testen.</li><li>Laat een blok zien wanneer er iets verandert.</li></ul>
         </section>
         </div>
 

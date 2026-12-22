@@ -251,11 +251,8 @@
             <p>Elke intentie heeft trefwoorden en een antwoord.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>intenties = [
-    {&quot;woorden&quot;: [&quot;hallo&quot;, &quot;hoi&quot;, &quot;hey&quot;], &quot;antwoord&quot;: &quot;Hoi! Waar kan ik mee helpen?&quot;},
-    {&quot;woorden&quot;: [&quot;python&quot;, &quot;leren&quot;], &quot;antwoord&quot;: &quot;Begin met een klein project, zoals raad het getal.&quot;},
-    {&quot;woorden&quot;: [&quot;weer&quot;], &quot;antwoord&quot;: &quot;Ik kan geen live weer ophalen, maar je kunt een weer-API gebruiken.&quot;},
-]</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+zeg [Regelgebaseerde chatbot]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -266,18 +263,19 @@
             <p>Tel hoeveel trefwoorden in de zin voorkomen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>def herken(tekst):
-    tekst = tekst.lower()
-    beste = None
-    beste_score = 0
-
-    for intentie in intenties:
-        score = sum(1 for woord in intentie[&quot;woorden&quot;] if woord in tekst)
-        if score &gt; beste_score:
-            beste = intentie
-            beste_score = score
-
-    return beste</code></pre>
+            <pre><code>wanneer ik [herken] ontvang {
+  zet [tekst] op (tekst.lower())
+  zet [beste] op (None)
+  zet [beste_score] op (0)
+  voor elk [intentie] in [intenties] {
+    zet [score] op (sum(1 for woord in intentie[&quot;woorden&quot;] if woord in tekst))
+    als score &gt; beste_score dan {
+      zet [beste] op (intentie)
+      zet [beste_score] op (score)
+    }
+  }
+  zend [beste]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -288,11 +286,13 @@
             <p>Val terug op een hulpvaardig standaardantwoord.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>def antwoord(tekst):
-    intentie = herken(tekst)
-    if intentie:
-        return intentie[&quot;antwoord&quot;]
-    return &quot;Dat snap ik nog niet. Probeer woorden als python, weer of hallo.&quot;</code></pre>
+            <pre><code>wanneer ik [antwoord] ontvang {
+  zet [intentie] op (herken(tekst))
+  als intentie dan {
+    zend [intentie[&quot;antwoord&quot;]]
+  }
+  zend [Dat snap ik nog niet. Probeer woorden als Scratch, weer of hallo.]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -303,11 +303,13 @@
             <p>Blijf vragen tot de gebruiker stopt.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>while True:
-    vraag = input(&quot;Jij: &quot;).strip()
-    if vraag.lower() in {&quot;stop&quot;, &quot;exit&quot;, &quot;quit&quot;}:
-        break
-    print(&quot;Bot:&quot;, antwoord(vraag))</code></pre>
+            <pre><code>herhaal tot True {
+  zet [vraag] op (vraag [Jij: &quot;).strip(])
+  als vraag.lower() in {&quot;stop&quot;, &quot;exit&quot;, &quot;quit&quot;} dan {
+    stop dit script
+  }
+  zeg [Bot:&quot;, antwoord(vraag)]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -318,10 +320,12 @@
             <p>Voeg een onderwerp toe en test of de juiste intentie wint.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>intenties.append({
-    &quot;woorden&quot;: [&quot;bedankt&quot;, &quot;thanks&quot;],
-    &quot;antwoord&quot;: &quot;Graag gedaan!&quot;,
-})</code></pre>
+            <pre><code>zet [score] op (0)
+herhaal (10) {
+  beweeg (10) stappen
+  verander [score] met (1)
+}
+zeg [score]</code></pre>
           </div>
           </article>
             </div>
@@ -329,7 +333,7 @@
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Test met zinnen die meerdere intenties raken.</li><li>Gebruik een lijst met stopwoorden om ruis te verminderen.</li></ul>
+          <ul class="tips"><li>Teken eerst één voorbeeld uit met blokken.</li><li>Controleer het resultaat met een handmatig voorbeeld.</li></ul>
         </section>
         </div>
 

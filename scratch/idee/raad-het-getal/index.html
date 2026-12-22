@@ -47,7 +47,7 @@
       "educationalLevel": "Beginner",
       "teaches": [
         "random",
-        "input()",
+        "vraag",
         "while",
         "if / elif / else",
         "f-strings"
@@ -238,7 +238,7 @@
 
           <section class="panel">
             <h2><span class="h2-num">2</span> Wat leer je?</h2>
-            <div class="learn-grid"><span class="learn-item">random</span><span class="learn-item">input()</span><span class="learn-item">while</span><span class="learn-item">if / elif / else</span><span class="learn-item">f-strings</span></div>
+            <div class="learn-grid"><span class="learn-item">random</span><span class="learn-item">vraag</span><span class="learn-item">while</span><span class="learn-item">if / elif / else</span><span class="learn-item">f-strings</span></div>
           </section>
 
           <section class="panel">
@@ -247,15 +247,15 @@
           <article class="static-step" id="stap-1">
             <div class="static-step-head">
               <span class="step-num">Stap 1</span>
-              <h3 class="step-title">Laat Python een geheim getal kiezen</h3>
+              <h3 class="step-title">Laat Scratch een geheim getal kiezen</h3>
             </div>
-            <p>Met de module random laat je Python willekeurig kiezen. Print het getal één keer tijdens het testen, zodat je weet of je code klopt. Daarna haal je die regel weer weg.</p>
+            <p>Met de module random laat je Scratch willekeurig kiezen. Print het getal één keer tijdens het testen, zodat je weet of je blokken klopt. Daarna haal je die regel weer weg.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>import random
-
-geheim = random.randint(1, 100)
-print(&quot;Test: het geheime getal is&quot;, geheim)</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+willekeurig van (1) tot (10)
+zet [geheim] op (willekeurig van (1) tot (100))
+zeg [Test: het geheime getal is&quot;, geheim]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -263,13 +263,12 @@ print(&quot;Test: het geheime getal is&quot;, geheim)</code></pre>
               <span class="step-num">Stap 2</span>
               <h3 class="step-title">Vraag de speler om een gok</h3>
             </div>
-            <p>input() geeft altijd tekst terug. Met int() maak je er een heel getal van. Test wat er gebeurt als je letters intypt — daar komen we later op terug.</p>
+            <p>vraag geeft altijd tekst terug. Met int() maak je er een heel getal van. Test wat er gebeurt als je letters intypt — daar komen we later op terug.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>gok = input(&quot;Raad het getal tussen 1 en 100: &quot;)
-gok = int(gok)
-
-print(&quot;Je koos&quot;, gok)</code></pre>
+            <pre><code>zet [gok] op (vraag [Raad het getal tussen 1 en 100:])
+zet [gok] op (getal van (gok))
+zeg [Je koos&quot;, gok]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -280,12 +279,15 @@ print(&quot;Je koos&quot;, gok)</code></pre>
             <p>Vergelijk de gok met het geheime getal. Gebruik elif voor de tweede controle: zo wordt alleen de juiste tak uitgevoerd.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>if gok &lt; geheim:
-    print(&quot;Te laag!&quot;)
-elif gok &gt; geheim:
-    print(&quot;Te hoog!&quot;)
-else:
-    print(&quot;Goed geraden!&quot;)</code></pre>
+            <pre><code>als gok &lt; geheim dan {
+  zeg [Te laag!]
+}
+anders als gok &gt; geheim dan {
+  zeg [Te hoog!]
+}
+anders {
+  zeg [Goed geraden!]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -296,19 +298,21 @@ else:
             <p>Een while-loop blijft vragen stellen tot de speler wint. De teller pogingen houdt bij hoeveel gokken je nodig had. Met break stop je de loop.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>pogingen = 0
-
-while True:
-    gok = int(input(&quot;Jouw gok: &quot;))
-    pogingen += 1
-
-    if gok &lt; geheim:
-        print(&quot;Te laag!&quot;)
-    elif gok &gt; geheim:
-        print(&quot;Te hoog!&quot;)
-    else:
-        print(f&quot;Goed! Je had {pogingen} pogingen nodig.&quot;)
-        break</code></pre>
+            <pre><code>zet [pogingen] op (0)
+herhaal tot True {
+  zet [gok] op (getal van (vraag (&quot;Jouw gok: &quot;)))
+  verander [pogingen] met (1)
+  als gok &lt; geheim dan {
+    zeg [Te laag!]
+  }
+  anders als gok &gt; geheim dan {
+    zeg [Te hoog!]
+  }
+  anders {
+    zeg [f&quot;Goed! Je had {pogingen} pogingen nodig.]
+    stop dit script
+  }
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -319,16 +323,18 @@ while True:
             <p>Als iemand &#39;abc&#39; typt, crasht int(). Met try en except vang je die fout op en vraag je opnieuw. Zo werkt je spel pas echt goed.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>def vraag_gok():
-    while True:
-        try:
-            return int(input(&quot;Jouw gok: &quot;))
-        except ValueError:
-            print(&quot;Dat is geen getal. Probeer opnieuw.&quot;)
-
-
-gok = vraag_gok()
-print(&quot;Je gokte:&quot;, gok)</code></pre>
+            <pre><code>wanneer ik [vraag_gok] ontvang {
+  herhaal tot True {
+    // try:
+      zend [getal van (vraag (&quot;Jouw gok: &quot;))]
+    }
+    // except ValueError:
+      zeg [Dat is geen getal. Probeer opnieuw.]
+    }
+  }
+}
+zet [gok] op (vraag_gok())
+zeg [Je gokte:&quot;, gok]</code></pre>
           </div>
           </article>
             </div>
@@ -336,7 +342,7 @@ print(&quot;Je gokte:&quot;, gok)</code></pre>
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Test met een klein bereik, bijvoorbeeld 1 tot 10, dan vind je fouten sneller.</li><li>Laat de speler na afloop kiezen of die opnieuw wil spelen.</li><li>Beperk het aantal pogingen tot 10 voor extra spanning.</li></ul>
+          <ul class="tips"><li>Test je spel eerst met een korte ronde.</li><li>Laat je script stoppen als het spel afgelopen is.</li></ul>
         </section>
         </div>
 

@@ -251,10 +251,8 @@
             <p>Elke vraag heeft tekst, opties en het juiste antwoord.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>vragen = [
-    {&quot;vraag&quot;: &quot;Wat is 2 + 2?&quot;, &quot;opties&quot;: [&quot;3&quot;, &quot;4&quot;, &quot;5&quot;], &quot;juist&quot;: &quot;4&quot;},
-    {&quot;vraag&quot;: &quot;Welke taal is dit?&quot;, &quot;opties&quot;: [&quot;Python&quot;, &quot;HTML&quot;, &quot;CSS&quot;], &quot;juist&quot;: &quot;Python&quot;},
-]</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+zeg [Quiz met knoppen]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -265,25 +263,22 @@
             <p>Verwijder oude knoppen en maak nieuwe knoppen per optie.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>import tkinter as tk
-
-venster = tk.Tk()
-vraag_label = tk.Label(venster, text=&quot;&quot;, font=(&quot;Segoe UI&quot;, 16, &quot;bold&quot;))
-vraag_label.pack(pady=12)
-
-knoppen_frame = tk.Frame(venster)
-knoppen_frame.pack(pady=8)
-
-score = 0
-nummer = 0
-
-def toon_vraag():
-    vraag_label.config(text=vragen[nummer][&quot;vraag&quot;])
-    for widget in knoppen_frame.winfo_children():
-        widget.destroy()
-    for optie in vragen[nummer][&quot;opties&quot;]:
-        tk.Button(knoppen_frame, text=optie, width=18,
-                  command=lambda o=optie: kies(o)).pack(pady=3)</code></pre>
+            <pre><code>zet [venster] op (tk.Tk())
+zet [vraag_label] op (tk.Label(venster, text=&quot;&quot;, font=(&quot;Segoe UI&quot;, 16, &quot;bold&quot;)))
+// vraag_label.pack(pady=12)
+zet [knoppen_frame] op (tk.Frame(venster))
+// knoppen_frame.pack(pady=8)
+zet [score] op (0)
+zet [nummer] op (0)
+wanneer ik [toon_vraag] ontvang {
+  // vraag_label.config(text=vragen[nummer][&quot;vraag&quot;])
+  voor elk [widget] in [knoppen_frame.winfo_children()] {
+    // widget.destroy()
+  }
+  voor elk [optie] in [vragen[nummer][&quot;opties&quot;]] {
+    // tk.Button(knoppen_frame, text=optie, width=18,
+        zet [command] op (lambda o=optie: kies(o)).pack(pady=3))
+  }</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -294,15 +289,19 @@ def toon_vraag():
             <p>Vergelijk de gekozen optie en ga verder.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>def kies(optie):
-    global score, nummer
-    if optie == vragen[nummer][&quot;juist&quot;]:
-        score += 1
-    nummer += 1
-    if nummer &lt; len(vragen):
-        toon_vraag()
-    else:
-        toon_einde()</code></pre>
+            <pre><code>wanneer ik [kies] ontvang {
+  // global score, nummer
+  als optie == vragen[nummer][&quot;juist&quot;] dan {
+    verander [score] met (1)
+  }
+  verander [nummer] met (1)
+  als nummer &lt; lengte van [vragen] dan {
+    // toon_vraag()
+  }
+  anders {
+    // toon_einde()
+  }
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -313,17 +312,19 @@ def toon_vraag():
             <p>Laat de score zien en bied opnieuw beginnen aan.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>def toon_einde():
-    vraag_label.config(text=f&quot;Klaar! Score: {score}/{len(vragen)}&quot;)
-    for widget in knoppen_frame.winfo_children():
-        widget.destroy()
-    tk.Button(knoppen_frame, text=&quot;Opnieuw&quot;, command=opnieuw).pack()
-
-def opnieuw():
-    global score, nummer
-    score = 0
-    nummer = 0
-    toon_vraag()</code></pre>
+            <pre><code>wanneer ik [toon_einde] ontvang {
+  // vraag_label.config(text=f&quot;Klaar! Score: {score}/{len(vragen)}&quot;)
+  voor elk [widget] in [knoppen_frame.winfo_children()] {
+    // widget.destroy()
+  }
+  // tk.Button(knoppen_frame, text=&quot;Opnieuw&quot;, command=opnieuw).pack()
+}
+wanneer ik [opnieuw] ontvang {
+  // global score, nummer
+  zet [score] op (0)
+  zet [nummer] op (0)
+  // toon_vraag()
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -334,8 +335,12 @@ def opnieuw():
             <p>Roep de eerste vraag aan voordat mainloop begint.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>toon_vraag()
-venster.mainloop()</code></pre>
+            <pre><code>zet [score] op (0)
+herhaal (10) {
+  beweeg (10) stappen
+  verander [score] met (1)
+}
+zeg [score]</code></pre>
           </div>
           </article>
             </div>
@@ -343,7 +348,7 @@ venster.mainloop()</code></pre>
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Test met één vraag en met veel vragen.</li><li>Gebruik een lambda met standaardargument voor de gekozen optie.</li></ul>
+          <ul class="tips"><li>Houd je podium overzichtelijk tijdens het testen.</li><li>Laat een blok zien wanneer er iets verandert.</li></ul>
         </section>
         </div>
 

@@ -251,7 +251,8 @@
             <p>Vraag om een tekst of lees een bestand.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>tekst = input(&quot;Plak je tekst: &quot;)</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+zeg [Tekst-teller]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -262,10 +263,10 @@
             <p>Split op witruimte en gebruik len().</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>woorden = tekst.split()
-print(&quot;Woorden:&quot;, len(woorden))
-print(&quot;Tekens:&quot;, len(tekst))
-print(&quot;Zonder spaties:&quot;, len(tekst.replace(&quot; &quot;, &quot;&quot;)))</code></pre>
+            <pre><code>zet [woorden] op (tekst.split())
+zeg [Woorden:&quot;, lengte van [woorden]]
+zeg [Tekens:&quot;, lengte van [tekst]]
+zeg [Zonder spaties:&quot;, lengte van [tekst.replace(&quot; &quot;, &quot;&quot;])]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -276,10 +277,8 @@ print(&quot;Zonder spaties:&quot;, len(tekst.replace(&quot; &quot;, &quot;&quot;
             <p>Splits op leestekens en filter lege stukken.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>import re
-
-zinnen = [zin for zin in re.split(r&quot;[.!?]+&quot;, tekst) if zin.strip()]
-print(&quot;Zinnen:&quot;, len(zinnen))</code></pre>
+            <pre><code>zet [zinnen] op ([zin for zin in re.split(r&quot;[.!?]+&quot;, tekst) if zin.strip()])
+zeg [Zinnen:&quot;, lengte van [zinnen]]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -290,11 +289,9 @@ print(&quot;Zinnen:&quot;, len(zinnen))</code></pre>
             <p>Een dictionary met tellers maakt dit eenvoudig.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>from collections import Counter
-
-schoon = re.findall(r&quot;\b\w+\b&quot;, tekst.lower())
-teller = Counter(schoon)
-print(teller.most_common(5))</code></pre>
+            <pre><code>zet [schoon] op (re.findall(r&quot;\b\w+\b&quot;, tekst.lower()))
+zet [teller] op (Counter(schoon))
+zeg [teller.most_common(5)]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -305,11 +302,13 @@ print(teller.most_common(5))</code></pre>
             <p>Bij een opdracht met maximaal 500 woorden is dat direct bruikbaar.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>LIMIET = 500
-if len(woorden) &gt; LIMIET:
-    print(f&quot;Je zit {len(woorden) - LIMIET} woorden over het limiet.&quot;)
-else:
-    print(f&quot;Nog {LIMIET - len(woorden)} woorden te gaan.&quot;)</code></pre>
+            <pre><code>zet [LIMIET] op (500)
+als lengte van [woorden] &gt; LIMIET dan {
+  zeg [f&quot;Je zit {lengte van [woorden] - LIMIET} woorden over het limiet.]
+}
+anders {
+  zeg [f&quot;Nog {LIMIET - lengte van [woorden]} woorden te gaan.]
+}</code></pre>
           </div>
           </article>
             </div>
@@ -317,7 +316,7 @@ else:
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Test met lege tekst en met alleen spaties.</li><li>Tel emoji&#39;s niet als woorden als dat niet de bedoeling is.</li></ul>
+          <ul class="tips"><li>Maak een kopie van je script voordat je het aanpast.</li><li>Test met kleine getallen zodat je fouten snel ziet.</li></ul>
         </section>
         </div>
 

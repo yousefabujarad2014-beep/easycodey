@@ -251,13 +251,12 @@
             <p>Sorteer eerst, zodat de volgorde voorspelbaar is.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>from pathlib import Path
-
-map = Path(&quot;fotos&quot;)
-bestanden = sorted(p for p in map.iterdir() if p.is_file())
-
-for bestand in bestanden:
-    print(bestand.name)</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+zet [map] op (Path(&quot;fotos&quot;))
+zet [bestanden] op (sorted(p for p in map.iterdir() if p.is_file()))
+voor elk [bestand] in [bestanden] {
+  zeg [bestand.name]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -268,9 +267,10 @@ for bestand in bestanden:
             <p>Vervang spaties en voeg een volgnummer toe.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>def nieuwe_naam(bestand, nummer):
-    schoon = bestand.stem.lower().replace(&quot; &quot;, &quot;-&quot;)
-    return f&quot;{nummer:03d}-{schoon}{bestand.suffix.lower()}&quot;</code></pre>
+            <pre><code>wanneer ik [nieuwe_naam] ontvang {
+  zet [schoon] op (bestand.stem.lower().replace(&quot; &quot;, &quot;-&quot;))
+  zend [f&quot;{nummer:03d}-{schoon}{bestand.suffix.lower()}]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -281,12 +281,13 @@ for bestand in bestanden:
             <p>Controleer of de nieuwe naam al bestaat.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>for nummer, bestand in enumerate(bestanden, start=1):
-    doel = bestand.with_name(nieuwe_naam(bestand, nummer))
-    if doel.exists():
-        print(&quot;Bestaat al:&quot;, doel.name)
-        continue
-    bestand.rename(doel)</code></pre>
+            <pre><code>// for nummer, bestand in enumerate(bestanden, start=1):
+  zet [doel] op (bestand.with_name(nieuwe_naam(bestand, nummer)))
+  als doel.exists() dan {
+    zeg [Bestaat al:&quot;, doel.name]
+  }
+  // bestand.rename(doel)
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -297,9 +298,12 @@ for bestand in bestanden:
             <p>Bewaar wat je hebt gedaan, zodat je terug kunt kijken.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>with open(&quot;hernoemen.log&quot;, &quot;a&quot;, encoding=&quot;utf-8&quot;) as log:
-    for nummer, bestand in enumerate(bestanden, start=1):
-        log.write(f&quot;{bestand.name} -&gt; {nieuwe_naam(bestand, nummer)}\n&quot;)</code></pre>
+            <pre><code>zet [score] op (0)
+herhaal (10) {
+  beweeg (10) stappen
+  verander [score] met (1)
+}
+zeg [score]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -310,7 +314,12 @@ for bestand in bestanden:
             <p>Maak eerst een kopie van de map.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code># Kopieer de map in Verkenner of met shutil.copytree voordat je test.</code></pre>
+            <pre><code>zet [score] op (0)
+herhaal (10) {
+  beweeg (10) stappen
+  verander [score] met (1)
+}
+zeg [score]</code></pre>
           </div>
           </article>
             </div>
@@ -318,7 +327,7 @@ for bestand in bestanden:
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Hernoem nooit systeembestanden.</li><li>Test altijd op een kopie van je map.</li></ul>
+          <ul class="tips"><li>Laat elk blok een korte boodschap zeggen tijdens het testen.</li><li>Begin met één herhaal-blok en breid daarna uit.</li></ul>
         </section>
         </div>
 

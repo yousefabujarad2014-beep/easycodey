@@ -251,15 +251,13 @@
             <p>Een rechthoek met een y-snelheid is genoeg.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>import pygame
-
-pygame.init()
-scherm = pygame.display.set_mode((800, 300))
-klok = pygame.time.Clock()
-
-kat = pygame.Rect(100, 220, 40, 40)
-snelheid_y = 0
-OP_DE_GROND = 220</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+// pygame.init()
+zet [scherm] op (pygame.display.set_mode((800, 300)))
+zet [klok] op (pygame.time.Clock())
+zet [kat] op (pygame.Rect(100, 220, 40, 40))
+zet [snelheid_y] op (0)
+zet [OP_DE_GROND] op (220)</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -270,14 +268,14 @@ OP_DE_GROND = 220</code></pre>
             <p>De speler valt tot hij de grond raakt.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>ZWAARTEKRACHT = 0.8
-
-snelheid_y += ZWAARTEKRACHT
-
-def spring():
-    global snelheid_y
-    if kat.y &gt;= OP_DE_GROND:
-        snelheid_y = -14</code></pre>
+            <pre><code>zet [ZWAARTEKRACHT] op (0.8)
+verander [snelheid_y] met (ZWAARTEKRACHT)
+wanneer ik [spring] ontvang {
+  // global snelheid_y
+  als kat.y &gt;= OP_DE_GROND dan {
+    zet [snelheid_y] op (-14)
+  }
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -288,10 +286,11 @@ def spring():
             <p>Werk de positie bij en stop op de grond.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>kat.y += snelheid_y
-if kat.y &gt; OP_DE_GROND:
-    kat.y = OP_DE_GROND
-    snelheid_y = 0</code></pre>
+            <pre><code>// kat.y += snelheid_y
+als kat.y &gt; OP_DE_GROND dan {
+  // kat.y = OP_DE_GROND
+  zet [snelheid_y] op (0)
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -302,10 +301,11 @@ if kat.y &gt; OP_DE_GROND:
             <p>Beweeg een blok naar links en reset het voorbij de rand.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>obstakel = pygame.Rect(800, 240, 28, 40)
-obstakel.x -= 6
-if obstakel.right &lt; 0:
-    obstakel.x = 800</code></pre>
+            <pre><code>zet [obstakel] op (pygame.Rect(800, 240, 28, 40))
+// obstakel.x -= 6
+als obstakel.right &lt; 0 dan {
+  // obstakel.x = 800
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -316,9 +316,10 @@ if obstakel.right &lt; 0:
             <p>Stop bij een botsing en toon de score.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>score += 1
-if kat.colliderect(obstakel):
-    print(&quot;Game over, score:&quot;, score)</code></pre>
+            <pre><code>verander [score] met (1)
+als kat.colliderect(obstakel) dan {
+  zeg [Game over, score:&quot;, score]
+}</code></pre>
           </div>
           </article>
             </div>
@@ -326,7 +327,7 @@ if kat.colliderect(obstakel):
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Test de spronghoogte los van de obstakels.</li><li>Houd de zwaartekracht en sprongkracht als constanten.</li></ul>
+          <ul class="tips"><li>Test je spel eerst met een korte ronde.</li><li>Laat je script stoppen als het spel afgelopen is.</li></ul>
         </section>
         </div>
 

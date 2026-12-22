@@ -251,10 +251,10 @@
             <p>Met [-1] pak je de laatste letter van een woord.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>def laatste_letter(woord):
-    return woord[-1].lower()
-
-print(laatste_letter(&quot;python&quot;))</code></pre>
+            <pre><code>wanneer ik [laatste_letter] ontvang {
+  zend [woord[-1].lower()]
+}
+zeg [laatste_letter(&quot;Scratch&quot;)]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -265,18 +265,19 @@ print(laatste_letter(&quot;python&quot;))</code></pre>
             <p>Het nieuwe woord moet met de juiste letter beginnen en nog niet gebruikt zijn.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>gebruikt = {&quot;python&quot;}
-vorige = &quot;python&quot;
-
-woord = input(f&quot;Woord dat begint met &#39;{laatste_letter(vorige)}&#39;: &quot;).lower()
-
-if not woord.startswith(laatste_letter(vorige)):
-    print(&quot;Verkeerde beginletter.&quot;)
-elif woord in gebruikt:
-    print(&quot;Dat woord is al gebruikt.&quot;)
-else:
-    gebruikt.add(woord)
-    print(&quot;Geldig!&quot;)</code></pre>
+            <pre><code>zet [gebruikt] op ({&quot;Scratch&quot;})
+zet [vorige] op (Scratch)
+zet [woord] op (vraag [f&quot;Woord dat begint met &#39;{laatste_letter(vorige)}&#39;: &quot;).lower(])
+als not woord.startswith(laatste_letter(vorige)) dan {
+  zeg [Verkeerde beginletter.]
+}
+anders als woord in gebruikt dan {
+  zeg [Dat woord is al gebruikt.]
+}
+anders {
+  // gebruikt.add(woord)
+  zeg [Geldig!]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -287,16 +288,17 @@ else:
             <p>Kies een woord uit een lijst dat met de juiste letter begint.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>woorden = {&quot;noot&quot;, &quot;toren&quot;, &quot;nevel&quot;, &quot;letter&quot;, &quot;regen&quot;}
-
-def computer_woord(letter, gebruikt):
-    for woord in woorden:
-        if woord.startswith(letter) and woord not in gebruikt:
-            return woord
-    return None
-
-letter = laatste_letter(&quot;python&quot;)
-print(&quot;Computer kiest:&quot;, computer_woord(letter, gebruikt))</code></pre>
+            <pre><code>zet [woorden] op ({&quot;noot&quot;, &quot;toren&quot;, &quot;nevel&quot;, &quot;letter&quot;, &quot;regen&quot;})
+wanneer ik [computer_woord] ontvang {
+  voor elk [woord] in [woorden] {
+    als woord.startswith(letter) and woord not in gebruikt dan {
+      zend [woord]
+    }
+  }
+  zend [None]
+}
+zet [letter] op (laatste_letter(&quot;Scratch&quot;))
+zeg [Computer kiest:&quot;, computer_woord(letter, gebruikt)]</code></pre>
           </div>
           </article>
             </div>
@@ -304,7 +306,7 @@ print(&quot;Computer kiest:&quot;, computer_woord(letter, gebruikt))</code></pre
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Gebruik een grotere woordenlijst uit een tekstbestand.</li><li>Voeg een timer per beurt toe.</li></ul>
+          <ul class="tips"><li>Test je spel eerst met een korte ronde.</li><li>Laat je script stoppen als het spel afgelopen is.</li></ul>
         </section>
         </div>
 

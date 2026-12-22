@@ -251,13 +251,12 @@
             <p>Splits de snelheid in horizontaal en verticaal.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>import math
-
-v0 = 20
-hoek = math.radians(45)
-vx = v0 * math.cos(hoek)
-vy = v0 * math.sin(hoek)
-G = 9.81</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+zet [v0] op (20)
+zet [hoek] op (math.radians(45))
+zet [vx] op (v0 * math.cos(hoek))
+zet [vy] op (v0 * math.sin(hoek))
+zet [G] op (9.81)</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -268,15 +267,15 @@ G = 9.81</code></pre>
             <p>De horizontale snelheid blijft gelijk; de verticale verandert.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>x, y = 0.0, 0.0
-dt = 0.01
-punten = []
-
-while y &gt;= 0:
-    x += vx * dt
-    vy -= G * dt
-    y += vy * dt
-    punten.append((x, y))</code></pre>
+            <pre><code>// x, y = 0.0, 0.0
+zet [dt] op (0.01)
+zet [punten] op ([])
+herhaal tot y &gt;= 0 {
+  verander [x] met (vx * dt)
+  // vy -= G * dt
+  verander [y] met (vy * dt)
+  voeg [(x, y)] toe aan [punten]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -287,8 +286,8 @@ while y &gt;= 0:
             <p>De theoretische afstand is v² sin(2θ) / g.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>bereik = v0 ** 2 * math.sin(2 * hoek) / G
-print(f&quot;Simulatie: {x:.1f} m, formule: {bereik:.1f} m&quot;)</code></pre>
+            <pre><code>zet [bereik] op (v0 ** 2 * math.sin(2 * hoek) / G)
+zeg [f&quot;Simulatie: {x:.1f} m, formule: {bereik:.1f} m]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -299,8 +298,12 @@ print(f&quot;Simulatie: {x:.1f} m, formule: {bereik:.1f} m&quot;)</code></pre>
             <p>Print de baan als tekstgrafiek.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>for px, py in punten[::50]:
-    print(f&quot;{px:5.1f} &quot; + &quot; &quot; * int(py) + &quot;*&quot;)</code></pre>
+            <pre><code>zet [score] op (0)
+herhaal (10) {
+  beweeg (10) stappen
+  verander [score] met (1)
+}
+zeg [score]</code></pre>
           </div>
           </article>
             </div>
@@ -308,7 +311,7 @@ print(f&quot;Simulatie: {x:.1f} m, formule: {bereik:.1f} m&quot;)</code></pre>
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Laat wrijving weg in de eerste versie en vermeld dat.</li><li>Test met een hoek van 45 graden voor het maximale bereik.</li></ul>
+          <ul class="tips"><li>Noteer eerst wat je verwacht te zien.</li><li>Vergelijk je uitkomst met een handmatige berekening.</li></ul>
         </section>
         </div>
 

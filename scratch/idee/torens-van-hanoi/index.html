@@ -251,7 +251,8 @@
             <p>De eerste toren bevat alle schijven.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>torens = [list(range(4, 0, -1)), [], []]</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+zeg [Torens van Hanoi]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -262,12 +263,15 @@
             <p>Je mag alleen een kleinere schijf op een grotere leggen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>def mag_verplaatsen(van, naar):
-    if not torens[van]:
-        return False
-    if not torens[naar]:
-        return True
-    return torens[van][-1] &lt; torens[naar][-1]</code></pre>
+            <pre><code>wanneer ik [mag_verplaatsen] ontvang {
+  als not torens[van] dan {
+    zend [False]
+  }
+  als not torens[naar] dan {
+    zend [True]
+  }
+  zend [torens[van][-1] &lt; torens[naar][-1]]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -278,14 +282,15 @@
             <p>Verplaats n-1 schijven, dan de grootste, dan weer n-1.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>def hanoi(n, van, naar, hulp):
-    if n == 0:
-        return
-    hanoi(n - 1, van, hulp, naar)
-    print(f&quot;Verplaats schijf {n} van {van} naar {naar}&quot;)
-    hanoi(n - 1, hulp, naar, van)
-
-hanoi(4, 0, 2, 1)</code></pre>
+            <pre><code>wanneer ik [hanoi] ontvang {
+  als n == 0 dan {
+    // return
+  }
+  // hanoi(n - 1, van, hulp, naar)
+  zeg [f&quot;Verplaats schijf {n} van {van} naar {naar}]
+  // hanoi(n - 1, hulp, naar, van)
+}
+// hanoi(4, 0, 2, 1)</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -296,7 +301,12 @@ hanoi(4, 0, 2, 1)</code></pre>
             <p>Het minimum aantal zetten is 2^n - 1.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>print(&quot;Minimaal&quot;, 2 ** 4 - 1, &quot;zetten&quot;)</code></pre>
+            <pre><code>zet [score] op (0)
+herhaal (10) {
+  beweeg (10) stappen
+  verander [score] met (1)
+}
+zeg [score]</code></pre>
           </div>
           </article>
             </div>
@@ -304,7 +314,7 @@ hanoi(4, 0, 2, 1)</code></pre>
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Teken de torens na elke zet om het algoritme te begrijpen.</li><li>Begin met drie schijven.</li></ul>
+          <ul class="tips"><li>Test je spel eerst met een korte ronde.</li><li>Laat je script stoppen als het spel afgelopen is.</li></ul>
         </section>
         </div>
 

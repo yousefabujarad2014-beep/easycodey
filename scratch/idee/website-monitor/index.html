@@ -251,14 +251,13 @@
             <p>Gebruik een user-agent en een time-out.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>import requests
-
-HEADERS = {&quot;User-Agent&quot;: &quot;EasyCodeyMonitor/1.0&quot;}
-
-def haal(url):
-    response = requests.get(url, headers=HEADERS, timeout=15)
-    response.raise_for_status()
-    return response.text</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+zet [HEADERS] op ({&quot;User-Agent&quot;: &quot;EasyCodeyMonitor/1.0&quot;})
+wanneer ik [haal] ontvang {
+  zet [response] op (requests.get(url, headers=HEADERS, timeout=15))
+  // response.raise_for_status()
+  zend [response.text]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -269,10 +268,9 @@ def haal(url):
             <p>Een hash maakt vergelijken makkelijk en compact.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>import hashlib
-
-def vingerafdruk(tekst):
-    return hashlib.sha256(tekst.encode(&quot;utf-8&quot;)).hexdigest()</code></pre>
+            <pre><code>wanneer ik [vingerafdruk] ontvang {
+  zend [hashlib.sha256(tekst.encode(&quot;utf-8&quot;)).hexdigest()]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -283,14 +281,13 @@ def vingerafdruk(tekst):
             <p>Bewaar de laatste hash in een bestand.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>from pathlib import Path
-
-def vorige_hash(pad):
-    bestand = Path(pad)
-    return bestand.read_text().strip() if bestand.exists() else &quot;&quot;
-
-def bewaar_hash(pad, waarde):
-    Path(pad).write_text(waarde, encoding=&quot;utf-8&quot;)</code></pre>
+            <pre><code>wanneer ik [vorige_hash] ontvang {
+  zet [bestand] op (Path(pad))
+  zend [bestand.read_text().strip() if bestand.exists() else &quot;]
+}
+wanneer ik [bewaar_hash] ontvang {
+  // Path(pad).write_text(waarde, encoding=&quot;utf-8&quot;)
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -301,16 +298,17 @@ def bewaar_hash(pad, waarde):
             <p>Print een duidelijke regel met tijdstip.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>from datetime import datetime
-
-def controleer(url, hashbestand):
-    nieuw = vingerafdruk(haal(url))
-    oud = vorige_hash(hashbestand)
-    if nieuw != oud:
-        print(f&quot;{datetime.now():%H:%M} De pagina is veranderd!&quot;)
-        bewaar_hash(hashbestand, nieuw)
-    else:
-        print(f&quot;{datetime.now():%H:%M} Geen verandering.&quot;)</code></pre>
+            <pre><code>wanneer ik [controleer] ontvang {
+  zet [nieuw] op (vingerafdruk(haal(url)))
+  zet [oud] op (vorige_hash(hashbestand))
+  als nieuw != oud dan {
+    zeg [f&quot;{datetime.now():%H:%M} De pagina is veranderd!]
+    // bewaar_hash(hashbestand, nieuw)
+  }
+  anders {
+    zeg [f&quot;{datetime.now():%H:%M} Geen verandering.]
+  }
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -321,14 +319,15 @@ def controleer(url, hashbestand):
             <p>Gebruik time.sleep tussen controles.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>import time
-
-while True:
-    try:
-        controleer(&quot;https://example.com&quot;, &quot;laatste-hash.txt&quot;)
-    except Exception as fout:
-        print(&quot;Fout:&quot;, fout)
-    time.sleep(300)</code></pre>
+            <pre><code>herhaal tot True {
+  // try:
+    // controleer(&quot;https://example.com&quot;, &quot;laatste-hash.txt&quot;)
+  }
+  // except Exception as fout:
+    zeg [Fout:&quot;, fout]
+  }
+  // time.sleep(300)
+}</code></pre>
           </div>
           </article>
             </div>
@@ -336,7 +335,7 @@ while True:
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Respecteer de regels van een website en vraag geen pagina&#39;s op die je niet mag bezoeken.</li><li>Test met een pagina die je zelf beheert.</li></ul>
+          <ul class="tips"><li>Laat elk blok een korte boodschap zeggen tijdens het testen.</li><li>Begin met één herhaal-blok en breid daarna uit.</li></ul>
         </section>
         </div>
 

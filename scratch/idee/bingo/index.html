@@ -251,13 +251,13 @@
             <p>Kies 25 unieke nummers voor een 5x5-kaart.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>import random
-
-nummers = random.sample(range(1, 76), 25)
-kaart = [nummers[i:i + 5] for i in range(0, 25, 5)]
-
-for rij in kaart:
-    print(rij)</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+willekeurig van (1) tot (10)
+zet [nummers] op (random.sample(range(1, 76), 25))
+zet [kaart] op ([nummers[i:i + 5] for i in range(0, 25, 5)])
+voor elk [rij] in [kaart] {
+  zeg [rij]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -268,14 +268,13 @@ for rij in kaart:
             <p>Houd getrokken nummers bij in een set.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>getrokken = set()
-
-def trek_nummer():
-    nummer = random.choice([n for n in range(1, 76) if n not in getrokken])
-    getrokken.add(nummer)
-    return nummer
-
-print(trek_nummer())</code></pre>
+            <pre><code>zet [getrokken] op (set())
+wanneer ik [trek_nummer] ontvang {
+  zet [nummer] op (random.choice([n for n in range(1, 76) if n not in getrokken]))
+  // getrokken.add(nummer)
+  zend [nummer]
+}
+zeg [trek_nummer()]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -286,14 +285,14 @@ print(trek_nummer())</code></pre>
             <p>Kijk of een hele rij van de kaart in de getrokken set zit.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>def heeft_bingo():
-    return any(all(nummer in getrokken for nummer in rij) for rij in kaart)
-
-while not heeft_bingo():
-    nummer = trek_nummer()
-    print(&quot;Getrokken:&quot;, nummer)
-
-print(&quot;BINGO!&quot;)</code></pre>
+            <pre><code>wanneer ik [heeft_bingo] ontvang {
+  zend [any(all(nummer in getrokken for nummer in rij) for rij in kaart)]
+}
+herhaal tot not heeft_bingo() {
+  zet [nummer] op (trek_nummer())
+  zeg [Getrokken:&quot;, nummer]
+}
+zeg [BINGO!]</code></pre>
           </div>
           </article>
             </div>
@@ -301,7 +300,7 @@ print(&quot;BINGO!&quot;)</code></pre>
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Probeer met meerdere kaarten.</li><li>Controleer ook kolommen en diagonalen.</li></ul>
+          <ul class="tips"><li>Test je spel eerst met een korte ronde.</li><li>Laat je script stoppen als het spel afgelopen is.</li></ul>
         </section>
         </div>
 

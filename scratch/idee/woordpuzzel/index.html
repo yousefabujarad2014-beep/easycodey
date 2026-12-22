@@ -251,10 +251,10 @@
             <p>Gebruik een vaste lijst met woorden van vijf letters.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>import random
-
-woorden = [&quot;appel&quot;, &quot;fiets&quot;, &quot;school&quot;, &quot;tafel&quot;, &quot;water&quot;]
-geheim = random.choice(woorden)</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+willekeurig van (1) tot (10)
+zet [woorden] op ([&quot;appel&quot;, &quot;fiets&quot;, &quot;school&quot;, &quot;tafel&quot;, &quot;water&quot;])
+zet [geheim] op (random.choice(woorden))</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -265,16 +265,21 @@ geheim = random.choice(woorden)</code></pre>
             <p>Groen is goed op de juiste plek, geel bestaat maar staat elders.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>def feedback(gok, geheim):
-    uitslag = []
-    for index, letter in enumerate(gok):
-        if letter == geheim[index]:
-            uitslag.append(&quot;🟩&quot;)
-        elif letter in geheim:
-            uitslag.append(&quot;🟨&quot;)
-        else:
-            uitslag.append(&quot;⬜&quot;)
-    return &quot;&quot;.join(uitslag)</code></pre>
+            <pre><code>wanneer ik [feedback] ontvang {
+  zet [uitslag] op ([])
+  // for index, letter in enumerate(gok):
+    als letter == geheim[index] dan {
+      voeg [🟩] toe aan [uitslag]
+    }
+    anders als letter in geheim dan {
+      voeg [🟨] toe aan [uitslag]
+    }
+    anders {
+      voeg [⬜] toe aan [uitslag]
+    }
+  }
+  zend [&quot;.join(uitslag)]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -285,17 +290,20 @@ geheim = random.choice(woorden)</code></pre>
             <p>Geef de speler zes pogingen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>for poging in range(6):
-    gok = input(&quot;Raad een woord van 5 letters: &quot;).lower().strip()
-    if len(gok) != 5:
-        print(&quot;Gebruik precies 5 letters.&quot;)
-        continue
-    print(feedback(gok, geheim))
-    if gok == geheim:
-        print(&quot;Geraden!&quot;)
-        break
-else:
-    print(&quot;Helaas, het woord was&quot;, geheim)</code></pre>
+            <pre><code>herhaal (6) {
+  zet [gok] op (vraag [Raad een woord van 5 letters: &quot;).lower().strip(])
+  als lengte van [gok] != 5 dan {
+    zeg [Gebruik precies 5 letters.]
+  }
+  zeg [feedback(gok, geheim)]
+  als gok == geheim dan {
+    zeg [Geraden!]
+    stop dit script
+  }
+}
+anders {
+  zeg [Helaas, het woord was&quot;, geheim]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -306,7 +314,12 @@ else:
             <p>Tel eerst hoeveel keer een letter voorkomt voordat je geel geeft.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code># Houd een teller bij van resterende letters in het geheime woord.</code></pre>
+            <pre><code>zet [score] op (0)
+herhaal (10) {
+  beweeg (10) stappen
+  verander [score] met (1)
+}
+zeg [score]</code></pre>
           </div>
           </article>
             </div>
@@ -314,7 +327,7 @@ else:
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Test met woorden met dubbele letters.</li><li>Gebruik alleen woorden uit een lijst die je zelf kent.</li></ul>
+          <ul class="tips"><li>Test je spel eerst met een korte ronde.</li><li>Laat je script stoppen als het spel afgelopen is.</li></ul>
         </section>
         </div>
 

@@ -251,8 +251,8 @@
             <p>De bibliotheek werkt op Windows, macOS en Linux met een scherm.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code># pip install pyautogui
-import pyautogui</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+zeg [Screenshot maken]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -263,8 +263,12 @@ import pyautogui</code></pre>
             <p>pyautogui.screenshot geeft een afbeelding terug.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>foto = pyautogui.screenshot()
-foto.save(&quot;scherm.png&quot;)</code></pre>
+            <pre><code>zet [score] op (0)
+herhaal (10) {
+  beweeg (10) stappen
+  verander [score] met (1)
+}
+zeg [score]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -275,10 +279,12 @@ foto.save(&quot;scherm.png&quot;)</code></pre>
             <p>Zo krijgt elk screenshot een unieke naam.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>from datetime import datetime
-
-naam = datetime.now().strftime(&quot;scherm-%Y-%m-%d_%H-%M-%S.png&quot;)
-pyautogui.screenshot().save(naam)</code></pre>
+            <pre><code>zet [score] op (0)
+herhaal (10) {
+  beweeg (10) stappen
+  verander [score] met (1)
+}
+zeg [score]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -289,16 +295,13 @@ pyautogui.screenshot().save(naam)</code></pre>
             <p>Wacht tussen de opnames en maak een map aan.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>import time
-from pathlib import Path
-
-map = Path(&quot;screenshots&quot;)
-map.mkdir(exist_ok=True)
-
-for nummer in range(3):
-    tijd = datetime.now().strftime(&quot;%H-%M-%S&quot;)
-    pyautogui.screenshot().save(map / f&quot;scherm-{tijd}.png&quot;)
-    time.sleep(5)</code></pre>
+            <pre><code>zet [map] op (Path(&quot;screenshots&quot;))
+// map.mkdir(exist_ok=True)
+herhaal (3) {
+  zet [tijd] op (datetime.now().strftime(&quot;%H-%M-%S&quot;))
+  // pyautogui.screenshot().save(map / f&quot;scherm-{tijd}.png&quot;)
+  // time.sleep(5)
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -309,8 +312,12 @@ for nummer in range(3):
             <p>Je kunt alleen een deel van het scherm vastleggen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>foto = pyautogui.screenshot(region=(0, 0, 800, 600))
-foto.save(&quot;links-boven.png&quot;)</code></pre>
+            <pre><code>zet [score] op (0)
+herhaal (10) {
+  beweeg (10) stappen
+  verander [score] met (1)
+}
+zeg [score]</code></pre>
           </div>
           </article>
             </div>
@@ -318,7 +325,7 @@ foto.save(&quot;links-boven.png&quot;)</code></pre>
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Maak geen screenshots met privégegevens.</li><li>Test eerst met één opname voordat je een reeks start.</li></ul>
+          <ul class="tips"><li>Laat elk blok een korte boodschap zeggen tijdens het testen.</li><li>Begin met één herhaal-blok en breid daarna uit.</li></ul>
         </section>
         </div>
 

@@ -251,12 +251,8 @@
             <p>Elke gebeurtenis heeft een jaar en een beschrijving.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>gebeurtenissen = [
-    (&quot;Uitvinding van de telefoon&quot;, 1876),
-    (&quot;Eerste maanlanding&quot;, 1969),
-    (&quot;Uitvinding van de boekdrukkunst&quot;, 1440),
-    (&quot;Eerste computer&quot;, 1946),
-]</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+zeg [Tijdlijn-quiz]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -267,9 +263,10 @@
             <p>Sorted met een key sorteert tuples op de tweede waarde.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>juist = sorted(gebeurtenissen, key=lambda paar: paar[1])
-for naam, jaar in juist:
-    print(jaar, naam)</code></pre>
+            <pre><code>zet [juist] op (sorted(gebeurtenissen, key=lambda paar: paar[1]))
+// for naam, jaar in juist:
+  zeg [jaar, naam]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -280,12 +277,12 @@ for naam, jaar in juist:
             <p>Toon de gebeurtenissen in willekeurige volgorde.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>import random
-
-door elkaar = gebeurtenissen[:]
-random.shuffle(door elkaar)
-for nummer, (naam, jaar) in enumerate(door elkaar, start=1):
-    print(nummer, naam)</code></pre>
+            <pre><code>willekeurig van (1) tot (10)
+// door elkaar = gebeurtenissen[:]
+// random.shuffle(door elkaar)
+// for nummer, (naam, jaar) in enumerate(door elkaar, start=1):
+  zeg [nummer, naam]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -296,9 +293,9 @@ for nummer, (naam, jaar) in enumerate(door elkaar, start=1):
             <p>Vraag de gebruiker om de nummers in de juiste volgorde.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>antwoord = input(&quot;Geef de nummers van oud naar nieuw, gescheiden door komma&#39;s: &quot;)
-gekozen = [door elkaar[int(n) - 1] for n in antwoord.split(&quot;,&quot;)]
-print(&quot;Goed!&quot; if gekozen == juist else &quot;Niet helemaal.&quot;)</code></pre>
+            <pre><code>zet [antwoord] op (vraag [Geef de nummers van oud naar nieuw, gescheiden door komma&#39;s:])
+zet [gekozen] op ([door elkaar[getal van (n) - 1] for n in antwoord.split(&quot;,&quot;)])
+zeg [Goed!&quot; if gekozen == juist else &quot;Niet helemaal.]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -309,11 +306,12 @@ print(&quot;Goed!&quot; if gekozen == juist else &quot;Niet helemaal.&quot;)</co
             <p>Bij elke gebeurtenis hoort een korte context.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>uitleg = {
-    &quot;Eerste maanlanding&quot;: &quot;Apollo 11 landde in 1969 op de maan.&quot;,
-}
-for naam, jaar in juist:
-    print(f&quot;{jaar}: {naam} - {uitleg.get(naam, &#39;&#39;)}&quot;)</code></pre>
+            <pre><code>zet [uitleg] op ({)
+  // &quot;Eerste maanlanding&quot;: &quot;Apollo 11 landde in 1969 op de maan.&quot;,
+// }
+// for naam, jaar in juist:
+  zeg [f&quot;{jaar}: {naam} - {uitleg.get(naam, &#39;&#39;)}]
+}</code></pre>
           </div>
           </article>
             </div>
@@ -321,7 +319,7 @@ for naam, jaar in juist:
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Test met drie gebeurtenissen voordat je er tien toevoegt.</li><li>Controleer jaartallen met een betrouwbare bron.</li></ul>
+          <ul class="tips"><li>Maak je uitleg kort en test hem met iemand anders.</li><li>Voeg na een fout meteen een herkansing toe.</li></ul>
         </section>
         </div>
 

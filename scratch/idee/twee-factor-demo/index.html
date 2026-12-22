@@ -13,7 +13,7 @@
   </script>
   <meta name="theme-color" content="#f7f5ef" />
   <title>Twee-factor demo — Scratch-project — EasyCodey</title>
-  <meta name="description" content="Simuleer een tijdelijke code met HMAC. Je leert hoe tijdgebaseerde codes werken: een geheim plus de tijd, gehasht met HMAC. Je vergelijkt codes veilig…" />
+  <meta name="description" content="Simuleer een tijdelijke blokken met HMAC. Je leert hoe tijdgebaseerde codes werken: een geheim plus de tijd, gehasht met HMAC. Je vergelijkt codes veilig…" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="author" content="EasyCodey" />
   <link rel="canonical" href="https://easycodey.com/scratch/idee/twee-factor-demo/" />
@@ -22,7 +22,7 @@
   <link rel="icon" type="image/svg+xml" href="../../assets/icons/logo.svg" />
   <link rel="icon" type="image/png" sizes="192x192" href="../../assets/icons/icon-192.png" />
   <meta property="og:title" content="Twee-factor demo — Scratch-project — EasyCodey" />
-  <meta property="og:description" content="Simuleer een tijdelijke code met HMAC. Je leert hoe tijdgebaseerde codes werken: een geheim plus de tijd, gehasht met HMAC. Je vergelijkt codes veilig…" />
+  <meta property="og:description" content="Simuleer een tijdelijke blokken met HMAC. Je leert hoe tijdgebaseerde codes werken: een geheim plus de tijd, gehasht met HMAC. Je vergelijkt codes veilig…" />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://easycodey.com/scratch/idee/twee-factor-demo/" />
   <meta property="og:site_name" content="EasyCodey" />
@@ -30,7 +30,7 @@
   <meta property="og:image" content="https://easycodey.com/scratch/assets/covers/security.svg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Twee-factor demo — Scratch-project — EasyCodey" />
-  <meta name="twitter:description" content="Simuleer een tijdelijke code met HMAC. Je leert hoe tijdgebaseerde codes werken: een geheim plus de tijd, gehasht met HMAC. Je vergelijkt codes veilig…" />
+  <meta name="twitter:description" content="Simuleer een tijdelijke blokken met HMAC. Je leert hoe tijdgebaseerde codes werken: een geheim plus de tijd, gehasht met HMAC. Je vergelijkt codes veilig…" />
   <meta name="twitter:image" content="https://easycodey.com/scratch/assets/covers/security.svg" />
   <script type="application/ld+json">
 {
@@ -39,7 +39,7 @@
     {
       "@type": "LearningResource",
       "name": "Twee-factor demo",
-      "description": "Simuleer een tijdelijke code met HMAC.",
+      "description": "Simuleer een tijdelijke blokken met HMAC.",
       "url": "https://easycodey.com/scratch/idee/twee-factor-demo/",
       "image": "https://easycodey.com/scratch/assets/covers/security.svg",
       "inLanguage": "nl-NL",
@@ -187,7 +187,7 @@
             <span class="meta-pill">⏱ 2 uur</span>
             <span class="meta-pill">4 stappen</span>
           </div>
-          <p class="detail-summary">Simuleer een tijdelijke code met HMAC.</p>
+          <p class="detail-summary">Simuleer een tijdelijke blokken met HMAC.</p>
           <div class="static-actions">
             <a class="btn brand" href="#project-view">👀 Bekijk de demo</a>
             <a class="btn ghost" href="../../#/idee/twee-factor-demo">Open in EasyCodey</a>
@@ -222,7 +222,7 @@
             <div class="preview-fallback">
               <span class="preview-fallback-emoji" aria-hidden="true">📱</span>
               <strong>Twee-factor demo</strong>
-              <p>Simuleer een tijdelijke code met HMAC.</p>
+              <p>Simuleer een tijdelijke blokken met HMAC.</p>
             </div>
           </div>
           <p class="preview-caption"><strong>Dit is een korte demo.</strong> Alle code en uitleg staan bij <em>📖 Bekijk de code</em>. Het echte programma start je met <em>🚀 Gebruik de code</em>.</p>
@@ -251,52 +251,50 @@
             <p>De sleutel blijft op de server en in de authenticator-app.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>import secrets
-
-geheim = secrets.token_bytes(16)
-print(geheim.hex())</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+zet [geheim] op (secrets.token_bytes(16))
+zeg [geheim.hex()]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
             <div class="static-step-head">
               <span class="step-num">Stap 2</span>
-              <h3 class="step-title">Bereken een code</h3>
+              <h3 class="step-title">Bereken een blokken</h3>
             </div>
             <p>Gebruik een tijdvak van 30 seconden.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>import hmac
-import hashlib
-import struct
-import time
-
-def code(geheim, tijdvak=30):
-    teller = int(time.time()) // tijdvak
-    data = struct.pack(&quot;&gt;Q&quot;, teller)
-    digest = hmac.new(geheim, data, hashlib.sha1).digest()
-    offset = digest[-1] &amp; 0x0F
-    waarde = struct.unpack(&quot;&gt;I&quot;, digest[offset:offset + 4])[0] &amp; 0x7FFFFFFF
-    return f&quot;{waarde % 1_000_000:06d}&quot;</code></pre>
+            <pre><code>wanneer ik [code] ontvang {
+  zet [teller] op (getal van (time.time()) // tijdvak)
+  zet [data] op (struct.pack(&quot;&gt;Q&quot;, teller))
+  zet [digest] op (hmac.new(geheim, data, hashlib.sha1).digest())
+  zet [offset] op (digest[-1] &amp; 0x0F)
+  zet [waarde] op (struct.unpack(&quot;&gt;I&quot;, digest[offset:offset + 4])[0] &amp; 0x7FFFFFFF)
+  zend [f&quot;{waarde % 1_000_000:06d}]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
             <div class="static-step-head">
               <span class="step-num">Stap 3</span>
-              <h3 class="step-title">Controleer de code</h3>
+              <h3 class="step-title">Controleer de blokken</h3>
             </div>
             <p>Vergelijk in constante tijd en accepteer één tijdvak speling.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>def geldig(geheim, ingevoerd, speling=1):
-    teller = int(time.time()) // 30
-    for offset in range(-speling, speling + 1):
-        data = struct.pack(&quot;&gt;Q&quot;, teller + offset)
-        digest = hmac.new(geheim, data, hashlib.sha1).digest()
-        index = digest[-1] &amp; 0x0F
-        waarde = struct.unpack(&quot;&gt;I&quot;, digest[index:index + 4])[0] &amp; 0x7FFFFFFF
-        if hmac.compare_digest(f&quot;{waarde % 1_000_000:06d}&quot;, ingevoerd):
-            return True
-    return False</code></pre>
+            <pre><code>wanneer ik [geldig] ontvang {
+  zet [teller] op (getal van (time.time()) // 30)
+  herhaal (-speling, speling + 1) {
+    zet [data] op (struct.pack(&quot;&gt;Q&quot;, teller + offset))
+    zet [digest] op (hmac.new(geheim, data, hashlib.sha1).digest())
+    zet [index] op (digest[-1] &amp; 0x0F)
+    zet [waarde] op (struct.unpack(&quot;&gt;I&quot;, digest[index:index + 4])[0] &amp; 0x7FFFFFFF)
+    als hmac.compare_digest(f&quot;{waarde % 1_000_000:06d}&quot;, ingevoerd) dan {
+      zend [True]
+    }
+  }
+  zend [False]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -304,12 +302,12 @@ def code(geheim, tijdvak=30):
               <span class="step-num">Stap 4</span>
               <h3 class="step-title">Test de demo</h3>
             </div>
-            <p>Print de code en controleer hem direct.</p>
+            <p>Print de blokken en controleer hem direct.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>huidig = code(geheim)
-print(&quot;Code:&quot;, huidig)
-print(&quot;Geldig:&quot;, geldig(geheim, huidig))</code></pre>
+            <pre><code>zet [huidig] op (code(geheim))
+zeg [Code:&quot;, huidig]
+zeg [Geldig:&quot;, geldig(geheim, huidig)]</code></pre>
           </div>
           </article>
             </div>
@@ -317,7 +315,7 @@ print(&quot;Geldig:&quot;, geldig(geheim, huidig))</code></pre>
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Dit is een leerproject; gebruik in productie een bewezen TOTP-bibliotheek.</li><li>Toon het geheim nooit in een log.</li></ul>
+          <ul class="tips"><li>Gebruik dit alleen op systemen waarvoor je toestemming hebt.</li><li>Deel nooit een wachtwoord via een zeg-blok.</li></ul>
         </section>
         </div>
 

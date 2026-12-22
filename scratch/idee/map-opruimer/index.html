@@ -251,15 +251,14 @@
             <p>Bestanden met een andere grootte kunnen nooit identiek zijn.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>from pathlib import Path
-from collections import defaultdict
-
-map = Path(&quot;documenten&quot;)
-op_grootte = defaultdict(list)
-
-for bestand in map.rglob(&quot;*&quot;):
-    if bestand.is_file():
-        op_grootte[bestand.stat().st_size].append(bestand)</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+zet [map] op (Path(&quot;documenten&quot;))
+zet [op_grootte] op (defaultdict(list))
+voor elk [bestand] in [map.rglob(&quot;*&quot;)] {
+  als bestand.is_file() dan {
+    // op_grootte[bestand.stat().st_size].append(bestand)
+  }
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -270,20 +269,22 @@ for bestand in map.rglob(&quot;*&quot;):
             <p>Dit bespaart tijd bij grote mappen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>import hashlib
-
-def bestand_hash(pad):
-    hasher = hashlib.sha256()
-    with pad.open(&quot;rb&quot;) as bestand:
-        for blok in iter(lambda: bestand.read(65536), b&quot;&quot;):
-            hasher.update(blok)
-    return hasher.hexdigest()
-
-op_hash = defaultdict(list)
-for bestanden in op_grootte.values():
-    if len(bestanden) &gt; 1:
-        for bestand in bestanden:
-            op_hash[bestand_hash(bestand)].append(bestand)</code></pre>
+            <pre><code>wanneer ik [bestand_hash] ontvang {
+  zet [hasher] op (hashlib.sha256())
+  // with pad.open(&quot;rb&quot;) as bestand:
+    voor elk [blok] in [iter(lambda: bestand.read(65536), b&quot;&quot;)] {
+      // hasher.update(blok)
+    }
+  }
+  zend [hasher.hexdigest()]
+}
+zet [op_hash] op (defaultdict(list))
+voor elk [bestanden] in [op_grootte.values()] {
+  als lengte van [bestanden] &gt; 1 dan {
+    voor elk [bestand] in [bestanden] {
+      // op_hash[bestand_hash(bestand)].append(bestand)
+    }
+  }</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -294,11 +295,13 @@ for bestanden in op_grootte.values():
             <p>Print elke groep met dezelfde inhoud.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>dubbel = {h: paden for h, paden in op_hash.items() if len(paden) &gt; 1}
-for paden in dubbel.values():
-    print(&quot;Dubbel:&quot;)
-    for pad in paden:
-        print(&quot;  &quot;, pad)</code></pre>
+            <pre><code>zet [dubbel] op ({h: paden for h, paden in op_hash.items() if lengte van [paden] &gt; 1})
+voor elk [paden] in [dubbel.values()] {
+  zeg [Dubbel:]
+  voor elk [pad] in [paden] {
+    zeg [&quot;, pad]
+  }
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -309,11 +312,14 @@ for paden in dubbel.values():
             <p>Houd altijd één bestand per groep.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>for paden in dubbel.values():
-    for pad in paden[1:]:
-        antwoord = input(f&quot;Verwijder {pad}? (j/n) &quot;)
-        if antwoord.lower() == &quot;j&quot;:
-            pad.unlink()</code></pre>
+            <pre><code>voor elk [paden] in [dubbel.values()] {
+  voor elk [pad] in [paden[1:]] {
+    zet [antwoord] op (vraag [f&quot;Verwijder {pad}? (j/n)])
+    als antwoord.lower() == &quot;j dan {
+      // pad.unlink()
+    }
+  }
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -324,8 +330,12 @@ for paden in dubbel.values():
             <p>Bewaar wat je hebt verwijderd.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>with open(&quot;opruimen.log&quot;, &quot;a&quot;, encoding=&quot;utf-8&quot;) as log:
-    log.write(f&quot;Verwijderd: {pad}\n&quot;)</code></pre>
+            <pre><code>zet [score] op (0)
+herhaal (10) {
+  beweeg (10) stappen
+  verander [score] met (1)
+}
+zeg [score]</code></pre>
           </div>
           </article>
             </div>
@@ -333,7 +343,7 @@ for paden in dubbel.values():
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Test op een kopie van je map.</li><li>Verwijder nooit automatisch zonder bevestiging.</li></ul>
+          <ul class="tips"><li>Laat elk blok een korte boodschap zeggen tijdens het testen.</li><li>Begin met één herhaal-blok en breid daarna uit.</li></ul>
         </section>
         </div>
 

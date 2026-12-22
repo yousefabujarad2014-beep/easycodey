@@ -251,10 +251,9 @@
             <p>Hash een zwak testwachtwoord.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>import hashlib
-
-doel = hashlib.sha256(&quot;appel&quot;.encode()).hexdigest()
-print(doel)</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+zet [doel] op (hashlib.sha256(&quot;appel&quot;.encode()).hexdigest())
+zeg [doel]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -265,12 +264,13 @@ print(doel)</code></pre>
             <p>Hash elk woord uit een kleine lijst en vergelijk.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>woorden = [&quot;appel&quot;, &quot;banaan&quot;, &quot;peer&quot;, &quot;wachtwoord&quot;, &quot;123456&quot;]
-
-for woord in woorden:
-    if hashlib.sha256(woord.encode()).hexdigest() == doel:
-        print(&quot;Gevonden:&quot;, woord)
-        break</code></pre>
+            <pre><code>zet [woorden] op ([&quot;appel&quot;, &quot;banaan&quot;, &quot;peer&quot;, &quot;wachtwoord&quot;, &quot;123456&quot;])
+voor elk [woord] in [woorden] {
+  als hashlib.sha256(woord.encode()).hexdigest() == doel dan {
+    zeg [Gevonden:&quot;, woord]
+    stop dit script
+  }
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -281,11 +281,14 @@ for woord in woorden:
             <p>Echte aanvallers proberen ook varianten.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>for woord in woorden:
-    for cijfer in range(100):
-        kandidaat = f&quot;{woord}{cijfer}&quot;
-        if hashlib.sha256(kandidaat.encode()).hexdigest() == doel:
-            print(&quot;Gevonden:&quot;, kandidaat)</code></pre>
+            <pre><code>voor elk [woord] in [woorden] {
+  herhaal (100) {
+    zet [kandidaat] op (f&quot;{woord}{cijfer})
+    als hashlib.sha256(kandidaat.encode()).hexdigest() == doel dan {
+      zeg [Gevonden:&quot;, kandidaat]
+    }
+  }
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -296,7 +299,12 @@ for woord in woorden:
             <p>Lange wachtwoorden en een salt maken dit veel moeilijker.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>print(&quot;Gebruik een wachtwoordmanager en unieke wachtwoorden.&quot;)</code></pre>
+            <pre><code>zet [score] op (0)
+herhaal (10) {
+  beweeg (10) stappen
+  verander [score] met (1)
+}
+zeg [score]</code></pre>
           </div>
           </article>
             </div>
@@ -304,7 +312,7 @@ for woord in woorden:
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Kraak alleen je eigen testhashes.</li><li>Gebruik geen echte wachtwoorden of hashes van anderen.</li></ul>
+          <ul class="tips"><li>Gebruik dit alleen op systemen waarvoor je toestemming hebt.</li><li>Deel nooit een wachtwoord via een zeg-blok.</li></ul>
         </section>
         </div>
 

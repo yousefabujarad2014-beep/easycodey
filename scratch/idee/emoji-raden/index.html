@@ -251,12 +251,8 @@
             <p>Koppel elke emoji-hint aan het juiste antwoord.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>vragen = {
-    &quot;🍎 + 🍌 + 🍇&quot;: &quot;fruit&quot;,
-    &quot;🌞 + 🌧️&quot;: &quot;regenboog&quot;,
-    &quot;🐍 + 💻&quot;: &quot;python&quot;,
-    &quot;🎮 + 🕹️&quot;: &quot;gamen&quot;
-}</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+zeg [Emoji raden]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -267,16 +263,16 @@
             <p>Kies een willekeurige vraag en vergelijk het antwoord.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>import random
-
-hint, antwoord = random.choice(list(vragen.items()))
-print(hint)
-gok = input(&quot;Wat is het? &quot;).lower()
-
-if gok == antwoord:
-    print(&quot;Goed!&quot;)
-else:
-    print(&quot;Het antwoord was:&quot;, antwoord)</code></pre>
+            <pre><code>willekeurig van (1) tot (10)
+// hint, antwoord = random.choice(list(vragen.items()))
+zeg [hint]
+zet [gok] op (vraag [Wat is het? &quot;).lower(])
+als gok == antwoord dan {
+  zeg [Goed!]
+}
+anders {
+  zeg [Het antwoord was:&quot;, antwoord]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -287,18 +283,19 @@ else:
             <p>Houd de score bij en stop na vijf vragen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>score = 0
-
-for _ in range(5):
-    hint, antwoord = random.choice(list(vragen.items()))
-    print(&quot;\n&quot;, hint)
-    if input(&quot;Antwoord: &quot;).lower() == antwoord:
-        score += 1
-        print(&quot;Goed!&quot;)
-    else:
-        print(&quot;Fout, het was:&quot;, antwoord)
-
-print(&quot;Score:&quot;, score, &quot;van 5&quot;)</code></pre>
+            <pre><code>zet [score] op (0)
+herhaal (5) {
+  // hint, antwoord = random.choice(list(vragen.items()))
+  zeg [\n&quot;, hint]
+  als vraag (&quot;Antwoord: &quot;).lower() == antwoord dan {
+    verander [score] met (1)
+    zeg [Goed!]
+  }
+  anders {
+    zeg [Fout, het was:&quot;, antwoord]
+  }
+}
+zeg [Score:&quot;, score, &quot;van 5]</code></pre>
           </div>
           </article>
             </div>
@@ -306,7 +303,7 @@ print(&quot;Score:&quot;, score, &quot;van 5&quot;)</code></pre>
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Maak de antwoorden niet hoofdlettergevoelig.</li><li>Voeg zelf emoji-hints toe.</li></ul>
+          <ul class="tips"><li>Test je spel eerst met een korte ronde.</li><li>Laat je script stoppen als het spel afgelopen is.</li></ul>
         </section>
         </div>
 

@@ -251,11 +251,8 @@
             <p>Gebruik een lijst met dictionaries als eenvoudige dataset.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>verkopen = [
-    {&quot;product&quot;: &quot;Appel&quot;, &quot;maand&quot;: &quot;jan&quot;, &quot;aantal&quot;: 12, &quot;prijs&quot;: 0.5},
-    {&quot;product&quot;: &quot;Peer&quot;, &quot;maand&quot;: &quot;jan&quot;, &quot;aantal&quot;: 8, &quot;prijs&quot;: 0.6},
-    {&quot;product&quot;: &quot;Appel&quot;, &quot;maand&quot;: &quot;feb&quot;, &quot;aantal&quot;: 20, &quot;prijs&quot;: 0.5},
-]</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+zeg [Verkoopdashboard]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -266,13 +263,11 @@
             <p>Vermenigvuldig aantal met prijs.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>from collections import defaultdict
-
-omzet = defaultdict(float)
-for rij in verkopen:
-    omzet[rij[&quot;product&quot;]] += rij[&quot;aantal&quot;] * rij[&quot;prijs&quot;]
-
-print(dict(omzet))</code></pre>
+            <pre><code>zet [omzet] op (defaultdict(float))
+voor elk [rij] in [verkopen] {
+  // omzet[rij[&quot;product&quot;]] += rij[&quot;aantal&quot;] * rij[&quot;prijs&quot;]
+}
+zeg [dict(omzet)]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -283,9 +278,10 @@ print(dict(omzet))</code></pre>
             <p>Een tweede dictionary laat de trend zien.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>per_maand = defaultdict(float)
-for rij in verkopen:
-    per_maand[rij[&quot;maand&quot;]] += rij[&quot;aantal&quot;] * rij[&quot;prijs&quot;]</code></pre>
+            <pre><code>zet [per_maand] op (defaultdict(float))
+voor elk [rij] in [verkopen] {
+  // per_maand[rij[&quot;maand&quot;]] += rij[&quot;aantal&quot;] * rij[&quot;prijs&quot;]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -296,8 +292,12 @@ for rij in verkopen:
             <p>Sorteer producten op omzet.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>for product, bedrag in sorted(omzet.items(), key=lambda paar: paar[1], reverse=True):
-    print(f&quot;{product:&lt;8} € {bedrag:.2f}&quot;)</code></pre>
+            <pre><code>zet [score] op (0)
+herhaal (10) {
+  beweeg (10) stappen
+  verander [score] met (1)
+}
+zeg [score]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -308,9 +308,9 @@ for rij in verkopen:
             <p>Tel alle omzet op en toon de beste maand.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>totaal = sum(omzet.values())
-beste_maand = max(per_maand, key=per_maand.get)
-print(f&quot;Totaal: € {totaal:.2f}, beste maand: {beste_maand}&quot;)</code></pre>
+            <pre><code>zet [totaal] op (sum(omzet.values()))
+zet [beste_maand] op (max(per_maand, key=per_maand.get))
+zeg [f&quot;Totaal: € {totaal:.2f}, beste maand: {beste_maand}]</code></pre>
           </div>
           </article>
             </div>
@@ -318,7 +318,7 @@ print(f&quot;Totaal: € {totaal:.2f}, beste maand: {beste_maand}&quot;)</code><
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Controleer of prijzen inclusief of exclusief btw zijn.</li><li>Rond pas op het einde af.</li></ul>
+          <ul class="tips"><li>Teken eerst één voorbeeld uit met blokken.</li><li>Controleer het resultaat met een handmatig voorbeeld.</li></ul>
         </section>
         </div>
 

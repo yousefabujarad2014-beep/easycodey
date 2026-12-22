@@ -248,13 +248,11 @@
               <span class="step-num">Stap 1</span>
               <h3 class="step-title">Installeer Pillow</h3>
             </div>
-            <p>Pillow is de standaardbibliotheek voor afbeeldingen in Python.</p>
+            <p>Pillow is de standaardbibliotheek voor afbeeldingen in Scratch.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code># In de terminal:
-# pip install pillow
-
-from PIL import Image, ImageTk</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+zeg [Fotoviewer]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -265,20 +263,15 @@ from PIL import Image, ImageTk</code></pre>
             <p>ImageTk maakt van een afbeelding een widget die tkinter begrijpt.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>import tkinter as tk
-from PIL import Image, ImageTk
-
-venster = tk.Tk()
-label = tk.Label(venster)
-label.pack()
-
-foto = Image.open(&quot;foto.jpg&quot;)
-foto.thumbnail((800, 500))
-beeld = ImageTk.PhotoImage(foto)
-label.config(image=beeld)
-label.image = beeld
-
-venster.mainloop()</code></pre>
+            <pre><code>zet [venster] op (tk.Tk())
+zet [label] op (tk.Label(venster))
+// label.pack()
+zet [foto] op (Image.open(&quot;foto.jpg&quot;))
+// foto.thumbnail((800, 500))
+zet [beeld] op (ImageTk.PhotoImage(foto))
+// label.config(image=beeld)
+// label.image = beeld
+// venster.mainloop()</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -289,12 +282,9 @@ venster.mainloop()</code></pre>
             <p>Sorteer de bestanden zodat de volgorde voorspelbaar is.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>from pathlib import Path
-
-EXTENSIES = {&quot;.jpg&quot;, &quot;.jpeg&quot;, &quot;.png&quot;, &quot;.gif&quot;, &quot;.webp&quot;}
-fotos = sorted(p for p in Path(&quot;.&quot;).iterdir() if p.suffix.lower() in EXTENSIES)
-
-index = 0</code></pre>
+            <pre><code>zet [EXTENSIES] op ({&quot;.jpg&quot;, &quot;.jpeg&quot;, &quot;.png&quot;, &quot;.gif&quot;, &quot;.webp&quot;})
+zet [fotos] op (sorted(p for p in Path(&quot;.&quot;).iterdir() if p.suffix.lower() in EXTENSIES))
+zet [index] op (0)</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -305,18 +295,19 @@ index = 0</code></pre>
             <p>Verhoog de index en houd hem binnen de lijst.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>def volgende():
-    global index, beeld
-    if not fotos:
-        return
-    index = (index + 1) % len(fotos)
-    foto = Image.open(fotos[index])
-    foto.thumbnail((800, 500))
-    beeld = ImageTk.PhotoImage(foto)
-    label.config(image=beeld)
-    label.image = beeld
-
-tk.Button(venster, text=&quot;Volgende&quot;, command=volgende).pack()</code></pre>
+            <pre><code>wanneer ik [volgende] ontvang {
+  // global index, beeld
+  als not fotos dan {
+    // return
+  }
+  zet [index] op ((index + 1) % lengte van [fotos])
+  zet [foto] op (Image.open(fotos[index]))
+  // foto.thumbnail((800, 500))
+  zet [beeld] op (ImageTk.PhotoImage(foto))
+  // label.config(image=beeld)
+  // label.image = beeld
+}
+// tk.Button(venster, text=&quot;Volgende&quot;, command=volgende).pack()</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -327,10 +318,12 @@ tk.Button(venster, text=&quot;Volgende&quot;, command=volgende).pack()</code></p
             <p>Een label met de naam maakt de viewer af.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>naam = tk.Label(venster, text=str(fotos[index].name))
-naam.pack()
-
-# Werk naam.config(text=...) bij in volgende()</code></pre>
+            <pre><code>zet [score] op (0)
+herhaal (10) {
+  beweeg (10) stappen
+  verander [score] met (1)
+}
+zeg [score]</code></pre>
           </div>
           </article>
             </div>
@@ -338,7 +331,7 @@ naam.pack()
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Test met één afbeelding en met een lege map.</li><li>Bewaar een verwijzing naar PhotoImage, anders verdwijnt de afbeelding.</li></ul>
+          <ul class="tips"><li>Houd je podium overzichtelijk tijdens het testen.</li><li>Laat een blok zien wanneer er iets verandert.</li></ul>
         </section>
         </div>
 

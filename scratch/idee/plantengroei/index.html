@@ -251,10 +251,11 @@
             <p>Een plant groeit sneller als er meer bladeren zijn.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>groei = 0.08
-lengte = 5.0
-water = 1.0
-licht = 1.0</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+zet [groei] op (0.08)
+zet [lengte] op (5.0)
+zet [water] op (1.0)
+zet [licht] op (1.0)</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -265,12 +266,13 @@ licht = 1.0</code></pre>
             <p>Beperk de groei door de kleinste factor.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>for dag in range(1, 31):
-    factor = min(water, licht)
-    lengte += lengte * groei * factor
-    water -= 0.02
-    licht -= 0.01
-    print(f&quot;Dag {dag}: {lengte:.1f} cm&quot;)</code></pre>
+            <pre><code>herhaal (1, 31) {
+  zet [factor] op (min(water, licht))
+  verander [lengte] met (lengte * groei * factor)
+  // water -= 0.02
+  // licht -= 0.01
+  zeg [f&quot;Dag {dag}: {lengte:.1f} cm]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -281,8 +283,8 @@ licht = 1.0</code></pre>
             <p>Planten groeien niet eindeloos.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>MAXIMUM = 120
-lengte = min(MAXIMUM, lengte + lengte * groei * factor)</code></pre>
+            <pre><code>zet [MAXIMUM] op (120)
+zet [lengte] op (min(MAXIMUM, lengte + lengte * groei * factor))</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -293,7 +295,12 @@ lengte = min(MAXIMUM, lengte + lengte * groei * factor)</code></pre>
             <p>Test weinig water versus veel licht.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code># Herhaal de simulatie met water = 0.3 en vergelijk de eindlengte.</code></pre>
+            <pre><code>zet [score] op (0)
+herhaal (10) {
+  beweeg (10) stappen
+  verander [score] met (1)
+}
+zeg [score]</code></pre>
           </div>
           </article>
             </div>
@@ -301,7 +308,7 @@ lengte = min(MAXIMUM, lengte + lengte * groei * factor)</code></pre>
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Noteer je aannames.</li><li>Gebruik een grafiek om de groei over tijd te zien.</li></ul>
+          <ul class="tips"><li>Noteer eerst wat je verwacht te zien.</li><li>Vergelijk je uitkomst met een handmatige berekening.</li></ul>
         </section>
         </div>
 

@@ -251,11 +251,8 @@
             <p>Een paar voorbeelditems met een id.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>items = {
-    &quot;python&quot;: &quot;Python leren&quot;,
-    &quot;flask&quot;: &quot;Een webapp bouwen&quot;,
-    &quot;snake&quot;: &quot;Snake maken&quot;,
-}</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+zeg [Favorieten bewaren]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -266,16 +263,16 @@
             <p>Elk item krijgt een knop om te favorieten.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>from flask import session
-
-@app.get(&quot;/&quot;)
-def home():
-    favorieten = session.get(&quot;favorieten&quot;, [])
-    regels = []
-    for sleutel, titel in items.items():
-        label = &quot;★&quot; if sleutel in favorieten else &quot;☆&quot;
-        regels.append(f&#39;&lt;li&gt;{titel} &lt;a href=&quot;/toggle/{sleutel}&quot;&gt;{label}&lt;/a&gt;&lt;/li&gt;&#39;)
-    return &quot;&lt;h1&gt;Items&lt;/h1&gt;&lt;ul&gt;&quot; + &quot;&quot;.join(regels) + &quot;&lt;/ul&gt;&quot;</code></pre>
+            <pre><code>// @app.get(&quot;/&quot;)
+wanneer ik [home] ontvang {
+  zet [favorieten] op (session.get(&quot;favorieten&quot;, []))
+  zet [regels] op ([])
+  // for sleutel, titel in items.items():
+    zet [label] op (★&quot; if sleutel in favorieten else &quot;☆)
+    voeg [f&#39;&lt;li&gt;{titel} &lt;a href=&quot;/toggle/{sleutel}&quot;&gt;{label}&lt;/a&gt;&lt;/li&gt;] toe aan [regels]
+  }
+  zend [&lt;h1&gt;Items&lt;/h1&gt;&lt;ul&gt;&quot; + &quot;&quot;.join(regels) + &quot;&lt;/ul&gt;]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -286,18 +283,21 @@ def home():
             <p>Voeg toe of verwijder uit de sessielijst.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>@app.get(&quot;/toggle/&lt;sleutel&gt;&quot;)
-def toggle(sleutel):
-    if sleutel not in items:
-        return &quot;Onbekend item&quot;, 404
-
-    favorieten = session.get(&quot;favorieten&quot;, [])
-    if sleutel in favorieten:
-        favorieten.remove(sleutel)
-    else:
-        favorieten.append(sleutel)
-    session[&quot;favorieten&quot;] = favorieten
-    return redirect(&quot;/&quot;)</code></pre>
+            <pre><code>// @app.get(&quot;/toggle/&lt;sleutel&gt;&quot;)
+wanneer ik [toggle] ontvang {
+  als sleutel not in items dan {
+    zend [Onbekend item&quot;, 404]
+  }
+  zet [favorieten] op (session.get(&quot;favorieten&quot;, []))
+  als sleutel in favorieten dan {
+    // favorieten.remove(sleutel)
+  }
+  anders {
+    voeg [sleutel] toe aan [favorieten]
+  }
+  // session[&quot;favorieten&quot;] = favorieten
+  zend [redirect(&quot;/&quot;)]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -308,10 +308,11 @@ def toggle(sleutel):
             <p>Een filterroute maakt de lijst bruikbaar.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>@app.get(&quot;/favorieten&quot;)
-def alleen_favorieten():
-    favorieten = session.get(&quot;favorieten&quot;, [])
-    return &quot;&lt;br&gt;&quot;.join(items[s] for s in favorieten) or &quot;Nog geen favorieten.&quot;</code></pre>
+            <pre><code>// @app.get(&quot;/favorieten&quot;)
+wanneer ik [alleen_favorieten] ontvang {
+  zet [favorieten] op (session.get(&quot;favorieten&quot;, []))
+  zend [&lt;br&gt;&quot;.join(items[s] for s in favorieten) or &quot;Nog geen favorieten.]
+}</code></pre>
           </div>
           </article>
             </div>
@@ -319,7 +320,7 @@ def alleen_favorieten():
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Sessies verdwijnen als de browser cookies wist.</li><li>Bewaar geen gevoelige gegevens in een cookie.</li></ul>
+          <ul class="tips"><li>Gebruik zeg-blokken om te tonen wat er gebeurt.</li><li>Bouw eerst één onderdeel en voeg daarna de rest toe.</li></ul>
         </section>
         </div>
 

@@ -251,11 +251,11 @@
             <p>Kies willekeurig uit vier kleuren en toon de reeks.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>import random
-
-kleuren = [&quot;rood&quot;, &quot;groen&quot;, &quot;blauw&quot;, &quot;geel&quot;]
-reeks = [random.choice(kleuren)]
-print(&quot;Onthoud:&quot;, reeks)</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+willekeurig van (1) tot (10)
+zet [kleuren] op ([&quot;rood&quot;, &quot;groen&quot;, &quot;blauw&quot;, &quot;geel&quot;])
+zet [reeks] op ([random.choice(kleuren)])
+zeg [Onthoud:&quot;, reeks]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -266,14 +266,16 @@ print(&quot;Onthoud:&quot;, reeks)</code></pre>
             <p>Vraag de speler om de kleuren in de juiste volgorde te typen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>antwoord = []
-for _ in reeks:
-    antwoord.append(input(&quot;Kleur: &quot;).lower())
-
-if antwoord == reeks:
-    print(&quot;Goed!&quot;)
-else:
-    print(&quot;Fout. De reeks was:&quot;, reeks)</code></pre>
+            <pre><code>zet [antwoord] op ([])
+voor elk [_] in [reeks] {
+  voeg [vraag (&quot;Kleur: &quot;).lower()] toe aan [antwoord]
+}
+als antwoord == reeks dan {
+  zeg [Goed!]
+}
+anders {
+  zeg [Fout. De reeks was:&quot;, reeks]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -284,16 +286,16 @@ else:
             <p>Bij een goed antwoord voeg je een kleur toe en ga je door.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>while True:
-    print(&quot;Onthoud:&quot;, reeks)
-    antwoord = [input(&quot;Kleur: &quot;).lower() for _ in reeks]
-
-    if antwoord != reeks:
-        print(&quot;Game over. Je reeks was&quot;, len(reeks) - 1, &quot;kleuren.&quot;)
-        break
-
-    reeks.append(random.choice(kleuren))
-    print(&quot;Goed! De reeks wordt langer.&quot;)</code></pre>
+            <pre><code>herhaal tot True {
+  zeg [Onthoud:&quot;, reeks]
+  zet [antwoord] op ([vraag (&quot;Kleur: &quot;).lower() for _ in reeks])
+  als antwoord != reeks dan {
+    zeg [Game over. Je reeks was&quot;, lengte van [reeks] - 1, &quot;kleuren.]
+    stop dit script
+  }
+  voeg [random.choice(kleuren)] toe aan [reeks]
+  zeg [Goed! De reeks wordt langer.]
+}</code></pre>
           </div>
           </article>
             </div>
@@ -301,7 +303,7 @@ else:
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Toon de reeks met een korte pauze tussen de kleuren.</li><li>Voeg een moeilijkheidsgraad toe.</li></ul>
+          <ul class="tips"><li>Test je spel eerst met een korte ronde.</li><li>Laat je script stoppen als het spel afgelopen is.</li></ul>
         </section>
         </div>
 

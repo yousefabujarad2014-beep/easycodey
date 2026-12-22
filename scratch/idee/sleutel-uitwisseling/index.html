@@ -251,10 +251,10 @@
             <p>Een priemgetal en een grondtal mogen openbaar zijn.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>p = 23
-g = 5
-
-print(&quot;Publiek:&quot;, p, g)</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+zet [p] op (23)
+zet [g] op (5)
+zeg [Publiek:&quot;, p, g]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -265,8 +265,8 @@ print(&quot;Publiek:&quot;, p, g)</code></pre>
             <p>Alice en Bob houden hun eigen getal geheim.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>alice_geheim = 6
-bob_geheim = 15</code></pre>
+            <pre><code>zet [alice_geheim] op (6)
+zet [bob_geheim] op (15)</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -277,11 +277,10 @@ bob_geheim = 15</code></pre>
             <p>Stuur alleen deze waarden over het netwerk.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>alice_publiek = pow(g, alice_geheim, p)
-bob_publiek = pow(g, bob_geheim, p)
-
-print(&quot;Alice stuurt:&quot;, alice_publiek)
-print(&quot;Bob stuurt:&quot;, bob_publiek)</code></pre>
+            <pre><code>zet [alice_publiek] op (pow(g, alice_geheim, p))
+zet [bob_publiek] op (pow(g, bob_geheim, p))
+zeg [Alice stuurt:&quot;, alice_publiek]
+zeg [Bob stuurt:&quot;, bob_publiek]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -292,10 +291,9 @@ print(&quot;Bob stuurt:&quot;, bob_publiek)</code></pre>
             <p>Beide partijen komen op hetzelfde getal uit.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>alice_sleutel = pow(bob_publiek, alice_geheim, p)
-bob_sleutel = pow(alice_publiek, bob_geheim, p)
-
-print(alice_sleutel, bob_sleutel, alice_sleutel == bob_sleutel)</code></pre>
+            <pre><code>zet [alice_sleutel] op (pow(bob_publiek, alice_geheim, p))
+zet [bob_sleutel] op (pow(alice_publiek, bob_geheim, p))
+zeg [alice_sleutel, bob_sleutel, alice_sleutel == bob_sleutel]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -306,8 +304,12 @@ print(alice_sleutel, bob_sleutel, alice_sleutel == bob_sleutel)</code></pre>
             <p>Kleine getallen zijn makkelijk te kraken; echte systemen gebruiken enorme priemgetallen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code># In de praktijk: 2048 bits of meer.
-# Deze demo is alleen voor begrip, niet voor echte beveiliging.</code></pre>
+            <pre><code>zet [score] op (0)
+herhaal (10) {
+  beweeg (10) stappen
+  verander [score] met (1)
+}
+zeg [score]</code></pre>
           </div>
           </article>
             </div>
@@ -315,7 +317,7 @@ print(alice_sleutel, bob_sleutel, alice_sleutel == bob_sleutel)</code></pre>
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Laat zien dat een meeluisteraar de publieke waarden ziet maar de geheimen niet.</li><li>Gebruik geen zelfgemaakte crypto in echte toepassingen.</li></ul>
+          <ul class="tips"><li>Gebruik dit alleen op systemen waarvoor je toestemming hebt.</li><li>Deel nooit een wachtwoord via een zeg-blok.</li></ul>
         </section>
         </div>
 

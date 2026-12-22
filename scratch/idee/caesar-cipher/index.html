@@ -251,13 +251,14 @@
             <p>ord() geeft de lettercode en chr() maakt er weer een letter van.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>def verschuif(letter, aantal):
-    if letter.isalpha():
-        basis = ord(&quot;a&quot;) if letter.islower() else ord(&quot;A&quot;)
-        return chr((ord(letter) - basis + aantal) % 26 + basis)
-    return letter
-
-print(verschuif(&quot;a&quot;, 3))</code></pre>
+            <pre><code>wanneer ik [verschuif] ontvang {
+  als letter.isalpha() dan {
+    zet [basis] op (ord(&quot;a&quot;) if letter.islower() else ord(&quot;A&quot;))
+    zend [chr((ord(letter) - basis + aantal) % 26 + basis)]
+  }
+  zend [letter]
+}
+zeg [verschuif(&quot;a&quot;, 3)]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -268,24 +269,24 @@ print(verschuif(&quot;a&quot;, 3))</code></pre>
             <p>Pas de verschuiving toe op elke letter.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>def vercijfer(tekst, aantal):
-    return &quot;&quot;.join(verschuif(letter, aantal) for letter in tekst)
-
-print(vercijfer(&quot;hallo wereld&quot;, 3))</code></pre>
+            <pre><code>wanneer ik [vercijfer] ontvang {
+  zend [&quot;.join(verschuif(letter, aantal) for letter in tekst)]
+}
+zeg [vercijfer(&quot;hallo wereld&quot;, 3)]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
             <div class="static-step-head">
               <span class="step-num">Stap 3</span>
-              <h3 class="step-title">Ontsleutel met dezelfde functie</h3>
+              <h3 class="step-title">Ontsleutel met dezelfde blok</h3>
             </div>
             <p>Terugdraaien is verschuiven met het tegenovergestelde aantal.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>def ontsleutel(tekst, aantal):
-    return vercijfer(tekst, -aantal)
-
-print(ontsleutel(&quot;kdoor zhuhog&quot;, 3))</code></pre>
+            <pre><code>wanneer ik [ontsleutel] ontvang {
+  zend [vercijfer(tekst, -aantal)]
+}
+zeg [ontsleutel(&quot;kdoor zhuhog&quot;, 3)]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -296,8 +297,9 @@ print(ontsleutel(&quot;kdoor zhuhog&quot;, 3))</code></pre>
             <p>Met 26 mogelijkheden kun je een onbekende tekst brute-forcen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>for sleutel in range(26):
-    print(sleutel, vercijfer(&quot;kdoor&quot;, -sleutel))</code></pre>
+            <pre><code>herhaal (26) {
+  zeg [sleutel, vercijfer(&quot;kdoor&quot;, -sleutel)]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -308,7 +310,12 @@ print(ontsleutel(&quot;kdoor zhuhog&quot;, 3))</code></pre>
             <p>Alleen letters verschuiven; de rest blijft staan.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>print(vercijfer(&quot;Python 3 is leuk!&quot;, 5))</code></pre>
+            <pre><code>zet [score] op (0)
+herhaal (10) {
+  beweeg (10) stappen
+  verander [score] met (1)
+}
+zeg [score]</code></pre>
           </div>
           </article>
             </div>
@@ -316,7 +323,7 @@ print(ontsleutel(&quot;kdoor zhuhog&quot;, 3))</code></pre>
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Gebruik deze techniek alleen om te leren, niet voor echte geheimen.</li><li>Test met hoofdletters en spaties.</li></ul>
+          <ul class="tips"><li>Gebruik dit alleen op systemen waarvoor je toestemming hebt.</li><li>Deel nooit een wachtwoord via een zeg-blok.</li></ul>
         </section>
         </div>
 

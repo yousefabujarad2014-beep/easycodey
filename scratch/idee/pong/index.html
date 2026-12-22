@@ -252,19 +252,16 @@
             <p>Met pygame.Rect maak je rechthoeken voor de twee peddels en de bal. Een Rect heeft handige eigenschappen zoals top, bottom en colliderect().</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>import pygame
-
-pygame.init()
-
-WIDTH, HEIGHT = 800, 500
-scherm = pygame.display.set_mode((WIDTH, HEIGHT))
-pygame.display.set_caption(&quot;Pong&quot;)
-klok = pygame.time.Clock()
-
-speler = pygame.Rect(30, 200, 14, 100)
-computer = pygame.Rect(WIDTH - 44, 200, 14, 100)
-bal = pygame.Rect(WIDTH // 2, HEIGHT // 2, 14, 14)
-bal_snelheid = [4, 3]</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+// pygame.init()
+// WIDTH, HEIGHT = 800, 500
+zet [scherm] op (pygame.display.set_mode((WIDTH, HEIGHT)))
+// pygame.display.set_caption(&quot;Pong&quot;)
+zet [klok] op (pygame.time.Clock())
+zet [speler] op (pygame.Rect(30, 200, 14, 100))
+zet [computer] op (pygame.Rect(WIDTH - 44, 200, 14, 100))
+zet [bal] op (pygame.Rect(WIDTH // 2, HEIGHT // 2, 14, 14))
+zet [bal_snelheid] op ([4, 3])</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -275,18 +272,21 @@ bal_snelheid = [4, 3]</code></pre>
             <p>Met W en S bestuur je de linkse peddel. Controleer de randen zodat de peddel niet uit het scherm verdwijnt.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>while True:
-    for event in pygame.event.get():
-        if event.type == pygame.QUIT:
-            pygame.quit()
-            raise SystemExit
-
-    toetsen = pygame.key.get_pressed()
-
-    if toetsen[pygame.K_w] and speler.top &gt; 0:
-        speler.y -= 6
-    if toetsen[pygame.K_s] and speler.bottom &lt; HEIGHT:
-        speler.y += 6</code></pre>
+            <pre><code>herhaal tot True {
+  voor elk [event] in [pygame.event.get()] {
+    als event.type == pygame.QUIT dan {
+      // pygame.quit()
+      // raise SystemExit
+    }
+  }
+  zet [toetsen] op (pygame.key.get_pressed())
+  als toetsen[pygame.K_w] and speler.top &gt; 0 dan {
+    // speler.y -= 6
+  }
+  als toetsen[pygame.K_s] and speler.bottom &lt; HEIGHT dan {
+    // speler.y += 6
+  }
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -297,14 +297,15 @@ bal_snelheid = [4, 3]</code></pre>
             <p>De bal beweegt elke frame met zijn snelheid. Tegen de boven- of onderkant klapt de verticale snelheid om. Raakt hij een peddel, dan klapt de horizontale snelheid om.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>    bal.x += bal_snelheid[0]
-    bal.y += bal_snelheid[1]
-
-    if bal.top &lt;= 0 or bal.bottom &gt;= HEIGHT:
-        bal_snelheid[1] *= -1
-
-    if bal.colliderect(speler) or bal.colliderect(computer):
-        bal_snelheid[0] *= -1</code></pre>
+            <pre><code>  // bal.x += bal_snelheid[0]
+  // bal.y += bal_snelheid[1]
+  als bal.top &lt;= 0 or bal.bottom &gt;= HEIGHT dan {
+    // bal_snelheid[1] *= -1
+  }
+  als bal.colliderect(speler) or bal.colliderect(computer) dan {
+    // bal_snelheid[0] *= -1
+  }
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -315,17 +316,17 @@ bal_snelheid = [4, 3]</code></pre>
             <p>Als de bal links of rechts uit het scherm gaat, krijgt de ander een punt. Zet de bal daarna weer in het midden.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>    if bal.left &lt;= 0 or bal.right &gt;= WIDTH:
-        bal.center = (WIDTH // 2, HEIGHT // 2)
-        bal_snelheid = [4, 3]
-
-    scherm.fill((12, 12, 16))
-    pygame.draw.rect(scherm, (109, 141, 255), speler)
-    pygame.draw.rect(scherm, (255, 107, 74), computer)
-    pygame.draw.rect(scherm, (244, 242, 234), bal)
-
-    pygame.display.flip()
-    klok.tick(60)</code></pre>
+            <pre><code>  als bal.left &lt;= 0 or bal.right &gt;= WIDTH dan {
+    // bal.center = (WIDTH // 2, HEIGHT // 2)
+    zet [bal_snelheid] op ([4, 3])
+  }
+  // scherm.fill((12, 12, 16))
+  // pygame.draw.rect(scherm, (109, 141, 255), speler)
+  // pygame.draw.rect(scherm, (255, 107, 74), computer)
+  // pygame.draw.rect(scherm, (244, 242, 234), bal)
+  // pygame.display.flip()
+  // klok.tick(60)
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -336,12 +337,14 @@ bal_snelheid = [4, 3]</code></pre>
             <p>De computerpeddel volgt de bal met een vaste snelheid. Zo is hij niet onverslaanbaar, maar doet hij wel mee.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>    if computer.centery &lt; bal.centery:
-        computer.y += 4
-    elif computer.centery &gt; bal.centery:
-        computer.y -= 4
-
-    computer.clamp_ip(pygame.Rect(0, 0, WIDTH, HEIGHT))</code></pre>
+            <pre><code>  als computer.centery &lt; bal.centery dan {
+    // computer.y += 4
+  }
+  anders als computer.centery &gt; bal.centery dan {
+    // computer.y -= 4
+  }
+  // computer.clamp_ip(pygame.Rect(0, 0, WIDTH, HEIGHT))
+}</code></pre>
           </div>
           </article>
             </div>
@@ -349,7 +352,7 @@ bal_snelheid = [4, 3]</code></pre>
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Houd de bal net iets langzamer dan de peddels, anders is het spel niet leuk.</li><li>Voeg een scorebord toe met pygame.font.SysFont().</li><li>Met pijltjes in plaats van W/S kun je ook met twee spelers spelen.</li></ul>
+          <ul class="tips"><li>Test je spel eerst met een korte ronde.</li><li>Laat je script stoppen als het spel afgelopen is.</li></ul>
         </section>
         </div>
 

@@ -251,8 +251,10 @@
             <p>Een lus met een groeiend aantal sterren maakt een driehoek.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>for rij in range(1, 8):
-    print(&quot; &quot; * (8 - rij) + &quot;*&quot; * (rij * 2 - 1))</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+herhaal (1, 8) {
+  zeg [&quot; * (8 - rij) + &quot;*&quot; * (rij * 2 - 1)]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -263,13 +265,13 @@
             <p>Herhaal elk teken en voeg een rand toe.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>def banner(tekst):
-    rand = &quot;+&quot; + &quot;-&quot; * (len(tekst) * 2 + 2) + &quot;+&quot;
-    print(rand)
-    print(&quot;| &quot; + &quot; &quot;.join(tekst.upper()) + &quot; |&quot;)
-    print(rand)
-
-banner(&quot;EasyCodey&quot;)</code></pre>
+            <pre><code>wanneer ik [banner] ontvang {
+  zet [rand] op (+&quot; + &quot;-&quot; * (lengte van [tekst] * 2 + 2) + &quot;+)
+  zeg [rand]
+  zeg [| &quot; + &quot; &quot;.join(tekst.upper()) + &quot; |]
+  zeg [rand]
+}
+// banner(&quot;EasyCodey&quot;)</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -280,8 +282,12 @@ banner(&quot;EasyCodey&quot;)</code></pre>
             <p>Gebruik een korte vraag en val terug op een standaardtekst.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>tekst = input(&quot;Tekst: &quot;).strip() or &quot;Python&quot;
-banner(tekst)</code></pre>
+            <pre><code>zet [score] op (0)
+herhaal (10) {
+  beweeg (10) stappen
+  verander [score] met (1)
+}
+zeg [score]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -292,9 +298,10 @@ banner(tekst)</code></pre>
             <p>Combineer meerdere tekens tot een herhaalbaar motief.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>motief = [&quot;/\&quot;, &quot;\/&quot;]
-for rij in range(6):
-    print(&quot; &quot;.join(motief[(rij + kolom) % 2] for kolom in range(8)))</code></pre>
+            <pre><code>zet [motief] op ([&quot;/\&quot;, &quot;\/&quot;])
+herhaal (6) {
+  zeg [&quot;.join(motief[(rij + kolom) % 2] for kolom in range(8))]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -305,10 +312,12 @@ for rij in range(6):
             <p>Schrijf de uitvoer naar een tekstbestand.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>from pathlib import Path
-
-regels = [&quot;*&quot; * (rij + 1) for rij in range(6)]
-Path(&quot;kunst.txt&quot;).write_text(&quot;\n&quot;.join(regels), encoding=&quot;utf-8&quot;)</code></pre>
+            <pre><code>zet [score] op (0)
+herhaal (10) {
+  beweeg (10) stappen
+  verander [score] met (1)
+}
+zeg [score]</code></pre>
           </div>
           </article>
             </div>
@@ -316,7 +325,7 @@ Path(&quot;kunst.txt&quot;).write_text(&quot;\n&quot;.join(regels), encoding=&qu
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Test met accenten en emoji&#39;s; niet elke console toont ze even breed.</li><li>Gebruik een monospace-font voor het beste resultaat.</li></ul>
+          <ul class="tips"><li>Bewaar een tussenversie van je script om te experimenteren.</li><li>Begin klein en vergroot je uiterlijk daarna.</li></ul>
         </section>
         </div>
 

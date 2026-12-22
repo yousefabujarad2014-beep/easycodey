@@ -251,20 +251,21 @@
             <p>Maak een venster en een klok voor een vaste framerate.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>import pygame
-
-pygame.init()
-scherm = pygame.display.set_mode((640, 480))
-klok = pygame.time.Clock()
-running = True
-
-while running:
-    for event in pygame.event.get():
-        if event.type == pygame.QUIT:
-            running = False
-    scherm.fill((10, 10, 18))
-    pygame.display.flip()
-    klok.tick(60)</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+// pygame.init()
+zet [scherm] op (pygame.display.set_mode((640, 480)))
+zet [klok] op (pygame.time.Clock())
+zet [running] op (True)
+herhaal tot running {
+  voor elk [event] in [pygame.event.get()] {
+    als event.type == pygame.QUIT dan {
+      zet [running] op (False)
+    }
+  }
+  // scherm.fill((10, 10, 18))
+  // pygame.display.flip()
+  // klok.tick(60)
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -275,14 +276,15 @@ while running:
             <p>Lees de toetsen en houd het schip binnen het scherm.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>schip = pygame.Rect(300, 420, 40, 18)
-
-toetsen = pygame.key.get_pressed()
-if toetsen[pygame.K_LEFT]:
-    schip.x -= 6
-if toetsen[pygame.K_RIGHT]:
-    schip.x += 6
-schip.clamp_ip(scherm.get_rect())</code></pre>
+            <pre><code>zet [schip] op (pygame.Rect(300, 420, 40, 18))
+zet [toetsen] op (pygame.key.get_pressed())
+als toetsen[pygame.K_LEFT] dan {
+  // schip.x -= 6
+}
+als toetsen[pygame.K_RIGHT] dan {
+  // schip.x += 6
+}
+// schip.clamp_ip(scherm.get_rect())</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -293,13 +295,13 @@ schip.clamp_ip(scherm.get_rect())</code></pre>
             <p>Een lijst met rechthoeken houdt alle kogels bij.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>kogels = []
-
-if event.type == pygame.KEYDOWN and event.key == pygame.K_SPACE:
-    kogels.append(pygame.Rect(schip.centerx - 2, schip.y, 4, 12))
-
-for kogel in kogels:
-    kogel.y -= 10</code></pre>
+            <pre><code>zet [kogels] op ([])
+als event.type == pygame.KEYDOWN and event.key == pygame.K_SPACE dan {
+  voeg [pygame.Rect(schip.centerx - 2, schip.y, 4, 12)] toe aan [kogels]
+}
+voor elk [kogel] in [kogels] {
+  // kogel.y -= 10
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -310,9 +312,10 @@ for kogel in kogels:
             <p>Beweeg vijanden en verwijder ze onderaan.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>vijanden = [pygame.Rect(100, 40, 30, 30), pygame.Rect(300, 40, 30, 30)]
-for vijand in vijanden:
-    vijand.y += 2</code></pre>
+            <pre><code>zet [vijanden] op ([pygame.Rect(100, 40, 30, 30), pygame.Rect(300, 40, 30, 30)])
+voor elk [vijand] in [vijanden] {
+  // vijand.y += 2
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -323,13 +326,16 @@ for vijand in vijanden:
             <p>Verhoog de score bij een botsing.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>for kogel in kogels[:]:
-    for vijand in vijanden[:]:
-        if kogel.colliderect(vijand):
-            kogels.remove(kogel)
-            vijanden.remove(vijand)
-            score += 1
-            break</code></pre>
+            <pre><code>voor elk [kogel] in [kogels[:]] {
+  voor elk [vijand] in [vijanden[:]] {
+    als kogel.colliderect(vijand) dan {
+      // kogels.remove(kogel)
+      // vijanden.remove(vijand)
+      verander [score] met (1)
+      stop dit script
+    }
+  }
+}</code></pre>
           </div>
           </article>
             </div>
@@ -337,7 +343,7 @@ for vijand in vijanden:
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Begin met één vijand en voeg daarna meer toe.</li><li>Gebruik rects voor botsingen; dat is snel en eenvoudig.</li></ul>
+          <ul class="tips"><li>Test je spel eerst met een korte ronde.</li><li>Laat je script stoppen als het spel afgelopen is.</li></ul>
         </section>
         </div>
 

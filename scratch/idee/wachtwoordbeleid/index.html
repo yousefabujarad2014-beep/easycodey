@@ -251,14 +251,15 @@
             <p>Maak de regels expliciet en testbaar.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>def controles(wachtwoord):
-    return {
-        &quot;minimaal 12 tekens&quot;: len(wachtwoord) &gt;= 12,
-        &quot;een hoofdletter&quot;: any(t.isupper() for t in wachtwoord),
-        &quot;een kleine letter&quot;: any(t.islower() for t in wachtwoord),
-        &quot;een cijfer&quot;: any(t.isdigit() for t in wachtwoord),
-        &quot;een symbool&quot;: any(not t.isalnum() for t in wachtwoord),
-    }</code></pre>
+            <pre><code>wanneer ik [controles] ontvang {
+  zend [{]
+    // &quot;minimaal 12 tekens&quot;: len(wachtwoord) &gt;= 12,
+    // &quot;een hoofdletter&quot;: any(t.isupper() for t in wachtwoord),
+    // &quot;een kleine letter&quot;: any(t.islower() for t in wachtwoord),
+    // &quot;een cijfer&quot;: any(t.isdigit() for t in wachtwoord),
+    // &quot;een symbool&quot;: any(not t.isalnum() for t in wachtwoord),
+  // }
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -269,12 +270,12 @@
             <p>Toon welke regels niet kloppen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>def rapport(wachtwoord):
-    resultaat = controles(wachtwoord)
-    fouten = [regel for regel, ok in resultaat.items() if not ok]
-    return &quot;ok&quot; if not fouten else &quot;, &quot;.join(fouten)
-
-print(rapport(&quot;Kort1!&quot;))</code></pre>
+            <pre><code>wanneer ik [rapport] ontvang {
+  zet [resultaat] op (controles(wachtwoord))
+  zet [fouten] op ([regel for regel, ok in resultaat.items() if not ok])
+  zend [ok&quot; if not fouten else &quot;, &quot;.join(fouten)]
+}
+zeg [rapport(&quot;Kort1!&quot;)]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -285,10 +286,10 @@ print(rapport(&quot;Kort1!&quot;))</code></pre>
             <p>Lees nooit wachtwoorden uit een bestand dat je gaat delen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>testwachtwoorden = [&quot;Kort1!&quot;, &quot;DitIsEenLangerWachtwoord123!&quot;]
-
-for wachtwoord in testwachtwoorden:
-    print(rapport(wachtwoord))</code></pre>
+            <pre><code>zet [testwachtwoorden] op ([&quot;Kort1!&quot;, &quot;DitIsEenLangerWachtwoord123!&quot;])
+voor elk [wachtwoord] in [testwachtwoorden] {
+  zeg [rapport(wachtwoord)]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -299,8 +300,8 @@ for wachtwoord in testwachtwoorden:
             <p>Een samenvatting maakt het rapport bruikbaar.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>goed = sum(rapport(w) == &quot;ok&quot; for w in testwachtwoorden)
-print(f&quot;{goed} van {len(testwachtwoorden)} voldoet&quot;)</code></pre>
+            <pre><code>zet [goed] op (sum(rapport(w) == &quot;ok&quot; for w in testwachtwoorden))
+zeg [f&quot;{goed} van {lengte van [testwachtwoorden]} voldoet]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -311,8 +312,12 @@ print(f&quot;{goed} van {len(testwachtwoorden)} voldoet&quot;)</code></pre>
             <p>Print nooit het wachtwoord zelf in een log.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code># Wel: print(rapport(wachtwoord))
-# Niet: print(wachtwoord, rapport(wachtwoord))</code></pre>
+            <pre><code>zet [score] op (0)
+herhaal (10) {
+  beweeg (10) stappen
+  verander [score] met (1)
+}
+zeg [score]</code></pre>
           </div>
           </article>
             </div>
@@ -320,7 +325,7 @@ print(f&quot;{goed} van {len(testwachtwoorden)} voldoet&quot;)</code></pre>
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Gebruik verzonnen testwachtwoorden.</li><li>Een wachtwoordbeleid alleen is niet genoeg; gebruik ook een wachtwoordmanager.</li></ul>
+          <ul class="tips"><li>Gebruik dit alleen op systemen waarvoor je toestemming hebt.</li><li>Deel nooit een wachtwoord via een zeg-blok.</li></ul>
         </section>
         </div>
 

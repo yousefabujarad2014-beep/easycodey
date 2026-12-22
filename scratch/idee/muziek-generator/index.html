@@ -251,18 +251,16 @@
             <p>Een sinusgolf met een vaste frequentie klinkt als een toon.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>import math
-import wave
-import struct
-
-FREQ = 440
-RATE = 44100
-duur = 1.0
-
-samples = [
-    int(32767 * 0.3 * math.sin(2 * math.pi * FREQ * i / RATE))
-    for i in range(int(RATE * duur))
-]</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+zet [FREQ] op (440)
+zet [RATE] op (44100)
+zet [duur] op (1.0)
+zet [samples] op ([)
+  // int(32767 * 0.3 * math.sin(2 * math.pi * FREQ * i / RATE))
+  // for i in range(int(RATE * duur))
+  }
+}
+// ]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -273,12 +271,12 @@ samples = [
             <p>De wave-module schrijft de header en de samples.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>with wave.open(&quot;toon.wav&quot;, &quot;w&quot;) as bestand:
-    bestand.setnchannels(1)
-    bestand.setsampwidth(2)
-    bestand.setframerate(RATE)
-    for sample in samples:
-        bestand.writeframes(struct.pack(&quot;&lt;h&quot;, sample))</code></pre>
+            <pre><code>zet [score] op (0)
+herhaal (10) {
+  beweeg (10) stappen
+  verander [score] met (1)
+}
+zeg [score]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -289,12 +287,13 @@ samples = [
             <p>Zet meerdere noten achter elkaar.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>noten = [523.25, 587.33, 659.25, 523.25]
-alles = []
-
-for freq in noten:
-    for i in range(int(RATE * 0.4)):
-        alles.append(int(32767 * 0.25 * math.sin(2 * math.pi * freq * i / RATE)))</code></pre>
+            <pre><code>zet [noten] op ([523.25, 587.33, 659.25, 523.25])
+zet [alles] op ([])
+voor elk [freq] in [noten] {
+  voor elk [i] in [range(getal van (RATE * 0.4))] {
+    voeg [getal van (32767 * 0.25 * math.sin(2 * math.pi * freq * i / RATE))] toe aan [alles]
+  }
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -305,11 +304,13 @@ for freq in noten:
             <p>Een fade voorkomt klikken aan het begin en einde.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>def met_fade(samples, lengte=2000):
-    for i in range(min(lengte, len(samples))):
-        samples[i] = int(samples[i] * i / lengte)
-        samples[-i - 1] = int(samples[-i - 1] * i / lengte)
-    return samples</code></pre>
+            <pre><code>wanneer ik [met_fade] ontvang {
+  voor elk [i] in [range(min(lengte, lengte van [samples]))] {
+    // samples[i] = int(samples[i] * i / lengte)
+    // samples[-i - 1] = int(samples[-i - 1] * i / lengte)
+  }
+  zend [samples]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -320,12 +321,15 @@ for freq in noten:
             <p>Tel twee frequenties op voor een rijkere klank.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>def toon(freq, duur=0.5):
-    return [
-        int(32767 * 0.18 * (math.sin(2 * math.pi * freq * i / RATE)
-                            + math.sin(2 * math.pi * freq * 1.5 * i / RATE)))
-        for i in range(int(RATE * duur))
-    ]</code></pre>
+            <pre><code>wanneer ik [toon] ontvang {
+  zend [[]
+    // int(32767 * 0.18 * (math.sin(2 * math.pi * freq * i / RATE)
+              // + math.sin(2 * math.pi * freq * 1.5 * i / RATE)))
+    // for i in range(int(RATE * duur))
+    }
+  }
+  // ]
+}</code></pre>
           </div>
           </article>
             </div>
@@ -333,7 +337,7 @@ for freq in noten:
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Houd het volume laag; harde samples kunnen vervormen.</li><li>Gebruik een fade om klikken te voorkomen.</li></ul>
+          <ul class="tips"><li>Bewaar een tussenversie van je script om te experimenteren.</li><li>Begin klein en vergroot je uiterlijk daarna.</li></ul>
         </section>
         </div>
 

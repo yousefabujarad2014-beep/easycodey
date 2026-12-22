@@ -251,12 +251,14 @@
             <p>Een lijst met rijen vormt het bord. 0 betekent leeg.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>breedte, hoogte = 10, 20
-bord = [[0 for _ in range(breedte)] for _ in range(hoogte)]
-
-def toon():
-    for rij in bord:
-        print(&quot;&quot;.join(&quot;#&quot; if cel else &quot;.&quot; for cel in rij))</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+// breedte, hoogte = 10, 20
+zet [bord] op ([[0 for _ in range(breedte)] for _ in range(hoogte)])
+wanneer ik [toon] ontvang {
+  voor elk [rij] in [bord] {
+    zeg [&quot;.join(&quot;#&quot; if cel else &quot;.&quot; for cel in rij)]
+  }
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -267,12 +269,12 @@ def toon():
             <p>Een T-vorm bestaat uit vier coördinaten. Teken ze in het bord.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>blok = [(4, 0), (5, 0), (6, 0), (5, 1)]
-
-for x, y in blok:
-    bord[y][x] = 1
-
-toon()</code></pre>
+            <pre><code>zet [score] op (0)
+herhaal (10) {
+  beweeg (10) stappen
+  verander [score] met (1)
+}
+zeg [score]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -283,21 +285,22 @@ toon()</code></pre>
             <p>Verschuif het blok omlaag tot het ergens op stuit. Daarna verwijder je volledige rijen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>def zakt_naar_beneden(blok):
-    while all(y + 1 &lt; hoogte and bord[y + 1][x] == 0 for x, y in blok):
-        blok = [(x, y + 1) for x, y in blok]
-    for x, y in blok:
-        bord[y][x] = 1
-    return blok
-
-zakt_naar_beneden(blok)
-
-for rij in range(hoogte):
-    if all(bord[rij]):
-        bord.pop(rij)
-        bord.insert(0, [0] * breedte)
-
-toon()</code></pre>
+            <pre><code>wanneer ik [zakt_naar_beneden] ontvang {
+  herhaal tot all(y + 1 &lt; hoogte and bord[y + 1][x] == 0 for x, y in blok) {
+    zet [blok] op ([(x, y + 1) for x, y in blok])
+  }
+  // for x, y in blok:
+    // bord[y][x] = 1
+  }
+  zend [blok]
+}
+// zakt_naar_beneden(blok)
+herhaal (hoogte) {
+  als all(bord[rij]) dan {
+    // bord.pop(rij)
+    // bord.insert(0, [0] * breedte)
+  }
+}</code></pre>
           </div>
           </article>
             </div>
@@ -305,7 +308,7 @@ toon()</code></pre>
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Begin met één soort blok voordat je rotaties toevoegt.</li><li>Test rij-detectie met een handmatig gevuld bord.</li></ul>
+          <ul class="tips"><li>Test je spel eerst met een korte ronde.</li><li>Laat je script stoppen als het spel afgelopen is.</li></ul>
         </section>
         </div>
 

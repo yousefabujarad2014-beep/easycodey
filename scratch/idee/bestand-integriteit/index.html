@@ -251,16 +251,16 @@
             <p>Lees het bestand in blokken, zodat grote bestanden niet in één keer in het geheugen passen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>import hashlib
-
-def bestand_hash(pad):
-    hasher = hashlib.sha256()
-    with open(pad, &quot;rb&quot;) as bestand:
-        for blok in iter(lambda: bestand.read(65536), b&quot;&quot;):
-            hasher.update(blok)
-    return hasher.hexdigest()
-
-print(bestand_hash(&quot;data.txt&quot;))</code></pre>
+            <pre><code>wanneer ik [bestand_hash] ontvang {
+  zet [hasher] op (hashlib.sha256())
+  // with open(pad, &quot;rb&quot;) as bestand:
+    voor elk [blok] in [iter(lambda: bestand.read(65536), b&quot;&quot;)] {
+      // hasher.update(blok)
+    }
+  }
+  zend [hasher.hexdigest()]
+}
+zeg [bestand_hash(&quot;data.txt&quot;)]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -271,8 +271,12 @@ print(bestand_hash(&quot;data.txt&quot;))</code></pre>
             <p>Sla de hash op naast de download.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>with open(&quot;data.sha256&quot;, &quot;w&quot;, encoding=&quot;utf-8&quot;) as bestand:
-    bestand.write(bestand_hash(&quot;data.txt&quot;))</code></pre>
+            <pre><code>zet [score] op (0)
+herhaal (10) {
+  beweeg (10) stappen
+  verander [score] met (1)
+}
+zeg [score]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -283,11 +287,11 @@ print(bestand_hash(&quot;data.txt&quot;))</code></pre>
             <p>Vergelijk de nieuwe hash met de opgeslagen waarde.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>def controleer(pad, hashbestand):
-    verwacht = open(hashbestand, encoding=&quot;utf-8&quot;).read().strip()
-    return bestand_hash(pad) == verwacht
-
-print(controleer(&quot;data.txt&quot;, &quot;data.sha256&quot;))</code></pre>
+            <pre><code>wanneer ik [controleer] ontvang {
+  zet [verwacht] op (open(hashbestand, encoding=&quot;utf-8&quot;).read().strip())
+  zend [bestand_hash(pad) == verwacht]
+}
+zeg [controleer(&quot;data.txt&quot;, &quot;data.sha256&quot;)]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -298,10 +302,12 @@ print(controleer(&quot;data.txt&quot;, &quot;data.sha256&quot;))</code></pre>
             <p>Toon een duidelijke melding bij een verschil.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>if controleer(&quot;data.txt&quot;, &quot;data.sha256&quot;):
-    print(&quot;Bestand is ongewijzigd.&quot;)
-else:
-    print(&quot;Let op: het bestand is veranderd!&quot;)</code></pre>
+            <pre><code>als controleer(&quot;data.txt&quot;, &quot;data.sha256&quot;) dan {
+  zeg [Bestand is ongewijzigd.]
+}
+anders {
+  zeg [Let op: het bestand is veranderd!]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -312,8 +318,12 @@ else:
             <p>Pas een kopie aan en kijk of de controle faalt.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>with open(&quot;data-kopie.txt&quot;, &quot;w&quot;, encoding=&quot;utf-8&quot;) as bestand:
-    bestand.write(&quot;aangepast&quot;)</code></pre>
+            <pre><code>zet [score] op (0)
+herhaal (10) {
+  beweeg (10) stappen
+  verander [score] met (1)
+}
+zeg [score]</code></pre>
           </div>
           </article>
             </div>
@@ -321,7 +331,7 @@ else:
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Een hash bewijst integriteit, niet wie het bestand heeft gemaakt.</li><li>Gebruik een aparte kopie voor je test, niet je originele bestand.</li></ul>
+          <ul class="tips"><li>Gebruik dit alleen op systemen waarvoor je toestemming hebt.</li><li>Deel nooit een wachtwoord via een zeg-blok.</li></ul>
         </section>
         </div>
 

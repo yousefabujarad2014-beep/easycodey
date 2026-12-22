@@ -251,11 +251,8 @@
             <p>Gebruik een lijst met tuples.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>cijfers = [
-    (&quot;Sommen&quot;, 7.5, 2),
-    (&quot;Lezen&quot;, 6.8, 1),
-    (&quot;Project&quot;, 8.2, 3),
-]</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+zeg [Cijfer-checker]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -266,12 +263,12 @@
             <p>Deel de som van cijfer maal weging door de totale weging.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>def gemiddelde(rijen):
-    totaal = sum(cijfer * weging for _, cijfer, weging in rijen)
-    gewicht = sum(weging for _, _, weging in rijen)
-    return totaal / gewicht
-
-print(f&quot;Gemiddeld: {gemiddelde(cijfers):.1f}&quot;)</code></pre>
+            <pre><code>wanneer ik [gemiddelde] ontvang {
+  zet [totaal] op (sum(cijfer * weging for _, cijfer, weging in rijen))
+  zet [gewicht] op (sum(weging for _, _, weging in rijen))
+  zend [totaal / gewicht]
+}
+zeg [f&quot;Gemiddeld: {gemiddelde(cijfers):.1f}]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -282,12 +279,12 @@ print(f&quot;Gemiddeld: {gemiddelde(cijfers):.1f}&quot;)</code></pre>
             <p>Voor een doelcijfer kun je het benodigde cijfer oplossen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>def nodig_voor_doel(rijen, doel, nieuwe_weging=1):
-    huidig = sum(cijfer * weging for _, cijfer, weging in rijen)
-    gewicht = sum(weging for _, _, weging in rijen)
-    return (doel * (gewicht + nieuwe_weging) - huidig) / nieuwe_weging
-
-print(f&quot;Nodig voor een 8.0: {nodig_voor_doel(cijfers, 8.0):.1f}&quot;)</code></pre>
+            <pre><code>wanneer ik [nodig_voor_doel] ontvang {
+  zet [huidig] op (sum(cijfer * weging for _, cijfer, weging in rijen))
+  zet [gewicht] op (sum(weging for _, _, weging in rijen))
+  zend [(doel * (gewicht + nieuwe_weging) - huidig) / nieuwe_weging]
+}
+zeg [f&quot;Nodig voor een 8.0: {nodig_voor_doel(cijfers, 8.0):.1f}]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -298,12 +295,14 @@ print(f&quot;Nodig voor een 8.0: {nodig_voor_doel(cijfers, 8.0):.1f}&quot;)</cod
             <p>Controleer of cijfers tussen 1 en 10 liggen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>def geldig(cijfer):
-    return 1.0 &lt;= cijfer &lt;= 10.0
-
-for naam, cijfer, weging in cijfers:
-    if not geldig(cijfer):
-        print(f&quot;Let op: {naam} heeft een ongeldig cijfer.&quot;)</code></pre>
+            <pre><code>wanneer ik [geldig] ontvang {
+  zend [1.0 &lt;= cijfer &lt;= 10.0]
+}
+// for naam, cijfer, weging in cijfers:
+  als not geldig(cijfer) dan {
+    zeg [f&quot;Let op: {naam} heeft een ongeldig cijfer.]
+  }
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -314,9 +313,10 @@ for naam, cijfer, weging in cijfers:
             <p>Toon per vak en het eindresultaat.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>for naam, cijfer, weging in cijfers:
-    print(f&quot;{naam:&lt;10} {cijfer:.1f} (weging {weging})&quot;)
-print(f&quot;{&#39;Gemiddeld&#39;:&lt;10} {gemiddelde(cijfers):.1f}&quot;)</code></pre>
+            <pre><code>// for naam, cijfer, weging in cijfers:
+  zeg [f&quot;{naam:&lt;10} {cijfer:.1f} (weging {weging})]
+}
+zeg [f&quot;{&#39;Gemiddeld&#39;:&lt;10} {gemiddelde(cijfers):.1f}]</code></pre>
           </div>
           </article>
             </div>
@@ -324,7 +324,7 @@ print(f&quot;{&#39;Gemiddeld&#39;:&lt;10} {gemiddelde(cijfers):.1f}&quot;)</code
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Rond pas op het einde af.</li><li>Controleer of je school dezelfde weging gebruikt.</li></ul>
+          <ul class="tips"><li>Maak je uitleg kort en test hem met iemand anders.</li><li>Voeg na een fout meteen een herkansing toe.</li></ul>
         </section>
         </div>
 

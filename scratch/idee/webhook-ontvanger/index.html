@@ -251,16 +251,16 @@
             <p>Accepteer alleen POST met JSON.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>from flask import Flask, request, jsonify
-
-app = Flask(__name__)
-
-@app.post(&quot;/webhook&quot;)
-def webhook():
-    data = request.get_json(silent=True)
-    if data is None:
-        return jsonify({&quot;fout&quot;: &quot;geen JSON&quot;}), 400
-    return jsonify({&quot;ontvangen&quot;: True}), 200</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+zet [app] op (Flask(__name__))
+// @app.post(&quot;/webhook&quot;)
+wanneer ik [webhook] ontvang {
+  zet [data] op (request.get_json(silent=True))
+  als data is None dan {
+    zend [jsonify({&quot;fout&quot;: &quot;geen JSON&quot;}), 400]
+  }
+  zend [jsonify({&quot;ontvangen&quot;: True}), 200]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -271,16 +271,15 @@ def webhook():
             <p>Een gedeeld token in de header voorkomt misbruik.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>import os
-
-GEHEIM = os.environ.get(&quot;WEBHOOK_SECRET&quot;, &quot;verander-mij&quot;)
-
-@app.post(&quot;/webhook&quot;)
-def webhook():
-    if request.headers.get(&quot;X-Webhook-Secret&quot;) != GEHEIM:
-        return jsonify({&quot;fout&quot;: &quot;niet toegestaan&quot;}), 401
-    data = request.get_json(silent=True) or {}
-    return jsonify({&quot;ontvangen&quot;: True})</code></pre>
+            <pre><code>zet [GEHEIM] op (os.environ.get(&quot;WEBHOOK_SECRET&quot;, &quot;verander-mij&quot;))
+// @app.post(&quot;/webhook&quot;)
+wanneer ik [webhook] ontvang {
+  als request.headers.get(&quot;X-Webhook-Secret&quot;) != GEHEIM dan {
+    zend [jsonify({&quot;fout&quot;: &quot;niet toegestaan&quot;}), 401]
+  }
+  zet [data] op (request.get_json(silent=True) or {})
+  zend [jsonify({&quot;ontvangen&quot;: True})]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -291,11 +290,12 @@ def webhook():
             <p>Schrijf een paar veilige velden naar een logbestand.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>import json
-from pathlib import Path
-
-with Path(&quot;webhooks.log&quot;).open(&quot;a&quot;, encoding=&quot;utf-8&quot;) as log:
-    log.write(json.dumps(data, ensure_ascii=False) + &quot;\n&quot;)</code></pre>
+            <pre><code>zet [score] op (0)
+herhaal (10) {
+  beweeg (10) stappen
+  verander [score] met (1)
+}
+zeg [score]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -306,7 +306,12 @@ with Path(&quot;webhooks.log&quot;).open(&quot;a&quot;, encoding=&quot;utf-8&quo
             <p>Gebruik curl of fetch om een bericht te sturen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code># curl -X POST http://localhost:5000/webhook #   -H &quot;Content-Type: application/json&quot; #   -H &quot;X-Webhook-Secret: verander-mij&quot; #   -d &#39;{&quot;event&quot;:&quot;test&quot;}&#39;</code></pre>
+            <pre><code>zet [score] op (0)
+herhaal (10) {
+  beweeg (10) stappen
+  verander [score] met (1)
+}
+zeg [score]</code></pre>
           </div>
           </article>
             </div>
@@ -314,7 +319,7 @@ with Path(&quot;webhooks.log&quot;).open(&quot;a&quot;, encoding=&quot;utf-8&quo
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Gebruik een lange, willekeurige secret uit je omgeving.</li><li>Log geen wachtwoorden of persoonlijke gegevens.</li></ul>
+          <ul class="tips"><li>Gebruik zeg-blokken om te tonen wat er gebeurt.</li><li>Bouw eerst één onderdeel en voeg daarna de rest toe.</li></ul>
         </section>
         </div>
 

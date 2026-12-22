@@ -251,14 +251,8 @@
             <p>Een string met tekens is makkelijk aan te passen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>level = [
-    &quot;#######&quot;,
-    &quot;#  .  #&quot;,
-    &quot;# $ $ #&quot;,
-    &quot;#  @  #&quot;,
-    &quot;#######&quot;,
-]
-# # muur, . doel, $ kist, @ speler</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+zeg [Sokoban]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -269,12 +263,16 @@
             <p>Bewaar de positie als rij en kolom.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>def vind_speler(bord):
-    for y, rij in enumerate(bord):
-        for x, teken in enumerate(rij):
-            if teken == &quot;@&quot;:
-                return x, y
-    return None</code></pre>
+            <pre><code>wanneer ik [vind_speler] ontvang {
+  // for y, rij in enumerate(bord):
+    // for x, teken in enumerate(rij):
+      als teken == &quot;@ dan {
+        zend [x, y]
+      }
+    }
+  }
+  zend [None]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -285,19 +283,22 @@
             <p>Controleer muren en kisten voordat je verplaatst.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>def beweeg(bord, dx, dy):
-    x, y = vind_speler(bord)
-    nx, ny = x + dx, y + dy
-    if bord[ny][nx] == &quot;#&quot;:
-        return bord
-    if bord[ny][nx] == &quot;$&quot;:
-        kx, ky = nx + dx, ny + dy
-        if bord[ky][kx] in &quot;#$&quot;:
-            return bord
-        bord[ky] = bord[ky][:kx] + &quot;$&quot; + bord[ky][kx + 1:]
-    bord[y] = bord[y][:x] + &quot; &quot; + bord[y][x + 1:]
-    bord[ny] = bord[ny][:nx] + &quot;@&quot; + bord[ny][nx + 1:]
-    return bord</code></pre>
+            <pre><code>wanneer ik [beweeg] ontvang {
+  // x, y = vind_speler(bord)
+  // nx, ny = x + dx, y + dy
+  als bord[ny][nx] == &quot;# dan {
+    zend [bord]
+  }
+  als bord[ny][nx] == &quot;$ dan {
+    // kx, ky = nx + dx, ny + dy
+    als bord[ky][kx] in &quot;#$ dan {
+      zend [bord]
+    }
+    // bord[ky] = bord[ky][:kx] + &quot;$&quot; + bord[ky][kx + 1:]
+  }
+  // bord[y] = bord[y][:x] + &quot; &quot; + bord[y][x + 1:]
+  // bord[ny] = bord[ny][:nx] + &quot;@&quot; + bord[ny][nx + 1:]
+  zend [bord]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -308,13 +309,17 @@
             <p>Alle kisten moeten op een doel staan.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>def gewonnen(bord):
-    for rij in bord:
-        for teken in rij:
-            if teken == &quot;$&quot;:
-                # Controleer of deze kist op een doel staat.
-                pass
-    return True</code></pre>
+            <pre><code>wanneer ik [gewonnen] ontvang {
+  voor elk [rij] in [bord] {
+    voor elk [teken] in [rij] {
+      als teken == &quot;$ dan {
+        // Controleer of deze kist op een doel staat.
+        // pass
+      }
+    }
+  }
+  zend [True]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -325,8 +330,9 @@
             <p>Print het bord na elke zet.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>for rij in bord:
-    print(&quot;&quot;.join(rij))</code></pre>
+            <pre><code>voor elk [rij] in [bord] {
+  zeg [&quot;.join(rij)]
+}</code></pre>
           </div>
           </article>
             </div>
@@ -334,7 +340,7 @@
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Houd levels klein; grotere levels vragen meer logica.</li><li>Test eerst met één kist.</li></ul>
+          <ul class="tips"><li>Test je spel eerst met een korte ronde.</li><li>Laat je script stoppen als het spel afgelopen is.</li></ul>
         </section>
         </div>
 

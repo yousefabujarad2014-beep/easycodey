@@ -251,10 +251,8 @@
             <p>pygame.mixer kan mp3 en ogg afspelen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>import pygame
-
-pygame.mixer.init()
-print(&quot;Mixer klaar&quot;)</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+zeg [Muziekspeler]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -265,17 +263,15 @@ print(&quot;Mixer klaar&quot;)</code></pre>
             <p>Vraag de gebruiker om een muziekbestand.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>from tkinter import Tk, Button, filedialog
-
-venster = Tk()
-
-def kies():
-    pad = filedialog.askopenfilename(filetypes=[(&quot;Audio&quot;, &quot;*.mp3 *.ogg *.wav&quot;)])
-    if pad:
-        pygame.mixer.music.load(pad)
-        pygame.mixer.music.play()
-
-Button(venster, text=&quot;Kies muziek&quot;, command=kies).pack()</code></pre>
+            <pre><code>zet [venster] op (Tk())
+wanneer ik [kies] ontvang {
+  zet [pad] op (filedialog.askopenfilename(filetypes=[(&quot;Audio&quot;, &quot;*.mp3 *.ogg *.wav&quot;)]))
+  als pad dan {
+    // pygame.mixer.music.load(pad)
+    // pygame.mixer.music.play()
+  }
+}
+// Button(venster, text=&quot;Kies muziek&quot;, command=kies).pack()</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -286,9 +282,12 @@ Button(venster, text=&quot;Kies muziek&quot;, command=kies).pack()</code></pre>
             <p>Stop, pauze en hervat met knoppen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>Button(venster, text=&quot;Stop&quot;, command=pygame.mixer.music.stop).pack()
-Button(venster, text=&quot;Pauze&quot;, command=pygame.mixer.music.pause).pack()
-Button(venster, text=&quot;Verder&quot;, command=pygame.mixer.music.unpause).pack()</code></pre>
+            <pre><code>zet [score] op (0)
+herhaal (10) {
+  beweeg (10) stappen
+  verander [score] met (1)
+}
+zeg [score]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -299,7 +298,12 @@ Button(venster, text=&quot;Verder&quot;, command=pygame.mixer.music.unpause).pac
             <p>Het volume loopt van 0.0 tot 1.0.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>pygame.mixer.music.set_volume(0.6)</code></pre>
+            <pre><code>zet [score] op (0)
+herhaal (10) {
+  beweeg (10) stappen
+  verander [score] met (1)
+}
+zeg [score]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -310,7 +314,12 @@ Button(venster, text=&quot;Verder&quot;, command=pygame.mixer.music.unpause).pac
             <p>Houd het venster open.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>venster.mainloop()</code></pre>
+            <pre><code>zet [score] op (0)
+herhaal (10) {
+  beweeg (10) stappen
+  verander [score] met (1)
+}
+zeg [score]</code></pre>
           </div>
           </article>
             </div>
@@ -318,7 +327,7 @@ Button(venster, text=&quot;Verder&quot;, command=pygame.mixer.music.unpause).pac
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Test met een kort bestand.</li><li>Gebruik alleen muziek die je mag afspelen.</li></ul>
+          <ul class="tips"><li>Houd je podium overzichtelijk tijdens het testen.</li><li>Laat een blok zien wanneer er iets verandert.</li></ul>
         </section>
         </div>
 

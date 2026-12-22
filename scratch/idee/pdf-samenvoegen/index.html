@@ -251,8 +251,8 @@
             <p>De bibliotheek leest en schrijft PDF-pagina&#39;s.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code># pip install pypdf
-from pypdf import PdfWriter</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+zeg [PDF&#39;s samenvoegen]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -263,13 +263,11 @@ from pypdf import PdfWriter</code></pre>
             <p>Voeg pagina&#39;s uit elk bestand toe.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>from pathlib import Path
-
-bestanden = sorted(Path(&quot;pdfs&quot;).glob(&quot;*.pdf&quot;))
-writer = PdfWriter()
-
-for bestand in bestanden:
-    writer.append(str(bestand))</code></pre>
+            <pre><code>zet [bestanden] op (sorted(Path(&quot;pdfs&quot;).glob(&quot;*.pdf&quot;)))
+zet [writer] op (PdfWriter())
+voor elk [bestand] in [bestanden] {
+  voeg [tekst van (bestand)] toe aan [writer]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -280,10 +278,12 @@ for bestand in bestanden:
             <p>Sla het samengevoegde document op.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>with open(&quot;samengevoegd.pdf&quot;, &quot;wb&quot;) as uitvoer:
-    writer.write(uitvoer)
-
-writer.close()</code></pre>
+            <pre><code>zet [score] op (0)
+herhaal (10) {
+  beweeg (10) stappen
+  verander [score] met (1)
+}
+zeg [score]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -294,8 +294,12 @@ writer.close()</code></pre>
             <p>Je kunt ook maar een deel van een PDF toevoegen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>for pagina in range(0, 2):
-    writer.add_page(PdfReader(str(bestanden[0])).pages[pagina])</code></pre>
+            <pre><code>zet [score] op (0)
+herhaal (10) {
+  beweeg (10) stappen
+  verander [score] met (1)
+}
+zeg [score]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -306,10 +310,8 @@ writer.close()</code></pre>
             <p>Lees het resultaat terug en tel de pagina&#39;s.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>from pypdf import PdfReader
-
-reader = PdfReader(&quot;samengevoegd.pdf&quot;)
-print(&quot;Pagina&#39;s:&quot;, len(reader.pages))</code></pre>
+            <pre><code>zet [reader] op (PdfReader(&quot;samengevoegd.pdf&quot;))
+zeg [Pagina&#39;s:&quot;, lengte van [reader.pages]]</code></pre>
           </div>
           </article>
             </div>
@@ -317,7 +319,7 @@ print(&quot;Pagina&#39;s:&quot;, len(reader.pages))</code></pre>
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Maak een back-up van de originelen.</li><li>Test met twee kleine PDF&#39;s voordat je grote bestanden verwerkt.</li></ul>
+          <ul class="tips"><li>Maak een kopie van je script voordat je het aanpast.</li><li>Test met kleine getallen zodat je fouten snel ziet.</li></ul>
         </section>
         </div>
 

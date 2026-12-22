@@ -251,13 +251,13 @@
             <p>Vervang nog niet geraden letters door streepjes. Dat maakt de voortgang zichtbaar.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>geheim = &quot;python&quot;
-geraden = set()
-
-def toon(woord, geraden):
-    return &quot; &quot;.join(letter if letter in geraden else &quot;_&quot; for letter in woord)
-
-print(toon(geheim, geraden))</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+zet [geheim] op (Scratch)
+zet [geraden] op (set())
+wanneer ik [toon] ontvang {
+  zend [&quot;.join(letter if letter in geraden else &quot;_&quot; for letter in woord)]
+}
+zeg [toon(geheim, geraden)]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -268,13 +268,14 @@ print(toon(geheim, geraden))</code></pre>
             <p>Voeg de letter toe aan de set en controleer of hij in het woord zit.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>letter = input(&quot;Raad een letter: &quot;).lower()
-geraden.add(letter)
-
-if letter in geheim:
-    print(&quot;Goed geraden!&quot;)
-else:
-    print(&quot;Die zit er niet in.&quot;)</code></pre>
+            <pre><code>zet [letter] op (vraag [Raad een letter: &quot;).lower(])
+// geraden.add(letter)
+als letter in geheim dan {
+  zeg [Goed geraden!]
+}
+anders {
+  zeg [Die zit er niet in.]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -285,26 +286,22 @@ else:
             <p>Blijf vragen tot elke letter geraden is. Tel ook de fouten mee.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>fouten = 0
-
-while True:
-    print(toon(geheim, geraden))
-    letter = input(&quot;Raad een letter: &quot;).lower()
-
-    if len(letter) != 1 or not letter.isalpha():
-        print(&quot;Kies één letter.&quot;)
-        continue
-
-    geraden.add(letter)
-    if letter not in geheim:
-        fouten += 1
-
-    if all(letter in geraden for letter in geheim):
-        print(f&quot;Gewonnen met {fouten} fouten!&quot;)
-        break
-    if fouten &gt;= 8:
-        print(f&quot;Helaas, het woord was {geheim}.&quot;)
-        break</code></pre>
+            <pre><code>zet [fouten] op (0)
+herhaal tot True {
+  zeg [toon(geheim, geraden)]
+  zet [letter] op (vraag [Raad een letter: &quot;).lower(])
+  als lengte van [letter] != 1 or not letter.isalpha() dan {
+    zeg [Kies één letter.]
+  }
+  // geraden.add(letter)
+  als letter not in geheim dan {
+    verander [fouten] met (1)
+  }
+  als all(letter in geraden for letter in geheim) dan {
+    zeg [f&quot;Gewonnen met {fouten} fouten!]
+    stop dit script
+  }
+  als fouten &gt;= 8 dan {</code></pre>
           </div>
           </article>
             </div>
@@ -312,7 +309,7 @@ while True:
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Gebruik een lijst met woorden en random.choice() voor meer variatie.</li><li>Toon de gebruikte letters apart.</li></ul>
+          <ul class="tips"><li>Test je spel eerst met een korte ronde.</li><li>Laat je script stoppen als het spel afgelopen is.</li></ul>
         </section>
         </div>
 

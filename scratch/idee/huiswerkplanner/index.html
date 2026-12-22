@@ -251,13 +251,8 @@
             <p>Elke taak heeft een vak, deadline en geschatte duur.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>from datetime import date
-
-taken = [
-    {&quot;vak&quot;: &quot;Wiskunde&quot;, &quot;deadline&quot;: date(2026, 11, 12), &quot;minuten&quot;: 60, &quot;moeilijk&quot;: 3},
-    {&quot;vak&quot;: &quot;Engels&quot;, &quot;deadline&quot;: date(2026, 11, 10), &quot;minuten&quot;: 30, &quot;moeilijk&quot;: 1},
-    {&quot;vak&quot;: &quot;Biologie&quot;, &quot;deadline&quot;: date(2026, 11, 14), &quot;minuten&quot;: 90, &quot;moeilijk&quot;: 2},
-]</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+zeg [Huiswerkplanner]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -268,8 +263,12 @@ taken = [
             <p>Eerst de dichtstbijzijnde deadline, daarna de moeilijkste taak.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>vandaag = date.today()
-taken.sort(key=lambda taak: (taak[&quot;deadline&quot;] - vandaag, -taak[&quot;moeilijk&quot;]))</code></pre>
+            <pre><code>zet [score] op (0)
+herhaal (10) {
+  beweeg (10) stappen
+  verander [score] met (1)
+}
+zeg [score]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -280,13 +279,13 @@ taken.sort(key=lambda taak: (taak[&quot;deadline&quot;] - vandaag, -taak[&quot;m
             <p>Plan taken tot je dagbudget vol is.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>DAGBUDGET = 90
-
-planning = {}
-for taak in taken:
-    dagen = max(1, (taak[&quot;deadline&quot;] - vandaag).days)
-    per_dag = min(DAGBUDGET, max(15, taak[&quot;minuten&quot;] // dagen))
-    planning.setdefault(taak[&quot;deadline&quot;].isoformat(), []).append((taak[&quot;vak&quot;], per_dag))</code></pre>
+            <pre><code>zet [DAGBUDGET] op (90)
+zet [planning] op ({})
+voor elk [taak] in [taken] {
+  zet [dagen] op (max(1, (taak[&quot;deadline&quot;] - vandaag).days))
+  zet [per_dag] op (min(DAGBUDGET, max(15, taak[&quot;minuten&quot;] // dagen)))
+  // planning.setdefault(taak[&quot;deadline&quot;].isoformat(), []).append((taak[&quot;vak&quot;
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -297,10 +296,12 @@ for taak in taken:
             <p>Maak een leesbare lijst per dag.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>for dag, items in sorted(planning.items()):
-    print(f&quot;\n{dag}&quot;)
-    for vak, minuten in items:
-        print(f&quot;  {vak}: {minuten} minuten&quot;)</code></pre>
+            <pre><code>// for dag, items in sorted(planning.items()):
+  zeg [f&quot;\n{dag}]
+  // for vak, minuten in items:
+    zeg [f&quot;  {vak}: {minuten} minuten]
+  }
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -311,9 +312,9 @@ for taak in taken:
             <p>Tel de benodigde minuten en vergelijk met je budget.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>nodig = sum(taak[&quot;minuten&quot;] for taak in taken)
-beschikbaar = DAGBUDGET * 7
-print(&quot;Het past.&quot; if nodig &lt;= beschikbaar else &quot;Je hebt te veel taken voor één week.&quot;)</code></pre>
+            <pre><code>zet [nodig] op (sum(taak[&quot;minuten&quot;] for taak in taken))
+zet [beschikbaar] op (DAGBUDGET * 7)
+zeg [Het past.&quot; if nodig &lt;= beschikbaar else &quot;Je hebt te veel taken voor één ]</code></pre>
           </div>
           </article>
             </div>
@@ -321,7 +322,7 @@ print(&quot;Het past.&quot; if nodig &lt;= beschikbaar else &quot;Je hebt te vee
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Plan niet elke minuut vol; houd ruimte voor pauzes.</li><li>Gebruik realistische schattingen en pas ze na een dag aan.</li></ul>
+          <ul class="tips"><li>Maak je uitleg kort en test hem met iemand anders.</li><li>Voeg na een fout meteen een herkansing toe.</li></ul>
         </section>
         </div>
 

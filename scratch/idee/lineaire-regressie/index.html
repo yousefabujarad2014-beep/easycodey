@@ -251,7 +251,8 @@
             <p>Gebruik uren studie en het behaalde cijfer.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>punten = [(1, 4.5), (2, 5.0), (3, 5.8), (4, 6.4), (5, 7.1)]</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+zeg [Lineaire regressie]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -262,12 +263,12 @@
             <p>Je hebt de gemiddelden van x en y nodig.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>def gemiddelde(waarden):
-    return sum(waarden) / len(waarden)
-
-xs = [x for x, _ in punten]
-ys = [y for _, y in punten]
-mx, my = gemiddelde(xs), gemiddelde(ys)</code></pre>
+            <pre><code>wanneer ik [gemiddelde] ontvang {
+  zend [sum(waarden) / lengte van [waarden]]
+}
+zet [xs] op ([x for x, _ in punten])
+zet [ys] op ([y for _, y in punten])
+// mx, my = gemiddelde(xs), gemiddelde(ys)</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -278,10 +279,10 @@ mx, my = gemiddelde(xs), gemiddelde(ys)</code></pre>
             <p>De formule voor de helling gebruikt covariante en variantie.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>teller = sum((x - mx) * (y - my) for x, y in punten)
-noemer = sum((x - mx) ** 2 for x in xs)
-helling = teller / noemer
-intercept = my - helling * mx</code></pre>
+            <pre><code>zet [teller] op (sum((x - mx) * (y - my) for x, y in punten))
+zet [noemer] op (sum((x - mx) ** 2 for x in xs))
+zet [helling] op (teller / noemer)
+zet [intercept] op (my - helling * mx)</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -292,12 +293,12 @@ intercept = my - helling * mx</code></pre>
             <p>De gemiddelde absolute fout maakt de kwaliteit zichtbaar.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>def voorspel(x):
-    return helling * x + intercept
-
-fout = sum(abs(voorspel(x) - y) for x, y in punten) / len(punten)
-print(f&quot;y = {helling:.2f}x + {intercept:.2f}&quot;)
-print(f&quot;Gemiddelde fout: {fout:.2f}&quot;)</code></pre>
+            <pre><code>wanneer ik [voorspel] ontvang {
+  zend [helling * x + intercept]
+}
+zet [fout] op (sum(abs(voorspel(x) - y) for x, y in punten) / lengte van [punten])
+zeg [f&quot;y = {helling:.2f}x + {intercept:.2f}]
+zeg [f&quot;Gemiddelde fout: {fout:.2f}]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -308,7 +309,12 @@ print(f&quot;Gemiddelde fout: {fout:.2f}&quot;)</code></pre>
             <p>Gebruik de lijn voor een nieuwe waarde.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>print(&quot;Bij 6 uur studie:&quot;, voorspel(6))</code></pre>
+            <pre><code>zet [score] op (0)
+herhaal (10) {
+  beweeg (10) stappen
+  verander [score] met (1)
+}
+zeg [score]</code></pre>
           </div>
           </article>
             </div>
@@ -316,7 +322,7 @@ print(f&quot;Gemiddelde fout: {fout:.2f}&quot;)</code></pre>
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Een rechte lijn werkt alleen als de relatie ongeveer lineair is.</li><li>Voorspel niet buiten het bereik van je data zonder waarschuwing.</li></ul>
+          <ul class="tips"><li>Teken eerst één voorbeeld uit met blokken.</li><li>Controleer het resultaat met een handmatig voorbeeld.</li></ul>
         </section>
         </div>
 

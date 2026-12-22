@@ -251,10 +251,8 @@
             <p>Een lijst met dictionaries is makkelijk aan te passen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>projecten = [
-    {&quot;titel&quot;: &quot;Weer-app&quot;, &quot;url&quot;: &quot;https://example.com&quot;, &quot;tags&quot;: [&quot;Flask&quot;, &quot;API&quot;]},
-    {&quot;titel&quot;: &quot;Snake&quot;, &quot;url&quot;: &quot;https://example.com&quot;, &quot;tags&quot;: [&quot;pygame&quot;]},
-]</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+zeg [Portfolio-generator]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -265,17 +263,17 @@
             <p>Genereer per project een kaart met een link en tags.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>def kaart(project):
-    tags = &quot;&quot;.join(f&quot;&lt;span&gt;{tag}&lt;/span&gt;&quot; for tag in project[&quot;tags&quot;])
-    return f&quot;&quot;&quot;
-      &lt;article&gt;
-        &lt;h2&gt;{project[&#39;titel&#39;]}&lt;/h2&gt;
-        &lt;p&gt;{tags}&lt;/p&gt;
-        &lt;a href=&quot;{project[&#39;url&#39;]}&quot;&gt;Bekijk project&lt;/a&gt;
-      &lt;/article&gt;
-    &quot;&quot;&quot;
-
-inhoud = &quot;&quot;.join(kaart(p) for p in projecten)</code></pre>
+            <pre><code>wanneer ik [kaart] ontvang {
+  zet [tags] op (&quot;.join(f&quot;&lt;span&gt;{tag}&lt;/span&gt;&quot; for tag in project[&quot;tags&quot;]))
+  zend [f&quot;&quot;]
+  // &lt;article&gt;
+    // &lt;h2&gt;{project[&#39;titel&#39;]}&lt;/h2&gt;
+    // &lt;p&gt;{tags}&lt;/p&gt;
+    // &lt;a href=&quot;{project[&#39;url&#39;]}&quot;&gt;Bekijk project&lt;/a&gt;
+  // &lt;/article&gt;
+  // &quot;&quot;&quot;
+}
+zet [inhoud] op (&quot;.join(kaart(p) for p in projecten))</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -286,14 +284,12 @@ inhoud = &quot;&quot;.join(kaart(p) for p in projecten)</code></pre>
             <p>Met een volledige HTML-wrapper schrijf je alles naar index.html.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>html = f&quot;&quot;&quot;&lt;!DOCTYPE html&gt;
-&lt;html lang=&quot;nl&quot;&gt;
-&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;title&gt;Mijn portfolio&lt;/title&gt;&lt;/head&gt;
-&lt;body&gt;&lt;h1&gt;Mijn projecten&lt;/h1&gt;{inhoud}&lt;/body&gt;
-&lt;/html&gt;&quot;&quot;&quot;
-
-with open(&quot;portfolio.html&quot;, &quot;w&quot;, encoding=&quot;utf-8&quot;) as bestand:
-    bestand.write(html)</code></pre>
+            <pre><code>zet [score] op (0)
+herhaal (10) {
+  beweeg (10) stappen
+  verander [score] met (1)
+}
+zeg [score]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -304,9 +300,12 @@ with open(&quot;portfolio.html&quot;, &quot;w&quot;, encoding=&quot;utf-8&quot;)
             <p>Gebruik html.escape zodat een titel met &lt; of &gt; de pagina niet breekt.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>from html import escape
-
-titel = escape(project[&quot;titel&quot;])</code></pre>
+            <pre><code>zet [score] op (0)
+herhaal (10) {
+  beweeg (10) stappen
+  verander [score] met (1)
+}
+zeg [score]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -314,13 +313,15 @@ titel = escape(project[&quot;titel&quot;])</code></pre>
               <span class="step-num">Stap 5</span>
               <h3 class="step-title">Lees uit JSON</h3>
             </div>
-            <p>Zo kun je de inhoud aanpassen zonder Python te wijzigen.</p>
+            <p>Zo kun je de inhoud aanpassen zonder Scratch te wijzigen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>import json
-
-with open(&quot;projecten.json&quot;, encoding=&quot;utf-8&quot;) as bestand:
-    projecten = json.load(bestand)</code></pre>
+            <pre><code>zet [score] op (0)
+herhaal (10) {
+  beweeg (10) stappen
+  verander [score] met (1)
+}
+zeg [score]</code></pre>
           </div>
           </article>
             </div>
@@ -328,7 +329,7 @@ with open(&quot;projecten.json&quot;, encoding=&quot;utf-8&quot;) as bestand:
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Open de gegenereerde pagina in je browser en controleer alle links.</li><li>Houd de generator gescheiden van de data.</li></ul>
+          <ul class="tips"><li>Gebruik zeg-blokken om te tonen wat er gebeurt.</li><li>Bouw eerst één onderdeel en voeg daarna de rest toe.</li></ul>
         </section>
         </div>
 

@@ -251,11 +251,8 @@
             <p>Elke gebruiker geeft cijfers aan een paar films.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>beoordelingen = {
-    &quot;Sam&quot;: {&quot;Dune&quot;: 5, &quot;Barbie&quot;: 2, &quot;Oppenheimer&quot;: 4},
-    &quot;Noa&quot;: {&quot;Dune&quot;: 4, &quot;Barbie&quot;: 5, &quot;Oppenheimer&quot;: 3},
-    &quot;Mila&quot;: {&quot;Dune&quot;: 5, &quot;Barbie&quot;: 1, &quot;Oppenheimer&quot;: 5},
-}</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+zeg [Aanbevelingen maken]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -266,13 +263,12 @@
             <p>Cosinusgelijkenis vergelijkt de richting van twee vectoren.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>import math
-
-def gelijkenis(a, b):
-    gedeeld = set(a) &amp; set(b)
-    teller = sum(a[film] * b[film] for film in gedeeld)
-    noemer = math.sqrt(sum(v ** 2 for v in a.values())) * math.sqrt(sum(v ** 2 for v in b.values()))
-    return teller / noemer if noemer else 0</code></pre>
+            <pre><code>wanneer ik [gelijkenis] ontvang {
+  zet [gedeeld] op (set(a) &amp; set(b))
+  zet [teller] op (sum(a[film] * b[film] for film in gedeeld))
+  zet [noemer] op (math.sqrt(sum(v ** 2 for v in a.values())) * math.sqrt(sum(v ** 2 for v )
+  zend [teller / noemer if noemer else 0]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -283,14 +279,15 @@ def gelijkenis(a, b):
             <p>Sorteer de andere gebruikers op gelijkenis.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>doel = &quot;Sam&quot;
-scores = []
-for naam, films in beoordelingen.items():
-    if naam != doel:
-        scores.append((naam, gelijkenis(beoordelingen[doel], films)))
-
-scores.sort(key=lambda paar: paar[1], reverse=True)
-print(scores)</code></pre>
+            <pre><code>zet [doel] op (Sam)
+zet [scores] op ([])
+// for naam, films in beoordelingen.items():
+  als naam != doel dan {
+    voeg [(naam, gelijkenis(beoordelingen[doel], films))] toe aan [scores]
+  }
+}
+// scores.sort(key=lambda paar: paar[1], reverse=True)
+zeg [scores]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -301,16 +298,18 @@ print(scores)</code></pre>
             <p>Neem films die de doelgebruiker nog niet kent.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>gezien = set(beoordelingen[doel])
-kandidaten = {}
-
-for naam, score in scores[:2]:
-    for film, cijfer in beoordelingen[naam].items():
-        if film not in gezien:
-            kandidaten[film] = kandidaten.get(film, 0) + score * cijfer
-
-for film, waarde in sorted(kandidaten.items(), key=lambda paar: paar[1], reverse=True):
-    print(film, round(waarde, 2))</code></pre>
+            <pre><code>zet [gezien] op (set(beoordelingen[doel]))
+zet [kandidaten] op ({})
+// for naam, score in scores[:2]:
+  // for film, cijfer in beoordelingen[naam].items():
+    als film not in gezien dan {
+      // kandidaten[film] = kandidaten.get(film, 0) + score * cijfer
+    }
+  }
+}
+// for film, waarde in sorted(kandidaten.items(), key=lambda paar: paar[1],
+  zeg [film, round(waarde, 2)]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -321,7 +320,12 @@ for film, waarde in sorted(kandidaten.items(), key=lambda paar: paar[1], reverse
             <p>Toon waarom je iets aanbeveelt.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>print(&quot;Omdat gebruikers met een vergelijkbare smaak deze film hoog beoordelen.&quot;)</code></pre>
+            <pre><code>zet [score] op (0)
+herhaal (10) {
+  beweeg (10) stappen
+  verander [score] met (1)
+}
+zeg [score]</code></pre>
           </div>
           </article>
             </div>
@@ -329,7 +333,7 @@ for film, waarde in sorted(kandidaten.items(), key=lambda paar: paar[1], reverse
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Meer beoordelingen geven betere resultaten.</li><li>Een aanbeveling is geen garantie; toon altijd waarom.</li></ul>
+          <ul class="tips"><li>Teken eerst één voorbeeld uit met blokken.</li><li>Controleer het resultaat met een handmatig voorbeeld.</li></ul>
         </section>
         </div>
 

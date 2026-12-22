@@ -251,15 +251,8 @@
             <p>Een # is een muur en een punt is een vrije plek.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>doolhof = [
-    &quot;#########&quot;,
-    &quot;#S..#...#&quot;,
-    &quot;#.#.#.#.#&quot;,
-    &quot;#.#...#.#&quot;,
-    &quot;#.#####.#&quot;,
-    &quot;#.......#&quot;,
-    &quot;#########&quot;,
-]</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+zeg [Doolhof oplossen]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -270,12 +263,15 @@
             <p>Vanuit een positie kun je naar boven, onder, links en rechts.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>def buren(positie):
-    x, y = positie
-    for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
-        nx, ny = x + dx, y + dy
-        if doolhof[ny][nx] != &quot;#&quot;:
-            yield (nx, ny)</code></pre>
+            <pre><code>wanneer ik [buren] ontvang {
+  // x, y = positie
+  // for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+    // nx, ny = x + dx, y + dy
+    als doolhof[ny][nx] != &quot;# dan {
+      // yield (nx, ny)
+    }
+  }
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -286,30 +282,22 @@
             <p>Depth-first search probeert steeds een nieuwe buur. Houd bezochte vakjes bij.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>start = (1, 1)
-doel = (7, 5)
-stack = [start]
-bezocht = {start}
-vorige = {}
-
-while stack:
-    huidig = stack.pop()
-    if huidig == doel:
-        break
-
-    for buur in buren(huidig):
-        if buur not in bezocht:
-            bezocht.add(buur)
-            vorige[buur] = huidig
-            stack.append(buur)
-
-pad = []
-stap = doel
-while stap != start:
-    pad.append(stap)
-    stap = vorige[stap]
-pad.append(start)
-print(&quot;Pad:&quot;, list(reversed(pad)))</code></pre>
+            <pre><code>zet [start] op ((1, 1))
+zet [doel] op ((7, 5))
+zet [stack] op ([start])
+zet [bezocht] op ({start})
+zet [vorige] op ({})
+herhaal tot stack {
+  zet [huidig] op (stack.pop())
+  als huidig == doel dan {
+    stop dit script
+  }
+  voor elk [buur] in [buren(huidig)] {
+    als buur not in bezocht dan {
+      // bezocht.add(buur)
+      // vorige[buur] = huidig
+      voeg [buur] toe aan [stack]
+    }</code></pre>
           </div>
           </article>
             </div>
@@ -317,7 +305,7 @@ print(&quot;Pad:&quot;, list(reversed(pad)))</code></pre>
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Print het pad in het doolhof.</li><li>Probeer daarna BFS voor de kortste route.</li></ul>
+          <ul class="tips"><li>Test je spel eerst met een korte ronde.</li><li>Laat je script stoppen als het spel afgelopen is.</li></ul>
         </section>
         </div>
 

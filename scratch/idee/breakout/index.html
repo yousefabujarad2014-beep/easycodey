@@ -251,27 +251,22 @@
             <p>Begin met een bal en een paddle onderaan het scherm.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>import pygame
-
-pygame.init()
-scherm = pygame.display.set_mode((800, 600))
-klok = pygame.time.Clock()
-
-bal = pygame.Rect(390, 300, 20, 20)
-paddle = pygame.Rect(350, 550, 100, 14)
-bal_snelheid = [4, -4]
-loopt = True
-
-while loopt:
-    for event in pygame.event.get():
-        if event.type == pygame.QUIT:
-            loopt = False
-
-    scherm.fill((12, 14, 22))
-    pygame.draw.ellipse(scherm, (255, 220, 80), bal)
-    pygame.draw.rect(scherm, (120, 200, 255), paddle)
-    pygame.display.flip()
-    klok.tick(60)</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+// pygame.init()
+zet [scherm] op (pygame.display.set_mode((800, 600)))
+zet [klok] op (pygame.time.Clock())
+zet [bal] op (pygame.Rect(390, 300, 20, 20))
+zet [paddle] op (pygame.Rect(350, 550, 100, 14))
+zet [bal_snelheid] op ([4, -4])
+zet [loopt] op (True)
+herhaal tot loopt {
+  voor elk [event] in [pygame.event.get()] {
+    als event.type == pygame.QUIT dan {
+      zet [loopt] op (False)
+    }
+  }
+  // scherm.fill((12, 14, 22))
+  // pygame.draw.ellipse(scherm, (255, 220, 80), bal)</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -282,17 +277,18 @@ while loopt:
             <p>De bal kaatst tegen de randen en tegen de paddle.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>bal.x += bal_snelheid[0]
-bal.y += bal_snelheid[1]
-
-if bal.left &lt;= 0 or bal.right &gt;= 800:
-    bal_snelheid[0] *= -1
-if bal.top &lt;= 0:
-    bal_snelheid[1] *= -1
-if bal.colliderect(paddle):
-    bal_snelheid[1] = -abs(bal_snelheid[1])
-
-paddle.x = pygame.mouse.get_pos()[0] - paddle.width // 2</code></pre>
+            <pre><code>// bal.x += bal_snelheid[0]
+// bal.y += bal_snelheid[1]
+als bal.left &lt;= 0 or bal.right &gt;= 800 dan {
+  // bal_snelheid[0] *= -1
+}
+als bal.top &lt;= 0 dan {
+  // bal_snelheid[1] *= -1
+}
+als bal.colliderect(paddle) dan {
+  // bal_snelheid[1] = -abs(bal_snelheid[1])
+}
+// paddle.x = pygame.mouse.get_pos()[0] - paddle.width // 2</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -303,18 +299,22 @@ paddle.x = pygame.mouse.get_pos()[0] - paddle.width // 2</code></pre>
             <p>Bewaar de blokken in een lijst en verwijder een blok bij een botsing.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>blokken = [pygame.Rect(60 + kolom * 110, 80 + rij * 40, 90, 24)
-           for rij in range(4) for kolom in range(7)]
-
-for blok in blokken[:]:
-    pygame.draw.rect(scherm, (255, 120, 90), blok)
-    if bal.colliderect(blok):
-        blokken.remove(blok)
-        bal_snelheid[1] *= -1
-
-if not blokken:
-    print(&quot;Gewonnen!&quot;)
-    loopt = False</code></pre>
+            <pre><code>zet [blokken] op ([pygame.Rect(60 + kolom * 110, 80 + rij * 40, 90, 24))
+    // for rij in range(4) for kolom in range(7)]
+    }
+  }
+}
+voor elk [blok] in [blokken[:]] {
+  // pygame.draw.rect(scherm, (255, 120, 90), blok)
+  als bal.colliderect(blok) dan {
+    // blokken.remove(blok)
+    // bal_snelheid[1] *= -1
+  }
+}
+als not blokken dan {
+  zeg [Gewonnen!]
+  zet [loopt] op (False)
+}</code></pre>
           </div>
           </article>
             </div>
@@ -322,7 +322,7 @@ if not blokken:
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Houd de bal onder de paddle als hij valt; voeg een levenenteller toe.</li><li>Laat de bal sneller worden na elke botsing.</li></ul>
+          <ul class="tips"><li>Test je spel eerst met een korte ronde.</li><li>Laat je script stoppen als het spel afgelopen is.</li></ul>
         </section>
         </div>
 

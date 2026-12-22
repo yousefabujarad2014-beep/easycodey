@@ -251,10 +251,8 @@
             <p>De waarden zijn afgeronde atoommassa&#39;s.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>massa = {
-    &quot;H&quot;: 1.008, &quot;C&quot;: 12.011, &quot;N&quot;: 14.007, &quot;O&quot;: 15.999,
-    &quot;Na&quot;: 22.990, &quot;Cl&quot;: 35.45, &quot;Ca&quot;: 40.078,
-}</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+zeg [Molecuulmassa berekenen]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -265,10 +263,9 @@
             <p>Ondersteun letters en kleine getallen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>import re
-
-def parse(formule):
-    return re.findall(r&quot;([A-Z][a-z]?)(\d*)&quot;, formule)</code></pre>
+            <pre><code>wanneer ik [parse] ontvang {
+  zend [re.findall(r&quot;([A-Z][a-z]?)(\d*)&quot;, formule)]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -279,13 +276,14 @@ def parse(formule):
             <p>Vermenigvuldig elk atoom met zijn aantal.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>def molecuulmassa(formule):
-    totaal = 0.0
-    for atoom, aantal in parse(formule):
-        totaal += massa[atoom] * int(aantal or 1)
-    return totaal
-
-print(molecuulmassa(&quot;H2O&quot;))</code></pre>
+            <pre><code>wanneer ik [molecuulmassa] ontvang {
+  zet [totaal] op (0.0)
+  // for atoom, aantal in parse(formule):
+    verander [totaal] met (massa[atoom] * getal van (aantal or 1))
+  }
+  zend [totaal]
+}
+zeg [molecuulmassa(&quot;H2O&quot;)]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -296,8 +294,9 @@ print(molecuulmassa(&quot;H2O&quot;))</code></pre>
             <p>Controleer of de uitkomsten kloppen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>for formule in [&quot;H2O&quot;, &quot;CO2&quot;, &quot;NaCl&quot;, &quot;C6H12O6&quot;]:
-    print(formule, round(molecuulmassa(formule), 2))</code></pre>
+            <pre><code>voor elk [formule] in [[&quot;H2O&quot;, &quot;CO2&quot;, &quot;NaCl&quot;, &quot;C6H12O6&quot;]] {
+  zeg [formule, round(molecuulmassa(formule), 2)]
+}</code></pre>
           </div>
           </article>
             </div>
@@ -305,7 +304,7 @@ print(molecuulmassa(&quot;H2O&quot;))</code></pre>
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Gebruik haakjes in formules pas als je parser ze ondersteunt.</li><li>Controleer je atoommassa&#39;s met een betrouwbare tabel.</li></ul>
+          <ul class="tips"><li>Noteer eerst wat je verwacht te zien.</li><li>Vergelijk je uitkomst met een handmatige berekening.</li></ul>
         </section>
         </div>
 

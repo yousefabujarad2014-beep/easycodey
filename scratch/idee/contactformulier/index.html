@@ -251,16 +251,18 @@
             <p>Gebruik namen en een verplicht e-mailveld.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>@app.route(&quot;/&quot;)
-def home():
-    return &quot;&quot;&quot;
-      &lt;form method=&quot;post&quot;&gt;
-        &lt;input name=&quot;naam&quot; placeholder=&quot;Naam&quot; required&gt;
-        &lt;input name=&quot;email&quot; type=&quot;email&quot; placeholder=&quot;E-mail&quot; required&gt;
-        &lt;textarea name=&quot;bericht&quot; required&gt;&lt;/textarea&gt;
-        &lt;button&gt;Versturen&lt;/button&gt;
-      &lt;/form&gt;
-    &quot;&quot;&quot;</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+// @app.route(&quot;/&quot;)
+wanneer ik [home] ontvang {
+  zend [&quot;]
+  // &lt;form method=&quot;post&quot;&gt;
+    // &lt;input name=&quot;naam&quot; placeholder=&quot;Naam&quot; required&gt;
+    // &lt;input name=&quot;email&quot; type=&quot;email&quot; placeholder=&quot;E-mail&quot; required&gt;
+    // &lt;textarea name=&quot;bericht&quot; required&gt;&lt;/textarea&gt;
+    // &lt;button&gt;Versturen&lt;/button&gt;
+  // &lt;/form&gt;
+  // &quot;&quot;&quot;
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -271,17 +273,18 @@ def home():
             <p>Verwijder spaties en controleer of alle velden gevuld zijn.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>@app.route(&quot;/&quot;, methods=[&quot;GET&quot;, &quot;POST&quot;])
-def home():
-    if request.method == &quot;POST&quot;:
-        naam = request.form.get(&quot;naam&quot;, &quot;&quot;).strip()
-        email = request.form.get(&quot;email&quot;, &quot;&quot;).strip()
-        bericht = request.form.get(&quot;bericht&quot;, &quot;&quot;).strip()
-
-        if not all([naam, email, bericht]):
-            return &quot;Vul alle velden in.&quot;, 400
-
-        return f&quot;Bedankt, {naam}! Je bericht is ontvangen.&quot;</code></pre>
+            <pre><code>// @app.route(&quot;/&quot;, methods=[&quot;GET&quot;, &quot;POST&quot;])
+wanneer ik [home] ontvang {
+  als request.method == &quot;POST dan {
+    zet [naam] op (request.form.get(&quot;naam&quot;, &quot;&quot;).strip())
+    zet [email] op (request.form.get(&quot;email&quot;, &quot;&quot;).strip())
+    zet [bericht] op (request.form.get(&quot;bericht&quot;, &quot;&quot;).strip())
+    als not all([naam, email, bericht]) dan {
+      zend [Vul alle velden in.&quot;, 400]
+    }
+    zend [f&quot;Bedankt, {naam}! Je bericht is ontvangen.]
+  }
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -292,9 +295,12 @@ def home():
             <p>Escape de invoer voordat je hem in HTML zet.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>from markupsafe import escape
-
-return f&quot;&lt;h1&gt;Bedankt, {escape(naam)}&lt;/h1&gt;&lt;p&gt;We nemen contact op via {escape(email)}.&lt;/p&gt;&quot;</code></pre>
+            <pre><code>zet [score] op (0)
+herhaal (10) {
+  beweeg (10) stappen
+  verander [score] met (1)
+}
+zeg [score]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -305,8 +311,9 @@ return f&quot;&lt;h1&gt;Bedankt, {escape(naam)}&lt;/h1&gt;&lt;p&gt;We nemen cont
             <p>Lange berichten kunnen je opslag of e-mail vol maken.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>if len(bericht) &gt; 2000:
-    return &quot;Je bericht is te lang.&quot;, 400</code></pre>
+            <pre><code>als lengte van [bericht] &gt; 2000 dan {
+  zend [Je bericht is te lang.&quot;, 400]
+}</code></pre>
           </div>
           </article>
             </div>
@@ -314,7 +321,7 @@ return f&quot;&lt;h1&gt;Bedankt, {escape(naam)}&lt;/h1&gt;&lt;p&gt;We nemen cont
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Gebruik escape() bij elke gebruikersinvoer die je in HTML toont.</li><li>Verstuur nog geen echte e-mail tijdens het testen.</li></ul>
+          <ul class="tips"><li>Gebruik zeg-blokken om te tonen wat er gebeurt.</li><li>Bouw eerst één onderdeel en voeg daarna de rest toe.</li></ul>
         </section>
         </div>
 

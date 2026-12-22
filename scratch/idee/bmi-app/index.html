@@ -251,14 +251,12 @@
             <p>Vraag lengte in centimeters en gewicht in kilo&#39;s.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>import tkinter as tk
-
-venster = tk.Tk()
-lengte = tk.Entry(venster)
-gewicht = tk.Entry(venster)
-
-lengte.pack()
-gewicht.pack()</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+zet [venster] op (tk.Tk())
+zet [lengte] op (tk.Entry(venster))
+zet [gewicht] op (tk.Entry(venster))
+// lengte.pack()
+// gewicht.pack()</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -269,16 +267,18 @@ gewicht.pack()</code></pre>
             <p>Deel gewicht door lengte in meters in het kwadraat.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>def bereken():
-    try:
-        m = float(lengte.get().replace(&quot;,&quot;, &quot;.&quot;)) / 100
-        kg = float(gewicht.get().replace(&quot;,&quot;, &quot;.&quot;))
-        bmi = kg / (m * m)
-    except (ValueError, ZeroDivisionError):
-        resultaat.config(text=&quot;Vul geldige getallen in.&quot;)
-        return
-
-    resultaat.config(text=f&quot;BMI: {bmi:.1f}&quot;)</code></pre>
+            <pre><code>wanneer ik [bereken] ontvang {
+  // try:
+    zet [m] op (float(lengte.get().replace(&quot;,&quot;, &quot;.&quot;)) / 100)
+    zet [kg] op (float(gewicht.get().replace(&quot;,&quot;, &quot;.&quot;)))
+    zet [bmi] op (kg / (m * m))
+  }
+  // except (ValueError, ZeroDivisionError):
+    // resultaat.config(text=&quot;Vul geldige getallen in.&quot;)
+    // return
+  }
+  // resultaat.config(text=f&quot;BMI: {bmi:.1f}&quot;)
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -289,14 +289,18 @@ gewicht.pack()</code></pre>
             <p>Gebruik de officiële grenzen als ruwe indicatie.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>def categorie(bmi):
-    if bmi &lt; 18.5:
-        return &quot;ondergewicht&quot;
-    if bmi &lt; 25:
-        return &quot;gezond gewicht&quot;
-    if bmi &lt; 30:
-        return &quot;overgewicht&quot;
-    return &quot;obesitas&quot;</code></pre>
+            <pre><code>wanneer ik [categorie] ontvang {
+  als bmi &lt; 18.5 dan {
+    zend [ondergewicht]
+  }
+  als bmi &lt; 25 dan {
+    zend [gezond gewicht]
+  }
+  als bmi &lt; 30 dan {
+    zend [overgewicht]
+  }
+  zend [obesitas]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -307,7 +311,12 @@ gewicht.pack()</code></pre>
             <p>BMI houdt geen rekening met spier massa of leeftijd.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>tk.Label(venster, text=&quot;BMI is een ruwe indicatie, geen medisch advies.&quot;).pack()</code></pre>
+            <pre><code>zet [score] op (0)
+herhaal (10) {
+  beweeg (10) stappen
+  verander [score] met (1)
+}
+zeg [score]</code></pre>
           </div>
           </article>
             </div>
@@ -315,7 +324,7 @@ gewicht.pack()</code></pre>
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Test met een geldige en een ongeldige invoer.</li><li>Vraag bij twijfel altijd advies aan een professional.</li></ul>
+          <ul class="tips"><li>Houd je podium overzichtelijk tijdens het testen.</li><li>Laat een blok zien wanneer er iets verandert.</li></ul>
         </section>
         </div>
 

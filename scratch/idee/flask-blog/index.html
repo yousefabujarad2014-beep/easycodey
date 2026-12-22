@@ -13,7 +13,7 @@
   </script>
   <meta name="theme-color" content="#f7f5ef" />
   <title>Blog met Flask — Scratch-project — EasyCodey</title>
-  <meta name="description" content="Je eerste echte website met routes, templates en een formulier. Flask is een klein Python-webframework. Je bouwt een blog met een homepagina…" />
+  <meta name="description" content="Je eerste echte website met routes, templates en een formulier. Flask is een klein Scratch-webframework. Je bouwt een blog met een homepagina…" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="author" content="EasyCodey" />
   <link rel="canonical" href="https://easycodey.com/scratch/idee/flask-blog/" />
@@ -22,7 +22,7 @@
   <link rel="icon" type="image/svg+xml" href="../../assets/icons/logo.svg" />
   <link rel="icon" type="image/png" sizes="192x192" href="../../assets/icons/icon-192.png" />
   <meta property="og:title" content="Blog met Flask — Scratch-project — EasyCodey" />
-  <meta property="og:description" content="Je eerste echte website met routes, templates en een formulier. Flask is een klein Python-webframework. Je bouwt een blog met een homepagina…" />
+  <meta property="og:description" content="Je eerste echte website met routes, templates en een formulier. Flask is een klein Scratch-webframework. Je bouwt een blog met een homepagina…" />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://easycodey.com/scratch/idee/flask-blog/" />
   <meta property="og:site_name" content="EasyCodey" />
@@ -30,7 +30,7 @@
   <meta property="og:image" content="https://easycodey.com/scratch/assets/covers/web.svg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Blog met Flask — Scratch-project — EasyCodey" />
-  <meta name="twitter:description" content="Je eerste echte website met routes, templates en een formulier. Flask is een klein Python-webframework. Je bouwt een blog met een homepagina…" />
+  <meta name="twitter:description" content="Je eerste echte website met routes, templates en een formulier. Flask is een klein Scratch-webframework. Je bouwt een blog met een homepagina…" />
   <meta name="twitter:image" content="https://easycodey.com/scratch/assets/covers/web.svg" />
   <script type="application/ld+json">
 {
@@ -233,7 +233,7 @@
         <div class="detail-main">
           <section class="panel">
             <h2><span class="h2-num">1</span> Waar gaat dit over?</h2>
-            <p>Flask is een klein Python-webframework. Je bouwt een blog met een homepagina, detailpagina&#39;s en een formulier om nieuwe posts te maken. Zo leer je hoe het web werkt: verzoek, route, antwoord.</p>
+            <p>Flask is een klein Scratch-webframework. Je bouwt een blog met een homepagina, detailpagina&#39;s en een formulier om nieuwe posts te maken. Zo leer je hoe het web werkt: verzoek, route, antwoord.</p>
           </section>
 
           <section class="panel">
@@ -249,19 +249,18 @@
               <span class="step-num">Stap 1</span>
               <h3 class="step-title">Start een minimale Flask-app</h3>
             </div>
-            <p>Installeer Flask met pip install flask. Elke route is een functie die teruggeeft wat de browser moet tonen. Met debug=True zie je fouten meteen.</p>
+            <p>Installeer Flask met pip install flask. Elke route is een blok die teruggeeft wat de browser moet tonen. Met debug=True zie je fouten meteen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>from flask import Flask
-
-app = Flask(__name__)
-
-@app.route(&quot;/&quot;)
-def home():
-    return &quot;&lt;h1&gt;Mijn blog&lt;/h1&gt;&lt;p&gt;Welkom!&lt;/p&gt;&quot;
-
-if __name__ == &quot;__main__&quot;:
-    app.run(debug=True)</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+zet [app] op (Flask(__name__))
+// @app.route(&quot;/&quot;)
+wanneer ik [home] ontvang {
+  zend [&lt;h1&gt;Mijn blog&lt;/h1&gt;&lt;p&gt;Welkom!&lt;/p&gt;]
+}
+als __name__ == &quot;__main__ dan {
+  // app.run(debug=True)
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -269,21 +268,18 @@ if __name__ == &quot;__main__&quot;:
               <span class="step-num">Stap 2</span>
               <h3 class="step-title">Gebruik templates in plaats van HTML-strings</h3>
             </div>
-            <p>Plaats een bestand index.html in de map templates. Met render_template() geef je Python-data door aan de HTML. Jinja regelt de rest.</p>
+            <p>Plaats een bestand index.html in de map templates. Met render_template() geef je Scratch-data door aan de HTML. Jinja regelt de rest.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>from flask import Flask, render_template
-
-app = Flask(__name__)
-
-posts = [
-    {&quot;titel&quot;: &quot;Mijn eerste post&quot;, &quot;tekst&quot;: &quot;Hallo wereld!&quot;},
-    {&quot;titel&quot;: &quot;Python leren&quot;, &quot;tekst&quot;: &quot;Vandaag begon ik met Flask.&quot;},
-]
-
-@app.route(&quot;/&quot;)
-def home():
-    return render_template(&quot;index.html&quot;, posts=posts)</code></pre>
+            <pre><code>zet [app] op (Flask(__name__))
+zet [posts] op ([)
+  // {&quot;titel&quot;: &quot;Mijn eerste post&quot;, &quot;tekst&quot;: &quot;Hallo wereld!&quot;},
+  // {&quot;titel&quot;: &quot;Python leren&quot;, &quot;tekst&quot;: &quot;Vandaag begon ik met Flask.&quot;},
+// ]
+// @app.route(&quot;/&quot;)
+wanneer ik [home] ontvang {
+  zend [render_template(&quot;index.html&quot;, posts=posts)]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -294,20 +290,12 @@ def home():
             <p>In Jinja gebruik je {% for %} en {{ }}. Dit is de index.html in de map templates. De opmaak mag je zo uitgebreid maken als je wilt.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>&lt;!DOCTYPE html&gt;
-&lt;html lang=&quot;nl&quot;&gt;
-&lt;body&gt;
-  &lt;h1&gt;Mijn blog&lt;/h1&gt;
-
-  {% for post in posts %}
-    &lt;article&gt;
-      &lt;h2&gt;{{ post.titel }}&lt;/h2&gt;
-      &lt;p&gt;{{ post.tekst }}&lt;/p&gt;
-    &lt;/article&gt;
-  {% endfor %}
-
-&lt;/body&gt;
-&lt;/html&gt;</code></pre>
+            <pre><code>zet [score] op (0)
+herhaal (10) {
+  beweeg (10) stappen
+  verander [score] met (1)
+}
+zeg [score]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -318,10 +306,11 @@ def home():
             <p>Een route met een variabele noemt de post op. Door &lt;int:nummer&gt; accepteert Flask alleen getallen. Zo krijg je nette URL&#39;s zoals /post/1.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>@app.route(&quot;/post/&lt;int:nummer&gt;&quot;)
-def post(nummer):
-    gekozen = posts[nummer]
-    return render_template(&quot;post.html&quot;, post=gekozen)</code></pre>
+            <pre><code>// @app.route(&quot;/post/&lt;int:nummer&gt;&quot;)
+wanneer ik [post] ontvang {
+  zet [gekozen] op (posts[nummer])
+  zend [render_template(&quot;post.html&quot;, post=gekozen)]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -332,17 +321,16 @@ def post(nummer):
             <p>Bij GET toon je het formulier, bij POST verwerk je de invoer. Daarna stuur je de bezoeker terug naar de homepagina met redirect().</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>from flask import request, redirect, url_for
-
-@app.route(&quot;/nieuw&quot;, methods=[&quot;GET&quot;, &quot;POST&quot;])
-def nieuw():
-    if request.method == &quot;POST&quot;:
-        titel = request.form[&quot;titel&quot;]
-        tekst = request.form[&quot;tekst&quot;]
-        posts.append({&quot;titel&quot;: titel, &quot;tekst&quot;: tekst})
-        return redirect(url_for(&quot;home&quot;))
-
-    return render_template(&quot;nieuw.html&quot;)</code></pre>
+            <pre><code>// @app.route(&quot;/nieuw&quot;, methods=[&quot;GET&quot;, &quot;POST&quot;])
+wanneer ik [nieuw] ontvang {
+  als request.method == &quot;POST dan {
+    zet [titel] op (request.form[&quot;titel&quot;])
+    zet [tekst] op (request.form[&quot;tekst&quot;])
+    voeg [{&quot;titel&quot;: titel, &quot;tekst&quot;: tekst}] toe aan [posts]
+    zend [redirect(url_for(&quot;home&quot;))]
+  }
+  zend [render_template(&quot;nieuw.html&quot;)]
+}</code></pre>
           </div>
           </article>
             </div>
@@ -350,7 +338,7 @@ def nieuw():
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Zet nooit debug=True op een publieke server.</li><li>Gebruik url_for() in plaats van hardgecodeerde links.</li><li>Posts verdwijnen bij een herstart; later vervang je de lijst door een database.</li></ul>
+          <ul class="tips"><li>Gebruik zeg-blokken om te tonen wat er gebeurt.</li><li>Bouw eerst één onderdeel en voeg daarna de rest toe.</li></ul>
         </section>
         </div>
 

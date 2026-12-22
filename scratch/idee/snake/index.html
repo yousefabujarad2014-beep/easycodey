@@ -252,16 +252,14 @@
             <p>Installeer pygame met pip install pygame. Daarna maak je een venster met een vaste celgrootte, zodat je slang en eten op een raster passen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>import pygame
-import random
-
-pygame.init()
-
-CELL = 24
-COLS, ROWS = 20, 20
-scherm = pygame.display.set_mode((COLS * CELL, ROWS * CELL))
-pygame.display.set_caption(&quot;Snake&quot;)
-klok = pygame.time.Clock()</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+willekeurig van (1) tot (10)
+// pygame.init()
+zet [CELL] op (24)
+// COLS, ROWS = 20, 20
+zet [scherm] op (pygame.display.set_mode((COLS * CELL, ROWS * CELL)))
+// pygame.display.set_caption(&quot;Snake&quot;)
+zet [klok] op (pygame.time.Clock())</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -272,12 +270,12 @@ klok = pygame.time.Clock()</code></pre>
             <p>De slang is een lijst met coördinaten. Het eerste element is het hoofd. Het eten staat op een willekeurige cel.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>slang = [(10, 10), (9, 10), (8, 10)]
-richting = (1, 0)
-eten = (15, 10)
-
-def nieuw_eten():
-    return (random.randrange(COLS), random.randrange(ROWS))</code></pre>
+            <pre><code>zet [slang] op ([(10, 10), (9, 10), (8, 10)])
+zet [richting] op ((1, 0))
+zet [eten] op ((15, 10))
+wanneer ik [nieuw_eten] ontvang {
+  zend [(random.randrange(COLS), random.randrange(ROWS))]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -288,23 +286,22 @@ def nieuw_eten():
             <p>Met pygame.key.get_pressed() lees je alle toetsen tegelijk. De slang mag niet direct omkeren, anders botst hij meteen tegen zichzelf.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>loopt = True
-
-while loopt:
-    for event in pygame.event.get():
-        if event.type == pygame.QUIT:
-            loopt = False
-
-    toetsen = pygame.key.get_pressed()
-
-    if toetsen[pygame.K_UP] and richting != (0, 1):
-        richting = (0, -1)
-    if toetsen[pygame.K_DOWN] and richting != (0, -1):
-        richting = (0, 1)
-    if toetsen[pygame.K_LEFT] and richting != (1, 0):
-        richting = (-1, 0)
-    if toetsen[pygame.K_RIGHT] and richting != (-1, 0):
-        richting = (1, 0)</code></pre>
+            <pre><code>zet [loopt] op (True)
+herhaal tot loopt {
+  voor elk [event] in [pygame.event.get()] {
+    als event.type == pygame.QUIT dan {
+      zet [loopt] op (False)
+    }
+  }
+  zet [toetsen] op (pygame.key.get_pressed())
+  als toetsen[pygame.K_UP] and richting != (0, 1) dan {
+    zet [richting] op ((0, -1))
+  }
+  als toetsen[pygame.K_DOWN] and richting != (0, -1) dan {
+    zet [richting] op ((0, 1))
+  }
+  als toetsen[pygame.K_LEFT] and richting != (1, 0) dan {
+    zet [richting] op ((-1, 0))</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -315,21 +312,22 @@ while loopt:
             <p>Bereken eerst de nieuwe kop en controleer botsingen. Daarna schuif je de slang door: een nieuwe kop vooraan en het laatste stukje eraf. Alleen bij eten laat je het staartje staan.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>    kop_x, kop_y = slang[0]
-    nieuwe_kop = (kop_x + richting[0], kop_y + richting[1])
-
-    if (nieuwe_kop[0] &lt; 0 or nieuwe_kop[0] &gt;= COLS or
-            nieuwe_kop[1] &lt; 0 or nieuwe_kop[1] &gt;= ROWS or
-            nieuwe_kop in slang):
-        loopt = False
-        continue
-
-    slang.insert(0, nieuwe_kop)
-
-    if nieuwe_kop == eten:
-        eten = nieuw_eten()
-    else:
-        slang.pop()</code></pre>
+            <pre><code>  // kop_x, kop_y = slang[0]
+  zet [nieuwe_kop] op ((kop_x + richting[0], kop_y + richting[1]))
+  // if (nieuwe_kop[0] &lt; 0 or nieuwe_kop[0] &gt;= COLS or
+      // nieuwe_kop[1] &lt; 0 or nieuwe_kop[1] &gt;= ROWS or
+      // nieuwe_kop in slang):
+      }
+    }
+    zet [loopt] op (False)
+  }
+  // slang.insert(0, nieuwe_kop)
+  als nieuwe_kop == eten dan {
+    zet [eten] op (nieuw_eten())
+  }
+  anders {
+    // slang.pop()
+  }</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -340,19 +338,12 @@ while loopt:
             <p>Vul het scherm, teken het eten en daarna elk stuk van de slang. Met klok.tick(10) loopt het spel tien stappen per seconde.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>    scherm.fill((18, 18, 22))
-
-    pygame.draw.rect(scherm, (255, 107, 74),
-                     (eten[0] * CELL, eten[1] * CELL, CELL - 2, CELL - 2))
-
-    for x, y in slang:
-        pygame.draw.rect(scherm, (61, 220, 132),
-                         (x * CELL, y * CELL, CELL - 2, CELL - 2))
-
-    pygame.display.flip()
-    klok.tick(10)
-
-pygame.quit()</code></pre>
+            <pre><code>zet [score] op (0)
+herhaal (10) {
+  beweeg (10) stappen
+  verander [score] met (1)
+}
+zeg [score]</code></pre>
           </div>
           </article>
             </div>
@@ -360,7 +351,7 @@ pygame.quit()</code></pre>
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Houd de slang in een lijst met tuples; dat is makkelijker dan losse x- en y-variabelen.</li><li>Laat de slang niet sneller worden voordat het basisspel werkt.</li><li>Toon de score met pygame.font.SysFont().</li></ul>
+          <ul class="tips"><li>Test je spel eerst met een korte ronde.</li><li>Laat je script stoppen als het spel afgelopen is.</li></ul>
         </section>
         </div>
 

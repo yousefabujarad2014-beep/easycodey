@@ -130,6 +130,7 @@ const installModal = document.querySelector("#install-modal");
 const installHeader = document.querySelector("#install-header");
 const installFooter = document.querySelector("#install-footer");
 const installNowBtn = document.querySelector("#install-now");
+let settingsReturnHash = "#/";
 
 /* Een link in Instellingen brengt je naar een andere pagina. Sluit het paneel
    meteen, ook als de hash toevallig al gelijk was. */
@@ -275,7 +276,7 @@ function renderProBanner() {
   </section>`;
 }
 
-function codeBlock(code, language = "python", meta = {}) {
+function codeBlock(code, language = "scratch", meta = {}) {
   const attributes = [
     Number.isInteger(meta.stepIndex) ? `data-step-index="${meta.stepIndex}"` : "",
     meta.ideaId ? `data-idea-id="${e(meta.ideaId)}"` : ""
@@ -372,7 +373,7 @@ function shareProgress() {
     `Mijn EasyCodey-voortgang: ${stats.completed} van ${stats.total} projecten afgerond (${stats.percent}% van alle stappen).`
   ];
   if (streak.current > 1) lines.push(`Ik ben al ${streak.current} dagen op rij aan het oefenen.`);
-  lines.push("Leer gratis Python met 161 projecten op EasyCodey.");
+  lines.push("Leer gratis Scratch met 161 blokprojecten op EasyCodey.");
   return shareMessage({
     title: "Mijn EasyCodey-voortgang",
     text: lines.join(" "),
@@ -381,18 +382,18 @@ function shareProgress() {
 }
 
 /* Een diploma delen mag alleen als het echt verdiend is. De naam komt van het
-   lokale profiel; zonder account staat er "Python-programmeur". */
+   lokale profiel; zonder account staat er "Scratch-bouwer". */
 function shareDiploma(button) {
   const title = button?.dataset.diplomaTitle || "EasyCodey-diploma";
   const id = button?.dataset.diplomaId || "";
   const kind = button?.dataset.diplomaKind || "";
   const active = store.getActiveProfile();
-  const name = active?.name?.trim() || "Python-programmeur";
+  const name = active?.name?.trim() || "Scratch-bouwer";
   const label = `het diploma "${title}"${id ? ` (${id})` : ""}`;
   const text =
     kind === "owner"
       ? `${name} heeft ${label} ontvangen en is daarmee de oprichter en eigenaar van EasyCodey.`
-      : `${name} heeft ${label} van EasyCodey gehaald! Rond zelf 10 Python-projecten af en verdien ook een diploma.`;
+      : `${name} heeft ${label} van EasyCodey gehaald! Rond zelf 10 Scratch-projecten af en verdien ook een diploma.`;
   return shareMessage({
     title: `EasyCodey-diploma: ${title}`,
     text,
@@ -880,7 +881,7 @@ function renderProfile() {
           </div>
         </div>
         <p class="profile-text">
-          Stel een vraag over Python, je project of een foutmelding. Je kunt chatten op je
+          Stel een vraag over Scratch, je project of een blok dat niet werkt. Je kunt chatten op je
           laptop en op je telefoon, gewoon vanuit de app.
         </p>
         <button class="btn brand profile-chat-button" type="button" data-action="open-ai">
@@ -1965,11 +1966,11 @@ function renderDailyCard() {
     })
     .join("");
 
-  return `<section class="panel daily-card" id="daily-card" aria-label="${t("Dagelijkse Python-uitdaging")}">
+  return `<section class="panel daily-card" id="daily-card" aria-label="${t("Dagelijkse Scratch-uitdaging")}">
     <div class="daily-head">
       <span class="daily-icon" aria-hidden="true">📅</span>
       <div class="daily-head-copy">
-        <p class="profile-kicker">${t("Dagelijkse Python-uitdaging")}</p>
+        <p class="profile-kicker">${t("Dagelijkse Scratch-uitdaging")}</p>
         <h2>${e(t(puzzle.title))}</h2>
       </div>
       <span class="daily-streak" title="${t("Je leerserie")}">🔥 <strong>${streak.current}</strong> ${label}</span>
@@ -2162,7 +2163,7 @@ function renderHome(params) {
         <p class="eyebrow">EasyCodey · leren door te bouwen</p>
         <h1>Kies een project.<br /><span class="grad">Bouw het echt.</span></h1>
         <p class="hero-sub">
-          ${ideas.length} Python-projecten met uitleg, code en een stappenplan.
+          ${ideas.length} Scratch-projecten met uitleg, blokken en een stappenplan.
           De eerste 50 zijn gratis. Bewaar je voortgang en programmeer zelf in de browser.
         </p>
         ${renderStreakChip()}
@@ -2304,7 +2305,7 @@ function renderHome(params) {
     </section>
   `;
 
-  document.title = t("EasyCodey — Leer Python door te bouwen");
+  document.title = t("EasyCodey — Leer Scratch door te bouwen");
   const search = document.querySelector("#home-search");
   search.value = homeState.q;
   searchTyped = false;
@@ -2659,6 +2660,9 @@ function filteredIdeas() {
 }
 
 function updateHomeURL() {
+  /* Op de instellingenroute wordt renderHome() alleen als achtergrond gebruikt;
+     de hash moet #/instellingen blijven zodat sluiten terug kan. */
+  if (location.hash.startsWith("#/instellingen")) return;
   const params = new URLSearchParams();
   // Een gebruikersnaam is nooit een zoekopdracht: die mag niet in de URL staan.
   const searchQuery = isProfileName(homeState.q) ? "" : homeState.q.trim();
@@ -2932,7 +2936,7 @@ function renderDetail(id) {
         </div>
         <div class="step-body">
           <p>${e(ct(step.text))}</p>
-          ${step.code ? codeBlock(step.code, "python", { ideaId: idea.id, stepIndex: index }) : ""}
+          ${step.code ? codeBlock(step.code, "scratch", { ideaId: idea.id, stepIndex: index }) : ""}
           <div class="step-actions">
             <button class="ask-ai" type="button" data-action="ask-step" data-idea-id="${e(
               idea.id
@@ -3354,7 +3358,7 @@ function renderPractice(params) {
         t("Niets te oefenen op dit moment"),
         hasWaiting
           ? t("Je lastige stappen zijn nog even niet aan de beurt. Kom later terug of bekijk ze allemaal.")
-          : t("Er zijn nog geen lastige stappen. Voer code uit in de Python-ruimte; als een stap fout gaat, komt hij hier terecht."),
+          : t("Er zijn nog geen lastige stappen. Probeer de blokeditor; als een blok niet werkt, komt de stap hier terecht."),
         `<div class="hero-actions">
           ${
             hasWaiting
@@ -3397,7 +3401,7 @@ function renderPracticeScreen(title, lead) {
     : codeFirst
       ? t("Wat doet deze code?")
       : t("Schrijf de code bij deze uitleg.");
-  const codeMarkup = codeBlock(current.step.code, "python", {
+  const codeMarkup = codeBlock(current.step.code, "scratch", {
     ideaId: current.idea.id,
     stepIndex: current.index
   });
@@ -3703,7 +3707,7 @@ function renderProgressOverview() {
         <h2>${t("Voortgang per concept")}</h2>
         <span class="overview-pill">${concepts.size}</span>
       </div>
-      <p class="panel-lead">${t("Zo zie je welke onderdelen van Python al goed gaan en welke nog aandacht nodig hebben.")}</p>
+      <p class="panel-lead">${t("Zo zie je welke onderdelen van Scratch al goed gaan en welke nog aandacht nodig hebben.")}</p>
       <div class="bar-chart">${
         conceptRows || `<p class="muted">${t("Nog geen concepten gemeten. Begin met een project en vink stappen af.")}</p>`
       }</div>
@@ -3721,7 +3725,7 @@ function renderProgressOverview() {
       }</p>
       ${
         difficultRows ||
-        `<p class="muted">${t("Nog geen lastige stappen. Voer code uit in de Python-ruimte; een foutmelding zet de stap hier automatisch bij.")}</p>`
+        `<p class="muted">${t("Nog geen lastige stappen. Probeer de blokeditor; als een blok niet werkt, zet dat de stap hier automatisch bij.")}</p>`
       }
       ${
         difficult.length
@@ -3765,7 +3769,7 @@ function renderDiploma() {
   const ideas = allIdeas();
   const stats = store.getStats(ideas);
   const active = store.getActiveProfile();
-  const name = active?.name?.trim() || "Python-programmeur";
+  const name = active?.name?.trim() || "Scratch-bouwer";
   const today = new Date().toLocaleDateString(localeTag(), {
     day: "numeric",
     month: "long",
@@ -3838,7 +3842,7 @@ function renderDiploma() {
     id: `EC-${year}-PRO`,
     title: "Groot EasyCodey-diploma",
     unlocked: bigUnlocked,
-    text: "Je hebt 10 Python-projecten helemaal afgerond en laten zien dat je stap voor stap kunt bouwen, testen en verbeteren.",
+    text: "Je hebt 10 Scratch-projecten helemaal afgerond en laten zien dat je stap voor stap kunt bouwen, testen en verbeteren.",
     done: stats.completed,
     total: 10,
     need: bigNeed,
@@ -4380,7 +4384,7 @@ function renderPro(params = new URLSearchParams()) {
         <div class="pro-feature"><span>✦</span><strong>${t("100 AI-vragen per dag")}</strong><p>${t("Stel meer vragen aan EasyCoach. De offline coach blijft altijd gratis.")}</p></div>
         <div class="pro-feature"><span>👥</span><strong>${t("Voor 3 personen")}</strong><p>${t("Gebruik dezelfde toegangscode op maximaal 3 profielen. De app toont of je code al gebruikt is.")}</p></div>
         <div class="pro-feature"><span>🎓</span><strong>${t("Pro-certificaat")}</strong><p>${t("Een persoonlijk certificaat dat je kunt printen of delen.")}</p></div>
-        <div class="pro-feature"><span>⌨</span><strong>${t("Offline editor")}</strong><p>${t("De editor en Python in je browser blijven gratis, ook zonder Pro.")}</p></div>
+        <div class="pro-feature"><span>⌨</span><strong>${t("Offline editor")}</strong><p>${t("De blokeditor in je browser blijft gratis, ook zonder Pro.")}</p></div>
       </div>
       <div class="pro-price-row">${priceCards}</div>
       <p class="pro-friends-cta">
@@ -5755,7 +5759,7 @@ function ensureGreeting() {
     "assistant",
     `## ${hello}, ik ben EasyCoach
 
-Vraag me gewoon iets over Python, je project of een foutmelding. Je kunt ook even kletsen. Ik kijk mee met de stap en de code waar je nu naar kijkt, en geef een kleine volgende stap als die helpt.`,
+Vraag me gewoon iets over Scratch, je project of een blok dat niet werkt. Je kunt ook even kletsen. Ik kijk mee met de stap en de blokken waar je nu naar kijkt, en geef een kleine volgende stap als die helpt.`,
     { keep: false }
   );
 }
@@ -6069,6 +6073,8 @@ function renderSettingsHub() {
 
 function openSettings() {
   rememberFocus();
+  const currentHash = location.hash || "#/";
+  if (!currentHash.startsWith("#/instellingen")) settingsReturnHash = currentHash;
   const settings = store.getSettings();
   document.querySelector("#cfg-key").value = settings.apiKey;
   document.querySelector("#cfg-model").value = settings.model;
@@ -6092,6 +6098,15 @@ function closeSettings() {
   if (settingsModal.hidden) return;
   settingsModal.hidden = true;
   restoreFocus();
+}
+
+/* Sluiten brengt je terug naar de pagina waar je instellingen opende,
+   niet standaard naar het startscherm. */
+function closeSettingsAndReturn() {
+  closeSettings();
+  if ((location.hash || "#/").replace(/^#\/?/, "") === "instellingen") {
+    location.hash = settingsReturnHash;
+  }
 }
 
 function saveSettings() {
@@ -7266,13 +7281,7 @@ function programIdea(ideaId) {
     return;
   }
   analytics.trackEvent("programmeer-zelf");
-  const draft = store.getEditorDraft();
-  const looksLikeProjectCode =
-    draft.code.startsWith(`# ${idea.title} — EasyCodey`) ||
-    draft.code.startsWith(`# ${ct(idea.title)} — EasyCodey`);
-  if (draft.projectId !== idea.id || !draft.code || !looksLikeProjectCode) {
-    store.saveEditorDraft(combinedIdeaCode(idea), idea.id);
-  }
+  /* De blokeditor laadt de beginblokken van dit project zelf. */
   navigate(`#/programmeren?project=${encodeURIComponent(idea.id)}`);
 }
 
@@ -7497,12 +7506,13 @@ document.addEventListener("click", async (event) => {
     if (action === "open-ai") openAI();
     if (action === "close-ai") closeAI();
     if (action === "settings") {
+      const currentHash = location.hash || "#/";
+      if (!currentHash.startsWith("#/instellingen")) settingsReturnHash = currentHash;
       location.hash = "#/instellingen";
       return;
     }
     if (action === "close-settings") {
-      closeSettings();
-      if ((location.hash || "#/").replace(/^#\/?/, "") === "instellingen") location.hash = "#/";
+      closeSettingsAndReturn();
       return;
     }
     if (action === "save-settings") saveSettings();
@@ -8286,7 +8296,7 @@ document.addEventListener("keydown", (event) => {
   }
 
   if (event.key === "Escape") {
-    if (!settingsModal.hidden) closeSettings();
+    if (!settingsModal.hidden) closeSettingsAndReturn();
     else if (!generatorModal.hidden) closeGenerator();
     else if (!donateModal.hidden) closeDonate();
     else if (!playgroundModal.hidden) closePlayground();

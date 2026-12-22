@@ -248,18 +248,16 @@
               <span class="step-num">Stap 1</span>
               <h3 class="step-title">Start een Flask-pagina</h3>
             </div>
-            <p>Flask is een klein Python-webframework. Deze route geeft een eenvoudige pagina terug.</p>
+            <p>Flask is een klein Scratch-webframework. Deze route geeft een eenvoudige pagina terug.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>from flask import Flask
-
-app = Flask(__name__)
-
-@app.route(&quot;/&quot;)
-def home():
-    return &quot;&lt;h1&gt;Mijn weer-site&lt;/h1&gt;&quot;
-
-app.run(debug=True)</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+zet [app] op (Flask(__name__))
+// @app.route(&quot;/&quot;)
+wanneer ik [home] ontvang {
+  zend [&lt;h1&gt;Mijn weer-site&lt;/h1&gt;]
+}
+// app.run(debug=True)</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -270,13 +268,10 @@ app.run(debug=True)</code></pre>
             <p>Open-Meteo is gratis en vraagt geen sleutel. Met requests haal je JSON op.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>import requests
-
-url = &quot;https://api.open-meteo.com/v1/forecast&quot;
-params = {&quot;latitude&quot;: 52.37, &quot;longitude&quot;: 4.89, &quot;current&quot;: &quot;temperature_2m&quot;}
-data = requests.get(url, params=params, timeout=10).json()
-
-print(data[&quot;current&quot;][&quot;temperature_2m&quot;])</code></pre>
+            <pre><code>zet [url] op (https://api.open-meteo.com/v1/forecast)
+zet [params] op ({&quot;latitude&quot;: 52.37, &quot;longitude&quot;: 4.89, &quot;current&quot;: &quot;temperature_2m&quot;})
+zet [data] op (requests.get(url, params=params, timeout=10).json())
+zeg [data[&quot;current&quot;][&quot;temperature_2m&quot;]]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -287,14 +282,17 @@ print(data[&quot;current&quot;][&quot;temperature_2m&quot;])</code></pre>
             <p>Combineer de route en de API. Vang netwerkfouten op zodat je site niet crasht.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>@app.route(&quot;/&quot;)
-def home():
-    try:
-        data = requests.get(url, params=params, timeout=10).json()
-        temperatuur = data[&quot;current&quot;][&quot;temperature_2m&quot;]
-        return f&quot;&lt;h1&gt;{temperatuur} °C in Amsterdam&lt;/h1&gt;&quot;
-    except Exception:
-        return &quot;&lt;h1&gt;Weer tijdelijk niet beschikbaar&lt;/h1&gt;&quot;</code></pre>
+            <pre><code>// @app.route(&quot;/&quot;)
+wanneer ik [home] ontvang {
+  // try:
+    zet [data] op (requests.get(url, params=params, timeout=10).json())
+    zet [temperatuur] op (data[&quot;current&quot;][&quot;temperature_2m&quot;])
+    zend [f&quot;&lt;h1&gt;{temperatuur} °C in Amsterdam&lt;/h1&gt;]
+  }
+  // except Exception:
+    zend [&lt;h1&gt;Weer tijdelijk niet beschikbaar&lt;/h1&gt;]
+  }
+}</code></pre>
           </div>
           </article>
             </div>
@@ -302,7 +300,7 @@ def home():
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Test je route eerst zonder API en voeg daarna pas de fetch toe.</li><li>Gebruik een cache of sla de laatste meting op als je de API niet te vaak wilt aanroepen.</li></ul>
+          <ul class="tips"><li>Gebruik zeg-blokken om te tonen wat er gebeurt.</li><li>Bouw eerst één onderdeel en voeg daarna de rest toe.</li></ul>
         </section>
         </div>
 

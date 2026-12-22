@@ -251,10 +251,8 @@
             <p>Gebruik uren studie als invoer en cijfer als uitkomst.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>data = [
-    (2, 4.2), (3, 4.8), (4, 5.1), (5, 5.9),
-    (6, 6.3), (7, 6.8), (8, 7.2), (9, 7.9),
-]</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+zeg [Cijfervoorspeller]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -265,8 +263,8 @@
             <p>Houd een paar punten apart om eerlijk te meten.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>train = data[:6]
-test = data[6:]</code></pre>
+            <pre><code>zet [train] op (data[:6])
+zet [test] op (data[6:])</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -277,15 +275,15 @@ test = data[6:]</code></pre>
             <p>Bereken de kleinste-kwadratenlijn op de trainingsdata.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>def lijn(punten):
-    mx = sum(x for x, _ in punten) / len(punten)
-    my = sum(y for _, y in punten) / len(punten)
-    teller = sum((x - mx) * (y - my) for x, y in punten)
-    noemer = sum((x - mx) ** 2 for x, _ in punten)
-    a = teller / noemer if noemer else 0
-    return a, my - a * mx
-
-a, b = lijn(train)</code></pre>
+            <pre><code>wanneer ik [lijn] ontvang {
+  zet [mx] op (sum(x for x, _ in punten) / lengte van [punten])
+  zet [my] op (sum(y for _, y in punten) / lengte van [punten])
+  zet [teller] op (sum((x - mx) * (y - my) for x, y in punten))
+  zet [noemer] op (sum((x - mx) ** 2 for x, _ in punten))
+  zet [a] op (teller / noemer if noemer else 0)
+  zend [a, my - a * mx]
+}
+// a, b = lijn(train)</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -296,9 +294,10 @@ a, b = lijn(train)</code></pre>
             <p>Bereken de fout op de testpunten.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>for x, y in test:
-    voorspelling = a * x + b
-    print(f&quot;{x} uur: voorspeld {voorspelling:.1f}, echt {y}&quot;)</code></pre>
+            <pre><code>// for x, y in test:
+  zet [voorspelling] op (a * x + b)
+  zeg [f&quot;{x} uur: voorspeld {voorspelling:.1f}, echt {y}]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -309,8 +308,8 @@ a, b = lijn(train)</code></pre>
             <p>Gebruik het model voor een nieuwe studieweek.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>uren = 10
-print(f&quot;Bij {uren} uur: {a * uren + b:.1f}&quot;)</code></pre>
+            <pre><code>zet [uren] op (10)
+zeg [f&quot;Bij {uren} uur: {a * uren + b:.1f}]</code></pre>
           </div>
           </article>
             </div>
@@ -318,7 +317,7 @@ print(f&quot;Bij {uren} uur: {a * uren + b:.1f}&quot;)</code></pre>
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Meer en gevarieerdere data geven een betrouwbaarder model.</li><li>Een voorspelling is geen belofte; toon de foutmarge.</li></ul>
+          <ul class="tips"><li>Teken eerst één voorbeeld uit met blokken.</li><li>Controleer het resultaat met een handmatig voorbeeld.</li></ul>
         </section>
         </div>
 

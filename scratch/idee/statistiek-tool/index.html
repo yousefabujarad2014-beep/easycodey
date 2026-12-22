@@ -251,9 +251,10 @@
             <p>Gebruik split() om meerdere getallen in één keer te lezen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>tekst = input(&quot;Getallen, gescheiden door komma&#39;s: &quot;)
-getallen = [float(deel) for deel in tekst.split(&quot;,&quot;)]
-print(getallen)</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+zet [tekst] op (vraag [Getallen, gescheiden door komma&#39;s:])
+zet [getallen] op ([float(deel) for deel in tekst.split(&quot;,&quot;)])
+zeg [getallen]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -264,17 +265,17 @@ print(getallen)</code></pre>
             <p>Sorteer de lijst en pak het middelste element.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>gemiddelde = sum(getallen) / len(getallen)
-gesorteerd = sorted(getallen)
-midden = len(gesorteerd) // 2
-
-if len(gesorteerd) % 2:
-    mediaan = gesorteerd[midden]
-else:
-    mediaan = (gesorteerd[midden - 1] + gesorteerd[midden]) / 2
-
-print(&quot;Gemiddelde:&quot;, gemiddelde)
-print(&quot;Mediaan:&quot;, mediaan)</code></pre>
+            <pre><code>zet [gemiddelde] op (sum(getallen) / lengte van [getallen])
+zet [gesorteerd] op (sorted(getallen))
+zet [midden] op (lengte van [gesorteerd] // 2)
+als lengte van [gesorteerd] % 2 dan {
+  zet [mediaan] op (gesorteerd[midden])
+}
+anders {
+  zet [mediaan] op ((gesorteerd[midden - 1] + gesorteerd[midden]) / 2)
+}
+zeg [Gemiddelde:&quot;, gemiddelde]
+zeg [Mediaan:&quot;, mediaan]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -285,9 +286,9 @@ print(&quot;Mediaan:&quot;, mediaan)</code></pre>
             <p>De spreiding laat zien hoe ver de getallen van het gemiddelde liggen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>variantie = sum((x - gemiddelde) ** 2 for x in getallen) / len(getallen)
-standaardafwijking = variantie ** 0.5
-print(f&quot;Standaardafwijking: {standaardafwijking:.2f}&quot;)</code></pre>
+            <pre><code>zet [variantie] op (sum((x - gemiddelde) ** 2 for x in getallen) / lengte van [getallen])
+zet [standaardafwijking] op (variantie ** 0.5)
+zeg [f&quot;Standaardafwijking: {standaardafwijking:.2f}]</code></pre>
           </div>
           </article>
             </div>
@@ -295,7 +296,7 @@ print(f&quot;Standaardafwijking: {standaardafwijking:.2f}&quot;)</code></pre>
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Voeg min, max en kwartielen toe.</li><li>Lees de getallen uit een CSV-bestand.</li></ul>
+          <ul class="tips"><li>Noteer eerst wat je verwacht te zien.</li><li>Vergelijk je uitkomst met een handmatige berekening.</li></ul>
         </section>
         </div>
 

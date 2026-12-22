@@ -251,18 +251,8 @@
             <p>Gebruik verzonnen berichten, nooit echte slachtoffers.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>berichten = [
-    {
-        &quot;tekst&quot;: &quot;Uw account wordt binnen 1 uur geblokkeerd. Klik hier.&quot;,
-        &quot;phishing&quot;: True,
-        &quot;uitleg&quot;: &quot;Dreiging met haast en een onbekende link.&quot;,
-    },
-    {
-        &quot;tekst&quot;: &quot;De factuur staat in je account bij de leverancier.&quot;,
-        &quot;phishing&quot;: False,
-        &quot;uitleg&quot;: &quot;Geen link en geen dringende actie.&quot;,
-    },
-]</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+zeg [Phishing-quiz]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -273,10 +263,11 @@
             <p>Toon het bericht en vraag of het phishing is.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>for bericht in berichten:
-    print(bericht[&quot;tekst&quot;])
-    antwoord = input(&quot;Phishing? (j/n): &quot;).lower() == &quot;j&quot;
-    print(&quot;Goed!&quot; if antwoord == bericht[&quot;phishing&quot;] else &quot;Niet goed.&quot;)</code></pre>
+            <pre><code>voor elk [bericht] in [berichten] {
+  zeg [bericht[&quot;tekst&quot;]]
+  zet [antwoord] op (vraag (&quot;Phishing? (j/n): &quot;).lower() == &quot;j)
+  zeg [Goed!&quot; if antwoord == bericht[&quot;phishing&quot;] else &quot;Niet goed.]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -287,10 +278,12 @@
             <p>Uitleg is belangrijker dan de score.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>if antwoord == bericht[&quot;phishing&quot;]:
-    print(&quot;Klopt:&quot;, bericht[&quot;uitleg&quot;])
-else:
-    print(&quot;Let op:&quot;, bericht[&quot;uitleg&quot;])</code></pre>
+            <pre><code>als antwoord == bericht[&quot;phishing&quot;] dan {
+  zeg [Klopt:&quot;, bericht[&quot;uitleg&quot;]]
+}
+anders {
+  zeg [Let op:&quot;, bericht[&quot;uitleg&quot;]]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -301,11 +294,13 @@ else:
             <p>Tel goede antwoorden en toon een eindscore.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>score = 0
-for bericht in berichten:
-    if input(&quot;Phishing? (j/n): &quot;).lower() == &quot;j&quot; == bericht[&quot;phishing&quot;]:
-        score += 1
-print(f&quot;Score: {score}/{len(berichten)}&quot;)</code></pre>
+            <pre><code>zet [score] op (0)
+voor elk [bericht] in [berichten] {
+  als vraag (&quot;Phishing? (j/n): &quot;).lower() == &quot;j&quot; == bericht[&quot;phishing&quot;] dan {
+    verander [score] met (1)
+  }
+}
+zeg [f&quot;Score: {score}/{lengte van [berichten]}]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -316,7 +311,12 @@ print(f&quot;Score: {score}/{len(berichten)}&quot;)</code></pre>
             <p>Bespreek één regel die altijd helpt.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>print(&quot;Bekijk altijd het echte domein achter een link voordat je klikt.&quot;)</code></pre>
+            <pre><code>zet [score] op (0)
+herhaal (10) {
+  beweeg (10) stappen
+  verander [score] met (1)
+}
+zeg [score]</code></pre>
           </div>
           </article>
             </div>
@@ -324,7 +324,7 @@ print(f&quot;Score: {score}/{len(berichten)}&quot;)</code></pre>
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Gebruik geen echte e-mailadressen of namen.</li><li>Voeg berichten toe die juist betrouwbaar lijken.</li></ul>
+          <ul class="tips"><li>Gebruik dit alleen op systemen waarvoor je toestemming hebt.</li><li>Deel nooit een wachtwoord via een zeg-blok.</li></ul>
         </section>
         </div>
 

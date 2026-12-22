@@ -50,7 +50,7 @@
         "strings",
         "while",
         "in",
-        "functies"
+        "blokken"
       ],
       "timeRequired": "PT60M",
       "isAccessibleForFree": true,
@@ -238,7 +238,7 @@
 
           <section class="panel">
             <h2><span class="h2-num">2</span> Wat leer je?</h2>
-            <div class="learn-grid"><span class="learn-item">sets</span><span class="learn-item">strings</span><span class="learn-item">while</span><span class="learn-item">in</span><span class="learn-item">functies</span></div>
+            <div class="learn-grid"><span class="learn-item">sets</span><span class="learn-item">strings</span><span class="learn-item">while</span><span class="learn-item">in</span><span class="learn-item">blokken</span></div>
           </section>
 
           <section class="panel">
@@ -252,13 +252,12 @@
             <p>Zet een paar woorden in een lijst en kies er willekeurig één. Houd de geraden letters bij in een set: elk teken komt daar maar één keer in voor.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>import random
-
-woorden = [&quot;python&quot;, &quot;computer&quot;, &quot;programmeren&quot;, &quot;internet&quot;, &quot;raket&quot;]
-woord = random.choice(woorden)
-geraden = set()
-
-print(&quot;Het woord heeft&quot;, len(woord), &quot;letters.&quot;)</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+willekeurig van (1) tot (10)
+zet [woorden] op ([&quot;Scratch&quot;, &quot;computer&quot;, &quot;programmeren&quot;, &quot;internet&quot;, &quot;raket&quot;])
+zet [woord] op (random.choice(woorden))
+zet [geraden] op (set())
+zeg [Het woord heeft&quot;, lengte van [woord], &quot;letters.]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -269,10 +268,10 @@ print(&quot;Het woord heeft&quot;, len(woord), &quot;letters.&quot;)</code></pre
             <p>Met een generator-expressie maak je per letter een streepje of de letter zelf. join() zet er spaties tussen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>def toon_woord():
-    return &quot; &quot;.join(letter if letter in geraden else &quot;_&quot; for letter in woord)
-
-print(toon_woord())</code></pre>
+            <pre><code>wanneer ik [toon_woord] ontvang {
+  zend [&quot;.join(letter if letter in geraden else &quot;_&quot; for letter in woord)]
+}
+zeg [toon_woord()]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -283,16 +282,19 @@ print(toon_woord())</code></pre>
             <p>Controleer of de letter al geraden is. Zo verspil je geen levens aan dezelfde letter. Voeg de letter daarna toe aan de set.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>letter = input(&quot;Raad een letter: &quot;).lower()
-
-if letter in geraden:
-    print(&quot;Die had je al geraden.&quot;)
-else:
-    geraden.add(letter)
-    if letter in woord:
-        print(&quot;Goed gedaan!&quot;)
-    else:
-        print(&quot;Helaas, die letter zit er niet in.&quot;)</code></pre>
+            <pre><code>zet [letter] op (vraag [Raad een letter: &quot;).lower(])
+als letter in geraden dan {
+  zeg [Die had je al geraden.]
+}
+anders {
+  // geraden.add(letter)
+  als letter in woord dan {
+    zeg [Goed gedaan!]
+  }
+  anders {
+    zeg [Helaas, die letter zit er niet in.]
+  }
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -303,30 +305,22 @@ else:
             <p>Elke foute letter kost een leven. De loop stopt als de levens op zijn of als alle letters geraden zijn. all() controleert of elke letter in de set zit.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>levens = 6
-
-while levens &gt; 0:
-    print()
-    print(toon_woord())
-    letter = input(&quot;Raad een letter: &quot;).lower()
-
-    if letter in geraden:
-        print(&quot;Die had je al.&quot;)
-        continue
-
-    geraden.add(letter)
-
-    if letter in woord:
-        print(&quot;Goed!&quot;)
-    else:
-        levens -= 1
-        print(&quot;Mis! Levens over:&quot;, levens)
-
-    if all(l in geraden for l in woord):
-        print(&quot;🎉 Gewonnen! Het woord was:&quot;, woord)
-        break
-else:
-    print(&quot;Helaas, je levens zijn op. Het woord was:&quot;, woord)</code></pre>
+            <pre><code>zet [levens] op (6)
+herhaal tot levens &gt; 0 {
+  zeg []
+  zeg [toon_woord()]
+  zet [letter] op (vraag [Raad een letter: &quot;).lower(])
+  als letter in geraden dan {
+    zeg [Die had je al.]
+  }
+  // geraden.add(letter)
+  als letter in woord dan {
+    zeg [Goed!]
+  }
+  anders {
+    // levens -= 1
+    zeg [Mis! Levens over:&quot;, levens]
+  }</code></pre>
           </div>
           </article>
             </div>
@@ -334,7 +328,7 @@ else:
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Test met een kort woord zoals &#39;kat&#39; voordat je lange woorden gebruikt.</li><li>Teken de galg met een lijst strings en print de juiste fase.</li><li>Voeg een categorie-hint toe, bijvoorbeeld &#39;dier&#39; of &#39;technologie&#39;.</li></ul>
+          <ul class="tips"><li>Test je spel eerst met een korte ronde.</li><li>Laat je script stoppen als het spel afgelopen is.</li></ul>
         </section>
         </div>
 

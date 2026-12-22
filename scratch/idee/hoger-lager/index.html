@@ -251,13 +251,13 @@
             <p>Simuleer een kaart met een getal van 1 tot en met 13.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>import random
-
-def trek_kaart():
-    return random.randint(1, 13)
-
-huidig = trek_kaart()
-print(&quot;Huidige kaart:&quot;, huidig)</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+willekeurig van (1) tot (10)
+wanneer ik [trek_kaart] ontvang {
+  zend [willekeurig van (1) tot (13)]
+}
+zet [huidig] op (trek_kaart())
+zeg [Huidige kaart:&quot;, huidig]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -268,9 +268,9 @@ print(&quot;Huidige kaart:&quot;, huidig)</code></pre>
             <p>Lees de keuze en trek daarna de volgende kaart.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>keuze = input(&quot;Hoger of lager? &quot;).lower()
-volgende = trek_kaart()
-print(&quot;Volgende kaart:&quot;, volgende)</code></pre>
+            <pre><code>zet [keuze] op (vraag [Hoger of lager? &quot;).lower(])
+zet [volgende] op (trek_kaart())
+zeg [Volgende kaart:&quot;, volgende]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -281,20 +281,21 @@ print(&quot;Volgende kaart:&quot;, volgende)</code></pre>
             <p>Vergelijk de kaarten en ga door zolang de speler goed raadt.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>score = 0
-huidig = trek_kaart()
-
-while True:
-    keuze = input(f&quot;Kaart {huidig}: hoger of lager? &quot;).lower()
-    volgende = trek_kaart()
-
-    if (keuze == &quot;hoger&quot; and volgende &gt; huidig) or (keuze == &quot;lager&quot; and volgende &lt; huidig):
-        score += 1
-        print(f&quot;Goed! Score: {score}&quot;)
-        huidig = volgende
-    else:
-        print(f&quot;Mis. Je eindscore is {score}.&quot;)
-        break</code></pre>
+            <pre><code>zet [score] op (0)
+zet [huidig] op (trek_kaart())
+herhaal tot True {
+  zet [keuze] op (vraag [f&quot;Kaart {huidig}: hoger of lager? &quot;).lower(])
+  zet [volgende] op (trek_kaart())
+  als (keuze == &quot;hoger&quot; and volgende &gt; huidig) or (keuze == &quot;lager&quot; and volgen dan {
+    verander [score] met (1)
+    zeg [f&quot;Goed! Score: {score}]
+    zet [huidig] op (volgende)
+  }
+  anders {
+    zeg [f&quot;Mis. Je eindscore is {score}.]
+    stop dit script
+  }
+}</code></pre>
           </div>
           </article>
             </div>
@@ -302,7 +303,7 @@ while True:
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Behandel gelijke kaarten als een nieuwe ronde.</li><li>Voeg een maximumaantal rondes toe.</li></ul>
+          <ul class="tips"><li>Test je spel eerst met een korte ronde.</li><li>Laat je script stoppen als het spel afgelopen is.</li></ul>
         </section>
         </div>
 

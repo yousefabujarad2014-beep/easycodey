@@ -251,15 +251,13 @@
             <p>Teken een cirkel op een canvas.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>from PIL import Image, ImageDraw
-
-def frame(positie):
-    beeld = Image.new(&quot;RGB&quot;, (400, 400), &quot;#15150f&quot;)
-    draw = ImageDraw.Draw(beeld)
-    draw.ellipse((positie, 170, positie + 60, 230), fill=&quot;#ffd43b&quot;)
-    return beeld
-
-frame(150).save(&quot;frame-0.png&quot;)</code></pre>
+            <pre><code>wanneer ik [frame] ontvang {
+  zet [beeld] op (Image.new(&quot;RGB&quot;, (400, 400), &quot;#15150f&quot;))
+  zet [draw] op (ImageDraw.Draw(beeld))
+  // draw.ellipse((positie, 170, positie + 60, 230), fill=&quot;#ffd43b&quot;)
+  zend [beeld]
+}
+// frame(150).save(&quot;frame-0.png&quot;)</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -270,11 +268,10 @@ frame(150).save(&quot;frame-0.png&quot;)</code></pre>
             <p>Verschuif de cirkel met een sinus voor een vloeiende beweging.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>import math
-
-for nummer in range(60):
-    x = 170 + int(120 * math.sin(nummer / 60 * 2 * math.pi))
-    frame(x).save(f&quot;frames/frame-{nummer:03d}.png&quot;)</code></pre>
+            <pre><code>herhaal (60) {
+  zet [x] op (170 + getal van (120 * math.sin(nummer / 60 * 2 * math.pi)))
+  // frame(x).save(f&quot;frames/frame-{nummer:03d}.png&quot;)
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -285,8 +282,12 @@ for nummer in range(60):
             <p>Pillow kan frames samenvoegen tot een animatie.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>frames = [Image.open(f&quot;frames/frame-{i:03d}.png&quot;) for i in range(60)]
-frames[0].save(&quot;animatie.gif&quot;, save_all=True, append_images=frames[1:], duration=40, loop=0)</code></pre>
+            <pre><code>zet [score] op (0)
+herhaal (10) {
+  beweeg (10) stappen
+  verander [score] met (1)
+}
+zeg [score]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -297,7 +298,12 @@ frames[0].save(&quot;animatie.gif&quot;, save_all=True, append_images=frames[1:]
             <p>Laat de kleur meebewegen met de positie.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>kleur = (255, int(120 + 100 * math.sin(nummer / 10)), 60)</code></pre>
+            <pre><code>zet [score] op (0)
+herhaal (10) {
+  beweeg (10) stappen
+  verander [score] met (1)
+}
+zeg [score]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -308,7 +314,12 @@ frames[0].save(&quot;animatie.gif&quot;, save_all=True, append_images=frames[1:]
             <p>Open de GIF in je browser of in een image viewer.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>print(&quot;Klaar: animatie.gif&quot;)</code></pre>
+            <pre><code>zet [score] op (0)
+herhaal (10) {
+  beweeg (10) stappen
+  verander [score] met (1)
+}
+zeg [score]</code></pre>
           </div>
           </article>
             </div>
@@ -316,7 +327,7 @@ frames[0].save(&quot;animatie.gif&quot;, save_all=True, append_images=frames[1:]
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Maak eerst 10 frames; dat is sneller testen.</li><li>Houd de framegrootte klein voor een klein bestand.</li></ul>
+          <ul class="tips"><li>Bewaar een tussenversie van je script om te experimenteren.</li><li>Begin klein en vergroot je uiterlijk daarna.</li></ul>
         </section>
         </div>
 

@@ -251,11 +251,8 @@
             <p>Turtle opent een tekenvenster en tekent met een pen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>import turtle
-
-turtle.bgcolor(&quot;#15150f&quot;)
-turtle.pensize(2)
-turtle.speed(0)</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+zeg [Turtle-schilderij]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -266,12 +263,12 @@ turtle.speed(0)</code></pre>
             <p>Een lus met een steeds grotere stap maakt een spiraal.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>kleuren = [&quot;#ff6b4a&quot;, &quot;#ffd43b&quot;, &quot;#1f5eff&quot;, &quot;#0f9d58&quot;, &quot;#a21caf&quot;]
-
-for i in range(180):
-    turtle.pencolor(kleuren[i % len(kleuren)])
-    turtle.forward(i * 2)
-    turtle.right(91)</code></pre>
+            <pre><code>zet [kleuren] op ([&quot;#ff6b4a&quot;, &quot;#ffd43b&quot;, &quot;#1f5eff&quot;, &quot;#0f9d58&quot;, &quot;#a21caf&quot;])
+herhaal (180) {
+  // turtle.pencolor(kleuren[i % len(kleuren)])
+  // turtle.forward(i * 2)
+  // turtle.right(91)
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -282,12 +279,12 @@ for i in range(180):
             <p>Random maakt elk kunstwerk uniek.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>import random
-
-for _ in range(60):
-    turtle.pencolor(random.choice(kleuren))
-    turtle.forward(random.randint(20, 120))
-    turtle.right(random.choice([45, 60, 90, 120]))</code></pre>
+            <pre><code>willekeurig van (1) tot (10)
+herhaal (60) {
+  // turtle.pencolor(random.choice(kleuren))
+  // turtle.forward(random.randint(20, 120))
+  // turtle.right(random.choice([45, 60, 90, 120]))
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -298,7 +295,12 @@ for _ in range(60):
             <p>Sla je kunstwerk op als afbeelding.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>turtle.done()</code></pre>
+            <pre><code>zet [score] op (0)
+herhaal (10) {
+  beweeg (10) stappen
+  verander [score] met (1)
+}
+zeg [score]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -309,11 +311,12 @@ for _ in range(60):
             <p>Gebruik een eigen palet in plaats van de standaardkleuren.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>palet = [&quot;#f7f5ef&quot;, &quot;#ff6b4a&quot;, &quot;#ffd43b&quot;, &quot;#0ea5a4&quot;]
-for i in range(120):
-    turtle.pencolor(palet[i % len(palet)])
-    turtle.circle(40 + i)
-    turtle.right(24)</code></pre>
+            <pre><code>zet [palet] op ([&quot;#f7f5ef&quot;, &quot;#ff6b4a&quot;, &quot;#ffd43b&quot;, &quot;#0ea5a4&quot;])
+herhaal (120) {
+  // turtle.pencolor(palet[i % len(palet)])
+  // turtle.circle(40 + i)
+  // turtle.right(24)
+}</code></pre>
           </div>
           </article>
             </div>
@@ -321,7 +324,7 @@ for i in range(120):
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Zet de snelheid op 0 voor grote tekeningen.</li><li>Bewaar tussenversies met een screenshot voordat je verder experimenteert.</li></ul>
+          <ul class="tips"><li>Bewaar een tussenversie van je script om te experimenteren.</li><li>Begin klein en vergroot je uiterlijk daarna.</li></ul>
         </section>
         </div>
 

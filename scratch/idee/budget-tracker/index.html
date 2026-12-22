@@ -252,15 +252,8 @@
             <p>Een CSV-bestand is platte tekst met komma&#39;s. De eerste regel bevat de kolomnamen. Maak dit bestand met de hand of met een kort script.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>import csv
-
-with open(&quot;uitgaven.csv&quot;, &quot;w&quot;, newline=&quot;&quot;, encoding=&quot;utf-8&quot;) as bestand:
-    schrijver = csv.writer(bestand)
-    schrijver.writerow([&quot;datum&quot;, &quot;categorie&quot;, &quot;bedrag&quot;])
-    schrijver.writerow([&quot;2026-11-01&quot;, &quot;eten&quot;, 12.50])
-    schrijver.writerow([&quot;2026-11-02&quot;, &quot;vervoer&quot;, 3.20])
-    schrijver.writerow([&quot;2026-11-03&quot;, &quot;eten&quot;, 8.75])
-    schrijver.writerow([&quot;2026-11-04&quot;, &quot;entertainment&quot;, 15.00])</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+zeg [Budget-tracker met grafiek]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -271,15 +264,13 @@ with open(&quot;uitgaven.csv&quot;, &quot;w&quot;, newline=&quot;&quot;, encodin
             <p>DictReader maakt van elke rij een woordenboek met de kolomnamen als sleutels. Zo hoef je geen indexen te onthouden.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>import csv
-
-with open(&quot;uitgaven.csv&quot;, newline=&quot;&quot;, encoding=&quot;utf-8&quot;) as bestand:
-    rijen = list(csv.DictReader(bestand))
-
-for rij in rijen:
-    print(rij[&quot;datum&quot;], rij[&quot;categorie&quot;], &quot;€&quot;, rij[&quot;bedrag&quot;])
-
-print(&quot;Aantal uitgaven:&quot;, len(rijen))</code></pre>
+            <pre><code>// with open(&quot;uitgaven.csv&quot;, newline=&quot;&quot;, encoding=&quot;utf-8&quot;) as bestand:
+  zet [rijen] op (list(csv.DictReader(bestand)))
+}
+voor elk [rij] in [rijen] {
+  zeg [rij[&quot;datum&quot;], rij[&quot;categorie&quot;], &quot;€&quot;, rij[&quot;bedrag&quot;]]
+}
+zeg [Aantal uitgaven:&quot;, lengte van [rijen]]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -290,17 +281,16 @@ print(&quot;Aantal uitgaven:&quot;, len(rijen))</code></pre>
             <p>Met een woordenboek tel je bedragen op. get() geeft 0 als de categorie nog niet bestaat, zodat je veilig kunt optellen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>totalen = {}
-
-for rij in rijen:
-    bedrag = float(rij[&quot;bedrag&quot;])
-    categorie = rij[&quot;categorie&quot;]
-    totalen[categorie] = totalen.get(categorie, 0) + bedrag
-
-for categorie, bedrag in totalen.items():
-    print(f&quot;{categorie}: €{bedrag:.2f}&quot;)
-
-print(f&quot;Totaal: €{sum(totalen.values()):.2f}&quot;)</code></pre>
+            <pre><code>zet [totalen] op ({})
+voor elk [rij] in [rijen] {
+  zet [bedrag] op (float(rij[&quot;bedrag&quot;]))
+  zet [categorie] op (rij[&quot;categorie&quot;])
+  // totalen[categorie] = totalen.get(categorie, 0) + bedrag
+}
+// for categorie, bedrag in totalen.items():
+  zeg [f&quot;{categorie}: €{bedrag:.2f}]
+}
+zeg [f&quot;Totaal: €{sum(totalen.values()):.2f}]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -311,14 +301,12 @@ print(f&quot;Totaal: €{sum(totalen.values()):.2f}&quot;)</code></pre>
             <p>Installeer matplotlib met pip install matplotlib. Daarna maak je in drie regels een grafiek. plt.show() opent een venster met de grafiek.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>import matplotlib.pyplot as plt
-
-plt.bar(totalen.keys(), totalen.values(), color=&quot;#1f5eff&quot;)
-plt.title(&quot;Uitgaven per categorie&quot;)
-plt.ylabel(&quot;Euro&quot;)
-plt.xticks(rotation=30)
-plt.tight_layout()
-plt.show()</code></pre>
+            <pre><code>zet [score] op (0)
+herhaal (10) {
+  beweeg (10) stappen
+  verander [score] met (1)
+}
+zeg [score]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -326,18 +314,17 @@ plt.show()</code></pre>
               <span class="step-num">Stap 5</span>
               <h3 class="step-title">Voeg een nieuwe uitgave toe</h3>
             </div>
-            <p>Vraag de gegevens met input() en schrijf één regel bij aan het bestand. Met mode &#39;a&#39; voeg je toe in plaats van te overschrijven.</p>
+            <p>Vraag de gegevens met vraag en schrijf één regel bij aan het bestand. Met mode &#39;a&#39; voeg je toe in plaats van te overschrijven.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>datum = input(&quot;Datum (JJJJ-MM-DD): &quot;)
-categorie = input(&quot;Categorie: &quot;)
-bedrag = float(input(&quot;Bedrag: &quot;))
-
-with open(&quot;uitgaven.csv&quot;, &quot;a&quot;, newline=&quot;&quot;, encoding=&quot;utf-8&quot;) as bestand:
-    schrijver = csv.writer(bestand)
-    schrijver.writerow([datum, categorie, bedrag])
-
-print(&quot;Toegevoegd!&quot;)</code></pre>
+            <pre><code>zet [datum] op (vraag [Datum (JJJJ-MM-DD):])
+zet [categorie] op (vraag [Categorie:])
+zet [bedrag] op (float(vraag (&quot;Bedrag: &quot;)))
+// with open(&quot;uitgaven.csv&quot;, &quot;a&quot;, newline=&quot;&quot;, encoding=&quot;utf-8&quot;) as bestand:
+  zet [schrijver] op (csv.writer(bestand))
+  // schrijver.writerow([datum, categorie, bedrag])
+}
+zeg [Toegevoegd!]</code></pre>
           </div>
           </article>
             </div>
@@ -345,7 +332,7 @@ print(&quot;Toegevoegd!&quot;)</code></pre>
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Gebruik Decimal in plaats van float als je met echt geld rekenen moet.</li><li>Maak een maandfilter met rij[&#39;datum&#39;].startswith(&#39;2026-11&#39;).</li><li>Bewaar een budget per categorie en kleur de balken rood als je eroverheen gaat.</li></ul>
+          <ul class="tips"><li>Teken eerst één voorbeeld uit met blokken.</li><li>Controleer het resultaat met een handmatig voorbeeld.</li></ul>
         </section>
         </div>
 

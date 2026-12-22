@@ -248,15 +248,18 @@
               <span class="step-num">Stap 1</span>
               <h3 class="step-title">Kies een patroon</h3>
             </div>
-            <p>Een eenvoudige functie bepaalt de kleur per vakje.</p>
+            <p>Een eenvoudige blok bepaalt de kleur per vakje.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>def kleur_voor(x, y):
-    if (x + y) % 3 == 0:
-        return &quot;#1f5eff&quot;
-    if (x * y) % 4 == 0:
-        return &quot;#ffd43b&quot;
-    return &quot;#ff6b4a&quot;</code></pre>
+            <pre><code>wanneer ik [kleur_voor] ontvang {
+  als (x + y) % 3 == 0 dan {
+    zend [#1f5eff]
+  }
+  als (x * y) % 4 == 0 dan {
+    zend [#ffd43b]
+  }
+  zend [#ff6b4a]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -267,19 +270,18 @@
             <p>SVG is tekst en werkt in elke browser.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>VAK = 40
-GROOTTE = 12
-
-delen = [f&#39;&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; width=&quot;{VAK * GROOTTE}&quot; height=&quot;{VAK * GROOTTE}&quot;&gt;&#39;]
-
-for y in range(GROOTTE):
-    for x in range(GROOTTE):
-        kleur = kleur_voor(x, y)
-        delen.append(
-            f&#39;&lt;rect x=&quot;{x * VAK}&quot; y=&quot;{y * VAK}&quot; width=&quot;{VAK}&quot; height=&quot;{VAK}&quot; fill=&quot;{kleur}&quot;/&gt;&#39;
-        )
-
-delen.append(&quot;&lt;/svg&gt;&quot;)</code></pre>
+            <pre><code>zet [VAK] op (40)
+zet [GROOTTE] op (12)
+zet [delen] op ([f&#39;&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; width=&quot;{VAK * GROOTTE}&quot; heigh)
+herhaal (GROOTTE) {
+  herhaal (GROOTTE) {
+    zet [kleur] op (kleur_voor(x, y))
+    // delen.append(
+      // f&#39;&lt;rect x=&quot;{x * VAK}&quot; y=&quot;{y * VAK}&quot; width=&quot;{VAK}&quot; height=&quot;{VAK}&quot; fill=&quot;{
+    // )
+  }
+}
+voeg [&lt;/svg&gt;] toe aan [delen]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -290,10 +292,12 @@ delen.append(&quot;&lt;/svg&gt;&quot;)</code></pre>
             <p>Open het resultaat daarna in je browser.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>from pathlib import Path
-
-Path(&quot;mozaiek.svg&quot;).write_text(&quot;&quot;.join(delen), encoding=&quot;utf-8&quot;)
-print(&quot;Klaar: open mozaiek.svg&quot;)</code></pre>
+            <pre><code>zet [score] op (0)
+herhaal (10) {
+  beweeg (10) stappen
+  verander [score] met (1)
+}
+zeg [score]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -304,15 +308,16 @@ print(&quot;Klaar: open mozaiek.svg&quot;)</code></pre>
             <p>Gebruik diagonalen en afstand tot het midden.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>import math
-
-def kleur_voor(x, y):
-    afstand = math.dist((x, y), (GROOTTE / 2, GROOTTE / 2))
-    if afstand &lt; 3:
-        return &quot;#ffd43b&quot;
-    if afstand &lt; 6:
-        return &quot;#ff6b4a&quot;
-    return &quot;#1f5eff&quot;</code></pre>
+            <pre><code>wanneer ik [kleur_voor] ontvang {
+  zet [afstand] op (math.dist((x, y), (GROOTTE / 2, GROOTTE / 2)))
+  als afstand &lt; 3 dan {
+    zend [#ffd43b]
+  }
+  als afstand &lt; 6 dan {
+    zend [#ff6b4a]
+  }
+  zend [#1f5eff]
+}</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -323,7 +328,12 @@ def kleur_voor(x, y):
             <p>Met tekst in de SVG maak je er een poster van.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>delen.insert(1, &#39;&lt;rect width=&quot;100%&quot; height=&quot;100%&quot; fill=&quot;#15150f&quot;/&gt;&#39;)</code></pre>
+            <pre><code>zet [score] op (0)
+herhaal (10) {
+  beweeg (10) stappen
+  verander [score] met (1)
+}
+zeg [score]</code></pre>
           </div>
           </article>
             </div>
@@ -331,7 +341,7 @@ def kleur_voor(x, y):
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Open de SVG in Chrome of Edge om te controleren of hij klopt.</li><li>Houd kleuren en groottes bovenaan als constanten.</li></ul>
+          <ul class="tips"><li>Bewaar een tussenversie van je script om te experimenteren.</li><li>Begin klein en vergroot je uiterlijk daarna.</li></ul>
         </section>
         </div>
 

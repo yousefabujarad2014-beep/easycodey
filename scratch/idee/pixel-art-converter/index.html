@@ -251,10 +251,9 @@
             <p>Pillow leest bijna elk beeldformaat.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>from PIL import Image
-
-foto = Image.open(&quot;foto.jpg&quot;).convert(&quot;RGB&quot;)
-print(foto.size)</code></pre>
+            <pre><code>wanneer 🟢 wordt aangeklikt
+zet [foto] op (Image.open(&quot;foto.jpg&quot;).convert(&quot;RGB&quot;))
+zeg [foto.size]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -265,11 +264,10 @@ print(foto.size)</code></pre>
             <p>Eerst verkleinen en daarna met nearest-neighbor vergroten geeft harde pixels.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>KLEIN = (64, 64)
-
-pixel = foto.resize(KLEIN, Image.Resampling.LANCZOS)
-pixel = pixel.resize((640, 640), Image.Resampling.NEAREST)
-pixel.save(&quot;pixel-art.png&quot;)</code></pre>
+            <pre><code>zet [KLEIN] op ((64, 64))
+zet [pixel] op (foto.resize(KLEIN, Image.Resampling.LANCZOS))
+zet [pixel] op (pixel.resize((640, 640), Image.Resampling.NEAREST))
+// pixel.save(&quot;pixel-art.png&quot;)</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -280,9 +278,9 @@ pixel.save(&quot;pixel-art.png&quot;)</code></pre>
             <p>Minder kleuren maken het resultaat grafischer.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>pixel = foto.resize(KLEIN).convert(&quot;P&quot;, palette=Image.Palette.ADAPTIVE, colors=16)
-pixel = pixel.resize((640, 640), Image.Resampling.NEAREST)
-pixel.convert(&quot;RGB&quot;).save(&quot;pixel-art.png&quot;)</code></pre>
+            <pre><code>zet [pixel] op (foto.resize(KLEIN).convert(&quot;P&quot;, palette=Image.Palette.ADAPTIVE, colors=1)
+zet [pixel] op (pixel.resize((640, 640), Image.Resampling.NEAREST))
+// pixel.convert(&quot;RGB&quot;).save(&quot;pixel-art.png&quot;)</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -293,10 +291,12 @@ pixel.convert(&quot;RGB&quot;).save(&quot;pixel-art.png&quot;)</code></pre>
             <p>Voeg een achtergrond en rand toe met ImageOps.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>from PIL import ImageOps
-
-pixel = ImageOps.expand(pixel.convert(&quot;RGB&quot;), border=24, fill=&quot;#15150f&quot;)
-pixel.save(&quot;pixel-poster.png&quot;)</code></pre>
+            <pre><code>zet [score] op (0)
+herhaal (10) {
+  beweeg (10) stappen
+  verander [score] met (1)
+}
+zeg [score]</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -307,9 +307,10 @@ pixel.save(&quot;pixel-poster.png&quot;)</code></pre>
             <p>Kleinere tussenstappen geven grovere pixels.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">scratch</span></div>
-            <pre><code>for grootte in (32, 48, 64, 96):
-    klein = foto.resize((grootte, grootte), Image.Resampling.LANCZOS)
-    klein.resize((640, 640), Image.Resampling.NEAREST).save(f&quot;pixel-{grootte}.png&quot;)</code></pre>
+            <pre><code>voor elk [grootte] in [(32, 48, 64, 96)] {
+  zet [klein] op (foto.resize((grootte, grootte), Image.Resampling.LANCZOS))
+  // klein.resize((640, 640), Image.Resampling.NEAREST).save(f&quot;pixel-{grootte
+}</code></pre>
           </div>
           </article>
             </div>
@@ -317,7 +318,7 @@ pixel.save(&quot;pixel-poster.png&quot;)</code></pre>
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Gebruik nearest-neighbor voor het vergroten, anders wordt het wazig.</li><li>Test met een foto met duidelijke vormen.</li></ul>
+          <ul class="tips"><li>Bewaar een tussenversie van je script om te experimenteren.</li><li>Begin klein en vergroot je uiterlijk daarna.</li></ul>
         </section>
         </div>
 
