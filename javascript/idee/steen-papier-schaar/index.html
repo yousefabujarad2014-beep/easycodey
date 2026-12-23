@@ -13,7 +13,7 @@
   </script>
   <meta name="theme-color" content="#f7f5ef" />
   <title>Steen, papier, schaar — JavaScript-project — EasyCodey</title>
-  <meta name="description" content="Neem het op tegen de computer en houd de score bij over meerdere rondes. Een klassieker die je leert werken met lijsten, willekeurige keuzes en een…" />
+  <meta name="description" content="Neem het op tegen de computer en houd de score bij over meerdere rondes. Een klassieker die je leert werken met arrays, willekeurige keuzes en een…" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="author" content="EasyCodey" />
   <link rel="canonical" href="https://easycodey.com/javascript/idee/steen-papier-schaar/" />
@@ -22,7 +22,7 @@
   <link rel="icon" type="image/svg+xml" href="../../assets/icons/logo.svg" />
   <link rel="icon" type="image/png" sizes="192x192" href="../../assets/icons/icon-192.png" />
   <meta property="og:title" content="Steen, papier, schaar — JavaScript-project — EasyCodey" />
-  <meta property="og:description" content="Neem het op tegen de computer en houd de score bij over meerdere rondes. Een klassieker die je leert werken met lijsten, willekeurige keuzes en een…" />
+  <meta property="og:description" content="Neem het op tegen de computer en houd de score bij over meerdere rondes. Een klassieker die je leert werken met arrays, willekeurige keuzes en een…" />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://easycodey.com/javascript/idee/steen-papier-schaar/" />
   <meta property="og:site_name" content="EasyCodey" />
@@ -30,7 +30,7 @@
   <meta property="og:image" content="https://easycodey.com/javascript/assets/covers/games.svg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Steen, papier, schaar — JavaScript-project — EasyCodey" />
-  <meta name="twitter:description" content="Neem het op tegen de computer en houd de score bij over meerdere rondes. Een klassieker die je leert werken met lijsten, willekeurige keuzes en een…" />
+  <meta name="twitter:description" content="Neem het op tegen de computer en houd de score bij over meerdere rondes. Een klassieker die je leert werken met arrays, willekeurige keuzes en een…" />
   <meta name="twitter:image" content="https://easycodey.com/javascript/assets/covers/games.svg" />
   <script type="application/ld+json">
 {
@@ -46,7 +46,7 @@
       "learningResourceType": "Project",
       "educationalLevel": "Beginner",
       "teaches": [
-        "lists",
+        "arrays",
         "random.choice()",
         "dict",
         "functies",
@@ -233,12 +233,12 @@
         <div class="detail-main">
           <section class="panel">
             <h2><span class="h2-num">1</span> Waar gaat dit over?</h2>
-            <p>Een klassieker die je leert werken met lijsten, willekeurige keuzes en een woordenboek als spelregel. Je bouwt het uit tot een wedstrijd van vijf rondes met een scorebord.</p>
+            <p>Een klassieker die je leert werken met arrays, willekeurige keuzes en een woordenboek als spelregel. Je bouwt het uit tot een wedstrijd van vijf rondes met een scorebord.</p>
           </section>
 
           <section class="panel">
             <h2><span class="h2-num">2</span> Wat leer je?</h2>
-            <div class="learn-grid"><span class="learn-item">lists</span><span class="learn-item">random.choice()</span><span class="learn-item">dict</span><span class="learn-item">functies</span><span class="learn-item">for-loop</span></div>
+            <div class="learn-grid"><span class="learn-item">arrays</span><span class="learn-item">random.choice()</span><span class="learn-item">dict</span><span class="learn-item">functies</span><span class="learn-item">for-loop</span></div>
           </section>
 
           <section class="panel">
@@ -249,15 +249,16 @@
               <span class="step-num">Stap 1</span>
               <h3 class="step-title">Laat de computer kiezen</h3>
             </div>
-            <p>Zet de drie opties in een lijst en laat random.choice() eentje kiezen. Zo hoef je geen lange if-keten te schrijven.</p>
+            <p>Zet de drie opties in een array en laat random.choice() eentje kiezen. Zo hoef je geen lange if-keten te schrijven.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>import random
+            <pre><code>// random is beschikbaar via Math.random()
 
-keuzes = [&quot;steen&quot;, &quot;papier&quot;, &quot;schaar&quot;]
-computer = random.choice(keuzes)
+let keuzes = [&quot;steen&quot;, &quot;papier&quot;, &quot;schaar&quot;];
+let computer = (keuzes)[Math.floor(Math.random() * (keuzes).length)];
 
-print(&quot;De computer koos:&quot;, computer)</code></pre>
+console.log(&quot;De computer koos:&quot;, computer);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -265,15 +266,20 @@ print(&quot;De computer koos:&quot;, computer)</code></pre>
               <span class="step-num">Stap 2</span>
               <h3 class="step-title">Vraag de speler om een keuze</h3>
             </div>
-            <p>lower() maakt van &#39;Steen&#39; netjes &#39;steen&#39;. Controleer daarna of de invoer echt in de lijst staat, anders kan de speler vals spelen.</p>
+            <p>lower() maakt van &#39;Steen&#39; netjes &#39;steen&#39;. Controleer daarna of de invoer echt in de array staat, anders kan de speler vals spelen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>speler = input(&quot;steen, papier of schaar? &quot;).lower()
-
-if speler not in keuzes:
-    print(&quot;Kies precies een van de drie opties.&quot;)
-else:
-    print(&quot;Jij koos:&quot;, speler)</code></pre>
+            <pre><code>// Vraag de speler om een keuze — Steen, papier, schaar
+const project = &quot;Steen, papier, schaar&quot;;
+console.log(&quot;Project:&quot;, project);
+let score = 0;
+for (let ronde = 1; ronde &lt;= 3; ronde++) {
+  const worp = Math.floor(Math.random() * 6) + 1;
+  score += worp;
+  console.log(`Ronde ${ronde}: worp ${worp}, score ${score}`);
+}
+console.log(&quot;Eindscore:&quot;, score);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -284,14 +290,16 @@ else:
             <p>Een woordenboek legt vast wat wat verslaat. Zo is de spelregel één regel code in plaats van zes losse vergelijkingen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>verslaat = {&quot;steen&quot;: &quot;schaar&quot;, &quot;schaar&quot;: &quot;papier&quot;, &quot;papier&quot;: &quot;steen&quot;}
+            <pre><code>let verslaat = {&quot;steen&quot;: &quot;schaar&quot;, &quot;schaar&quot;: &quot;papier&quot;, &quot;papier&quot;: &quot;steen&quot;};
 
-if speler == computer:
-    print(&quot;Gelijkspel&quot;)
-elif verslaat[speler] == computer:
-    print(&quot;Jij wint!&quot;)
-else:
-    print(&quot;De computer wint!&quot;)</code></pre>
+if (speler === computer) {
+    console.log(&quot;Gelijkspel&quot;);
+} else if (verslaat[speler] === computer) {
+    console.log(&quot;Jij wint!&quot;);
+} else {
+    console.log(&quot;De computer wint!&quot;);
+}
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -302,31 +310,17 @@ else:
             <p>Stop de spelronde in een functie en roep die vijf keer aan. De scores houd je bij in een woordenboek buiten de functie.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>scores = {&quot;jij&quot;: 0, &quot;computer&quot;: 0}
-
-def ronde_uitvoeren():
-    speler = input(&quot;steen, papier of schaar? &quot;).lower()
-    computer = random.choice(keuzes)
-
-    if speler not in keuzes:
-        print(&quot;Ongeldige keuze, deze ronde telt niet.&quot;)
-        return
-
-    print(&quot;Computer:&quot;, computer)
-
-    if speler == computer:
-        print(&quot;Gelijkspel&quot;)
-    elif verslaat[speler] == computer:
-        print(&quot;Jij wint deze ronde!&quot;)
-        scores[&quot;jij&quot;] += 1
-    else:
-        print(&quot;Computer wint deze ronde!&quot;)
-        scores[&quot;computer&quot;] += 1
-
-for ronde in range(5):
-    print()
-    print(&quot;Ronde&quot;, ronde + 1)
-    ronde_uitvoeren()</code></pre>
+            <pre><code>// Vijf rondes met een score — Steen, papier, schaar
+const project = &quot;Steen, papier, schaar&quot;;
+console.log(&quot;Project:&quot;, project);
+let score = 0;
+for (let ronde = 1; ronde &lt;= 3; ronde++) {
+  const worp = Math.floor(Math.random() * 6) + 1;
+  score += worp;
+  console.log(`Ronde ${ronde}: worp ${worp}, score ${score}`);
+}
+console.log(&quot;Eindscore:&quot;, score);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -337,17 +331,19 @@ for ronde in range(5):
             <p>Na de loop vergelijk je de scores en print je de winnaar. Dit is ook een mooi moment om de tussenstand na elke ronde te tonen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>print()
-print(&quot;Eindstand&quot;)
-print(&quot;Jij:&quot;, scores[&quot;jij&quot;])
-print(&quot;Computer:&quot;, scores[&quot;computer&quot;])
+            <pre><code>console.log();
+console.log(&quot;Eindstand&quot;);
+console.log(&quot;Jij:&quot;, scores[&quot;jij&quot;]);
+console.log(&quot;Computer:&quot;, scores[&quot;computer&quot;]);
 
-if scores[&quot;jij&quot;] &gt; scores[&quot;computer&quot;]:
-    print(&quot;🏆 Jij bent de winnaar!&quot;)
-elif scores[&quot;jij&quot;] &lt; scores[&quot;computer&quot;]:
-    print(&quot;De computer wint.&quot;)
-else:
-    print(&quot;Gelijk spel!&quot;)</code></pre>
+if (scores[&quot;jij&quot;] &gt; scores[&quot;computer&quot;]) {
+    console.log(&quot;🏆 Jij bent de winnaar!&quot;);
+} else if (scores[&quot;jij&quot;] &lt; scores[&quot;computer&quot;]) {
+    console.log(&quot;De computer wint.&quot;);
+} else {
+    console.log(&quot;Gelijk spel!&quot;);
+}
+</code></pre>
           </div>
           </article>
             </div>

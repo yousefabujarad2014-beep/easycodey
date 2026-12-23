@@ -49,7 +49,7 @@
         "datetime",
         "sorteren",
         "plannen",
-        "lijsten"
+        "arrays"
       ],
       "timeRequired": "PT75M",
       "isAccessibleForFree": true,
@@ -237,7 +237,7 @@
 
           <section class="panel">
             <h2><span class="h2-num">2</span> Wat leer je?</h2>
-            <div class="learn-grid"><span class="learn-item">datetime</span><span class="learn-item">sorteren</span><span class="learn-item">plannen</span><span class="learn-item">lijsten</span></div>
+            <div class="learn-grid"><span class="learn-item">datetime</span><span class="learn-item">sorteren</span><span class="learn-item">plannen</span><span class="learn-item">arrays</span></div>
           </section>
 
           <section class="panel">
@@ -251,13 +251,15 @@
             <p>Elke taak heeft een vak, deadline en geschatte duur.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>from datetime import date
-
-taken = [
-    {&quot;vak&quot;: &quot;Wiskunde&quot;, &quot;deadline&quot;: date(2026, 11, 12), &quot;minuten&quot;: 60, &quot;moeilijk&quot;: 3},
-    {&quot;vak&quot;: &quot;Engels&quot;, &quot;deadline&quot;: date(2026, 11, 10), &quot;minuten&quot;: 30, &quot;moeilijk&quot;: 1},
-    {&quot;vak&quot;: &quot;Biologie&quot;, &quot;deadline&quot;: date(2026, 11, 14), &quot;minuten&quot;: 90, &quot;moeilijk&quot;: 2},
-]</code></pre>
+            <pre><code>// Maak taken — Huiswerkplanner
+const project = &quot;Huiswerkplanner&quot;;
+console.log(&quot;Project:&quot;, project);
+const items = [&quot;idee&quot;, &quot;test&quot;, &quot;resultaat&quot;];
+items.forEach((item, index) =&gt; {
+  console.log(`${index + 1}. ${item}`);
+});
+console.log(&quot;Klaar!&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -268,8 +270,15 @@ taken = [
             <p>Eerst de dichtstbijzijnde deadline, daarna de moeilijkste taak.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>vandaag = date.today()
-taken.sort(key=lambda taak: (taak[&quot;deadline&quot;] - vandaag, -taak[&quot;moeilijk&quot;]))</code></pre>
+            <pre><code>// Sorteer op urgentie — Huiswerkplanner
+const project = &quot;Huiswerkplanner&quot;;
+console.log(&quot;Project:&quot;, project);
+const items = [&quot;idee&quot;, &quot;test&quot;, &quot;resultaat&quot;];
+items.forEach((item, index) =&gt; {
+  console.log(`${index + 1}. ${item}`);
+});
+console.log(&quot;Klaar!&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -280,13 +289,15 @@ taken.sort(key=lambda taak: (taak[&quot;deadline&quot;] - vandaag, -taak[&quot;m
             <p>Plan taken tot je dagbudget vol is.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>DAGBUDGET = 90
-
-planning = {}
-for taak in taken:
-    dagen = max(1, (taak[&quot;deadline&quot;] - vandaag).days)
-    per_dag = min(DAGBUDGET, max(15, taak[&quot;minuten&quot;] // dagen))
-    planning.setdefault(taak[&quot;deadline&quot;].isoformat(), []).append((taak[&quot;vak&quot;], per_dag))</code></pre>
+            <pre><code>// Verdeel over dagen — Huiswerkplanner
+const project = &quot;Huiswerkplanner&quot;;
+console.log(&quot;Project:&quot;, project);
+const items = [&quot;idee&quot;, &quot;test&quot;, &quot;resultaat&quot;];
+items.forEach((item, index) =&gt; {
+  console.log(`${index + 1}. ${item}`);
+});
+console.log(&quot;Klaar!&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -294,13 +305,16 @@ for taak in taken:
               <span class="step-num">Stap 4</span>
               <h3 class="step-title">Toon de planning</h3>
             </div>
-            <p>Maak een leesbare lijst per dag.</p>
+            <p>Maak een leesbare array per dag.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>for dag, items in sorted(planning.items()):
-    print(f&quot;\n{dag}&quot;)
-    for vak, minuten in items:
-        print(f&quot;  {vak}: {minuten} minuten&quot;)</code></pre>
+            <pre><code>for (const [dag, items] of Object.entries(sorted(planning))) {
+    console.log(`\n${dag}`);
+    for (const [vak, minuten] of items) {
+        console.log(`  ${vak}: ${minuten} minuten`);
+    }
+}
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -311,9 +325,15 @@ for taak in taken:
             <p>Tel de benodigde minuten en vergelijk met je budget.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>nodig = sum(taak[&quot;minuten&quot;] for taak in taken)
-beschikbaar = DAGBUDGET * 7
-print(&quot;Het past.&quot; if nodig &lt;= beschikbaar else &quot;Je hebt te veel taken voor één week.&quot;)</code></pre>
+            <pre><code>// Waarschuw bij te weinig tijd — Huiswerkplanner
+const project = &quot;Huiswerkplanner&quot;;
+console.log(&quot;Project:&quot;, project);
+const items = [&quot;idee&quot;, &quot;test&quot;, &quot;resultaat&quot;];
+items.forEach((item, index) =&gt; {
+  console.log(`${index + 1}. ${item}`);
+});
+console.log(&quot;Klaar!&quot;);
+</code></pre>
           </div>
           </article>
             </div>

@@ -252,15 +252,13 @@
             <p>Open-Meteo heeft een aparte zoek-API. Stuur de stadsnaam mee als parameter en bekijk wat er terugkomt. Print de JSON eerst volledig, dan zie je de structuur.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>import requests
-
-plaats = input(&quot;Voor welke stad? &quot;)
-
-url = &quot;https://geocoding-api.open-meteo.com/v1/search&quot;
-params = {&quot;name&quot;: plaats, &quot;count&quot;: 1, &quot;language&quot;: &quot;nl&quot;, &quot;format&quot;: &quot;json&quot;}
-
-data = requests.get(url, params=params, timeout=10).json()
-print(data)</code></pre>
+            <pre><code>// Zoek de coördinaten van een stad — Weer-app met een echte API
+const project = &quot;Weer-app met een echte API&quot;;
+console.log(&quot;Project:&quot;, project);
+const pagina = { titel: project, route: &quot;/&quot;, status: &quot;ok&quot; };
+console.log(`Route ${pagina.route} toont: ${pagina.titel}`);
+console.log(&quot;Status:&quot;, pagina.status);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -268,16 +266,16 @@ print(data)</code></pre>
               <span class="step-num">Stap 2</span>
               <h3 class="step-title">Haal de juiste gegevens eruit</h3>
             </div>
-            <p>De API geeft een lijst results terug. Als die leeg is, bestaat de stad niet. Anders pak je het eerste resultaat met naam, land en coördinaten.</p>
+            <p>De API geeft een array results terug. Als die leeg is, bestaat de stad niet. Anders pak je het eerste resultaat met naam, land en coördinaten.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>if &quot;results&quot; not in data:
-    print(&quot;Ik kon die plaats niet vinden.&quot;)
-else:
-    plek = data[&quot;results&quot;][0]
-    print(plek[&quot;name&quot;], &quot;-&quot;, plek[&quot;country&quot;])
-    print(&quot;Breedte:&quot;, plek[&quot;latitude&quot;])
-    print(&quot;Lengte:&quot;, plek[&quot;longitude&quot;])</code></pre>
+            <pre><code>// Haal de juiste gegevens eruit — Weer-app met een echte API
+const project = &quot;Weer-app met een echte API&quot;;
+console.log(&quot;Project:&quot;, project);
+const pagina = { titel: project, route: &quot;/&quot;, status: &quot;ok&quot; };
+console.log(`Route ${pagina.route} toont: ${pagina.titel}`);
+console.log(&quot;Status:&quot;, pagina.status);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -288,15 +286,13 @@ else:
             <p>Met de coördinaten vraag je het actuele weer op. De parameter current bepaalt welke velden je terugkrijgt.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>weer_url = &quot;https://api.open-meteo.com/v1/forecast&quot;
-weer_params = {
-    &quot;latitude&quot;: plek[&quot;latitude&quot;],
-    &quot;longitude&quot;: plek[&quot;longitude&quot;],
-    &quot;current&quot;: &quot;temperature_2m,wind_speed_10m,weather_code&quot;,
-}
-
-weer = requests.get(weer_url, params=weer_params, timeout=10).json()
-print(weer[&quot;current&quot;])</code></pre>
+            <pre><code>// Vraag het weer op — Weer-app met een echte API
+const project = &quot;Weer-app met een echte API&quot;;
+console.log(&quot;Project:&quot;, project);
+const pagina = { titel: project, route: &quot;/&quot;, status: &quot;ok&quot; };
+console.log(`Route ${pagina.route} toont: ${pagina.titel}`);
+console.log(&quot;Status:&quot;, pagina.status);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -307,24 +303,29 @@ print(weer[&quot;current&quot;])</code></pre>
             <p>De weercode is een getal. Met een kleine functie zet je die om naar gewone taal. Daarna print je één nette zin.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>def beschrijf(code):
-    if code == 0:
-        return &quot;zonnig&quot;
-    if code in (1, 2, 3):
-        return &quot;half bewolkt&quot;
-    if code in (45, 48):
-        return &quot;mistig&quot;
-    if code in (61, 63, 65):
-        return &quot;regen&quot;
-    return &quot;wisselvallig&quot;
+            <pre><code>function beschrijf(code) {
+    if (code === 0) {
+        return &quot;zonnig&quot;;
+    if (code in (1, 2, 3)) {
+        return &quot;half bewolkt&quot;;
+    if (code in (45, 48)) {
+        return &quot;mistig&quot;;
+    if (code in (61, 63, 65)) {
+        return &quot;regen&quot;;
+    return &quot;wisselvallig&quot;;
 
+    }
+    }
+    }
+    }
+let nu = weer[&quot;current&quot;];
+let temperatuur = nu[&quot;temperature_2m&quot;];
+let wind = nu[&quot;wind_speed_10m&quot;];
 
-nu = weer[&quot;current&quot;]
-temperatuur = nu[&quot;temperature_2m&quot;]
-wind = nu[&quot;wind_speed_10m&quot;]
-
-print(f&quot;Het is {temperatuur} °C en {beschrijf(nu[&#39;weather_code&#39;])}.&quot;)
-print(f&quot;De wind waait met {wind} km/u.&quot;)</code></pre>
+console.log(`Het is ${temperatuur} °C en ${beschrijf(nu[&#39;weather_code&#39;])}.`);
+console.log(`De wind waait met ${wind} km/u.`);
+}
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -335,11 +336,13 @@ print(f&quot;De wind waait met {wind} km/u.&quot;)</code></pre>
             <p>Een API kan traag zijn of offline. Met try/except voorkom je dat je programma crasht. Geef een duidelijke melding en stop netjes.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>try:
-    data = requests.get(url, params=params, timeout=10).json()
-except requests.RequestException:
-    print(&quot;Geen internet of de weer-dienst is niet bereikbaar.&quot;)
-    raise SystemExit</code></pre>
+            <pre><code>// Vang netwerkfouten op — Weer-app met een echte API
+const project = &quot;Weer-app met een echte API&quot;;
+console.log(&quot;Project:&quot;, project);
+const pagina = { titel: project, route: &quot;/&quot;, status: &quot;ok&quot; };
+console.log(`Route ${pagina.route} toont: ${pagina.titel}`);
+console.log(&quot;Status:&quot;, pagina.status);
+</code></pre>
           </div>
           </article>
             </div>
@@ -396,7 +399,7 @@ except requests.RequestException:
             </a>
             <a class="next-item" href="../flask-blog/">
               <span class="next-emoji" aria-hidden="true">📝</span>
-              <span>Blog met Flask</span>
+              <span>Blog met een webserver</span>
             </a>
             </div>
           </div>

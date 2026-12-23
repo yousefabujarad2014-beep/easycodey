@@ -81,7 +81,7 @@ const PAIRS = {
   "Alles": ["All", "Tout"],
   "Alle projecten": ["All projects", "Tous les projets"],
   "Alle projecten — EasyCodey": ["All projects — EasyCodey", "Tous les projets — EasyCodey"],
-  "Alle Python-projecten": ["All Python projects", "Tous les projets Python"],
+  "Alle JavaScript-projecten": ["All JavaScript projects", "Tous les projets JavaScript"],
   "Home": ["Home", "Accueil"],
   "Startpagina": ["Home", "Accueil"],
   "Profiel": ["Profile", "Profil"],
@@ -137,9 +137,9 @@ const PAIRS = {
   "Alle tijden": ["All durations", "Toutes les durées"],
 
   /* --- home / projecten --- */
-  "161 Python-projecten, stap voor stap uitgelegd. Met voortgang, een programmeer-editor en een AI-coach.": ["161 Python projects explained step by step. With progress, a code editor and an AI coach.", "161 projets Python expliqués étape par étape. Avec progression, un éditeur de code et un coach IA."],
-  "161 Python-projecten, stap voor stap uitgelegd. Programmeer direct in je browser.": ["161 Python projects explained step by step. Code right in your browser.", "161 projets Python expliqués étape par étape. Codez directement dans votre navigateur."],
-  "Leer gratis Python met 161 projecten op EasyCodey.": ["Learn Python for free with 161 projects on EasyCodey.", "Apprenez Python gratuitement avec 161 projets sur EasyCodey."],
+  "161 JavaScript-projecten, stap voor stap uitgelegd. Met voortgang, een programmeer-editor en een AI-coach.": ["161 JavaScript projects explained step by step. With progress, a code editor and an AI coach.", "161 projets JavaScript expliqués étape par étape. Avec progression, un éditeur de code et un coach IA."],
+  "161 JavaScript-projecten, stap voor stap uitgelegd. Programmeer direct in je browser.": ["161 JavaScript projects explained step by step. Code right in your browser.", "161 projets JavaScript expliqués étape par étape. Codez directement dans votre navigateur."],
+  "Leer gratis JavaScript met 161 projecten op EasyCodey.": ["Learn JavaScript for free with 161 projects on EasyCodey.", "Apprenez JavaScript gratuitement avec 161 projets sur EasyCodey."],
   "Nieuw hier?": ["New here?", "Nouveau ici ?"],
   "Begin met één klein project.": ["Start with one small project.", "Commencez par un petit projet."],
   "Begin met een project": ["Start with a project", "Commencez par un projet"],
@@ -181,8 +181,8 @@ const PAIRS = {
   "📖 Bekijk de code": ["📖 View the code", "📖 Voir le code"],
   "🚀 Gebruik de code": ["🚀 Use the code", "🚀 Utiliser le code"],
   "🚀 Voer uit": ["🚀 Run", "🚀 Exécuter"],
-  "Python-uitvoer": ["Python output", "Sortie Python"],
-  "Python-ruimte": ["Python playground", "Espace Python"],
+  "JavaScript-uitvoer": ["JavaScript output", "Sortie JavaScript"],
+  "JavaScript-ruimte": ["JavaScript playground", "Espace JavaScript"],
   "Code-kleuren konden niet worden getekend.": ["Code colours could not be rendered.", "Les couleurs du code n'ont pas pu être affichées."],
   "Uitvoer verschijnt hier.": ["Output appears here.", "La sortie apparaît ici."],
   "(geen uitvoer)": ["(no output)", "(aucune sortie)"],
@@ -203,17 +203,17 @@ const PAIRS = {
   "Je code is gedownload.": ["Your code has been downloaded.", "Votre code a été téléchargé."],
   "Downloaden lukte niet. Controleer je internet en probeer opnieuw.": ["Download failed. Check your internet and try again.", "Échec du téléchargement. Vérifiez votre connexion et réessayez."],
 
-  /* --- python / editor --- */
-  "Python-uitvoer": ["Python output", "Sortie Python"],
-  "Python-ruimte": ["Python playground", "Espace Python"],
-  "Python wordt gedownload (eenmalig, ±10 MB)…": ["Python is downloading (once, ~10 MB)…", "Téléchargement de Python (une fois, ~10 Mo)…"],
-  "Python laden (eenmalig, ±10 MB)…": ["Loading Python (once, ~10 MB)…", "Chargement de Python (une fois, ~10 Mo)…"],
-  "Python kon niet worden gedownload. Probeer het later opnieuw.": ["Python could not be downloaded. Try again later.", "Python n'a pas pu être téléchargé. Réessayez plus tard."],
-  "Pyodide kon niet worden geladen.": ["Pyodide could not be loaded.", "Pyodide n'a pas pu être chargé."],
-  "Pyodide kon niet worden geladen. Controleer je internetverbinding.": ["Pyodide could not be loaded. Check your internet connection.", "Pyodide n'a pas pu être chargé. Vérifiez votre connexion Internet."],
-  "Python is klaar voor offline gebruik.": ["Python is ready for offline use.", "Python est prêt pour une utilisation hors ligne."],
-  "Python is al klaar voor offline gebruik.": ["Python is already ready for offline use.", "Python est déjà prêt pour une utilisation hors ligne."],
-  "Klaar: Python werkt nu ook zonder internet.": ["Done: Python now works offline too.", "Terminé : Python fonctionne aussi hors ligne."],
+  /* --- javascript / editor --- */
+  "JavaScript-uitvoer": ["JavaScript output", "Sortie JavaScript"],
+  "JavaScript-ruimte": ["JavaScript playground", "Espace JavaScript"],
+  "JavaScript wordt gedownload (eenmalig, ±10 MB)…": ["JavaScript is downloading (once, ~10 MB)…", "Téléchargement de JavaScript (une fois, ~10 Mo)…"],
+  "JavaScript laden (eenmalig, ±10 MB)…": ["Loading JavaScript (once, ~10 MB)…", "Chargement de JavaScript (une fois, ~10 Mo)…"],
+  "JavaScript kon niet worden gedownload. Probeer het later opnieuw.": ["JavaScript could not be downloaded. Try again later.", "JavaScript n'a pas pu être téléchargé. Réessayez plus tard."],
+  "JavaScript kon niet worden geladen.": ["JavaScript could not be loaded.", "JavaScript n'a pas pu être chargé."],
+  "JavaScript kon niet worden geladen. Controleer je internetverbinding.": ["JavaScript could not be loaded. Check your internet connection.", "JavaScript n'a pas pu être chargé. Vérifiez votre connexion Internet."],
+  "JavaScript is klaar voor offline gebruik.": ["JavaScript is ready for offline use.", "JavaScript est prêt pour une utilisation hors ligne."],
+  "JavaScript is al klaar voor offline gebruik.": ["JavaScript is already ready for offline use.", "JavaScript est déjà prêt pour une utilisation hors ligne."],
+  "Klaar: JavaScript werkt nu ook zonder internet.": ["Done: JavaScript now works offline too.", "Terminé : JavaScript fonctionne aussi hors ligne."],
   "Sneltoetsen voor code": ["Keyboard shortcuts for code", "Raccourcis clavier pour le code"],
   "Tekens in je editor": ["Characters in your editor", "Caractères dans votre éditeur"],
   "Weet je zeker dat je je code wilt wissen?": ["Are you sure you want to clear your code?", "Voulez-vous vraiment effacer votre code ?"],
@@ -299,7 +299,7 @@ const PAIRS = {
   "Groot EasyCodey-diploma": ["Large EasyCodey diploma", "Grand diplôme EasyCodey"],
   "Je grote diploma is klaar om te printen.": ["Your large diploma is ready to print.", "Votre grand diplôme est prêt à imprimer."],
   "Voor de oprichter en eigenaar van EasyCodey: voor het bouwen, beheren en blijven verbeteren van een gratis leerplek voor iedereen.": ["For the founder and owner of EasyCodey: for building, managing and continuously improving a free learning place for everyone.", "Pour le fondateur et propriétaire d'EasyCodey : pour construire, gérer et améliorer sans cesse un lieu d'apprentissage gratuit pour tous."],
-  "Je hebt 10 Python-projecten helemaal afgerond en laten zien dat je stap voor stap kunt bouwen, testen en verbeteren.": ["You have completed 10 Python projects and shown that you can build, test and improve step by step.", "Vous avez terminé 10 projets Python et montré que vous savez construire, tester et améliorer étape par étape."],
+  "Je hebt 10 JavaScript-projecten helemaal afgerond en laten zien dat je stap voor stap kunt bouwen, testen en verbeteren.": ["You have completed 10 JavaScript projects and shown that you can build, test and improve step by step.", "Vous avez terminé 10 projets JavaScript et montré que vous savez construire, tester et améliorer étape par étape."],
   "Diploma Bedrijfseigenaar": ["Business Owner Diploma", "Diplôme de propriétaire d'entreprise"],
   "EasyCodey-diploma": ["EasyCodey diploma", "Diplôme EasyCodey"],
   "Voortgang gewist.": ["Progress cleared.", "Progression effacée."],
@@ -368,7 +368,7 @@ const PAIRS = {
   "Alleen nodig als de server erom vraagt": ["Only needed if the server asks for it", "Uniquement si le serveur le demande"],
   "Leg deze stap simpeler uit.": ["Explain this step more simply.", "Expliquez cette étape plus simplement."],
   "Leg dit simpeler uit.": ["Explain this more simply.", "Expliquez cela plus simplement."],
-  "Leg uit hoe ik een begin maak met Python en wat ik nodig heb.": ["Explain how to get started with Python and what I need.", "Expliquez comment débuter avec Python et ce dont j'ai besoin."],
+  "Leg uit hoe ik een begin maak met JavaScript en wat ik nodig heb.": ["Explain how to get started with JavaScript and what I need.", "Expliquez comment débuter avec JavaScript et ce dont j'ai besoin."],
   "Waarom werkt deze code?": ["Why does this code work?", "Pourquoi ce code fonctionne-t-il ?"],
   "Waar moet ik op letten bij dit project?": ["What should I watch out for in this project?", "À quoi dois-je faire attention dans ce projet ?"],
   "Ik bedoelde iets anders.": ["I meant something else.", "Je voulais dire autre chose."],
@@ -422,10 +422,10 @@ const PAIRS = {
   "Deel je voortgang": ["Share your progress", "Partagez votre progression"],
   "Deel je diploma": ["Share your diploma", "Partagez votre diplôme"],
   "Doe mee met EasyCodey.": ["Join EasyCodey.", "Rejoignez EasyCodey."],
-  "EasyCodey — Leer Python door te bouwen": ["EasyCodey — Learn Python by building", "EasyCodey — Apprenez Python en créant"],
+  "EasyCodey — Leer JavaScript door te bouwen": ["EasyCodey — Learn JavaScript by building", "EasyCodey — Apprenez JavaScript en créant"],
   "Je voortgang, eigen projecten en editor-code staan klaar. Je coach is één tik weg.": ["Your progress, own projects and editor code are ready. Your coach is one tap away.", "Votre progression, vos projets et votre code sont prêts. Votre coach est à un clic."],
   "Rekenen en variabelen": ["Arithmetic and variables", "Calculs et variables"],
-  "Lijsten en sorteren": ["Lists and sorting", "Listes et tri"],
+  "Arrays en sorteren": ["Lists and sorting", "Listes et tri"],
   "Herhalen met een loop": ["Repeating with a loop", "Répéter avec une boucle"],
   "Een functie maken": ["Making a function", "Créer une fonction"],
   "Combineer functies, bestanden en externe bibliotheken.": ["Combine functions, files and external libraries.", "Combinez fonctions, fichiers et bibliothèques externes."],
@@ -435,14 +435,14 @@ const PAIRS = {
   "een verrassend beginnersproject": ["a surprising beginner project", "un projet débutant surprenant"],
   "Toon wachtwoord": ["Show password", "Afficher le mot de passe"],
 
-  /* --- foutmeldingen python --- */
+  /* --- foutmeldingen javascript --- */
   "Er ging iets mis": ["Something went wrong", "Une erreur s'est produite"],
   "De code is niet geldig (SyntaxError)": ["The code is not valid (SyntaxError)", "Le code n'est pas valide (SyntaxError)"],
-  "De regel is geen geldige Python (SyntaxError)": ["The line is not valid Python (SyntaxError)", "La ligne n'est pas du Python valide (SyntaxError)"],
+  "De regel is geen geldige JavaScript (SyntaxError)": ["The line is not valid JavaScript (SyntaxError)", "La ligne n'est pas du JavaScript valide (SyntaxError)"],
   "Haakje of aanhalingsteken vergeten (SyntaxError)": ["Missing bracket or quote (SyntaxError)", "Parenthèse ou guillemet manquant (SyntaxError)"],
   "De inspringing klopt niet (IndentationError)": ["The indentation is wrong (IndentationError)", "L'indentation est incorrecte (IndentationError)"],
   "Te veel inspringing (IndentationError)": ["Too much indentation (IndentationError)", "Trop d'indentation (IndentationError)"],
-  "Deze regel staat verder naar rechts dan Python verwacht.": ["This line is further right than Python expects.", "Cette ligne est plus à droite que prévu par Python."],
+  "Deze regel staat verder naar rechts dan JavaScript verwacht.": ["This line is further right than JavaScript expects.", "Cette ligne est plus à droite que prévu par JavaScript."],
   "Zet de regel eronder 4 spaties naar rechts. Gebruik spaties, geen tabs.": ["Indent the line below by 4 spaces. Use spaces, not tabs.", "Décalez la ligne suivante de 4 espaces. Utilisez des espaces, pas des tabulations."],
   "Gebruik altijd 4 spaties per niveau en meng geen tabs met spaties.": ["Always use 4 spaces per level and don't mix tabs with spaces.", "Utilisez toujours 4 espaces par niveau et ne mélangez pas tabulations et espaces."],
   "Haal de extra spaties weg, zodat de regel op dezelfde hoogte staat als de code eromheen.": ["Remove the extra spaces so the line lines up with the surrounding code.", "Supprimez les espaces supplémentaires pour aligner la ligne avec le code environnant."],
@@ -450,14 +450,14 @@ const PAIRS = {
   "Controleer dubbele punten, komma's, haakjes en aanhalingstekens. Let ook op een Nederlandse komma in plaats van een punt.": ["Check colons, commas, brackets and quotes. Also watch for a comma instead of a decimal point.", "Vérifiez les deux-points, virgules, crochets et guillemets. Attention aussi à une virgule à la place d'un point décimal."],
   "Tel de haakjes en aanhalingstekens op de genoemde regel. Elk haakje dat opengaat, moet ook weer dicht.": ["Count the brackets and quotes on the mentioned line. Every opening bracket must close again.", "Comptez les parenthèses et guillemets sur la ligne indiquée. Chaque ouverture doit être refermée."],
   "Kijk naar de regel die genoemd wordt en naar de regel erboven. Test daarna opnieuw.": ["Look at the mentioned line and the one above it. Then test again.", "Regardez la ligne indiquée et celle du dessus. Testez ensuite à nouveau."],
-  "Lees de laatste regel van de foutmelding. Daar staat meestal wat Python niet begrijpt.": ["Read the last line of the error. It usually says what Python does not understand.", "Lisez la dernière ligne de l'erreur. Elle indique généralement ce que Python ne comprend pas."],
+  "Lees de laatste regel van de foutmelding. Daar staat meestal wat JavaScript niet begrijpt.": ["Read the last line of the error. It usually says what JavaScript does not understand.", "Lisez la dernière ligne de l'erreur. Elle indique généralement ce que JavaScript ne comprend pas."],
   "Lees de laatste regel van de technische foutmelding. Kijk naar de genoemde regel en test daarna opnieuw.": ["Read the last line of the technical error. Look at the mentioned line and test again.", "Lisez la dernière ligne de l'erreur technique. Regardez la ligne indiquée et testez à nouveau."],
-  "Python kan deze regel niet lezen.": ["Python cannot read this line.", "Python ne peut pas lire cette ligne."],
-  "Er staat een teken of woord dat Python op deze plek niet verwacht. Kijk naar de regel zelf en naar de regel erboven.": ["There is a character or word Python does not expect here. Look at the line itself and the one above it.", "Il y a un caractère ou un mot que Python n'attend pas ici. Regardez la ligne et celle du dessus."],
+  "JavaScript kan deze regel niet lezen.": ["JavaScript cannot read this line.", "JavaScript ne peut pas lire cette ligne."],
+  "Er staat een teken of woord dat JavaScript op deze plek niet verwacht. Kijk naar de regel zelf en naar de regel erboven.": ["There is a character or word JavaScript does not expect here. Look at the line itself and the one above it.", "Il y a un caractère ou un mot que JavaScript n'attend pas ici. Regardez la ligne et celle du dessus."],
   "De soorten waarden kloppen niet (TypeError)": ["The value types do not match (TypeError)", "Les types de valeurs ne correspondent pas (TypeError)"],
   "Twee soorten waarden passen niet bij elkaar (TypeError)": ["Two kinds of values do not go together (TypeError)", "Deux types de valeurs ne vont pas ensemble (TypeError)"],
   "Tekst en getal opgeteld (TypeError)": ["Text and number added together (TypeError)", "Texte et nombre additionnés (TypeError)"],
-  "Je plakt tekst en een getal aan elkaar met +. Python wil dan aan beide kanten tekst.": ["You join text and a number with +. Python wants text on both sides.", "Vous concaténez du texte et un nombre avec +. Python veut du texte des deux côtés."],
+  "Je plakt tekst en een getal aan elkaar met +. JavaScript wil dan aan beide kanten tekst.": ["You join text and a number with +. JavaScript wants text on both sides.", "Vous concaténez du texte et un nombre avec +. JavaScript veut du texte des deux côtés."],
   "Dit is geen functie (TypeError)": ["This is not a function (TypeError)", "Ceci n'est pas une fonction (TypeError)"],
   "Deze functie hoort niet bij dit soort waarde (TypeError)": ["This function does not belong to this kind of value (TypeError)", "Cette fonction ne convient pas à ce type de valeur (TypeError)"],
   "Je gebruikt een functie die niet bij dit soort waarde hoort.": ["You are using a function that does not belong to this kind of value.", "Vous utilisez une fonction qui ne convient pas à ce type de valeur."],
@@ -468,7 +468,7 @@ const PAIRS = {
   "De waarde klopt niet (ValueError)": ["The value is wrong (ValueError)", "La valeur est incorrecte (ValueError)"],
   "Dit is geen getal (ValueError)": ["This is not a number (ValueError)", "Ceci n'est pas un nombre (ValueError)"],
   "Dit is geen kommagetal (ValueError)": ["This is not a decimal number (ValueError)", "Ceci n'est pas un nombre décimal (ValueError)"],
-  "Python kon de tekst niet omzetten naar een getal met float().": ["Python could not convert the text to a number with float().", "Python n'a pas pu convertir le texte en nombre avec float()."],
+  "JavaScript kon de tekst niet omzetten naar een getal met float().": ["JavaScript could not convert the text to a number with float().", "JavaScript n'a pas pu convertir le texte en nombre avec float()."],
   "Gebruik een punt in plaats van een komma, bijvoorbeeld `1.5`, of vervang eerst de komma door een punt.": ["Use a point instead of a comma, e.g. `1.5`, or replace the comma with a point first.", "Utilisez un point au lieu d'une virgule, par exemple `1.5`, ou remplacez d'abord la virgule par un point."],
   "Controleer wat de gebruiker invult of wat er in de variabele zit. Gebruik zo nodig try en except ValueError.": ["Check what the user enters or what is in the variable. Use try and except ValueError if needed.", "Vérifiez ce que l'utilisateur saisit ou ce que contient la variable. Utilisez try et except ValueError si nécessaire."],
   "Vraag alleen om een getal, of vang de fout op met try en except ValueError.": ["Only ask for a number, or catch the error with try and except ValueError.", "Demandez uniquement un nombre, ou interceptez l'erreur avec try et except ValueError."],
@@ -478,34 +478,34 @@ const PAIRS = {
   "Je gebruikt een variabele in een functie voordat je hem daar een waarde geeft.": ["You use a variable in a function before giving it a value there.", "Vous utilisez une variable dans une fonction avant de lui donner une valeur."],
   "Deze naam is voorbehouden voor de eigenaar van EasyCodey.": ["This name is reserved for the owner of EasyCodey.", "Ce nom est réservé au propriétaire d'EasyCodey."],
   "Niet aan deze naam toewijzen (SyntaxError)": ["Cannot assign to this name (SyntaxError)", "Impossible d'assigner ce nom (SyntaxError)"],
-  "Deze sleutel staat niet in de dictionary (KeyError)": ["This key is not in the dictionary (KeyError)", "Cette clé n'est pas dans le dictionnaire (KeyError)"],
-  "Je zoekt een sleutel op die niet in de dictionary staat.": ["You are looking up a key that is not in the dictionary.", "Vous cherchez une clé qui n'est pas dans le dictionnaire."],
-  "Controleer de spelling. Bij een lijst hoort `.append()`, bij tekst hoort bijvoorbeeld `.upper()`. Vraag EasyCoach als je twijfelt.": ["Check the spelling. A list uses `.append()`, text uses e.g. `.upper()`. Ask EasyCoach if in doubt.", "Vérifiez l'orthographe. Une liste utilise `.append()`, un texte utilise par exemple `.upper()`. Demandez à EasyCoach en cas de doute."],
+  "Deze sleutel staat niet in de object (KeyError)": ["This key is not in the object (KeyError)", "Cette clé n'est pas dans le dictionnaire (KeyError)"],
+  "Je zoekt een sleutel op die niet in de object staat.": ["You are looking up a key that is not in the object.", "Vous cherchez une clé qui n'est pas dans le dictionnaire."],
+  "Controleer de spelling. Bij een array hoort `.append()`, bij tekst hoort bijvoorbeeld `.upper()`. Vraag EasyCoach als je twijfelt.": ["Check the spelling. A list uses `.append()`, text uses e.g. `.upper()`. Ask EasyCoach if in doubt.", "Vérifiez l'orthographe. Une liste utilise `.append()`, un texte utilise par exemple `.upper()`. Demandez à EasyCoach en cas de doute."],
   "Deze functie bestaat niet voor dit soort waarde (AttributeError)": ["This function does not exist for this kind of value (AttributeError)", "Cette fonction n'existe pas pour ce type de valeur (AttributeError)"],
-  "Controleer de spelling. Bij een lijst hoort `.append()`, bij tekst bijvoorbeeld `.upper()`.": ["Check the spelling. A list uses `.append()`, text e.g. `.upper()`.", "Vérifiez l'orthographe. Une liste utilise `.append()`, un texte par exemple `.upper()`."],
+  "Controleer de spelling. Bij een array hoort `.append()`, bij tekst bijvoorbeeld `.upper()`.": ["Check the spelling. A list uses `.append()`, text e.g. `.upper()`.", "Vérifiez l'orthographe. Une liste utilise `.append()`, un texte par exemple `.upper()`."],
   "Die plek bestaat niet (IndexError)": ["That position does not exist (IndexError)", "Cette position n'existe pas (IndexError)"],
-  "Je vraagt een plek in een tekst of lijst die niet bestaat.": ["You ask for a position in a text or list that does not exist.", "Vous demandez une position dans un texte ou une liste qui n'existe pas."],
-  "Je vraagt een plek in een lijst die niet bestaat. Een lijst met 3 items heeft de plekken 0, 1 en 2.": ["You ask for a position in a list that does not exist. A list with 3 items has positions 0, 1 and 2.", "Vous demandez une position dans une liste qui n'existe pas. Une liste de 3 éléments a les positions 0, 1 et 2."],
-  "Gebruik `len(lijst)` om te zien hoeveel items er zijn. De hoogste plek is `len(lijst) - 1`.": ["Use `len(list)` to see how many items there are. The highest position is `len(list) - 1`.", "Utilisez `len(liste)` pour voir le nombre d'éléments. La position maximale est `len(liste) - 1`."],
+  "Je vraagt een plek in een tekst of array die niet bestaat.": ["You ask for a position in a text or list that does not exist.", "Vous demandez une position dans un texte ou une liste qui n'existe pas."],
+  "Je vraagt een plek in een array die niet bestaat. Een array met 3 items heeft de plekken 0, 1 en 2.": ["You ask for a position in a list that does not exist. A list with 3 items has positions 0, 1 and 2.", "Vous demandez une position dans une liste qui n'existe pas. Une liste de 3 éléments a les positions 0, 1 et 2."],
+  "Gebruik `len(array)` om te zien hoeveel items er zijn. De hoogste plek is `len(array) - 1`.": ["Use `len(list)` to see how many items there are. The highest position is `len(list) - 1`.", "Utilisez `len(liste)` pour voir le nombre d'éléments. La position maximale est `len(liste) - 1`."],
   "De functie roept zichzelf te vaak aan (RecursionError)": ["The function calls itself too often (RecursionError)", "La fonction s'appelle trop souvent (RecursionError)"],
   "Een functie blijft zichzelf aanroepen en stopt nooit.": ["A function keeps calling itself and never stops.", "Une fonction continue de s'appeler elle-même et ne s'arrête jamais."],
   "Deze module is niet gevonden (ModuleNotFoundError)": ["This module was not found (ModuleNotFoundError)", "Ce module est introuvable (ModuleNotFoundError)"],
-  "Python vindt een module of onderdeel niet.": ["Python cannot find a module or part of one.", "Python ne trouve pas un module ou une de ses parties."],
+  "JavaScript vindt een module of onderdeel niet.": ["JavaScript cannot find a module or part of one.", "JavaScript ne trouve pas un module ou une de ses parties."],
   "Het bestand is niet gevonden (FileNotFoundError)": ["The file was not found (FileNotFoundError)", "Le fichier est introuvable (FileNotFoundError)"],
   "Het bestand staat niet op de plek die je opgeeft.": ["The file is not at the location you specify.", "Le fichier n'est pas à l'emplacement indiqué."],
   "Het bestand staat niet op de plek die je opgeeft. Controleer de naam, de map en of je het bestand eerst hebt gemaakt.": ["The file is not at the location you specify. Check the name, folder and whether you created the file first.", "Le fichier n'est pas à l'emplacement indiqué. Vérifiez le nom, le dossier et si vous avez d'abord créé le fichier."],
-  "Controleer de naam en de map. In de browser heb je meestal geen echte bestanden: gebruik invoer of een lijst in je code.": ["Check the name and folder. In the browser you usually have no real files: use input or a list in your code.", "Vérifiez le nom et le dossier. Dans le navigateur, il n'y a généralement pas de vrais fichiers : utilisez une saisie ou une liste."],
+  "Controleer de naam en de map. In de browser heb je meestal geen echte bestanden: gebruik invoer of een array in je code.": ["Check the name and folder. In the browser you usually have no real files: use input or a list in your code.", "Vérifiez le nom et le dossier. Dans le navigateur, il n'y a généralement pas de vrais fichiers : utilisez une saisie ou une liste."],
   "Je deelt een getal door 0. Dat kan in de wiskunde niet.": ["You divide a number by 0. That is not possible in maths.", "Vous divisez un nombre par 0. C'est impossible en mathématiques."],
   "Je deelt door nul. Dat kan niet. Controleer de deler voordat je deelt.": ["You divide by zero. That is not possible. Check the divisor before dividing.", "Vous divisez par zéro. C'est impossible. Vérifiez le diviseur avant de diviser."],
   "Delen door nul kan niet (ZeroDivisionError)": ["Division by zero is not possible (ZeroDivisionError)", "La division par zéro est impossible (ZeroDivisionError)"],
   "Het programma gebruikt te veel geheugen (MemoryError)": ["The program uses too much memory (MemoryError)", "Le programme utilise trop de mémoire (MemoryError)"],
-  "Je maakt iets heel groots, bijvoorbeeld een lijst die steeds maar blijft groeien.": ["You are making something very large, e.g. a list that keeps growing.", "Vous créez quelque chose de très grand, par exemple une liste qui grossit sans cesse."],
-  "Maak de lijst kleiner of stop met herhalen zodra je klaar bent.": ["Make the list smaller or stop repeating once you are done.", "Réduisez la liste ou arrêtez de répéter une fois terminé."],
-  "Python stopte met een fout die niet in een standaardcategorie past.": ["Python stopped with an error that does not fit a standard category.", "Python s'est arrêté avec une erreur qui ne correspond à aucune catégorie standard."],
+  "Je maakt iets heel groots, bijvoorbeeld een array die steeds maar blijft groeien.": ["You are making something very large, e.g. a list that keeps growing.", "Vous créez quelque chose de très grand, par exemple une liste qui grossit sans cesse."],
+  "Maak de array kleiner of stop met herhalen zodra je klaar bent.": ["Make the list smaller or stop repeating once you are done.", "Réduisez la liste ou arrêtez de répéter une fois terminé."],
+  "JavaScript stopte met een fout die niet in een standaardcategorie past.": ["JavaScript stopped with an error that does not fit a standard category.", "JavaScript s'est arrêté avec une erreur qui ne correspond à aucune catégorie standard."],
   "Controleer of je de juiste functienaam gebruikt en of je geen variabele dezelfde naam hebt gegeven.": ["Check that you use the right function name and that no variable has the same name.", "Vérifiez que vous utilisez le bon nom de fonction et qu'aucune variable ne porte le même nom."],
   "Controleer de spelling en zet de regel waarin je de variabele maakt boven de regel waar je hem gebruikt.": ["Check the spelling and put the line where you create the variable above the line where you use it.", "Vérifiez l'orthographe et placez la ligne de création de la variable avant celle où vous l'utilisez."],
-  "Python kent een naam in je code nog niet. Meestal staat er een typfout, of je gebruikt de variabele te vroeg.": ["Python does not yet know a name in your code. Usually there is a typo or you use the variable too early.", "Python ne connaît pas encore un nom dans votre code. Il y a souvent une faute ou vous utilisez la variable trop tôt."],
-  "Python kent een naam niet. Meestal is de variabele nog niet gemaakt, staat er een typfout, of gebruik je hem vóór de regel waarin je hem maakt.": ["Python does not know a name. Usually the variable was not created yet, there is a typo, or you use it before the line that creates it.", "Python ne connaît pas un nom. Généralement, la variable n'a pas encore été créée, il y a une faute, ou vous l'utilisez avant sa création."],
+  "JavaScript kent een naam in je code nog niet. Meestal staat er een typfout, of je gebruikt de variabele te vroeg.": ["JavaScript does not yet know a name in your code. Usually there is a typo or you use the variable too early.", "JavaScript ne connaît pas encore un nom dans votre code. Il y a souvent une faute ou vous utilisez la variable trop tôt."],
+  "JavaScript kent een naam niet. Meestal is de variabele nog niet gemaakt, staat er een typfout, of gebruik je hem vóór de regel waarin je hem maakt.": ["JavaScript does not know a name. Usually the variable was not created yet, there is a typo, or you use it before the line that creates it.", "JavaScript ne connaît pas un nom. Généralement, la variable n'a pas encore été créée, il y a une faute, ou vous l'utilisez avant sa création."],
 
   /* --- eigenaar --- */
   "eigenaar": ["owner", "propriétaire"],
@@ -530,7 +530,7 @@ const PAIRS = {
   "Geen advertenties of trackers": ["No ads or trackers", "Pas de publicité ni de traceurs"],
   "Je gegevens blijven op dit apparaat": ["Your data stays on this device", "Vos données restent sur cet appareil"],
   "⌨ Programmeer zelf": ["⌨ Code yourself", "⌨ Codez vous-même"],
-  "▶ Probeer Python": ["▶ Try Python", "▶ Essayez Python"],
+  "▶ Probeer JavaScript": ["▶ Try JavaScript", "▶ Essayez JavaScript"],
   "⬇ Android-app": ["⬇ Android app", "⬇ Application Android"],
   "✉ Contact": ["✉ Contact", "✉ Contact"],
   "🔒 Privacy": ["🔒 Privacy", "🔒 Confidentialité"],
@@ -575,12 +575,12 @@ const PAIRS = {
   "Lees het privacybeleid": ["Read the privacy policy", "Lire la politique de confidentialité"],
   "Je eigen sleutel wordt alleen in deze browser bewaard. Zet de online coach uit als je liever volledig offline werkt. Op een gedeelde computer kun je de sleutel beter via een .env-bestand op de server zetten. Zie de README.": ["Your own key is only stored in this browser. Turn off the online coach if you prefer to work fully offline. On a shared computer it is better to set the key via a .env file on the server. See the README.", "Votre propre clé n'est enregistrée que dans ce navigateur. Désactivez le coach en ligne si vous préférez travailler entièrement hors ligne. Sur un ordinateur partagé, mieux vaut définir la clé via un fichier .env sur le serveur. Consultez le README."],
   "AI-idee maken": ["Create an AI idea", "Créer une idée IA"],
-  "Beschrijf kort wat je wilt maken. EasyCoach maakt een compleet project met uitleg, code en stappen. Het project wordt daarna in je eigen lijst opgeslagen.": ["Briefly describe what you want to make. EasyCoach creates a complete project with explanation, code and steps. It is then saved in your own list.", "Décrivez brièvement ce que vous voulez créer. EasyCoach crée un projet complet avec explication, code et étapes. Il est ensuite enregistré dans votre liste."],
+  "Beschrijf kort wat je wilt maken. EasyCoach maakt een compleet project met uitleg, code en stappen. Het project wordt daarna in je eigen array opgeslagen.": ["Briefly describe what you want to make. EasyCoach creates a complete project with explanation, code and steps. It is then saved in your own list.", "Décrivez brièvement ce que vous voulez créer. EasyCoach crée un projet complet avec explication, code et étapes. Il est ensuite enregistré dans votre liste."],
   "Wat wil je maken?": ["What do you want to make?", "Que voulez-vous créer ?"],
   "Beschikbare tijd": ["Available time", "Temps disponible"],
   "Project maken": ["Create project", "Créer le projet"],
   "Nog geen eigen projecten": ["No own projects yet", "Aucun projet personnel pour l'instant"],
-  "Geen lijst met ideeën.": ["No list of ideas.", "Aucune liste d'idées."],
+  "Geen array met ideeën.": ["No list of ideas.", "Aucune liste d'idées."],
   "Project gemaakt met AI.": ["Project created with AI.", "Projet créé avec l'IA."],
   "Project gemaakt met de offline coach.": ["Project created with the offline coach.", "Projet créé avec le coach hors ligne."],
   "EasyCoach schrijft het stappenplan…": ["EasyCoach is writing the step-by-step plan…", "EasyCoach rédige le plan étape par étape…"],
@@ -640,9 +640,9 @@ const PAIRS = {
     "Your difficult steps are not due yet. Come back later or view them all.",
     "Tes étapes difficiles ne sont pas encore dues. Reviens plus tard ou vois-les toutes."
   ],
-  "Er zijn nog geen lastige stappen. Voer code uit in de Python-ruimte; als een stap fout gaat, komt hij hier terecht.": [
-    "There are no difficult steps yet. Run code in the Python space; if a step fails, it will appear here.",
-    "Il n'y a pas encore d'étapes difficiles. Exécute du code dans l'espace Python ; si une étape échoue, elle apparaîtra ici."
+  "Er zijn nog geen lastige stappen. Voer code uit in de JavaScript-ruimte; als een stap fout gaat, komt hij hier terecht.": [
+    "There are no difficult steps yet. Run code in the JavaScript space; if a step fails, it will appear here.",
+    "Il n'y a pas encore d'étapes difficiles. Exécute du code dans l'espace JavaScript ; si une étape échoue, elle apparaîtra ici."
   ],
   "EasyCodey · gericht oefenen": ["EasyCodey · focused practice", "EasyCodey · entraînement ciblé"],
   "Voortgang van deze oefensessie": ["Progress in this session", "Progression de cette séance"],
@@ -668,15 +668,15 @@ const PAIRS = {
   "later": ["later", "plus tard"],
   "lastig": ["hard", "difficile"],
   "Lastige stappen gedownload.": ["Difficult steps downloaded.", "Étapes difficiles téléchargées."],
-  "Lastige stap overwonnen! Hij verdwijnt uit je lijst.": ["Difficult step conquered! It is removed from your list.", "Étape difficile vaincue ! Elle est retirée de ta liste."],
+  "Lastige stap overwonnen! Hij verdwijnt uit je array.": ["Difficult step conquered! It is removed from your list.", "Étape difficile vaincue ! Elle est retirée de ta liste."],
   "Goed gedaan! Deze stap komt later nog eens terug.": ["Well done! This step will return later.", "Bien joué ! Cette étape reviendra plus tard."],
   "Deze stap staat nu bij je lastige stappen.": ["This step is now in your difficult steps.", "Cette étape est maintenant dans tes étapes difficiles."],
-  "Lijst met lastige stappen gewist.": ["Difficult steps list cleared.", "Liste des étapes difficiles effacée."],
+  "Array met lastige stappen gewist.": ["Difficult steps list cleared.", "Liste des étapes difficiles effacée."],
   "🎯 Oefen dit project": ["🎯 Practise this project", "🎯 Entraîne-toi sur ce projet"],
   "Voortgang per concept": ["Progress per concept", "Progression par concept"],
-  "Zo zie je welke onderdelen van Python al goed gaan en welke nog aandacht nodig hebben.": [
-    "See which Python topics are going well and which ones still need attention.",
-    "Vois quels sujets Python vont bien et lesquels nécessitent encore de l'attention."
+  "Zo zie je welke onderdelen van JavaScript al goed gaan en welke nog aandacht nodig hebben.": [
+    "See which JavaScript topics are going well and which ones still need attention.",
+    "Vois quels sujets JavaScript vont bien et lesquels nécessitent encore de l'attention."
   ],
   "Nog geen concepten gemeten. Begin met een project en vink stappen af.": [
     "No concepts measured yet. Start a project and tick off steps.",
@@ -692,13 +692,13 @@ const PAIRS = {
     "Everything that was hard is not due right now. Nice work!",
     "Tout ce qui était difficile n'est pas à revoir maintenant. Bravo !"
   ],
-  "Nog geen lastige stappen. Voer code uit in de Python-ruimte; een foutmelding zet de stap hier automatisch bij.": [
-    "No difficult steps yet. Run code in the Python space; an error adds the step here automatically.",
-    "Aucune étape difficile. Exécute du code dans l'espace Python ; une erreur ajoute l'étape ici automatiquement."
+  "Nog geen lastige stappen. Voer code uit in de JavaScript-ruimte; een foutmelding zet de stap hier automatisch bij.": [
+    "No difficult steps yet. Run code in the JavaScript space; an error adds the step here automatically.",
+    "Aucune étape difficile. Exécute du code dans l'espace JavaScript ; une erreur ajoute l'étape ici automatiquement."
   ],
   "Oefen nu": ["Practise now", "Entraîne-toi maintenant"],
-  "Exporteer lijst": ["Export list", "Exporter la liste"],
-  "Lijst wissen": ["Clear list", "Effacer la liste"],
+  "Exporteer array": ["Export list", "Exporter la liste"],
+  "Array wissen": ["Clear list", "Effacer la liste"],
 
   /* --- korte sessie, twee richtingen en samenvatting --- */
   "Tijd over in deze sessie": ["Time left in this session", "Temps restant dans cette séance"],
@@ -734,12 +734,12 @@ const PAIRS = {
   "Ik denk aan een getal tussen 1 en 100.": ["I'm thinking of a number between 1 and 100.", "Je pense à un nombre entre 1 et 100."],
   "Tip: begin in het midden (50) en halveer steeds.": ["Tip: start in the middle (50) and keep halving.", "Astuce : commencez au milieu (50) et divisez par deux à chaque fois."],
   "in je browser. De eerste keer wordt ongeveer 10 MB geladen.": ["in your browser. The first time, about 10 MB is loaded.", "dans votre navigateur. La première fois, environ 10 Mo sont chargés."],
-  ". De eerste keer wordt Python in je browser geladen\n        (ongeveer 10 MB). Je code wordt niet naar een server gestuurd.": [". The first time, Python is loaded in your browser (about 10 MB). Your code is not sent to a server.", ". La première fois, Python est chargé dans votre navigateur (environ 10 Mo). Votre code n'est pas envoyé à un serveur."],
+  ". De eerste keer wordt JavaScript in je browser geladen\n        (ongeveer 10 MB). Je code wordt niet naar een server gestuurd.": [". The first time, JavaScript is loaded in your browser (about 10 MB). Your code is not sent to a server.", ". La première fois, JavaScript est chargé dans votre navigateur (environ 10 Mo). Votre code n'est pas envoyé à un serveur."],
   "Bouw het echt.": ["Build it for real.", "Construisez-le pour de vrai."],
   "# Jij kiest, wij leggen uit.": ["# You choose, we explain.", "# Vous choisissez, nous expliquons."],
 
-  /* --- dagelijkse Python-uitdaging --- */
-  "Dagelijkse Python-uitdaging": ["Daily Python challenge", "Défi Python du jour"],
+  /* --- dagelijkse JavaScript-uitdaging --- */
+  "Dagelijkse JavaScript-uitdaging": ["Daily JavaScript challenge", "Défi JavaScript du jour"],
   "Elke dag één kleine puzzel. Antwoord en je leerserie groeit.": [
     "One small puzzle every day. Answer it and your streak grows.",
     "Une petite énigme chaque jour. Réponds et ta série grandit."
@@ -769,29 +769,29 @@ const PAIRS = {
   "Tekst aan elkaar": ["Joining text", "Coller du texte"],
   "Tellen met range": ["Counting with range", "Compter avec range"],
   "Hoe lang is de tekst?": ["How long is the text?", "Quelle est la longueur du texte ?"],
-  "Kies uit een lijst": ["Pick from a list", "Choisir dans une liste"],
+  "Kies uit een array": ["Pick from a list", "Choisir dans une liste"],
   "Als het groter is": ["If it is bigger", "Si c'est plus grand"],
   "De while-lus": ["The while loop", "La boucle while"],
-  "Opzoeken in een dictionary": ["Looking up in a dictionary", "Chercher dans un dictionnaire"],
+  "Opzoeken in een object": ["Looking up in a object", "Chercher dans un dictionnaire"],
   "Machten": ["Powers", "Puissances"],
   "Delen zonder rest": ["Division without remainder", "Division sans reste"],
   "Een functie met return": ["A function with return", "Une fonction avec return"],
   "En, of": ["And, or", "Et, ou"],
-  "Iets toevoegen aan een lijst": ["Adding to a list", "Ajouter à une liste"],
+  "Iets toevoegen aan een array": ["Adding to a list", "Ajouter à une liste"],
   "Alles in hoofdletters": ["All in capitals", "Tout en majuscules"],
-  "Een lijst sorteren": ["Sorting a list", "Trier une liste"],
-  "Een f-string": ["An f-string", "Une f-string"],
+  "Een array sorteren": ["Sorting a list", "Trier une liste"],
+  "Een template literal": ["An template literal", "Une template literal"],
   "De rest na delen": ["The remainder", "Le reste"],
   "Commentaar": ["Comments", "Commentaires"],
 
   /* --- dagelijkse puzzels: uitleg --- */
-  "Python doet eerst 3 * 4 = 12 en telt daarna 2 op. Het antwoord is 14.": [
-    "Python first does 3 * 4 = 12, then adds 2. The answer is 14.",
-    "Python fait d'abord 3 * 4 = 12, puis ajoute 2. La réponse est 14."
+  "JavaScript doet eerst 3 * 4 = 12 en telt daarna 2 op. Het antwoord is 14.": [
+    "JavaScript first does 3 * 4 = 12, then adds 2. The answer is 14.",
+    "JavaScript fait d'abord 3 * 4 = 12, puis ajoute 2. La réponse est 14."
   ],
-  "Met + plak je twee teksten aan elkaar. Samen wordt dat Python.": [
-    "With + you glue two texts together. Together they become Python.",
-    "Avec +, tu colles deux textes ensemble. Ensemble, ils forment Python."
+  "Met + plak je twee teksten aan elkaar. Samen wordt dat JavaScript.": [
+    "With + you glue two texts together. Together they become JavaScript.",
+    "Avec +, tu colles deux textes ensemble. Ensemble, ils forment JavaScript."
   ],
   "range(3) geeft 0, 1 en 2. Het getal 3 zelf zit er niet bij.": [
     "range(3) gives 0, 1 and 2. The number 3 itself is not included.",
@@ -801,7 +801,7 @@ const PAIRS = {
     "len() counts the characters. c, o, d and e are 4 characters together.",
     "len() compte les caractères. c, o, d et e font ensemble 4 caractères."
   ],
-  "Een lijst begint bij index 0. Index 1 is dus het tweede element: groen.": [
+  "Een array begint bij index 0. Index 1 is dus het tweede element: groen.": [
     "A list starts at index 0. Index 1 is therefore the second item: groen.",
     "Une liste commence à l'index 0. L'index 1 est donc le deuxième élément : groen."
   ],
@@ -833,7 +833,7 @@ const PAIRS = {
     "5 > 3 is true, but 2 > 4 is not. With and both must be true, so False.",
     "5 > 3 est vrai, mais 2 > 4 ne l'est pas. Avec and, les deux doivent être vrais, donc False."
   ],
-  "append(2) voegt er één getal aan toe. De lijst heeft daarna 2 elementen.": [
+  "append(2) voegt er één getal aan toe. De array heeft daarna 2 elementen.": [
     "append(2) adds one number. The list then has 2 items.",
     "append(2) ajoute un nombre. La liste a alors 2 éléments."
   ],
@@ -853,9 +853,9 @@ const PAIRS = {
     "% gives the remainder. 10 divided by 3 is 3 with remainder 1.",
     "% donne le reste. 10 divisé par 3 donne 3 avec un reste de 1."
   ],
-  "Een regel die met # begint is commentaar. Python slaat hem over.": [
-    "A line starting with # is a comment. Python skips it.",
-    "Une ligne qui commence par # est un commentaire. Python l'ignore."
+  "Een regel die met # begint is commentaar. JavaScript slaat hem over.": [
+    "A line starting with # is a comment. JavaScript skips it.",
+    "Une ligne qui commence par # est un commentaire. JavaScript l'ignore."
   ],
 
   /* --- XP, levels en badges --- */
@@ -917,14 +917,14 @@ const PAIRS = {
   "Een week volgehouden": ["A full week", "Une semaine entière"],
   "Zeven dagen na elkaar geoefend.": ["Practised seven days in a row.", "Tu t'es entraîné sept jours de suite."],
   "Vijf uitdagingen": ["Five challenges", "Cinq défis"],
-  "Vijf dagelijkse Python-uitdagingen opgelost.": [
-    "Five daily Python challenges solved.",
-    "Cinq défis Python du jour résolus."
+  "Vijf dagelijkse JavaScript-uitdagingen opgelost.": [
+    "Five daily JavaScript challenges solved.",
+    "Cinq défis JavaScript du jour résolus."
   ],
   "Twintig uitdagingen": ["Twenty challenges", "Vingt défis"],
-  "Twintig dagelijkse Python-uitdagingen opgelost.": [
-    "Twenty daily Python challenges solved.",
-    "Vingt défis Python du jour résolus."
+  "Twintig dagelijkse JavaScript-uitdagingen opgelost.": [
+    "Twenty daily JavaScript challenges solved.",
+    "Vingt défis JavaScript du jour résolus."
   ],
   "Eerste duel": ["First duel", "Premier duel"],
   "Je eerste snelheidsduel gespeeld.": ["You played your first speed duel.", "Tu as joué ton premier duel de vitesse."],
@@ -1076,9 +1076,9 @@ const PAIRS = {
     "A personal certificate you can print or share.",
     "Un certificat personnel que tu peux imprimer ou partager."
   ],
-  "De editor en Python in je browser blijven gratis, ook zonder Pro.": [
-    "The editor and Python in your browser stay free, even without Pro.",
-    "L'éditeur et Python dans ton navigateur restent gratuits, même sans Pro."
+  "De editor en JavaScript in je browser blijven gratis, ook zonder Pro.": [
+    "The editor and JavaScript in your browser stay free, even without Pro.",
+    "L'éditeur et JavaScript dans ton navigateur restent gratuits, même sans Pro."
   ],
   "De online betaalknop wordt binnenkort toegevoegd. Scan de QR of mail ons voor een persoonlijke toegangscode.": [
     "The online payment button is coming soon. Scan the QR code or email us for a personal access code.",
@@ -1316,7 +1316,7 @@ const PAIRS = {
   "Deze vriend": ["This friend", "Cet ami"],
   "Vriend toegevoegd.": ["Friend added.", "Ami ajouté."],
   "Vriend verwijderd.": ["Friend removed.", "Ami supprimé."],
-  "Deze vriend stond al in je lijst.": ["This friend was already in your list.", "Cet ami était déjà dans ta liste."],
+  "Deze vriend stond al in je array.": ["This friend was already in your list.", "Cet ami était déjà dans ta liste."],
   "Vriendcode gekopieerd.": ["Friend code copied.", "Code d'ami copié."],
   "Vriendcode:": ["Friend code:", "Code d'ami :"],
   "Kopieer code": ["Copy code", "Copier le code"],
@@ -1454,7 +1454,7 @@ const PAIRS = {
     "Le nombre n'est pas converti en texte."
   ],
   "De variabele score bestaat niet.": ["The variable score does not exist.", "La variable score n'existe pas."],
-  "print() kan alleen getallen tonen.": ["print() can only show numbers.", "print() ne peut afficher que des nombres."],
+  "console.log() kan alleen getallen tonen.": ["console.log() can only show numbers.", "console.log() ne peut afficher que des nombres."],
   "range() stopt net vóór het tweede getal.": [
     "range() stops just before the second number.",
     "range() s'arrête juste avant le deuxième nombre."
@@ -1463,25 +1463,25 @@ const PAIRS = {
   "Er ontbreekt een variabele in de lus.": ["A variable is missing in the loop.", "Il manque une variable dans la boucle."],
   "Er staat één = in plaats van ==.": ["There is one = instead of ==.", "Il y a un seul = au lieu de ==."],
   "De variabele score heeft de verkeerde naam.": ["The variable score has the wrong name.", "La variable score a le mauvais nom."],
-  "print() hoort buiten de if te staan.": ["print() should be outside the if.", "print() devrait être en dehors du if."],
+  "console.log() hoort buiten de if te staan.": ["console.log() should be outside the if.", "console.log() devrait être en dehors du if."],
   "De sleutel heeft een hoofdletter: Naam in plaats van naam.": [
     "The key has a capital letter: Naam instead of naam.",
     "La clé a une majuscule : Naam au lieu de naam."
   ],
-  "De dictionary is leeg.": ["The dictionary is empty.", "Le dictionnaire est vide."],
-  "print() kan geen dictionary tonen.": ["print() cannot show a dictionary.", "print() ne peut pas afficher un dictionnaire."],
+  "De object is leeg.": ["The object is empty.", "Le dictionnaire est vide."],
+  "console.log() kan geen object tonen.": ["console.log() cannot show a object.", "console.log() ne peut pas afficher un dictionnaire."],
   "De functie mist return.": ["The function is missing return.", "La fonction n'a pas de return."],
   "De optelling a + b is verkeerd.": ["The addition a + b is wrong.", "L'addition a + b est incorrecte."],
-  "print() hoort binnen de functie te staan.": [
-    "print() should be inside the function.",
-    "print() devrait être à l'intérieur de la fonction."
+  "console.log() hoort binnen de functie te staan.": [
+    "console.log() should be inside the function.",
+    "console.log() devrait être à l'intérieur de la fonction."
   ],
-  "Index 3 bestaat niet; de lijst heeft indexen 0, 1 en 2.": [
+  "Index 3 bestaat niet; de array heeft indexen 0, 1 en 2.": [
     "Index 3 does not exist; the list has indexes 0, 1 and 2.",
     "L'index 3 n'existe pas ; la liste a les index 0, 1 et 2."
   ],
-  "De lijst heeft te weinig kleuren.": ["The list has too few colours.", "La liste a trop peu de couleurs."],
-  "print() telt vanaf 1.": ["print() counts from 1.", "print() compte à partir de 1."],
+  "De array heeft te weinig kleuren.": ["The list has too few colours.", "La liste a trop peu de couleurs."],
+  "console.log() telt vanaf 1.": ["console.log() counts from 1.", "console.log() compte à partir de 1."],
   "De regel binnen de functie is niet ingesprongen.": [
     "The line inside the function is not indented.",
     "La ligne dans la fonction n'est pas indentée."
@@ -1493,7 +1493,7 @@ const PAIRS = {
     "La méthode s'appelle upper(), pas uppercase()."
   ],
   "Tekst kan niet in hoofdletters.": ["Text cannot be capitalised.", "Le texte ne peut pas être mis en majuscules."],
-  "Je moet print() vervangen.": ["You need to replace print().", "Tu dois remplacer print()."],
+  "Je moet console.log() vervangen.": ["You need to replace console.log().", "Tu dois remplacer console.log()."],
 
   /* --- instellingen, vrienden en rustiger startpagina --- */
   "Projecten": ["Projects", "Projets"],
@@ -1651,7 +1651,7 @@ const PATTERNS = [
   { re: /^(\d+) projecten helemaal afronden\.$/, en: "Complete $1 projects.", fr: "Terminez $1 projets." },
   { re: /^(\d+) projecten in hetzelfde niveau afronden\.$/, en: "Complete $1 projects at the same level.", fr: "Terminez $1 projets du même niveau." },
   { re: /^Rond (\d+) projecten in hetzelfde niveau af\.$/, en: "Complete $1 projects at the same level.", fr: "Réalisez $1 projets du même niveau." },
-  { re: /^(\d+) Python-projecten met uitleg, code en een stappenplan\.\s+Bewaar je voortgang, programmeer zelf in de browser en vraag de AI-coach om hulp\.$/, en: "$1 Python projects with explanations, code and a step-by-step plan. Save your progress, code yourself in the browser and ask the AI coach for help.", fr: "$1 projets Python avec des explications, du code et un plan étape par étape. Enregistrez votre progression, codez vous-même dans le navigateur et demandez de l'aide au coach IA." },
+  { re: /^(\d+) JavaScript-projecten met uitleg, code en een stappenplan\.\s+Bewaar je voortgang, programmeer zelf in de browser en vraag de AI-coach om hulp\.$/, en: "$1 JavaScript projects with explanations, code and a step-by-step plan. Save your progress, code yourself in the browser and ask the AI coach for help.", fr: "$1 projets JavaScript avec des explications, du code et un plan étape par étape. Enregistrez votre progression, codez vous-même dans le navigateur et demandez de l'aide au coach IA." },
   { re: /^(\d+) stappen$/, en: "$1 steps", fr: "$1 étapes" },
   { re: /^(\d+) projecten$/, en: "$1 projects", fr: "$1 projets" },
   { re: /^(\d+) keer$/, en: "$1 times", fr: "$1 fois" },

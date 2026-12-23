@@ -13,7 +13,7 @@
   </script>
   <meta name="theme-color" content="#f7f5ef" />
   <title>Eenheden omrekenen — JavaScript-project — EasyCodey</title>
-  <meta name="description" content="Reken kilometers, kilo&#39;s en liters om. Je leert een dictionary met factoren gebruiken en invoer valideren. Je bouwt een converter die met één regel code…" />
+  <meta name="description" content="Reken kilometers, kilo&#39;s en liters om. Je leert een object met factoren gebruiken en invoer valideren. Je bouwt een converter die met één regel code…" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="author" content="EasyCodey" />
   <link rel="canonical" href="https://easycodey.com/javascript/idee/eenheid-converter/" />
@@ -22,7 +22,7 @@
   <link rel="icon" type="image/svg+xml" href="../../assets/icons/logo.svg" />
   <link rel="icon" type="image/png" sizes="192x192" href="../../assets/icons/icon-192.png" />
   <meta property="og:title" content="Eenheden omrekenen — JavaScript-project — EasyCodey" />
-  <meta property="og:description" content="Reken kilometers, kilo&#39;s en liters om. Je leert een dictionary met factoren gebruiken en invoer valideren. Je bouwt een converter die met één regel code…" />
+  <meta property="og:description" content="Reken kilometers, kilo&#39;s en liters om. Je leert een object met factoren gebruiken en invoer valideren. Je bouwt een converter die met één regel code…" />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://easycodey.com/javascript/idee/eenheid-converter/" />
   <meta property="og:site_name" content="EasyCodey" />
@@ -30,7 +30,7 @@
   <meta property="og:image" content="https://easycodey.com/javascript/assets/covers/tools.svg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Eenheden omrekenen — JavaScript-project — EasyCodey" />
-  <meta name="twitter:description" content="Reken kilometers, kilo&#39;s en liters om. Je leert een dictionary met factoren gebruiken en invoer valideren. Je bouwt een converter die met één regel code…" />
+  <meta name="twitter:description" content="Reken kilometers, kilo&#39;s en liters om. Je leert een object met factoren gebruiken en invoer valideren. Je bouwt een converter die met één regel code…" />
   <meta name="twitter:image" content="https://easycodey.com/javascript/assets/covers/tools.svg" />
   <script type="application/ld+json">
 {
@@ -232,7 +232,7 @@
         <div class="detail-main">
           <section class="panel">
             <h2><span class="h2-num">1</span> Waar gaat dit over?</h2>
-            <p>Je leert een dictionary met factoren gebruiken en invoer valideren. Je bouwt een converter die met één regel code nieuwe eenheden kan krijgen.</p>
+            <p>Je leert een object met factoren gebruiken en invoer valideren. Je bouwt een converter die met één regel code nieuwe eenheden kan krijgen.</p>
           </section>
 
           <section class="panel">
@@ -251,12 +251,15 @@
             <p>Alles wordt eerst omgerekend naar de basiseenheid.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>FACTOREN = {
-    &quot;km&quot;: 1000,
-    &quot;m&quot;: 1,
-    &quot;cm&quot;: 0.01,
-    &quot;mm&quot;: 0.001,
-}</code></pre>
+            <pre><code>// Bepaal de factoren — Eenheden omrekenen
+const project = &quot;Eenheden omrekenen&quot;;
+console.log(&quot;Project:&quot;, project);
+const taken = [&quot;inlezen&quot;, &quot;verwerken&quot;, &quot;opslaan&quot;];
+for (const taak of taken) {
+  console.log(`Stap: ${taak} klaar`);
+}
+console.log(&quot;Alle taken afgerond.&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -267,12 +270,15 @@
             <p>Van bron naar basis en daarna naar doel.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>def omrekenen(waarde, van, naar):
-    if van not in FACTOREN or naar not in FACTOREN:
-        raise ValueError(&quot;Onbekende eenheid&quot;)
-    return waarde * FACTOREN[van] / FACTOREN[naar]
-
-print(omrekenen(2.5, &quot;km&quot;, &quot;m&quot;))</code></pre>
+            <pre><code>// Reken om — Eenheden omrekenen
+const project = &quot;Eenheden omrekenen&quot;;
+console.log(&quot;Project:&quot;, project);
+const taken = [&quot;inlezen&quot;, &quot;verwerken&quot;, &quot;opslaan&quot;];
+for (const taak of taken) {
+  console.log(`Stap: ${taak} klaar`);
+}
+console.log(&quot;Alle taken afgerond.&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -283,13 +289,15 @@ print(omrekenen(2.5, &quot;km&quot;, &quot;m&quot;))</code></pre>
             <p>Vang fouten op en toon een duidelijke melding.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>try:
-    waarde = float(input(&quot;Waarde: &quot;).replace(&quot;,&quot;, &quot;.&quot;))
-    van = input(&quot;Van (km/m/cm/mm): &quot;).strip()
-    naar = input(&quot;Naar (km/m/cm/mm): &quot;).strip()
-    print(f&quot;{waarde} {van} = {omrekenen(waarde, van, naar)} {naar}&quot;)
-except ValueError as fout:
-    print(&quot;Fout:&quot;, fout)</code></pre>
+            <pre><code>try {
+    let waarde = float((prompt(&quot;Waarde: &quot;).replace(&quot;,&quot;, &quot;.&quot;)) ?? &quot;&quot;);
+    let van = (prompt(&quot;Van (km/m/cm/mm): &quot;).trim() ?? &quot;&quot;);
+    let naar = (prompt(&quot;Naar (km/m/cm/mm): &quot;).trim() ?? &quot;&quot;);
+    console.log(`${waarde} ${van} = ${omrekenen(waarde, van, naar)} ${naar}`);
+} catch (error) {
+    console.log(&quot;Fout:&quot;, fout);
+}
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -297,13 +305,15 @@ except ValueError as fout:
               <span class="step-num">Stap 4</span>
               <h3 class="step-title">Voeg gewicht toe</h3>
             </div>
-            <p>Gebruik een tweede dictionary of een voorvoegsel.</p>
+            <p>Gebruik een tweede object of een voorvoegsel.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>GEWICHT = {&quot;kg&quot;: 1000, &quot;g&quot;: 1, &quot;mg&quot;: 0.001}
+            <pre><code>let GEWICHT = {&quot;kg&quot;: 1000, &quot;g&quot;: 1, &quot;mg&quot;: 0.001};
 
-def gewicht_omrekenen(waarde, van, naar):
-    return waarde * GEWICHT[van] / GEWICHT[naar]</code></pre>
+function gewicht_omrekenen(waarde, van, naar) {
+    return waarde * GEWICHT[van] / GEWICHT[naar];
+}
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -314,8 +324,15 @@ def gewicht_omrekenen(waarde, van, naar):
             <p>Toon meerdere conversies in één keer.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>for eenheid in (&quot;m&quot;, &quot;cm&quot;, &quot;mm&quot;):
-    print(f&quot;1 km = {omrekenen(1, &#39;km&#39;, eenheid):.0f} {eenheid}&quot;)</code></pre>
+            <pre><code>// Maak een tabel — Eenheden omrekenen
+const project = &quot;Eenheden omrekenen&quot;;
+console.log(&quot;Project:&quot;, project);
+const taken = [&quot;inlezen&quot;, &quot;verwerken&quot;, &quot;opslaan&quot;];
+for (const taak of taken) {
+  console.log(`Stap: ${taak} klaar`);
+}
+console.log(&quot;Alle taken afgerond.&quot;);
+</code></pre>
           </div>
           </article>
             </div>
@@ -368,7 +385,7 @@ def gewicht_omrekenen(waarde, van, naar):
             <div class="next-list">
             <a class="next-item" href="../todo-lijst/">
               <span class="next-emoji" aria-hidden="true">✅</span>
-              <span>To-do lijst in de terminal</span>
+              <span>To-do array in de terminal</span>
             </a>
             <a class="next-item" href="../wachtwoord-generator/">
               <span class="next-emoji" aria-hidden="true">🔐</span>

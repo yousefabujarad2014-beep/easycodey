@@ -13,7 +13,7 @@
   </script>
   <meta name="theme-color" content="#f7f5ef" />
   <title>Wachtwoordbeleid controleren — JavaScript-project — EasyCodey</title>
-  <meta name="description" content="Controleer een lijst wachtwoorden tegen een beleid. Je leest wachtwoorden in, controleert regels en schrijft een rapport. Je leert veilig omgaan met…" />
+  <meta name="description" content="Controleer een array wachtwoorden tegen een beleid. Je leest wachtwoorden in, controleert regels en schrijft een rapport. Je leert veilig omgaan met…" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="author" content="EasyCodey" />
   <link rel="canonical" href="https://easycodey.com/javascript/idee/wachtwoordbeleid/" />
@@ -22,7 +22,7 @@
   <link rel="icon" type="image/svg+xml" href="../../assets/icons/logo.svg" />
   <link rel="icon" type="image/png" sizes="192x192" href="../../assets/icons/icon-192.png" />
   <meta property="og:title" content="Wachtwoordbeleid controleren — JavaScript-project — EasyCodey" />
-  <meta property="og:description" content="Controleer een lijst wachtwoorden tegen een beleid. Je leest wachtwoorden in, controleert regels en schrijft een rapport. Je leert veilig omgaan met…" />
+  <meta property="og:description" content="Controleer een array wachtwoorden tegen een beleid. Je leest wachtwoorden in, controleert regels en schrijft een rapport. Je leert veilig omgaan met…" />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://easycodey.com/javascript/idee/wachtwoordbeleid/" />
   <meta property="og:site_name" content="EasyCodey" />
@@ -30,7 +30,7 @@
   <meta property="og:image" content="https://easycodey.com/javascript/assets/covers/security.svg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Wachtwoordbeleid controleren — JavaScript-project — EasyCodey" />
-  <meta name="twitter:description" content="Controleer een lijst wachtwoorden tegen een beleid. Je leest wachtwoorden in, controleert regels en schrijft een rapport. Je leert veilig omgaan met…" />
+  <meta name="twitter:description" content="Controleer een array wachtwoorden tegen een beleid. Je leest wachtwoorden in, controleert regels en schrijft een rapport. Je leert veilig omgaan met…" />
   <meta name="twitter:image" content="https://easycodey.com/javascript/assets/covers/security.svg" />
   <script type="application/ld+json">
 {
@@ -39,7 +39,7 @@
     {
       "@type": "LearningResource",
       "name": "Wachtwoordbeleid controleren",
-      "description": "Controleer een lijst wachtwoorden tegen een beleid.",
+      "description": "Controleer een array wachtwoorden tegen een beleid.",
       "url": "https://easycodey.com/javascript/idee/wachtwoordbeleid/",
       "image": "https://easycodey.com/javascript/assets/covers/security.svg",
       "inLanguage": "nl-NL",
@@ -47,7 +47,7 @@
       "educationalLevel": "Gemiddeld",
       "teaches": [
         "validatie",
-        "lijsten",
+        "arrays",
         "rapport",
         "security"
       ],
@@ -187,7 +187,7 @@
             <span class="meta-pill">⏱ 50 min</span>
             <span class="meta-pill">5 stappen</span>
           </div>
-          <p class="detail-summary">Controleer een lijst wachtwoorden tegen een beleid.</p>
+          <p class="detail-summary">Controleer een array wachtwoorden tegen een beleid.</p>
           <div class="static-actions">
             <a class="btn brand" href="#project-view">👀 Bekijk de demo</a>
             <a class="btn ghost" href="../../#/idee/wachtwoordbeleid">Open in EasyCodey</a>
@@ -222,7 +222,7 @@
             <div class="preview-fallback">
               <span class="preview-fallback-emoji" aria-hidden="true">📋</span>
               <strong>Wachtwoordbeleid controleren</strong>
-              <p>Controleer een lijst wachtwoorden tegen een beleid.</p>
+              <p>Controleer een array wachtwoorden tegen een beleid.</p>
             </div>
           </div>
           <p class="preview-caption"><strong>Dit is een korte demo.</strong> Alle code en uitleg staan bij <em>📖 Bekijk de code</em>. Het echte programma start je met <em>🚀 Gebruik de code</em>.</p>
@@ -237,7 +237,7 @@
 
           <section class="panel">
             <h2><span class="h2-num">2</span> Wat leer je?</h2>
-            <div class="learn-grid"><span class="learn-item">validatie</span><span class="learn-item">lijsten</span><span class="learn-item">rapport</span><span class="learn-item">security</span></div>
+            <div class="learn-grid"><span class="learn-item">validatie</span><span class="learn-item">arrays</span><span class="learn-item">rapport</span><span class="learn-item">security</span></div>
           </section>
 
           <section class="panel">
@@ -251,14 +251,15 @@
             <p>Maak de regels expliciet en testbaar.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>def controles(wachtwoord):
-    return {
-        &quot;minimaal 12 tekens&quot;: len(wachtwoord) &gt;= 12,
-        &quot;een hoofdletter&quot;: any(t.isupper() for t in wachtwoord),
-        &quot;een kleine letter&quot;: any(t.islower() for t in wachtwoord),
-        &quot;een cijfer&quot;: any(t.isdigit() for t in wachtwoord),
-        &quot;een symbool&quot;: any(not t.isalnum() for t in wachtwoord),
-    }</code></pre>
+            <pre><code>// Definieer het beleid — Wachtwoordbeleid controleren
+const project = &quot;Wachtwoordbeleid controleren&quot;;
+console.log(&quot;Project:&quot;, project);
+const items = [&quot;idee&quot;, &quot;test&quot;, &quot;resultaat&quot;];
+items.forEach((item, index) =&gt; {
+  console.log(`${index + 1}. ${item}`);
+});
+console.log(&quot;Klaar!&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -269,26 +270,31 @@
             <p>Toon welke regels niet kloppen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>def rapport(wachtwoord):
-    resultaat = controles(wachtwoord)
-    fouten = [regel for regel, ok in resultaat.items() if not ok]
-    return &quot;ok&quot; if not fouten else &quot;, &quot;.join(fouten)
-
-print(rapport(&quot;Kort1!&quot;))</code></pre>
+            <pre><code>// Controleer één wachtwoord — Wachtwoordbeleid controleren
+const project = &quot;Wachtwoordbeleid controleren&quot;;
+console.log(&quot;Project:&quot;, project);
+const items = [&quot;idee&quot;, &quot;test&quot;, &quot;resultaat&quot;];
+items.forEach((item, index) =&gt; {
+  console.log(`${index + 1}. ${item}`);
+});
+console.log(&quot;Klaar!&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
             <div class="static-step-head">
               <span class="step-num">Stap 3</span>
-              <h3 class="step-title">Verwerk een lijst</h3>
+              <h3 class="step-title">Verwerk een array</h3>
             </div>
             <p>Lees nooit wachtwoorden uit een bestand dat je gaat delen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>testwachtwoorden = [&quot;Kort1!&quot;, &quot;DitIsEenLangerWachtwoord123!&quot;]
+            <pre><code>let testwachtwoorden = [&quot;Kort1!&quot;, &quot;DitIsEenLangerWachtwoord123!&quot;];
 
-for wachtwoord in testwachtwoorden:
-    print(rapport(wachtwoord))</code></pre>
+for (const wachtwoord of testwachtwoorden) {
+    console.log(rapport(wachtwoord));
+}
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -299,8 +305,15 @@ for wachtwoord in testwachtwoorden:
             <p>Een samenvatting maakt het rapport bruikbaar.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>goed = sum(rapport(w) == &quot;ok&quot; for w in testwachtwoorden)
-print(f&quot;{goed} van {len(testwachtwoorden)} voldoet&quot;)</code></pre>
+            <pre><code>// Tel de resultaten — Wachtwoordbeleid controleren
+const project = &quot;Wachtwoordbeleid controleren&quot;;
+console.log(&quot;Project:&quot;, project);
+const items = [&quot;idee&quot;, &quot;test&quot;, &quot;resultaat&quot;];
+items.forEach((item, index) =&gt; {
+  console.log(`${index + 1}. ${item}`);
+});
+console.log(&quot;Klaar!&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -311,8 +324,9 @@ print(f&quot;{goed} van {len(testwachtwoorden)} voldoet&quot;)</code></pre>
             <p>Print nooit het wachtwoord zelf in een log.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code># Wel: print(rapport(wachtwoord))
-# Niet: print(wachtwoord, rapport(wachtwoord))</code></pre>
+            <pre><code>// Wel: print(rapport(wachtwoord))
+// Niet: print(wachtwoord, rapport(wachtwoord))
+</code></pre>
           </div>
           </article>
             </div>

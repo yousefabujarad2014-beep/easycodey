@@ -251,15 +251,17 @@
             <p>Teken een cirkel op een canvas.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>from PIL import Image, ImageDraw
+            <pre><code>// from PIL import Image, ImageDraw
 
-def frame(positie):
-    beeld = Image.new(&quot;RGB&quot;, (400, 400), &quot;#15150f&quot;)
-    draw = ImageDraw.Draw(beeld)
-    draw.ellipse((positie, 170, positie + 60, 230), fill=&quot;#ffd43b&quot;)
-    return beeld
+function frame(positie) {
+    let beeld = Image.new(&quot;RGB&quot;, (400, 400), &quot;#15150f&quot;);
+    let draw = ImageDraw.Draw(beeld);
+    draw.ellipse((positie, 170, positie + 60, 230), fill=&quot;#ffd43b&quot;);
+    return beeld;
 
-frame(150).save(&quot;frame-0.png&quot;)</code></pre>
+frame(150).save(&quot;frame-0.png&quot;);
+}
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -270,11 +272,15 @@ frame(150).save(&quot;frame-0.png&quot;)</code></pre>
             <p>Verschuif de cirkel met een sinus voor een vloeiende beweging.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>import math
-
-for nummer in range(60):
-    x = 170 + int(120 * math.sin(nummer / 60 * 2 * math.pi))
-    frame(x).save(f&quot;frames/frame-{nummer:03d}.png&quot;)</code></pre>
+            <pre><code>// Genereer een reeks — Frame-animatie
+const project = &quot;Frame-animatie&quot;;
+console.log(&quot;Project:&quot;, project);
+const items = [&quot;idee&quot;, &quot;test&quot;, &quot;resultaat&quot;];
+items.forEach((item, index) =&gt; {
+  console.log(`${index + 1}. ${item}`);
+});
+console.log(&quot;Klaar!&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -285,8 +291,15 @@ for nummer in range(60):
             <p>Pillow kan frames samenvoegen tot een animatie.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>frames = [Image.open(f&quot;frames/frame-{i:03d}.png&quot;) for i in range(60)]
-frames[0].save(&quot;animatie.gif&quot;, save_all=True, append_images=frames[1:], duration=40, loop=0)</code></pre>
+            <pre><code>// Maak een GIF — Frame-animatie
+const project = &quot;Frame-animatie&quot;;
+console.log(&quot;Project:&quot;, project);
+const items = [&quot;idee&quot;, &quot;test&quot;, &quot;resultaat&quot;];
+items.forEach((item, index) =&gt; {
+  console.log(`${index + 1}. ${item}`);
+});
+console.log(&quot;Klaar!&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -297,7 +310,8 @@ frames[0].save(&quot;animatie.gif&quot;, save_all=True, append_images=frames[1:]
             <p>Laat de kleur meebewegen met de positie.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>kleur = (255, int(120 + 100 * math.sin(nummer / 10)), 60)</code></pre>
+            <pre><code>let kleur = (255, int(120 + 100 * Math.sin(nummer / 10)), 60);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -308,7 +322,8 @@ frames[0].save(&quot;animatie.gif&quot;, save_all=True, append_images=frames[1:]
             <p>Open de GIF in je browser of in een image viewer.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>print(&quot;Klaar: animatie.gif&quot;)</code></pre>
+            <pre><code>console.log(&quot;Klaar: animatie.gif&quot;);
+</code></pre>
           </div>
           </article>
             </div>

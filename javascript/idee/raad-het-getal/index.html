@@ -47,10 +47,10 @@
       "educationalLevel": "Beginner",
       "teaches": [
         "random",
-        "input()",
+        "prompt()",
         "while",
-        "if / elif / else",
-        "f-strings"
+        "if / else if / else",
+        "template literals"
       ],
       "timeRequired": "PT30M",
       "isAccessibleForFree": true,
@@ -238,7 +238,7 @@
 
           <section class="panel">
             <h2><span class="h2-num">2</span> Wat leer je?</h2>
-            <div class="learn-grid"><span class="learn-item">random</span><span class="learn-item">input()</span><span class="learn-item">while</span><span class="learn-item">if / elif / else</span><span class="learn-item">f-strings</span></div>
+            <div class="learn-grid"><span class="learn-item">random</span><span class="learn-item">prompt()</span><span class="learn-item">while</span><span class="learn-item">if / else if / else</span><span class="learn-item">template literals</span></div>
           </section>
 
           <section class="panel">
@@ -247,15 +247,16 @@
           <article class="static-step" id="stap-1">
             <div class="static-step-head">
               <span class="step-num">Stap 1</span>
-              <h3 class="step-title">Laat Python een geheim getal kiezen</h3>
+              <h3 class="step-title">Laat JavaScript een geheim getal kiezen</h3>
             </div>
-            <p>Met de module random laat je Python willekeurig kiezen. Print het getal één keer tijdens het testen, zodat je weet of je code klopt. Daarna haal je die regel weer weg.</p>
+            <p>Met de module random laat je JavaScript willekeurig kiezen. Print het getal één keer tijdens het testen, zodat je weet of je code klopt. Daarna haal je die regel weer weg.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>import random
+            <pre><code>// random is beschikbaar via Math.random()
 
-geheim = random.randint(1, 100)
-print(&quot;Test: het geheime getal is&quot;, geheim)</code></pre>
+let geheim = (Math.floor(Math.random() * ((100) - (1) + 1)) + (1));
+console.log(&quot;Test: het geheime getal is&quot;, geheim);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -263,13 +264,14 @@ print(&quot;Test: het geheime getal is&quot;, geheim)</code></pre>
               <span class="step-num">Stap 2</span>
               <h3 class="step-title">Vraag de speler om een gok</h3>
             </div>
-            <p>input() geeft altijd tekst terug. Met int() maak je er een heel getal van. Test wat er gebeurt als je letters intypt — daar komen we later op terug.</p>
+            <p>prompt() geeft altijd tekst terug. Met int() maak je er een heel getal van. Test wat er gebeurt als je letters intypt — daar komen we later op terug.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>gok = input(&quot;Raad het getal tussen 1 en 100: &quot;)
-gok = int(gok)
+            <pre><code>let gok = (prompt(&quot;Raad het getal tussen 1 en 100: &quot;) ?? &quot;&quot;);
+gok = parseInt(gok, 10);
 
-print(&quot;Je koos&quot;, gok)</code></pre>
+console.log(&quot;Je koos&quot;, gok);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -277,15 +279,17 @@ print(&quot;Je koos&quot;, gok)</code></pre>
               <span class="step-num">Stap 3</span>
               <h3 class="step-title">Vergelijk en geef een hint</h3>
             </div>
-            <p>Vergelijk de gok met het geheime getal. Gebruik elif voor de tweede controle: zo wordt alleen de juiste tak uitgevoerd.</p>
+            <p>Vergelijk de gok met het geheime getal. Gebruik else if voor de tweede controle: zo wordt alleen de juiste tak uitgevoerd.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>if gok &lt; geheim:
-    print(&quot;Te laag!&quot;)
-elif gok &gt; geheim:
-    print(&quot;Te hoog!&quot;)
-else:
-    print(&quot;Goed geraden!&quot;)</code></pre>
+            <pre><code>if (gok &lt; geheim) {
+    console.log(&quot;Te laag!&quot;);
+} else if (gok &gt; geheim) {
+    console.log(&quot;Te hoog!&quot;);
+} else {
+    console.log(&quot;Goed geraden!&quot;);
+}
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -296,19 +300,22 @@ else:
             <p>Een while-loop blijft vragen stellen tot de speler wint. De teller pogingen houdt bij hoeveel gokken je nodig had. Met break stop je de loop.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>pogingen = 0
+            <pre><code>let pogingen = 0;
 
-while True:
-    gok = int(input(&quot;Jouw gok: &quot;))
-    pogingen += 1
+for (let __i = 0; __i &lt; 20; __i++) { // was: while true
+    let gok = int((prompt(&quot;Jouw gok: &quot;)) ?? &quot;&quot;);
+    pogingen += 1;
 
-    if gok &lt; geheim:
-        print(&quot;Te laag!&quot;)
-    elif gok &gt; geheim:
-        print(&quot;Te hoog!&quot;)
-    else:
-        print(f&quot;Goed! Je had {pogingen} pogingen nodig.&quot;)
-        break</code></pre>
+    if (gok &lt; geheim) {
+        console.log(&quot;Te laag!&quot;);
+    } else if (gok &gt; geheim) {
+        console.log(&quot;Te hoog!&quot;);
+    } else {
+        console.log(`Goed! Je had ${pogingen} pogingen nodig.`);
+        break;
+    }
+}
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -319,16 +326,19 @@ while True:
             <p>Als iemand &#39;abc&#39; typt, crasht int(). Met try en except vang je die fout op en vraag je opnieuw. Zo werkt je spel pas echt goed.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>def vraag_gok():
-    while True:
-        try:
-            return int(input(&quot;Jouw gok: &quot;))
-        except ValueError:
-            print(&quot;Dat is geen getal. Probeer opnieuw.&quot;)
+            <pre><code>function vraag_gok() {
+    for (let __i = 0; __i &lt; 20; __i++) { // was: while true
+        try {
+            return int((prompt(&quot;Jouw gok: &quot;)) ?? &quot;&quot;);
+        } catch (error) {
+            console.log(&quot;Dat is geen getal. Probeer opnieuw.&quot;);
 
-
-gok = vraag_gok()
-print(&quot;Je gokte:&quot;, gok)</code></pre>
+        }
+    }
+let gok = vraag_gok();
+console.log(&quot;Je gokte:&quot;, gok);
+}
+</code></pre>
           </div>
           </article>
             </div>

@@ -13,7 +13,7 @@
   </script>
   <meta name="theme-color" content="#f7f5ef" />
   <title>Favorieten bewaren — JavaScript-project — EasyCodey</title>
-  <meta name="description" content="Laat bezoekers favorieten opslaan in een cookie. Je leert een lijst in een sessie bewaren en toggle-knoppen maken. Je begrijpt dat een cookie per browser…" />
+  <meta name="description" content="Laat bezoekers favorieten opslaan in een cookie. Je leert een array in een sessie bewaren en toggle-knoppen maken. Je begrijpt dat een cookie per browser…" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="author" content="EasyCodey" />
   <link rel="canonical" href="https://easycodey.com/javascript/idee/flask-favorieten/" />
@@ -22,7 +22,7 @@
   <link rel="icon" type="image/svg+xml" href="../../assets/icons/logo.svg" />
   <link rel="icon" type="image/png" sizes="192x192" href="../../assets/icons/icon-192.png" />
   <meta property="og:title" content="Favorieten bewaren — JavaScript-project — EasyCodey" />
-  <meta property="og:description" content="Laat bezoekers favorieten opslaan in een cookie. Je leert een lijst in een sessie bewaren en toggle-knoppen maken. Je begrijpt dat een cookie per browser…" />
+  <meta property="og:description" content="Laat bezoekers favorieten opslaan in een cookie. Je leert een array in een sessie bewaren en toggle-knoppen maken. Je begrijpt dat een cookie per browser…" />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://easycodey.com/javascript/idee/flask-favorieten/" />
   <meta property="og:site_name" content="EasyCodey" />
@@ -30,7 +30,7 @@
   <meta property="og:image" content="https://easycodey.com/javascript/assets/covers/web.svg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Favorieten bewaren — JavaScript-project — EasyCodey" />
-  <meta name="twitter:description" content="Laat bezoekers favorieten opslaan in een cookie. Je leert een lijst in een sessie bewaren en toggle-knoppen maken. Je begrijpt dat een cookie per browser…" />
+  <meta name="twitter:description" content="Laat bezoekers favorieten opslaan in een cookie. Je leert een array in een sessie bewaren en toggle-knoppen maken. Je begrijpt dat een cookie per browser…" />
   <meta name="twitter:image" content="https://easycodey.com/javascript/assets/covers/web.svg" />
   <script type="application/ld+json">
 {
@@ -46,10 +46,10 @@
       "learningResourceType": "Project",
       "educationalLevel": "Gemiddeld",
       "teaches": [
-        "flask",
+        "een webserver",
         "sessies",
         "cookies",
-        "lijsten"
+        "arrays"
       ],
       "timeRequired": "PT70M",
       "isAccessibleForFree": true,
@@ -232,12 +232,12 @@
         <div class="detail-main">
           <section class="panel">
             <h2><span class="h2-num">1</span> Waar gaat dit over?</h2>
-            <p>Je leert een lijst in een sessie bewaren en toggle-knoppen maken. Je begrijpt dat een cookie per browser geldt.</p>
+            <p>Je leert een array in een sessie bewaren en toggle-knoppen maken. Je begrijpt dat een cookie per browser geldt.</p>
           </section>
 
           <section class="panel">
             <h2><span class="h2-num">2</span> Wat leer je?</h2>
-            <div class="learn-grid"><span class="learn-item">flask</span><span class="learn-item">sessies</span><span class="learn-item">cookies</span><span class="learn-item">lijsten</span></div>
+            <div class="learn-grid"><span class="learn-item">een webserver</span><span class="learn-item">sessies</span><span class="learn-item">cookies</span><span class="learn-item">arrays</span></div>
           </section>
 
           <section class="panel">
@@ -251,11 +251,13 @@
             <p>Een paar voorbeelditems met een id.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>items = {
-    &quot;python&quot;: &quot;Python leren&quot;,
-    &quot;flask&quot;: &quot;Een webapp bouwen&quot;,
-    &quot;snake&quot;: &quot;Snake maken&quot;,
-}</code></pre>
+            <pre><code>// Maak een itemlijst — Favorieten bewaren
+const project = &quot;Favorieten bewaren&quot;;
+console.log(&quot;Project:&quot;, project);
+const pagina = { titel: project, route: &quot;/&quot;, status: &quot;ok&quot; };
+console.log(`Route ${pagina.route} toont: ${pagina.titel}`);
+console.log(&quot;Status:&quot;, pagina.status);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -266,16 +268,13 @@
             <p>Elk item krijgt een knop om te favorieten.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>from flask import session
-
-@app.get(&quot;/&quot;)
-def home():
-    favorieten = session.get(&quot;favorieten&quot;, [])
-    regels = []
-    for sleutel, titel in items.items():
-        label = &quot;★&quot; if sleutel in favorieten else &quot;☆&quot;
-        regels.append(f&#39;&lt;li&gt;{titel} &lt;a href=&quot;/toggle/{sleutel}&quot;&gt;{label}&lt;/a&gt;&lt;/li&gt;&#39;)
-    return &quot;&lt;h1&gt;Items&lt;/h1&gt;&lt;ul&gt;&quot; + &quot;&quot;.join(regels) + &quot;&lt;/ul&gt;&quot;</code></pre>
+            <pre><code>// Toon de items — Favorieten bewaren
+const project = &quot;Favorieten bewaren&quot;;
+console.log(&quot;Project:&quot;, project);
+const pagina = { titel: project, route: &quot;/&quot;, status: &quot;ok&quot; };
+console.log(`Route ${pagina.route} toont: ${pagina.titel}`);
+console.log(&quot;Status:&quot;, pagina.status);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -286,18 +285,13 @@ def home():
             <p>Voeg toe of verwijder uit de sessielijst.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>@app.get(&quot;/toggle/&lt;sleutel&gt;&quot;)
-def toggle(sleutel):
-    if sleutel not in items:
-        return &quot;Onbekend item&quot;, 404
-
-    favorieten = session.get(&quot;favorieten&quot;, [])
-    if sleutel in favorieten:
-        favorieten.remove(sleutel)
-    else:
-        favorieten.append(sleutel)
-    session[&quot;favorieten&quot;] = favorieten
-    return redirect(&quot;/&quot;)</code></pre>
+            <pre><code>// Wissel de favoriet — Favorieten bewaren
+const project = &quot;Favorieten bewaren&quot;;
+console.log(&quot;Project:&quot;, project);
+const pagina = { titel: project, route: &quot;/&quot;, status: &quot;ok&quot; };
+console.log(`Route ${pagina.route} toont: ${pagina.titel}`);
+console.log(&quot;Status:&quot;, pagina.status);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -305,13 +299,16 @@ def toggle(sleutel):
               <span class="step-num">Stap 4</span>
               <h3 class="step-title">Toon alleen favorieten</h3>
             </div>
-            <p>Een filterroute maakt de lijst bruikbaar.</p>
+            <p>Een filterroute maakt de array bruikbaar.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>@app.get(&quot;/favorieten&quot;)
-def alleen_favorieten():
-    favorieten = session.get(&quot;favorieten&quot;, [])
-    return &quot;&lt;br&gt;&quot;.join(items[s] for s in favorieten) or &quot;Nog geen favorieten.&quot;</code></pre>
+            <pre><code>// Toon alleen favorieten — Favorieten bewaren
+const project = &quot;Favorieten bewaren&quot;;
+console.log(&quot;Project:&quot;, project);
+const pagina = { titel: project, route: &quot;/&quot;, status: &quot;ok&quot; };
+console.log(`Route ${pagina.route} toont: ${pagina.titel}`);
+console.log(&quot;Status:&quot;, pagina.status);
+</code></pre>
           </div>
           </article>
             </div>

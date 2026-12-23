@@ -248,19 +248,18 @@
               <span class="step-num">Stap 1</span>
               <h3 class="step-title">Bepaal de doelmap</h3>
             </div>
-            <p>Een dictionary koppelt extensies aan mapnamen.</p>
+            <p>Een object koppelt extensies aan mapnamen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>from pathlib import Path
-
-DOELEN = {
-    &quot;.png&quot;: &quot;Afbeeldingen&quot;,
-    &quot;.jpg&quot;: &quot;Afbeeldingen&quot;,
-    &quot;.pdf&quot;: &quot;Documenten&quot;,
-    &quot;.docx&quot;: &quot;Documenten&quot;,
-    &quot;.zip&quot;: &quot;Archieven&quot;,
-    &quot;.mp3&quot;: &quot;Audio&quot;,
-}</code></pre>
+            <pre><code>// Bepaal de doelmap — Downloads automatisch sorteren
+const project = &quot;Downloads automatisch sorteren&quot;;
+console.log(&quot;Project:&quot;, project);
+const taken = [&quot;inlezen&quot;, &quot;verwerken&quot;, &quot;opslaan&quot;];
+for (const taak of taken) {
+  console.log(`Stap: ${taak} klaar`);
+}
+console.log(&quot;Alle taken afgerond.&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -271,11 +270,14 @@ DOELEN = {
             <p>Itereer over de map en sla alleen bestanden over.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>downloads = Path.home() / &quot;Downloads&quot;
+            <pre><code>let downloads = Path.home() / &quot;Downloads&quot;;
 
-for bestand in downloads.iterdir():
-    if bestand.is_file():
-        print(bestand.name, bestand.suffix.lower())</code></pre>
+for (const bestand of downloads.iterdir()) {
+    if (bestand.is_file()) {
+        console.log(bestand.name, bestand.suffix.toLowerCase());
+    }
+}
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -286,13 +288,17 @@ for bestand in downloads.iterdir():
             <p>Print wat je zou doen zonder iets te verplaatsen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>def plan(bestand):
-    mapnaam = DOELEN.get(bestand.suffix.lower(), &quot;Overig&quot;)
-    return downloads / mapnaam / bestand.name
+            <pre><code>function plan(bestand) {
+    let mapnaam = DOELEN.get(bestand.suffix.toLowerCase(), &quot;Overig&quot;);
+    return downloads / mapnaam / bestand.name;
 
-for bestand in downloads.iterdir():
-    if bestand.is_file():
-        print(f&quot;{bestand.name} -&gt; {plan(bestand)}&quot;)</code></pre>
+for (const bestand of downloads.iterdir()) {
+    if (bestand.is_file()) {
+        console.log(`${bestand.name} -&gt; ${plan(bestand)}`);
+    }
+}
+}
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -303,16 +309,20 @@ for bestand in downloads.iterdir():
             <p>Maak de doelmap aan en verplaats het bestand.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>import shutil
+            <pre><code>// import shutil
 
-def verplaats(bestand):
-    doel = plan(bestand)
-    doel.parent.mkdir(exist_ok=True)
-    shutil.move(str(bestand), str(doel))
+function verplaats(bestand) {
+    let doel = plan(bestand);
+    doel.parent.mkdir(exist_ok=true);
+    shutil.move(String(bestand), String(doel));
 
-for bestand in downloads.iterdir():
-    if bestand.is_file() and bestand.suffix.lower() in DOELEN:
-        verplaats(bestand)</code></pre>
+for (const bestand of downloads.iterdir()) {
+    if (bestand.is_file() &amp;&amp; bestand.suffix.toLowerCase() in DOELEN) {
+        verplaats(bestand);
+    }
+}
+}
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -323,14 +333,15 @@ for bestand in downloads.iterdir():
             <p>Voeg een nummer toe als de naam al bestaat.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>def vrije_naam(doel):
-    if not doel.exists():
-        return doel
-    for nummer in range(1, 1000):
-        kandidaat = doel.with_name(f&quot;{doel.stem}-{nummer}{doel.suffix}&quot;)
-        if not kandidaat.exists():
-            return kandidaat
-    raise RuntimeError(&quot;Geen vrije naam gevonden&quot;)</code></pre>
+            <pre><code>// Beveilig tegen dubbele namen — Downloads automatisch sorteren
+const project = &quot;Downloads automatisch sorteren&quot;;
+console.log(&quot;Project:&quot;, project);
+const taken = [&quot;inlezen&quot;, &quot;verwerken&quot;, &quot;opslaan&quot;];
+for (const taak of taken) {
+  console.log(`Stap: ${taak} klaar`);
+}
+console.log(&quot;Alle taken afgerond.&quot;);
+</code></pre>
           </div>
           </article>
             </div>

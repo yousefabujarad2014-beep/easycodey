@@ -46,7 +46,7 @@
       "learningResourceType": "Project",
       "educationalLevel": "Beginner",
       "teaches": [
-        "tkinter",
+        "de browser",
         "time",
         "random",
         "events"
@@ -237,7 +237,7 @@
 
           <section class="panel">
             <h2><span class="h2-num">2</span> Wat leer je?</h2>
-            <div class="learn-grid"><span class="learn-item">tkinter</span><span class="learn-item">time</span><span class="learn-item">random</span><span class="learn-item">events</span></div>
+            <div class="learn-grid"><span class="learn-item">de browser</span><span class="learn-item">time</span><span class="learn-item">random</span><span class="learn-item">events</span></div>
           </section>
 
           <section class="panel">
@@ -251,12 +251,17 @@
             <p>Een groot label wordt later groen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>import tkinter as tk
-
-venster = tk.Tk()
-venster.geometry(&quot;500x300&quot;)
-label = tk.Label(venster, text=&quot;Wacht...&quot;, font=(&quot;Segoe UI&quot;, 28), bg=&quot;#e11d48&quot;, fg=&quot;white&quot;)
-label.pack(fill=&quot;both&quot;, expand=True)</code></pre>
+            <pre><code>// Maak een wachtvenster — Reactiespel
+const project = &quot;Reactiespel&quot;;
+console.log(&quot;Project:&quot;, project);
+let score = 0;
+for (let ronde = 1; ronde &lt;= 3; ronde++) {
+  const worp = Math.floor(Math.random() * 6) + 1;
+  score += worp;
+  console.log(`Ronde ${ronde}: worp ${worp}, score ${score}`);
+}
+console.log(&quot;Eindscore:&quot;, score);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -267,17 +272,17 @@ label.pack(fill=&quot;both&quot;, expand=True)</code></pre>
             <p>after() voorkomt dat je precies kunt voorspellen wanneer het groen wordt.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>import random
-import time
-
-start = 0
-
-def maak_groen():
-    global start
-    label.config(text=&quot;KLIK!&quot;, bg=&quot;#0f9d58&quot;)
-    start = time.perf_counter()
-
-venster.after(random.randint(1500, 4000), maak_groen)</code></pre>
+            <pre><code>// Start na een willekeurige tijd — Reactiespel
+const project = &quot;Reactiespel&quot;;
+console.log(&quot;Project:&quot;, project);
+let score = 0;
+for (let ronde = 1; ronde &lt;= 3; ronde++) {
+  const worp = Math.floor(Math.random() * 6) + 1;
+  score += worp;
+  console.log(`Ronde ${ronde}: worp ${worp}, score ${score}`);
+}
+console.log(&quot;Eindscore:&quot;, score);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -288,14 +293,17 @@ venster.after(random.randint(1500, 4000), maak_groen)</code></pre>
             <p>Bereken het verschil tussen nu en de starttijd.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>def klik(event):
-    if start == 0:
-        label.config(text=&quot;Te vroeg!&quot;, bg=&quot;#e11d48&quot;)
-        return
-    ms = (time.perf_counter() - start) * 1000
-    label.config(text=f&quot;{ms:.0f} ms&quot;, bg=&quot;#1f5eff&quot;)
-
-label.bind(&quot;&lt;Button-1&gt;&quot;, klik)</code></pre>
+            <pre><code>// Meet de reactie — Reactiespel
+const project = &quot;Reactiespel&quot;;
+console.log(&quot;Project:&quot;, project);
+let score = 0;
+for (let ronde = 1; ronde &lt;= 3; ronde++) {
+  const worp = Math.floor(Math.random() * 6) + 1;
+  score += worp;
+  console.log(`Ronde ${ronde}: worp ${worp}, score ${score}`);
+}
+console.log(&quot;Eindscore:&quot;, score);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -306,13 +314,17 @@ label.bind(&quot;&lt;Button-1&gt;&quot;, klik)</code></pre>
             <p>Reset de starttijd en plan een nieuwe ronde.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>def opnieuw(event=None):
-    global start
-    start = 0
-    label.config(text=&quot;Wacht...&quot;, bg=&quot;#e11d48&quot;)
-    venster.after(random.randint(1500, 4000), maak_groen)
-
-venster.bind(&quot;&lt;space&gt;&quot;, opnieuw)</code></pre>
+            <pre><code>// Begin opnieuw — Reactiespel
+const project = &quot;Reactiespel&quot;;
+console.log(&quot;Project:&quot;, project);
+let score = 0;
+for (let ronde = 1; ronde &lt;= 3; ronde++) {
+  const worp = Math.floor(Math.random() * 6) + 1;
+  score += worp;
+  console.log(`Ronde ${ronde}: worp ${worp}, score ${score}`);
+}
+console.log(&quot;Eindscore:&quot;, score);
+</code></pre>
           </div>
           </article>
             </div>

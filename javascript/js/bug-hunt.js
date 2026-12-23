@@ -1,190 +1,216 @@
-/* Bug-jacht: korte, gecureerde stukjes code met precies één duidelijke fout.
+/* Bug-jacht: korte, gecureerde stukjes JavaScript met precies één duidelijke fout.
    De leerling voert de code uit, vergelijkt de uitvoer met wat er moest komen,
    vraagt eventueel een hint en bekijkt daarna de oplossing. */
 
 export const BUG_HUNT = [
   {
-    id: "tekst-en-getal",
+    id: "tekst-en-variabele",
     duel: {
       question: "Wat is de fout?",
       options: [
-        "Het getal wordt niet omgezet naar tekst.",
-        "De variabele score bestaat niet.",
-        "print() kan alleen getallen tonen.",
+        "De variabelenaam staat tussen aanhalingstekens, dus JavaScript ziet het als tekst.",
+        "console.log() kan geen tekst tonen.",
+        "De variabele score bestaat niet."
       ]
     },
-    title: "De score die niet opgeteld wordt",
-    emoji: "🔢",
+    title: "De score die tekst werd",
+    emoji: "🔤",
     level: "Beginner",
-    intro: "Dit programma wil de score tonen, maar Python weigert. Voer het uit en kijk naar de fout.",
-    broken: `score = 10
-print("Score: " + score)`,
+    intro: "Dit programma wil de score tonen, maar de uitvoer klopt niet. Voer het uit en vergelijk.",
+    broken: `let score = 10;
+console.log("Score: " + "score");`,
     expected: "Score: 10",
-    hint: "Je plakt tekst aan een getal vast met +. Python wil dan twee stukjes tekst. Maak van het getal eerst tekst met str().",
-    fix: `score = 10
-print("Score: " + str(score))`,
-    explanation: "Met + voeg je twee teksten samen. str(score) maakt van het getal 10 de tekst \"10\"."
+    hint: "Kijk goed naar wat er na de + staat. Staat daar de variabele score of de tekst \"score\"?",
+    fix: `let score = 10;
+console.log("Score: " + score);`,
+    explanation: "Door aanhalingstekens rond score te zetten, maakt JavaScript er gewone tekst van. Zonder aanhalingstekens gebruik je de waarde van de variabele."
   },
   {
-    id: "range-einde",
+    id: "lus-telt-te-kort",
     duel: {
       question: "Wat is de fout?",
       options: [
-        "range() stopt net vóór het tweede getal.",
-        "De lus print alleen de eerste waarde.",
-        "Er ontbreekt een variabele in de lus.",
+        "De lus stopt bij 4 omdat de voorwaarde i < 5 gebruikt.",
+        "De lus begint bij het verkeerde getal.",
+        "console.log() mag niet in een for-lus staan."
       ]
     },
     title: "Eén getal te weinig",
-    emoji: "🔁",
+    emoji: "🔢",
     level: "Beginner",
-    intro: "De bedoeling is om 1 tot en met 5 te tonen. Er ontbreekt steeds één getal.",
-    broken: `for getal in range(1, 5):
-    print(getal)`,
+    intro: "De bedoeling is om 1 tot en met 5 te tonen. Er ontbreekt één getal.",
+    broken: `for (let i = 1; i < 5; i++) {
+  console.log(i);
+}`,
     expected: "1\n2\n3\n4\n5",
-    hint: "range(1, 5) stopt vóór 5. Het tweede getal is niet meegeteld.",
-    fix: `for getal in range(1, 6):
-    print(getal)`,
-    explanation: "range(start, stop) telt tot en met stop - 1. Wil je tot 5, gebruik dan range(1, 6)."
+    hint: "Met i < 5 stopt de lus zodra i gelijk is aan 5. Wat moet je gebruiken als 5 ook mee moet?",
+    fix: `for (let i = 1; i <= 5; i++) {
+  console.log(i);
+}`,
+    explanation: "De voorwaarde i < 5 is waar voor 1, 2, 3 en 4, maar niet voor 5. Met i <= 5 telt 5 ook mee."
   },
   {
-    id: "enkele-is",
+    id: "toewijzing-in-if",
     duel: {
       question: "Wat is de fout?",
       options: [
-        "Er staat één = in plaats van ==.",
+        "Er staat één = in plaats van ===, waardoor de waarde wordt toegewezen.",
         "De variabele score heeft de verkeerde naam.",
-        "print() hoort buiten de if te staan.",
+        "Een if-statement mag geen getallen vergelijken."
       ]
     },
-    title: "De vergelijking die niet klopt",
+    title: "De vergelijking die toewijst",
     emoji: "⚖️",
     level: "Beginner",
-    intro: "Het programma moet vertellen of de score hoog genoeg is. Python stopt meteen met een fout.",
-    broken: `score = 10
-if score = 10:
-    print("Geslaagd")`,
-    expected: "Geslaagd",
-    hint: "In een if vergelijk je met twee gelijktekens. Eén gelijkteken maakt een variabele.",
-    fix: `score = 10
-if score == 10:
-    print("Geslaagd")`,
-    explanation: "= betekent 'bewaar deze waarde'. == betekent 'is dit gelijk aan elkaar?'."
+    intro: "Dit programma moet 'Nog niet' tonen, maar het zegt 'Geslaagd'. Voer het uit en kijk goed.",
+    broken: `let score = 3;
+if (score = 10) {
+  console.log("Geslaagd");
+} else {
+  console.log("Nog niet");
+}`,
+    expected: "Nog niet",
+    hint: "Eén = geeft een nieuwe waarde aan een variabele. Om te vergelijken gebruik je ===.",
+    fix: `let score = 3;
+if (score === 10) {
+  console.log("Geslaagd");
+} else {
+  console.log("Nog niet");
+}`,
+    explanation: "Met = zet je score op 10. Met === controleer je of score gelijk is aan 10. Omdat score 3 is, is de vergelijking onwaar."
   },
   {
-    id: "hoofdletter-sleutel",
+    id: "verkeerde-index",
     duel: {
       question: "Wat is de fout?",
       options: [
-        "De sleutel heeft een hoofdletter: Naam in plaats van naam.",
-        "De dictionary is leeg.",
-        "print() kan geen dictionary tonen.",
+        "Index 3 bestaat niet; in een lijst van drie items zijn de indexen 0, 1 en 2.",
+        "De lijst heeft te weinig kleuren.",
+        "console.log() kan geen lijst-item tonen."
       ]
     },
-    title: "De sleutel met een hoofdletter",
-    emoji: "🔑",
+    title: "Voorbij het einde van de lijst",
+    emoji: "📋",
     level: "Beginner",
-    intro: "De naam staat in de dictionary, maar Python vindt hem niet. Let goed op hoofdletters.",
-    broken: `persoon = {"naam": "Mila"}
-print(persoon["Naam"])`,
-    expected: "Mila",
-    hint: "Sleutels zijn hoofdlettergevoelig. \"naam\" en \"Naam\" zijn twee verschillende sleutels.",
-    fix: `persoon = {"naam": "Mila"}
-print(persoon["naam"])`,
-    explanation: "Gebruik precies dezelfde sleutel als bij het maken van de dictionary."
+    intro: "De lijst heeft drie kleuren. Toch komt er niet 'blauw' uit. Tel de posities mee vanaf nul.",
+    broken: `const kleuren = ["rood", "groen", "blauw"];
+console.log(kleuren[3]);`,
+    expected: "blauw",
+    hint: "De eerste plek is 0, de tweede 1 en de derde 2. Welke index hoort dus bij 'blauw'?",
+    fix: `const kleuren = ["rood", "groen", "blauw"];
+console.log(kleuren[2]);`,
+    explanation: "JavaScript telt in arrays vanaf 0. 'rood' staat op 0, 'groen' op 1 en 'blauw' op 2."
   },
   {
     id: "vergeten-return",
     duel: {
       question: "Wat is de fout?",
       options: [
-        "De functie mist return.",
+        "De functie mist een return, dus ze geeft niets terug.",
         "De optelling a + b is verkeerd.",
-        "print() hoort binnen de functie te staan.",
+        "console.log() hoort binnen de functie te staan."
       ]
     },
     title: "De functie die niets teruggeeft",
     emoji: "📦",
     level: "Gemiddeld",
-    intro: "De functie rekent goed, maar de uitvoer is None. Ontdek waarom.",
-    broken: `def optellen(a, b):
-    resultaat = a + b
+    intro: "De functie rekent het antwoord uit, maar de uitvoer is undefined. Ontdek waarom.",
+    broken: `function optellen(a, b) {
+  const resultaat = a + b;
+}
 
-print(optellen(2, 3))`,
+console.log(optellen(2, 3));`,
     expected: "5",
     hint: "Een functie moet het resultaat teruggeven met return. Alleen berekenen is niet genoeg.",
-    fix: `def optellen(a, b):
-    resultaat = a + b
-    return resultaat
+    fix: `function optellen(a, b) {
+  const resultaat = a + b;
+  return resultaat;
+}
 
-print(optellen(2, 3))`,
-    explanation: "Zonder return geeft een functie None terug. Met return stuur je de waarde naar de plek waar je de functie aanroept."
+console.log(optellen(2, 3));`,
+    explanation: "Zonder return geeft een functie undefined terug. Met return stuur je de waarde naar de plek waar je de functie aanroept."
   },
   {
-    id: "lijst-index",
+    id: "hoofdletter-eigenschap",
     duel: {
       question: "Wat is de fout?",
       options: [
-        "Index 3 bestaat niet; de lijst heeft indexen 0, 1 en 2.",
-        "De lijst heeft te weinig kleuren.",
-        "print() telt vanaf 1.",
+        "De eigenschap heet naam met kleine letter, niet Naam met hoofdletter.",
+        "Het object is leeg.",
+        "console.log() kan geen object-eigenschap tonen."
       ]
     },
-    title: "Voorbij het einde van de lijst",
-    emoji: "📋",
+    title: "De eigenschap met een hoofdletter",
+    emoji: "🔎",
     level: "Beginner",
-    intro: "De lijst heeft drie kleuren. Toch geeft Python een fout. Tel de posities mee vanaf nul.",
-    broken: `kleuren = ["rood", "groen", "blauw"]
-print(kleuren[3])`,
-    expected: "blauw",
-    hint: "De eerste plek is 0, de tweede 1 en de derde 2. Index 3 bestaat niet in een lijst van drie.",
-    fix: `kleuren = ["rood", "groen", "blauw"]
-print(kleuren[2])`,
-    explanation: "Bij een lijst van drie items zijn de geldige indexen 0, 1 en 2."
+    intro: "De naam staat in het object, maar JavaScript vindt hem niet. Let goed op hoofdletters.",
+    broken: `const persoon = { naam: "Mila" };
+console.log(persoon.Naam);`,
+    expected: "Mila",
+    hint: "Eigenschapsnamen zijn hoofdlettergevoelig. naam en Naam zijn twee verschillende namen.",
+    fix: `const persoon = { naam: "Mila" };
+console.log(persoon.naam);`,
+    explanation: "Gebruik precies dezelfde naam als in het object. Omdat de eigenschap naam heet, moet je ook persoon.naam gebruiken."
   },
   {
-    id: "inspringen",
+    id: "break-te-vroeg",
     duel: {
       question: "Wat is de fout?",
       options: [
-        "De regel binnen de functie is niet ingesprongen.",
-        "De functienaam hallo is gereserveerd.",
-        "Er ontbreekt een dubbele punt.",
+        "De break staat te vroeg, waardoor de lus meteen stopt.",
+        "De while-voorwaarde is verkeerd.",
+        "De teller moet bij 0 beginnen."
       ]
     },
-    title: "De regel die buiten de functie valt",
-    emoji: "↪️",
-    level: "Beginner",
-    intro: "De functie zou Hallo moeten tonen, maar Python klaagt over de inspringing.",
-    broken: `def hallo():
-print("Hallo")`,
-    expected: "Hallo",
-    hint: "Alles wat bij de functie hoort, staat vier spaties verder naar rechts.",
-    fix: `def hallo():
-    print("Hallo")`,
-    explanation: "De regel binnen de functie moet ingesprongen staan. Vier spaties is de duidelijke gewoonte."
-  },
-  {
-    id: "verkeerde-methode",
-    duel: {
-      question: "Wat is de fout?",
-      options: [
-        "De methode heet upper(), niet uppercase().",
-        "Tekst kan niet in hoofdletters.",
-        "Je moet print() vervangen.",
-      ]
-    },
-    title: "De methode die niet bestaat",
-    emoji: "🔤",
+    title: "De lus die meteen stopt",
+    emoji: "🛑",
     level: "Gemiddeld",
-    intro: "Je wilt tekst in hoofdletters tonen. Python kent de methode niet.",
-    broken: `tekst = "easycodey"
-print(tekst.uppercase())`,
-    expected: "EasyCodey",
-    hint: "De juiste methode voor hoofdletters is upper(), niet uppercase().",
-    fix: `tekst = "easycodey"
-print(tekst.upper())`,
-    explanation: "upper() geeft een nieuwe tekst met alle letters in hoofdletters."
+    intro: "Dit programma zou 1, 2 en 3 moeten tonen. Maar er verschijnt niets. Waar gaat het mis?",
+    broken: `let teller = 1;
+while (true) {
+  break;
+  console.log(teller);
+  teller = teller + 1;
+  if (teller > 3) {
+    break;
+  }
+}`,
+    expected: "1\n2\n3",
+    hint: "Lees de lus van boven naar beneden. Wat gebeurt er op de allereerste regel binnen de lus?",
+    fix: `let teller = 1;
+while (true) {
+  console.log(teller);
+  teller = teller + 1;
+  if (teller > 3) {
+    break;
+  }
+}`,
+    explanation: "break stopt de lus meteen. Omdat break als eerste stond, werd de lus al gestopt voordat console.log kon draaien. De break moet pas komen als teller groter is dan 3."
+  },
+  {
+    id: "waarde-overschreven",
+    duel: {
+      question: "Wat is de fout?",
+      options: [
+        "De regel 'punten = 5' overschrijft de waarde voordat er 1 bij wordt opgeteld.",
+        "De variabele punten mag niet met let worden gemaakt.",
+        "console.log() kan geen berekening tonen."
+      ]
+    },
+    title: "De waarde die per ongeluk wordt overschreven",
+    emoji: "🧮",
+    level: "Beginner",
+    intro: "Dit programma zou Punten: 1 moeten tonen. Maar er komt een ander getal uit.",
+    broken: `let punten = 0;
+punten = 5;
+punten += 1;
+console.log("Punten: " + punten);`,
+    expected: "Punten: 1",
+    hint: "Kijk naar de volgorde van de regels. Welke regel maakt de vorige waarde kapot?",
+    fix: `let punten = 0;
+punten += 1;
+console.log("Punten: " + punten);`,
+    explanation: "De regel punten = 5 zet de waarde op 5 en maakt de eerdere 0 ongedaan. Daarna wordt er 1 bij opgeteld en krijg je 6. Door de verkeerde regel weg te halen, blijft punten += 1 bij 0 optellen."
   }
 ];
 

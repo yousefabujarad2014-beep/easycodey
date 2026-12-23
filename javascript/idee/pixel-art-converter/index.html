@@ -251,10 +251,15 @@
             <p>Pillow leest bijna elk beeldformaat.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>from PIL import Image
-
-foto = Image.open(&quot;foto.jpg&quot;).convert(&quot;RGB&quot;)
-print(foto.size)</code></pre>
+            <pre><code>// Open de foto — Pixel-art converter
+const project = &quot;Pixel-art converter&quot;;
+console.log(&quot;Project:&quot;, project);
+const items = [&quot;idee&quot;, &quot;test&quot;, &quot;resultaat&quot;];
+items.forEach((item, index) =&gt; {
+  console.log(`${index + 1}. ${item}`);
+});
+console.log(&quot;Klaar!&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -265,11 +270,12 @@ print(foto.size)</code></pre>
             <p>Eerst verkleinen en daarna met nearest-neighbor vergroten geeft harde pixels.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>KLEIN = (64, 64)
+            <pre><code>let KLEIN = (64, 64);
 
-pixel = foto.resize(KLEIN, Image.Resampling.LANCZOS)
-pixel = pixel.resize((640, 640), Image.Resampling.NEAREST)
-pixel.save(&quot;pixel-art.png&quot;)</code></pre>
+let pixel = foto.resize(KLEIN, Image.Resampling.LANCZOS);
+pixel = pixel.resize((640, 640), Image.Resampling.NEAREST);
+pixel.save(&quot;pixel-art.png&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -280,9 +286,10 @@ pixel.save(&quot;pixel-art.png&quot;)</code></pre>
             <p>Minder kleuren maken het resultaat grafischer.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>pixel = foto.resize(KLEIN).convert(&quot;P&quot;, palette=Image.Palette.ADAPTIVE, colors=16)
-pixel = pixel.resize((640, 640), Image.Resampling.NEAREST)
-pixel.convert(&quot;RGB&quot;).save(&quot;pixel-art.png&quot;)</code></pre>
+            <pre><code>let pixel = foto.resize(KLEIN).convert(&quot;P&quot;, palette=Image.Palette.ADAPTIVE, colors=16);
+pixel = pixel.resize((640, 640), Image.Resampling.NEAREST);
+pixel.convert(&quot;RGB&quot;).save(&quot;pixel-art.png&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -293,10 +300,11 @@ pixel.convert(&quot;RGB&quot;).save(&quot;pixel-art.png&quot;)</code></pre>
             <p>Voeg een achtergrond en rand toe met ImageOps.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>from PIL import ImageOps
+            <pre><code>// from PIL import ImageOps
 
-pixel = ImageOps.expand(pixel.convert(&quot;RGB&quot;), border=24, fill=&quot;#15150f&quot;)
-pixel.save(&quot;pixel-poster.png&quot;)</code></pre>
+let pixel = ImageOps.expand(pixel.convert(&quot;RGB&quot;), border=24, fill=&quot;#15150f&quot;);
+pixel.save(&quot;pixel-poster.png&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -307,9 +315,11 @@ pixel.save(&quot;pixel-poster.png&quot;)</code></pre>
             <p>Kleinere tussenstappen geven grovere pixels.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>for grootte in (32, 48, 64, 96):
-    klein = foto.resize((grootte, grootte), Image.Resampling.LANCZOS)
-    klein.resize((640, 640), Image.Resampling.NEAREST).save(f&quot;pixel-{grootte}.png&quot;)</code></pre>
+            <pre><code>for (const grootte of (32, 48, 64, 96)) {
+    let klein = foto.resize((grootte, grootte), Image.Resampling.LANCZOS);
+    klein.resize((640, 640), Image.Resampling.NEAREST).save(`pixel-${grootte}.png`);
+}
+</code></pre>
           </div>
           </article>
             </div>

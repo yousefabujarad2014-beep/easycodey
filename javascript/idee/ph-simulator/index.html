@@ -251,12 +251,16 @@
             <p>pH is het negatieve logaritme van de concentratie H+.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>import math
-
-def ph(concentratie):
-    if concentratie &lt;= 0:
-        raise ValueError(&quot;Concentratie moet positief zijn&quot;)
-    return -math.log10(concentratie)</code></pre>
+            <pre><code>// Bereken de pH — pH-simulator
+const project = &quot;pH-simulator&quot;;
+console.log(&quot;Project:&quot;, project);
+const waarden = [3, 7, 2, 9, 4, 5];
+const som = waarden.reduce((a, b) =&gt; a + b, 0);
+const gemiddelde = som / waarden.length;
+console.log(&quot;Waarden:&quot;, waarden.join(&quot;, &quot;));
+console.log(&quot;Gemiddelde:&quot;, gemiddelde);
+console.log(&quot;Maximum:&quot;, Math.max(...waarden));
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -267,16 +271,22 @@ def ph(concentratie):
             <p>Elk pH-bereik krijgt een eigen kleur.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>def kleur(pH):
-    if pH &lt; 3:
-        return &quot;rood&quot;
-    if pH &lt; 7:
-        return &quot;oranje&quot;
-    if pH == 7:
-        return &quot;groen&quot;
-    if pH &lt; 11:
-        return &quot;blauw&quot;
-    return &quot;paars&quot;</code></pre>
+            <pre><code>function kleur(pH) {
+    if (pH &lt; 3) {
+        return &quot;rood&quot;;
+    if (pH &lt; 7) {
+        return &quot;oranje&quot;;
+    if (pH === 7) {
+        return &quot;groen&quot;;
+    if (pH &lt; 11) {
+        return &quot;blauw&quot;;
+    return &quot;paars&quot;;
+    }
+    }
+    }
+    }
+}
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -287,8 +297,10 @@ def ph(concentratie):
             <p>Maagzuur, water en zeep hebben verschillende pH&#39;s.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>for naam, waarde in [(&quot;maagzuur&quot;, 0.01), (&quot;water&quot;, 1e-7), (&quot;zeep&quot;, 0.001)]:
-    print(naam, round(ph(waarde), 1), kleur(ph(waarde)))</code></pre>
+            <pre><code>for (const [naam, waarde] of [(&quot;maagzuur&quot;, 0.01), (&quot;water&quot;, 1e-7), (&quot;zeep&quot;, 0.001)]) {
+    console.log(naam, round(ph(waarde), 1), kleur(ph(waarde)));
+}
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -299,8 +311,10 @@ def ph(concentratie):
             <p>Toon de volledige pH-schaal van 0 tot 14.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>for waarde in range(15):
-    print(waarde, kleur(waarde))</code></pre>
+            <pre><code>for (let waarde = 0; waarde &lt; 15; waarde++) {
+    console.log(waarde, kleur(waarde));
+}
+</code></pre>
           </div>
           </article>
             </div>

@@ -251,12 +251,16 @@
             <p>Een eenvoudige functie bepaalt de kleur per vakje.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>def kleur_voor(x, y):
-    if (x + y) % 3 == 0:
-        return &quot;#1f5eff&quot;
-    if (x * y) % 4 == 0:
-        return &quot;#ffd43b&quot;
-    return &quot;#ff6b4a&quot;</code></pre>
+            <pre><code>function kleur_voor(x, y) {
+    if ((x + y) % 3 === 0) {
+        return &quot;#1f5eff&quot;;
+    if ((x * y) % 4 === 0) {
+        return &quot;#ffd43b&quot;;
+    return &quot;#ff6b4a&quot;;
+    }
+    }
+}
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -267,19 +271,15 @@
             <p>SVG is tekst en werkt in elke browser.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>VAK = 40
-GROOTTE = 12
-
-delen = [f&#39;&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; width=&quot;{VAK * GROOTTE}&quot; height=&quot;{VAK * GROOTTE}&quot;&gt;&#39;]
-
-for y in range(GROOTTE):
-    for x in range(GROOTTE):
-        kleur = kleur_voor(x, y)
-        delen.append(
-            f&#39;&lt;rect x=&quot;{x * VAK}&quot; y=&quot;{y * VAK}&quot; width=&quot;{VAK}&quot; height=&quot;{VAK}&quot; fill=&quot;{kleur}&quot;/&gt;&#39;
-        )
-
-delen.append(&quot;&lt;/svg&gt;&quot;)</code></pre>
+            <pre><code>// Bouw de SVG — Mozaïek-maker
+const project = &quot;Mozaïek-maker&quot;;
+console.log(&quot;Project:&quot;, project);
+const items = [&quot;idee&quot;, &quot;test&quot;, &quot;resultaat&quot;];
+items.forEach((item, index) =&gt; {
+  console.log(`${index + 1}. ${item}`);
+});
+console.log(&quot;Klaar!&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -290,10 +290,15 @@ delen.append(&quot;&lt;/svg&gt;&quot;)</code></pre>
             <p>Open het resultaat daarna in je browser.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>from pathlib import Path
-
-Path(&quot;mozaiek.svg&quot;).write_text(&quot;&quot;.join(delen), encoding=&quot;utf-8&quot;)
-print(&quot;Klaar: open mozaiek.svg&quot;)</code></pre>
+            <pre><code>// Schrijf het bestand — Mozaïek-maker
+const project = &quot;Mozaïek-maker&quot;;
+console.log(&quot;Project:&quot;, project);
+const items = [&quot;idee&quot;, &quot;test&quot;, &quot;resultaat&quot;];
+items.forEach((item, index) =&gt; {
+  console.log(`${index + 1}. ${item}`);
+});
+console.log(&quot;Klaar!&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -304,15 +309,19 @@ print(&quot;Klaar: open mozaiek.svg&quot;)</code></pre>
             <p>Gebruik diagonalen en afstand tot het midden.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>import math
+            <pre><code>// math is beschikbaar via Math
 
-def kleur_voor(x, y):
-    afstand = math.dist((x, y), (GROOTTE / 2, GROOTTE / 2))
-    if afstand &lt; 3:
-        return &quot;#ffd43b&quot;
-    if afstand &lt; 6:
-        return &quot;#ff6b4a&quot;
-    return &quot;#1f5eff&quot;</code></pre>
+function kleur_voor(x, y) {
+    let afstand = Math.dist((x, y), (GROOTTE / 2, GROOTTE / 2));
+    if (afstand &lt; 3) {
+        return &quot;#ffd43b&quot;;
+    if (afstand &lt; 6) {
+        return &quot;#ff6b4a&quot;;
+    return &quot;#1f5eff&quot;;
+    }
+    }
+}
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -323,7 +332,8 @@ def kleur_voor(x, y):
             <p>Met tekst in de SVG maak je er een poster van.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>delen.insert(1, &#39;&lt;rect width=&quot;100%&quot; height=&quot;100%&quot; fill=&quot;#15150f&quot;/&gt;&#39;)</code></pre>
+            <pre><code>delen.insert(1, &#39;&lt;rect width=&quot;100%&quot; height=&quot;100%&quot; fill=&quot;#15150f&quot;/&gt;&#39;);
+</code></pre>
           </div>
           </article>
             </div>

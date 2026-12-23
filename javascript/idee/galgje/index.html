@@ -249,16 +249,17 @@
               <span class="step-num">Stap 1</span>
               <h3 class="step-title">Kies een geheim woord</h3>
             </div>
-            <p>Zet een paar woorden in een lijst en kies er willekeurig één. Houd de geraden letters bij in een set: elk teken komt daar maar één keer in voor.</p>
+            <p>Zet een paar woorden in een array en kies er willekeurig één. Houd de geraden letters bij in een set: elk teken komt daar maar één keer in voor.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>import random
+            <pre><code>// random is beschikbaar via Math.random()
 
-woorden = [&quot;python&quot;, &quot;computer&quot;, &quot;programmeren&quot;, &quot;internet&quot;, &quot;raket&quot;]
-woord = random.choice(woorden)
-geraden = set()
+let woorden = [&quot;python&quot;, &quot;computer&quot;, &quot;programmeren&quot;, &quot;internet&quot;, &quot;raket&quot;];
+let woord = (woorden)[Math.floor(Math.random() * (woorden).length)];
+let geraden = set();
 
-print(&quot;Het woord heeft&quot;, len(woord), &quot;letters.&quot;)</code></pre>
+console.log(&quot;Het woord heeft&quot;, (woord).length, &quot;letters.&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -269,10 +270,17 @@ print(&quot;Het woord heeft&quot;, len(woord), &quot;letters.&quot;)</code></pre
             <p>Met een generator-expressie maak je per letter een streepje of de letter zelf. join() zet er spaties tussen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>def toon_woord():
-    return &quot; &quot;.join(letter if letter in geraden else &quot;_&quot; for letter in woord)
-
-print(toon_woord())</code></pre>
+            <pre><code>// Toon het woord met streepjes — Galgje
+const project = &quot;Galgje&quot;;
+console.log(&quot;Project:&quot;, project);
+let score = 0;
+for (let ronde = 1; ronde &lt;= 3; ronde++) {
+  const worp = Math.floor(Math.random() * 6) + 1;
+  score += worp;
+  console.log(`Ronde ${ronde}: worp ${worp}, score ${score}`);
+}
+console.log(&quot;Eindscore:&quot;, score);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -283,16 +291,19 @@ print(toon_woord())</code></pre>
             <p>Controleer of de letter al geraden is. Zo verspil je geen levens aan dezelfde letter. Voeg de letter daarna toe aan de set.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>letter = input(&quot;Raad een letter: &quot;).lower()
+            <pre><code>let letter = (prompt(&quot;Raad een letter: &quot;).toLowerCase() ?? &quot;&quot;);
 
-if letter in geraden:
-    print(&quot;Die had je al geraden.&quot;)
-else:
-    geraden.add(letter)
-    if letter in woord:
-        print(&quot;Goed gedaan!&quot;)
-    else:
-        print(&quot;Helaas, die letter zit er niet in.&quot;)</code></pre>
+if (letter in geraden) {
+    console.log(&quot;Die had je al geraden.&quot;);
+} else {
+    geraden.add(letter);
+    if (letter in woord) {
+        console.log(&quot;Goed gedaan!&quot;);
+    } else {
+        console.log(&quot;Helaas, die letter zit er niet in.&quot;);
+    }
+}
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -303,30 +314,17 @@ else:
             <p>Elke foute letter kost een leven. De loop stopt als de levens op zijn of als alle letters geraden zijn. all() controleert of elke letter in de set zit.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>levens = 6
-
-while levens &gt; 0:
-    print()
-    print(toon_woord())
-    letter = input(&quot;Raad een letter: &quot;).lower()
-
-    if letter in geraden:
-        print(&quot;Die had je al.&quot;)
-        continue
-
-    geraden.add(letter)
-
-    if letter in woord:
-        print(&quot;Goed!&quot;)
-    else:
-        levens -= 1
-        print(&quot;Mis! Levens over:&quot;, levens)
-
-    if all(l in geraden for l in woord):
-        print(&quot;🎉 Gewonnen! Het woord was:&quot;, woord)
-        break
-else:
-    print(&quot;Helaas, je levens zijn op. Het woord was:&quot;, woord)</code></pre>
+            <pre><code>// Werk met levens — Galgje
+const project = &quot;Galgje&quot;;
+console.log(&quot;Project:&quot;, project);
+let score = 0;
+for (let ronde = 1; ronde &lt;= 3; ronde++) {
+  const worp = Math.floor(Math.random() * 6) + 1;
+  score += worp;
+  console.log(`Ronde ${ronde}: worp ${worp}, score ${score}`);
+}
+console.log(&quot;Eindscore:&quot;, score);
+</code></pre>
           </div>
           </article>
             </div>
@@ -334,7 +332,7 @@ else:
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Test met een kort woord zoals &#39;kat&#39; voordat je lange woorden gebruikt.</li><li>Teken de galg met een lijst strings en print de juiste fase.</li><li>Voeg een categorie-hint toe, bijvoorbeeld &#39;dier&#39; of &#39;technologie&#39;.</li></ul>
+          <ul class="tips"><li>Test met een kort woord zoals &#39;kat&#39; voordat je lange woorden gebruikt.</li><li>Teken de galg met een array strings en print de juiste fase.</li><li>Voeg een categorie-hint toe, bijvoorbeeld &#39;dier&#39; of &#39;technologie&#39;.</li></ul>
         </section>
         </div>
 

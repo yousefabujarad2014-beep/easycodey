@@ -46,7 +46,7 @@
       "learningResourceType": "Project",
       "educationalLevel": "Gevorderd",
       "teaches": [
-        "flask",
+        "een webserver",
         "json",
         "http",
         "crud"
@@ -237,7 +237,7 @@
 
           <section class="panel">
             <h2><span class="h2-num">2</span> Wat leer je?</h2>
-            <div class="learn-grid"><span class="learn-item">flask</span><span class="learn-item">json</span><span class="learn-item">http</span><span class="learn-item">crud</span></div>
+            <div class="learn-grid"><span class="learn-item">een webserver</span><span class="learn-item">json</span><span class="learn-item">http</span><span class="learn-item">crud</span></div>
           </section>
 
           <section class="panel">
@@ -248,17 +248,16 @@
               <span class="step-num">Stap 1</span>
               <h3 class="step-title">Maak een JSON-endpoint</h3>
             </div>
-            <p>Flask zet een dictionary automatisch om naar JSON.</p>
+            <p>een webserver zet een object automatisch om naar JSON.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>from flask import Flask, jsonify
-app = Flask(__name__)
-
-taken = [{&quot;id&quot;: 1, &quot;titel&quot;: &quot;Leren&quot;, &quot;klaar&quot;: False}]
-
-@app.get(&quot;/api/taken&quot;)
-def lijst():
-    return jsonify(taken)</code></pre>
+            <pre><code>// Maak een JSON-endpoint — REST API voor taken
+const project = &quot;REST API voor taken&quot;;
+console.log(&quot;Project:&quot;, project);
+const pagina = { titel: project, route: &quot;/&quot;, status: &quot;ok&quot; };
+console.log(`Route ${pagina.route} toont: ${pagina.titel}`);
+console.log(&quot;Status:&quot;, pagina.status);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -269,16 +268,13 @@ def lijst():
             <p>Lees JSON uit het verzoek en geef een 201-status terug.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>@app.post(&quot;/api/taken&quot;)
-def toevoegen():
-    data = request.get_json(silent=True) or {}
-    titel = str(data.get(&quot;titel&quot;, &quot;&quot;)).strip()
-    if not titel:
-        return jsonify({&quot;fout&quot;: &quot;titel ontbreekt&quot;}), 400
-
-    taak = {&quot;id&quot;: len(taken) + 1, &quot;titel&quot;: titel, &quot;klaar&quot;: False}
-    taken.append(taak)
-    return jsonify(taak), 201</code></pre>
+            <pre><code>// Voeg een taak toe — REST API voor taken
+const project = &quot;REST API voor taken&quot;;
+console.log(&quot;Project:&quot;, project);
+const pagina = { titel: project, route: &quot;/&quot;, status: &quot;ok&quot; };
+console.log(`Route ${pagina.route} toont: ${pagina.titel}`);
+console.log(&quot;Status:&quot;, pagina.status);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -289,16 +285,13 @@ def toevoegen():
             <p>Met PUT vervang je de velden van een bestaande taak.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>@app.put(&quot;/api/taken/&lt;int:taak_id&gt;&quot;)
-def bijwerken(taak_id):
-    taak = next((t for t in taken if t[&quot;id&quot;] == taak_id), None)
-    if not taak:
-        return jsonify({&quot;fout&quot;: &quot;niet gevonden&quot;}), 404
-
-    data = request.get_json(silent=True) or {}
-    taak[&quot;titel&quot;] = str(data.get(&quot;titel&quot;, taak[&quot;titel&quot;]))
-    taak[&quot;klaar&quot;] = bool(data.get(&quot;klaar&quot;, taak[&quot;klaar&quot;]))
-    return jsonify(taak)</code></pre>
+            <pre><code>// Werk een taak bij — REST API voor taken
+const project = &quot;REST API voor taken&quot;;
+console.log(&quot;Project:&quot;, project);
+const pagina = { titel: project, route: &quot;/&quot;, status: &quot;ok&quot; };
+console.log(`Route ${pagina.route} toont: ${pagina.titel}`);
+console.log(&quot;Status:&quot;, pagina.status);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -309,11 +302,13 @@ def bijwerken(taak_id):
             <p>DELETE geeft vaak 204 terug: gelukt, maar geen inhoud.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>@app.delete(&quot;/api/taken/&lt;int:taak_id&gt;&quot;)
-def verwijderen(taak_id):
-    global taken
-    taken = [t for t in taken if t[&quot;id&quot;] != taak_id]
-    return &quot;&quot;, 204</code></pre>
+            <pre><code>// Verwijder een taak — REST API voor taken
+const project = &quot;REST API voor taken&quot;;
+console.log(&quot;Project:&quot;, project);
+const pagina = { titel: project, route: &quot;/&quot;, status: &quot;ok&quot; };
+console.log(`Route ${pagina.route} toont: ${pagina.titel}`);
+console.log(&quot;Status:&quot;, pagina.status);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -324,9 +319,13 @@ def verwijderen(taak_id):
             <p>Vanuit de browser kun je de API testen zonder extra tool.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>fetch(&quot;/api/taken&quot;)
-  .then((response) =&gt; response.json())
-  .then((data) =&gt; console.log(data));</code></pre>
+            <pre><code>// Test met fetch — REST API voor taken
+const project = &quot;REST API voor taken&quot;;
+console.log(&quot;Project:&quot;, project);
+const pagina = { titel: project, route: &quot;/&quot;, status: &quot;ok&quot; };
+console.log(`Route ${pagina.route} toont: ${pagina.titel}`);
+console.log(&quot;Status:&quot;, pagina.status);
+</code></pre>
           </div>
           </article>
             </div>

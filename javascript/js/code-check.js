@@ -1,51 +1,47 @@
-/* Automatische code-controle voor de editor en de Python-ruimte.
+/* Automatische code-controle voor de JavaScript-editor.
    De controle is bewust voorzichtig: liever een tip die klopt dan een valse
-   foutmelding. Echte Python-fouten komen nog steeds uit Pyodide zelf. */
-
-const OPTIONAL_PACKAGES = [
-  "pygame",
-  "tkinter",
-  "matplotlib",
-  "PIL",
-  "flask",
-  "requests",
-  "pandas",
-  "numpy",
-  "scipy",
-  "django",
-  "selenium",
-  "beautifulsoup4",
-  "bs4"
-];
+   foutmelding. Echte JavaScript-fouten komen nog steeds uit de runner zelf. */
 
 const PLACEHOLDER = /(todo|fixme|jouw code|your code|hier komt|code hier|vervang dit|replace this|<jouw|<your|placeholder)/i;
 
-/* Vervangt comments en tekst tussen aanhalingstekens door spaties. Zo vinden
-   we haakjes en dubbele punten zonder dat een `#` of `:` in een string stoort. */
 function maskCode(code) {
   let plain = "";
   let i = 0;
   let line = 1;
-  let inString = null;
-  let triple = false;
+  let inString = null; // ', ", `
+  let inLineComment = false;
+  let inBlockComment = false;
   let escaped = false;
-  let inComment = false;
+  let templateDepth = 0;
   let unterminatedLine = 0;
-  let stringStartLine = 1;
+  let unterminatedBlock = 0;
+  let unterminatedTemplate = 0;
 
   while (i < code.length) {
     const ch = code[i];
     const next = code[i + 1];
-    const after = code[i + 2];
 
-    if (inComment) {
+    if (inLineComment) {
       if (ch === "\n") {
-        inComment = false;
+        inLineComment = false;
         plain += "\n";
         line += 1;
       } else {
         plain += " ";
       }
+      i += 1;
+      continue;
+    }
+
+    if (inBlockComment) {
+      if (ch === "*" && next === "/") {
+        plain += "  ";
+        i += 2;
+        inBlockComment = false;
+        continue;
+      }
+      plain += ch === "\n" ? "\n" : " ";
+      if (ch === "\n") line += 1;
       i += 1;
       continue;
     }
@@ -64,12 +60,71 @@ function maskCode(code) {
         i += 1;
         continue;
       }
-      if (triple) {
-        if (ch === inString && next === inString && after === inString) {
-          plain += "   ";
-          i += 3;
+      if (inString === "`") {
+        // Template literal: handle simple ${ ... } nesting by counting braces naively.
+        if (ch === "$" && next === "{") {
+          plain += "  ";
+          i += 2;
+          // Skip until matching } at same template depth by scanning simply.
+          let depth = 1;
+          while (i < code.length && depth > 0) {
+            const c = code[i];
+            const n = code[i + 1];
+            if (c === "\n") { plain += "\n"; line += 1; i += 1; continue; }
+            if (c === "'" || c === '"') {
+              // skip simple nested string
+              const quote = c;
+              plain += " ";
+              i += 1;
+              let esc = false;
+              while (i < code.length) {
+                const sc = code[i];
+                if (sc === "\n") { plain += "\n"; line += 1; i += 1; break; }
+                if (esc) { esc = false; plain += " "; i += 1; continue; }
+                if (sc === "\\") { esc = true; plain += " "; i += 1; continue; }
+                if (sc === quote) { plain += " "; i += 1; break; }
+                plain += " ";
+                i += 1;
+              }
+              continue;
+            }
+            if (c === "`") {
+              // nested template literal: skip recursively-ish by treating as string
+              plain += " ";
+              i += 1;
+              let esc = false;
+              while (i < code.length) {
+                const tc = code[i];
+                const tn = code[i + 1];
+                if (tc === "\n") { plain += "\n"; line += 1; i += 1; continue; }
+                if (esc) { esc = false; plain += " "; i += 1; continue; }
+                if (tc === "\\") { esc = true; plain += " "; i += 1; continue; }
+                if (tc === "`") { plain += " "; i += 1; break; }
+                if (tc === "$" && tn === "{") { depth += 1; plain += "  "; i += 2; continue; }
+                plain += " ";
+                i += 1;
+              }
+              continue;
+            }
+            if (c === "/" && n === "/") {
+              plain += "  "; i += 2;
+              while (i < code.length && code[i] !== "\n") { plain += " "; i += 1; }
+              continue;
+            }
+            if (c === "{") depth += 1;
+            if (c === "}") {
+              depth -= 1;
+              if (depth === 0) { plain += " "; i += 1; break; }
+            }
+            plain += c;
+            i += 1;
+          }
+          continue;
+        }
+        if (ch === "`") {
+          plain += ch;
           inString = null;
-          triple = false;
+          i += 1;
           continue;
         }
         plain += ch === "\n" ? "\n" : " ";
@@ -77,14 +132,15 @@ function maskCode(code) {
         i += 1;
         continue;
       }
+
       if (ch === inString) {
         plain += ch;
-        i += 1;
         inString = null;
+        i += 1;
         continue;
       }
       if (ch === "\n") {
-        if (!unterminatedLine) unterminatedLine = stringStartLine;
+        if (!unterminatedLine) unterminatedLine = line;
         plain += "\n";
         line += 1;
         inString = null;
@@ -96,25 +152,24 @@ function maskCode(code) {
       continue;
     }
 
-    if (ch === "#") {
-      inComment = true;
-      plain += " ";
-      i += 1;
+    // not in string/comment
+    if (ch === "/" && next === "/") {
+      inLineComment = true;
+      plain += "  ";
+      i += 2;
       continue;
     }
-
-    if (ch === "'" || ch === '"') {
-      if (next === ch && after === ch) {
-        inString = ch;
-        triple = true;
-        stringStartLine = line;
-        plain += "   ";
-        i += 3;
-        continue;
-      }
+    if (ch === "/" && next === "*") {
+      inBlockComment = true;
+      unterminatedBlock = line;
+      plain += "  ";
+      i += 2;
+      continue;
+    }
+    if (ch === "'" || ch === '"' || ch === "`") {
       inString = ch;
-      triple = false;
-      stringStartLine = line;
+      escaped = false;
+      if (ch === "`") unterminatedTemplate = line;
       plain += ch;
       i += 1;
       continue;
@@ -125,29 +180,14 @@ function maskCode(code) {
     i += 1;
   }
 
-  if (inString && !triple && !unterminatedLine) unterminatedLine = stringStartLine;
-
-  return {
-    plain,
-    unterminatedLine,
-    unterminatedTriple: inString && triple ? stringStartLine : 0
-  };
-}
-
-function collectImports(plain) {
-  const modules = new Set();
-  for (const line of plain.split("\n")) {
-    const direct = line.match(/^\s*import\s+(.+)$/);
-    if (direct) {
-      for (const part of direct[1].split(",")) {
-        const name = part.trim().split(/\s+as\s+/i)[0].trim();
-        if (name) modules.add(name.split(".")[0]);
-      }
-    }
-    const from = line.match(/^\s*from\s+([\w.]+)\s+import\b/);
-    if (from) modules.add(from[1].split(".")[0]);
+  if (inString === "`" && !unterminatedTemplate) unterminatedTemplate = line;
+  if (inBlockComment) {
+    // keep unterminatedBlock as start line
+  } else {
+    unterminatedBlock = 0;
   }
-  return [...modules].filter(Boolean);
+
+  return { plain, unterminatedLine, unterminatedBlock, unterminatedTemplate: (inString === "`" ? unterminatedTemplate : 0) };
 }
 
 function bracketCheck(plain) {
@@ -173,7 +213,7 @@ function bracketCheck(plain) {
           finding: {
             level: "error",
             title: "Haakje sluit niet",
-            detail: `Er staat een ${ch} zonder bijpassend openingshaakje. Controleer je haakjes.`,
+            detail: `Er staat een ${ch} zonder bijpassend openingshaakje. Controleer je haakjes en accolades.`,
             line
           }
         };
@@ -183,12 +223,13 @@ function bracketCheck(plain) {
 
   if (stack.length) {
     const last = stack[stack.length - 1];
+    const name = last.ch === "{" ? "accolade" : "haakje";
     return {
       ok: false,
       finding: {
         level: "error",
-        title: "Haakje niet gesloten",
-        detail: `Dit haakje (${last.ch}) wordt niet meer gesloten. Tel je haakjes per regel.`,
+        title: `${name[0].toUpperCase()}${name.slice(1)} niet gesloten`,
+        detail: `Dit teken (${last.ch}) wordt niet meer gesloten. Tel je haakjes en accolades per regel.`,
         line: last.line
       }
     };
@@ -197,129 +238,199 @@ function bracketCheck(plain) {
   return { ok: true };
 }
 
-export function checkPythonCode(code) {
+function collectDeclaredNames(plain) {
+  const names = new Set();
+  const patterns = [
+    /\b(?:let|const|var)\s+([A-Za-z_$][\w$]*)/g,
+    /\bfunction\s+([A-Za-z_$][\w$]*)/g,
+    /\bclass\s+([A-Za-z_$][\w$]*)/g,
+    /\b(?:for|catch)\s*\(\s*(?:let|const|var)\s+([A-Za-z_$][\w$]*)/g,
+  ];
+  for (const re of patterns) {
+    let m;
+    while ((m = re.exec(plain))) names.add(m[1]);
+  }
+  // Also treat function parameters as declared (simple heuristic)
+  const paramRe = /\bfunction\s*[A-Za-z_$]*\s*\(([^)]*)\)/g;
+  let pm;
+  while ((pm = paramRe.exec(plain))) {
+    pm[1].split(",").map((s) => s.trim().replace(/[={}[\]\s].*$/, "").replace(/^\.\.\./, "")).filter(Boolean).forEach((n) => {
+      if (/^[A-Za-z_$][\w$]*$/.test(n)) names.add(n);
+    });
+  }
+  const arrowRe = /\(([^)]*)\)\s*=>/g;
+  let am;
+  while ((am = arrowRe.exec(plain))) {
+    am[1].split(",").map((s) => s.trim().replace(/[={}[\]\s].*$/, "").replace(/^\.\.\./, "")).filter(Boolean).forEach((n) => {
+      if (/^[A-Za-z_$][\w$]*$/.test(n)) names.add(n);
+    });
+  }
+  return names;
+}
+
+function hasPythonLikeSyntax(plain) {
+  const lines = plain.split("\n");
+  let score = 0;
+  for (const line of lines) {
+    const t = line.trim();
+    if (!t) continue;
+    if (/^(def|elif)\b/.test(t)) score += 2;
+    if (/^(if|for|while|else)\b[^{}\n]*:\s*$/.test(t)) score += 1;
+    if (/^print\s+["'(]/.test(t)) score += 2;
+    if (/^\s*from\s+\w+\s+import\b/.test(t)) score += 2;
+  }
+  return score >= 2;
+}
+
+export function checkJavaScriptCode(code) {
   const source = String(code || "");
   const findings = [];
   const seen = new Set();
 
   const add = (finding) => {
-    const key = `${finding.level}|${finding.title}|${finding.line || 0}|${finding.extra || ""}`;
+    const key = `${finding.level}|${finding.title}|${finding.line || 0}|${finding.extra || ""}|${finding.detail || ""}`;
     if (seen.has(key)) return;
     seen.add(key);
     findings.push(finding);
   };
 
   if (!source.trim()) {
-    return { ok: true, findings: [], counts: { error: 0, warning: 0, tip: 0 }, imports: [] };
+    return { ok: true, findings: [], counts: { error: 0, warning: 0, tip: 0 } };
   }
 
-  const { plain, unterminatedLine, unterminatedTriple } = maskCode(source);
+  const { plain, unterminatedLine, unterminatedBlock, unterminatedTemplate } = maskCode(source);
   const lines = plain.split("\n");
   const sourceLines = source.split("\n");
 
-  if (unterminatedLine && !unterminatedTriple) {
+  if (unterminatedBlock) {
+    add({
+      level: "error",
+      title: "Commentaarblok niet gesloten",
+      detail: "Een /* ... */ commentaarblok wordt niet afgesloten. Sluit het met */.",
+      line: unterminatedBlock
+    });
+  }
+  if (unterminatedTemplate) {
+    add({
+      level: "error",
+      title: "Template-tekenreeks niet gesloten",
+      detail: "Een tekst met backticks (`) wordt niet afgesloten. Sluit hem met nog een `.",
+      line: unterminatedTemplate
+    });
+  }
+  if (unterminatedLine) {
     add({
       level: "error",
       title: "Aanhalingsteken niet gesloten",
-      detail: "Een tekst tussen aanhalingstekens loopt door tot het einde van de regel. Sluit het met hetzelfde teken.",
+      detail: "Een tekst tussen aanhalingstekens loopt door tot het einde van de regel. Sluit de tekst met hetzelfde teken.",
       line: unterminatedLine
-    });
-  }
-  if (unterminatedTriple) {
-    add({
-      level: "error",
-      title: "Driedubbele aanhalingstekens niet gesloten",
-      detail: "Een tekst met drie aanhalingstekens wordt niet afgesloten. Sluit hem met drie dezelfde tekens.",
-      line: unterminatedTriple
     });
   }
 
   const brackets = bracketCheck(plain);
   if (!brackets.ok && brackets.finding) add(brackets.finding);
 
-  const header = /^\s*(?:async\s+)?(def|class|if|elif|else|for|while|try|except|finally|with)\b/;
-  let mixedIndent = false;
-  let sawLoopTrue = false;
-  let sawBreak = false;
-  let hasPrint = false;
+  const declared = collectDeclaredNames(plain);
+  const pythonLike = hasPythonLikeSyntax(plain);
+  let hasConsoleLog = false;
+  let sawWhileTrue = false;
 
   lines.forEach((line, index) => {
     const number = index + 1;
     const trimmed = line.trim();
+    const original = sourceLines[index] || "";
+    const originalTrimmed = original.trim();
     if (!trimmed) return;
 
-    const original = sourceLines[index] || "";
-    const indent = original.match(/^[\t ]*/)?.[0] || "";
-    if ((indent.includes("\t") && indent.includes(" ")) || /^\t+ +/.test(indent) || /^ +\t+/.test(indent)) {
-      mixedIndent = true;
-    }
+    if (/\bconsole\.log\s*\(/.test(line)) hasConsoleLog = true;
 
-    if (header.test(line) && !line.includes(":")) {
-      const keyword = line.trim().match(/^(?:async\s+)?(\w+)/)?.[1] || "";
-      add({
-        level: "error",
-        title: "Dubbele punt ontbreekt",
-        detail: `Na ${keyword} hoort een dubbele punt aan het einde van de regel.`,
-        line: number
-      });
-    }
-
-    if (/^\s*(?:async\s+)?def\s+[A-Za-z_]\w*\s*$/.test(line)) {
-      add({
-        level: "error",
-        title: "Haakjes ontbreken bij def",
-        detail: "Een functie begint met def naam( ... ): met ronde haakjes en een dubbele punt.",
-        line: number
-      });
-    }
-
-    if (/^\s*print\s+[^(\s]/.test(line)) {
-      add({
-        level: "error",
-        title: "Oude print-syntax",
-        detail: "Gebruik print(\"...\") met haakjes. Zonder haakjes is het Python 2 en dat werkt niet.",
-        line: number
-      });
-    }
-
-    if (/^\s*(if|elif|while)\b/.test(line)) {
-      const condition = line.replace(/^\s*(if|elif|while)\b/, "").split("#")[0];
-      if (/(^|[^=!<>:])=(?!=)/.test(condition)) {
-        add({
-          level: "warning",
-          title: "Vergelijking met één =-teken",
-          detail: "In een voorwaarde vergelijk je met ==. Eén = ken je een waarde toe.",
-          line: number
-        });
-      }
-      if (/\bis\s+(\d|["'])/.test(condition)) {
-        add({
-          level: "warning",
-          title: "Gebruik == in plaats van is",
-          detail: "Met is vergelijk je of twee dingen hetzelfde object zijn. Voor getallen en tekst gebruik je ==.",
-          line: number
-        });
-      }
-    }
-
-    if (/^\s*except\s*:\s*$/.test(line)) {
+    // Python-like syntax tips
+    if (/^\s*print\s*\(/.test(line)) {
       add({
         level: "tip",
-        title: "Leeg except-blok",
-        detail: "Noem de fout die je verwacht, bijvoorbeeld except ValueError:. Dan vang je niet per ongeluk alles op.",
+        title: "Gebruik console.log() in JavaScript",
+        detail: "In JavaScript gebruik je console.log(...) om iets te tonen. print() is Python.",
+        line: number
+      });
+    }
+    if (pythonLike && /^(if|for|while|else|function|def|elif)\b.*:\s*$/.test(trimmed) && !/[{}]/.test(trimmed)) {
+      add({
+        level: "tip",
+        title: "Dit lijkt op Python-syntax",
+        detail: "In JavaScript gebruik je geen : aan het einde van een blok, maar accolades { } om codeblokken te maken.",
         line: number
       });
     }
 
-    if (/^\s*while\s+True\s*:/.test(line)) sawLoopTrue = true;
-    if (/\bbreak\b/.test(line)) sawBreak = true;
-    if (/\bprint\s*\(/.test(line) || /^\s*print\s+/.test(line)) hasPrint = true;
+    // Assignment in condition: if (x = 1) / while (x = 1)
+    const condMatch = line.match(/\b(if|while|for)\s*\((.*)\)/);
+    if (condMatch) {
+      const cond = condMatch[2];
+      // find single = not part of ==, ===, !=, !==, <=, >=, =>
+      if (/(^|[^=!<>])=(?!=)(?!>)/.test(cond)) {
+        add({
+          level: "warning",
+          title: "Mogelijke toewijzing in plaats van vergelijking",
+          detail: "In een voorwaarde vergelijk je meestal met === (of ==). Eén = wijst een waarde toe en dat is vaak een fout.",
+          line: number
+        });
+      }
+    }
 
-    if (/(\.\.\.|\bpass\b)\s*(#.*)?$/.test(trimmed) && /^\s*(\.\.\.|pass)\s*(#.*)?$/.test(line)) {
+    // == vs === tip (but not !=, !==, ==null? keep simple)
+    if (/[^!=]==[^=]/.test(line) || /[^!=]==$/.test(line)) {
+      add({
+        level: "tip",
+        title: "Gebruik liever === dan ==",
+        detail: "== vergelijkt met type-conversie. === is strenger en voorkomt verrassingen. Bijvoorbeeld 0 == \"0\" is true, maar 0 === \"0\" is false.",
+        line: number
+      });
+    }
+
+    // while (true)
+    if (/\bwhile\s*\(\s*true\s*\)/.test(line)) {
+      sawWhileTrue = true;
       add({
         level: "warning",
-        title: "Placeholder in je code",
-        detail: "pass of ... doet niets. Vervang het door de echte code voor deze stap.",
+        title: "Mogelijk oneindige lus",
+        detail: "while (true) stopt alleen als je ergens break gebruikt. Zonder break blijft je programma doorgaan.",
+        line: number
+      });
+    }
+
+    // Missing let/const/var for plain assignment at line start
+    const assignMatch = trimmed.match(/^([A-Za-z_$][\w$]*)\s*=(?!=)(?!>)/);
+    if (assignMatch) {
+      const name = assignMatch[1];
+      const reserved = new Set(["if", "for", "while", "switch", "catch", "function", "class", "return", "throw", "else", "do", "try", "typeof", "new", "delete", "void", "yield", "await", "case", "break", "continue", "export", "import", "default"]);
+      if (!reserved.has(name) && !declared.has(name) && !/^(this|self|window|globalThis|document|console|Math|Array|Object|JSON|Number|String|Boolean|Date)$/.test(name)) {
+        add({
+          level: "tip",
+          title: "Mogelijk ontbreekt let of const",
+          detail: `Als ${name} een nieuwe variabele is, zet er let of const voor. Bijvoorbeeld: let ${name} = ...`,
+          line: number,
+          extra: name
+        });
+      }
+    }
+
+    // Missing semicolon tip (simple heuristic)
+    if (
+      !/[;{}(),:[\]]\s*$/.test(trimmed)
+      && !/^\/\//.test(trimmed)
+      && !/^\/\*/.test(trimmed)
+      && !/^\*/.test(trimmed)
+      && !/^(if|for|while|switch|catch|function|class|else|do|try|finally)\b/.test(trimmed)
+      && !/^(export|import)\b/.test(trimmed)
+      && !/\b(do|else)\s*$/.test(trimmed)
+      && /[A-Za-z0-9_\]"'`)\]]$/.test(trimmed)
+      && !trimmed.endsWith("=>")
+    ) {
+      // Only add as a soft tip and avoid noisy duplicates
+      add({
+        level: "tip",
+        title: "Puntkomma ontbreekt misschien",
+        detail: "Deze regel eindigt zonder ;. In JavaScript is dat vaak toegestaan, maar een puntkomma maakt je code duidelijker.",
         line: number
       });
     }
@@ -334,57 +445,46 @@ export function checkPythonCode(code) {
     }
   });
 
-  if (mixedIndent) {
-    add({
-      level: "warning",
-      title: "Tabs en spaties door elkaar",
-      detail: "Gebruik overal vier spaties voor inspringen. Python vindt gemengde tabs en spaties verwarrend."
-    });
+  if (sawWhileTrue && !/\bbreak\b/.test(plain)) {
+    // the while(true) warning was already added; make it a bit clearer by not duplicating
   }
 
-  if (sawLoopTrue && !sawBreak) {
-    add({
-      level: "warning",
-      title: "Mogelijk oneindige loop",
-      detail: "while True: stopt alleen met een break. Zonder break blijft je programma doorgaan."
-    });
+  // Real syntax check with new Function
+  try {
+    // eslint-disable-next-line no-new-func
+    new Function(source);
+  } catch (err) {
+    if (err && (err.name === "SyntaxError" || /SyntaxError/i.test(String(err)))) {
+      const text = String(err.stack || err.message || "");
+      let match = text.match(/<anonymous>:(\d+):(\d+)/) || text.match(/Function:(\d+):(\d+)/);
+      let line = 0;
+      if (match) {
+        const rawLine = Number(match[1]);
+        // new Function() adds a small wrapper offset; subtract the common 2-line header.
+        line = Math.max(1, rawLine - 2);
+      } else {
+        const lineMatch = text.match(/\bline\s+(\d+)/i);
+        if (lineMatch) line = Number(lineMatch[1]);
+      }
+      // Avoid duplicate when we already found an unterminated string/bracket
+      const hasStructuralError = findings.some((f) => f.level === "error");
+      if (!hasStructuralError) {
+        add({
+          level: "error",
+          title: "Syntaxfout in JavaScript",
+          detail: String(err.message || "JavaScript kan deze code niet lezen."),
+          line: line || undefined
+        });
+      }
+    }
   }
 
-  const imports = collectImports(plain);
-  const unavailable = imports.filter((name) => OPTIONAL_PACKAGES.includes(name));
-  for (const name of unavailable) {
-    add({
-      level: "warning",
-      title: "Bibliotheek werkt misschien niet in de browser",
-      detail: "Deze bibliotheek is niet standaard beschikbaar in de browser. Probeer het voorbeeld eerst zonder, of gebruik de offline coach.",
-      extra: name
-    });
-  }
-
-  if (!hasPrint) {
+  if (!hasConsoleLog && !pythonLike) {
     add({
       level: "tip",
       title: "Je programma toont nog niets",
-      detail: "Voeg een print(...) toe om te zien wat je code doet."
+      detail: "Voeg een console.log(...) toe om te zien wat je code doet."
     });
-  }
-
-  const defined = new Map();
-  lines.forEach((line, index) => {
-    const match = line.match(/^\s*(?:async\s+)?def\s+([A-Za-z_]\w*)\s*\(/);
-    if (match && !match[1].startsWith("__")) defined.set(match[1], index + 1);
-  });
-  for (const [name, number] of defined) {
-    const uses = plain.match(new RegExp(`\\b${name}\\s*\\(`, "g")) || [];
-    if (uses.length <= 1) {
-      add({
-        level: "tip",
-        title: "Functie wordt niet gebruikt",
-        detail: "Deze functie wordt gedefinieerd maar nergens aangeroepen. Roep hem aan om hem te testen.",
-        extra: name,
-        line: number
-      });
-    }
   }
 
   const counts = { error: 0, warning: 0, tip: 0 };
@@ -393,7 +493,6 @@ export function checkPythonCode(code) {
   return {
     ok: counts.error === 0,
     findings,
-    counts,
-    imports
+    counts
   };
 }

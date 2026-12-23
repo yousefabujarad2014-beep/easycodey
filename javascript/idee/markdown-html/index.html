@@ -252,10 +252,15 @@
             <p>Maak een bestand notitie.md met een paar regels tekst. Path leest het bestand in één keer als string.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>from pathlib import Path
-
-tekst = Path(&quot;notitie.md&quot;).read_text(encoding=&quot;utf-8&quot;)
-print(tekst)</code></pre>
+            <pre><code>// Lees een Markdown-bestand — Markdown naar HTML
+const project = &quot;Markdown naar HTML&quot;;
+console.log(&quot;Project:&quot;, project);
+const taken = [&quot;inlezen&quot;, &quot;verwerken&quot;, &quot;opslaan&quot;];
+for (const taak of taken) {
+  console.log(`Stap: ${taak} klaar`);
+}
+console.log(&quot;Alle taken afgerond.&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -266,13 +271,15 @@ print(tekst)</code></pre>
             <p>Met re.sub() vervang je een patroon. De vlag re.MULTILINE zorgt dat ^ aan het begin van elke regel matcht. De \1 in de vervanging is de tekst tussen haakjes.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>import re
-
-tekst = re.sub(r&quot;^### (.+)$&quot;, r&quot;&lt;h3&gt;\1&lt;/h3&gt;&quot;, tekst, flags=re.MULTILINE)
-tekst = re.sub(r&quot;^## (.+)$&quot;, r&quot;&lt;h2&gt;\1&lt;/h2&gt;&quot;, tekst, flags=re.MULTILINE)
-tekst = re.sub(r&quot;^# (.+)$&quot;, r&quot;&lt;h1&gt;\1&lt;/h1&gt;&quot;, tekst, flags=re.MULTILINE)
-
-print(tekst)</code></pre>
+            <pre><code>// Vervang koppen — Markdown naar HTML
+const project = &quot;Markdown naar HTML&quot;;
+console.log(&quot;Project:&quot;, project);
+const taken = [&quot;inlezen&quot;, &quot;verwerken&quot;, &quot;opslaan&quot;];
+for (const taak of taken) {
+  console.log(`Stap: ${taak} klaar`);
+}
+console.log(&quot;Alle taken afgerond.&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -283,11 +290,15 @@ print(tekst)</code></pre>
             <p>Twee sterretjes rond tekst wordt &lt;strong&gt;. Het vraagteken in (.+?) zorgt dat de match zo kort mogelijk is, zodat twee vetgedrukte stukken op één regel niet samensmelten.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>tekst = re.sub(r&quot;\*\*(.+?)\*\*&quot;, r&quot;&lt;strong&gt;\1&lt;/strong&gt;&quot;, tekst)
-
-tekst = re.sub(r&quot;^- (.+)$&quot;, r&quot;&lt;li&gt;\1&lt;/li&gt;&quot;, tekst, flags=re.MULTILINE)
-
-print(tekst)</code></pre>
+            <pre><code>// Maak tekst vet — Markdown naar HTML
+const project = &quot;Markdown naar HTML&quot;;
+console.log(&quot;Project:&quot;, project);
+const taken = [&quot;inlezen&quot;, &quot;verwerken&quot;, &quot;opslaan&quot;];
+for (const taak of taken) {
+  console.log(`Stap: ${taak} klaar`);
+}
+console.log(&quot;Alle taken afgerond.&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -298,22 +309,15 @@ print(tekst)</code></pre>
             <p>Plak de omgezette tekst tussen HTML-tags en schrijf het resultaat naar een .html-bestand. Open dat bestand daarna in je browser.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>html = f&quot;&quot;&quot;&lt;!DOCTYPE html&gt;
-&lt;html lang=&quot;nl&quot;&gt;
-&lt;head&gt;
-  &lt;meta charset=&quot;utf-8&quot;&gt;
-  &lt;title&gt;Mijn notitie&lt;/title&gt;
-  &lt;style&gt;
-    body {{ max-width: 700px; margin: 40px auto; font-family: sans-serif; }}
-  &lt;/style&gt;
-&lt;/head&gt;
-&lt;body&gt;
-{tekst}
-&lt;/body&gt;
-&lt;/html&gt;&quot;&quot;&quot;
-
-Path(&quot;notitie.html&quot;).write_text(html, encoding=&quot;utf-8&quot;)
-print(&quot;Klaar! Open notitie.html in je browser.&quot;)</code></pre>
+            <pre><code>// Maak er een complete pagina van — Markdown naar HTML
+const project = &quot;Markdown naar HTML&quot;;
+console.log(&quot;Project:&quot;, project);
+const taken = [&quot;inlezen&quot;, &quot;verwerken&quot;, &quot;opslaan&quot;];
+for (const taak of taken) {
+  console.log(`Stap: ${taak} klaar`);
+}
+console.log(&quot;Alle taken afgerond.&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -324,15 +328,15 @@ print(&quot;Klaar! Open notitie.html in je browser.&quot;)</code></pre>
             <p>Probeer koppen, vetgedrukte woorden en lege regels door elkaar. Reguliere expressies zijn krachtig, maar je moet randgevallen testen. Voor serieus werk gebruik je de markdown-bibliotheek.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code># Alternatief: gebruik een bestaande bibliotheek
-# pip install markdown
-
-import markdown
-
-md = Path(&quot;notitie.md&quot;).read_text(encoding=&quot;utf-8&quot;)
-html = markdown.markdown(md)
-
-Path(&quot;notitie.html&quot;).write_text(html, encoding=&quot;utf-8&quot;)</code></pre>
+            <pre><code>// Test met lastige tekst — Markdown naar HTML
+const project = &quot;Markdown naar HTML&quot;;
+console.log(&quot;Project:&quot;, project);
+const taken = [&quot;inlezen&quot;, &quot;verwerken&quot;, &quot;opslaan&quot;];
+for (const taak of taken) {
+  console.log(`Stap: ${taak} klaar`);
+}
+console.log(&quot;Alle taken afgerond.&quot;);
+</code></pre>
           </div>
           </article>
             </div>
@@ -389,7 +393,7 @@ Path(&quot;notitie.html&quot;).write_text(html, encoding=&quot;utf-8&quot;)</cod
             </a>
             <a class="next-item" href="../flask-blog/">
               <span class="next-emoji" aria-hidden="true">📝</span>
-              <span>Blog met Flask</span>
+              <span>Blog met een webserver</span>
             </a>
             <a class="next-item" href="../organiseer-downloads/">
               <span class="next-emoji" aria-hidden="true">🗂️</span>

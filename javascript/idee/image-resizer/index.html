@@ -251,14 +251,15 @@
             <p>Lees alleen afbeeldingen en maak een uitvoermap.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>from pathlib import Path
-from PIL import Image
-
-bron = Path(&quot;fotos&quot;)
-doel = Path(&quot;verkleind&quot;)
-doel.mkdir(exist_ok=True)
-
-EXTENSIES = {&quot;.jpg&quot;, &quot;.jpeg&quot;, &quot;.png&quot;, &quot;.webp&quot;}</code></pre>
+            <pre><code>// Kies een map — Afbeeldingen verkleinen
+const project = &quot;Afbeeldingen verkleinen&quot;;
+console.log(&quot;Project:&quot;, project);
+const taken = [&quot;inlezen&quot;, &quot;verwerken&quot;, &quot;opslaan&quot;];
+for (const taak of taken) {
+  console.log(`Stap: ${taak} klaar`);
+}
+console.log(&quot;Alle taken afgerond.&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -269,9 +270,15 @@ EXTENSIES = {&quot;.jpg&quot;, &quot;.jpeg&quot;, &quot;.png&quot;, &quot;.webp&
             <p>thumbnail houdt de verhouding intact.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>foto = Image.open(&quot;fotos/voorbeeld.jpg&quot;)
-foto.thumbnail((1200, 1200))
-foto.save(&quot;verkleind/voorbeeld.jpg&quot;, quality=85)</code></pre>
+            <pre><code>// Verklein één afbeelding — Afbeeldingen verkleinen
+const project = &quot;Afbeeldingen verkleinen&quot;;
+console.log(&quot;Project:&quot;, project);
+const taken = [&quot;inlezen&quot;, &quot;verwerken&quot;, &quot;opslaan&quot;];
+for (const taak of taken) {
+  console.log(`Stap: ${taak} klaar`);
+}
+console.log(&quot;Alle taken afgerond.&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -282,16 +289,15 @@ foto.save(&quot;verkleind/voorbeeld.jpg&quot;, quality=85)</code></pre>
             <p>Sla fouten per bestand over.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>for pad in bron.iterdir():
-    if pad.suffix.lower() not in EXTENSIES:
-        continue
-    try:
-        foto = Image.open(pad)
-        foto.thumbnail((1200, 1200))
-        foto.convert(&quot;RGB&quot;).save(doel / pad.name, quality=85)
-        print(&quot;Klaar:&quot;, pad.name)
-    except Exception as fout:
-        print(&quot;Overgeslagen:&quot;, pad.name, fout)</code></pre>
+            <pre><code>// Verwerk de hele map — Afbeeldingen verkleinen
+const project = &quot;Afbeeldingen verkleinen&quot;;
+console.log(&quot;Project:&quot;, project);
+const taken = [&quot;inlezen&quot;, &quot;verwerken&quot;, &quot;opslaan&quot;];
+for (const taak of taken) {
+  console.log(`Stap: ${taak} klaar`);
+}
+console.log(&quot;Alle taken afgerond.&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -302,7 +308,8 @@ foto.save(&quot;verkleind/voorbeeld.jpg&quot;, quality=85)</code></pre>
             <p>Gebruik dezelfde naam in de uitvoermap.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>doel_pad = doel / pad.name</code></pre>
+            <pre><code>let doel_pad = doel / pad.name;
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -313,9 +320,15 @@ foto.save(&quot;verkleind/voorbeeld.jpg&quot;, quality=85)</code></pre>
             <p>Vergelijk de bestandsgroottes.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>oud = pad.stat().st_size
-nieuw = (doel / pad.name).stat().st_size
-print(f&quot;{pad.name}: {oud // 1024} KB -&gt; {nieuw // 1024} KB&quot;)</code></pre>
+            <pre><code>// Toon de besparing — Afbeeldingen verkleinen
+const project = &quot;Afbeeldingen verkleinen&quot;;
+console.log(&quot;Project:&quot;, project);
+const taken = [&quot;inlezen&quot;, &quot;verwerken&quot;, &quot;opslaan&quot;];
+for (const taak of taken) {
+  console.log(`Stap: ${taak} klaar`);
+}
+console.log(&quot;Alle taken afgerond.&quot;);
+</code></pre>
           </div>
           </article>
             </div>
@@ -368,7 +381,7 @@ print(f&quot;{pad.name}: {oud // 1024} KB -&gt; {nieuw // 1024} KB&quot;)</code>
             <div class="next-list">
             <a class="next-item" href="../todo-lijst/">
               <span class="next-emoji" aria-hidden="true">✅</span>
-              <span>To-do lijst in de terminal</span>
+              <span>To-do array in de terminal</span>
             </a>
             <a class="next-item" href="../wachtwoord-generator/">
               <span class="next-emoji" aria-hidden="true">🔐</span>

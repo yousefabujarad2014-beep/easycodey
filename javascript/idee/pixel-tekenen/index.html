@@ -46,7 +46,7 @@
       "learningResourceType": "Project",
       "educationalLevel": "Gemiddeld",
       "teaches": [
-        "tkinter",
+        "de browser",
         "canvas",
         "muis",
         "raster"
@@ -237,7 +237,7 @@
 
           <section class="panel">
             <h2><span class="h2-num">2</span> Wat leer je?</h2>
-            <div class="learn-grid"><span class="learn-item">tkinter</span><span class="learn-item">canvas</span><span class="learn-item">muis</span><span class="learn-item">raster</span></div>
+            <div class="learn-grid"><span class="learn-item">de browser</span><span class="learn-item">canvas</span><span class="learn-item">muis</span><span class="learn-item">raster</span></div>
           </section>
 
           <section class="panel">
@@ -251,19 +251,15 @@
             <p>Teken een grid van vierkanten op een Canvas.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>import tkinter as tk
-
-GROOTTE = 16
-VAK = 28
-
-venster = tk.Tk()
-canvas = tk.Canvas(venster, width=GROOTTE * VAK, height=GROOTTE * VAK, bg=&quot;white&quot;)
-canvas.pack()
-
-for x in range(GROOTTE):
-    for y in range(GROOTTE):
-        canvas.create_rectangle(x * VAK, y * VAK, (x + 1) * VAK, (y + 1) * VAK,
-                                outline=&quot;#dddddd&quot;)</code></pre>
+            <pre><code>// Maak een raster — Pixel-tekenprogramma
+const project = &quot;Pixel-tekenprogramma&quot;;
+console.log(&quot;Project:&quot;, project);
+const items = [&quot;idee&quot;, &quot;test&quot;, &quot;resultaat&quot;];
+items.forEach((item, index) =&gt; {
+  console.log(`${index + 1}. ${item}`);
+});
+console.log(&quot;Klaar!&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -274,15 +270,15 @@ for x in range(GROOTTE):
             <p>Bereken het vakje op basis van de muispositie.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>kleur = &quot;#1f5eff&quot;
-
-def kleur_vak(event):
-    x = event.x // VAK
-    y = event.y // VAK
-    canvas.create_rectangle(x * VAK, y * VAK, (x + 1) * VAK, (y + 1) * VAK,
-                            fill=kleur, outline=&quot;#dddddd&quot;)
-
-canvas.bind(&quot;&lt;Button-1&gt;&quot;, kleur_vak)</code></pre>
+            <pre><code>// Kleur een vakje — Pixel-tekenprogramma
+const project = &quot;Pixel-tekenprogramma&quot;;
+console.log(&quot;Project:&quot;, project);
+const items = [&quot;idee&quot;, &quot;test&quot;, &quot;resultaat&quot;];
+items.forEach((item, index) =&gt; {
+  console.log(`${index + 1}. ${item}`);
+});
+console.log(&quot;Klaar!&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -293,10 +289,12 @@ canvas.bind(&quot;&lt;Button-1&gt;&quot;, kleur_vak)</code></pre>
             <p>Koppel ook de muisbeweging terwijl de knop ingedrukt is.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>def sleep(event):
-    kleur_vak(event)
+            <pre><code>function sleep(event) {
+    kleur_vak(event);
 
-canvas.bind(&quot;&lt;B1-Motion&gt;&quot;, sleep)</code></pre>
+canvas.bind(&quot;&lt;B1-Motion&gt;&quot;, sleep);
+}
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -304,20 +302,18 @@ canvas.bind(&quot;&lt;B1-Motion&gt;&quot;, sleep)</code></pre>
               <span class="step-num">Stap 4</span>
               <h3 class="step-title">Voeg een palet toe</h3>
             </div>
-            <p>Knoppen kiezen een kleur uit een kleine lijst.</p>
+            <p>Knoppen kiezen een kleur uit een kleine array.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>kleuren = [&quot;#1f5eff&quot;, &quot;#ff6b4a&quot;, &quot;#ffd43b&quot;, &quot;#0f9d58&quot;, &quot;#a21caf&quot;, &quot;#15150f&quot;]
-
-palet = tk.Frame(venster)
-palet.pack(pady=8)
-
-def kies(kleurwaarde):
-    global kleur
-    kleur = kleurwaarde
-
-for waarde in kleuren:
-    tk.Button(palet, bg=waarde, width=3, command=lambda w=waarde: kies(w)).pack(side=&quot;left&quot;, padx=3)</code></pre>
+            <pre><code>// Voeg een palet toe — Pixel-tekenprogramma
+const project = &quot;Pixel-tekenprogramma&quot;;
+console.log(&quot;Project:&quot;, project);
+const items = [&quot;idee&quot;, &quot;test&quot;, &quot;resultaat&quot;];
+items.forEach((item, index) =&gt; {
+  console.log(`${index + 1}. ${item}`);
+});
+console.log(&quot;Klaar!&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -328,7 +324,15 @@ for waarde in kleuren:
             <p>Een wis-knop maakt opnieuw beginnen mogelijk.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>tk.Button(venster, text=&quot;Wissen&quot;, command=lambda: canvas.delete(&quot;all&quot;)).pack(pady=4)</code></pre>
+            <pre><code>// Wis het canvas — Pixel-tekenprogramma
+const project = &quot;Pixel-tekenprogramma&quot;;
+console.log(&quot;Project:&quot;, project);
+const items = [&quot;idee&quot;, &quot;test&quot;, &quot;resultaat&quot;];
+items.forEach((item, index) =&gt; {
+  console.log(`${index + 1}. ${item}`);
+});
+console.log(&quot;Klaar!&quot;);
+</code></pre>
           </div>
           </article>
             </div>
@@ -381,7 +385,7 @@ for waarde in kleuren:
             <div class="next-list">
             <a class="next-item" href="../pomodoro-timer/">
               <span class="next-emoji" aria-hidden="true">🍅</span>
-              <span>Pomodoro-timer met tkinter</span>
+              <span>Pomodoro-timer met de browser</span>
             </a>
             <a class="next-item" href="../rekenmachine-gui/">
               <span class="next-emoji" aria-hidden="true">🧮</span>

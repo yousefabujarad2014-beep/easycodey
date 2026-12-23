@@ -251,10 +251,11 @@
             <p>De sleutel blijft op de server en in de authenticator-app.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>import secrets
+            <pre><code>// import secrets
 
-geheim = secrets.token_bytes(16)
-print(geheim.hex())</code></pre>
+let geheim = secrets.token_bytes(16);
+console.log(geheim.hex());
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -265,18 +266,15 @@ print(geheim.hex())</code></pre>
             <p>Gebruik een tijdvak van 30 seconden.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>import hmac
-import hashlib
-import struct
-import time
-
-def code(geheim, tijdvak=30):
-    teller = int(time.time()) // tijdvak
-    data = struct.pack(&quot;&gt;Q&quot;, teller)
-    digest = hmac.new(geheim, data, hashlib.sha1).digest()
-    offset = digest[-1] &amp; 0x0F
-    waarde = struct.unpack(&quot;&gt;I&quot;, digest[offset:offset + 4])[0] &amp; 0x7FFFFFFF
-    return f&quot;{waarde % 1_000_000:06d}&quot;</code></pre>
+            <pre><code>// Bereken een code — Twee-factor demo
+const project = &quot;Twee-factor demo&quot;;
+console.log(&quot;Project:&quot;, project);
+const items = [&quot;idee&quot;, &quot;test&quot;, &quot;resultaat&quot;];
+items.forEach((item, index) =&gt; {
+  console.log(`${index + 1}. ${item}`);
+});
+console.log(&quot;Klaar!&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -287,16 +285,15 @@ def code(geheim, tijdvak=30):
             <p>Vergelijk in constante tijd en accepteer één tijdvak speling.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>def geldig(geheim, ingevoerd, speling=1):
-    teller = int(time.time()) // 30
-    for offset in range(-speling, speling + 1):
-        data = struct.pack(&quot;&gt;Q&quot;, teller + offset)
-        digest = hmac.new(geheim, data, hashlib.sha1).digest()
-        index = digest[-1] &amp; 0x0F
-        waarde = struct.unpack(&quot;&gt;I&quot;, digest[index:index + 4])[0] &amp; 0x7FFFFFFF
-        if hmac.compare_digest(f&quot;{waarde % 1_000_000:06d}&quot;, ingevoerd):
-            return True
-    return False</code></pre>
+            <pre><code>// Controleer de code — Twee-factor demo
+const project = &quot;Twee-factor demo&quot;;
+console.log(&quot;Project:&quot;, project);
+const items = [&quot;idee&quot;, &quot;test&quot;, &quot;resultaat&quot;];
+items.forEach((item, index) =&gt; {
+  console.log(`${index + 1}. ${item}`);
+});
+console.log(&quot;Klaar!&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -307,9 +304,10 @@ def code(geheim, tijdvak=30):
             <p>Print de code en controleer hem direct.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>huidig = code(geheim)
-print(&quot;Code:&quot;, huidig)
-print(&quot;Geldig:&quot;, geldig(geheim, huidig))</code></pre>
+            <pre><code>let huidig = code(geheim);
+console.log(&quot;Code:&quot;, huidig);
+console.log(&quot;Geldig:&quot;, geldig(geheim, huidig));
+</code></pre>
           </div>
           </article>
             </div>

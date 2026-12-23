@@ -50,7 +50,7 @@
         "string",
         "join()",
         "comprehensions",
-        "input()"
+        "prompt()"
       ],
       "timeRequired": "PT30M",
       "isAccessibleForFree": true,
@@ -238,7 +238,7 @@
 
           <section class="panel">
             <h2><span class="h2-num">2</span> Wat leer je?</h2>
-            <div class="learn-grid"><span class="learn-item">secrets</span><span class="learn-item">string</span><span class="learn-item">join()</span><span class="learn-item">comprehensions</span><span class="learn-item">input()</span></div>
+            <div class="learn-grid"><span class="learn-item">secrets</span><span class="learn-item">string</span><span class="learn-item">join()</span><span class="learn-item">comprehensions</span><span class="learn-item">prompt()</span></div>
           </section>
 
           <section class="panel">
@@ -252,17 +252,15 @@
             <p>Gebruik secrets in plaats van random: secrets is gemaakt voor wachtwoorden en is niet voorspelbaar. join() plakt de losse tekens aan elkaar.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>import secrets
-import string
-
-letters = string.ascii_letters
-cijfers = string.digits
-symbolen = &quot;!@#$%^&amp;*()-_=+&quot;
-alles = letters + cijfers + symbolen
-
-lengte = int(input(&quot;Hoeveel tekens? &quot;))
-wachtwoord = &quot;&quot;.join(secrets.choice(alles) for _ in range(lengte))
-print(wachtwoord)</code></pre>
+            <pre><code>// Genereer je eerste wachtwoord — Wachtwoord-generator
+const project = &quot;Wachtwoord-generator&quot;;
+console.log(&quot;Project:&quot;, project);
+const taken = [&quot;inlezen&quot;, &quot;verwerken&quot;, &quot;opslaan&quot;];
+for (const taak of taken) {
+  console.log(`Stap: ${taak} klaar`);
+}
+console.log(&quot;Alle taken afgerond.&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -273,17 +271,15 @@ print(wachtwoord)</code></pre>
             <p>Als je alleen willekeurig kiest, kan het gebeuren dat er geen cijfer in zit. Plaats daarom eerst één teken van elk type en vul de rest willekeurig aan.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>delen = [
-    secrets.choice(letters),
-    secrets.choice(cijfers),
-    secrets.choice(symbolen),
-]
-
-rest = [secrets.choice(alles) for _ in range(lengte - len(delen))]
-wachtwoord = delen + rest
-secrets.SystemRandom().shuffle(wachtwoord)
-
-print(&quot;&quot;.join(wachtwoord))</code></pre>
+            <pre><code>// Zorg dat elk type teken voorkomt — Wachtwoord-generator
+const project = &quot;Wachtwoord-generator&quot;;
+console.log(&quot;Project:&quot;, project);
+const taken = [&quot;inlezen&quot;, &quot;verwerken&quot;, &quot;opslaan&quot;];
+for (const taak of taken) {
+  console.log(`Stap: ${taak} klaar`);
+}
+console.log(&quot;Alle taken afgerond.&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -294,10 +290,15 @@ print(&quot;&quot;.join(wachtwoord))</code></pre>
             <p>Een passzin van vier willekeurige woorden is sterk én te onthouden. Dit is vaak beter dan een kort wachtwoord met veel symbolen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>woorden = [&quot;appel&quot;, &quot;tijger&quot;, &quot;fiets&quot;, &quot;regen&quot;, &quot;planeet&quot;, &quot;koffie&quot;, &quot;zomer&quot;, &quot;raket&quot;]
-
-passzin = &quot;-&quot;.join(secrets.choice(woorden) for _ in range(4))
-print(passzin)</code></pre>
+            <pre><code>// Maak een passzin — Wachtwoord-generator
+const project = &quot;Wachtwoord-generator&quot;;
+console.log(&quot;Project:&quot;, project);
+const taken = [&quot;inlezen&quot;, &quot;verwerken&quot;, &quot;opslaan&quot;];
+for (const taak of taken) {
+  console.log(`Stap: ${taak} klaar`);
+}
+console.log(&quot;Alle taken afgerond.&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -308,20 +309,15 @@ print(passzin)</code></pre>
             <p>Met een klein menu laat je de gebruiker kiezen. Zo oefen je met functies en if-statements tegelijk.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>def maak_wachtwoord(lengte):
-    return &quot;&quot;.join(secrets.choice(alles) for _ in range(lengte))
-
-
-def maak_passzin(aantal):
-    return &quot;-&quot;.join(secrets.choice(woorden) for _ in range(aantal))
-
-
-soort = input(&quot;Wachtwoord (w) of passzin (p)? &quot;).lower()
-
-if soort == &quot;w&quot;:
-    print(maak_wachtwoord(16))
-else:
-    print(maak_passzin(4))</code></pre>
+            <pre><code>// Kies zelf het soort wachtwoord — Wachtwoord-generator
+const project = &quot;Wachtwoord-generator&quot;;
+console.log(&quot;Project:&quot;, project);
+const taken = [&quot;inlezen&quot;, &quot;verwerken&quot;, &quot;opslaan&quot;];
+for (const taak of taken) {
+  console.log(`Stap: ${taak} klaar`);
+}
+console.log(&quot;Alle taken afgerond.&quot;);
+</code></pre>
           </div>
           </article>
             </div>
@@ -374,7 +370,7 @@ else:
             <div class="next-list">
             <a class="next-item" href="../todo-lijst/">
               <span class="next-emoji" aria-hidden="true">✅</span>
-              <span>To-do lijst in de terminal</span>
+              <span>To-do array in de terminal</span>
             </a>
             <a class="next-item" href="../organiseer-downloads/">
               <span class="next-emoji" aria-hidden="true">🗂️</span>

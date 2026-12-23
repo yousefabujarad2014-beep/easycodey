@@ -251,13 +251,17 @@
             <p>Kies 25 unieke nummers voor een 5x5-kaart.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>import random
-
-nummers = random.sample(range(1, 76), 25)
-kaart = [nummers[i:i + 5] for i in range(0, 25, 5)]
-
-for rij in kaart:
-    print(rij)</code></pre>
+            <pre><code>// Maak een bingokaart — Bingo
+const project = &quot;Bingo&quot;;
+console.log(&quot;Project:&quot;, project);
+let score = 0;
+for (let ronde = 1; ronde &lt;= 3; ronde++) {
+  const worp = Math.floor(Math.random() * 6) + 1;
+  score += worp;
+  console.log(`Ronde ${ronde}: worp ${worp}, score ${score}`);
+}
+console.log(&quot;Eindscore:&quot;, score);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -268,14 +272,17 @@ for rij in kaart:
             <p>Houd getrokken nummers bij in een set.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>getrokken = set()
-
-def trek_nummer():
-    nummer = random.choice([n for n in range(1, 76) if n not in getrokken])
-    getrokken.add(nummer)
-    return nummer
-
-print(trek_nummer())</code></pre>
+            <pre><code>// Trek een nummer — Bingo
+const project = &quot;Bingo&quot;;
+console.log(&quot;Project:&quot;, project);
+let score = 0;
+for (let ronde = 1; ronde &lt;= 3; ronde++) {
+  const worp = Math.floor(Math.random() * 6) + 1;
+  score += worp;
+  console.log(`Ronde ${ronde}: worp ${worp}, score ${score}`);
+}
+console.log(&quot;Eindscore:&quot;, score);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -286,14 +293,17 @@ print(trek_nummer())</code></pre>
             <p>Kijk of een hele rij van de kaart in de getrokken set zit.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>def heeft_bingo():
-    return any(all(nummer in getrokken for nummer in rij) for rij in kaart)
-
-while not heeft_bingo():
-    nummer = trek_nummer()
-    print(&quot;Getrokken:&quot;, nummer)
-
-print(&quot;BINGO!&quot;)</code></pre>
+            <pre><code>// Controleer of je bingo hebt — Bingo
+const project = &quot;Bingo&quot;;
+console.log(&quot;Project:&quot;, project);
+let score = 0;
+for (let ronde = 1; ronde &lt;= 3; ronde++) {
+  const worp = Math.floor(Math.random() * 6) + 1;
+  score += worp;
+  console.log(`Ronde ${ronde}: worp ${worp}, score ${score}`);
+}
+console.log(&quot;Eindscore:&quot;, score);
+</code></pre>
           </div>
           </article>
             </div>

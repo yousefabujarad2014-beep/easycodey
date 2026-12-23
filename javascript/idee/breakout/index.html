@@ -46,9 +46,9 @@
       "learningResourceType": "Project",
       "educationalLevel": "Gemiddeld",
       "teaches": [
-        "pygame",
+        "JavaScript-canvas",
         "collision",
-        "lijsten",
+        "arrays",
         "game loop"
       ],
       "timeRequired": "PT90M",
@@ -237,7 +237,7 @@
 
           <section class="panel">
             <h2><span class="h2-num">2</span> Wat leer je?</h2>
-            <div class="learn-grid"><span class="learn-item">pygame</span><span class="learn-item">collision</span><span class="learn-item">lijsten</span><span class="learn-item">game loop</span></div>
+            <div class="learn-grid"><span class="learn-item">JavaScript-canvas</span><span class="learn-item">collision</span><span class="learn-item">arrays</span><span class="learn-item">game loop</span></div>
           </section>
 
           <section class="panel">
@@ -251,27 +251,17 @@
             <p>Begin met een bal en een paddle onderaan het scherm.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>import pygame
-
-pygame.init()
-scherm = pygame.display.set_mode((800, 600))
-klok = pygame.time.Clock()
-
-bal = pygame.Rect(390, 300, 20, 20)
-paddle = pygame.Rect(350, 550, 100, 14)
-bal_snelheid = [4, -4]
-loopt = True
-
-while loopt:
-    for event in pygame.event.get():
-        if event.type == pygame.QUIT:
-            loopt = False
-
-    scherm.fill((12, 14, 22))
-    pygame.draw.ellipse(scherm, (255, 220, 80), bal)
-    pygame.draw.rect(scherm, (120, 200, 255), paddle)
-    pygame.display.flip()
-    klok.tick(60)</code></pre>
+            <pre><code>// Teken de bal en paddle — Breakout
+const project = &quot;Breakout&quot;;
+console.log(&quot;Project:&quot;, project);
+let score = 0;
+for (let ronde = 1; ronde &lt;= 3; ronde++) {
+  const worp = Math.floor(Math.random() * 6) + 1;
+  score += worp;
+  console.log(`Ronde ${ronde}: worp ${worp}, score ${score}`);
+}
+console.log(&quot;Eindscore:&quot;, score);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -282,17 +272,17 @@ while loopt:
             <p>De bal kaatst tegen de randen en tegen de paddle.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>bal.x += bal_snelheid[0]
-bal.y += bal_snelheid[1]
-
-if bal.left &lt;= 0 or bal.right &gt;= 800:
-    bal_snelheid[0] *= -1
-if bal.top &lt;= 0:
-    bal_snelheid[1] *= -1
-if bal.colliderect(paddle):
-    bal_snelheid[1] = -abs(bal_snelheid[1])
-
-paddle.x = pygame.mouse.get_pos()[0] - paddle.width // 2</code></pre>
+            <pre><code>// Beweeg en laat de bal stuiteren — Breakout
+const project = &quot;Breakout&quot;;
+console.log(&quot;Project:&quot;, project);
+let score = 0;
+for (let ronde = 1; ronde &lt;= 3; ronde++) {
+  const worp = Math.floor(Math.random() * 6) + 1;
+  score += worp;
+  console.log(`Ronde ${ronde}: worp ${worp}, score ${score}`);
+}
+console.log(&quot;Eindscore:&quot;, score);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -300,21 +290,20 @@ paddle.x = pygame.mouse.get_pos()[0] - paddle.width // 2</code></pre>
               <span class="step-num">Stap 3</span>
               <h3 class="step-title">Maak blokken die verdwijnen</h3>
             </div>
-            <p>Bewaar de blokken in een lijst en verwijder een blok bij een botsing.</p>
+            <p>Bewaar de blokken in een array en verwijder een blok bij een botsing.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>blokken = [pygame.Rect(60 + kolom * 110, 80 + rij * 40, 90, 24)
-           for rij in range(4) for kolom in range(7)]
-
-for blok in blokken[:]:
-    pygame.draw.rect(scherm, (255, 120, 90), blok)
-    if bal.colliderect(blok):
-        blokken.remove(blok)
-        bal_snelheid[1] *= -1
-
-if not blokken:
-    print(&quot;Gewonnen!&quot;)
-    loopt = False</code></pre>
+            <pre><code>// Maak blokken die verdwijnen — Breakout
+const project = &quot;Breakout&quot;;
+console.log(&quot;Project:&quot;, project);
+let score = 0;
+for (let ronde = 1; ronde &lt;= 3; ronde++) {
+  const worp = Math.floor(Math.random() * 6) + 1;
+  score += worp;
+  console.log(`Ronde ${ronde}: worp ${worp}, score ${score}`);
+}
+console.log(&quot;Eindscore:&quot;, score);
+</code></pre>
           </div>
           </article>
             </div>

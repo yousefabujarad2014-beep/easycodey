@@ -1,6 +1,6 @@
 /* EasyCodey — interactieve app-previews.
    Elk project krijgt een schone "app"-weergave die past bij wat het project is.
-   De previews zijn kleine, offline demo's: geen Python nodig, geen externe libraries.
+   De previews zijn kleine, offline demo's: geen JavaScript nodig, geen externe libraries.
    De echte code blijft gewoon in de pagina staan (alleen visueel verborgen in de app-stand). */
 
 import { IDEAS, CATEGORY_META } from "../data/index.js";
@@ -1023,8 +1023,8 @@ function ticTacToePreview(idea) {
 /* ------------------------------ Quiz ------------------------------ */
 
 const PY_QUIZ = [
-  { q: "Welke functie laat tekst op het scherm zien?", options: ["print()", "echo()", "say()", "show()"], answer: 0 },
-  { q: "Waarmee maak je een lijst in Python?", options: ["[1, 2, 3]", "{1, 2, 3}", "(1, 2, 3)", "<1, 2, 3>"], answer: 0 },
+  { q: "Welke functie laat tekst op het scherm zien?", options: ["console.log()", "echo()", "say()", "show()"], answer: 0 },
+  { q: "Waarmee maak je een array in JavaScript?", options: ["[1, 2, 3]", "{1, 2, 3}", "(1, 2, 3)", "<1, 2, 3>"], answer: 0 },
   { q: "Welk woord herhaalt code?", options: ["for", "if", "def", "import"], answer: 0 },
   { q: "Hoe vraag je invoer aan de gebruiker?", options: ["input()", "read()", "ask()", "scan()"], answer: 0 },
   { q: "Wat doet len('hallo')?", options: ["5", "4", "hallo", "fout"], answer: 0 }
@@ -1046,7 +1046,7 @@ const SPELLING_QUIZ = [
 
 const TIMELINE_QUIZ = [
   { q: "Wanneer werd de eerste computer geprogrammeerd?", options: ["1843", "1943", "1969", "1981"], answer: 0 },
-  { q: "Wanneer kwam Python 1.0 uit?", options: ["1994", "1989", "2000", "2010"], answer: 0 },
+  { q: "In welk jaar verscheen JavaScript voor het eerst?", options: ["1994", "1989", "2000", "2010"], answer: 0 },
   { q: "Wanneer werd de eerste iPhone uitgebracht?", options: ["2007", "2003", "2010", "2005"], answer: 0 }
 ];
 
@@ -1143,7 +1143,7 @@ function dieFace(value) {
     6: [0, 2, 3, 5, 6, 8]
   };
   const cells = Array.from({ length: 9 }, (_, index) =>
-    h("span", { class: `pv-pip${(pips[value] || []).includes(index) ? " on" : ""}` })
+    h("span", { class: `pv-npm${(pips[value] || []).includes(index) ? " on" : ""}` })
   );
   return h("div", { class: "pv-die", "data-value": String(value), "aria-label": `${value}` }, ...cells);
 }
@@ -2343,7 +2343,7 @@ function todoPreview(idea) {
   const inputEl = input({ type: "text", placeholder: "Nieuwe taak…", "aria-label": "Nieuwe taak" });
   const countEl = h("span", { class: "pv-state", text: "0 taken" });
   let items = [
-    { text: "Python installeren", done: true },
+    { text: "JavaScript installeren", done: true },
     { text: "Eerste project maken", done: false },
     { text: "Code delen met een vriend", done: false }
   ];
@@ -2496,7 +2496,7 @@ function passwordGeneratorPreview(idea) {
 
 function textCounterPreview(idea) {
   const area = textarea({ rows: "6", placeholder: "Typ of plak je tekst…" });
-  area.value = "EasyCodey helpt je stap voor stap om Python te leren. Probeer gerust eens iets nieuws!";
+  area.value = "EasyCodey helpt je stap voor stap om JavaScript te leren. Probeer gerust eens iets nieuws!";
   const charsEl = h("strong", { text: "0" });
   const wordsEl = h("strong", { text: "0" });
   const linesEl = h("strong", { text: "0" });
@@ -2674,7 +2674,7 @@ function qrPreview(idea) {
     label: "Tool",
     body: [
       field("Tekst of link", textInput),
-      h("div", { class: "pv-qr-stage" }, grid, h("div", { class: "pv-qr-info" }, h("strong", { text: "QR-code" }), h("span", { class: "pv-state", text: "Visuele demo" }), h("p", { text: "In het echte project gebruik je de qrcode-bibliotheek van Python." }))),
+      h("div", { class: "pv-qr-stage" }, grid, h("div", { class: "pv-qr-info" }, h("strong", { text: "QR-code" }), h("span", { class: "pv-state", text: "Visuele demo" }), h("p", { text: "In het echte project gebruik je de qrcode-bibliotheek van JavaScript." }))),
       h("div", { class: "pv-row pv-between" }, stateEl, btn("↻ Opnieuw", render, "pv-btn-ghost"))
     ]
   });
@@ -2989,7 +2989,7 @@ function chatbotPreview(idea) {
 
   const replies = [
     { keys: ["hallo", "hoi", "hey"], reply: "Hoi! Waar kan ik je mee helpen?" },
-    { keys: ["python", "code"], reply: "Python is een geweldige taal om mee te beginnen. Probeer eens print('Hallo!')." },
+    { keys: ["javascript", "code"], reply: "JavaScript is een geweldige taal om mee te beginnen. Probeer eens console.log('Hallo!')." },
     { keys: ["project", "idee"], reply: "Er staan 161 projecten op EasyCodey. Begin met Snake of Raad het getal!" },
     { keys: ["snake", "spel"], reply: "Snake maak je met pygame. Je bestuurt de slang met de pijltjestoetsen." },
     { keys: ["fout", "error"], reply: "Lees de foutmelding van onder naar boven. Vaak staat de oplossing in de laatste regel." },
@@ -3009,12 +3009,12 @@ function chatbotPreview(idea) {
     const lower = text.toLowerCase();
     const match = replies.find((item) => item.keys.some((key) => lower.includes(key)));
     window.setTimeout(() => {
-      add(match ? match.reply : "Dat snap ik nog niet helemaal. Probeer iets over Python, een project of een foutmelding.", "bot");
+      add(match ? match.reply : "Dat snap ik nog niet helemaal. Probeer iets over JavaScript, een project of een foutmelding.", "bot");
     }, 450);
   }
 
   inputEl.addEventListener("keydown", (event) => { if (event.key === "Enter") send(); });
-  add("Hoi! Ik ben de EasyCodey-coach. Vraag me iets over Python.", "bot");
+  add("Hoi! Ik ben de EasyCodey-coach. Vraag me iets over JavaScript.", "bot");
 
   return frame(idea, {
     theme: "data",
@@ -3679,7 +3679,7 @@ function hashComparePreview(idea) {
 
 const PHISHING_MAILS = [
   { from: "veiligheid@bank-verificatie.top", subject: "Dringend: je rekening wordt geblokkeerd", body: "Klik binnen 24 uur op deze link en vul je kaartnummer in.", phish: true, why: "Vreemde afzender, haast en vraag om kaartgegevens." },
-  { from: "nieuwsbrief@easycodey.be", subject: "Nieuwe Python-projecten deze week", body: "Bekijk de nieuwe projecten op de website. Geen gegevens nodig.", phish: false, why: "Normale afzender en geen gevoelige gegevens." },
+  { from: "nieuwsbrief@easycodey.be", subject: "Nieuwe JavaScript-projecten deze week", body: "Bekijk de nieuwe projecten op de website. Geen gegevens nodig.", phish: false, why: "Normale afzender en geen gevoelige gegevens." },
   { from: "support@paypa1.com", subject: "Je betaling is mislukt", body: "Log in via deze link om je account te herstellen.", phish: true, why: "De afzender lijkt op PayPal, maar met een '1' in plaats van 'l'." },
   { from: "leraar@school.be", subject: "Huiswerk voor vrijdag", body: "Vergeet je oefening niet. Je vindt ze op het leerplatform.", phish: false, why: "Bekende afzender en verwachte inhoud." }
 ];
@@ -3804,7 +3804,7 @@ function safeFilenamePreview(idea) {
 /* ------------------------------ Hash kraken (demo) ------------------------------ */
 
 function hashCrackPreview(idea) {
-  const words = ["python", "snake", "easycodey", "wachtwoord", "computer", "programmeren"];
+  const words = ["javascript", "snake", "easycodey", "wachtwoord", "computer", "programmeren"];
   const target = pick(words);
   const hashEl = h("code", { class: "pv-hash", text: "berekenen…" });
   const progress = h("div", { class: "pv-progress" }, h("i"));
@@ -4204,7 +4204,7 @@ function poemPreview(idea) {
 /* ------------------------------ Poster-generator ------------------------------ */
 
 function posterPreview(idea) {
-  const titleInput = input({ type: "text", value: "Leer Python", "aria-label": "Titel" });
+  const titleInput = input({ type: "text", value: "Leer JavaScript", "aria-label": "Titel" });
   const subtitleInput = input({ type: "text", value: "Met EasyCodey", "aria-label": "Ondertitel" });
   const palette = select(["Diepgroen", "Zonsondergang", "Nacht", "Citroen"], { "aria-label": "Kleurpalet" });
   const poster = h("div", { class: "pv-poster" });
@@ -4842,7 +4842,7 @@ function newsletterPreview(idea) {
     body: [
       h("div", { class: "pv-newsletter" }, h("span", { class: "pv-newsletter-icon", text: "📬" }), h("h3", { text: "Blijf op de hoogte" }), h("p", { text: "Ontvang nieuwe projecten in je inbox." }), h("div", { class: "pv-row pv-gap" }, email, btn("Inschrijven", subscribe, "pv-btn-primary")), stateEl),
       list,
-      h("p", { class: "pv-hint", text: "De lijst met inschrijvingen blijft in deze demo." })
+      h("p", { class: "pv-hint", text: "De array met inschrijvingen blijft in deze demo." })
     ]
   });
 }
@@ -4851,7 +4851,7 @@ function newsletterPreview(idea) {
 
 function scraperPreview(idea) {
   const headlines = [
-    "Nieuwe Python-versie brengt snellere start",
+    "Nieuwe JavaScript-functies maken websites sneller",
     "Studenten bouwen eerste game met pygame",
     "EasyCodey bereikt 161 projecten",
     "AI helpt beginners met debuggen",
@@ -4920,7 +4920,7 @@ function tasksApiPreview(idea) {
   const inputEl = input({ type: "text", placeholder: "Nieuwe taak…", "aria-label": "Nieuwe taak" });
   const stateEl = h("span", { class: "pv-state", text: "GET /api/taken" });
   let tasks = [
-    { id: 1, title: "Python leren", done: true },
+    { id: 1, title: "JavaScript leren", done: true },
     { id: 2, title: "API bouwen", done: false }
   ];
 
@@ -5170,7 +5170,7 @@ function clipboardPreview(idea) {
 /* ------------------------------ Bestanden sorteren ------------------------------ */
 
 function fileOrganizerPreview(idea) {
-  const files = ["vakantie.jpg", "notities.txt", "script.py", "factuur.pdf", "foto.png", "rapport.docx"];
+  const files = ["vakantie.jpg", "notities.txt", "script.js", "factuur.pdf", "foto.png", "rapport.docx"];
   const list = h("div", { class: "pv-files" });
   const stateEl = h("span", { class: "pv-state", text: "6 bestanden in Downloads" });
   let organized = false;
@@ -5513,7 +5513,7 @@ function emailReminderPreview(idea) {
 /* ------------------------------ Agenda-bestand ------------------------------ */
 
 function agendaPreview(idea) {
-  const title = input({ type: "text", value: "Python-les", "aria-label": "Afspraak" });
+  const title = input({ type: "text", value: "JavaScript-les", "aria-label": "Afspraak" });
   const date = input({ type: "date", value: "2026-05-20", "aria-label": "Datum" });
   const output = h("pre", { class: "pv-code-output" });
   const stateEl = h("span", { class: "pv-state", text: "Klaar" });
@@ -6982,7 +6982,7 @@ function portScannerPreview(idea) {
       h("div", { class: "pv-row pv-gap" }, field("Host", host), btn("🔍 Scan", scan, "pv-btn-primary")),
       stateEl,
       list,
-      h("p", { class: "pv-hint", text: "Scan alleen je eigen netwerk. Deze demo controleert een vaste lijst poorten." })
+      h("p", { class: "pv-hint", text: "Scan alleen je eigen netwerk. Deze demo controleert een vaste array poorten." })
     ]
   });
 }
@@ -7192,7 +7192,7 @@ define(["stopwatch-gui"], stopwatchPreview);
 define(["pomodoro-timer"], pomodoroPreview);
 define(["kleurenkiezer"], colorPickerPreview);
 define(["bmi-app"], bmiPreview);
-define(["todo-gui", "boodschappen-gui", "todo-lijst"], todoPreview);
+define(["todo-gui", "boodschappen-gui", "todo-array"], todoPreview);
 define(["weer-gui", "weer-app", "weer-dashboard"], weatherPreview);
 define(["tekst-editor", "markdown-html", "markdown-blog"], markdownPreview);
 define(["fotoviewer", "flask-fotogalerij"], galleryPreview);

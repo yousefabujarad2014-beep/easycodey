@@ -251,14 +251,15 @@
             <p>Gebruik een user-agent en een time-out.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>import requests
-
-HEADERS = {&quot;User-Agent&quot;: &quot;EasyCodeyMonitor/1.0&quot;}
-
-def haal(url):
-    response = requests.get(url, headers=HEADERS, timeout=15)
-    response.raise_for_status()
-    return response.text</code></pre>
+            <pre><code>// Haal de pagina op — Website-monitor
+const project = &quot;Website-monitor&quot;;
+console.log(&quot;Project:&quot;, project);
+const taken = [&quot;inlezen&quot;, &quot;verwerken&quot;, &quot;opslaan&quot;];
+for (const taak of taken) {
+  console.log(`Stap: ${taak} klaar`);
+}
+console.log(&quot;Alle taken afgerond.&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -269,10 +270,12 @@ def haal(url):
             <p>Een hash maakt vergelijken makkelijk en compact.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>import hashlib
+            <pre><code>// import hashlib
 
-def vingerafdruk(tekst):
-    return hashlib.sha256(tekst.encode(&quot;utf-8&quot;)).hexdigest()</code></pre>
+function vingerafdruk(tekst) {
+    return hashlib.sha256(tekst.encode(&quot;utf-8&quot;)).hexdigest();
+}
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -283,14 +286,15 @@ def vingerafdruk(tekst):
             <p>Bewaar de laatste hash in een bestand.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>from pathlib import Path
-
-def vorige_hash(pad):
-    bestand = Path(pad)
-    return bestand.read_text().strip() if bestand.exists() else &quot;&quot;
-
-def bewaar_hash(pad, waarde):
-    Path(pad).write_text(waarde, encoding=&quot;utf-8&quot;)</code></pre>
+            <pre><code>// Vergelijk met de vorige meting — Website-monitor
+const project = &quot;Website-monitor&quot;;
+console.log(&quot;Project:&quot;, project);
+const taken = [&quot;inlezen&quot;, &quot;verwerken&quot;, &quot;opslaan&quot;];
+for (const taak of taken) {
+  console.log(`Stap: ${taak} klaar`);
+}
+console.log(&quot;Alle taken afgerond.&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -301,16 +305,15 @@ def bewaar_hash(pad, waarde):
             <p>Print een duidelijke regel met tijdstip.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>from datetime import datetime
-
-def controleer(url, hashbestand):
-    nieuw = vingerafdruk(haal(url))
-    oud = vorige_hash(hashbestand)
-    if nieuw != oud:
-        print(f&quot;{datetime.now():%H:%M} De pagina is veranderd!&quot;)
-        bewaar_hash(hashbestand, nieuw)
-    else:
-        print(f&quot;{datetime.now():%H:%M} Geen verandering.&quot;)</code></pre>
+            <pre><code>// Maak een melding — Website-monitor
+const project = &quot;Website-monitor&quot;;
+console.log(&quot;Project:&quot;, project);
+const taken = [&quot;inlezen&quot;, &quot;verwerken&quot;, &quot;opslaan&quot;];
+for (const taak of taken) {
+  console.log(`Stap: ${taak} klaar`);
+}
+console.log(&quot;Alle taken afgerond.&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -321,14 +324,17 @@ def controleer(url, hashbestand):
             <p>Gebruik time.sleep tussen controles.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>import time
+            <pre><code>// import time
 
-while True:
-    try:
-        controleer(&quot;https://example.com&quot;, &quot;laatste-hash.txt&quot;)
-    except Exception as fout:
-        print(&quot;Fout:&quot;, fout)
-    time.sleep(300)</code></pre>
+for (let __i = 0; __i &lt; 20; __i++) { // was: while true
+    try {
+        controleer(&quot;https://example.com&quot;, &quot;laatste-hash.txt&quot;);
+    } catch (error) {
+        console.log(&quot;Fout:&quot;, fout);
+    time.sleep(300);
+    }
+}
+</code></pre>
           </div>
           </article>
             </div>

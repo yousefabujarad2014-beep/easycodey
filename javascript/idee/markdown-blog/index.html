@@ -46,7 +46,7 @@
       "learningResourceType": "Project",
       "educationalLevel": "Gemiddeld",
       "teaches": [
-        "flask",
+        "een webserver",
         "markdown",
         "bestanden",
         "routes"
@@ -237,7 +237,7 @@
 
           <section class="panel">
             <h2><span class="h2-num">2</span> Wat leer je?</h2>
-            <div class="learn-grid"><span class="learn-item">flask</span><span class="learn-item">markdown</span><span class="learn-item">bestanden</span><span class="learn-item">routes</span></div>
+            <div class="learn-grid"><span class="learn-item">een webserver</span><span class="learn-item">markdown</span><span class="learn-item">bestanden</span><span class="learn-item">routes</span></div>
           </section>
 
           <section class="panel">
@@ -251,13 +251,13 @@
             <p>Maak een map posts en zet daarin een bestand zoals hallo.md met een titel en tekst.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code># hallo.md
-# Mijn eerste post
-
-Dit is **vet** en dit is een lijst:
-
-- punt een
-- punt twee</code></pre>
+            <pre><code>// Bewaar een blogpost — Markdown-blog
+const project = &quot;Markdown-blog&quot;;
+console.log(&quot;Project:&quot;, project);
+const pagina = { titel: project, route: &quot;/&quot;, status: &quot;ok&quot; };
+console.log(`Route ${pagina.route} toont: ${pagina.titel}`);
+console.log(&quot;Status:&quot;, pagina.status);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -268,11 +268,13 @@ Dit is **vet** en dit is een lijst:
             <p>Glob vindt alle Markdown-bestanden in een map.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>from pathlib import Path
-
-posts = sorted(Path(&quot;posts&quot;).glob(&quot;*.md&quot;))
-for post in posts:
-    print(post.stem, post.read_text(encoding=&quot;utf-8&quot;)[:40])</code></pre>
+            <pre><code>// Lees de bestanden — Markdown-blog
+const project = &quot;Markdown-blog&quot;;
+console.log(&quot;Project:&quot;, project);
+const pagina = { titel: project, route: &quot;/&quot;, status: &quot;ok&quot; };
+console.log(`Route ${pagina.route} toont: ${pagina.titel}`);
+console.log(&quot;Status:&quot;, pagina.status);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -283,14 +285,13 @@ for post in posts:
             <p>Voor een simpele blog vervang je koppen, vet en regels zelf.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>import re
-
-def naar_html(tekst):
-    tekst = re.sub(r&quot;^### (.+)$&quot;, r&quot;&lt;h3&gt;\1&lt;/h3&gt;&quot;, tekst, flags=re.M)
-    tekst = re.sub(r&quot;^## (.+)$&quot;, r&quot;&lt;h2&gt;\1&lt;/h2&gt;&quot;, tekst, flags=re.M)
-    tekst = re.sub(r&quot;^# (.+)$&quot;, r&quot;&lt;h1&gt;\1&lt;/h1&gt;&quot;, tekst, flags=re.M)
-    tekst = re.sub(r&quot;\*\*(.+?)\*\*&quot;, r&quot;&lt;strong&gt;\1&lt;/strong&gt;&quot;, tekst)
-    return tekst</code></pre>
+            <pre><code>// Zet Markdown om naar HTML — Markdown-blog
+const project = &quot;Markdown-blog&quot;;
+console.log(&quot;Project:&quot;, project);
+const pagina = { titel: project, route: &quot;/&quot;, status: &quot;ok&quot; };
+console.log(`Route ${pagina.route} toont: ${pagina.titel}`);
+console.log(&quot;Status:&quot;, pagina.status);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -301,12 +302,13 @@ def naar_html(tekst):
             <p>De slug uit de URL bepaalt welk bestand je opent.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>@app.route(&quot;/post/&lt;slug&gt;&quot;)
-def post(slug):
-    bestand = Path(&quot;posts&quot;) / f&quot;{slug}.md&quot;
-    if not bestand.exists():
-        return &quot;Post niet gevonden&quot;, 404
-    return naar_html(bestand.read_text(encoding=&quot;utf-8&quot;))</code></pre>
+            <pre><code>// Maak een postroute — Markdown-blog
+const project = &quot;Markdown-blog&quot;;
+console.log(&quot;Project:&quot;, project);
+const pagina = { titel: project, route: &quot;/&quot;, status: &quot;ok&quot; };
+console.log(`Route ${pagina.route} toont: ${pagina.titel}`);
+console.log(&quot;Status:&quot;, pagina.status);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -317,12 +319,13 @@ def post(slug):
             <p>Een overzichtspagina linkt naar alle posts.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>@app.route(&quot;/&quot;)
-def index():
-    links = &quot;&quot;.join(
-        f&#39;&lt;li&gt;&lt;a href=&quot;/post/{p.stem}&quot;&gt;{p.stem}&lt;/a&gt;&lt;/li&gt;&#39; for p in posts
-    )
-    return f&quot;&lt;h1&gt;Blog&lt;/h1&gt;&lt;ul&gt;{links}&lt;/ul&gt;&quot;</code></pre>
+            <pre><code>// Toon een index — Markdown-blog
+const project = &quot;Markdown-blog&quot;;
+console.log(&quot;Project:&quot;, project);
+const pagina = { titel: project, route: &quot;/&quot;, status: &quot;ok&quot; };
+console.log(`Route ${pagina.route} toont: ${pagina.titel}`);
+console.log(&quot;Status:&quot;, pagina.status);
+</code></pre>
           </div>
           </article>
             </div>

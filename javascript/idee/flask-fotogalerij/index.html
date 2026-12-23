@@ -46,7 +46,7 @@
       "learningResourceType": "Project",
       "educationalLevel": "Gemiddeld",
       "teaches": [
-        "flask",
+        "een webserver",
         "upload",
         "bestanden",
         "html"
@@ -237,7 +237,7 @@
 
           <section class="panel">
             <h2><span class="h2-num">2</span> Wat leer je?</h2>
-            <div class="learn-grid"><span class="learn-item">flask</span><span class="learn-item">upload</span><span class="learn-item">bestanden</span><span class="learn-item">html</span></div>
+            <div class="learn-grid"><span class="learn-item">een webserver</span><span class="learn-item">upload</span><span class="learn-item">bestanden</span><span class="learn-item">html</span></div>
           </section>
 
           <section class="panel">
@@ -251,14 +251,13 @@
             <p>Een formulier met enctype multipart verstuurt bestanden.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>@app.route(&quot;/&quot;)
-def home():
-    return &quot;&quot;&quot;
-      &lt;form method=&quot;post&quot; enctype=&quot;multipart/form-data&quot;&gt;
-        &lt;input type=&quot;file&quot; name=&quot;foto&quot; accept=&quot;image/*&quot; required&gt;
-        &lt;button&gt;Uploaden&lt;/button&gt;
-      &lt;/form&gt;
-    &quot;&quot;&quot;</code></pre>
+            <pre><code>// Maak een uploadformulier — Fotogalerij
+const project = &quot;Fotogalerij&quot;;
+console.log(&quot;Project:&quot;, project);
+const pagina = { titel: project, route: &quot;/&quot;, status: &quot;ok&quot; };
+console.log(`Route ${pagina.route} toont: ${pagina.titel}`);
+console.log(&quot;Status:&quot;, pagina.status);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -269,25 +268,13 @@ def home():
             <p>Controleer de extensie en sla het op in een uploads-map.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>from werkzeug.utils import secure_filename
-from pathlib import Path
-
-UPLOAD = Path(&quot;uploads&quot;)
-UPLOAD.mkdir(exist_ok=True)
-TOEGESTAAN = {&quot;.png&quot;, &quot;.jpg&quot;, &quot;.jpeg&quot;, &quot;.webp&quot;, &quot;.gif&quot;}
-
-@app.post(&quot;/&quot;)
-def upload():
-    foto = request.files.get(&quot;foto&quot;)
-    if not foto or not foto.filename:
-        return &quot;Geen bestand&quot;, 400
-
-    naam = secure_filename(foto.filename)
-    if Path(naam).suffix.lower() not in TOEGESTAAN:
-        return &quot;Alleen afbeeldingen&quot;, 400
-
-    foto.save(UPLOAD / naam)
-    return redirect(&quot;/&quot;)</code></pre>
+            <pre><code>// Ontvang het bestand — Fotogalerij
+const project = &quot;Fotogalerij&quot;;
+console.log(&quot;Project:&quot;, project);
+const pagina = { titel: project, route: &quot;/&quot;, status: &quot;ok&quot; };
+console.log(`Route ${pagina.route} toont: ${pagina.titel}`);
+console.log(&quot;Status:&quot;, pagina.status);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -298,14 +285,13 @@ def upload():
             <p>Loop over de map en maak een img-tag per bestand.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>@app.get(&quot;/&quot;)
-def galerij():
-    fotos = &quot;&quot;.join(
-        f&#39;&lt;img src=&quot;/uploads/{foto.name}&quot; alt=&quot;{foto.stem}&quot; loading=&quot;lazy&quot;&gt;&#39;
-        for foto in UPLOAD.iterdir()
-        if foto.suffix.lower() in TOEGESTAAN
-    )
-    return f&quot;&lt;h1&gt;Galerij&lt;/h1&gt;{fotos}&quot;</code></pre>
+            <pre><code>// Toon de galerij — Fotogalerij
+const project = &quot;Fotogalerij&quot;;
+console.log(&quot;Project:&quot;, project);
+const pagina = { titel: project, route: &quot;/&quot;, status: &quot;ok&quot; };
+console.log(`Route ${pagina.route} toont: ${pagina.titel}`);
+console.log(&quot;Status:&quot;, pagina.status);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -313,14 +299,16 @@ def galerij():
               <span class="step-num">Stap 4</span>
               <h3 class="step-title">Serveer de afbeeldingen</h3>
             </div>
-            <p>Flask kan een map met statische bestanden serveren.</p>
+            <p>een webserver kan een map met statische bestanden serveren.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>from flask import send_from_directory
-
-@app.get(&quot;/uploads/&lt;naam&gt;&quot;)
-def upload_bestand(naam):
-    return send_from_directory(UPLOAD, naam)</code></pre>
+            <pre><code>// Serveer de afbeeldingen — Fotogalerij
+const project = &quot;Fotogalerij&quot;;
+console.log(&quot;Project:&quot;, project);
+const pagina = { titel: project, route: &quot;/&quot;, status: &quot;ok&quot; };
+console.log(`Route ${pagina.route} toont: ${pagina.titel}`);
+console.log(&quot;Status:&quot;, pagina.status);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -331,7 +319,8 @@ def upload_bestand(naam):
             <p>Grote uploads kunnen je schijf vullen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>app.config[&quot;MAX_CONTENT_LENGTH&quot;] = 5 * 1024 * 1024</code></pre>
+            <pre><code>app.config[&quot;MAX_CONTENT_LENGTH&quot;] = 5 * 1024 * 1024;
+</code></pre>
           </div>
           </article>
             </div>

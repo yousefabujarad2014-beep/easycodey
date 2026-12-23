@@ -46,7 +46,7 @@
       "learningResourceType": "Project",
       "educationalLevel": "Beginner",
       "teaches": [
-        "tkinter",
+        "de browser",
         "after",
         "datetime",
         "labels"
@@ -237,7 +237,7 @@
 
           <section class="panel">
             <h2><span class="h2-num">2</span> Wat leer je?</h2>
-            <div class="learn-grid"><span class="learn-item">tkinter</span><span class="learn-item">after</span><span class="learn-item">datetime</span><span class="learn-item">labels</span></div>
+            <div class="learn-grid"><span class="learn-item">de browser</span><span class="learn-item">after</span><span class="learn-item">datetime</span><span class="learn-item">labels</span></div>
           </section>
 
           <section class="panel">
@@ -251,16 +251,15 @@
             <p>Een Label met een groot lettertype is het hele scherm.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>import tkinter as tk
-
-venster = tk.Tk()
-venster.title(&quot;Klok&quot;)
-venster.configure(bg=&quot;#15150f&quot;)
-
-klok = tk.Label(venster, font=(&quot;Consolas&quot;, 48), fg=&quot;#ffd43b&quot;, bg=&quot;#15150f&quot;)
-klok.pack(padx=40, pady=30)
-
-venster.mainloop()</code></pre>
+            <pre><code>// Maak een groot label — Digitale klok
+const project = &quot;Digitale klok&quot;;
+console.log(&quot;Project:&quot;, project);
+const items = [&quot;idee&quot;, &quot;test&quot;, &quot;resultaat&quot;];
+items.forEach((item, index) =&gt; {
+  console.log(`${index + 1}. ${item}`);
+});
+console.log(&quot;Klaar!&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -271,14 +270,16 @@ venster.mainloop()</code></pre>
             <p>strftime maakt een nette tijdsnotatie.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>from datetime import datetime
+            <pre><code>// from datetime import datetime
 
-def update():
-    nu = datetime.now()
-    klok.config(text=nu.strftime(&quot;%H:%M:%S&quot;))
-    venster.after(1000, update)
+function update() {
+    let nu = datetime.now();
+    klok.config(text=nu.strftime(&quot;%H:%M:%S&quot;));
+    venster.after(1000, update);
 
-update()</code></pre>
+update();
+}
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -289,14 +290,15 @@ update()</code></pre>
             <p>Een tweede label toont de datum in het Nederlands.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>datum = tk.Label(venster, font=(&quot;Segoe UI&quot;, 14), fg=&quot;#cfc9b8&quot;, bg=&quot;#15150f&quot;)
-datum.pack(pady=(0, 24))
-
-def update():
-    nu = datetime.now()
-    klok.config(text=nu.strftime(&quot;%H:%M:%S&quot;))
-    datum.config(text=nu.strftime(&quot;%d-%m-%Y&quot;))
-    venster.after(1000, update)</code></pre>
+            <pre><code>// Voeg de datum toe — Digitale klok
+const project = &quot;Digitale klok&quot;;
+console.log(&quot;Project:&quot;, project);
+const items = [&quot;idee&quot;, &quot;test&quot;, &quot;resultaat&quot;];
+items.forEach((item, index) =&gt; {
+  console.log(`${index + 1}. ${item}`);
+});
+console.log(&quot;Klaar!&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -307,7 +309,8 @@ def update():
             <p>Een optionele instelling die handig is tijdens het leren.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>venster.attributes(&quot;-topmost&quot;, True)</code></pre>
+            <pre><code>venster.attributes(&quot;-topmost&quot;, true);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -318,16 +321,15 @@ def update():
             <p>Met een vlag kun je de updates netjes stoppen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>actief = True
-
-def stop():
-    global actief
-    actief = False
-
-def update():
-    if actief:
-        klok.config(text=datetime.now().strftime(&quot;%H:%M:%S&quot;))
-        venster.after(1000, update)</code></pre>
+            <pre><code>// Voeg een stopknop toe — Digitale klok
+const project = &quot;Digitale klok&quot;;
+console.log(&quot;Project:&quot;, project);
+const items = [&quot;idee&quot;, &quot;test&quot;, &quot;resultaat&quot;];
+items.forEach((item, index) =&gt; {
+  console.log(`${index + 1}. ${item}`);
+});
+console.log(&quot;Klaar!&quot;);
+</code></pre>
           </div>
           </article>
             </div>
@@ -380,7 +382,7 @@ def update():
             <div class="next-list">
             <a class="next-item" href="../pomodoro-timer/">
               <span class="next-emoji" aria-hidden="true">🍅</span>
-              <span>Pomodoro-timer met tkinter</span>
+              <span>Pomodoro-timer met de browser</span>
             </a>
             <a class="next-item" href="../rekenmachine-gui/">
               <span class="next-emoji" aria-hidden="true">🧮</span>

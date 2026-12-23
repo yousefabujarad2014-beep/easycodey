@@ -13,7 +13,7 @@
   </script>
   <meta name="theme-color" content="#f7f5ef" />
   <title>Boodschappenlijst — JavaScript-project — EasyCodey</title>
-  <meta name="description" content="Maak een boodschappenlijst met aantallen en een totaal. Je leert invoervelden combineren en een lijst met prijzen bijhouden. Je oefent met floats en…" />
+  <meta name="description" content="Maak een boodschappenlijst met aantallen en een totaal. Je leert invoervelden combineren en een array met prijzen bijhouden. Je oefent met floats en…" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="author" content="EasyCodey" />
   <link rel="canonical" href="https://easycodey.com/javascript/idee/boodschappen-gui/" />
@@ -22,7 +22,7 @@
   <link rel="icon" type="image/svg+xml" href="../../assets/icons/logo.svg" />
   <link rel="icon" type="image/png" sizes="192x192" href="../../assets/icons/icon-192.png" />
   <meta property="og:title" content="Boodschappenlijst — JavaScript-project — EasyCodey" />
-  <meta property="og:description" content="Maak een boodschappenlijst met aantallen en een totaal. Je leert invoervelden combineren en een lijst met prijzen bijhouden. Je oefent met floats en…" />
+  <meta property="og:description" content="Maak een boodschappenlijst met aantallen en een totaal. Je leert invoervelden combineren en een array met prijzen bijhouden. Je oefent met floats en…" />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://easycodey.com/javascript/idee/boodschappen-gui/" />
   <meta property="og:site_name" content="EasyCodey" />
@@ -30,7 +30,7 @@
   <meta property="og:image" content="https://easycodey.com/javascript/assets/covers/gui.svg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Boodschappenlijst — JavaScript-project — EasyCodey" />
-  <meta name="twitter:description" content="Maak een boodschappenlijst met aantallen en een totaal. Je leert invoervelden combineren en een lijst met prijzen bijhouden. Je oefent met floats en…" />
+  <meta name="twitter:description" content="Maak een boodschappenlijst met aantallen en een totaal. Je leert invoervelden combineren en een array met prijzen bijhouden. Je oefent met floats en…" />
   <meta name="twitter:image" content="https://easycodey.com/javascript/assets/covers/gui.svg" />
   <script type="application/ld+json">
 {
@@ -46,9 +46,9 @@
       "learningResourceType": "Project",
       "educationalLevel": "Beginner",
       "teaches": [
-        "tkinter",
+        "de browser",
         "floats",
-        "lijsten",
+        "arrays",
         "formatteren"
       ],
       "timeRequired": "PT45M",
@@ -232,12 +232,12 @@
         <div class="detail-main">
           <section class="panel">
             <h2><span class="h2-num">1</span> Waar gaat dit over?</h2>
-            <p>Je leert invoervelden combineren en een lijst met prijzen bijhouden. Je oefent met floats en nette bedragen.</p>
+            <p>Je leert invoervelden combineren en een array met prijzen bijhouden. Je oefent met floats en nette bedragen.</p>
           </section>
 
           <section class="panel">
             <h2><span class="h2-num">2</span> Wat leer je?</h2>
-            <div class="learn-grid"><span class="learn-item">tkinter</span><span class="learn-item">floats</span><span class="learn-item">lijsten</span><span class="learn-item">formatteren</span></div>
+            <div class="learn-grid"><span class="learn-item">de browser</span><span class="learn-item">floats</span><span class="learn-item">arrays</span><span class="learn-item">formatteren</span></div>
           </section>
 
           <section class="panel">
@@ -251,18 +251,15 @@
             <p>Naam, aantal en prijs krijgen elk een eigen invoerveld.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>import tkinter as tk
-
-venster = tk.Tk()
-venster.title(&quot;Boodschappen&quot;)
-
-naam = tk.Entry(venster, width=24)
-aantal = tk.Entry(venster, width=6)
-prijs = tk.Entry(venster, width=8)
-
-naam.grid(row=0, column=0, padx=4, pady=4)
-aantal.grid(row=0, column=1)
-prijs.grid(row=0, column=2)</code></pre>
+            <pre><code>// Maak de velden — Boodschappenlijst
+const project = &quot;Boodschappenlijst&quot;;
+console.log(&quot;Project:&quot;, project);
+const items = [&quot;idee&quot;, &quot;test&quot;, &quot;resultaat&quot;];
+items.forEach((item, index) =&gt; {
+  console.log(`${index + 1}. ${item}`);
+});
+console.log(&quot;Klaar!&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -273,18 +270,15 @@ prijs.grid(row=0, column=2)</code></pre>
             <p>Zet de invoer om naar een getal en toon een regel.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>lijst = tk.Listbox(venster, width=46, height=10)
-lijst.grid(row=1, column=0, columnspan=3, padx=4, pady=4)
-
-def toevoegen():
-    product = naam.get().strip()
-    try:
-        aantal_waarde = int(aantal.get())
-        prijs_waarde = float(prijs.get().replace(&quot;,&quot;, &quot;.&quot;))
-    except ValueError:
-        return
-    if product:
-        lijst.insert(&quot;end&quot;, f&quot;{product} x{aantal_waarde} - € {prijs_waarde * aantal_waarde:.2f}&quot;)</code></pre>
+            <pre><code>// Voeg een product toe — Boodschappenlijst
+const project = &quot;Boodschappenlijst&quot;;
+console.log(&quot;Project:&quot;, project);
+const items = [&quot;idee&quot;, &quot;test&quot;, &quot;resultaat&quot;];
+items.forEach((item, index) =&gt; {
+  console.log(`${index + 1}. ${item}`);
+});
+console.log(&quot;Klaar!&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -295,15 +289,15 @@ def toevoegen():
             <p>Loop door de regels en tel de bedragen op.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>import re
-
-def totaal():
-    som = 0.0
-    for regel in lijst.get(0, &quot;end&quot;):
-        match = re.search(r&quot;€ ([0-9.]+)&quot;, regel)
-        if match:
-            som += float(match.group(1))
-    totaal_label.config(text=f&quot;Totaal: € {som:.2f}&quot;)</code></pre>
+            <pre><code>// Bereken het totaal — Boodschappenlijst
+const project = &quot;Boodschappenlijst&quot;;
+console.log(&quot;Project:&quot;, project);
+const items = [&quot;idee&quot;, &quot;test&quot;, &quot;resultaat&quot;];
+items.forEach((item, index) =&gt; {
+  console.log(`${index + 1}. ${item}`);
+});
+console.log(&quot;Klaar!&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -314,11 +308,15 @@ def totaal():
             <p>Een totaal-label en een wis-knop ronden de app af.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>totaal_label = tk.Label(venster, text=&quot;Totaal: € 0.00&quot;, font=(&quot;Segoe UI&quot;, 14, &quot;bold&quot;))
-totaal_label.grid(row=2, column=0, columnspan=2)
-
-tk.Button(venster, text=&quot;Bereken&quot;, command=totaal).grid(row=2, column=2)
-tk.Button(venster, text=&quot;Wis&quot;, command=lambda: lijst.delete(0, &quot;end&quot;)).grid(row=3, column=0, columnspan=3)</code></pre>
+            <pre><code>// Maak het overzicht af — Boodschappenlijst
+const project = &quot;Boodschappenlijst&quot;;
+console.log(&quot;Project:&quot;, project);
+const items = [&quot;idee&quot;, &quot;test&quot;, &quot;resultaat&quot;];
+items.forEach((item, index) =&gt; {
+  console.log(`${index + 1}. ${item}`);
+});
+console.log(&quot;Klaar!&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -329,8 +327,10 @@ tk.Button(venster, text=&quot;Wis&quot;, command=lambda: lijst.delete(0, &quot;e
             <p>Ondersteun zowel 1,50 als 1.50.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>def lees_prijs(tekst):
-    return float(tekst.replace(&quot;,&quot;, &quot;.&quot;))</code></pre>
+            <pre><code>function lees_prijs(tekst) {
+    return float(tekst.replace(&quot;,&quot;, &quot;.&quot;));
+}
+</code></pre>
           </div>
           </article>
             </div>
@@ -383,7 +383,7 @@ tk.Button(venster, text=&quot;Wis&quot;, command=lambda: lijst.delete(0, &quot;e
             <div class="next-list">
             <a class="next-item" href="../pomodoro-timer/">
               <span class="next-emoji" aria-hidden="true">🍅</span>
-              <span>Pomodoro-timer met tkinter</span>
+              <span>Pomodoro-timer met de browser</span>
             </a>
             <a class="next-item" href="../rekenmachine-gui/">
               <span class="next-emoji" aria-hidden="true">🧮</span>

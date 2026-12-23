@@ -13,7 +13,7 @@
   </script>
   <meta name="theme-color" content="#f7f5ef" />
   <title>Eenentwintigen — JavaScript-project — EasyCodey</title>
-  <meta name="description" content="Probeer 21 tegen de computer te winnen. Je simuleert kaarten en een dealer. Je leert lijsten, functies en de spelregels van blackjack vereenvoudigen…" />
+  <meta name="description" content="Probeer 21 tegen de computer te winnen. Je simuleert kaarten en een dealer. Je leert arrays, functies en de spelregels van blackjack vereenvoudigen. Leer…" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="author" content="EasyCodey" />
   <link rel="canonical" href="https://easycodey.com/javascript/idee/eenentwintigen/" />
@@ -22,7 +22,7 @@
   <link rel="icon" type="image/svg+xml" href="../../assets/icons/logo.svg" />
   <link rel="icon" type="image/png" sizes="192x192" href="../../assets/icons/icon-192.png" />
   <meta property="og:title" content="Eenentwintigen — JavaScript-project — EasyCodey" />
-  <meta property="og:description" content="Probeer 21 tegen de computer te winnen. Je simuleert kaarten en een dealer. Je leert lijsten, functies en de spelregels van blackjack vereenvoudigen…" />
+  <meta property="og:description" content="Probeer 21 tegen de computer te winnen. Je simuleert kaarten en een dealer. Je leert arrays, functies en de spelregels van blackjack vereenvoudigen. Leer…" />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://easycodey.com/javascript/idee/eenentwintigen/" />
   <meta property="og:site_name" content="EasyCodey" />
@@ -30,7 +30,7 @@
   <meta property="og:image" content="https://easycodey.com/javascript/assets/covers/games.svg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Eenentwintigen — JavaScript-project — EasyCodey" />
-  <meta name="twitter:description" content="Probeer 21 tegen de computer te winnen. Je simuleert kaarten en een dealer. Je leert lijsten, functies en de spelregels van blackjack vereenvoudigen…" />
+  <meta name="twitter:description" content="Probeer 21 tegen de computer te winnen. Je simuleert kaarten en een dealer. Je leert arrays, functies en de spelregels van blackjack vereenvoudigen. Leer…" />
   <meta name="twitter:image" content="https://easycodey.com/javascript/assets/covers/games.svg" />
   <script type="application/ld+json">
 {
@@ -46,7 +46,7 @@
       "learningResourceType": "Project",
       "educationalLevel": "Gemiddeld",
       "teaches": [
-        "lists",
+        "arrays",
         "random.choice",
         "functies",
         "while"
@@ -232,12 +232,12 @@
         <div class="detail-main">
           <section class="panel">
             <h2><span class="h2-num">1</span> Waar gaat dit over?</h2>
-            <p>Je simuleert kaarten en een dealer. Je leert lijsten, functies en de spelregels van blackjack vereenvoudigen.</p>
+            <p>Je simuleert kaarten en een dealer. Je leert arrays, functies en de spelregels van blackjack vereenvoudigen.</p>
           </section>
 
           <section class="panel">
             <h2><span class="h2-num">2</span> Wat leer je?</h2>
-            <div class="learn-grid"><span class="learn-item">lists</span><span class="learn-item">random.choice</span><span class="learn-item">functies</span><span class="learn-item">while</span></div>
+            <div class="learn-grid"><span class="learn-item">arrays</span><span class="learn-item">random.choice</span><span class="learn-item">functies</span><span class="learn-item">while</span></div>
           </section>
 
           <section class="panel">
@@ -248,17 +248,19 @@
               <span class="step-num">Stap 1</span>
               <h3 class="step-title">Trek een kaart</h3>
             </div>
-            <p>Gebruik een lijst met kaartwaarden en trek willekeurig.</p>
+            <p>Gebruik een array met kaartwaarden en trek willekeurig.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>import random
+            <pre><code>// random is beschikbaar via Math.random()
 
-kaarten = [2, 3, 4, 5, 6, 7, 8, 9, 10, 10, 10, 10, 11]
+let kaarten = [2, 3, 4, 5, 6, 7, 8, 9, 10, 10, 10, 10, 11];
 
-def trek():
-    return random.choice(kaarten)
+function trek() {
+    return (kaarten)[Math.floor(Math.random() * (kaarten).length)];
 
-print(trek(), trek())</code></pre>
+console.log(trek(), trek());
+}
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -269,15 +271,17 @@ print(trek(), trek())</code></pre>
             <p>Tel de kaarten op en verlaag een aas van 11 naar 1 als de score boven 21 komt.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>def score(hand):
-    totaal = sum(hand)
-    while totaal &gt; 21 and 11 in hand:
-        hand[hand.index(11)] = 1
-        totaal = sum(hand)
-    return totaal
-
-hand = [10, 11]
-print(score(hand))</code></pre>
+            <pre><code>// Bereken de score — Eenentwintigen
+const project = &quot;Eenentwintigen&quot;;
+console.log(&quot;Project:&quot;, project);
+let score = 0;
+for (let ronde = 1; ronde &lt;= 3; ronde++) {
+  const worp = Math.floor(Math.random() * 6) + 1;
+  score += worp;
+  console.log(`Ronde ${ronde}: worp ${worp}, score ${score}`);
+}
+console.log(&quot;Eindscore:&quot;, score);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -288,25 +292,30 @@ print(score(hand))</code></pre>
             <p>De speler mag kaarten blijven trekken. Daarna is de dealer aan de beurt.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>speler = [trek(), trek()]
-dealer = [trek(), trek()]
+            <pre><code>let speler = [trek(), trek()];
+let dealer = [trek(), trek()];
 
-while score(speler) &lt; 21:
-    print(&quot;Jouw hand:&quot;, speler, score(speler))
-    if input(&quot;Nog een kaart? (j/n) &quot;).lower() != &quot;j&quot;:
-        break
-    speler.append(trek())
+while (score(speler) &lt; 21) {
+    console.log(&quot;Jouw hand:&quot;, speler, score(speler));
+    if ((prompt(&quot;Nog een kaart? (j/n) &quot;).toLowerCase() ?? &quot;&quot;) !== &quot;j&quot;) {
+        break;
+    speler.push(trek());
 
-while score(dealer) &lt; 17:
-    dealer.append(trek())
+    }
+while (score(dealer) &lt; 17) {
+    dealer.push(trek());
 
-print(&quot;Speler:&quot;, score(speler), &quot;Dealer:&quot;, score(dealer))
-if score(speler) &gt; 21:
-    print(&quot;Je bent kapot.&quot;)
-elif score(dealer) &gt; 21 or score(speler) &gt; score(dealer):
-    print(&quot;Je wint!&quot;)
-else:
-    print(&quot;De dealer wint.&quot;)</code></pre>
+console.log(&quot;Speler:&quot;, score(speler), &quot;Dealer:&quot;, score(dealer));
+if (score(speler) &gt; 21) {
+    console.log(&quot;Je bent kapot.&quot;);
+} else if (score(dealer) &gt; 21 || score(speler) &gt; score(dealer)) {
+    console.log(&quot;Je wint!&quot;);
+} else {
+    console.log(&quot;De dealer wint.&quot;);
+}
+}
+}
+</code></pre>
           </div>
           </article>
             </div>

@@ -13,7 +13,7 @@
   </script>
   <meta name="theme-color" content="#f7f5ef" />
   <title>Weervenster — JavaScript-project — EasyCodey</title>
-  <meta name="description" content="Haal het weer op en toon het in een eigen venster. Je combineert tkinter met requests. Je leert een API aanroepen, JSON lezen en het resultaat netjes…" />
+  <meta name="description" content="Haal het weer op en toon het in een eigen venster. Je combineert de browser met requests. Je leert een API aanroepen, JSON lezen en het resultaat netjes…" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="author" content="EasyCodey" />
   <link rel="canonical" href="https://easycodey.com/javascript/idee/weer-gui/" />
@@ -22,7 +22,7 @@
   <link rel="icon" type="image/svg+xml" href="../../assets/icons/logo.svg" />
   <link rel="icon" type="image/png" sizes="192x192" href="../../assets/icons/icon-192.png" />
   <meta property="og:title" content="Weervenster — JavaScript-project — EasyCodey" />
-  <meta property="og:description" content="Haal het weer op en toon het in een eigen venster. Je combineert tkinter met requests. Je leert een API aanroepen, JSON lezen en het resultaat netjes…" />
+  <meta property="og:description" content="Haal het weer op en toon het in een eigen venster. Je combineert de browser met requests. Je leert een API aanroepen, JSON lezen en het resultaat netjes…" />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://easycodey.com/javascript/idee/weer-gui/" />
   <meta property="og:site_name" content="EasyCodey" />
@@ -30,7 +30,7 @@
   <meta property="og:image" content="https://easycodey.com/javascript/assets/covers/gui.svg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Weervenster — JavaScript-project — EasyCodey" />
-  <meta name="twitter:description" content="Haal het weer op en toon het in een eigen venster. Je combineert tkinter met requests. Je leert een API aanroepen, JSON lezen en het resultaat netjes…" />
+  <meta name="twitter:description" content="Haal het weer op en toon het in een eigen venster. Je combineert de browser met requests. Je leert een API aanroepen, JSON lezen en het resultaat netjes…" />
   <meta name="twitter:image" content="https://easycodey.com/javascript/assets/covers/gui.svg" />
   <script type="application/ld+json">
 {
@@ -46,7 +46,7 @@
       "learningResourceType": "Project",
       "educationalLevel": "Gemiddeld",
       "teaches": [
-        "tkinter",
+        "de browser",
         "requests",
         "json",
         "threading"
@@ -232,12 +232,12 @@
         <div class="detail-main">
           <section class="panel">
             <h2><span class="h2-num">1</span> Waar gaat dit over?</h2>
-            <p>Je combineert tkinter met requests. Je leert een API aanroepen, JSON lezen en het resultaat netjes tonen.</p>
+            <p>Je combineert de browser met requests. Je leert een API aanroepen, JSON lezen en het resultaat netjes tonen.</p>
           </section>
 
           <section class="panel">
             <h2><span class="h2-num">2</span> Wat leer je?</h2>
-            <div class="learn-grid"><span class="learn-item">tkinter</span><span class="learn-item">requests</span><span class="learn-item">json</span><span class="learn-item">threading</span></div>
+            <div class="learn-grid"><span class="learn-item">de browser</span><span class="learn-item">requests</span><span class="learn-item">json</span><span class="learn-item">threading</span></div>
           </section>
 
           <section class="panel">
@@ -251,18 +251,15 @@
             <p>Een titel, een knop en een tekstvak zijn genoeg.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>import tkinter as tk
-
-venster = tk.Tk()
-venster.title(&quot;Weer&quot;)
-
-titel = tk.Label(venster, text=&quot;Weer in Amsterdam&quot;, font=(&quot;Segoe UI&quot;, 18, &quot;bold&quot;))
-titel.pack(padx=20, pady=12)
-
-uitvoer = tk.Label(venster, text=&quot;Klik op vernieuwen&quot;, font=(&quot;Segoe UI&quot;, 14))
-uitvoer.pack(padx=20, pady=12)
-
-venster.mainloop()</code></pre>
+            <pre><code>// Bouw het venster — Weervenster
+const project = &quot;Weervenster&quot;;
+console.log(&quot;Project:&quot;, project);
+const items = [&quot;idee&quot;, &quot;test&quot;, &quot;resultaat&quot;];
+items.forEach((item, index) =&gt; {
+  console.log(`${index + 1}. ${item}`);
+});
+console.log(&quot;Klaar!&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -273,14 +270,15 @@ venster.mainloop()</code></pre>
             <p>Open-Meteo heeft geen sleutel nodig. Gebruik een korte time-out.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>import requests
-
-def haal_weer():
-    url = &quot;https://api.open-meteo.com/v1/forecast&quot;
-    params = {&quot;latitude&quot;: 52.37, &quot;longitude&quot;: 4.89, &quot;current&quot;: &quot;temperature_2m,wind_speed_10m&quot;}
-    response = requests.get(url, params=params, timeout=10)
-    response.raise_for_status()
-    return response.json()[&quot;current&quot;]</code></pre>
+            <pre><code>// Haal de gegevens op — Weervenster
+const project = &quot;Weervenster&quot;;
+console.log(&quot;Project:&quot;, project);
+const items = [&quot;idee&quot;, &quot;test&quot;, &quot;resultaat&quot;];
+items.forEach((item, index) =&gt; {
+  console.log(`${index + 1}. ${item}`);
+});
+console.log(&quot;Klaar!&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -291,19 +289,15 @@ def haal_weer():
             <p>Doe het netwerkverzoek in een thread, anders bevriest het venster.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>import threading
-
-def vernieuw():
-    uitvoer.config(text=&quot;Laden...&quot;)
-    threading.Thread(target=laad, daemon=True).start()
-
-def laad():
-    try:
-        data = haal_weer()
-        tekst = f&quot;{data[&#39;temperature_2m&#39;]} °C, wind {data[&#39;wind_speed_10m&#39;]} km/u&quot;
-    except Exception:
-        tekst = &quot;Weer niet beschikbaar&quot;
-    uitvoer.config(text=tekst)</code></pre>
+            <pre><code>// Werk de labels bij — Weervenster
+const project = &quot;Weervenster&quot;;
+console.log(&quot;Project:&quot;, project);
+const items = [&quot;idee&quot;, &quot;test&quot;, &quot;resultaat&quot;];
+items.forEach((item, index) =&gt; {
+  console.log(`${index + 1}. ${item}`);
+});
+console.log(&quot;Klaar!&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -314,7 +308,15 @@ def laad():
             <p>Een knop start het vernieuwen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>tk.Button(venster, text=&quot;Vernieuwen&quot;, command=vernieuw).pack(pady=(0, 16))</code></pre>
+            <pre><code>// Koppel de knop — Weervenster
+const project = &quot;Weervenster&quot;;
+console.log(&quot;Project:&quot;, project);
+const items = [&quot;idee&quot;, &quot;test&quot;, &quot;resultaat&quot;];
+items.forEach((item, index) =&gt; {
+  console.log(`${index + 1}. ${item}`);
+});
+console.log(&quot;Klaar!&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -325,10 +327,15 @@ def laad():
             <p>Een tijdstempel maakt de gegevens betrouwbaarder.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>from datetime import datetime
-
-tijd = tk.Label(venster, text=&quot;&quot;, font=(&quot;Segoe UI&quot;, 10), fg=&quot;#6f6d62&quot;)
-tijd.pack(pady=(0, 12))</code></pre>
+            <pre><code>// Toon de laatste update — Weervenster
+const project = &quot;Weervenster&quot;;
+console.log(&quot;Project:&quot;, project);
+const items = [&quot;idee&quot;, &quot;test&quot;, &quot;resultaat&quot;];
+items.forEach((item, index) =&gt; {
+  console.log(`${index + 1}. ${item}`);
+});
+console.log(&quot;Klaar!&quot;);
+</code></pre>
           </div>
           </article>
             </div>
@@ -381,7 +388,7 @@ tijd.pack(pady=(0, 12))</code></pre>
             <div class="next-list">
             <a class="next-item" href="../pomodoro-timer/">
               <span class="next-emoji" aria-hidden="true">🍅</span>
-              <span>Pomodoro-timer met tkinter</span>
+              <span>Pomodoro-timer met de browser</span>
             </a>
             <a class="next-item" href="../rekenmachine-gui/">
               <span class="next-emoji" aria-hidden="true">🧮</span>

@@ -13,7 +13,7 @@
   </script>
   <meta name="theme-color" content="#f7f5ef" />
   <title>Quizduel — JavaScript-project — EasyCodey</title>
-  <meta name="description" content="Neem het op tegen de computer in een quiz. Je maakt een quiz met punten voor jou en de computer. Je leert dictionaries, random en een beurtensysteem…" />
+  <meta name="description" content="Neem het op tegen de computer in een quiz. Je maakt een quiz met punten voor jou en de computer. Je leert objects, random en een beurtensysteem. Leer het…" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="author" content="EasyCodey" />
   <link rel="canonical" href="https://easycodey.com/javascript/idee/quizduel/" />
@@ -22,7 +22,7 @@
   <link rel="icon" type="image/svg+xml" href="../../assets/icons/logo.svg" />
   <link rel="icon" type="image/png" sizes="192x192" href="../../assets/icons/icon-192.png" />
   <meta property="og:title" content="Quizduel — JavaScript-project — EasyCodey" />
-  <meta property="og:description" content="Neem het op tegen de computer in een quiz. Je maakt een quiz met punten voor jou en de computer. Je leert dictionaries, random en een beurtensysteem…" />
+  <meta property="og:description" content="Neem het op tegen de computer in een quiz. Je maakt een quiz met punten voor jou en de computer. Je leert objects, random en een beurtensysteem. Leer het…" />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://easycodey.com/javascript/idee/quizduel/" />
   <meta property="og:site_name" content="EasyCodey" />
@@ -30,7 +30,7 @@
   <meta property="og:image" content="https://easycodey.com/javascript/assets/covers/games.svg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Quizduel — JavaScript-project — EasyCodey" />
-  <meta name="twitter:description" content="Neem het op tegen de computer in een quiz. Je maakt een quiz met punten voor jou en de computer. Je leert dictionaries, random en een beurtensysteem…" />
+  <meta name="twitter:description" content="Neem het op tegen de computer in een quiz. Je maakt een quiz met punten voor jou en de computer. Je leert objects, random en een beurtensysteem. Leer het…" />
   <meta name="twitter:image" content="https://easycodey.com/javascript/assets/covers/games.svg" />
   <script type="application/ld+json">
 {
@@ -232,7 +232,7 @@
         <div class="detail-main">
           <section class="panel">
             <h2><span class="h2-num">1</span> Waar gaat dit over?</h2>
-            <p>Je maakt een quiz met punten voor jou en de computer. Je leert dictionaries, random en een beurtensysteem.</p>
+            <p>Je maakt een quiz met punten voor jou en de computer. Je leert objects, random en een beurtensysteem.</p>
           </section>
 
           <section class="panel">
@@ -248,14 +248,20 @@
               <span class="step-num">Stap 1</span>
               <h3 class="step-title">Maak vragen met antwoorden</h3>
             </div>
-            <p>Bewaar de vraag, opties en het juiste antwoord in een dictionary.</p>
+            <p>Bewaar de vraag, opties en het juiste antwoord in een object.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>vragen = [
-    {&quot;vraag&quot;: &quot;Wat doet print()?&quot;, &quot;antwoord&quot;: &quot;tekst tonen&quot;},
-    {&quot;vraag&quot;: &quot;Welk type is 3.14?&quot;, &quot;antwoord&quot;: &quot;float&quot;},
-    {&quot;vraag&quot;: &quot;Waarmee herhaal je code?&quot;, &quot;antwoord&quot;: &quot;een loop&quot;},
-]</code></pre>
+            <pre><code>// Maak vragen met antwoorden — Quizduel
+const project = &quot;Quizduel&quot;;
+console.log(&quot;Project:&quot;, project);
+let score = 0;
+for (let ronde = 1; ronde &lt;= 3; ronde++) {
+  const worp = Math.floor(Math.random() * 6) + 1;
+  score += worp;
+  console.log(`Ronde ${ronde}: worp ${worp}, score ${score}`);
+}
+console.log(&quot;Eindscore:&quot;, score);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -266,16 +272,18 @@
             <p>Toon de vraag en vergelijk het antwoord.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>import random
+            <pre><code>// random is beschikbaar via Math.random()
 
-vraag = random.choice(vragen)
-print(vraag[&quot;vraag&quot;])
-antwoord = input(&quot;Jouw antwoord: &quot;).lower()
+let vraag = (vragen)[Math.floor(Math.random() * (vragen).length)];
+console.log(vraag[&quot;vraag&quot;]);
+let antwoord = (prompt(&quot;Jouw antwoord: &quot;).toLowerCase() ?? &quot;&quot;);
 
-if antwoord == vraag[&quot;antwoord&quot;]:
-    print(&quot;Punt voor jou!&quot;)
-else:
-    print(&quot;De computer krijgt een punt.&quot;)</code></pre>
+if (antwoord === vraag[&quot;antwoord&quot;]) {
+    console.log(&quot;Punt voor jou!&quot;);
+} else {
+    console.log(&quot;De computer krijgt een punt.&quot;);
+}
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -286,18 +294,21 @@ else:
             <p>Houd de scores bij en stop na vijf vragen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>speler_score = 0
-computer_score = 0
+            <pre><code>let speler_score = 0;
+let computer_score = 0;
 
-for _ in range(5):
-    vraag = random.choice(vragen)
-    print(&quot;\n&quot; + vraag[&quot;vraag&quot;])
-    if input(&quot;Antwoord: &quot;).lower() == vraag[&quot;antwoord&quot;]:
-        speler_score += 1
-    else:
-        computer_score += 1
+for (let _ = 0; _ &lt; 5; _++) {
+    let vraag = (vragen)[Math.floor(Math.random() * (vragen).length)];
+    console.log(&quot;\n&quot; + vraag[&quot;vraag&quot;]);
+    if ((prompt(&quot;Antwoord: &quot;).toLowerCase() ?? &quot;&quot;) === vraag[&quot;antwoord&quot;]) {
+        speler_score += 1;
+    } else {
+        computer_score += 1;
 
-print(f&quot;Jij: {speler_score} - Computer: {computer_score}&quot;)</code></pre>
+    }
+console.log(`Jij: ${speler_score} - Computer: ${computer_score}`);
+}
+</code></pre>
           </div>
           </article>
             </div>

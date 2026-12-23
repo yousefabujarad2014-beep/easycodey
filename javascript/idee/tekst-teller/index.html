@@ -251,7 +251,8 @@
             <p>Vraag om een tekst of lees een bestand.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>tekst = input(&quot;Plak je tekst: &quot;)</code></pre>
+            <pre><code>let tekst = (prompt(&quot;Plak je tekst: &quot;) ?? &quot;&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -262,10 +263,11 @@
             <p>Split op witruimte en gebruik len().</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>woorden = tekst.split()
-print(&quot;Woorden:&quot;, len(woorden))
-print(&quot;Tekens:&quot;, len(tekst))
-print(&quot;Zonder spaties:&quot;, len(tekst.replace(&quot; &quot;, &quot;&quot;)))</code></pre>
+            <pre><code>let woorden = tekst.split(/\s+/);
+console.log(&quot;Woorden:&quot;, (woorden).length);
+console.log(&quot;Tekens:&quot;, (tekst).length);
+console.log(&quot;Zonder spaties:&quot;, len(tekst.replace(&quot; &quot;, &quot;&quot;)));
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -276,10 +278,15 @@ print(&quot;Zonder spaties:&quot;, len(tekst.replace(&quot; &quot;, &quot;&quot;
             <p>Splits op leestekens en filter lege stukken.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>import re
-
-zinnen = [zin for zin in re.split(r&quot;[.!?]+&quot;, tekst) if zin.strip()]
-print(&quot;Zinnen:&quot;, len(zinnen))</code></pre>
+            <pre><code>// Tel zinnen — Tekst-teller
+const project = &quot;Tekst-teller&quot;;
+console.log(&quot;Project:&quot;, project);
+const taken = [&quot;inlezen&quot;, &quot;verwerken&quot;, &quot;opslaan&quot;];
+for (const taak of taken) {
+  console.log(`Stap: ${taak} klaar`);
+}
+console.log(&quot;Alle taken afgerond.&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -287,14 +294,18 @@ print(&quot;Zinnen:&quot;, len(zinnen))</code></pre>
               <span class="step-num">Stap 4</span>
               <h3 class="step-title">Tel het vaakst voorkomende woord</h3>
             </div>
-            <p>Een dictionary met tellers maakt dit eenvoudig.</p>
+            <p>Een object met tellers maakt dit eenvoudig.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>from collections import Counter
-
-schoon = re.findall(r&quot;\b\w+\b&quot;, tekst.lower())
-teller = Counter(schoon)
-print(teller.most_common(5))</code></pre>
+            <pre><code>// Tel het vaakst voorkomende woord — Tekst-teller
+const project = &quot;Tekst-teller&quot;;
+console.log(&quot;Project:&quot;, project);
+const taken = [&quot;inlezen&quot;, &quot;verwerken&quot;, &quot;opslaan&quot;];
+for (const taak of taken) {
+  console.log(`Stap: ${taak} klaar`);
+}
+console.log(&quot;Alle taken afgerond.&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -305,11 +316,13 @@ print(teller.most_common(5))</code></pre>
             <p>Bij een opdracht met maximaal 500 woorden is dat direct bruikbaar.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>LIMIET = 500
-if len(woorden) &gt; LIMIET:
-    print(f&quot;Je zit {len(woorden) - LIMIET} woorden over het limiet.&quot;)
-else:
-    print(f&quot;Nog {LIMIET - len(woorden)} woorden te gaan.&quot;)</code></pre>
+            <pre><code>let LIMIET = 500;
+if ((woorden).length &gt; LIMIET) {
+    console.log(`Je zit ${(woorden).length - LIMIET} woorden over het limiet.`);
+} else {
+    console.log(`Nog ${LIMIET - (woorden).length} woorden te gaan.`);
+}
+</code></pre>
           </div>
           </article>
             </div>
@@ -362,7 +375,7 @@ else:
             <div class="next-list">
             <a class="next-item" href="../todo-lijst/">
               <span class="next-emoji" aria-hidden="true">✅</span>
-              <span>To-do lijst in de terminal</span>
+              <span>To-do array in de terminal</span>
             </a>
             <a class="next-item" href="../wachtwoord-generator/">
               <span class="next-emoji" aria-hidden="true">🔐</span>

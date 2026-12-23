@@ -251,11 +251,12 @@
             <p>Kies twee getallen en bereken het juiste antwoord.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>import random
+            <pre><code>// random is beschikbaar via Math.random()
 
-tafel = random.randint(2, 9)
-factor = random.randint(2, 9)
-antwoord = int(input(f&quot;Wat is {tafel} x {factor}? &quot;))</code></pre>
+let tafel = (Math.floor(Math.random() * ((9) - (2) + 1)) + (2));
+let factor = (Math.floor(Math.random() * ((9) - (2) + 1)) + (2));
+let antwoord = int((prompt(`Wat is ${tafel} x ${factor}? `)) ?? &quot;&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -266,10 +267,12 @@ antwoord = int(input(f&quot;Wat is {tafel} x {factor}? &quot;))</code></pre>
             <p>Geef uitleg bij een fout antwoord.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>if antwoord == tafel * factor:
-    print(&quot;Goed!&quot;)
-else:
-    print(f&quot;Niet goed. {tafel} x {factor} = {tafel * factor}.&quot;)</code></pre>
+            <pre><code>if (antwoord === tafel * factor) {
+    console.log(&quot;Goed!&quot;);
+} else {
+    console.log(`Niet goed. ${tafel} x ${factor} = ${tafel * factor}.`);
+}
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -280,18 +283,21 @@ else:
             <p>Herhaal tien vragen en houd de score bij.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>score = 0
-for _ in range(10):
-    tafel = random.randint(2, 9)
-    factor = random.randint(2, 9)
-    antwoord = int(input(f&quot;{tafel} x {factor} = &quot;))
-    if antwoord == tafel * factor:
-        score += 1
-        print(&quot;Goed!&quot;)
-    else:
-        print(f&quot;Helaas, het is {tafel * factor}.&quot;)
+            <pre><code>let score = 0;
+for (let _ = 0; _ &lt; 10; _++) {
+    let tafel = (Math.floor(Math.random() * ((9) - (2) + 1)) + (2));
+    let factor = (Math.floor(Math.random() * ((9) - (2) + 1)) + (2));
+    let antwoord = int((prompt(`${tafel} x ${factor} = `)) ?? &quot;&quot;);
+    if (antwoord === tafel * factor) {
+        score += 1;
+        console.log(&quot;Goed!&quot;);
+    } else {
+        console.log(`Helaas, het is ${tafel * factor}.`);
 
-print(f&quot;Score: {score}/10&quot;)</code></pre>
+    }
+console.log(`Score: ${score}/10`);
+}
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -302,12 +308,16 @@ print(f&quot;Score: {score}/10&quot;)</code></pre>
             <p>Vang fouten op als iemand letters typt.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>def vraag_getal(tekst):
-    while True:
-        try:
-            return int(input(tekst))
-        except ValueError:
-            print(&quot;Typ een getal.&quot;)</code></pre>
+            <pre><code>function vraag_getal(tekst) {
+    for (let __i = 0; __i &lt; 20; __i++) { // was: while true
+        try {
+            return int((prompt(tekst)) ?? &quot;&quot;);
+        } catch (error) {
+            console.log(&quot;Typ een getal.&quot;);
+        }
+    }
+}
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -318,8 +328,9 @@ print(f&quot;Score: {score}/10&quot;)</code></pre>
             <p>Beperk de getallen voor beginners.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>niveau = input(&quot;Makkelijk of moeilijk? &quot;).lower()
-maximum = 5 if niveau == &quot;makkelijk&quot; else 12</code></pre>
+            <pre><code>let niveau = (prompt(&quot;Makkelijk of moeilijk? &quot;).toLowerCase() ?? &quot;&quot;);
+let maximum = (niveau === &quot;&quot;) ? (5) : (12);
+</code></pre>
           </div>
           </article>
             </div>

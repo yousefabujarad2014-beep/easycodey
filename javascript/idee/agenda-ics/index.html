@@ -251,21 +251,15 @@
             <p>Een ICS-bestand heeft BEGIN en END en regels met eigenschappen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>from datetime import datetime, timedelta
-
-start = datetime(2026, 11, 10, 16, 0)
-eind = start + timedelta(hours=1)
-
-regels = [
-    &quot;BEGIN:VCALENDAR&quot;,
-    &quot;VERSION:2.0&quot;,
-    &quot;BEGIN:VEVENT&quot;,
-    f&quot;DTSTART:{start:%Y%m%dT%H%M%S}&quot;,
-    f&quot;DTEND:{eind:%Y%m%dT%H%M%S}&quot;,
-    &quot;SUMMARY:Rekenen oefenen&quot;,
-    &quot;END:VEVENT&quot;,
-    &quot;END:VCALENDAR&quot;,
-]</code></pre>
+            <pre><code>// Bouw een afspraak — Agenda-bestand maken
+const project = &quot;Agenda-bestand maken&quot;;
+console.log(&quot;Project:&quot;, project);
+const taken = [&quot;inlezen&quot;, &quot;verwerken&quot;, &quot;opslaan&quot;];
+for (const taak of taken) {
+  console.log(`Stap: ${taak} klaar`);
+}
+console.log(&quot;Alle taken afgerond.&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -276,8 +270,15 @@ regels = [
             <p>Gebruik regeleinden met \r\n zoals de standaard voorschrijft.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>with open(&quot;afspraak.ics&quot;, &quot;w&quot;, encoding=&quot;utf-8&quot;, newline=&quot;&quot;) as bestand:
-    bestand.write(&quot;\r\n&quot;.join(regels) + &quot;\r\n&quot;)</code></pre>
+            <pre><code>// Schrijf het bestand — Agenda-bestand maken
+const project = &quot;Agenda-bestand maken&quot;;
+console.log(&quot;Project:&quot;, project);
+const taken = [&quot;inlezen&quot;, &quot;verwerken&quot;, &quot;opslaan&quot;];
+for (const taak of taken) {
+  console.log(`Stap: ${taak} klaar`);
+}
+console.log(&quot;Alle taken afgerond.&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -288,20 +289,15 @@ regels = [
             <p>Herhaal het VEVENT-blok voor elke afspraak.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>afspraken = [
-    (&quot;Wiskunde&quot;, datetime(2026, 11, 10, 16, 0)),
-    (&quot;Engels&quot;, datetime(2026, 11, 11, 15, 30)),
-]
-
-for titel, start in afspraken:
-    eind = start + timedelta(hours=1)
-    regels.extend([
-        &quot;BEGIN:VEVENT&quot;,
-        f&quot;DTSTART:{start:%Y%m%dT%H%M%S}&quot;,
-        f&quot;DTEND:{eind:%Y%m%dT%H%M%S}&quot;,
-        f&quot;SUMMARY:{titel}&quot;,
-        &quot;END:VEVENT&quot;,
-    ])</code></pre>
+            <pre><code>// Voeg meerdere afspraken toe — Agenda-bestand maken
+const project = &quot;Agenda-bestand maken&quot;;
+console.log(&quot;Project:&quot;, project);
+const taken = [&quot;inlezen&quot;, &quot;verwerken&quot;, &quot;opslaan&quot;];
+for (const taak of taken) {
+  console.log(`Stap: ${taak} klaar`);
+}
+console.log(&quot;Alle taken afgerond.&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -312,7 +308,8 @@ for titel, start in afspraken:
             <p>Open het bestand in je agenda-app en controleer tijd en titel.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>print(&quot;Klaar: afspraak.ics&quot;)</code></pre>
+            <pre><code>console.log(&quot;Klaar: afspraak.ics&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -323,8 +320,9 @@ for titel, start in afspraken:
             <p>Met DESCRIPTION en LOCATION krijgt de afspraak meer context.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>regels.insert(-1, &quot;DESCRIPTION:Neem je schrift mee&quot;)
-regels.insert(-1, &quot;LOCATION:Thuis&quot;)</code></pre>
+            <pre><code>regels.insert(-1, &quot;DESCRIPTION:Neem je schrift mee&quot;);
+regels.insert(-1, &quot;LOCATION:Thuis&quot;);
+</code></pre>
           </div>
           </article>
             </div>

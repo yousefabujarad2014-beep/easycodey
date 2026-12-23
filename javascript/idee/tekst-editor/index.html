@@ -46,7 +46,7 @@
       "learningResourceType": "Project",
       "educationalLevel": "Gemiddeld",
       "teaches": [
-        "tkinter",
+        "de browser",
         "text",
         "filedialog",
         "menu"
@@ -237,7 +237,7 @@
 
           <section class="panel">
             <h2><span class="h2-num">2</span> Wat leer je?</h2>
-            <div class="learn-grid"><span class="learn-item">tkinter</span><span class="learn-item">text</span><span class="learn-item">filedialog</span><span class="learn-item">menu</span></div>
+            <div class="learn-grid"><span class="learn-item">de browser</span><span class="learn-item">text</span><span class="learn-item">filedialog</span><span class="learn-item">menu</span></div>
           </section>
 
           <section class="panel">
@@ -251,16 +251,15 @@
             <p>Een Text-widget vult het venster en groeit mee.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>import tkinter as tk
-
-venster = tk.Tk()
-venster.title(&quot;Kladblok&quot;)
-venster.geometry(&quot;700x500&quot;)
-
-tekst = tk.Text(venster, wrap=&quot;word&quot;, undo=True, font=(&quot;Consolas&quot;, 12))
-tekst.pack(fill=&quot;both&quot;, expand=True)
-
-venster.mainloop()</code></pre>
+            <pre><code>// Maak het tekstvak — Kleine tekstverwerker
+const project = &quot;Kleine tekstverwerker&quot;;
+console.log(&quot;Project:&quot;, project);
+const items = [&quot;idee&quot;, &quot;test&quot;, &quot;resultaat&quot;];
+items.forEach((item, index) =&gt; {
+  console.log(`${index + 1}. ${item}`);
+});
+console.log(&quot;Klaar!&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -271,14 +270,15 @@ venster.mainloop()</code></pre>
             <p>filedialog vraagt de gebruiker om een bestand.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>from tkinter import filedialog
-
-def openen():
-    pad = filedialog.askopenfilename(filetypes=[(&quot;Tekst&quot;, &quot;*.txt&quot;), (&quot;Alle bestanden&quot;, &quot;*.*&quot;)])
-    if pad:
-        with open(pad, encoding=&quot;utf-8&quot;) as bestand:
-            tekst.delete(&quot;1.0&quot;, &quot;end&quot;)
-            tekst.insert(&quot;1.0&quot;, bestand.read())</code></pre>
+            <pre><code>// Open een bestand — Kleine tekstverwerker
+const project = &quot;Kleine tekstverwerker&quot;;
+console.log(&quot;Project:&quot;, project);
+const items = [&quot;idee&quot;, &quot;test&quot;, &quot;resultaat&quot;];
+items.forEach((item, index) =&gt; {
+  console.log(`${index + 1}. ${item}`);
+});
+console.log(&quot;Klaar!&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -289,11 +289,15 @@ def openen():
             <p>Vraag een pad en schrijf de inhoud weg.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>def opslaan():
-    pad = filedialog.asksaveasfilename(defaultextension=&quot;.txt&quot;)
-    if pad:
-        with open(pad, &quot;w&quot;, encoding=&quot;utf-8&quot;) as bestand:
-            bestand.write(tekst.get(&quot;1.0&quot;, &quot;end-1c&quot;))</code></pre>
+            <pre><code>// Sla het bestand op — Kleine tekstverwerker
+const project = &quot;Kleine tekstverwerker&quot;;
+console.log(&quot;Project:&quot;, project);
+const items = [&quot;idee&quot;, &quot;test&quot;, &quot;resultaat&quot;];
+items.forEach((item, index) =&gt; {
+  console.log(`${index + 1}. ${item}`);
+});
+console.log(&quot;Klaar!&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -304,12 +308,15 @@ def openen():
             <p>Menu&#39;s houden de app overzichtelijk.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>menu = tk.Menu(venster)
-bestand_menu = tk.Menu(menu, tearoff=False)
-bestand_menu.add_command(label=&quot;Openen&quot;, command=openen)
-bestand_menu.add_command(label=&quot;Opslaan&quot;, command=opslaan)
-menu.add_cascade(label=&quot;Bestand&quot;, menu=bestand_menu)
-venster.config(menu=menu)</code></pre>
+            <pre><code>// Voeg een menubalk toe — Kleine tekstverwerker
+const project = &quot;Kleine tekstverwerker&quot;;
+console.log(&quot;Project:&quot;, project);
+const items = [&quot;idee&quot;, &quot;test&quot;, &quot;resultaat&quot;];
+items.forEach((item, index) =&gt; {
+  console.log(`${index + 1}. ${item}`);
+});
+console.log(&quot;Klaar!&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -320,13 +327,16 @@ venster.config(menu=menu)</code></pre>
             <p>Voorkom dat iemand per ongeluk werk verliest.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>from tkinter import messagebox
+            <pre><code>// from de browser import messagebox
 
-def sluiten():
-    if messagebox.askyesno(&quot;Afsluiten&quot;, &quot;Wil je het venster sluiten?&quot;):
-        venster.destroy()
+function sluiten() {
+    if (messagebox.askyesno(&quot;Afsluiten&quot;, &quot;Wil je het venster sluiten?&quot;)) {
+        venster.destroy();
 
-venster.protocol(&quot;WM_DELETE_WINDOW&quot;, sluiten)</code></pre>
+    }
+venster.protocol(&quot;WM_DELETE_WINDOW&quot;, sluiten);
+}
+</code></pre>
           </div>
           </article>
             </div>
@@ -379,7 +389,7 @@ venster.protocol(&quot;WM_DELETE_WINDOW&quot;, sluiten)</code></pre>
             <div class="next-list">
             <a class="next-item" href="../pomodoro-timer/">
               <span class="next-emoji" aria-hidden="true">🍅</span>
-              <span>Pomodoro-timer met tkinter</span>
+              <span>Pomodoro-timer met de browser</span>
             </a>
             <a class="next-item" href="../rekenmachine-gui/">
               <span class="next-emoji" aria-hidden="true">🧮</span>

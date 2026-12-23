@@ -13,7 +13,7 @@
   </script>
   <meta name="theme-color" content="#f7f5ef" />
   <title>Temperatuurgrafiek — JavaScript-project — EasyCodey</title>
-  <meta name="description" content="Lees temperatuurmetingen in en maak een grafiek. Je leert data inlezen uit een lijst en visualiseren met matplotlib. Daarna bereken je gemiddelde en…" />
+  <meta name="description" content="Lees temperatuurmetingen in en maak een grafiek. Je leert data inlezen uit een array en visualiseren met matplotlib. Daarna bereken je gemiddelde en…" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="author" content="EasyCodey" />
   <link rel="canonical" href="https://easycodey.com/javascript/idee/temperatuurgrafiek/" />
@@ -22,7 +22,7 @@
   <link rel="icon" type="image/svg+xml" href="../../assets/icons/logo.svg" />
   <link rel="icon" type="image/png" sizes="192x192" href="../../assets/icons/icon-192.png" />
   <meta property="og:title" content="Temperatuurgrafiek — JavaScript-project — EasyCodey" />
-  <meta property="og:description" content="Lees temperatuurmetingen in en maak een grafiek. Je leert data inlezen uit een lijst en visualiseren met matplotlib. Daarna bereken je gemiddelde en…" />
+  <meta property="og:description" content="Lees temperatuurmetingen in en maak een grafiek. Je leert data inlezen uit een array en visualiseren met matplotlib. Daarna bereken je gemiddelde en…" />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://easycodey.com/javascript/idee/temperatuurgrafiek/" />
   <meta property="og:site_name" content="EasyCodey" />
@@ -30,7 +30,7 @@
   <meta property="og:image" content="https://easycodey.com/javascript/assets/covers/wetenschap.svg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Temperatuurgrafiek — JavaScript-project — EasyCodey" />
-  <meta name="twitter:description" content="Lees temperatuurmetingen in en maak een grafiek. Je leert data inlezen uit een lijst en visualiseren met matplotlib. Daarna bereken je gemiddelde en…" />
+  <meta name="twitter:description" content="Lees temperatuurmetingen in en maak een grafiek. Je leert data inlezen uit een array en visualiseren met matplotlib. Daarna bereken je gemiddelde en…" />
   <meta name="twitter:image" content="https://easycodey.com/javascript/assets/covers/wetenschap.svg" />
   <script type="application/ld+json">
 {
@@ -47,7 +47,7 @@
       "educationalLevel": "Gemiddeld",
       "teaches": [
         "matplotlib",
-        "lists",
+        "arrays",
         "statistiek",
         "csv"
       ],
@@ -232,12 +232,12 @@
         <div class="detail-main">
           <section class="panel">
             <h2><span class="h2-num">1</span> Waar gaat dit over?</h2>
-            <p>Je leert data inlezen uit een lijst en visualiseren met matplotlib. Daarna bereken je gemiddelde en extremen.</p>
+            <p>Je leert data inlezen uit een array en visualiseren met matplotlib. Daarna bereken je gemiddelde en extremen.</p>
           </section>
 
           <section class="panel">
             <h2><span class="h2-num">2</span> Wat leer je?</h2>
-            <div class="learn-grid"><span class="learn-item">matplotlib</span><span class="learn-item">lists</span><span class="learn-item">statistiek</span><span class="learn-item">csv</span></div>
+            <div class="learn-grid"><span class="learn-item">matplotlib</span><span class="learn-item">arrays</span><span class="learn-item">statistiek</span><span class="learn-item">csv</span></div>
           </section>
 
           <section class="panel">
@@ -248,11 +248,12 @@
               <span class="step-num">Stap 1</span>
               <h3 class="step-title">Maak meetgegevens</h3>
             </div>
-            <p>Begin met een lijst met dagen en temperaturen.</p>
+            <p>Begin met een array met dagen en temperaturen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>dagen = list(range(1, 8))
-temperaturen = [12, 14, 13, 16, 18, 17, 15]</code></pre>
+            <pre><code>let dagen = list(range(1, 8));
+let temperaturen = [12, 14, 13, 16, 18, 17, 15];
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -260,17 +261,19 @@ temperaturen = [12, 14, 13, 16, 18, 17, 15]</code></pre>
               <span class="step-num">Stap 2</span>
               <h3 class="step-title">Teken de grafiek</h3>
             </div>
-            <p>Matplotlib maakt van de lijsten een lijngrafiek.</p>
+            <p>Matplotlib maakt van de arrays een lijngrafiek.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>import matplotlib.pyplot as plt
-
-plt.plot(dagen, temperaturen, marker=&quot;o&quot;)
-plt.title(&quot;Temperatuur per dag&quot;)
-plt.xlabel(&quot;Dag&quot;)
-plt.ylabel(&quot;Graden Celsius&quot;)
-plt.grid(True)
-plt.show()</code></pre>
+            <pre><code>// Teken de grafiek — Temperatuurgrafiek
+const project = &quot;Temperatuurgrafiek&quot;;
+console.log(&quot;Project:&quot;, project);
+const waarden = [3, 7, 2, 9, 4, 5];
+const som = waarden.reduce((a, b) =&gt; a + b, 0);
+const gemiddelde = som / waarden.length;
+console.log(&quot;Waarden:&quot;, waarden.join(&quot;, &quot;));
+console.log(&quot;Gemiddelde:&quot;, gemiddelde);
+console.log(&quot;Maximum:&quot;, Math.max(...waarden));
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -281,10 +284,11 @@ plt.show()</code></pre>
             <p>Gebruik sum() en len() voor het gemiddelde en print de extremen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>gemiddelde = sum(temperaturen) / len(temperaturen)
-print(&quot;Gemiddeld:&quot;, round(gemiddelde, 1))
-print(&quot;Hoogste:&quot;, max(temperaturen))
-print(&quot;Laagste:&quot;, min(temperaturen))</code></pre>
+            <pre><code>let gemiddelde = sum(temperaturen) / (temperaturen).length;
+console.log(&quot;Gemiddeld:&quot;, Math.round(gemiddelde, 1));
+console.log(&quot;Hoogste:&quot;, max(temperaturen));
+console.log(&quot;Laagste:&quot;, min(temperaturen));
+</code></pre>
           </div>
           </article>
             </div>

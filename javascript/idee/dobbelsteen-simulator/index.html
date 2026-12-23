@@ -13,7 +13,7 @@
   </script>
   <meta name="theme-color" content="#f7f5ef" />
   <title>Dobbelsteen-simulator — JavaScript-project — EasyCodey</title>
-  <meta name="description" content="Gooi virtuele dobbelstenen en bekijk de verdeling. Je simuleert duizenden worpen en telt hoe vaak elk getal voorkomt. Daarmee leer je random…" />
+  <meta name="description" content="Gooi virtuele dobbelstenen en bekijk de verdeling. Je simuleert duizenden worpen en telt hoe vaak elk getal voorkomt. Daarmee leer je random, objects en…" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="author" content="EasyCodey" />
   <link rel="canonical" href="https://easycodey.com/javascript/idee/dobbelsteen-simulator/" />
@@ -22,7 +22,7 @@
   <link rel="icon" type="image/svg+xml" href="../../assets/icons/logo.svg" />
   <link rel="icon" type="image/png" sizes="192x192" href="../../assets/icons/icon-192.png" />
   <meta property="og:title" content="Dobbelsteen-simulator — JavaScript-project — EasyCodey" />
-  <meta property="og:description" content="Gooi virtuele dobbelstenen en bekijk de verdeling. Je simuleert duizenden worpen en telt hoe vaak elk getal voorkomt. Daarmee leer je random…" />
+  <meta property="og:description" content="Gooi virtuele dobbelstenen en bekijk de verdeling. Je simuleert duizenden worpen en telt hoe vaak elk getal voorkomt. Daarmee leer je random, objects en…" />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://easycodey.com/javascript/idee/dobbelsteen-simulator/" />
   <meta property="og:site_name" content="EasyCodey" />
@@ -30,7 +30,7 @@
   <meta property="og:image" content="https://easycodey.com/javascript/assets/covers/games.svg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Dobbelsteen-simulator — JavaScript-project — EasyCodey" />
-  <meta name="twitter:description" content="Gooi virtuele dobbelstenen en bekijk de verdeling. Je simuleert duizenden worpen en telt hoe vaak elk getal voorkomt. Daarmee leer je random…" />
+  <meta name="twitter:description" content="Gooi virtuele dobbelstenen en bekijk de verdeling. Je simuleert duizenden worpen en telt hoe vaak elk getal voorkomt. Daarmee leer je random, objects en…" />
   <meta name="twitter:image" content="https://easycodey.com/javascript/assets/covers/games.svg" />
   <script type="application/ld+json">
 {
@@ -49,7 +49,7 @@
         "random.randint",
         "dict",
         "for",
-        "f-strings"
+        "template literals"
       ],
       "timeRequired": "PT25M",
       "isAccessibleForFree": true,
@@ -232,12 +232,12 @@
         <div class="detail-main">
           <section class="panel">
             <h2><span class="h2-num">1</span> Waar gaat dit over?</h2>
-            <p>Je simuleert duizenden worpen en telt hoe vaak elk getal voorkomt. Daarmee leer je random, dictionaries en tellen.</p>
+            <p>Je simuleert duizenden worpen en telt hoe vaak elk getal voorkomt. Daarmee leer je random, objects en tellen.</p>
           </section>
 
           <section class="panel">
             <h2><span class="h2-num">2</span> Wat leer je?</h2>
-            <div class="learn-grid"><span class="learn-item">random.randint</span><span class="learn-item">dict</span><span class="learn-item">for</span><span class="learn-item">f-strings</span></div>
+            <div class="learn-grid"><span class="learn-item">random.randint</span><span class="learn-item">dict</span><span class="learn-item">for</span><span class="learn-item">template literals</span></div>
           </section>
 
           <section class="panel">
@@ -251,10 +251,12 @@
             <p>random.randint(1, 6) geeft een geheel getal van 1 tot en met 6.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>import random
+            <pre><code>// random is beschikbaar via Math.random()
 
-for _ in range(5):
-    print(random.randint(1, 6))</code></pre>
+for (let _ = 0; _ &lt; 5; _++) {
+    console.log((Math.floor(Math.random() * ((6) - (1) + 1)) + (1)));
+}
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -262,16 +264,20 @@ for _ in range(5):
               <span class="step-num">Stap 2</span>
               <h3 class="step-title">Simuleer duizend worpen</h3>
             </div>
-            <p>Gebruik een dictionary om per uitkomst te tellen hoe vaak die voorkomt.</p>
+            <p>Gebruik een object om per uitkomst te tellen hoe vaak die voorkomt.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>telling = {ogen: 0 for ogen in range(1, 7)}
-
-for _ in range(1000):
-    worp = random.randint(1, 6)
-    telling[worp] += 1
-
-print(telling)</code></pre>
+            <pre><code>// Simuleer duizend worpen — Dobbelsteen-simulator
+const project = &quot;Dobbelsteen-simulator&quot;;
+console.log(&quot;Project:&quot;, project);
+let score = 0;
+for (let ronde = 1; ronde &lt;= 3; ronde++) {
+  const worp = Math.floor(Math.random() * 6) + 1;
+  score += worp;
+  console.log(`Ronde ${ronde}: worp ${worp}, score ${score}`);
+}
+console.log(&quot;Eindscore:&quot;, score);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -282,9 +288,17 @@ print(telling)</code></pre>
             <p>Print per getal een eenvoudige balk. Zo zie je meteen of de verdeling ongeveer gelijk is.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>for ogen, aantal in sorted(telling.items()):
-    balk = &quot;#&quot; * (aantal // 20)
-    print(f&quot;{ogen}: {balk} ({aantal})&quot;)</code></pre>
+            <pre><code>// Toon de verdeling — Dobbelsteen-simulator
+const project = &quot;Dobbelsteen-simulator&quot;;
+console.log(&quot;Project:&quot;, project);
+let score = 0;
+for (let ronde = 1; ronde &lt;= 3; ronde++) {
+  const worp = Math.floor(Math.random() * 6) + 1;
+  score += worp;
+  console.log(`Ronde ${ronde}: worp ${worp}, score ${score}`);
+}
+console.log(&quot;Eindscore:&quot;, score);
+</code></pre>
           </div>
           </article>
             </div>

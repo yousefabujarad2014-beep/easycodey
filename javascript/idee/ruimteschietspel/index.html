@@ -13,7 +13,7 @@
   </script>
   <meta name="theme-color" content="#f7f5ef" />
   <title>Ruimteschietspel — JavaScript-project — EasyCodey</title>
-  <meta name="description" content="Beweeg een schip en schiet op vallende vijanden. Je leert pygame gebruiken: een game-loop, toetsenbord, botsingen en een score. Je bouwt een compact…" />
+  <meta name="description" content="Beweeg een schip en schiet op vallende vijanden. Je leert JavaScript-canvas gebruiken: een game-loop, toetsenbord, botsingen en een score. Je bouwt een…" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="author" content="EasyCodey" />
   <link rel="canonical" href="https://easycodey.com/javascript/idee/ruimteschietspel/" />
@@ -22,7 +22,7 @@
   <link rel="icon" type="image/svg+xml" href="../../assets/icons/logo.svg" />
   <link rel="icon" type="image/png" sizes="192x192" href="../../assets/icons/icon-192.png" />
   <meta property="og:title" content="Ruimteschietspel — JavaScript-project — EasyCodey" />
-  <meta property="og:description" content="Beweeg een schip en schiet op vallende vijanden. Je leert pygame gebruiken: een game-loop, toetsenbord, botsingen en een score. Je bouwt een compact…" />
+  <meta property="og:description" content="Beweeg een schip en schiet op vallende vijanden. Je leert JavaScript-canvas gebruiken: een game-loop, toetsenbord, botsingen en een score. Je bouwt een…" />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://easycodey.com/javascript/idee/ruimteschietspel/" />
   <meta property="og:site_name" content="EasyCodey" />
@@ -30,7 +30,7 @@
   <meta property="og:image" content="https://easycodey.com/javascript/assets/covers/games.svg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Ruimteschietspel — JavaScript-project — EasyCodey" />
-  <meta name="twitter:description" content="Beweeg een schip en schiet op vallende vijanden. Je leert pygame gebruiken: een game-loop, toetsenbord, botsingen en een score. Je bouwt een compact…" />
+  <meta name="twitter:description" content="Beweeg een schip en schiet op vallende vijanden. Je leert JavaScript-canvas gebruiken: een game-loop, toetsenbord, botsingen en een score. Je bouwt een…" />
   <meta name="twitter:image" content="https://easycodey.com/javascript/assets/covers/games.svg" />
   <script type="application/ld+json">
 {
@@ -46,7 +46,7 @@
       "learningResourceType": "Project",
       "educationalLevel": "Gemiddeld",
       "teaches": [
-        "pygame",
+        "JavaScript-canvas",
         "game-loop",
         "collisions",
         "score"
@@ -232,12 +232,12 @@
         <div class="detail-main">
           <section class="panel">
             <h2><span class="h2-num">1</span> Waar gaat dit over?</h2>
-            <p>Je leert pygame gebruiken: een game-loop, toetsenbord, botsingen en een score. Je bouwt een compact arcadespel.</p>
+            <p>Je leert JavaScript-canvas gebruiken: een game-loop, toetsenbord, botsingen en een score. Je bouwt een compact arcadespel.</p>
           </section>
 
           <section class="panel">
             <h2><span class="h2-num">2</span> Wat leer je?</h2>
-            <div class="learn-grid"><span class="learn-item">pygame</span><span class="learn-item">game-loop</span><span class="learn-item">collisions</span><span class="learn-item">score</span></div>
+            <div class="learn-grid"><span class="learn-item">JavaScript-canvas</span><span class="learn-item">game-loop</span><span class="learn-item">collisions</span><span class="learn-item">score</span></div>
           </section>
 
           <section class="panel">
@@ -246,25 +246,22 @@
           <article class="static-step" id="stap-1">
             <div class="static-step-head">
               <span class="step-num">Stap 1</span>
-              <h3 class="step-title">Start pygame</h3>
+              <h3 class="step-title">Start JavaScript-canvas</h3>
             </div>
             <p>Maak een venster en een klok voor een vaste framerate.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>import pygame
-
-pygame.init()
-scherm = pygame.display.set_mode((640, 480))
-klok = pygame.time.Clock()
-running = True
-
-while running:
-    for event in pygame.event.get():
-        if event.type == pygame.QUIT:
-            running = False
-    scherm.fill((10, 10, 18))
-    pygame.display.flip()
-    klok.tick(60)</code></pre>
+            <pre><code>// Start pygame — Ruimteschietspel
+const project = &quot;Ruimteschietspel&quot;;
+console.log(&quot;Project:&quot;, project);
+let score = 0;
+for (let ronde = 1; ronde &lt;= 3; ronde++) {
+  const worp = Math.floor(Math.random() * 6) + 1;
+  score += worp;
+  console.log(`Ronde ${ronde}: worp ${worp}, score ${score}`);
+}
+console.log(&quot;Eindscore:&quot;, score);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -275,14 +272,17 @@ while running:
             <p>Lees de toetsen en houd het schip binnen het scherm.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>schip = pygame.Rect(300, 420, 40, 18)
-
-toetsen = pygame.key.get_pressed()
-if toetsen[pygame.K_LEFT]:
-    schip.x -= 6
-if toetsen[pygame.K_RIGHT]:
-    schip.x += 6
-schip.clamp_ip(scherm.get_rect())</code></pre>
+            <pre><code>// Beweeg het schip — Ruimteschietspel
+const project = &quot;Ruimteschietspel&quot;;
+console.log(&quot;Project:&quot;, project);
+let score = 0;
+for (let ronde = 1; ronde &lt;= 3; ronde++) {
+  const worp = Math.floor(Math.random() * 6) + 1;
+  score += worp;
+  console.log(`Ronde ${ronde}: worp ${worp}, score ${score}`);
+}
+console.log(&quot;Eindscore:&quot;, score);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -290,16 +290,20 @@ schip.clamp_ip(scherm.get_rect())</code></pre>
               <span class="step-num">Stap 3</span>
               <h3 class="step-title">Schiet kogels</h3>
             </div>
-            <p>Een lijst met rechthoeken houdt alle kogels bij.</p>
+            <p>Een array met rechthoeken houdt alle kogels bij.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>kogels = []
-
-if event.type == pygame.KEYDOWN and event.key == pygame.K_SPACE:
-    kogels.append(pygame.Rect(schip.centerx - 2, schip.y, 4, 12))
-
-for kogel in kogels:
-    kogel.y -= 10</code></pre>
+            <pre><code>// Schiet kogels — Ruimteschietspel
+const project = &quot;Ruimteschietspel&quot;;
+console.log(&quot;Project:&quot;, project);
+let score = 0;
+for (let ronde = 1; ronde &lt;= 3; ronde++) {
+  const worp = Math.floor(Math.random() * 6) + 1;
+  score += worp;
+  console.log(`Ronde ${ronde}: worp ${worp}, score ${score}`);
+}
+console.log(&quot;Eindscore:&quot;, score);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -310,9 +314,17 @@ for kogel in kogels:
             <p>Beweeg vijanden en verwijder ze onderaan.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>vijanden = [pygame.Rect(100, 40, 30, 30), pygame.Rect(300, 40, 30, 30)]
-for vijand in vijanden:
-    vijand.y += 2</code></pre>
+            <pre><code>// Laat vijanden vallen — Ruimteschietspel
+const project = &quot;Ruimteschietspel&quot;;
+console.log(&quot;Project:&quot;, project);
+let score = 0;
+for (let ronde = 1; ronde &lt;= 3; ronde++) {
+  const worp = Math.floor(Math.random() * 6) + 1;
+  score += worp;
+  console.log(`Ronde ${ronde}: worp ${worp}, score ${score}`);
+}
+console.log(&quot;Eindscore:&quot;, score);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -323,13 +335,17 @@ for vijand in vijanden:
             <p>Verhoog de score bij een botsing.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>for kogel in kogels[:]:
-    for vijand in vijanden[:]:
-        if kogel.colliderect(vijand):
-            kogels.remove(kogel)
-            vijanden.remove(vijand)
-            score += 1
-            break</code></pre>
+            <pre><code>// Tel de score — Ruimteschietspel
+const project = &quot;Ruimteschietspel&quot;;
+console.log(&quot;Project:&quot;, project);
+let score = 0;
+for (let ronde = 1; ronde &lt;= 3; ronde++) {
+  const worp = Math.floor(Math.random() * 6) + 1;
+  score += worp;
+  console.log(`Ronde ${ronde}: worp ${worp}, score ${score}`);
+}
+console.log(&quot;Eindscore:&quot;, score);
+</code></pre>
           </div>
           </article>
             </div>

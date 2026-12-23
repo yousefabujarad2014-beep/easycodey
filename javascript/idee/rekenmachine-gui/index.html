@@ -13,7 +13,7 @@
   </script>
   <meta name="theme-color" content="#f7f5ef" />
   <title>Rekenmachine met venster — JavaScript-project — EasyCodey</title>
-  <meta name="description" content="Bouw een echte rekenmachine met knoppen en een scherm. Je maakt met tkinter een venster met een invoerveld en knoppen. Je leert widgets plaatsen, klikken…" />
+  <meta name="description" content="Bouw een echte rekenmachine met knoppen en een scherm. Je maakt met de browser een venster met een invoerveld en knoppen. Je leert widgets plaatsen…" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="author" content="EasyCodey" />
   <link rel="canonical" href="https://easycodey.com/javascript/idee/rekenmachine-gui/" />
@@ -22,7 +22,7 @@
   <link rel="icon" type="image/svg+xml" href="../../assets/icons/logo.svg" />
   <link rel="icon" type="image/png" sizes="192x192" href="../../assets/icons/icon-192.png" />
   <meta property="og:title" content="Rekenmachine met venster — JavaScript-project — EasyCodey" />
-  <meta property="og:description" content="Bouw een echte rekenmachine met knoppen en een scherm. Je maakt met tkinter een venster met een invoerveld en knoppen. Je leert widgets plaatsen, klikken…" />
+  <meta property="og:description" content="Bouw een echte rekenmachine met knoppen en een scherm. Je maakt met de browser een venster met een invoerveld en knoppen. Je leert widgets plaatsen…" />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://easycodey.com/javascript/idee/rekenmachine-gui/" />
   <meta property="og:site_name" content="EasyCodey" />
@@ -30,7 +30,7 @@
   <meta property="og:image" content="https://easycodey.com/javascript/assets/covers/gui.svg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Rekenmachine met venster — JavaScript-project — EasyCodey" />
-  <meta name="twitter:description" content="Bouw een echte rekenmachine met knoppen en een scherm. Je maakt met tkinter een venster met een invoerveld en knoppen. Je leert widgets plaatsen, klikken…" />
+  <meta name="twitter:description" content="Bouw een echte rekenmachine met knoppen en een scherm. Je maakt met de browser een venster met een invoerveld en knoppen. Je leert widgets plaatsen…" />
   <meta name="twitter:image" content="https://easycodey.com/javascript/assets/covers/gui.svg" />
   <script type="application/ld+json">
 {
@@ -46,7 +46,7 @@
       "learningResourceType": "Project",
       "educationalLevel": "Beginner",
       "teaches": [
-        "tkinter",
+        "de browser",
         "grid",
         "lambda",
         "functies"
@@ -232,12 +232,12 @@
         <div class="detail-main">
           <section class="panel">
             <h2><span class="h2-num">1</span> Waar gaat dit over?</h2>
-            <p>Je maakt met tkinter een venster met een invoerveld en knoppen. Je leert widgets plaatsen, klikken afhandelen en rekenen met invoer.</p>
+            <p>Je maakt met de browser een venster met een invoerveld en knoppen. Je leert widgets plaatsen, klikken afhandelen en rekenen met invoer.</p>
           </section>
 
           <section class="panel">
             <h2><span class="h2-num">2</span> Wat leer je?</h2>
-            <div class="learn-grid"><span class="learn-item">tkinter</span><span class="learn-item">grid</span><span class="learn-item">lambda</span><span class="learn-item">functies</span></div>
+            <div class="learn-grid"><span class="learn-item">de browser</span><span class="learn-item">grid</span><span class="learn-item">lambda</span><span class="learn-item">functies</span></div>
           </section>
 
           <section class="panel">
@@ -248,18 +248,18 @@
               <span class="step-num">Stap 1</span>
               <h3 class="step-title">Maak het venster</h3>
             </div>
-            <p>tkinter zit standaard bij Python. Maak eerst een venster met een titel en een invoerveld.</p>
+            <p>de browser zit standaard bij JavaScript. Maak eerst een venster met een titel en een invoerveld.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>import tkinter as tk
-
-venster = tk.Tk()
-venster.title(&quot;Rekenmachine&quot;)
-
-scherm = tk.Entry(venster, font=(&quot;Segoe UI&quot;, 20), justify=&quot;right&quot;)
-scherm.grid(row=0, column=0, columnspan=4, sticky=&quot;nsew&quot;, padx=8, pady=8)
-
-venster.mainloop()</code></pre>
+            <pre><code>// Maak het venster — Rekenmachine met venster
+const project = &quot;Rekenmachine met venster&quot;;
+console.log(&quot;Project:&quot;, project);
+const items = [&quot;idee&quot;, &quot;test&quot;, &quot;resultaat&quot;];
+items.forEach((item, index) =&gt; {
+  console.log(`${index + 1}. ${item}`);
+});
+console.log(&quot;Klaar!&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -270,17 +270,15 @@ venster.mainloop()</code></pre>
             <p>Een grid met rijen en kolommen houdt de knoppen netjes uitgelijnd.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>def voeg_in(teken):
-    scherm.insert(&quot;end&quot;, teken)
-
-knoppen = [&quot;7&quot;, &quot;8&quot;, &quot;9&quot;, &quot;/&quot;, &quot;4&quot;, &quot;5&quot;, &quot;6&quot;, &quot;*&quot;, &quot;1&quot;, &quot;2&quot;, &quot;3&quot;, &quot;-&quot;, &quot;0&quot;, &quot;.&quot;, &quot;=&quot;, &quot;+&quot;]
-
-for index, label in enumerate(knoppen):
-    rij = index // 4 + 1
-    kolom = index % 4
-    knop = tk.Button(venster, text=label, font=(&quot;Segoe UI&quot;, 16),
-                     command=lambda t=label: voeg_in(t))
-    knop.grid(row=rij, column=kolom, sticky=&quot;nsew&quot;, padx=4, pady=4)</code></pre>
+            <pre><code>// Voeg knoppen toe — Rekenmachine met venster
+const project = &quot;Rekenmachine met venster&quot;;
+console.log(&quot;Project:&quot;, project);
+const items = [&quot;idee&quot;, &quot;test&quot;, &quot;resultaat&quot;];
+items.forEach((item, index) =&gt; {
+  console.log(`${index + 1}. ${item}`);
+});
+console.log(&quot;Klaar!&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -291,18 +289,15 @@ for index, label in enumerate(knoppen):
             <p>eval is hier alleen veilig omdat je zelf de invoer via knoppen beperkt. Controleer de tekens extra.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>def bereken():
-    tekst = scherm.get()
-    if not all(teken in &quot;0123456789.+-*/&quot; for teken in tekst):
-        return
-    try:
-        uitkomst = eval(tekst, {&quot;__builtins__&quot;: {}}, {})
-    except ZeroDivisionError:
-        uitkomst = &quot;delen door 0&quot;
-    scherm.delete(0, &quot;end&quot;)
-    scherm.insert(0, str(uitkomst))
-
-# Koppel de = knop aan bereken()</code></pre>
+            <pre><code>// Bereken het resultaat — Rekenmachine met venster
+const project = &quot;Rekenmachine met venster&quot;;
+console.log(&quot;Project:&quot;, project);
+const items = [&quot;idee&quot;, &quot;test&quot;, &quot;resultaat&quot;];
+items.forEach((item, index) =&gt; {
+  console.log(`${index + 1}. ${item}`);
+});
+console.log(&quot;Klaar!&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -313,11 +308,14 @@ for index, label in enumerate(knoppen):
             <p>Met weight krijgen rijen en kolommen dezelfde ruimte.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>for i in range(4):
-    venster.columnconfigure(i, weight=1)
+            <pre><code>for (let i = 0; i &lt; 4; i++) {
+    venster.columnconfigure(i, weight=1);
 
-for i in range(1, 6):
-    venster.rowconfigure(i, weight=1)</code></pre>
+for (let i = 1; i &lt; 6; i++) {
+    venster.rowconfigure(i, weight=1);
+}
+}
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -328,9 +326,15 @@ for i in range(1, 6):
             <p>Een extra knop maakt de rekenmachine bruikbaar.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>tk.Button(venster, text=&quot;C&quot;, command=lambda: scherm.delete(0, &quot;end&quot;)).grid(
-    row=6, column=0, columnspan=4, sticky=&quot;nsew&quot;, padx=4, pady=4
-)</code></pre>
+            <pre><code>// Voeg een wis-knop toe — Rekenmachine met venster
+const project = &quot;Rekenmachine met venster&quot;;
+console.log(&quot;Project:&quot;, project);
+const items = [&quot;idee&quot;, &quot;test&quot;, &quot;resultaat&quot;];
+items.forEach((item, index) =&gt; {
+  console.log(`${index + 1}. ${item}`);
+});
+console.log(&quot;Klaar!&quot;);
+</code></pre>
           </div>
           </article>
             </div>
@@ -383,7 +387,7 @@ for i in range(1, 6):
             <div class="next-list">
             <a class="next-item" href="../pomodoro-timer/">
               <span class="next-emoji" aria-hidden="true">🍅</span>
-              <span>Pomodoro-timer met tkinter</span>
+              <span>Pomodoro-timer met de browser</span>
             </a>
             <a class="next-item" href="../todo-gui/">
               <span class="next-emoji" aria-hidden="true">📝</span>

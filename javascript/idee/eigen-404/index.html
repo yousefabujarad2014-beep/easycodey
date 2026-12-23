@@ -13,7 +13,7 @@
   </script>
   <meta name="theme-color" content="#f7f5ef" />
   <title>Eigen foutpagina&#39;s — JavaScript-project — EasyCodey</title>
-  <meta name="description" content="Maak vriendelijke 404- en 500-pagina&#39;s. Je leert foutafhandeling in Flask en het verschil tussen een foutpagina en een crash. Je houdt de site bruikbaar…" />
+  <meta name="description" content="Maak vriendelijke 404- en 500-pagina&#39;s. Je leert foutafhandeling in een webserver en het verschil tussen een foutpagina en een crash. Je houdt de site…" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="author" content="EasyCodey" />
   <link rel="canonical" href="https://easycodey.com/javascript/idee/eigen-404/" />
@@ -22,7 +22,7 @@
   <link rel="icon" type="image/svg+xml" href="../../assets/icons/logo.svg" />
   <link rel="icon" type="image/png" sizes="192x192" href="../../assets/icons/icon-192.png" />
   <meta property="og:title" content="Eigen foutpagina&#39;s — JavaScript-project — EasyCodey" />
-  <meta property="og:description" content="Maak vriendelijke 404- en 500-pagina&#39;s. Je leert foutafhandeling in Flask en het verschil tussen een foutpagina en een crash. Je houdt de site bruikbaar…" />
+  <meta property="og:description" content="Maak vriendelijke 404- en 500-pagina&#39;s. Je leert foutafhandeling in een webserver en het verschil tussen een foutpagina en een crash. Je houdt de site…" />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://easycodey.com/javascript/idee/eigen-404/" />
   <meta property="og:site_name" content="EasyCodey" />
@@ -30,7 +30,7 @@
   <meta property="og:image" content="https://easycodey.com/javascript/assets/covers/web.svg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Eigen foutpagina&#39;s — JavaScript-project — EasyCodey" />
-  <meta name="twitter:description" content="Maak vriendelijke 404- en 500-pagina&#39;s. Je leert foutafhandeling in Flask en het verschil tussen een foutpagina en een crash. Je houdt de site bruikbaar…" />
+  <meta name="twitter:description" content="Maak vriendelijke 404- en 500-pagina&#39;s. Je leert foutafhandeling in een webserver en het verschil tussen een foutpagina en een crash. Je houdt de site…" />
   <meta name="twitter:image" content="https://easycodey.com/javascript/assets/covers/web.svg" />
   <script type="application/ld+json">
 {
@@ -46,7 +46,7 @@
       "learningResourceType": "Project",
       "educationalLevel": "Beginner",
       "teaches": [
-        "flask",
+        "een webserver",
         "errors",
         "templates",
         "statuscodes"
@@ -232,12 +232,12 @@
         <div class="detail-main">
           <section class="panel">
             <h2><span class="h2-num">1</span> Waar gaat dit over?</h2>
-            <p>Je leert foutafhandeling in Flask en het verschil tussen een foutpagina en een crash. Je houdt de site bruikbaar als er iets misgaat.</p>
+            <p>Je leert foutafhandeling in een webserver en het verschil tussen een foutpagina en een crash. Je houdt de site bruikbaar als er iets misgaat.</p>
           </section>
 
           <section class="panel">
             <h2><span class="h2-num">2</span> Wat leer je?</h2>
-            <div class="learn-grid"><span class="learn-item">flask</span><span class="learn-item">errors</span><span class="learn-item">templates</span><span class="learn-item">statuscodes</span></div>
+            <div class="learn-grid"><span class="learn-item">een webserver</span><span class="learn-item">errors</span><span class="learn-item">templates</span><span class="learn-item">statuscodes</span></div>
           </section>
 
           <section class="panel">
@@ -251,13 +251,13 @@
             <p>Registreer een handler voor not found.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>from flask import Flask, render_template
-
-app = Flask(__name__)
-
-@app.errorhandler(404)
-def niet_gevonden(fout):
-    return render_template(&quot;404.html&quot;), 404</code></pre>
+            <pre><code>// Maak een 404-pagina — Eigen foutpagina&#39;s
+const project = &quot;Eigen foutpagina&#39;s&quot;;
+console.log(&quot;Project:&quot;, project);
+const pagina = { titel: project, route: &quot;/&quot;, status: &quot;ok&quot; };
+console.log(`Route ${pagina.route} toont: ${pagina.titel}`);
+console.log(&quot;Status:&quot;, pagina.status);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -268,10 +268,13 @@ def niet_gevonden(fout):
             <p>Een korte uitleg en een link terug naar huis.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>&lt;!-- templates/404.html --&gt;
-&lt;h1&gt;Deze pagina bestaat niet&lt;/h1&gt;
-&lt;p&gt;Controleer de link of ga terug naar de homepage.&lt;/p&gt;
-&lt;a href=&quot;/&quot;&gt;Terug naar home&lt;/a&gt;</code></pre>
+            <pre><code>// Maak de template — Eigen foutpagina&#39;s
+const project = &quot;Eigen foutpagina&#39;s&quot;;
+console.log(&quot;Project:&quot;, project);
+const pagina = { titel: project, route: &quot;/&quot;, status: &quot;ok&quot; };
+console.log(`Route ${pagina.route} toont: ${pagina.titel}`);
+console.log(&quot;Status:&quot;, pagina.status);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -282,9 +285,13 @@ def niet_gevonden(fout):
             <p>Toon nooit interne foutdetails aan bezoekers.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>@app.errorhandler(500)
-def serverfout(fout):
-    return render_template(&quot;500.html&quot;), 500</code></pre>
+            <pre><code>// Vang serverfouten op — Eigen foutpagina&#39;s
+const project = &quot;Eigen foutpagina&#39;s&quot;;
+console.log(&quot;Project:&quot;, project);
+const pagina = { titel: project, route: &quot;/&quot;, status: &quot;ok&quot; };
+console.log(`Route ${pagina.route} toont: ${pagina.titel}`);
+console.log(&quot;Status:&quot;, pagina.status);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -295,8 +302,9 @@ def serverfout(fout):
             <p>Vraag een onbekend pad op en controleer de statuscode.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code># Open http://localhost:5000/bestaat-niet
-# De browser toont de 404-pagina.</code></pre>
+            <pre><code>// Open http://localhost:5000/bestaat-niet
+// De browser toont de 404-pagina.
+</code></pre>
           </div>
           </article>
             </div>

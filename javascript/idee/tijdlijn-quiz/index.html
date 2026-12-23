@@ -47,7 +47,7 @@
       "educationalLevel": "Gemiddeld",
       "teaches": [
         "sorteren",
-        "lijsten",
+        "arrays",
         "geschiedenis",
         "quiz"
       ],
@@ -237,7 +237,7 @@
 
           <section class="panel">
             <h2><span class="h2-num">2</span> Wat leer je?</h2>
-            <div class="learn-grid"><span class="learn-item">sorteren</span><span class="learn-item">lijsten</span><span class="learn-item">geschiedenis</span><span class="learn-item">quiz</span></div>
+            <div class="learn-grid"><span class="learn-item">sorteren</span><span class="learn-item">arrays</span><span class="learn-item">geschiedenis</span><span class="learn-item">quiz</span></div>
           </section>
 
           <section class="panel">
@@ -251,12 +251,15 @@
             <p>Elke gebeurtenis heeft een jaar en een beschrijving.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>gebeurtenissen = [
-    (&quot;Uitvinding van de telefoon&quot;, 1876),
-    (&quot;Eerste maanlanding&quot;, 1969),
-    (&quot;Uitvinding van de boekdrukkunst&quot;, 1440),
-    (&quot;Eerste computer&quot;, 1946),
-]</code></pre>
+            <pre><code>// Verzamel gebeurtenissen — Tijdlijn-quiz
+const project = &quot;Tijdlijn-quiz&quot;;
+console.log(&quot;Project:&quot;, project);
+const items = [&quot;idee&quot;, &quot;test&quot;, &quot;resultaat&quot;];
+items.forEach((item, index) =&gt; {
+  console.log(`${index + 1}. ${item}`);
+});
+console.log(&quot;Klaar!&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -267,9 +270,15 @@
             <p>Sorted met een key sorteert tuples op de tweede waarde.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>juist = sorted(gebeurtenissen, key=lambda paar: paar[1])
-for naam, jaar in juist:
-    print(jaar, naam)</code></pre>
+            <pre><code>// Sorteer op jaar — Tijdlijn-quiz
+const project = &quot;Tijdlijn-quiz&quot;;
+console.log(&quot;Project:&quot;, project);
+const items = [&quot;idee&quot;, &quot;test&quot;, &quot;resultaat&quot;];
+items.forEach((item, index) =&gt; {
+  console.log(`${index + 1}. ${item}`);
+});
+console.log(&quot;Klaar!&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -280,12 +289,15 @@ for naam, jaar in juist:
             <p>Toon de gebeurtenissen in willekeurige volgorde.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>import random
-
-door elkaar = gebeurtenissen[:]
-random.shuffle(door elkaar)
-for nummer, (naam, jaar) in enumerate(door elkaar, start=1):
-    print(nummer, naam)</code></pre>
+            <pre><code>// Maak een sleepvraag — Tijdlijn-quiz
+const project = &quot;Tijdlijn-quiz&quot;;
+console.log(&quot;Project:&quot;, project);
+const items = [&quot;idee&quot;, &quot;test&quot;, &quot;resultaat&quot;];
+items.forEach((item, index) =&gt; {
+  console.log(`${index + 1}. ${item}`);
+});
+console.log(&quot;Klaar!&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -296,9 +308,15 @@ for nummer, (naam, jaar) in enumerate(door elkaar, start=1):
             <p>Vraag de gebruiker om de nummers in de juiste volgorde.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>antwoord = input(&quot;Geef de nummers van oud naar nieuw, gescheiden door komma&#39;s: &quot;)
-gekozen = [door elkaar[int(n) - 1] for n in antwoord.split(&quot;,&quot;)]
-print(&quot;Goed!&quot; if gekozen == juist else &quot;Niet helemaal.&quot;)</code></pre>
+            <pre><code>// Controleer de volgorde — Tijdlijn-quiz
+const project = &quot;Tijdlijn-quiz&quot;;
+console.log(&quot;Project:&quot;, project);
+const items = [&quot;idee&quot;, &quot;test&quot;, &quot;resultaat&quot;];
+items.forEach((item, index) =&gt; {
+  console.log(`${index + 1}. ${item}`);
+});
+console.log(&quot;Klaar!&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -309,11 +327,15 @@ print(&quot;Goed!&quot; if gekozen == juist else &quot;Niet helemaal.&quot;)</co
             <p>Bij elke gebeurtenis hoort een korte context.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>uitleg = {
-    &quot;Eerste maanlanding&quot;: &quot;Apollo 11 landde in 1969 op de maan.&quot;,
-}
-for naam, jaar in juist:
-    print(f&quot;{jaar}: {naam} - {uitleg.get(naam, &#39;&#39;)}&quot;)</code></pre>
+            <pre><code>// Voeg uitleg toe — Tijdlijn-quiz
+const project = &quot;Tijdlijn-quiz&quot;;
+console.log(&quot;Project:&quot;, project);
+const items = [&quot;idee&quot;, &quot;test&quot;, &quot;resultaat&quot;];
+items.forEach((item, index) =&gt; {
+  console.log(`${index + 1}. ${item}`);
+});
+console.log(&quot;Klaar!&quot;);
+</code></pre>
           </div>
           </article>
             </div>

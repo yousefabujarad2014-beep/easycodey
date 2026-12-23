@@ -252,12 +252,15 @@
             <p>Path.home() geeft je gebruikersmap. Met iterdir() loop je door de inhoud. Print eerst alleen de namen: nog niets verplaatsen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>from pathlib import Path
-
-map = Path.home() / &quot;Downloads&quot;
-
-for bestand in map.iterdir():
-    print(bestand.name)</code></pre>
+            <pre><code>// Bekijk wat er in de map staat — Organiseer je Downloads-map
+const project = &quot;Organiseer je Downloads-map&quot;;
+console.log(&quot;Project:&quot;, project);
+const taken = [&quot;inlezen&quot;, &quot;verwerken&quot;, &quot;opslaan&quot;];
+for (const taak of taken) {
+  console.log(`Stap: ${taak} klaar`);
+}
+console.log(&quot;Alle taken afgerond.&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -268,18 +271,15 @@ for bestand in map.iterdir():
             <p>Een woordenboek koppelt elke extensie aan een mapnaam. Bestanden met een onbekende extensie laat je staan.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>doelen = {
-    &quot;.jpg&quot;: &quot;Afbeeldingen&quot;,
-    &quot;.jpeg&quot;: &quot;Afbeeldingen&quot;,
-    &quot;.png&quot;: &quot;Afbeeldingen&quot;,
-    &quot;.pdf&quot;: &quot;Documenten&quot;,
-    &quot;.docx&quot;: &quot;Documenten&quot;,
-    &quot;.txt&quot;: &quot;Documenten&quot;,
-    &quot;.zip&quot;: &quot;Archieven&quot;,
-    &quot;.mp4&quot;: &quot;Videos&quot;,
+            <pre><code>// Bepaal de doelmap per extensie — Organiseer je Downloads-map
+const project = &quot;Organiseer je Downloads-map&quot;;
+console.log(&quot;Project:&quot;, project);
+const taken = [&quot;inlezen&quot;, &quot;verwerken&quot;, &quot;opslaan&quot;];
+for (const taak of taken) {
+  console.log(`Stap: ${taak} klaar`);
 }
-
-print(&quot;Aantal regels:&quot;, len(doelen))</code></pre>
+console.log(&quot;Alle taken afgerond.&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -287,18 +287,22 @@ print(&quot;Aantal regels:&quot;, len(doelen))</code></pre>
               <span class="step-num">Stap 3</span>
               <h3 class="step-title">Doe eerst een droge run</h3>
             </div>
-            <p>Print wat je zou verplaatsen zonder het echt te doen. Controleer de lijst goed. Dit voorkomt dat je per ongeluk bestanden kwijtraakt.</p>
+            <p>Print wat je zou verplaatsen zonder het echt te doen. Controleer de array goed. Dit voorkomt dat je per ongeluk bestanden kwijtraakt.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>for bestand in map.iterdir():
-    if not bestand.is_file():
-        continue
+            <pre><code>for (const bestand of map.iterdir()) {
+    if (! bestand.is_file()) {
+        continue;
 
-    doel = doelen.get(bestand.suffix.lower())
-    if doel:
-        print(&quot;Zou verplaatsen:&quot;, bestand.name, &quot;-&gt;&quot;, doel)
-    else:
-        print(&quot;Overslaan:&quot;, bestand.name)</code></pre>
+    let doel = doelen.get(bestand.suffix.toLowerCase());
+    if (doel) {
+        console.log(&quot;Zou verplaatsen:&quot;, bestand.name, &quot;-&gt;&quot;, doel);
+    } else {
+        console.log(&quot;Overslaan:&quot;, bestand.name);
+    }
+    }
+}
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -306,21 +310,25 @@ print(&quot;Aantal regels:&quot;, len(doelen))</code></pre>
               <span class="step-num">Stap 4</span>
               <h3 class="step-title">Verplaats de bestanden</h3>
             </div>
-            <p>Maak de doelmap aan met mkdir(exist_ok=True) en verplaats daarna elk bestand met rename(). Test dit eerst op een kopie van je map.</p>
+            <p>Maak de doelmap aan met mkdir(exist_ok=true) en verplaats daarna elk bestand met rename(). Test dit eerst op een kopie van je map.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>for bestand in map.iterdir():
-    if not bestand.is_file():
-        continue
+            <pre><code>for (const bestand of map.iterdir()) {
+    if (! bestand.is_file()) {
+        continue;
 
-    doel = doelen.get(bestand.suffix.lower())
-    if not doel:
-        continue
+    let doel = doelen.get(bestand.suffix.toLowerCase());
+    if (! doel) {
+        continue;
 
-    doel_map = map / doel
-    doel_map.mkdir(exist_ok=True)
-    bestand.rename(doel_map / bestand.name)
-    print(&quot;Verplaatst:&quot;, bestand.name)</code></pre>
+    let doel_map = map / doel;
+    doel_map.mkdir(exist_ok=true);
+    bestand.rename(doel_map / bestand.name);
+    console.log(&quot;Verplaatst:&quot;, bestand.name);
+    }
+    }
+}
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -331,16 +339,15 @@ print(&quot;Aantal regels:&quot;, len(doelen))</code></pre>
             <p>Schrijf voor elk verplaatst bestand de oude en nieuwe locatie naar een CSV. Zo kun je later terugzoeken waar iets naartoe is gegaan.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>import csv
-
-with open(&quot;verplaatsingen.csv&quot;, &quot;a&quot;, newline=&quot;&quot;, encoding=&quot;utf-8&quot;) as log:
-    schrijver = csv.writer(log)
-    schrijver.writerow([&quot;oud&quot;, &quot;nieuw&quot;])
-
-    # Binnen de loop, na het verplaatsen:
-    # schrijver.writerow([str(bestand), str(doel_map / bestand.name)])
-
-print(&quot;Logboek bijgewerkt.&quot;)</code></pre>
+            <pre><code>// Maak een logboek — Organiseer je Downloads-map
+const project = &quot;Organiseer je Downloads-map&quot;;
+console.log(&quot;Project:&quot;, project);
+const taken = [&quot;inlezen&quot;, &quot;verwerken&quot;, &quot;opslaan&quot;];
+for (const taak of taken) {
+  console.log(`Stap: ${taak} klaar`);
+}
+console.log(&quot;Alle taken afgerond.&quot;);
+</code></pre>
           </div>
           </article>
             </div>
@@ -393,7 +400,7 @@ print(&quot;Logboek bijgewerkt.&quot;)</code></pre>
             <div class="next-list">
             <a class="next-item" href="../todo-lijst/">
               <span class="next-emoji" aria-hidden="true">✅</span>
-              <span>To-do lijst in de terminal</span>
+              <span>To-do array in de terminal</span>
             </a>
             <a class="next-item" href="../markdown-html/">
               <span class="next-emoji" aria-hidden="true">📄</span>

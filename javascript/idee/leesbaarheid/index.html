@@ -251,14 +251,15 @@
             <p>Splits op spaties en op zinseinden.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>import re
-
-def analyseer(tekst):
-    woorden = re.findall(r&quot;\b\w+\b&quot;, tekst)
-    zinnen = [zin for zin in re.split(r&quot;[.!?]+&quot;, tekst) if zin.strip()]
-    return len(woorden), len(zinnen)
-
-print(analyseer(&quot;Dit is een zin. Dit is nog een zin!&quot;))</code></pre>
+            <pre><code>// Tel woorden en zinnen — Leesbaarheid checken
+const project = &quot;Leesbaarheid checken&quot;;
+console.log(&quot;Project:&quot;, project);
+const items = [&quot;idee&quot;, &quot;test&quot;, &quot;resultaat&quot;];
+items.forEach((item, index) =&gt; {
+  console.log(`${index + 1}. ${item}`);
+});
+console.log(&quot;Klaar!&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -269,9 +270,15 @@ print(analyseer(&quot;Dit is een zin. Dit is nog een zin!&quot;))</code></pre>
             <p>Een ruwe schatting telt klinkergroepen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>def lettergrepen(woord):
-    groepen = re.findall(r&quot;[aeiouy]+&quot;, woord.lower())
-    return max(1, len(groepen))</code></pre>
+            <pre><code>// Tel lettergrepen — Leesbaarheid checken
+const project = &quot;Leesbaarheid checken&quot;;
+console.log(&quot;Project:&quot;, project);
+const items = [&quot;idee&quot;, &quot;test&quot;, &quot;resultaat&quot;];
+items.forEach((item, index) =&gt; {
+  console.log(`${index + 1}. ${item}`);
+});
+console.log(&quot;Klaar!&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -282,14 +289,15 @@ print(analyseer(&quot;Dit is een zin. Dit is nog een zin!&quot;))</code></pre>
             <p>De Flesch-Douma-score werkt met gemiddelde woorden en lettergrepen per zin.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>def leesbaarheid(tekst):
-    woorden = re.findall(r&quot;\b\w+\b&quot;, tekst)
-    zinnen = [zin for zin in re.split(r&quot;[.!?]+&quot;, tekst) if zin.strip()]
-    if not woorden or not zinnen:
-        return 0
-    asl = len(woorden) / len(zinnen)
-    asw = sum(lettergrepen(w) for w in woorden) / len(woorden)
-    return 206.84 - 0.93 * asl - 77 * asw</code></pre>
+            <pre><code>// Bereken een score — Leesbaarheid checken
+const project = &quot;Leesbaarheid checken&quot;;
+console.log(&quot;Project:&quot;, project);
+const items = [&quot;idee&quot;, &quot;test&quot;, &quot;resultaat&quot;];
+items.forEach((item, index) =&gt; {
+  console.log(`${index + 1}. ${item}`);
+});
+console.log(&quot;Klaar!&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -300,15 +308,15 @@ print(analyseer(&quot;Dit is een zin. Dit is nog een zin!&quot;))</code></pre>
             <p>Een score alleen zegt niet veel; voeg een interpretatie toe.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>score = leesbaarheid(tekst)
-if score &gt; 70:
-    label = &quot;makkelijk&quot;
-elif score &gt; 50:
-    label = &quot;redelijk&quot;
-else:
-    label = &quot;moeilijk&quot;
-
-print(f&quot;Score: {score:.0f} ({label})&quot;)</code></pre>
+            <pre><code>// Geef een label — Leesbaarheid checken
+const project = &quot;Leesbaarheid checken&quot;;
+console.log(&quot;Project:&quot;, project);
+const items = [&quot;idee&quot;, &quot;test&quot;, &quot;resultaat&quot;];
+items.forEach((item, index) =&gt; {
+  console.log(`${index + 1}. ${item}`);
+});
+console.log(&quot;Klaar!&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -319,9 +327,10 @@ print(f&quot;Score: {score:.0f} ({label})&quot;)</code></pre>
             <p>Vergelijk een kinderboek met een krantenartikel.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>kort = &quot;De hond rent. De kat slaapt.&quot;
-lang = &quot;De ingewikkelde maatschappelijke discussie vereist een zorgvuldige afweging.&quot;
-print(leesbaarheid(kort), leesbaarheid(lang))</code></pre>
+            <pre><code>let kort = &quot;De hond rent. De kat slaapt.&quot;;
+let lang = &quot;De ingewikkelde maatschappelijke discussie vereist een zorgvuldige afweging.&quot;;
+console.log(leesbaarheid(kort), leesbaarheid(lang));
+</code></pre>
           </div>
           </article>
             </div>

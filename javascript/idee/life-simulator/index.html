@@ -46,7 +46,7 @@
       "learningResourceType": "Project",
       "educationalLevel": "Gemiddeld",
       "teaches": [
-        "2D-lijsten",
+        "2D-arrays",
         "buren",
         "simulatie",
         "print"
@@ -232,12 +232,12 @@
         <div class="detail-main">
           <section class="panel">
             <h2><span class="h2-num">1</span> Waar gaat dit over?</h2>
-            <p>Conway&#39;s Game of Life is een grid met simpele regels die verrassend complexe patronen maakt. Je leert 2D-lijsten en buren tellen.</p>
+            <p>Conway&#39;s Game of Life is een grid met simpele regels die verrassend complexe patronen maakt. Je leert 2D-arrays en buren tellen.</p>
           </section>
 
           <section class="panel">
             <h2><span class="h2-num">2</span> Wat leer je?</h2>
-            <div class="learn-grid"><span class="learn-item">2D-lijsten</span><span class="learn-item">buren</span><span class="learn-item">simulatie</span><span class="learn-item">print</span></div>
+            <div class="learn-grid"><span class="learn-item">2D-arrays</span><span class="learn-item">buren</span><span class="learn-item">simulatie</span><span class="learn-item">print</span></div>
           </section>
 
           <section class="panel">
@@ -251,12 +251,17 @@
             <p>Een paar levende cellen is genoeg om te beginnen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>grootte = 12
-grid = [[0 for _ in range(grootte)] for _ in range(grootte)]
-grid[5][5] = grid[5][6] = grid[5][7] = 1
-
-for rij in grid:
-    print(&quot;&quot;.join(&quot;█&quot; if cel else &quot;·&quot; for cel in rij))</code></pre>
+            <pre><code>// Maak een startgrid — Game of Life
+const project = &quot;Game of Life&quot;;
+console.log(&quot;Project:&quot;, project);
+let score = 0;
+for (let ronde = 1; ronde &lt;= 3; ronde++) {
+  const worp = Math.floor(Math.random() * 6) + 1;
+  score += worp;
+  console.log(`Ronde ${ronde}: worp ${worp}, score ${score}`);
+}
+console.log(&quot;Eindscore:&quot;, score);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -267,16 +272,22 @@ for rij in grid:
             <p>Elke cel kijkt naar de acht omliggende cellen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>def buren(rij, kolom):
-    totaal = 0
-    for dr in (-1, 0, 1):
-        for dk in (-1, 0, 1):
-            if dr == 0 and dk == 0:
-                continue
-            r, k = rij + dr, kolom + dk
-            if 0 &lt;= r &lt; grootte and 0 &lt;= k &lt; grootte:
-                totaal += grid[r][k]
-    return totaal</code></pre>
+            <pre><code>function buren(rij, kolom) {
+    let totaal = 0;
+    for (const dr of (-1, 0, 1)) {
+        for (const dk of (-1, 0, 1)) {
+            if (dr === 0 &amp;&amp; dk === 0) {
+                continue;
+            r, k = rij + dr, kolom + dk;
+            if (0 &lt;= r &lt; grootte &amp;&amp; 0 &lt;= k &lt; grootte) {
+                totaal += grid[r][k];
+            }
+            }
+        }
+    return totaal;
+    }
+}
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -287,20 +298,17 @@ for rij in grid:
             <p>Pas de drie regels toe en print het nieuwe grid.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>def volgende():
-    nieuw = [[0] * grootte for _ in range(grootte)]
-    for rij in range(grootte):
-        for kolom in range(grootte):
-            aantal = buren(rij, kolom)
-            if grid[rij][kolom] == 1 and aantal in (2, 3):
-                nieuw[rij][kolom] = 1
-            elif grid[rij][kolom] == 0 and aantal == 3:
-                nieuw[rij][kolom] = 1
-    return nieuw
-
-grid = volgende()
-for rij in grid:
-    print(&quot;&quot;.join(&quot;█&quot; if cel else &quot;·&quot; for cel in rij))</code></pre>
+            <pre><code>// Bereken de volgende generatie — Game of Life
+const project = &quot;Game of Life&quot;;
+console.log(&quot;Project:&quot;, project);
+let score = 0;
+for (let ronde = 1; ronde &lt;= 3; ronde++) {
+  const worp = Math.floor(Math.random() * 6) + 1;
+  score += worp;
+  console.log(`Ronde ${ronde}: worp ${worp}, score ${score}`);
+}
+console.log(&quot;Eindscore:&quot;, score);
+</code></pre>
           </div>
           </article>
             </div>

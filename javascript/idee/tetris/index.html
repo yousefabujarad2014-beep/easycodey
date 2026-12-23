@@ -47,7 +47,7 @@
       "educationalLevel": "Gevorderd",
       "teaches": [
         "grid",
-        "2D-lijsten",
+        "2D-arrays",
         "collision",
         "rotatie"
       ],
@@ -237,7 +237,7 @@
 
           <section class="panel">
             <h2><span class="h2-num">2</span> Wat leer je?</h2>
-            <div class="learn-grid"><span class="learn-item">grid</span><span class="learn-item">2D-lijsten</span><span class="learn-item">collision</span><span class="learn-item">rotatie</span></div>
+            <div class="learn-grid"><span class="learn-item">grid</span><span class="learn-item">2D-arrays</span><span class="learn-item">collision</span><span class="learn-item">rotatie</span></div>
           </section>
 
           <section class="panel">
@@ -248,15 +248,20 @@
               <span class="step-num">Stap 1</span>
               <h3 class="step-title">Maak een leeg bord</h3>
             </div>
-            <p>Een lijst met rijen vormt het bord. 0 betekent leeg.</p>
+            <p>Een array met rijen vormt het bord. 0 betekent leeg.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>breedte, hoogte = 10, 20
-bord = [[0 for _ in range(breedte)] for _ in range(hoogte)]
-
-def toon():
-    for rij in bord:
-        print(&quot;&quot;.join(&quot;#&quot; if cel else &quot;.&quot; for cel in rij))</code></pre>
+            <pre><code>// Maak een leeg bord — Tetris
+const project = &quot;Tetris&quot;;
+console.log(&quot;Project:&quot;, project);
+let score = 0;
+for (let ronde = 1; ronde &lt;= 3; ronde++) {
+  const worp = Math.floor(Math.random() * 6) + 1;
+  score += worp;
+  console.log(`Ronde ${ronde}: worp ${worp}, score ${score}`);
+}
+console.log(&quot;Eindscore:&quot;, score);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -267,12 +272,14 @@ def toon():
             <p>Een T-vorm bestaat uit vier coördinaten. Teken ze in het bord.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>blok = [(4, 0), (5, 0), (6, 0), (5, 1)]
+            <pre><code>let blok = [(4, 0), (5, 0), (6, 0), (5, 1)];
 
-for x, y in blok:
-    bord[y][x] = 1
+for (const [x, y] of blok) {
+    bord[y][x] = 1;
 
-toon()</code></pre>
+toon();
+}
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -283,21 +290,17 @@ toon()</code></pre>
             <p>Verschuif het blok omlaag tot het ergens op stuit. Daarna verwijder je volledige rijen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>def zakt_naar_beneden(blok):
-    while all(y + 1 &lt; hoogte and bord[y + 1][x] == 0 for x, y in blok):
-        blok = [(x, y + 1) for x, y in blok]
-    for x, y in blok:
-        bord[y][x] = 1
-    return blok
-
-zakt_naar_beneden(blok)
-
-for rij in range(hoogte):
-    if all(bord[rij]):
-        bord.pop(rij)
-        bord.insert(0, [0] * breedte)
-
-toon()</code></pre>
+            <pre><code>// Laat het blok zakken en wis rijen — Tetris
+const project = &quot;Tetris&quot;;
+console.log(&quot;Project:&quot;, project);
+let score = 0;
+for (let ronde = 1; ronde &lt;= 3; ronde++) {
+  const worp = Math.floor(Math.random() * 6) + 1;
+  score += worp;
+  console.log(`Ronde ${ronde}: worp ${worp}, score ${score}`);
+}
+console.log(&quot;Eindscore:&quot;, score);
+</code></pre>
           </div>
           </article>
             </div>

@@ -251,10 +251,11 @@
             <p>De bal begint hoog met snelheid nul.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>hoogte = 100.0
-snelheid = 0.0
-zwaartekracht = -9.81
-dt = 0.1</code></pre>
+            <pre><code>let hoogte = 100.0;
+let snelheid = 0.0;
+let zwaartekracht = -9.81;
+let dt = 0.1;
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -265,10 +266,12 @@ dt = 0.1</code></pre>
             <p>Elke stap verandert de snelheid en daarna de hoogte.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>for _ in range(50):
-    snelheid += zwaartekracht * dt
-    hoogte += snelheid * dt
-    print(round(hoogte, 2))</code></pre>
+            <pre><code>for (let _ = 0; _ &lt; 50; _++) {
+    snelheid += zwaartekracht * dt;
+    hoogte += snelheid * dt;
+    console.log(Math.round(hoogte, 2));
+}
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -279,16 +282,20 @@ dt = 0.1</code></pre>
             <p>Keer de snelheid om bij de grond en verlies een beetje energie.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>for _ in range(300):
-    snelheid += zwaartekracht * dt
-    hoogte += snelheid * dt
+            <pre><code>for (let _ = 0; _ &lt; 300; _++) {
+    snelheid += zwaartekracht * dt;
+    hoogte += snelheid * dt;
 
-    if hoogte &lt;= 0:
-        hoogte = 0
-        snelheid = -snelheid * 0.8
+    if (hoogte &lt;= 0) {
+        let hoogte = 0;
+        let snelheid = -snelheid * 0.8;
 
-    if int(_) % 10 == 0:
-        print(round(hoogte, 2))</code></pre>
+    if (parseInt(_, 10) % 10 === 0) {
+        console.log(Math.round(hoogte, 2));
+    }
+    }
+}
+</code></pre>
           </div>
           </article>
             </div>

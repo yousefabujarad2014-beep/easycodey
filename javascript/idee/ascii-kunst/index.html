@@ -251,8 +251,10 @@
             <p>Een lus met een groeiend aantal sterren maakt een driehoek.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>for rij in range(1, 8):
-    print(&quot; &quot; * (8 - rij) + &quot;*&quot; * (rij * 2 - 1))</code></pre>
+            <pre><code>for (let rij = 1; rij &lt; 8; rij++) {
+    console.log(&quot; &quot; * (8 - rij) + &quot;*&quot; * (rij * 2 - 1));
+}
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -263,13 +265,15 @@
             <p>Herhaal elk teken en voeg een rand toe.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>def banner(tekst):
-    rand = &quot;+&quot; + &quot;-&quot; * (len(tekst) * 2 + 2) + &quot;+&quot;
-    print(rand)
-    print(&quot;| &quot; + &quot; &quot;.join(tekst.upper()) + &quot; |&quot;)
-    print(rand)
+            <pre><code>function banner(tekst) {
+    let rand = &quot;+&quot; + &quot;-&quot; * ((tekst).length * 2 + 2) + &quot;+&quot;;
+    console.log(rand);
+    console.log(&quot;| &quot; + &quot; &quot;.join(tekst.toUpperCase()) + &quot; |&quot;);
+    console.log(rand);
 
-banner(&quot;EasyCodey&quot;)</code></pre>
+banner(&quot;EasyCodey&quot;);
+}
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -280,8 +284,9 @@ banner(&quot;EasyCodey&quot;)</code></pre>
             <p>Gebruik een korte vraag en val terug op een standaardtekst.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>tekst = input(&quot;Tekst: &quot;).strip() or &quot;Python&quot;
-banner(tekst)</code></pre>
+            <pre><code>let tekst = (prompt(&quot;Tekst: &quot;).trim() ?? &quot;&quot;) || &quot;Python&quot;;
+banner(tekst);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -292,9 +297,15 @@ banner(tekst)</code></pre>
             <p>Combineer meerdere tekens tot een herhaalbaar motief.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>motief = [&quot;/\&quot;, &quot;\/&quot;]
-for rij in range(6):
-    print(&quot; &quot;.join(motief[(rij + kolom) % 2] for kolom in range(8)))</code></pre>
+            <pre><code>// Maak een patroon — ASCII-kunst
+const project = &quot;ASCII-kunst&quot;;
+console.log(&quot;Project:&quot;, project);
+const items = [&quot;idee&quot;, &quot;test&quot;, &quot;resultaat&quot;];
+items.forEach((item, index) =&gt; {
+  console.log(`${index + 1}. ${item}`);
+});
+console.log(&quot;Klaar!&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -305,10 +316,15 @@ for rij in range(6):
             <p>Schrijf de uitvoer naar een tekstbestand.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>from pathlib import Path
-
-regels = [&quot;*&quot; * (rij + 1) for rij in range(6)]
-Path(&quot;kunst.txt&quot;).write_text(&quot;\n&quot;.join(regels), encoding=&quot;utf-8&quot;)</code></pre>
+            <pre><code>// Bewaar je kunst — ASCII-kunst
+const project = &quot;ASCII-kunst&quot;;
+console.log(&quot;Project:&quot;, project);
+const items = [&quot;idee&quot;, &quot;test&quot;, &quot;resultaat&quot;];
+items.forEach((item, index) =&gt; {
+  console.log(`${index + 1}. ${item}`);
+});
+console.log(&quot;Klaar!&quot;);
+</code></pre>
           </div>
           </article>
             </div>

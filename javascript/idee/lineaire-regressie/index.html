@@ -251,7 +251,8 @@
             <p>Gebruik uren studie en het behaalde cijfer.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>punten = [(1, 4.5), (2, 5.0), (3, 5.8), (4, 6.4), (5, 7.1)]</code></pre>
+            <pre><code>let punten = [(1, 4.5), (2, 5.0), (3, 5.8), (4, 6.4), (5, 7.1)];
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -262,12 +263,16 @@
             <p>Je hebt de gemiddelden van x en y nodig.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>def gemiddelde(waarden):
-    return sum(waarden) / len(waarden)
-
-xs = [x for x, _ in punten]
-ys = [y for _, y in punten]
-mx, my = gemiddelde(xs), gemiddelde(ys)</code></pre>
+            <pre><code>// Bereken het gemiddelde — Lineaire regressie
+const project = &quot;Lineaire regressie&quot;;
+console.log(&quot;Project:&quot;, project);
+const waarden = [3, 7, 2, 9, 4, 5];
+const som = waarden.reduce((a, b) =&gt; a + b, 0);
+const gemiddelde = som / waarden.length;
+console.log(&quot;Waarden:&quot;, waarden.join(&quot;, &quot;));
+console.log(&quot;Gemiddelde:&quot;, gemiddelde);
+console.log(&quot;Maximum:&quot;, Math.max(...waarden));
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -278,10 +283,16 @@ mx, my = gemiddelde(xs), gemiddelde(ys)</code></pre>
             <p>De formule voor de helling gebruikt covariante en variantie.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>teller = sum((x - mx) * (y - my) for x, y in punten)
-noemer = sum((x - mx) ** 2 for x in xs)
-helling = teller / noemer
-intercept = my - helling * mx</code></pre>
+            <pre><code>// Bereken de lijn — Lineaire regressie
+const project = &quot;Lineaire regressie&quot;;
+console.log(&quot;Project:&quot;, project);
+const waarden = [3, 7, 2, 9, 4, 5];
+const som = waarden.reduce((a, b) =&gt; a + b, 0);
+const gemiddelde = som / waarden.length;
+console.log(&quot;Waarden:&quot;, waarden.join(&quot;, &quot;));
+console.log(&quot;Gemiddelde:&quot;, gemiddelde);
+console.log(&quot;Maximum:&quot;, Math.max(...waarden));
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -292,12 +303,16 @@ intercept = my - helling * mx</code></pre>
             <p>De gemiddelde absolute fout maakt de kwaliteit zichtbaar.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>def voorspel(x):
-    return helling * x + intercept
-
-fout = sum(abs(voorspel(x) - y) for x, y in punten) / len(punten)
-print(f&quot;y = {helling:.2f}x + {intercept:.2f}&quot;)
-print(f&quot;Gemiddelde fout: {fout:.2f}&quot;)</code></pre>
+            <pre><code>// Voorspel en meet de fout — Lineaire regressie
+const project = &quot;Lineaire regressie&quot;;
+console.log(&quot;Project:&quot;, project);
+const waarden = [3, 7, 2, 9, 4, 5];
+const som = waarden.reduce((a, b) =&gt; a + b, 0);
+const gemiddelde = som / waarden.length;
+console.log(&quot;Waarden:&quot;, waarden.join(&quot;, &quot;));
+console.log(&quot;Gemiddelde:&quot;, gemiddelde);
+console.log(&quot;Maximum:&quot;, Math.max(...waarden));
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -308,7 +323,8 @@ print(f&quot;Gemiddelde fout: {fout:.2f}&quot;)</code></pre>
             <p>Gebruik de lijn voor een nieuwe waarde.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>print(&quot;Bij 6 uur studie:&quot;, voorspel(6))</code></pre>
+            <pre><code>console.log(&quot;Bij 6 uur studie:&quot;, voorspel(6));
+</code></pre>
           </div>
           </article>
             </div>

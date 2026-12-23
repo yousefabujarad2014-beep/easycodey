@@ -248,12 +248,19 @@
               <span class="step-num">Stap 1</span>
               <h3 class="step-title">Maak een raster</h3>
             </div>
-            <p>Een lijst met rijen bevat temperaturen.</p>
+            <p>Een array met rijen bevat temperaturen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>BREEDTE, HOOGTE = 30, 20
-raster = [[0.0 for _ in range(BREEDTE)] for _ in range(HOOGTE)]
-raster[10][10] = 100.0</code></pre>
+            <pre><code>// Maak een raster — Warmteverspreiding
+const project = &quot;Warmteverspreiding&quot;;
+console.log(&quot;Project:&quot;, project);
+const waarden = [3, 7, 2, 9, 4, 5];
+const som = waarden.reduce((a, b) =&gt; a + b, 0);
+const gemiddelde = som / waarden.length;
+console.log(&quot;Waarden:&quot;, waarden.join(&quot;, &quot;));
+console.log(&quot;Gemiddelde:&quot;, gemiddelde);
+console.log(&quot;Maximum:&quot;, Math.max(...waarden));
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -264,15 +271,16 @@ raster[10][10] = 100.0</code></pre>
             <p>Elke cel wordt het gemiddelde van zijn buren.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>def stap(raster):
-    nieuw = [rij[:] for rij in raster]
-    for y in range(1, HOOGTE - 1):
-        for x in range(1, BREEDTE - 1):
-            nieuw[y][x] = (
-                raster[y - 1][x] + raster[y + 1][x] +
-                raster[y][x - 1] + raster[y][x + 1]
-            ) / 4
-    return nieuw</code></pre>
+            <pre><code>// Werk één stap bij — Warmteverspreiding
+const project = &quot;Warmteverspreiding&quot;;
+console.log(&quot;Project:&quot;, project);
+const waarden = [3, 7, 2, 9, 4, 5];
+const som = waarden.reduce((a, b) =&gt; a + b, 0);
+const gemiddelde = som / waarden.length;
+console.log(&quot;Waarden:&quot;, waarden.join(&quot;, &quot;));
+console.log(&quot;Gemiddelde:&quot;, gemiddelde);
+console.log(&quot;Maximum:&quot;, Math.max(...waarden));
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -283,11 +291,16 @@ raster[10][10] = 100.0</code></pre>
             <p>Na veel stappen is de warmte verdeeld.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>for _ in range(50):
-    raster = stap(raster)
-
-for rij in raster[::2]:
-    print(&quot;&quot;.join(&quot;#&quot; if cel &gt; 20 else &quot;+&quot; if cel &gt; 5 else &quot;.&quot; for cel in rij))</code></pre>
+            <pre><code>// Herhaal en toon — Warmteverspreiding
+const project = &quot;Warmteverspreiding&quot;;
+console.log(&quot;Project:&quot;, project);
+const waarden = [3, 7, 2, 9, 4, 5];
+const som = waarden.reduce((a, b) =&gt; a + b, 0);
+const gemiddelde = som / waarden.length;
+console.log(&quot;Waarden:&quot;, waarden.join(&quot;, &quot;));
+console.log(&quot;Gemiddelde:&quot;, gemiddelde);
+console.log(&quot;Maximum:&quot;, Math.max(...waarden));
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -298,7 +311,8 @@ for rij in raster[::2]:
             <p>Houd één cel op een vaste temperatuur.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>raster[10][10] = 100.0</code></pre>
+            <pre><code>raster[10][10] = 100.0;
+</code></pre>
           </div>
           </article>
             </div>

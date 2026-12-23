@@ -13,7 +13,7 @@
   </script>
   <meta name="theme-color" content="#f7f5ef" />
   <title>Dobbelpuzzel — JavaScript-project — EasyCodey</title>
-  <meta name="description" content="Gooi vijf dobbelstenen en zoek de beste combinatie. Je leert lijsten tellen en combinaties herkennen. Je bouwt een kleine variant van yahtzee met vaste…" />
+  <meta name="description" content="Gooi vijf dobbelstenen en zoek de beste combinatie. Je leert arrays tellen en combinaties herkennen. Je bouwt een kleine variant van yahtzee met vaste…" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="author" content="EasyCodey" />
   <link rel="canonical" href="https://easycodey.com/javascript/idee/yahtzee-lite/" />
@@ -22,7 +22,7 @@
   <link rel="icon" type="image/svg+xml" href="../../assets/icons/logo.svg" />
   <link rel="icon" type="image/png" sizes="192x192" href="../../assets/icons/icon-192.png" />
   <meta property="og:title" content="Dobbelpuzzel — JavaScript-project — EasyCodey" />
-  <meta property="og:description" content="Gooi vijf dobbelstenen en zoek de beste combinatie. Je leert lijsten tellen en combinaties herkennen. Je bouwt een kleine variant van yahtzee met vaste…" />
+  <meta property="og:description" content="Gooi vijf dobbelstenen en zoek de beste combinatie. Je leert arrays tellen en combinaties herkennen. Je bouwt een kleine variant van yahtzee met vaste…" />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://easycodey.com/javascript/idee/yahtzee-lite/" />
   <meta property="og:site_name" content="EasyCodey" />
@@ -30,7 +30,7 @@
   <meta property="og:image" content="https://easycodey.com/javascript/assets/covers/games.svg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Dobbelpuzzel — JavaScript-project — EasyCodey" />
-  <meta name="twitter:description" content="Gooi vijf dobbelstenen en zoek de beste combinatie. Je leert lijsten tellen en combinaties herkennen. Je bouwt een kleine variant van yahtzee met vaste…" />
+  <meta name="twitter:description" content="Gooi vijf dobbelstenen en zoek de beste combinatie. Je leert arrays tellen en combinaties herkennen. Je bouwt een kleine variant van yahtzee met vaste…" />
   <meta name="twitter:image" content="https://easycodey.com/javascript/assets/covers/games.svg" />
   <script type="application/ld+json">
 {
@@ -47,7 +47,7 @@
       "educationalLevel": "Beginner",
       "teaches": [
         "random",
-        "lijsten",
+        "arrays",
         "tellen",
         "spel"
       ],
@@ -232,12 +232,12 @@
         <div class="detail-main">
           <section class="panel">
             <h2><span class="h2-num">1</span> Waar gaat dit over?</h2>
-            <p>Je leert lijsten tellen en combinaties herkennen. Je bouwt een kleine variant van yahtzee met vaste scores.</p>
+            <p>Je leert arrays tellen en combinaties herkennen. Je bouwt een kleine variant van yahtzee met vaste scores.</p>
           </section>
 
           <section class="panel">
             <h2><span class="h2-num">2</span> Wat leer je?</h2>
-            <div class="learn-grid"><span class="learn-item">random</span><span class="learn-item">lijsten</span><span class="learn-item">tellen</span><span class="learn-item">spel</span></div>
+            <div class="learn-grid"><span class="learn-item">random</span><span class="learn-item">arrays</span><span class="learn-item">tellen</span><span class="learn-item">spel</span></div>
           </section>
 
           <section class="panel">
@@ -251,13 +251,17 @@
             <p>Genereer vijf waarden tussen 1 en 6.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>import random
-
-def gooi():
-    return [random.randint(1, 6) for _ in range(5)]
-
-stenen = gooi()
-print(stenen)</code></pre>
+            <pre><code>// Gooi de stenen — Dobbelpuzzel
+const project = &quot;Dobbelpuzzel&quot;;
+console.log(&quot;Project:&quot;, project);
+let score = 0;
+for (let ronde = 1; ronde &lt;= 3; ronde++) {
+  const worp = Math.floor(Math.random() * 6) + 1;
+  score += worp;
+  console.log(`Ronde ${ronde}: worp ${worp}, score ${score}`);
+}
+console.log(&quot;Eindscore:&quot;, score);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -268,19 +272,25 @@ print(stenen)</code></pre>
             <p>Tel dubbele waarden en kleine straten.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>from collections import Counter
+            <pre><code>// from collections import Counter
 
-def score(stenen):
-    teller = Counter(stenen)
-    if 5 in teller.values():
-        return 50
-    if 4 in teller.values():
-        return 30
-    if sorted(teller.values()) == [1, 1, 1, 2]:
-        return 25
-    if set(range(1, 6)).issubset(set(stenen)):
-        return 20
-    return sum(stenen)</code></pre>
+function score(stenen) {
+    let teller = Counter(stenen);
+    if (5 in teller) {
+        return 50;
+    if (4 in teller) {
+        return 30;
+    if (sorted(teller) === [1, 1, 1, 2]) {
+        return 25;
+    if (set(range(1, 6)).issubset(set(stenen))) {
+        return 20;
+    return sum(stenen);
+    }
+    }
+    }
+    }
+}
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -291,9 +301,11 @@ def score(stenen):
             <p>Eén worp per ronde houdt het simpel.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>for ronde in range(1, 4):
-    stenen = gooi()
-    print(f&quot;Worp {ronde}: {stenen} - score {score(stenen)}&quot;)</code></pre>
+            <pre><code>for (let ronde = 1; ronde &lt; 4; ronde++) {
+    let stenen = gooi();
+    console.log(`Worp ${ronde}: ${stenen} - score ${score(stenen)}`);
+}
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -304,11 +316,13 @@ def score(stenen):
             <p>Houd de beste worp bij.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>beste = 0
-for _ in range(3):
-    stenen = gooi()
-    beste = max(beste, score(stenen))
-print(&quot;Beste score:&quot;, beste)</code></pre>
+            <pre><code>let beste = 0;
+for (let _ = 0; _ &lt; 3; _++) {
+    let stenen = gooi();
+    let beste = max(beste, score(stenen));
+console.log(&quot;Beste score:&quot;, beste);
+}
+</code></pre>
           </div>
           </article>
             </div>

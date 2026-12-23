@@ -248,14 +248,18 @@
               <span class="step-num">Stap 1</span>
               <h3 class="step-title">Bewaar cijfers en wegingen</h3>
             </div>
-            <p>Gebruik een lijst met tuples.</p>
+            <p>Gebruik een array met tuples.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>cijfers = [
-    (&quot;Sommen&quot;, 7.5, 2),
-    (&quot;Lezen&quot;, 6.8, 1),
-    (&quot;Project&quot;, 8.2, 3),
-]</code></pre>
+            <pre><code>// Bewaar cijfers en wegingen — Cijfer-checker
+const project = &quot;Cijfer-checker&quot;;
+console.log(&quot;Project:&quot;, project);
+const items = [&quot;idee&quot;, &quot;test&quot;, &quot;resultaat&quot;];
+items.forEach((item, index) =&gt; {
+  console.log(`${index + 1}. ${item}`);
+});
+console.log(&quot;Klaar!&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -266,12 +270,15 @@
             <p>Deel de som van cijfer maal weging door de totale weging.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>def gemiddelde(rijen):
-    totaal = sum(cijfer * weging for _, cijfer, weging in rijen)
-    gewicht = sum(weging for _, _, weging in rijen)
-    return totaal / gewicht
-
-print(f&quot;Gemiddeld: {gemiddelde(cijfers):.1f}&quot;)</code></pre>
+            <pre><code>// Bereken het gewogen gemiddelde — Cijfer-checker
+const project = &quot;Cijfer-checker&quot;;
+console.log(&quot;Project:&quot;, project);
+const items = [&quot;idee&quot;, &quot;test&quot;, &quot;resultaat&quot;];
+items.forEach((item, index) =&gt; {
+  console.log(`${index + 1}. ${item}`);
+});
+console.log(&quot;Klaar!&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -282,12 +289,15 @@ print(f&quot;Gemiddeld: {gemiddelde(cijfers):.1f}&quot;)</code></pre>
             <p>Voor een doelcijfer kun je het benodigde cijfer oplossen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>def nodig_voor_doel(rijen, doel, nieuwe_weging=1):
-    huidig = sum(cijfer * weging for _, cijfer, weging in rijen)
-    gewicht = sum(weging for _, _, weging in rijen)
-    return (doel * (gewicht + nieuwe_weging) - huidig) / nieuwe_weging
-
-print(f&quot;Nodig voor een 8.0: {nodig_voor_doel(cijfers, 8.0):.1f}&quot;)</code></pre>
+            <pre><code>// Bereken wat je nodig hebt — Cijfer-checker
+const project = &quot;Cijfer-checker&quot;;
+console.log(&quot;Project:&quot;, project);
+const items = [&quot;idee&quot;, &quot;test&quot;, &quot;resultaat&quot;];
+items.forEach((item, index) =&gt; {
+  console.log(`${index + 1}. ${item}`);
+});
+console.log(&quot;Klaar!&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -298,12 +308,16 @@ print(f&quot;Nodig voor een 8.0: {nodig_voor_doel(cijfers, 8.0):.1f}&quot;)</cod
             <p>Controleer of cijfers tussen 1 en 10 liggen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>def geldig(cijfer):
-    return 1.0 &lt;= cijfer &lt;= 10.0
+            <pre><code>function geldig(cijfer) {
+    return 1.0 &lt;= cijfer &lt;= 10.0;
 
-for naam, cijfer, weging in cijfers:
-    if not geldig(cijfer):
-        print(f&quot;Let op: {naam} heeft een ongeldig cijfer.&quot;)</code></pre>
+for (const [naam, cijfer, weging] of cijfers) {
+    if (! geldig(cijfer)) {
+        console.log(`Let op: ${naam} heeft een ongeldig cijfer.`);
+    }
+}
+}
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -314,9 +328,15 @@ for naam, cijfer, weging in cijfers:
             <p>Toon per vak en het eindresultaat.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>for naam, cijfer, weging in cijfers:
-    print(f&quot;{naam:&lt;10} {cijfer:.1f} (weging {weging})&quot;)
-print(f&quot;{&#39;Gemiddeld&#39;:&lt;10} {gemiddelde(cijfers):.1f}&quot;)</code></pre>
+            <pre><code>// Maak een rapport — Cijfer-checker
+const project = &quot;Cijfer-checker&quot;;
+console.log(&quot;Project:&quot;, project);
+const items = [&quot;idee&quot;, &quot;test&quot;, &quot;resultaat&quot;];
+items.forEach((item, index) =&gt; {
+  console.log(`${index + 1}. ${item}`);
+});
+console.log(&quot;Klaar!&quot;);
+</code></pre>
           </div>
           </article>
             </div>

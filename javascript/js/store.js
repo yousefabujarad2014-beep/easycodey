@@ -91,7 +91,7 @@ const DEFAULT_STATE = {
   bugHunt: {
     solved: []
   },
-  /* Dagelijkse Python-uitdaging: het gekozen antwoord per dag. */
+  /* Dagelijkse JavaScript-uitdaging: het gekozen antwoord per dag. */
   daily: {
     done: {}
   }
@@ -156,7 +156,7 @@ function sanitizeCustomIdea(raw) {
     time: cleanString(raw.time, "45 min"),
     summary: cleanString(raw.summary, `Een eigen project rond ${title}.`),
     description: cleanString(raw.description, cleanString(raw.summary, `Een eigen project rond ${title}.`)),
-    learn: learn.length ? learn : ["functies", "lijsten", "while"],
+    learn: learn.length ? learn : ["functies", "arrays", "while"],
     steps,
     tips: tips.length ? tips : ["Test je code na elke stap."],
     next: cleanStringList(raw.next),
@@ -809,7 +809,7 @@ export function deleteProfile(id, password) {
   try {
     localStorage.removeItem(stateKey(id));
   } catch {
-    // Negeer: het profiel is al uit de lijst verwijderd.
+    // Negeer: het profiel is al uit de array verwijderd.
   }
 
   if (activeProfileId === id) {
@@ -1219,7 +1219,7 @@ export function markStepDifficult(ideaId, stepIndex) {
 }
 
 /* Een goede herhaling schuift de volgende datum op. Na drie goede keren is
-   de stap niet meer lastig en verdwijnt hij uit de lijst. */
+   de stap niet meer lastig en verdwijnt hij uit de array. */
 export function markStepSuccess(ideaId, stepIndex) {
   const key = difficultKey(String(ideaId || ""), Number(stepIndex));
   const entry = state.practice.difficult[key];
@@ -1463,7 +1463,7 @@ export function deleteProfileAsOwner(id) {
   try {
     localStorage.removeItem(stateKey(id));
   } catch {
-    // Negeer: het profiel is al uit de lijst verwijderd.
+    // Negeer: het profiel is al uit de array verwijderd.
   }
   if (activeProfileId === id) {
     activeProfileId = "";

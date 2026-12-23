@@ -251,11 +251,12 @@
             <p>Onthoud de starttijd en bereken de resterende seconden.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>import time
+            <pre><code>// import time
 
-start = time.time()
-LIMIET = 60
-score = 0</code></pre>
+let start = Date.now();
+let LIMIET = 60;
+let score = 0;
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -266,17 +267,21 @@ score = 0</code></pre>
             <p>Kies een bewerking en twee getallen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>import random
+            <pre><code>// random is beschikbaar via Math.random()
 
-def som():
-    a = random.randint(1, 20)
-    b = random.randint(1, 20)
-    bewerking = random.choice([&quot;+&quot;, &quot;-&quot;, &quot;*&quot;])
-    if bewerking == &quot;+&quot;:
-        return f&quot;{a} + {b}&quot;, a + b
-    if bewerking == &quot;-&quot;:
-        return f&quot;{a} - {b}&quot;, a - b
-    return f&quot;{a} x {b}&quot;, a * b</code></pre>
+function som() {
+    let a = (Math.floor(Math.random() * ((20) - (1) + 1)) + (1));
+    let b = (Math.floor(Math.random() * ((20) - (1) + 1)) + (1));
+    let bewerking = ([&quot;+&quot;, &quot;-&quot;, &quot;*&quot;])[Math.floor(Math.random() * ([&quot;+&quot;, &quot;-&quot;, &quot;*&quot;]).length)];
+    if (bewerking === &quot;+&quot;) {
+        return `${a} + ${b}`, a + b;
+    if (bewerking === &quot;-&quot;) {
+        return `${a} - ${b}`, a - b;
+    return `${a} x ${b}`, a * b;
+    }
+    }
+}
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -287,17 +292,21 @@ def som():
             <p>Controleer de tijd aan het begin van elke ronde.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>while time.time() - start &lt; LIMIET:
-    vraag, antwoord = som()
-    try:
-        gegeven = int(input(f&quot;{vraag} = &quot;))
-    except ValueError:
-        continue
-    if gegeven == antwoord:
-        score += 1
-        print(&quot;Goed!&quot;)
+            <pre><code>while (Date.now() - start &lt; LIMIET) {
+    vraag, antwoord = som();
+    try {
+        let gegeven = int((prompt(`${vraag} = `)) ?? &quot;&quot;);
+    } catch (error) {
+        continue;
+    if (gegeven === antwoord) {
+        score += 1;
+        console.log(&quot;Goed!&quot;);
 
-print(f&quot;Tijd! Je score is {score}.&quot;)</code></pre>
+    }
+    }
+console.log(`Tijd! Je score is ${score}.`);
+}
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -308,7 +317,8 @@ print(f&quot;Tijd! Je score is {score}.&quot;)</code></pre>
             <p>Gebruik een korte time-out per vraag in plaats van een harde stop.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code># Houd de tijd per vraag apart bij en stop pas na de huidige vraag.</code></pre>
+            <pre><code>// Houd de tijd per vraag apart bij en stop pas na de huidige vraag.
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -319,13 +329,15 @@ print(f&quot;Tijd! Je score is {score}.&quot;)</code></pre>
             <p>Sla de beste score op in een bestand.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>from pathlib import Path
-
-BESTAND = Path(&quot;highscore.txt&quot;)
-oud = int(BESTAND.read_text()) if BESTAND.exists() else 0
-if score &gt; oud:
-    BESTAND.write_text(str(score))
-    print(&quot;Nieuwe highscore!&quot;)</code></pre>
+            <pre><code>// Bewaar je highscore — Rekenracer
+const project = &quot;Rekenracer&quot;;
+console.log(&quot;Project:&quot;, project);
+const items = [&quot;idee&quot;, &quot;test&quot;, &quot;resultaat&quot;];
+items.forEach((item, index) =&gt; {
+  console.log(`${index + 1}. ${item}`);
+});
+console.log(&quot;Klaar!&quot;);
+</code></pre>
           </div>
           </article>
             </div>

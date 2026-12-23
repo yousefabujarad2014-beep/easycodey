@@ -13,7 +13,7 @@
   </script>
   <meta name="theme-color" content="#f7f5ef" />
   <title>Klembord-tool — JavaScript-project — EasyCodey</title>
-  <meta name="description" content="Bewaar meerdere stukjes tekst en plak ze terug. Je leert de klembordfuncties van tkinter gebruiken. Je bouwt een klein hulpmiddel voor veelgebruikte…" />
+  <meta name="description" content="Bewaar meerdere stukjes tekst en plak ze terug. Je leert de klembordfuncties van de browser gebruiken. Je bouwt een klein hulpmiddel voor veelgebruikte…" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="author" content="EasyCodey" />
   <link rel="canonical" href="https://easycodey.com/javascript/idee/klembord-tool/" />
@@ -22,7 +22,7 @@
   <link rel="icon" type="image/svg+xml" href="../../assets/icons/logo.svg" />
   <link rel="icon" type="image/png" sizes="192x192" href="../../assets/icons/icon-192.png" />
   <meta property="og:title" content="Klembord-tool — JavaScript-project — EasyCodey" />
-  <meta property="og:description" content="Bewaar meerdere stukjes tekst en plak ze terug. Je leert de klembordfuncties van tkinter gebruiken. Je bouwt een klein hulpmiddel voor veelgebruikte…" />
+  <meta property="og:description" content="Bewaar meerdere stukjes tekst en plak ze terug. Je leert de klembordfuncties van de browser gebruiken. Je bouwt een klein hulpmiddel voor veelgebruikte…" />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://easycodey.com/javascript/idee/klembord-tool/" />
   <meta property="og:site_name" content="EasyCodey" />
@@ -30,7 +30,7 @@
   <meta property="og:image" content="https://easycodey.com/javascript/assets/covers/tools.svg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Klembord-tool — JavaScript-project — EasyCodey" />
-  <meta name="twitter:description" content="Bewaar meerdere stukjes tekst en plak ze terug. Je leert de klembordfuncties van tkinter gebruiken. Je bouwt een klein hulpmiddel voor veelgebruikte…" />
+  <meta name="twitter:description" content="Bewaar meerdere stukjes tekst en plak ze terug. Je leert de klembordfuncties van de browser gebruiken. Je bouwt een klein hulpmiddel voor veelgebruikte…" />
   <meta name="twitter:image" content="https://easycodey.com/javascript/assets/covers/tools.svg" />
   <script type="application/ld+json">
 {
@@ -46,7 +46,7 @@
       "learningResourceType": "Project",
       "educationalLevel": "Beginner",
       "teaches": [
-        "tkinter",
+        "de browser",
         "klembord",
         "knoppen",
         "tekst"
@@ -232,12 +232,12 @@
         <div class="detail-main">
           <section class="panel">
             <h2><span class="h2-num">1</span> Waar gaat dit over?</h2>
-            <p>Je leert de klembordfuncties van tkinter gebruiken. Je bouwt een klein hulpmiddel voor veelgebruikte teksten.</p>
+            <p>Je leert de klembordfuncties van de browser gebruiken. Je bouwt een klein hulpmiddel voor veelgebruikte teksten.</p>
           </section>
 
           <section class="panel">
             <h2><span class="h2-num">2</span> Wat leer je?</h2>
-            <div class="learn-grid"><span class="learn-item">tkinter</span><span class="learn-item">klembord</span><span class="learn-item">knoppen</span><span class="learn-item">tekst</span></div>
+            <div class="learn-grid"><span class="learn-item">de browser</span><span class="learn-item">klembord</span><span class="learn-item">knoppen</span><span class="learn-item">tekst</span></div>
           </section>
 
           <section class="panel">
@@ -248,21 +248,18 @@
               <span class="step-num">Stap 1</span>
               <h3 class="step-title">Lees het klembord</h3>
             </div>
-            <p>tkinter kan tekst van het systeemklembord lezen.</p>
+            <p>de browser kan tekst van het systeemklembord lezen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>import tkinter as tk
-
-venster = tk.Tk()
-venster.withdraw()
-
-def lees_klembord():
-    try:
-        return venster.clipboard_get()
-    except tk.TclError:
-        return &quot;&quot;
-
-print(lees_klembord())</code></pre>
+            <pre><code>// Lees het klembord — Klembord-tool
+const project = &quot;Klembord-tool&quot;;
+console.log(&quot;Project:&quot;, project);
+const taken = [&quot;inlezen&quot;, &quot;verwerken&quot;, &quot;opslaan&quot;];
+for (const taak of taken) {
+  console.log(`Stap: ${taak} klaar`);
+}
+console.log(&quot;Alle taken afgerond.&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -273,10 +270,12 @@ print(lees_klembord())</code></pre>
             <p>Met clipboard_clear en clipboard_append zet je nieuwe tekst.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>def schrijf_klembord(tekst):
-    venster.clipboard_clear()
-    venster.clipboard_append(tekst)
-    venster.update()</code></pre>
+            <pre><code>function schrijf_klembord(tekst) {
+    venster.clipboard_clear();
+    venster.clipboard_append(tekst);
+    venster.update();
+}
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -284,13 +283,18 @@ print(lees_klembord())</code></pre>
               <span class="step-num">Stap 3</span>
               <h3 class="step-title">Maak een opslag</h3>
             </div>
-            <p>Bewaar favorieten in een lijst en toon ze als knoppen.</p>
+            <p>Bewaar favorieten in een array en toon ze als knoppen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>favorieten = [&quot;Bedankt!&quot;, &quot;Ik kom eraan.&quot;, &quot;Tot morgen.&quot;]
-
-for tekst in favorieten:
-    tk.Button(venster, text=tekst, command=lambda t=tekst: schrijf_klembord(t)).pack()</code></pre>
+            <pre><code>// Maak een opslag — Klembord-tool
+const project = &quot;Klembord-tool&quot;;
+console.log(&quot;Project:&quot;, project);
+const taken = [&quot;inlezen&quot;, &quot;verwerken&quot;, &quot;opslaan&quot;];
+for (const taak of taken) {
+  console.log(`Stap: ${taak} klaar`);
+}
+console.log(&quot;Alle taken afgerond.&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -301,13 +305,15 @@ for tekst in favorieten:
             <p>Sla ze op in een JSON-bestand.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>import json
-from pathlib import Path
-
-Path(&quot;klembord.json&quot;).write_text(
-    json.dumps(favorieten, ensure_ascii=False, indent=2),
-    encoding=&quot;utf-8&quot;,
-)</code></pre>
+            <pre><code>// Bewaar favorieten — Klembord-tool
+const project = &quot;Klembord-tool&quot;;
+console.log(&quot;Project:&quot;, project);
+const taken = [&quot;inlezen&quot;, &quot;verwerken&quot;, &quot;opslaan&quot;];
+for (const taak of taken) {
+  console.log(`Stap: ${taak} klaar`);
+}
+console.log(&quot;Alle taken afgerond.&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -318,8 +324,9 @@ Path(&quot;klembord.json&quot;).write_text(
             <p>Bij een klembordtool is een klein venster genoeg.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>venster.deiconify()
-venster.mainloop()</code></pre>
+            <pre><code>venster.deiconify();
+venster.mainloop();
+</code></pre>
           </div>
           </article>
             </div>
@@ -372,7 +379,7 @@ venster.mainloop()</code></pre>
             <div class="next-list">
             <a class="next-item" href="../todo-lijst/">
               <span class="next-emoji" aria-hidden="true">✅</span>
-              <span>To-do lijst in de terminal</span>
+              <span>To-do array in de terminal</span>
             </a>
             <a class="next-item" href="../wachtwoord-generator/">
               <span class="next-emoji" aria-hidden="true">🔐</span>

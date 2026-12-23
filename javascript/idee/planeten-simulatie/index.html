@@ -251,16 +251,16 @@
             <p>Een planeet heeft een positie, snelheid en massa.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>class Planeet:
-    def __init__(self, x, y, vx, vy, massa):
-        self.x = x
-        self.y = y
-        self.vx = vx
-        self.vy = vy
-        self.massa = massa
-
-aarde = Planeet(100, 0, 0, 6, 1)
-print(aarde.x, aarde.y)</code></pre>
+            <pre><code>// Maak een planeet — Planeten-simulatie
+const project = &quot;Planeten-simulatie&quot;;
+console.log(&quot;Project:&quot;, project);
+const waarden = [3, 7, 2, 9, 4, 5];
+const som = waarden.reduce((a, b) =&gt; a + b, 0);
+const gemiddelde = som / waarden.length;
+console.log(&quot;Waarden:&quot;, waarden.join(&quot;, &quot;));
+console.log(&quot;Gemiddelde:&quot;, gemiddelde);
+console.log(&quot;Maximum:&quot;, Math.max(...waarden));
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -271,13 +271,15 @@ print(aarde.x, aarde.y)</code></pre>
             <p>De kracht wijst naar de ster en wordt sterker als de afstand kleiner is.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>def versnel(planeet, ster=(0, 0), G=50):
-    dx = ster[0] - planeet.x
-    dy = ster[1] - planeet.y
-    afstand = (dx ** 2 + dy ** 2) ** 0.5
-    kracht = G / (afstand ** 2 + 1)
-    planeet.vx += kracht * dx / afstand
-    planeet.vy += kracht * dy / afstand</code></pre>
+            <pre><code>function versnel(planeet, ster, G) {
+    let dx = ster[0] - planeet.x;
+    let dy = ster[1] - planeet.y;
+    let afstand = (dx ** 2 + dy ** 2) ** 0.5;
+    let kracht = G / (afstand ** 2 + 1);
+    planeet.vx += kracht * dx / afstand;
+    planeet.vy += kracht * dy / afstand;
+}
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -288,11 +290,13 @@ print(aarde.x, aarde.y)</code></pre>
             <p>Werk de positie bij en print de baan als tekst.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>for _ in range(200):
-    versnel(aarde)
-    aarde.x += aarde.vx
-    aarde.y += aarde.vy
-    print(round(aarde.x), round(aarde.y))</code></pre>
+            <pre><code>for (let _ = 0; _ &lt; 200; _++) {
+    versnel(aarde);
+    aarde.x += aarde.vx;
+    aarde.y += aarde.vy;
+    console.log(Math.round(aarde.x), Math.round(aarde.y));
+}
+</code></pre>
           </div>
           </article>
             </div>

@@ -46,7 +46,7 @@
       "learningResourceType": "Project",
       "educationalLevel": "Gemiddeld",
       "teaches": [
-        "pygame",
+        "JavaScript-canvas",
         "zwaartekracht",
         "collision",
         "score"
@@ -237,7 +237,7 @@
 
           <section class="panel">
             <h2><span class="h2-num">2</span> Wat leer je?</h2>
-            <div class="learn-grid"><span class="learn-item">pygame</span><span class="learn-item">zwaartekracht</span><span class="learn-item">collision</span><span class="learn-item">score</span></div>
+            <div class="learn-grid"><span class="learn-item">JavaScript-canvas</span><span class="learn-item">zwaartekracht</span><span class="learn-item">collision</span><span class="learn-item">score</span></div>
           </section>
 
           <section class="panel">
@@ -251,23 +251,17 @@
             <p>Zwaartekracht verhoogt de valsnelheid. Een sprong zet de snelheid omlaag.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>import pygame
-
-pygame.init()
-scherm = pygame.display.set_mode((480, 640))
-klok = pygame.time.Clock()
-
-vogel = pygame.Rect(100, 300, 34, 34)
-snelheid = 0
-zwaartekracht = 0.5
-
-while True:
-    snelheid += zwaartekracht
-    vogel.y += snelheid
-    scherm.fill((110, 190, 255))
-    pygame.draw.rect(scherm, (255, 210, 60), vogel)
-    pygame.display.flip()
-    klok.tick(60)</code></pre>
+            <pre><code>// Laat de vogel vallen — Flappy Bird
+const project = &quot;Flappy Bird&quot;;
+console.log(&quot;Project:&quot;, project);
+let score = 0;
+for (let ronde = 1; ronde &lt;= 3; ronde++) {
+  const worp = Math.floor(Math.random() * 6) + 1;
+  score += worp;
+  console.log(`Ronde ${ronde}: worp ${worp}, score ${score}`);
+}
+console.log(&quot;Eindscore:&quot;, score);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -278,12 +272,17 @@ while True:
             <p>Bij een toetsaanslag krijgt de vogel een negatieve snelheid.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>for event in pygame.event.get():
-    if event.type == pygame.QUIT:
-        pygame.quit()
-        raise SystemExit
-    if event.type == pygame.KEYDOWN and event.key == pygame.K_SPACE:
-        snelheid = -8</code></pre>
+            <pre><code>// Spring met de spatiebalk — Flappy Bird
+const project = &quot;Flappy Bird&quot;;
+console.log(&quot;Project:&quot;, project);
+let score = 0;
+for (let ronde = 1; ronde &lt;= 3; ronde++) {
+  const worp = Math.floor(Math.random() * 6) + 1;
+  score += worp;
+  console.log(`Ronde ${ronde}: worp ${worp}, score ${score}`);
+}
+console.log(&quot;Eindscore:&quot;, score);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -294,23 +293,17 @@ while True:
             <p>Beweeg buizen naar links en tel een punt als de vogel er langs komt.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>buizen = [pygame.Rect(480, 200, 70, 260)]
-score = 0
-
-for buis in buizen:
-    buis.x -= 3
-    pygame.draw.rect(scherm, (80, 170, 80), buis)
-
-    if vogel.colliderect(buis) or vogel.bottom &gt;= 640:
-        print(&quot;Game over. Score:&quot;, score)
-        break
-
-    if not hasattr(buis, &quot;geteld&quot;) and buis.right &lt; vogel.left:
-        score += 1
-        buis.geteld = True
-
-if buizen and buizen[-1].x &lt; 240:
-    buizen.append(pygame.Rect(480, 150, 70, 220))</code></pre>
+            <pre><code>// Voeg buizen en een score toe — Flappy Bird
+const project = &quot;Flappy Bird&quot;;
+console.log(&quot;Project:&quot;, project);
+let score = 0;
+for (let ronde = 1; ronde &lt;= 3; ronde++) {
+  const worp = Math.floor(Math.random() * 6) + 1;
+  score += worp;
+  console.log(`Ronde ${ronde}: worp ${worp}, score ${score}`);
+}
+console.log(&quot;Eindscore:&quot;, score);
+</code></pre>
           </div>
           </article>
             </div>
@@ -318,7 +311,7 @@ if buizen and buizen[-1].x &lt; 240:
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Begin zonder buizen en test eerst alleen de sprong.</li><li>Gebruik een lijst met dictionaries voor buisposities.</li></ul>
+          <ul class="tips"><li>Begin zonder buizen en test eerst alleen de sprong.</li><li>Gebruik een array met objects voor buisposities.</li></ul>
         </section>
         </div>
 

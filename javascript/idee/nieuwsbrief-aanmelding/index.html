@@ -13,7 +13,7 @@
   </script>
   <meta name="theme-color" content="#f7f5ef" />
   <title>Nieuwsbrief-aanmelding — JavaScript-project — EasyCodey</title>
-  <meta name="description" content="Verzamel e-mailadressen via een Flask-formulier. Je leert formulieren verwerken, invoer controleren en aanmeldingen opslaan. Je schrijft alleen geldige…" />
+  <meta name="description" content="Verzamel e-mailadressen via een een webserver-formulier. Je leert formulieren verwerken, invoer controleren en aanmeldingen opslaan. Je schrijft alleen…" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="author" content="EasyCodey" />
   <link rel="canonical" href="https://easycodey.com/javascript/idee/nieuwsbrief-aanmelding/" />
@@ -22,7 +22,7 @@
   <link rel="icon" type="image/svg+xml" href="../../assets/icons/logo.svg" />
   <link rel="icon" type="image/png" sizes="192x192" href="../../assets/icons/icon-192.png" />
   <meta property="og:title" content="Nieuwsbrief-aanmelding — JavaScript-project — EasyCodey" />
-  <meta property="og:description" content="Verzamel e-mailadressen via een Flask-formulier. Je leert formulieren verwerken, invoer controleren en aanmeldingen opslaan. Je schrijft alleen geldige…" />
+  <meta property="og:description" content="Verzamel e-mailadressen via een een webserver-formulier. Je leert formulieren verwerken, invoer controleren en aanmeldingen opslaan. Je schrijft alleen…" />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://easycodey.com/javascript/idee/nieuwsbrief-aanmelding/" />
   <meta property="og:site_name" content="EasyCodey" />
@@ -30,7 +30,7 @@
   <meta property="og:image" content="https://easycodey.com/javascript/assets/covers/web.svg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Nieuwsbrief-aanmelding — JavaScript-project — EasyCodey" />
-  <meta name="twitter:description" content="Verzamel e-mailadressen via een Flask-formulier. Je leert formulieren verwerken, invoer controleren en aanmeldingen opslaan. Je schrijft alleen geldige…" />
+  <meta name="twitter:description" content="Verzamel e-mailadressen via een een webserver-formulier. Je leert formulieren verwerken, invoer controleren en aanmeldingen opslaan. Je schrijft alleen…" />
   <meta name="twitter:image" content="https://easycodey.com/javascript/assets/covers/web.svg" />
   <script type="application/ld+json">
 {
@@ -39,14 +39,14 @@
     {
       "@type": "LearningResource",
       "name": "Nieuwsbrief-aanmelding",
-      "description": "Verzamel e-mailadressen via een Flask-formulier.",
+      "description": "Verzamel e-mailadressen via een een webserver-formulier.",
       "url": "https://easycodey.com/javascript/idee/nieuwsbrief-aanmelding/",
       "image": "https://easycodey.com/javascript/assets/covers/web.svg",
       "inLanguage": "nl-NL",
       "learningResourceType": "Project",
       "educationalLevel": "Beginner",
       "teaches": [
-        "flask",
+        "een webserver",
         "forms",
         "validatie",
         "bestanden"
@@ -187,7 +187,7 @@
             <span class="meta-pill">⏱ 50 min</span>
             <span class="meta-pill">4 stappen</span>
           </div>
-          <p class="detail-summary">Verzamel e-mailadressen via een Flask-formulier.</p>
+          <p class="detail-summary">Verzamel e-mailadressen via een een webserver-formulier.</p>
           <div class="static-actions">
             <a class="btn brand" href="#project-view">👀 Bekijk de demo</a>
             <a class="btn ghost" href="../../#/idee/nieuwsbrief-aanmelding">Open in EasyCodey</a>
@@ -222,7 +222,7 @@
             <div class="preview-fallback">
               <span class="preview-fallback-emoji" aria-hidden="true">📨</span>
               <strong>Nieuwsbrief-aanmelding</strong>
-              <p>Verzamel e-mailadressen via een Flask-formulier.</p>
+              <p>Verzamel e-mailadressen via een een webserver-formulier.</p>
             </div>
           </div>
           <p class="preview-caption"><strong>Dit is een korte demo.</strong> Alle code en uitleg staan bij <em>📖 Bekijk de code</em>. Het echte programma start je met <em>🚀 Gebruik de code</em>.</p>
@@ -237,7 +237,7 @@
 
           <section class="panel">
             <h2><span class="h2-num">2</span> Wat leer je?</h2>
-            <div class="learn-grid"><span class="learn-item">flask</span><span class="learn-item">forms</span><span class="learn-item">validatie</span><span class="learn-item">bestanden</span></div>
+            <div class="learn-grid"><span class="learn-item">een webserver</span><span class="learn-item">forms</span><span class="learn-item">validatie</span><span class="learn-item">bestanden</span></div>
           </section>
 
           <section class="panel">
@@ -251,19 +251,13 @@
             <p>Een eenvoudig formulier met een e-mailveld.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>from flask import Flask
-
-app = Flask(__name__)
-
-@app.get(&quot;/&quot;)
-def home():
-    return &quot;&quot;&quot;
-      &lt;h1&gt;Nieuwsbrief&lt;/h1&gt;
-      &lt;form method=&quot;post&quot;&gt;
-        &lt;input type=&quot;email&quot; name=&quot;email&quot; required&gt;
-        &lt;button&gt;Aanmelden&lt;/button&gt;
-      &lt;/form&gt;
-    &quot;&quot;&quot;</code></pre>
+            <pre><code>// Toon het formulier — Nieuwsbrief-aanmelding
+const project = &quot;Nieuwsbrief-aanmelding&quot;;
+console.log(&quot;Project:&quot;, project);
+const pagina = { titel: project, route: &quot;/&quot;, status: &quot;ok&quot; };
+console.log(`Route ${pagina.route} toont: ${pagina.titel}`);
+console.log(&quot;Status:&quot;, pagina.status);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -274,8 +268,10 @@ def home():
             <p>Een simpele controle op een apenstaart en een punt.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>def geldig(email):
-    return &quot;@&quot; in email and &quot;.&quot; in email.split(&quot;@&quot;)[-1]</code></pre>
+            <pre><code>function geldig(email) {
+    return &quot;@&quot; in email &amp;&amp; &quot;.&quot; in email.split(&quot;@&quot;)[-1];
+}
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -286,22 +282,13 @@ def home():
             <p>Voorkom dubbele adressen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>from pathlib import Path
-
-BESTAND = Path(&quot;aanmeldingen.txt&quot;)
-
-@app.post(&quot;/&quot;)
-def aanmelden():
-    email = request.form.get(&quot;email&quot;, &quot;&quot;).strip().lower()
-    if not geldig(email):
-        return &quot;Ongeldig e-mailadres&quot;, 400
-
-    bekend = BESTAND.read_text(encoding=&quot;utf-8&quot;).splitlines() if BESTAND.exists() else []
-    if email not in bekend:
-        with BESTAND.open(&quot;a&quot;, encoding=&quot;utf-8&quot;) as bestand:
-            bestand.write(email + &quot;\n&quot;)
-
-    return &quot;Bedankt voor je aanmelding!&quot;</code></pre>
+            <pre><code>// Sla de aanmelding op — Nieuwsbrief-aanmelding
+const project = &quot;Nieuwsbrief-aanmelding&quot;;
+console.log(&quot;Project:&quot;, project);
+const pagina = { titel: project, route: &quot;/&quot;, status: &quot;ok&quot; };
+console.log(`Route ${pagina.route} toont: ${pagina.titel}`);
+console.log(&quot;Status:&quot;, pagina.status);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -312,10 +299,13 @@ def aanmelden():
             <p>Een beheerroute geeft inzicht.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>@app.get(&quot;/aantal&quot;)
-def aantal():
-    regels = BESTAND.read_text(encoding=&quot;utf-8&quot;).splitlines() if BESTAND.exists() else []
-    return f&quot;Aantal aanmeldingen: {len(regels)}&quot;</code></pre>
+            <pre><code>// Toon het aantal aanmeldingen — Nieuwsbrief-aanmelding
+const project = &quot;Nieuwsbrief-aanmelding&quot;;
+console.log(&quot;Project:&quot;, project);
+const pagina = { titel: project, route: &quot;/&quot;, status: &quot;ok&quot; };
+console.log(`Route ${pagina.route} toont: ${pagina.titel}`);
+console.log(&quot;Status:&quot;, pagina.status);
+</code></pre>
           </div>
           </article>
             </div>

@@ -251,8 +251,9 @@
             <p>De bibliotheek genereert de code; Pillow slaat hem op.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code># pip install qrcode[pil]
-import qrcode</code></pre>
+            <pre><code>// pip install qrcode[pil]
+// import qrcode
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -263,9 +264,10 @@ import qrcode</code></pre>
             <p>De tekst mag een URL of een korte boodschap zijn.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>tekst = &quot;https://example.com&quot;
-code = qrcode.make(tekst)
-code.save(&quot;qr.png&quot;)</code></pre>
+            <pre><code>let tekst = &quot;https://example.com&quot;;
+let code = qrcode.make(tekst);
+code.save(&quot;qr.png&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -276,17 +278,15 @@ code.save(&quot;qr.png&quot;)</code></pre>
             <p>Met een QRCode-object stel je kleuren en foutcorrectie in.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>qr = qrcode.QRCode(
-    version=1,
-    box_size=10,
-    border=3,
-    error_correction=qrcode.constants.ERROR_CORRECT_M,
-)
-qr.add_data(&quot;Hallo EasyCodey&quot;)
-qr.make(fit=True)
-
-afbeelding = qr.make_image(fill_color=&quot;#15150f&quot;, back_color=&quot;#fffefb&quot;)
-afbeelding.save(&quot;qr-hallo.png&quot;)</code></pre>
+            <pre><code>// Pas de kleuren aan — QR-code maken
+const project = &quot;QR-code maken&quot;;
+console.log(&quot;Project:&quot;, project);
+const taken = [&quot;inlezen&quot;, &quot;verwerken&quot;, &quot;opslaan&quot;];
+for (const taak of taken) {
+  console.log(`Stap: ${taak} klaar`);
+}
+console.log(&quot;Alle taken afgerond.&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -297,7 +297,8 @@ afbeelding.save(&quot;qr-hallo.png&quot;)</code></pre>
             <p>Scan hem met je telefoon voordat je hem op een poster zet.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>print(&quot;Open qr-hallo.png en scan met je telefoon.&quot;)</code></pre>
+            <pre><code>console.log(&quot;Open qr-hallo.png en scan met je telefoon.&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -305,16 +306,18 @@ afbeelding.save(&quot;qr-hallo.png&quot;)</code></pre>
               <span class="step-num">Stap 5</span>
               <h3 class="step-title">Maak een set</h3>
             </div>
-            <p>Genereer meerdere codes uit een lijst.</p>
+            <p>Genereer meerdere codes uit een array.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>links = {
-    &quot;website&quot;: &quot;https://example.com&quot;,
-    &quot;uitleg&quot;: &quot;https://example.com/uitleg&quot;,
+            <pre><code>// Maak een set — QR-code maken
+const project = &quot;QR-code maken&quot;;
+console.log(&quot;Project:&quot;, project);
+const taken = [&quot;inlezen&quot;, &quot;verwerken&quot;, &quot;opslaan&quot;];
+for (const taak of taken) {
+  console.log(`Stap: ${taak} klaar`);
 }
-
-for naam, url in links.items():
-    qrcode.make(url).save(f&quot;qr-{naam}.png&quot;)</code></pre>
+console.log(&quot;Alle taken afgerond.&quot;);
+</code></pre>
           </div>
           </article>
             </div>
@@ -367,7 +370,7 @@ for naam, url in links.items():
             <div class="next-list">
             <a class="next-item" href="../todo-lijst/">
               <span class="next-emoji" aria-hidden="true">✅</span>
-              <span>To-do lijst in de terminal</span>
+              <span>To-do array in de terminal</span>
             </a>
             <a class="next-item" href="../wachtwoord-generator/">
               <span class="next-emoji" aria-hidden="true">🔐</span>

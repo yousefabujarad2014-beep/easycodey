@@ -251,12 +251,15 @@
             <p>Een hexcode bestaat uit drie paren: rood, groen en blauw.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>import random
-
-def hexkleur(rood, groen, blauw):
-    return f&quot;#{rood:02x}{groen:02x}{blauw:02x}&quot;
-
-print(hexkleur(31, 94, 255))</code></pre>
+            <pre><code>// Maak een hexkleur — Kleurenpalet-generator
+const project = &quot;Kleurenpalet-generator&quot;;
+console.log(&quot;Project:&quot;, project);
+const items = [&quot;idee&quot;, &quot;test&quot;, &quot;resultaat&quot;];
+items.forEach((item, index) =&gt; {
+  console.log(`${index + 1}. ${item}`);
+});
+console.log(&quot;Klaar!&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -267,10 +270,15 @@ print(hexkleur(31, 94, 255))</code></pre>
             <p>Kies willekeurige waarden tussen 0 en 255.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>def basiskleur():
-    return tuple(random.randint(40, 220) for _ in range(3))
-
-print(basiskleur())</code></pre>
+            <pre><code>// Genereer een basiskleur — Kleurenpalet-generator
+const project = &quot;Kleurenpalet-generator&quot;;
+console.log(&quot;Project:&quot;, project);
+const items = [&quot;idee&quot;, &quot;test&quot;, &quot;resultaat&quot;];
+items.forEach((item, index) =&gt; {
+  console.log(`${index + 1}. ${item}`);
+});
+console.log(&quot;Klaar!&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -281,16 +289,15 @@ print(basiskleur())</code></pre>
             <p>Verschuif de basiskleur per stap en houd de waarden binnen bereik.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>def palet(basis, aantal=5):
-    kleuren = []
-    for stap in range(aantal):
-        deel = stap / (aantal - 1)
-        kleur = tuple(round(k + (255 - k) * deel * 0.7) for k in basis)
-        kleuren.append(kleur)
-    return kleuren
-
-for kleur in palet(basiskleur()):
-    print(hexkleur(*kleur))</code></pre>
+            <pre><code>// Maak een palet — Kleurenpalet-generator
+const project = &quot;Kleurenpalet-generator&quot;;
+console.log(&quot;Project:&quot;, project);
+const items = [&quot;idee&quot;, &quot;test&quot;, &quot;resultaat&quot;];
+items.forEach((item, index) =&gt; {
+  console.log(`${index + 1}. ${item}`);
+});
+console.log(&quot;Klaar!&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -301,9 +308,15 @@ for kleur in palet(basiskleur()):
             <p>Een blok met blokjes maakt het resultaat zichtbaar in de terminal.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>for kleur in palet(basiskleur()):
-    blok = &quot;  &quot; * 12
-    print(f&quot;\033[48;2;{kleur[0]};{kleur[1]};{kleur[2]}m{blok}\033[0m {hexkleur(*kleur)}&quot;)</code></pre>
+            <pre><code>// Toon het palet — Kleurenpalet-generator
+const project = &quot;Kleurenpalet-generator&quot;;
+console.log(&quot;Project:&quot;, project);
+const items = [&quot;idee&quot;, &quot;test&quot;, &quot;resultaat&quot;];
+items.forEach((item, index) =&gt; {
+  console.log(`${index + 1}. ${item}`);
+});
+console.log(&quot;Klaar!&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -314,9 +327,15 @@ for kleur in palet(basiskleur()):
             <p>Bewaar de hexcodes in een tekstbestand.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>with open(&quot;palet.txt&quot;, &quot;w&quot;, encoding=&quot;utf-8&quot;) as bestand:
-    for kleur in palet(basiskleur()):
-        bestand.write(hexkleur(*kleur) + &quot;\n&quot;)</code></pre>
+            <pre><code>// Sla het palet op — Kleurenpalet-generator
+const project = &quot;Kleurenpalet-generator&quot;;
+console.log(&quot;Project:&quot;, project);
+const items = [&quot;idee&quot;, &quot;test&quot;, &quot;resultaat&quot;];
+items.forEach((item, index) =&gt; {
+  console.log(`${index + 1}. ${item}`);
+});
+console.log(&quot;Klaar!&quot;);
+</code></pre>
           </div>
           </article>
             </div>

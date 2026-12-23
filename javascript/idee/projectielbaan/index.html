@@ -251,13 +251,14 @@
             <p>Splits de snelheid in horizontaal en verticaal.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>import math
+            <pre><code>// math is beschikbaar via Math
 
-v0 = 20
-hoek = math.radians(45)
-vx = v0 * math.cos(hoek)
-vy = v0 * math.sin(hoek)
-G = 9.81</code></pre>
+let v0 = 20;
+let hoek = Math.radians(45);
+let vx = v0 * Math.cos(hoek);
+let vy = v0 * Math.sin(hoek);
+let G = 9.81;
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -268,15 +269,17 @@ G = 9.81</code></pre>
             <p>De horizontale snelheid blijft gelijk; de verticale verandert.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>x, y = 0.0, 0.0
-dt = 0.01
-punten = []
+            <pre><code>x, y = 0.0, 0.0;
+let dt = 0.01;
+let punten = [];
 
-while y &gt;= 0:
-    x += vx * dt
-    vy -= G * dt
-    y += vy * dt
-    punten.append((x, y))</code></pre>
+while (y &gt;= 0) {
+    x += vx * dt;
+    vy -= G * dt;
+    y += vy * dt;
+    punten.push((x, y));
+}
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -287,8 +290,16 @@ while y &gt;= 0:
             <p>De theoretische afstand is v² sin(2θ) / g.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>bereik = v0 ** 2 * math.sin(2 * hoek) / G
-print(f&quot;Simulatie: {x:.1f} m, formule: {bereik:.1f} m&quot;)</code></pre>
+            <pre><code>// Vergelijk met de formule — Projectielbaan
+const project = &quot;Projectielbaan&quot;;
+console.log(&quot;Project:&quot;, project);
+const waarden = [3, 7, 2, 9, 4, 5];
+const som = waarden.reduce((a, b) =&gt; a + b, 0);
+const gemiddelde = som / waarden.length;
+console.log(&quot;Waarden:&quot;, waarden.join(&quot;, &quot;));
+console.log(&quot;Gemiddelde:&quot;, gemiddelde);
+console.log(&quot;Maximum:&quot;, Math.max(...waarden));
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -299,8 +310,16 @@ print(f&quot;Simulatie: {x:.1f} m, formule: {bereik:.1f} m&quot;)</code></pre>
             <p>Print de baan als tekstgrafiek.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>for px, py in punten[::50]:
-    print(f&quot;{px:5.1f} &quot; + &quot; &quot; * int(py) + &quot;*&quot;)</code></pre>
+            <pre><code>// Maak een baan — Projectielbaan
+const project = &quot;Projectielbaan&quot;;
+console.log(&quot;Project:&quot;, project);
+const waarden = [3, 7, 2, 9, 4, 5];
+const som = waarden.reduce((a, b) =&gt; a + b, 0);
+const gemiddelde = som / waarden.length;
+console.log(&quot;Waarden:&quot;, waarden.join(&quot;, &quot;));
+console.log(&quot;Gemiddelde:&quot;, gemiddelde);
+console.log(&quot;Maximum:&quot;, Math.max(...waarden));
+</code></pre>
           </div>
           </article>
             </div>

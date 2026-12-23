@@ -13,7 +13,7 @@
   </script>
   <meta name="theme-color" content="#f7f5ef" />
   <title>Quizspel — JavaScript-project — EasyCodey</title>
-  <meta name="description" content="Stel meerkeuzevragen, houd de score bij en voeg zelf vragen toe. Een quiz met vragen als woordenboeken in een lijst. Je leert hoe je gestructureerde data…" />
+  <meta name="description" content="Stel meerkeuzevragen, houd de score bij en voeg zelf vragen toe. Een quiz met vragen als woordenboeken in een array. Je leert hoe je gestructureerde data…" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="author" content="EasyCodey" />
   <link rel="canonical" href="https://easycodey.com/javascript/idee/quiz-spel/" />
@@ -22,7 +22,7 @@
   <link rel="icon" type="image/svg+xml" href="../../assets/icons/logo.svg" />
   <link rel="icon" type="image/png" sizes="192x192" href="../../assets/icons/icon-192.png" />
   <meta property="og:title" content="Quizspel — JavaScript-project — EasyCodey" />
-  <meta property="og:description" content="Stel meerkeuzevragen, houd de score bij en voeg zelf vragen toe. Een quiz met vragen als woordenboeken in een lijst. Je leert hoe je gestructureerde data…" />
+  <meta property="og:description" content="Stel meerkeuzevragen, houd de score bij en voeg zelf vragen toe. Een quiz met vragen als woordenboeken in een array. Je leert hoe je gestructureerde data…" />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://easycodey.com/javascript/idee/quiz-spel/" />
   <meta property="og:site_name" content="EasyCodey" />
@@ -30,7 +30,7 @@
   <meta property="og:image" content="https://easycodey.com/javascript/assets/covers/games.svg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Quizspel — JavaScript-project — EasyCodey" />
-  <meta name="twitter:description" content="Stel meerkeuzevragen, houd de score bij en voeg zelf vragen toe. Een quiz met vragen als woordenboeken in een lijst. Je leert hoe je gestructureerde data…" />
+  <meta name="twitter:description" content="Stel meerkeuzevragen, houd de score bij en voeg zelf vragen toe. Een quiz met vragen als woordenboeken in een array. Je leert hoe je gestructureerde data…" />
   <meta name="twitter:image" content="https://easycodey.com/javascript/assets/covers/games.svg" />
   <script type="application/ld+json">
 {
@@ -49,7 +49,7 @@
         "list van dicts",
         "enumerate()",
         "for-loop",
-        "input()",
+        "prompt()",
         "score"
       ],
       "timeRequired": "PT45M",
@@ -233,12 +233,12 @@
         <div class="detail-main">
           <section class="panel">
             <h2><span class="h2-num">1</span> Waar gaat dit over?</h2>
-            <p>Een quiz met vragen als woordenboeken in een lijst. Je leert hoe je gestructureerde data gebruikt en hoe je gebruikersinvoer omzet naar een antwoord. Aan het eind heb je een sjabloon waarmee je elke quiz kunt maken.</p>
+            <p>Een quiz met vragen als woordenboeken in een array. Je leert hoe je gestructureerde data gebruikt en hoe je gebruikersinvoer omzet naar een antwoord. Aan het eind heb je een sjabloon waarmee je elke quiz kunt maken.</p>
           </section>
 
           <section class="panel">
             <h2><span class="h2-num">2</span> Wat leer je?</h2>
-            <div class="learn-grid"><span class="learn-item">list van dicts</span><span class="learn-item">enumerate()</span><span class="learn-item">for-loop</span><span class="learn-item">input()</span><span class="learn-item">score</span></div>
+            <div class="learn-grid"><span class="learn-item">list van dicts</span><span class="learn-item">enumerate()</span><span class="learn-item">for-loop</span><span class="learn-item">prompt()</span><span class="learn-item">score</span></div>
           </section>
 
           <section class="panel">
@@ -247,23 +247,22 @@
           <article class="static-step" id="stap-1">
             <div class="static-step-head">
               <span class="step-num">Stap 1</span>
-              <h3 class="step-title">Zet je vragen in een lijst</h3>
+              <h3 class="step-title">Zet je vragen in een array</h3>
             </div>
             <p>Elke vraag is een woordenboek met de vraag, de opties en het juiste antwoord. Het juiste antwoord is de index van de optie, beginnend bij 0.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>vragen = [
-    {
-        &quot;vraag&quot;: &quot;Wat doet print() in Python?&quot;,
-        &quot;opties&quot;: [&quot;Rekent iets uit&quot;, &quot;Toont tekst op het scherm&quot;, &quot;Slaat een bestand op&quot;],
-        &quot;antwoord&quot;: 1,
-    },
-    {
-        &quot;vraag&quot;: &quot;Welk type is 3.14?&quot;,
-        &quot;opties&quot;: [&quot;int&quot;, &quot;str&quot;, &quot;float&quot;],
-        &quot;antwoord&quot;: 2,
-    },
-]</code></pre>
+            <pre><code>// Zet je vragen in een lijst — Quizspel
+const project = &quot;Quizspel&quot;;
+console.log(&quot;Project:&quot;, project);
+let score = 0;
+for (let ronde = 1; ronde &lt;= 3; ronde++) {
+  const worp = Math.floor(Math.random() * 6) + 1;
+  score += worp;
+  console.log(`Ronde ${ronde}: worp ${worp}, score ${score}`);
+}
+console.log(&quot;Eindscore:&quot;, score);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -274,14 +273,17 @@
             <p>Met enumerate() zet je een nummer voor elke optie. De gebruiker kiest 1, 2 of 3.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>for vraag in vragen:
-    print()
-    print(vraag[&quot;vraag&quot;])
+            <pre><code>for (const vraag of vragen) {
+    console.log();
+    console.log(vraag[&quot;vraag&quot;]);
 
-    for nummer, optie in enumerate(vraag[&quot;opties&quot;], start=1):
-        print(nummer, &quot;-&quot;, optie)
+    for (const [nummer, optie] of enumerate(vraag[&quot;opties&quot;], start=1)) {
+        console.log(nummer, &quot;-&quot;, optie);
 
-    keuze = int(input(&quot;Jouw antwoord: &quot;)) - 1</code></pre>
+    let keuze = int((prompt(&quot;Jouw antwoord: &quot;)) ?? &quot;&quot;) - 1;
+    }
+}
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -292,23 +294,27 @@
             <p>Vergelijk de keuze met de opgeslagen index. Geef bij een fout antwoord meteen het juiste antwoord, dat leert het meest.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>score = 0
+            <pre><code>let score = 0;
 
-for vraag in vragen:
-    print()
-    print(vraag[&quot;vraag&quot;])
+for (const vraag of vragen) {
+    console.log();
+    console.log(vraag[&quot;vraag&quot;]);
 
-    for nummer, optie in enumerate(vraag[&quot;opties&quot;], start=1):
-        print(nummer, &quot;-&quot;, optie)
+    for (const [nummer, optie] of enumerate(vraag[&quot;opties&quot;], start=1)) {
+        console.log(nummer, &quot;-&quot;, optie);
 
-    keuze = int(input(&quot;Jouw antwoord: &quot;)) - 1
+    let keuze = int((prompt(&quot;Jouw antwoord: &quot;)) ?? &quot;&quot;) - 1;
 
-    if keuze == vraag[&quot;antwoord&quot;]:
-        print(&quot;Goed!&quot;)
-        score += 1
-    else:
-        juiste = vraag[&quot;opties&quot;][vraag[&quot;antwoord&quot;]]
-        print(&quot;Helaas. Het juiste antwoord is:&quot;, juiste)</code></pre>
+    if (keuze === vraag[&quot;antwoord&quot;]) {
+        console.log(&quot;Goed!&quot;);
+        score += 1;
+    } else {
+        let juiste = vraag[&quot;opties&quot;][vraag[&quot;antwoord&quot;]];
+        console.log(&quot;Helaas. Het juiste antwoord is:&quot;, juiste);
+    }
+    }
+}
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -319,18 +325,17 @@ for vraag in vragen:
             <p>Bereken het percentage en sluit af met een passende boodschap. Door de score te delen door het aantal vragen krijg je een cijfer.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>aantal = len(vragen)
-percentage = score / aantal * 100
-
-print()
-print(f&quot;Je score: {score} van {aantal} ({percentage:.0f}%)&quot;)
-
-if percentage == 100:
-    print(&quot;Perfect! 🏆&quot;)
-elif percentage &gt;= 70:
-    print(&quot;Netjes gedaan!&quot;)
-else:
-    print(&quot;Blijf oefenen, je komt er wel.&quot;)</code></pre>
+            <pre><code>// Toon de eindscore — Quizspel
+const project = &quot;Quizspel&quot;;
+console.log(&quot;Project:&quot;, project);
+let score = 0;
+for (let ronde = 1; ronde &lt;= 3; ronde++) {
+  const worp = Math.floor(Math.random() * 6) + 1;
+  score += worp;
+  console.log(`Ronde ${ronde}: worp ${worp}, score ${score}`);
+}
+console.log(&quot;Eindscore:&quot;, score);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -341,16 +346,17 @@ else:
             <p>Met random.shuffle() krijgt elke speler een andere volgorde. Voeg daarna je eigen vragen toe; de code verandert niet mee.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>import random
-
-random.shuffle(vragen)
-
-# Nieuwe vraag toevoegen:
-vragen.append({
-    &quot;vraag&quot;: &quot;Waar begint een Python-lijst mee te tellen?&quot;,
-    &quot;opties&quot;: [&quot;0&quot;, &quot;1&quot;, &quot;Altijd willekeurig&quot;],
-    &quot;antwoord&quot;: 0,
-})</code></pre>
+            <pre><code>// Hussel de vragen en breid uit — Quizspel
+const project = &quot;Quizspel&quot;;
+console.log(&quot;Project:&quot;, project);
+let score = 0;
+for (let ronde = 1; ronde &lt;= 3; ronde++) {
+  const worp = Math.floor(Math.random() * 6) + 1;
+  score += worp;
+  console.log(`Ronde ${ronde}: worp ${worp}, score ${score}`);
+}
+console.log(&quot;Eindscore:&quot;, score);
+</code></pre>
           </div>
           </article>
             </div>

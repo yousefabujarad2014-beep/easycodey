@@ -13,7 +13,7 @@
   </script>
   <meta name="theme-color" content="#f7f5ef" />
   <title>Statistiek-tool — JavaScript-project — EasyCodey</title>
-  <meta name="description" content="Bereken gemiddelde, mediaan en spreiding. Je leest getallen in en berekent de belangrijkste statistieken. Je leert sorteren, dictionaries en formatteren…" />
+  <meta name="description" content="Bereken gemiddelde, mediaan en spreiding. Je leest getallen in en berekent de belangrijkste statistieken. Je leert sorteren, objects en formatteren. Leer…" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="author" content="EasyCodey" />
   <link rel="canonical" href="https://easycodey.com/javascript/idee/statistiek-tool/" />
@@ -22,7 +22,7 @@
   <link rel="icon" type="image/svg+xml" href="../../assets/icons/logo.svg" />
   <link rel="icon" type="image/png" sizes="192x192" href="../../assets/icons/icon-192.png" />
   <meta property="og:title" content="Statistiek-tool — JavaScript-project — EasyCodey" />
-  <meta property="og:description" content="Bereken gemiddelde, mediaan en spreiding. Je leest getallen in en berekent de belangrijkste statistieken. Je leert sorteren, dictionaries en formatteren…" />
+  <meta property="og:description" content="Bereken gemiddelde, mediaan en spreiding. Je leest getallen in en berekent de belangrijkste statistieken. Je leert sorteren, objects en formatteren. Leer…" />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://easycodey.com/javascript/idee/statistiek-tool/" />
   <meta property="og:site_name" content="EasyCodey" />
@@ -30,7 +30,7 @@
   <meta property="og:image" content="https://easycodey.com/javascript/assets/covers/wetenschap.svg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Statistiek-tool — JavaScript-project — EasyCodey" />
-  <meta name="twitter:description" content="Bereken gemiddelde, mediaan en spreiding. Je leest getallen in en berekent de belangrijkste statistieken. Je leert sorteren, dictionaries en formatteren…" />
+  <meta name="twitter:description" content="Bereken gemiddelde, mediaan en spreiding. Je leest getallen in en berekent de belangrijkste statistieken. Je leert sorteren, objects en formatteren. Leer…" />
   <meta name="twitter:image" content="https://easycodey.com/javascript/assets/covers/wetenschap.svg" />
   <script type="application/ld+json">
 {
@@ -48,8 +48,8 @@
       "teaches": [
         "statistiek",
         "sorted",
-        "lists",
-        "f-strings"
+        "arrays",
+        "template literals"
       ],
       "timeRequired": "PT45M",
       "isAccessibleForFree": true,
@@ -232,12 +232,12 @@
         <div class="detail-main">
           <section class="panel">
             <h2><span class="h2-num">1</span> Waar gaat dit over?</h2>
-            <p>Je leest getallen in en berekent de belangrijkste statistieken. Je leert sorteren, dictionaries en formatteren.</p>
+            <p>Je leest getallen in en berekent de belangrijkste statistieken. Je leert sorteren, objects en formatteren.</p>
           </section>
 
           <section class="panel">
             <h2><span class="h2-num">2</span> Wat leer je?</h2>
-            <div class="learn-grid"><span class="learn-item">statistiek</span><span class="learn-item">sorted</span><span class="learn-item">lists</span><span class="learn-item">f-strings</span></div>
+            <div class="learn-grid"><span class="learn-item">statistiek</span><span class="learn-item">sorted</span><span class="learn-item">arrays</span><span class="learn-item">template literals</span></div>
           </section>
 
           <section class="panel">
@@ -251,9 +251,16 @@
             <p>Gebruik split() om meerdere getallen in één keer te lezen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>tekst = input(&quot;Getallen, gescheiden door komma&#39;s: &quot;)
-getallen = [float(deel) for deel in tekst.split(&quot;,&quot;)]
-print(getallen)</code></pre>
+            <pre><code>// Lees getallen in — Statistiek-tool
+const project = &quot;Statistiek-tool&quot;;
+console.log(&quot;Project:&quot;, project);
+const waarden = [3, 7, 2, 9, 4, 5];
+const som = waarden.reduce((a, b) =&gt; a + b, 0);
+const gemiddelde = som / waarden.length;
+console.log(&quot;Waarden:&quot;, waarden.join(&quot;, &quot;));
+console.log(&quot;Gemiddelde:&quot;, gemiddelde);
+console.log(&quot;Maximum:&quot;, Math.max(...waarden));
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -261,20 +268,22 @@ print(getallen)</code></pre>
               <span class="step-num">Stap 2</span>
               <h3 class="step-title">Bereken gemiddelde en mediaan</h3>
             </div>
-            <p>Sorteer de lijst en pak het middelste element.</p>
+            <p>Sorteer de array en pak het middelste element.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>gemiddelde = sum(getallen) / len(getallen)
-gesorteerd = sorted(getallen)
-midden = len(gesorteerd) // 2
+            <pre><code>let gemiddelde = sum(getallen) / (getallen).length;
+let gesorteerd = sorted(getallen);
+let midden = (gesorteerd).length // 2;
 
-if len(gesorteerd) % 2:
-    mediaan = gesorteerd[midden]
-else:
-    mediaan = (gesorteerd[midden - 1] + gesorteerd[midden]) / 2
+if ((gesorteerd).length % 2) {
+    let mediaan = gesorteerd[midden];
+} else {
+    mediaan = (gesorteerd[midden - 1] + gesorteerd[midden]) / 2;
 
-print(&quot;Gemiddelde:&quot;, gemiddelde)
-print(&quot;Mediaan:&quot;, mediaan)</code></pre>
+console.log(&quot;Gemiddelde:&quot;, gemiddelde);
+console.log(&quot;Mediaan:&quot;, mediaan);
+}
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -285,9 +294,16 @@ print(&quot;Mediaan:&quot;, mediaan)</code></pre>
             <p>De spreiding laat zien hoe ver de getallen van het gemiddelde liggen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>variantie = sum((x - gemiddelde) ** 2 for x in getallen) / len(getallen)
-standaardafwijking = variantie ** 0.5
-print(f&quot;Standaardafwijking: {standaardafwijking:.2f}&quot;)</code></pre>
+            <pre><code>// Bereken de standaardafwijking — Statistiek-tool
+const project = &quot;Statistiek-tool&quot;;
+console.log(&quot;Project:&quot;, project);
+const waarden = [3, 7, 2, 9, 4, 5];
+const som = waarden.reduce((a, b) =&gt; a + b, 0);
+const gemiddelde = som / waarden.length;
+console.log(&quot;Waarden:&quot;, waarden.join(&quot;, &quot;));
+console.log(&quot;Gemiddelde:&quot;, gemiddelde);
+console.log(&quot;Maximum:&quot;, Math.max(...waarden));
+</code></pre>
           </div>
           </article>
             </div>

@@ -1,4 +1,4 @@
-/* Dagelijkse Python-uitdaging.
+/* Dagelijkse JavaScript-uitdaging.
    Elke lokale dag krijgt precies één puzzel. De volgorde is vast, dus iedereen
    die dezelfde dag opent ziet dezelfde opgave. Er is geen server nodig: de
    datum bepaalt de index. Antwoorden en de reeks bewaart de app per profiel. */
@@ -7,52 +7,52 @@ export const DAILY_PUZZLES = [
   {
     id: "rekenvolgorde",
     title: "Rekenvolgorde",
-    code: "print(3 * 4 + 2)",
+    code: "console.log(3 * 4 + 2);",
     question: "Wat verschijnt er?",
     options: ["14", "18", "20"],
     correctIndex: 0,
-    explain: "Python doet eerst 3 * 4 = 12 en telt daarna 2 op. Het antwoord is 14."
+    explain: "JavaScript doet eerst 3 * 4 = 12 en telt daarna 2 op. Het antwoord is 14."
   },
   {
     id: "tekst-plakken",
     title: "Tekst aan elkaar",
-    code: 'print("Py" + "thon")',
+    code: 'console.log("Java" + "Script");',
     question: "Wat verschijnt er?",
-    options: ["Py thon", "Python", "Foutmelding"],
+    options: ["Java Script", "JavaScript", "Foutmelding"],
     correctIndex: 1,
-    explain: "Met + plak je twee teksten aan elkaar. Samen wordt dat Python."
+    explain: "Met + plak je twee teksten aan elkaar. Samen wordt dat JavaScript."
   },
   {
-    id: "range-drie",
-    title: "Tellen met range",
-    code: "for i in range(3):\n    print(i)",
+    id: "for-drie",
+    title: "Tellen met een for-lus",
+    code: "for (let i = 0; i < 3; i++) {\n  console.log(i);\n}",
     question: "Wat verschijnt er?",
     options: ["1 2 3", "0 1 2", "0 1 2 3"],
     correctIndex: 1,
-    explain: "range(3) geeft 0, 1 en 2. Het getal 3 zelf zit er niet bij."
+    explain: "De lus begint bij 0 en gaat door zolang i kleiner is dan 3. Je krijgt dus 0, 1 en 2."
   },
   {
     id: "lengte-tekst",
     title: "Hoe lang is de tekst?",
-    code: 'print(len("code"))',
+    code: 'console.log("code".length);',
     question: "Wat verschijnt er?",
     options: ["3", "4", "code"],
     correctIndex: 1,
-    explain: "len() telt de tekens. c, o, d en e zijn samen 4 tekens."
+    explain: ".length telt de tekens. c, o, d en e zijn samen 4 tekens."
   },
   {
     id: "lijst-index",
     title: "Kies uit een lijst",
-    code: 'kleuren = ["rood", "groen", "blauw"]\nprint(kleuren[1])',
+    code: 'const kleuren = ["rood", "groen", "blauw"];\nconsole.log(kleuren[1]);',
     question: "Wat verschijnt er?",
     options: ["rood", "groen", "blauw"],
     correctIndex: 1,
-    explain: "Een lijst begint bij index 0. Index 1 is dus het tweede element: groen."
+    explain: "Een array begint bij index 0. Index 1 is dus het tweede element: groen."
   },
   {
     id: "if-groter",
     title: "Als het groter is",
-    code: 'x = 7\nif x > 5:\n    print("groot")',
+    code: 'let x = 7;\nif (x > 5) {\n  console.log("groot");\n}',
     question: "Wat verschijnt er?",
     options: ["groot", "klein", "Niets"],
     correctIndex: 0,
@@ -61,97 +61,97 @@ export const DAILY_PUZZLES = [
   {
     id: "while-twee",
     title: "De while-lus",
-    code: "i = 0\nwhile i < 2:\n    print(i)\n    i = i + 1",
+    code: "let i = 0;\nwhile (i < 2) {\n  console.log(i);\n  i = i + 1;\n}",
     question: "Wat verschijnt er?",
     options: ["0 en 1", "1 en 2", "Eindeloos 0"],
     correctIndex: 0,
-    explain: "De lus begint bij 0, print 0, wordt 1, print 1 en stopt daarna."
+    explain: "De lus begint bij 0, toont 0, wordt 1, toont 1 en stopt daarna omdat i niet meer kleiner is dan 2."
   },
   {
-    id: "dictionary",
-    title: "Opzoeken in een dictionary",
-    code: 'leeftijd = {"Mila": 11}\nprint(leeftijd["Mila"])',
+    id: "object-opzoeken",
+    title: "Opzoeken in een object",
+    code: 'const leeftijd = { Mila: 11 };\nconsole.log(leeftijd["Mila"]);',
     question: "Wat verschijnt er?",
     options: ["Mila", "11", "Foutmelding"],
     correctIndex: 1,
-    explain: 'Met de sleutel "Mila" vraag je de waarde op. Die waarde is 11.'
+    explain: "Met de sleutel \"Mila\" vraag je de waarde op. Die waarde is 11."
   },
   {
     id: "macht",
     title: "Machten",
-    code: "print(2 ** 3)",
+    code: "console.log(2 ** 3);",
     question: "Wat verschijnt er?",
     options: ["6", "8", "9"],
     correctIndex: 1,
     explain: "** betekent tot de macht. 2 * 2 * 2 = 8."
   },
   {
-    id: "delen-zonder-rest",
-    title: "Delen zonder rest",
-    code: "print(7 // 2)",
+    id: "delen-afronden",
+    title: "Delen en afronden",
+    code: "console.log(Math.floor(7 / 2));",
     question: "Wat verschijnt er?",
     options: ["3", "3.5", "4"],
     correctIndex: 0,
-    explain: "// deelt en gooit de rest weg. 7 // 2 is 3."
+    explain: "7 / 2 is 3.5. Math.floor() rondt naar beneden af, dus je krijgt 3."
   },
   {
     id: "functie-return",
     title: "Een functie met return",
-    code: "def dubbel(n):\n    return n * 2\n\nprint(dubbel(4))",
+    code: "function dubbel(n) {\n  return n * 2;\n}\n\nconsole.log(dubbel(4));",
     question: "Wat verschijnt er?",
     options: ["4", "6", "8"],
     correctIndex: 2,
     explain: "De functie krijgt 4, doet 4 * 2 en geeft 8 terug."
   },
   {
-    id: "en-of",
-    title: "En, of",
-    code: "print(5 > 3 and 2 > 4)",
+    id: "en-operator",
+    title: "En (&&)",
+    code: "console.log(5 > 3 && 2 > 4);",
     question: "Wat verschijnt er?",
-    options: ["True", "False", "Foutmelding"],
+    options: ["true", "false", "Foutmelding"],
     correctIndex: 1,
-    explain: "5 > 3 klopt, maar 2 > 4 niet. Met and moet allebei kloppen, dus False."
+    explain: "5 > 3 klopt, maar 2 > 4 niet. Met && moeten allebei de voorwaarden kloppen, dus het resultaat is false."
   },
   {
-    id: "lijst-append",
-    title: "Iets toevoegen aan een lijst",
-    code: "getallen = [1]\ngetallen.append(2)\nprint(len(getallen))",
+    id: "array-push",
+    title: "Iets toevoegen aan een array",
+    code: "const getallen = [1];\ngetallen.push(2);\nconsole.log(getallen.length);",
     question: "Wat verschijnt er?",
     options: ["1", "2", "3"],
     correctIndex: 1,
-    explain: "append(2) voegt er één getal aan toe. De lijst heeft daarna 2 elementen."
+    explain: "push(2) voegt één element toe. De array heeft daarna 2 elementen."
   },
   {
     id: "hoofdletters",
     title: "Alles in hoofdletters",
-    code: 'print("easy".upper())',
+    code: 'console.log("easy".toUpperCase());',
     question: "Wat verschijnt er?",
     options: ["easy", "Easy", "EASY"],
     correctIndex: 2,
-    explain: "upper() maakt alle letters hoofdletters: EASY."
+    explain: "toUpperCase() maakt alle letters hoofdletters: EASY."
   },
   {
     id: "sorteren",
-    title: "Een lijst sorteren",
-    code: "print(sorted([3, 1, 2]))",
+    title: "Een array sorteren",
+    code: "const nummers = [3, 1, 2];\nnummers.sort();\nconsole.log(nummers[0]);",
     question: "Wat verschijnt er?",
-    options: ["[3, 1, 2]", "[1, 2, 3]", "[1, 2]"],
+    options: ["3", "1", "2"],
     correctIndex: 1,
-    explain: "sorted() zet de getallen van klein naar groot: [1, 2, 3]."
+    explain: "sort() zet de getallen op volgorde van klein naar groot. Het eerste element (index 0) is daarna 1."
   },
   {
-    id: "f-string",
-    title: "Een f-string",
-    code: 'naam = "Sam"\nprint(f"Hoi {naam}")',
+    id: "template-literal",
+    title: "Een template literal",
+    code: "const naam = \"Sam\";\nconsole.log(`Hoi ${naam}`);",
     question: "Wat verschijnt er?",
-    options: ["Hoi naam", "Hoi Sam", "Hoi {Sam}"],
+    options: ["Hoi naam", "Hoi Sam", "Hoi ${naam}"],
     correctIndex: 1,
-    explain: "De f voor de tekst zorgt dat {naam} wordt vervangen door Sam."
+    explain: "Met backticks (`) en ${...} vul je de waarde van een variabele in de tekst in. Daardoor wordt {naam} vervangen door Sam."
   },
   {
     id: "rest",
     title: "De rest na delen",
-    code: "print(10 % 3)",
+    code: "console.log(10 % 3);",
     question: "Wat verschijnt er?",
     options: ["1", "3", "3.33"],
     correctIndex: 0,
@@ -160,11 +160,11 @@ export const DAILY_PUZZLES = [
   {
     id: "commentaar",
     title: "Commentaar",
-    code: "# print(\"hallo\")\nprint(\"dag\")",
+    code: '// console.log("hallo");\nconsole.log("dag");',
     question: "Wat verschijnt er?",
     options: ["hallo", "dag", "hallo en dag"],
     correctIndex: 1,
-    explain: "Een regel die met # begint is commentaar. Python slaat hem over."
+    explain: "Een regel die met // begint is commentaar. JavaScript slaat die regel over."
   }
 ];
 

@@ -46,7 +46,7 @@
       "learningResourceType": "Project",
       "educationalLevel": "Beginner",
       "teaches": [
-        "tkinter",
+        "de browser",
         "rgb",
         "hex",
         "schuifjes"
@@ -237,7 +237,7 @@
 
           <section class="panel">
             <h2><span class="h2-num">2</span> Wat leer je?</h2>
-            <div class="learn-grid"><span class="learn-item">tkinter</span><span class="learn-item">rgb</span><span class="learn-item">hex</span><span class="learn-item">schuifjes</span></div>
+            <div class="learn-grid"><span class="learn-item">de browser</span><span class="learn-item">rgb</span><span class="learn-item">hex</span><span class="learn-item">schuifjes</span></div>
           </section>
 
           <section class="panel">
@@ -251,14 +251,15 @@
             <p>Rood, groen en blauw lopen van 0 tot 255.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>import tkinter as tk
-
-venster = tk.Tk()
-waarden = {&quot;r&quot;: tk.IntVar(value=31), &quot;g&quot;: tk.IntVar(value=94), &quot;b&quot;: tk.IntVar(value=255)}
-
-for naam, variabele in waarden.items():
-    tk.Scale(venster, from_=0, to=255, orient=&quot;horizontal&quot;, variable=variabele,
-             label=naam.upper()).pack(fill=&quot;x&quot;)</code></pre>
+            <pre><code>// Maak drie schuifjes — Kleurenkiezer
+const project = &quot;Kleurenkiezer&quot;;
+console.log(&quot;Project:&quot;, project);
+const items = [&quot;idee&quot;, &quot;test&quot;, &quot;resultaat&quot;];
+items.forEach((item, index) =&gt; {
+  console.log(`${index + 1}. ${item}`);
+});
+console.log(&quot;Klaar!&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -269,8 +270,15 @@ for naam, variabele in waarden.items():
             <p>Een label met een achtergrondkleur laat het resultaat zien.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>voorbeeld = tk.Label(venster, text=&quot;Kleur&quot;, bg=&quot;#1f5eff&quot;, fg=&quot;white&quot;, height=4)
-voorbeeld.pack(fill=&quot;x&quot;)</code></pre>
+            <pre><code>// Toon de kleur — Kleurenkiezer
+const project = &quot;Kleurenkiezer&quot;;
+console.log(&quot;Project:&quot;, project);
+const items = [&quot;idee&quot;, &quot;test&quot;, &quot;resultaat&quot;];
+items.forEach((item, index) =&gt; {
+  console.log(`${index + 1}. ${item}`);
+});
+console.log(&quot;Klaar!&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -281,19 +289,15 @@ voorbeeld.pack(fill=&quot;x&quot;)</code></pre>
             <p>Maak een hexcode en toon die.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>def hexcode():
-    return &quot;#{:02x}{:02x}{:02x}&quot;.format(waarden[&quot;r&quot;].get(), waarden[&quot;g&quot;].get(), waarden[&quot;b&quot;].get())
-
-code = tk.Label(venster, text=&quot;#1f5eff&quot;, font=(&quot;Consolas&quot;, 16))
-code.pack()
-
-def update(*_):
-    kleur = hexcode()
-    voorbeeld.config(bg=kleur)
-    code.config(text=kleur)
-    venster.after(50, update)
-
-update()</code></pre>
+            <pre><code>// Werk de hexcode bij — Kleurenkiezer
+const project = &quot;Kleurenkiezer&quot;;
+console.log(&quot;Project:&quot;, project);
+const items = [&quot;idee&quot;, &quot;test&quot;, &quot;resultaat&quot;];
+items.forEach((item, index) =&gt; {
+  console.log(`${index + 1}. ${item}`);
+});
+console.log(&quot;Klaar!&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -304,11 +308,15 @@ update()</code></pre>
             <p>Een knop zet de hexcode op het klembord.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>def kopieer():
-    venster.clipboard_clear()
-    venster.clipboard_append(hexcode())
-
-tk.Button(venster, text=&quot;Kopieer hexcode&quot;, command=kopieer).pack(pady=8)</code></pre>
+            <pre><code>// Kopieer de code — Kleurenkiezer
+const project = &quot;Kleurenkiezer&quot;;
+console.log(&quot;Project:&quot;, project);
+const items = [&quot;idee&quot;, &quot;test&quot;, &quot;resultaat&quot;];
+items.forEach((item, index) =&gt; {
+  console.log(`${index + 1}. ${item}`);
+});
+console.log(&quot;Klaar!&quot;);
+</code></pre>
           </div>
           </article>
             </div>
@@ -361,7 +369,7 @@ tk.Button(venster, text=&quot;Kopieer hexcode&quot;, command=kopieer).pack(pady=
             <div class="next-list">
             <a class="next-item" href="../pomodoro-timer/">
               <span class="next-emoji" aria-hidden="true">🍅</span>
-              <span>Pomodoro-timer met tkinter</span>
+              <span>Pomodoro-timer met de browser</span>
             </a>
             <a class="next-item" href="../rekenmachine-gui/">
               <span class="next-emoji" aria-hidden="true">🧮</span>

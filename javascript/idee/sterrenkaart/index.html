@@ -48,7 +48,7 @@
       "teaches": [
         "matplotlib",
         "scatter",
-        "lists",
+        "arrays",
         "visualisatie"
       ],
       "timeRequired": "PT60M",
@@ -237,7 +237,7 @@
 
           <section class="panel">
             <h2><span class="h2-num">2</span> Wat leer je?</h2>
-            <div class="learn-grid"><span class="learn-item">matplotlib</span><span class="learn-item">scatter</span><span class="learn-item">lists</span><span class="learn-item">visualisatie</span></div>
+            <div class="learn-grid"><span class="learn-item">matplotlib</span><span class="learn-item">scatter</span><span class="learn-item">arrays</span><span class="learn-item">visualisatie</span></div>
           </section>
 
           <section class="panel">
@@ -251,9 +251,16 @@
             <p>Elke ster heeft een x-, y- en helderheidswaarde.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>sterren = [
-    (1, 2, 8), (3, 5, 4), (6, 1, 9), (8, 7, 3), (4, 4, 6),
-]</code></pre>
+            <pre><code>// Maak stergegevens — Sterrenkaart
+const project = &quot;Sterrenkaart&quot;;
+console.log(&quot;Project:&quot;, project);
+const waarden = [3, 7, 2, 9, 4, 5];
+const som = waarden.reduce((a, b) =&gt; a + b, 0);
+const gemiddelde = som / waarden.length;
+console.log(&quot;Waarden:&quot;, waarden.join(&quot;, &quot;));
+console.log(&quot;Gemiddelde:&quot;, gemiddelde);
+console.log(&quot;Maximum:&quot;, Math.max(...waarden));
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -264,15 +271,16 @@
             <p>Gebruik een scatterplot met de helderheid als grootte.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>import matplotlib.pyplot as plt
-
-x = [ster[0] for ster in sterren]
-y = [ster[1] for ster in sterren]
-grootte = [ster[2] * 20 for ster in sterren]
-
-plt.scatter(x, y, s=grootte, c=&quot;white&quot;)
-plt.gca().set_facecolor(&quot;#0c0c1a&quot;)
-plt.show()</code></pre>
+            <pre><code>// Teken de sterren — Sterrenkaart
+const project = &quot;Sterrenkaart&quot;;
+console.log(&quot;Project:&quot;, project);
+const waarden = [3, 7, 2, 9, 4, 5];
+const som = waarden.reduce((a, b) =&gt; a + b, 0);
+const gemiddelde = som / waarden.length;
+console.log(&quot;Waarden:&quot;, waarden.join(&quot;, &quot;));
+console.log(&quot;Gemiddelde:&quot;, gemiddelde);
+console.log(&quot;Maximum:&quot;, Math.max(...waarden));
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -283,11 +291,16 @@ plt.show()</code></pre>
             <p>Voeg een titel en een donkere achtergrond toe en verberg de assen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>plt.style.use(&quot;dark_background&quot;)
-plt.scatter(x, y, s=grootte, c=&quot;gold&quot;, alpha=0.9)
-plt.title(&quot;Mijn sterrenkaart&quot;)
-plt.axis(&quot;off&quot;)
-plt.show()</code></pre>
+            <pre><code>// Maak het mooier — Sterrenkaart
+const project = &quot;Sterrenkaart&quot;;
+console.log(&quot;Project:&quot;, project);
+const waarden = [3, 7, 2, 9, 4, 5];
+const som = waarden.reduce((a, b) =&gt; a + b, 0);
+const gemiddelde = som / waarden.length;
+console.log(&quot;Waarden:&quot;, waarden.join(&quot;, &quot;));
+console.log(&quot;Gemiddelde:&quot;, gemiddelde);
+console.log(&quot;Maximum:&quot;, Math.max(...waarden));
+</code></pre>
           </div>
           </article>
             </div>

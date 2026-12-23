@@ -251,12 +251,13 @@
             <p>Een nieuw werkboek heeft standaard één werkblad.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code># pip install openpyxl
-from openpyxl import Workbook
+            <pre><code>// pip install openpyxl
+// from openpyxl import Workbook
 
-werkboek = Workbook()
-blad = werkboek.active
-blad.title = &quot;Rapport&quot;</code></pre>
+let werkboek = Workbook();
+let blad = werkboek.active;
+blad.title = &quot;Rapport&quot;;
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -267,10 +268,12 @@ blad.title = &quot;Rapport&quot;</code></pre>
             <p>Maak de eerste rij vet en breed.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>koppen = [&quot;Naam&quot;, &quot;Cijfer&quot;, &quot;Vak&quot;]
-for kolom, kop in enumerate(koppen, start=1):
-    cel = blad.cell(row=1, column=kolom, value=kop)
-    cel.font = cel.font.copy(bold=True)</code></pre>
+            <pre><code>let koppen = [&quot;Naam&quot;, &quot;Cijfer&quot;, &quot;Vak&quot;];
+for (const [kolom, kop] of enumerate(koppen, start=1)) {
+    let cel = blad.cell(row=1, column=kolom, value=kop);
+    cel.font = cel.font.copy(bold=true);
+}
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -281,15 +284,15 @@ for kolom, kop in enumerate(koppen, start=1):
             <p>Schrijf de data regel voor regel.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>data = [
-    (&quot;Sam&quot;, 7.5, &quot;Wiskunde&quot;),
-    (&quot;Noa&quot;, 8.2, &quot;Engels&quot;),
-    (&quot;Mila&quot;, 6.9, &quot;Biologie&quot;),
-]
-
-for rij, waarden in enumerate(data, start=2):
-    for kolom, waarde in enumerate(waarden, start=1):
-        blad.cell(row=rij, column=kolom, value=waarde)</code></pre>
+            <pre><code>// Voeg rijen toe — Excel-rapport maken
+const project = &quot;Excel-rapport maken&quot;;
+console.log(&quot;Project:&quot;, project);
+const taken = [&quot;inlezen&quot;, &quot;verwerken&quot;, &quot;opslaan&quot;];
+for (const taak of taken) {
+  console.log(`Stap: ${taak} klaar`);
+}
+console.log(&quot;Alle taken afgerond.&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -300,8 +303,10 @@ for rij, waarden in enumerate(data, start=2):
             <p>Stel de breedte in op basis van de inhoud.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>for kolom in &quot;ABC&quot;:
-    blad.column_dimensions[kolom].width = 18</code></pre>
+            <pre><code>for (const kolom of &quot;ABC&quot;) {
+    blad.column_dimensions[kolom].width = 18;
+}
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -312,8 +317,9 @@ for rij, waarden in enumerate(data, start=2):
             <p>Open het daarna in Excel of LibreOffice.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>werkboek.save(&quot;rapport.xlsx&quot;)
-print(&quot;Klaar: rapport.xlsx&quot;)</code></pre>
+            <pre><code>werkboek.save(&quot;rapport.xlsx&quot;);
+console.log(&quot;Klaar: rapport.xlsx&quot;);
+</code></pre>
           </div>
           </article>
             </div>
@@ -366,7 +372,7 @@ print(&quot;Klaar: rapport.xlsx&quot;)</code></pre>
             <div class="next-list">
             <a class="next-item" href="../todo-lijst/">
               <span class="next-emoji" aria-hidden="true">✅</span>
-              <span>To-do lijst in de terminal</span>
+              <span>To-do array in de terminal</span>
             </a>
             <a class="next-item" href="../wachtwoord-generator/">
               <span class="next-emoji" aria-hidden="true">🔐</span>

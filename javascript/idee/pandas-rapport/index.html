@@ -251,11 +251,16 @@
             <p>Lees een CSV direct in een DataFrame.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code># pip install pandas
-import pandas as pd
-
-df = pd.read_csv(&quot;verkopen.csv&quot;)
-print(df.head())</code></pre>
+            <pre><code>// Laad de data — Dataframe-rapport
+const project = &quot;Dataframe-rapport&quot;;
+console.log(&quot;Project:&quot;, project);
+const waarden = [3, 7, 2, 9, 4, 5];
+const som = waarden.reduce((a, b) =&gt; a + b, 0);
+const gemiddelde = som / waarden.length;
+console.log(&quot;Waarden:&quot;, waarden.join(&quot;, &quot;));
+console.log(&quot;Gemiddelde:&quot;, gemiddelde);
+console.log(&quot;Maximum:&quot;, Math.max(...waarden));
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -266,9 +271,10 @@ print(df.head())</code></pre>
             <p>Controleer kolommen, types en ontbrekende waarden.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>print(df.info())
-print(df.describe())
-print(df.isna().sum())</code></pre>
+            <pre><code>console.log(df.info());
+console.log(df.describe());
+console.log(df.isna().sum());
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -279,7 +285,8 @@ print(df.isna().sum())</code></pre>
             <p>Bereken omzet uit aantal en prijs.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>df[&quot;omzet&quot;] = df[&quot;aantal&quot;] * df[&quot;prijs&quot;]</code></pre>
+            <pre><code>df[&quot;omzet&quot;] = df[&quot;aantal&quot;] * df[&quot;prijs&quot;];
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -290,8 +297,9 @@ print(df.isna().sum())</code></pre>
             <p>Een groupby geeft totalen per product.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>per_product = df.groupby(&quot;product&quot;)[&quot;omzet&quot;].sum().sort_values(ascending=False)
-print(per_product)</code></pre>
+            <pre><code>let per_product = df.groupby(&quot;product&quot;)[&quot;omzet&quot;].sum().sort_values(ascending=false);
+console.log(per_product);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -302,8 +310,9 @@ print(per_product)</code></pre>
             <p>Sla het resultaat op als CSV.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>per_product.to_csv(&quot;omzet-per-product.csv&quot;)
-print(&quot;Klaar: omzet-per-product.csv&quot;)</code></pre>
+            <pre><code>per_product.to_csv(&quot;omzet-per-product.csv&quot;);
+console.log(&quot;Klaar: omzet-per-product.csv&quot;);
+</code></pre>
           </div>
           </article>
             </div>

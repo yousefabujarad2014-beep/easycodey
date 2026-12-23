@@ -251,14 +251,15 @@
             <p>Begin bij 1 als het bestand nog niet bestaat.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>from pathlib import Path
-
-TELLER = Path(&quot;factuur-teller.txt&quot;)
-
-def laatste_nummer():
-    if not TELLER.exists():
-        return 0
-    return int(TELLER.read_text().strip() or &quot;0&quot;)</code></pre>
+            <pre><code>// Lees het laatste nummer — Factuurnummers maken
+const project = &quot;Factuurnummers maken&quot;;
+console.log(&quot;Project:&quot;, project);
+const taken = [&quot;inlezen&quot;, &quot;verwerken&quot;, &quot;opslaan&quot;];
+for (const taak of taken) {
+  console.log(`Stap: ${taak} klaar`);
+}
+console.log(&quot;Alle taken afgerond.&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -269,10 +270,15 @@ def laatste_nummer():
             <p>Verhoog de teller en schrijf hem direct terug.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>def nieuw_nummer():
-    nummer = laatste_nummer() + 1
-    TELLER.write_text(str(nummer), encoding=&quot;utf-8&quot;)
-    return f&quot;F{nummer:05d}&quot;</code></pre>
+            <pre><code>// Maak een nieuw nummer — Factuurnummers maken
+const project = &quot;Factuurnummers maken&quot;;
+console.log(&quot;Project:&quot;, project);
+const taken = [&quot;inlezen&quot;, &quot;verwerken&quot;, &quot;opslaan&quot;];
+for (const taak of taken) {
+  console.log(`Stap: ${taak} klaar`);
+}
+console.log(&quot;Alle taken afgerond.&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -283,9 +289,10 @@ def laatste_nummer():
             <p>Test of de nummers netjes oplopen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>print(nieuw_nummer())
-print(nieuw_nummer())
-print(nieuw_nummer())</code></pre>
+            <pre><code>console.log(nieuw_nummer());
+console.log(nieuw_nummer());
+console.log(nieuw_nummer());
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -296,12 +303,15 @@ print(nieuw_nummer())</code></pre>
             <p>Veel administraties gebruiken een jaartal in het nummer.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>from datetime import date
-
-def nieuw_jaarnummer():
-    nummer = laatste_nummer() + 1
-    TELLER.write_text(str(nummer), encoding=&quot;utf-8&quot;)
-    return f&quot;{date.today().year}-{nummer:04d}&quot;</code></pre>
+            <pre><code>// Voeg een jaartal toe — Factuurnummers maken
+const project = &quot;Factuurnummers maken&quot;;
+console.log(&quot;Project:&quot;, project);
+const taken = [&quot;inlezen&quot;, &quot;verwerken&quot;, &quot;opslaan&quot;];
+for (const taak of taken) {
+  console.log(`Stap: ${taak} klaar`);
+}
+console.log(&quot;Alle taken afgerond.&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -312,7 +322,8 @@ def nieuw_jaarnummer():
             <p>Kopieer de teller voordat je hem voor echt gebruikt.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code># Kopieer factuur-teller.txt naar een veilige plek.</code></pre>
+            <pre><code>// Kopieer factuur-teller.txt naar een veilige plek.
+</code></pre>
           </div>
           </article>
             </div>

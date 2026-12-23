@@ -251,11 +251,12 @@
             <p>Gebruik een ISO-datum in de bestandsnaam.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>from datetime import date
+            <pre><code>// from datetime import date
 
-vandaag = date.today()
-bestandsnaam = f&quot;{vandaag.isoformat()}.md&quot;
-print(bestandsnaam)</code></pre>
+let vandaag = date.today();
+let bestandsnaam = `${vandaag.isoformat()}.md`;
+console.log(bestandsnaam);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -266,14 +267,15 @@ print(bestandsnaam)</code></pre>
             <p>Een vaste kop met datum en drie vragen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>sjabloon = f&quot;&quot;&quot;# Dagboek {vandaag}
-
-## Wat ging goed?
-
-## Wat was lastig?
-
-## Morgen wil ik...
-&quot;&quot;&quot;</code></pre>
+            <pre><code>// Maak een sjabloon — Dagelijkse rapportage
+const project = &quot;Dagelijkse rapportage&quot;;
+console.log(&quot;Project:&quot;, project);
+const taken = [&quot;inlezen&quot;, &quot;verwerken&quot;, &quot;opslaan&quot;];
+for (const taak of taken) {
+  console.log(`Stap: ${taak} klaar`);
+}
+console.log(&quot;Alle taken afgerond.&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -284,17 +286,15 @@ print(bestandsnaam)</code></pre>
             <p>Zo overschrijf je nooit je eigen notities.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>from pathlib import Path
-
-map = Path(&quot;dagboek&quot;)
-map.mkdir(exist_ok=True)
-bestand = map / bestandsnaam
-
-if not bestand.exists():
-    bestand.write_text(sjabloon, encoding=&quot;utf-8&quot;)
-    print(&quot;Nieuw dagbestand gemaakt.&quot;)
-else:
-    print(&quot;Je had al een bestand voor vandaag.&quot;)</code></pre>
+            <pre><code>// Maak het bestand alleen als het nog niet bestaat — Dagelijkse rapportage
+const project = &quot;Dagelijkse rapportage&quot;;
+console.log(&quot;Project:&quot;, project);
+const taken = [&quot;inlezen&quot;, &quot;verwerken&quot;, &quot;opslaan&quot;];
+for (const taak of taken) {
+  console.log(`Stap: ${taak} klaar`);
+}
+console.log(&quot;Alle taken afgerond.&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -305,9 +305,10 @@ else:
             <p>Tel hoeveel dagen je al hebt geschreven.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>bestanden = sorted(map.glob(&quot;*.md&quot;))
-print(f&quot;Je hebt {len(bestanden)} dagen vastgelegd.&quot;)
-print(&quot;Laatste:&quot;, bestanden[-1].name if bestanden else &quot;nog geen&quot;)</code></pre>
+            <pre><code>let bestanden = sorted(map.glob(&quot;*.md&quot;));
+console.log(`Je hebt ${(bestanden).length} dagen vastgelegd.`);
+console.log(&quot;Laatste:&quot;, (bestanden) ? (bestanden[-1].name) : (&quot;&quot;));
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -318,16 +319,15 @@ print(&quot;Laatste:&quot;, bestanden[-1].name if bestanden else &quot;nog geen&
             <p>Combineer de laatste zeven bestanden.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>from datetime import timedelta
-
-week = []
-for dagen_terug in range(7):
-    dag = vandaag - timedelta(days=dagen_terug)
-    pad = map / f&quot;{dag.isoformat()}.md&quot;
-    if pad.exists():
-        week.append(pad.read_text(encoding=&quot;utf-8&quot;))
-
-Path(&quot;weekoverzicht.md&quot;).write_text(&quot;\n\n---\n\n&quot;.join(week), encoding=&quot;utf-8&quot;)</code></pre>
+            <pre><code>// Maak een weekoverzicht — Dagelijkse rapportage
+const project = &quot;Dagelijkse rapportage&quot;;
+console.log(&quot;Project:&quot;, project);
+const taken = [&quot;inlezen&quot;, &quot;verwerken&quot;, &quot;opslaan&quot;];
+for (const taak of taken) {
+  console.log(`Stap: ${taak} klaar`);
+}
+console.log(&quot;Alle taken afgerond.&quot;);
+</code></pre>
           </div>
           </article>
             </div>

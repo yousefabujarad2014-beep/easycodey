@@ -248,14 +248,15 @@
               <span class="step-num">Stap 1</span>
               <h3 class="step-title">Lees JSON</h3>
             </div>
-            <p>json.loads zet tekst om naar Python-dictionaries en lijsten.</p>
+            <p>json.loads zet tekst om naar JavaScript-objects en arrays.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>import json
+            <pre><code>// json is beschikbaar via JSON
 
-tekst = &#39;{&quot;naam&quot;:&quot;Sam&quot;,&quot;vakken&quot;:[&quot;wiskunde&quot;,&quot;engels&quot;]}&#39;
-data = json.loads(tekst)
-print(data[&quot;naam&quot;])</code></pre>
+let tekst = &#39;{&quot;naam&quot;:&quot;Sam&quot;,&quot;vakken&quot;:[&quot;wiskunde&quot;,&quot;engels&quot;]}&#39;;
+let data = JSON.parse(tekst);
+console.log(data[&quot;naam&quot;]);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -266,8 +267,9 @@ print(data[&quot;naam&quot;])</code></pre>
             <p>Met indent en ensure_ascii krijg je leesbare Nederlandse tekst.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>mooi = json.dumps(data, indent=2, ensure_ascii=False)
-print(mooi)</code></pre>
+            <pre><code>let mooi = JSON.stringify(data, indent=2, ensure_ascii=false);
+console.log(mooi);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -278,12 +280,15 @@ print(mooi)</code></pre>
             <p>JSONDecodeError vertelt waar het misgaat.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>def formatteer(tekst):
-    try:
-        data = json.loads(tekst)
-    except json.JSONDecodeError as fout:
-        return f&quot;Fout op regel {fout.lineno}, kolom {fout.colno}: {fout.msg}&quot;
-    return json.dumps(data, indent=2, ensure_ascii=False)</code></pre>
+            <pre><code>function formatteer(tekst) {
+    try {
+        let data = JSON.parse(tekst);
+    } catch (error) {
+        return `Fout op regel ${fout.lineno}, kolom ${fout.colno}: ${fout.msg}`;
+    return JSON.stringify(data, indent=2, ensure_ascii=false);
+    }
+}
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -294,10 +299,15 @@ print(mooi)</code></pre>
             <p>Gebruik utf-8 en schrijf het resultaat naar een nieuw bestand.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>from pathlib import Path
-
-ruw = Path(&quot;data.json&quot;).read_text(encoding=&quot;utf-8&quot;)
-Path(&quot;data-mooi.json&quot;).write_text(formatteer(ruw), encoding=&quot;utf-8&quot;)</code></pre>
+            <pre><code>// Lees een bestand — JSON netjes formatteren
+const project = &quot;JSON netjes formatteren&quot;;
+console.log(&quot;Project:&quot;, project);
+const taken = [&quot;inlezen&quot;, &quot;verwerken&quot;, &quot;opslaan&quot;];
+for (const taak of taken) {
+  console.log(`Stap: ${taak} klaar`);
+}
+console.log(&quot;Alle taken afgerond.&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -308,7 +318,8 @@ Path(&quot;data-mooi.json&quot;).write_text(formatteer(ruw), encoding=&quot;utf-
             <p>Verwijder een komma of haakje en kijk naar de melding.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>print(formatteer(&#39;{&quot;naam&quot;: &quot;Sam&quot;,}&#39;))</code></pre>
+            <pre><code>console.log(formatteer(&#39;{&quot;naam&quot;: &quot;Sam&quot;,}&#39;));
+</code></pre>
           </div>
           </article>
             </div>
@@ -361,7 +372,7 @@ Path(&quot;data-mooi.json&quot;).write_text(formatteer(ruw), encoding=&quot;utf-
             <div class="next-list">
             <a class="next-item" href="../todo-lijst/">
               <span class="next-emoji" aria-hidden="true">✅</span>
-              <span>To-do lijst in de terminal</span>
+              <span>To-do array in de terminal</span>
             </a>
             <a class="next-item" href="../wachtwoord-generator/">
               <span class="next-emoji" aria-hidden="true">🔐</span>

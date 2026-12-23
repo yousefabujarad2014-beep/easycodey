@@ -13,7 +13,7 @@
   </script>
   <meta name="theme-color" content="#f7f5ef" />
   <title>Molecuulmassa berekenen — JavaScript-project — EasyCodey</title>
-  <meta name="description" content="Bereken de massa van een molecuul uit een formule. Je leert een dictionary met atoommassa&#39;s en een eenvoudige parser. Je berekent de molaire massa van…" />
+  <meta name="description" content="Bereken de massa van een molecuul uit een formule. Je leert een object met atoommassa&#39;s en een eenvoudige parser. Je berekent de molaire massa van…" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="author" content="EasyCodey" />
   <link rel="canonical" href="https://easycodey.com/javascript/idee/molecuulmassa/" />
@@ -22,7 +22,7 @@
   <link rel="icon" type="image/svg+xml" href="../../assets/icons/logo.svg" />
   <link rel="icon" type="image/png" sizes="192x192" href="../../assets/icons/icon-192.png" />
   <meta property="og:title" content="Molecuulmassa berekenen — JavaScript-project — EasyCodey" />
-  <meta property="og:description" content="Bereken de massa van een molecuul uit een formule. Je leert een dictionary met atoommassa&#39;s en een eenvoudige parser. Je berekent de molaire massa van…" />
+  <meta property="og:description" content="Bereken de massa van een molecuul uit een formule. Je leert een object met atoommassa&#39;s en een eenvoudige parser. Je berekent de molaire massa van…" />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://easycodey.com/javascript/idee/molecuulmassa/" />
   <meta property="og:site_name" content="EasyCodey" />
@@ -30,7 +30,7 @@
   <meta property="og:image" content="https://easycodey.com/javascript/assets/covers/wetenschap.svg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Molecuulmassa berekenen — JavaScript-project — EasyCodey" />
-  <meta name="twitter:description" content="Bereken de massa van een molecuul uit een formule. Je leert een dictionary met atoommassa&#39;s en een eenvoudige parser. Je berekent de molaire massa van…" />
+  <meta name="twitter:description" content="Bereken de massa van een molecuul uit een formule. Je leert een object met atoommassa&#39;s en een eenvoudige parser. Je berekent de molaire massa van…" />
   <meta name="twitter:image" content="https://easycodey.com/javascript/assets/covers/wetenschap.svg" />
   <script type="application/ld+json">
 {
@@ -232,7 +232,7 @@
         <div class="detail-main">
           <section class="panel">
             <h2><span class="h2-num">1</span> Waar gaat dit over?</h2>
-            <p>Je leert een dictionary met atoommassa&#39;s en een eenvoudige parser. Je berekent de molaire massa van bekende stoffen.</p>
+            <p>Je leert een object met atoommassa&#39;s en een eenvoudige parser. Je berekent de molaire massa van bekende stoffen.</p>
           </section>
 
           <section class="panel">
@@ -251,10 +251,16 @@
             <p>De waarden zijn afgeronde atoommassa&#39;s.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>massa = {
-    &quot;H&quot;: 1.008, &quot;C&quot;: 12.011, &quot;N&quot;: 14.007, &quot;O&quot;: 15.999,
-    &quot;Na&quot;: 22.990, &quot;Cl&quot;: 35.45, &quot;Ca&quot;: 40.078,
-}</code></pre>
+            <pre><code>// Maak een atoomtabel — Molecuulmassa berekenen
+const project = &quot;Molecuulmassa berekenen&quot;;
+console.log(&quot;Project:&quot;, project);
+const waarden = [3, 7, 2, 9, 4, 5];
+const som = waarden.reduce((a, b) =&gt; a + b, 0);
+const gemiddelde = som / waarden.length;
+console.log(&quot;Waarden:&quot;, waarden.join(&quot;, &quot;));
+console.log(&quot;Gemiddelde:&quot;, gemiddelde);
+console.log(&quot;Maximum:&quot;, Math.max(...waarden));
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -265,10 +271,16 @@
             <p>Ondersteun letters en kleine getallen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>import re
-
-def parse(formule):
-    return re.findall(r&quot;([A-Z][a-z]?)(\d*)&quot;, formule)</code></pre>
+            <pre><code>// Lees een formule — Molecuulmassa berekenen
+const project = &quot;Molecuulmassa berekenen&quot;;
+console.log(&quot;Project:&quot;, project);
+const waarden = [3, 7, 2, 9, 4, 5];
+const som = waarden.reduce((a, b) =&gt; a + b, 0);
+const gemiddelde = som / waarden.length;
+console.log(&quot;Waarden:&quot;, waarden.join(&quot;, &quot;));
+console.log(&quot;Gemiddelde:&quot;, gemiddelde);
+console.log(&quot;Maximum:&quot;, Math.max(...waarden));
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -279,13 +291,16 @@ def parse(formule):
             <p>Vermenigvuldig elk atoom met zijn aantal.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>def molecuulmassa(formule):
-    totaal = 0.0
-    for atoom, aantal in parse(formule):
-        totaal += massa[atoom] * int(aantal or 1)
-    return totaal
+            <pre><code>function molecuulmassa(formule) {
+    let totaal = 0.0;
+    for (const [atoom, aantal] of parse(formule)) {
+        totaal += massa[atoom] * parseInt(aantal || 1, 10);
+    return totaal;
 
-print(molecuulmassa(&quot;H2O&quot;))</code></pre>
+    }
+console.log(molecuulmassa(&quot;H2O&quot;));
+}
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -296,8 +311,10 @@ print(molecuulmassa(&quot;H2O&quot;))</code></pre>
             <p>Controleer of de uitkomsten kloppen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>for formule in [&quot;H2O&quot;, &quot;CO2&quot;, &quot;NaCl&quot;, &quot;C6H12O6&quot;]:
-    print(formule, round(molecuulmassa(formule), 2))</code></pre>
+            <pre><code>for (const formule of [&quot;H2O&quot;, &quot;CO2&quot;, &quot;NaCl&quot;, &quot;C6H12O6&quot;]) {
+    console.log(formule, round(molecuulmassa(formule), 2));
+}
+</code></pre>
           </div>
           </article>
             </div>

@@ -251,29 +251,33 @@
             <p>connect_ex geeft 0 als de verbinding lukt.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>import socket
-
-def is_open(host, poort, time-out=0.3):
-    with socket.socket() as sock:
-        sock.settimeout(time-out)
-        return sock.connect_ex((host, poort)) == 0
-
-print(is_open(&quot;127.0.0.1&quot;, 80))</code></pre>
+            <pre><code>// Test één poort — Lokale poortscanner
+const project = &quot;Lokale poortscanner&quot;;
+console.log(&quot;Project:&quot;, project);
+const items = [&quot;idee&quot;, &quot;test&quot;, &quot;resultaat&quot;];
+items.forEach((item, index) =&gt; {
+  console.log(`${index + 1}. ${item}`);
+});
+console.log(&quot;Klaar!&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
             <div class="static-step-head">
               <span class="step-num">Stap 2</span>
-              <h3 class="step-title">Scan een kleine lijst</h3>
+              <h3 class="step-title">Scan een kleine array</h3>
             </div>
             <p>Beperk het aantal poorten zodat je niet onbedoeld veel verkeer maakt.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>poorten = [22, 80, 443, 3000, 4173, 5000, 8000]
+            <pre><code>let poorten = [22, 80, 443, 3000, 4173, 5000, 8000];
 
-for poort in poorten:
-    if is_open(&quot;127.0.0.1&quot;, poort):
-        print(f&quot;Poort {poort} is open&quot;)</code></pre>
+for (const poort of poorten) {
+    if (is_open(&quot;127.0.0.1&quot;, poort)) {
+        console.log(`Poort ${poort} is open`);
+    }
+}
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -284,7 +288,8 @@ for poort in poorten:
             <p>Zonder time-out kan een scan lang blijven hangen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>sock.settimeout(0.3)</code></pre>
+            <pre><code>sock.settimeout(0.3);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -295,14 +300,17 @@ for poort in poorten:
             <p>Sla de resultaten overzichtelijk op.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>import json
+            <pre><code>// json is beschikbaar via JSON
 
-resultaat = {&quot;host&quot;: &quot;127.0.0.1&quot;, &quot;open&quot;: []}
-for poort in poorten:
-    if is_open(&quot;127.0.0.1&quot;, poort):
-        resultaat[&quot;open&quot;].append(poort)
+let resultaat = {&quot;host&quot;: &quot;127.0.0.1&quot;, &quot;open&quot;: []};
+for (const poort of poorten) {
+    if (is_open(&quot;127.0.0.1&quot;, poort)) {
+        resultaat[&quot;open&quot;].push(poort);
 
-print(json.dumps(resultaat, indent=2))</code></pre>
+    }
+console.log(JSON.stringify(resultaat, indent=2));
+}
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -313,7 +321,8 @@ print(json.dumps(resultaat, indent=2))</code></pre>
             <p>Scannen mag alleen op systemen die je bezit of waarvoor je toestemming hebt.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>print(&quot;Scan alleen je eigen computer of een systeem met expliciete toestemming.&quot;)</code></pre>
+            <pre><code>console.log(&quot;Scan alleen je eigen computer of een systeem met expliciete toestemming.&quot;);
+</code></pre>
           </div>
           </article>
             </div>

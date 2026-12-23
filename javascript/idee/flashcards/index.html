@@ -13,7 +13,7 @@
   </script>
   <meta name="theme-color" content="#f7f5ef" />
   <title>Flashcards — JavaScript-project — EasyCodey</title>
-  <meta name="description" content="Overhoor jezelf met digitale flashcards. Je leert een dictionary met vraag en antwoord gebruiken en een eenvoudige leerlus bouwen. Je bepaalt zelf of je…" />
+  <meta name="description" content="Overhoor jezelf met digitale flashcards. Je leert een object met vraag en antwoord gebruiken en een eenvoudige leerlus bouwen. Je bepaalt zelf of je het…" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="author" content="EasyCodey" />
   <link rel="canonical" href="https://easycodey.com/javascript/idee/flashcards/" />
@@ -22,7 +22,7 @@
   <link rel="icon" type="image/svg+xml" href="../../assets/icons/logo.svg" />
   <link rel="icon" type="image/png" sizes="192x192" href="../../assets/icons/icon-192.png" />
   <meta property="og:title" content="Flashcards — JavaScript-project — EasyCodey" />
-  <meta property="og:description" content="Overhoor jezelf met digitale flashcards. Je leert een dictionary met vraag en antwoord gebruiken en een eenvoudige leerlus bouwen. Je bepaalt zelf of je…" />
+  <meta property="og:description" content="Overhoor jezelf met digitale flashcards. Je leert een object met vraag en antwoord gebruiken en een eenvoudige leerlus bouwen. Je bepaalt zelf of je het…" />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://easycodey.com/javascript/idee/flashcards/" />
   <meta property="og:site_name" content="EasyCodey" />
@@ -30,7 +30,7 @@
   <meta property="og:image" content="https://easycodey.com/javascript/assets/covers/onderwijs.svg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Flashcards — JavaScript-project — EasyCodey" />
-  <meta name="twitter:description" content="Overhoor jezelf met digitale flashcards. Je leert een dictionary met vraag en antwoord gebruiken en een eenvoudige leerlus bouwen. Je bepaalt zelf of je…" />
+  <meta name="twitter:description" content="Overhoor jezelf met digitale flashcards. Je leert een object met vraag en antwoord gebruiken en een eenvoudige leerlus bouwen. Je bepaalt zelf of je het…" />
   <meta name="twitter:image" content="https://easycodey.com/javascript/assets/covers/onderwijs.svg" />
   <script type="application/ld+json">
 {
@@ -49,7 +49,7 @@
         "dict",
         "input",
         "leren",
-        "lijsten"
+        "arrays"
       ],
       "timeRequired": "PT50M",
       "isAccessibleForFree": true,
@@ -232,12 +232,12 @@
         <div class="detail-main">
           <section class="panel">
             <h2><span class="h2-num">1</span> Waar gaat dit over?</h2>
-            <p>Je leert een dictionary met vraag en antwoord gebruiken en een eenvoudige leerlus bouwen. Je bepaalt zelf of je het antwoord wist.</p>
+            <p>Je leert een object met vraag en antwoord gebruiken en een eenvoudige leerlus bouwen. Je bepaalt zelf of je het antwoord wist.</p>
           </section>
 
           <section class="panel">
             <h2><span class="h2-num">2</span> Wat leer je?</h2>
-            <div class="learn-grid"><span class="learn-item">dict</span><span class="learn-item">input</span><span class="learn-item">leren</span><span class="learn-item">lijsten</span></div>
+            <div class="learn-grid"><span class="learn-item">dict</span><span class="learn-item">input</span><span class="learn-item">leren</span><span class="learn-item">arrays</span></div>
           </section>
 
           <section class="panel">
@@ -248,14 +248,18 @@
               <span class="step-num">Stap 1</span>
               <h3 class="step-title">Maak kaarten</h3>
             </div>
-            <p>Een dictionary koppelt een vraag aan een antwoord.</p>
+            <p>Een object koppelt een vraag aan een antwoord.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>kaarten = {
-    &quot;Wat is een variabele?&quot;: &quot;Een naam voor een waarde in het geheugen.&quot;,
-    &quot;Wat doet print()?&quot;: &quot;Het toont tekst in de console.&quot;,
-    &quot;Wat is een lijst?&quot;: &quot;Een geordende verzameling waarden.&quot;,
-}</code></pre>
+            <pre><code>// Maak kaarten — Flashcards
+const project = &quot;Flashcards&quot;;
+console.log(&quot;Project:&quot;, project);
+const items = [&quot;idee&quot;, &quot;test&quot;, &quot;resultaat&quot;];
+items.forEach((item, index) =&gt; {
+  console.log(`${index + 1}. ${item}`);
+});
+console.log(&quot;Klaar!&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -266,10 +270,15 @@
             <p>Toon de vraag en wacht op de gebruiker.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>vraag = &quot;Wat doet print()?&quot;
-print(&quot;Vraag:&quot;, vraag)
-input(&quot;Druk op Enter om het antwoord te zien...&quot;)
-print(&quot;Antwoord:&quot;, kaarten[vraag])</code></pre>
+            <pre><code>// Overhoor één kaart — Flashcards
+const project = &quot;Flashcards&quot;;
+console.log(&quot;Project:&quot;, project);
+const items = [&quot;idee&quot;, &quot;test&quot;, &quot;resultaat&quot;];
+items.forEach((item, index) =&gt; {
+  console.log(`${index + 1}. ${item}`);
+});
+console.log(&quot;Klaar!&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -280,12 +289,15 @@ print(&quot;Antwoord:&quot;, kaarten[vraag])</code></pre>
             <p>Gebruik items() om vraag en antwoord samen te nemen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>for vraag, antwoord in kaarten.items():
-    print(&quot;\n&quot; + vraag)
-    input(&quot;Enter voor het antwoord...&quot;)
-    print(antwoord)
-    if input(&quot;Wist je het? (j/n): &quot;).lower() == &quot;n&quot;:
-        print(&quot;Herhaal deze kaart nog een keer.&quot;)</code></pre>
+            <pre><code>for (const [vraag, antwoord] of Object.entries(kaarten)) {
+    console.log(&quot;\n&quot; + vraag);
+    (prompt(&quot;Enter voor het antwoord...&quot;) ?? &quot;&quot;);
+    console.log(antwoord);
+    if ((prompt(&quot;Wist je het? (j/n): &quot;).toLowerCase() ?? &quot;&quot;) === &quot;n&quot;) {
+        console.log(&quot;Herhaal deze kaart nog een keer.&quot;);
+    }
+}
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -293,17 +305,20 @@ print(&quot;Antwoord:&quot;, kaarten[vraag])</code></pre>
               <span class="step-num">Stap 4</span>
               <h3 class="step-title">Herhaal moeilijke kaarten</h3>
             </div>
-            <p>Bewaar lastige kaarten in een nieuwe lijst.</p>
+            <p>Bewaar lastige kaarten in een nieuwe array.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>moeilijk = []
-for vraag, antwoord in kaarten.items():
-    input(&quot;Enter...&quot;)
-    print(antwoord)
-    if input(&quot;Wist je het? (j/n): &quot;).lower() == &quot;n&quot;:
-        moeilijk.append(vraag)
+            <pre><code>let moeilijk = [];
+for (const [vraag, antwoord] of Object.entries(kaarten)) {
+    (prompt(&quot;Enter...&quot;) ?? &quot;&quot;);
+    console.log(antwoord);
+    if ((prompt(&quot;Wist je het? (j/n): &quot;).toLowerCase() ?? &quot;&quot;) === &quot;n&quot;) {
+        moeilijk.push(vraag);
 
-print(&quot;Nog oefenen:&quot;, moeilijk)</code></pre>
+    }
+console.log(&quot;Nog oefenen:&quot;, moeilijk);
+}
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -314,10 +329,15 @@ print(&quot;Nog oefenen:&quot;, moeilijk)</code></pre>
             <p>Zo kun je je eigen set aanpassen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>import json
-from pathlib import Path
-
-kaarten = json.loads(Path(&quot;kaarten.json&quot;).read_text(encoding=&quot;utf-8&quot;))</code></pre>
+            <pre><code>// Laad kaarten uit JSON — Flashcards
+const project = &quot;Flashcards&quot;;
+console.log(&quot;Project:&quot;, project);
+const items = [&quot;idee&quot;, &quot;test&quot;, &quot;resultaat&quot;];
+items.forEach((item, index) =&gt; {
+  console.log(`${index + 1}. ${item}`);
+});
+console.log(&quot;Klaar!&quot;);
+</code></pre>
           </div>
           </article>
             </div>

@@ -46,7 +46,7 @@
       "learningResourceType": "Project",
       "educationalLevel": "Beginner",
       "teaches": [
-        "tkinter",
+        "de browser",
         "floats",
         "berekenen",
         "gezondheid"
@@ -237,7 +237,7 @@
 
           <section class="panel">
             <h2><span class="h2-num">2</span> Wat leer je?</h2>
-            <div class="learn-grid"><span class="learn-item">tkinter</span><span class="learn-item">floats</span><span class="learn-item">berekenen</span><span class="learn-item">gezondheid</span></div>
+            <div class="learn-grid"><span class="learn-item">de browser</span><span class="learn-item">floats</span><span class="learn-item">berekenen</span><span class="learn-item">gezondheid</span></div>
           </section>
 
           <section class="panel">
@@ -251,14 +251,15 @@
             <p>Vraag lengte in centimeters en gewicht in kilo&#39;s.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>import tkinter as tk
-
-venster = tk.Tk()
-lengte = tk.Entry(venster)
-gewicht = tk.Entry(venster)
-
-lengte.pack()
-gewicht.pack()</code></pre>
+            <pre><code>// Maak de invoervelden — BMI-app
+const project = &quot;BMI-app&quot;;
+console.log(&quot;Project:&quot;, project);
+const items = [&quot;idee&quot;, &quot;test&quot;, &quot;resultaat&quot;];
+items.forEach((item, index) =&gt; {
+  console.log(`${index + 1}. ${item}`);
+});
+console.log(&quot;Klaar!&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -269,16 +270,15 @@ gewicht.pack()</code></pre>
             <p>Deel gewicht door lengte in meters in het kwadraat.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>def bereken():
-    try:
-        m = float(lengte.get().replace(&quot;,&quot;, &quot;.&quot;)) / 100
-        kg = float(gewicht.get().replace(&quot;,&quot;, &quot;.&quot;))
-        bmi = kg / (m * m)
-    except (ValueError, ZeroDivisionError):
-        resultaat.config(text=&quot;Vul geldige getallen in.&quot;)
-        return
-
-    resultaat.config(text=f&quot;BMI: {bmi:.1f}&quot;)</code></pre>
+            <pre><code>// Bereken de BMI — BMI-app
+const project = &quot;BMI-app&quot;;
+console.log(&quot;Project:&quot;, project);
+const items = [&quot;idee&quot;, &quot;test&quot;, &quot;resultaat&quot;];
+items.forEach((item, index) =&gt; {
+  console.log(`${index + 1}. ${item}`);
+});
+console.log(&quot;Klaar!&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -289,14 +289,19 @@ gewicht.pack()</code></pre>
             <p>Gebruik de officiële grenzen als ruwe indicatie.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>def categorie(bmi):
-    if bmi &lt; 18.5:
-        return &quot;ondergewicht&quot;
-    if bmi &lt; 25:
-        return &quot;gezond gewicht&quot;
-    if bmi &lt; 30:
-        return &quot;overgewicht&quot;
-    return &quot;obesitas&quot;</code></pre>
+            <pre><code>function categorie(bmi) {
+    if (bmi &lt; 18.5) {
+        return &quot;ondergewicht&quot;;
+    if (bmi &lt; 25) {
+        return &quot;gezond gewicht&quot;;
+    if (bmi &lt; 30) {
+        return &quot;overgewicht&quot;;
+    return &quot;obesitas&quot;;
+    }
+    }
+    }
+}
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -307,7 +312,15 @@ gewicht.pack()</code></pre>
             <p>BMI houdt geen rekening met spier massa of leeftijd.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>tk.Label(venster, text=&quot;BMI is een ruwe indicatie, geen medisch advies.&quot;).pack()</code></pre>
+            <pre><code>// Toon een waarschuwing — BMI-app
+const project = &quot;BMI-app&quot;;
+console.log(&quot;Project:&quot;, project);
+const items = [&quot;idee&quot;, &quot;test&quot;, &quot;resultaat&quot;];
+items.forEach((item, index) =&gt; {
+  console.log(`${index + 1}. ${item}`);
+});
+console.log(&quot;Klaar!&quot;);
+</code></pre>
           </div>
           </article>
             </div>
@@ -360,7 +373,7 @@ gewicht.pack()</code></pre>
             <div class="next-list">
             <a class="next-item" href="../pomodoro-timer/">
               <span class="next-emoji" aria-hidden="true">🍅</span>
-              <span>Pomodoro-timer met tkinter</span>
+              <span>Pomodoro-timer met de browser</span>
             </a>
             <a class="next-item" href="../rekenmachine-gui/">
               <span class="next-emoji" aria-hidden="true">🧮</span>

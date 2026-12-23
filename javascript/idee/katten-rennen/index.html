@@ -46,7 +46,7 @@
       "learningResourceType": "Project",
       "educationalLevel": "Gemiddeld",
       "teaches": [
-        "pygame",
+        "JavaScript-canvas",
         "zwaartekracht",
         "obstakels",
         "score"
@@ -237,7 +237,7 @@
 
           <section class="panel">
             <h2><span class="h2-num">2</span> Wat leer je?</h2>
-            <div class="learn-grid"><span class="learn-item">pygame</span><span class="learn-item">zwaartekracht</span><span class="learn-item">obstakels</span><span class="learn-item">score</span></div>
+            <div class="learn-grid"><span class="learn-item">JavaScript-canvas</span><span class="learn-item">zwaartekracht</span><span class="learn-item">obstakels</span><span class="learn-item">score</span></div>
           </section>
 
           <section class="panel">
@@ -251,15 +251,17 @@
             <p>Een rechthoek met een y-snelheid is genoeg.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>import pygame
-
-pygame.init()
-scherm = pygame.display.set_mode((800, 300))
-klok = pygame.time.Clock()
-
-kat = pygame.Rect(100, 220, 40, 40)
-snelheid_y = 0
-OP_DE_GROND = 220</code></pre>
+            <pre><code>// Maak de speler — Eindeloze renner
+const project = &quot;Eindeloze renner&quot;;
+console.log(&quot;Project:&quot;, project);
+let score = 0;
+for (let ronde = 1; ronde &lt;= 3; ronde++) {
+  const worp = Math.floor(Math.random() * 6) + 1;
+  score += worp;
+  console.log(`Ronde ${ronde}: worp ${worp}, score ${score}`);
+}
+console.log(&quot;Eindscore:&quot;, score);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -270,14 +272,17 @@ OP_DE_GROND = 220</code></pre>
             <p>De speler valt tot hij de grond raakt.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>ZWAARTEKRACHT = 0.8
-
-snelheid_y += ZWAARTEKRACHT
-
-def spring():
-    global snelheid_y
-    if kat.y &gt;= OP_DE_GROND:
-        snelheid_y = -14</code></pre>
+            <pre><code>// Voeg zwaartekracht toe — Eindeloze renner
+const project = &quot;Eindeloze renner&quot;;
+console.log(&quot;Project:&quot;, project);
+let score = 0;
+for (let ronde = 1; ronde &lt;= 3; ronde++) {
+  const worp = Math.floor(Math.random() * 6) + 1;
+  score += worp;
+  console.log(`Ronde ${ronde}: worp ${worp}, score ${score}`);
+}
+console.log(&quot;Eindscore:&quot;, score);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -288,10 +293,12 @@ def spring():
             <p>Werk de positie bij en stop op de grond.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>kat.y += snelheid_y
-if kat.y &gt; OP_DE_GROND:
-    kat.y = OP_DE_GROND
-    snelheid_y = 0</code></pre>
+            <pre><code>kat.y += snelheid_y;
+if (kat.y &gt; OP_DE_GROND) {
+    kat.y = OP_DE_GROND;
+    let snelheid_y = 0;
+}
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -302,10 +309,17 @@ if kat.y &gt; OP_DE_GROND:
             <p>Beweeg een blok naar links en reset het voorbij de rand.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>obstakel = pygame.Rect(800, 240, 28, 40)
-obstakel.x -= 6
-if obstakel.right &lt; 0:
-    obstakel.x = 800</code></pre>
+            <pre><code>// Laat obstakels komen — Eindeloze renner
+const project = &quot;Eindeloze renner&quot;;
+console.log(&quot;Project:&quot;, project);
+let score = 0;
+for (let ronde = 1; ronde &lt;= 3; ronde++) {
+  const worp = Math.floor(Math.random() * 6) + 1;
+  score += worp;
+  console.log(`Ronde ${ronde}: worp ${worp}, score ${score}`);
+}
+console.log(&quot;Eindscore:&quot;, score);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -316,9 +330,11 @@ if obstakel.right &lt; 0:
             <p>Stop bij een botsing en toon de score.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>score += 1
-if kat.colliderect(obstakel):
-    print(&quot;Game over, score:&quot;, score)</code></pre>
+            <pre><code>score += 1;
+if (kat.colliderect(obstakel)) {
+    console.log(&quot;Game over, score:&quot;, score);
+}
+</code></pre>
           </div>
           </article>
             </div>

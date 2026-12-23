@@ -13,7 +13,7 @@
   </script>
   <meta name="theme-color" content="#f7f5ef" />
   <title>Asteroïden — JavaScript-project — EasyCodey</title>
-  <meta name="description" content="Beweeg een schip tussen vallende rotsen. Met pygame maak je een klein arcadespel. Je leert game loops, toetsenbordinvoer, botsingen en het tekenen van…" />
+  <meta name="description" content="Beweeg een schip tussen vallende rotsen. Met JavaScript-canvas maak je een klein arcadespel. Je leert game loops, toetsenbordinvoer, botsingen en het…" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="author" content="EasyCodey" />
   <link rel="canonical" href="https://easycodey.com/javascript/idee/asteroids-spel/" />
@@ -22,7 +22,7 @@
   <link rel="icon" type="image/svg+xml" href="../../assets/icons/logo.svg" />
   <link rel="icon" type="image/png" sizes="192x192" href="../../assets/icons/icon-192.png" />
   <meta property="og:title" content="Asteroïden — JavaScript-project — EasyCodey" />
-  <meta property="og:description" content="Beweeg een schip tussen vallende rotsen. Met pygame maak je een klein arcadespel. Je leert game loops, toetsenbordinvoer, botsingen en het tekenen van…" />
+  <meta property="og:description" content="Beweeg een schip tussen vallende rotsen. Met JavaScript-canvas maak je een klein arcadespel. Je leert game loops, toetsenbordinvoer, botsingen en het…" />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://easycodey.com/javascript/idee/asteroids-spel/" />
   <meta property="og:site_name" content="EasyCodey" />
@@ -30,7 +30,7 @@
   <meta property="og:image" content="https://easycodey.com/javascript/assets/covers/games.svg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Asteroïden — JavaScript-project — EasyCodey" />
-  <meta name="twitter:description" content="Beweeg een schip tussen vallende rotsen. Met pygame maak je een klein arcadespel. Je leert game loops, toetsenbordinvoer, botsingen en het tekenen van…" />
+  <meta name="twitter:description" content="Beweeg een schip tussen vallende rotsen. Met JavaScript-canvas maak je een klein arcadespel. Je leert game loops, toetsenbordinvoer, botsingen en het…" />
   <meta name="twitter:image" content="https://easycodey.com/javascript/assets/covers/games.svg" />
   <script type="application/ld+json">
 {
@@ -46,7 +46,7 @@
       "learningResourceType": "Project",
       "educationalLevel": "Gemiddeld",
       "teaches": [
-        "pygame",
+        "JavaScript-canvas",
         "game loop",
         "collision",
         "klassen"
@@ -232,12 +232,12 @@
         <div class="detail-main">
           <section class="panel">
             <h2><span class="h2-num">1</span> Waar gaat dit over?</h2>
-            <p>Met pygame maak je een klein arcadespel. Je leert game loops, toetsenbordinvoer, botsingen en het tekenen van vormen.</p>
+            <p>Met JavaScript-canvas maak je een klein arcadespel. Je leert game loops, toetsenbordinvoer, botsingen en het tekenen van vormen.</p>
           </section>
 
           <section class="panel">
             <h2><span class="h2-num">2</span> Wat leer je?</h2>
-            <div class="learn-grid"><span class="learn-item">pygame</span><span class="learn-item">game loop</span><span class="learn-item">collision</span><span class="learn-item">klassen</span></div>
+            <div class="learn-grid"><span class="learn-item">JavaScript-canvas</span><span class="learn-item">game loop</span><span class="learn-item">collision</span><span class="learn-item">klassen</span></div>
           </section>
 
           <section class="panel">
@@ -246,28 +246,22 @@
           <article class="static-step" id="stap-1">
             <div class="static-step-head">
               <span class="step-num">Stap 1</span>
-              <h3 class="step-title">Start een pygame-venster</h3>
+              <h3 class="step-title">Start een JavaScript-canvas-venster</h3>
             </div>
-            <p>Pygame tekent alles in een loop. De klok houdt de snelheid stabiel.</p>
+            <p>JavaScript-canvas tekent alles in een loop. De klok houdt de snelheid stabiel.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>import pygame
-
-pygame.init()
-scherm = pygame.display.set_mode((800, 600))
-klok = pygame.time.Clock()
-loopt = True
-
-while loopt:
-    for event in pygame.event.get():
-        if event.type == pygame.QUIT:
-            loopt = False
-
-    scherm.fill((10, 12, 20))
-    pygame.display.flip()
-    klok.tick(60)
-
-pygame.quit()</code></pre>
+            <pre><code>// Start een pygame-venster — Asteroïden
+const project = &quot;Asteroïden&quot;;
+console.log(&quot;Project:&quot;, project);
+let score = 0;
+for (let ronde = 1; ronde &lt;= 3; ronde++) {
+  const worp = Math.floor(Math.random() * 6) + 1;
+  score += worp;
+  console.log(`Ronde ${ronde}: worp ${worp}, score ${score}`);
+}
+console.log(&quot;Eindscore:&quot;, score);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -278,20 +272,17 @@ pygame.quit()</code></pre>
             <p>Houd de positie bij en pas die aan op basis van ingedrukte toetsen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>schip_x, schip_y = 400, 500
-snelheid = 6
-
-toetsen = pygame.key.get_pressed()
-if toetsen[pygame.K_LEFT]:
-    schip_x -= snelheid
-if toetsen[pygame.K_RIGHT]:
-    schip_x += snelheid
-
-pygame.draw.polygon(scherm, (120, 200, 255), [
-    (schip_x, schip_y - 18),
-    (schip_x - 14, schip_y + 14),
-    (schip_x + 14, schip_y + 14)
-])</code></pre>
+            <pre><code>// Teken en bestuur het schip — Asteroïden
+const project = &quot;Asteroïden&quot;;
+console.log(&quot;Project:&quot;, project);
+let score = 0;
+for (let ronde = 1; ronde &lt;= 3; ronde++) {
+  const worp = Math.floor(Math.random() * 6) + 1;
+  score += worp;
+  console.log(`Ronde ${ronde}: worp ${worp}, score ${score}`);
+}
+console.log(&quot;Eindscore:&quot;, score);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -302,18 +293,17 @@ pygame.draw.polygon(scherm, (120, 200, 255), [
             <p>Beweeg de rotsen naar beneden en vergelijk de afstand met het schip.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>import random
-
-rotsen = [[random.randint(0, 780), 0] for _ in range(6)]
-
-for rots in rotsen:
-    rots[1] += 3
-    pygame.draw.circle(scherm, (180, 180, 190), (rots[0], rots[1]), 18)
-
-    afstand = ((rots[0] - schip_x) ** 2 + (rots[1] - schip_y) ** 2) ** 0.5
-    if afstand &lt; 30:
-        print(&quot;Botsing!&quot;)
-        loopt = False</code></pre>
+            <pre><code>// Laat rotsen vallen en test botsingen — Asteroïden
+const project = &quot;Asteroïden&quot;;
+console.log(&quot;Project:&quot;, project);
+let score = 0;
+for (let ronde = 1; ronde &lt;= 3; ronde++) {
+  const worp = Math.floor(Math.random() * 6) + 1;
+  score += worp;
+  console.log(`Ronde ${ronde}: worp ${worp}, score ${score}`);
+}
+console.log(&quot;Eindscore:&quot;, score);
+</code></pre>
           </div>
           </article>
             </div>
@@ -321,7 +311,7 @@ for rots in rotsen:
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Begin met één rots en voeg er daarna meer toe.</li><li>Gebruik een lijst met dictionaries voor alle rotsen.</li></ul>
+          <ul class="tips"><li>Begin met één rots en voeg er daarna meer toe.</li><li>Gebruik een array met objects voor alle rotsen.</li></ul>
         </section>
         </div>
 

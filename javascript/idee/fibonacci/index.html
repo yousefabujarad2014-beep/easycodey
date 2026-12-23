@@ -47,7 +47,7 @@
       "educationalLevel": "Beginner",
       "teaches": [
         "while",
-        "lists",
+        "arrays",
         "float",
         "wiskunde"
       ],
@@ -237,7 +237,7 @@
 
           <section class="panel">
             <h2><span class="h2-num">2</span> Wat leer je?</h2>
-            <div class="learn-grid"><span class="learn-item">while</span><span class="learn-item">lists</span><span class="learn-item">float</span><span class="learn-item">wiskunde</span></div>
+            <div class="learn-grid"><span class="learn-item">while</span><span class="learn-item">arrays</span><span class="learn-item">float</span><span class="learn-item">wiskunde</span></div>
           </section>
 
           <section class="panel">
@@ -251,14 +251,16 @@
             <p>Elk getal is de som van de twee vorige.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>a, b = 0, 1
-reeks = []
+            <pre><code>a, b = 0, 1;
+let reeks = [];
 
-for _ in range(20):
-    reeks.append(a)
-    a, b = b, a + b
+for (let _ = 0; _ &lt; 20; _++) {
+    reeks.push(a);
+    a, b = b, a + b;
 
-print(reeks)</code></pre>
+console.log(reeks);
+}
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -269,9 +271,11 @@ print(reeks)</code></pre>
             <p>Deel elk getal door het vorige en print het resultaat.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>for i in range(2, len(reeks)):
-    verhouding = reeks[i] / reeks[i - 1]
-    print(reeks[i], round(verhouding, 6))</code></pre>
+            <pre><code>for (let i = 2; i &lt; (reeks).length; i++) {
+    let verhouding = reeks[i] / reeks[i - 1];
+    console.log(reeks[i], Math.round(verhouding, 6));
+}
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -282,9 +286,10 @@ print(reeks)</code></pre>
             <p>De verhouding nadert 1,6180339887.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>gulden_snede = (1 + 5 ** 0.5) / 2
-print(&quot;Gulden snede:&quot;, round(gulden_snede, 8))
-print(&quot;Laatste verhouding:&quot;, round(reeks[-1] / reeks[-2], 8))</code></pre>
+            <pre><code>let gulden_snede = (1 + 5 ** 0.5) / 2;
+console.log(&quot;Gulden snede:&quot;, Math.round(gulden_snede, 8));
+console.log(&quot;Laatste verhouding:&quot;, Math.round(reeks[-1] / reeks[-2], 8));
+</code></pre>
           </div>
           </article>
             </div>

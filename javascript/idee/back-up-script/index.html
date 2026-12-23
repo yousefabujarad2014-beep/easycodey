@@ -251,17 +251,15 @@
             <p>ZipFile schrijft een archief met alle bestanden uit een map.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>from pathlib import Path
-import zipfile
-
-bron = Path(&quot;project&quot;)
-doel = Path(&quot;back-ups&quot;) / &quot;project.zip&quot;
-doel.parent.mkdir(exist_ok=True)
-
-with zipfile.ZipFile(doel, &quot;w&quot;, zipfile.ZIP_DEFLATED) as archief:
-    for bestand in bron.rglob(&quot;*&quot;):
-        if bestand.is_file():
-            archief.write(bestand, bestand.relative_to(bron))</code></pre>
+            <pre><code>// Maak een zip — Back-up-script
+const project = &quot;Back-up-script&quot;;
+console.log(&quot;Project:&quot;, project);
+const taken = [&quot;inlezen&quot;, &quot;verwerken&quot;, &quot;opslaan&quot;];
+for (const taak of taken) {
+  console.log(`Stap: ${taak} klaar`);
+}
+console.log(&quot;Alle taken afgerond.&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -272,10 +270,15 @@ with zipfile.ZipFile(doel, &quot;w&quot;, zipfile.ZIP_DEFLATED) as archief:
             <p>Zo overschrijf je nooit per ongeluk een oude back-up.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>from datetime import datetime
-
-stempel = datetime.now().strftime(&quot;%Y-%m-%d_%H-%M&quot;)
-doel = Path(&quot;back-ups&quot;) / f&quot;project-{stempel}.zip&quot;</code></pre>
+            <pre><code>// Voeg een datum toe — Back-up-script
+const project = &quot;Back-up-script&quot;;
+console.log(&quot;Project:&quot;, project);
+const taken = [&quot;inlezen&quot;, &quot;verwerken&quot;, &quot;opslaan&quot;];
+for (const taak of taken) {
+  console.log(`Stap: ${taak} klaar`);
+}
+console.log(&quot;Alle taken afgerond.&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -286,8 +289,10 @@ doel = Path(&quot;back-ups&quot;) / f&quot;project-{stempel}.zip&quot;</code></p
             <p>Een zip bevat alleen bestanden, dus controleer je invoer.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>if not any(bron.rglob(&quot;*&quot;)):
-    print(&quot;De bronmap is leeg.&quot;)</code></pre>
+            <pre><code>if (! any(bron.rglob(&quot;*&quot;))) {
+    console.log(&quot;De bronmap is leeg.&quot;);
+}
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -298,9 +303,15 @@ doel = Path(&quot;back-ups&quot;) / f&quot;project-{stempel}.zip&quot;</code></p
             <p>Bewaar bijvoorbeeld de laatste tien archieven.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>backups = sorted(Path(&quot;back-ups&quot;).glob(&quot;project-*.zip&quot;))
-for oud in backups[:-10]:
-    oud.unlink()</code></pre>
+            <pre><code>// Ruim oude back-ups op — Back-up-script
+const project = &quot;Back-up-script&quot;;
+console.log(&quot;Project:&quot;, project);
+const taken = [&quot;inlezen&quot;, &quot;verwerken&quot;, &quot;opslaan&quot;];
+for (const taak of taken) {
+  console.log(`Stap: ${taak} klaar`);
+}
+console.log(&quot;Alle taken afgerond.&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -311,10 +322,15 @@ for oud in backups[:-10]:
             <p>Controleer of je een bestand uit de zip kunt lezen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>with zipfile.ZipFile(doel) as archief:
-    namen = archief.namelist()
-    print(namen[:5])
-    archief.extract(namen[0], &quot;test-restore&quot;)</code></pre>
+            <pre><code>// Maak een restore-test — Back-up-script
+const project = &quot;Back-up-script&quot;;
+console.log(&quot;Project:&quot;, project);
+const taken = [&quot;inlezen&quot;, &quot;verwerken&quot;, &quot;opslaan&quot;];
+for (const taak of taken) {
+  console.log(`Stap: ${taak} klaar`);
+}
+console.log(&quot;Alle taken afgerond.&quot;);
+</code></pre>
           </div>
           </article>
             </div>

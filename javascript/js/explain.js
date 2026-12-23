@@ -23,7 +23,7 @@ export function explainLine(raw) {
   const line = clean(raw);
   const text = line.trim();
   if (!text) return "Lege regel: even ademruimte tussen stukken code.";
-  if (text.startsWith("#")) return `Commentaar: ${text.replace(/^#+\s*/, "")}. Python slaat dit over.`;
+  if (text.startsWith("#")) return `Commentaar: ${text.replace(/^#+\s*/, "")}. JavaScript slaat dit over.`;
 
   const fn = nameFromFunction(text);
   if (fn) {
@@ -69,13 +69,13 @@ export function explainLine(raw) {
   if (/^input\s*\(/.test(text)) return "Vraag de gebruiker om iets te typen.";
   if (/=\s*input\s*\(/.test(text)) return `Bewaar wat de gebruiker typt in ${text.split("=")[0].trim()}.`;
 
-  if (/\.append\s*\(/.test(text)) return `Voeg iets toe aan de lijst ${text.split(".")[0].trim()}.`;
+  if (/\.append\s*\(/.test(text)) return `Voeg iets toe aan de array ${text.split(".")[0].trim()}.`;
 
   if (/^[A-Za-z_][\w]*\s*=\s*/.test(text)) {
     const name = text.split("=")[0].trim();
     const value = text.slice(text.indexOf("=") + 1).trim();
-    if (/^\[/.test(value)) return `Maak een lijst met de naam ${name}.`;
-    if (/^\{/.test(value)) return `Maak een dictionary met de naam ${name}.`;
+    if (/^\[/.test(value)) return `Maak een array met de naam ${name}.`;
+    if (/^\{/.test(value)) return `Maak een object met de naam ${name}.`;
     if (/^f?["']/.test(value)) return `Bewaar een tekst in ${name}.`;
     if (/^\d/.test(value)) return `Bewaar het getal ${value} in ${name}.`;
     return `Bewaar ${value} in de variabele ${name}.`;
@@ -118,13 +118,13 @@ export function buildExplainPrompt(code, language = "nl") {
       : language === "fr"
         ? "Réponds en français."
         : "Antwoord in het Nederlands.";
-  return `Leg deze Python-code regel voor regel uit aan een beginner. ${languageLine}
+  return `Leg deze JavaScript-code regel voor regel uit aan een beginner. ${languageLine}
 Gebruik korte, eenvoudige zinnen. Noem bij elke regel het regelnummer en wat die regel doet.
 Leg ook uit wat het programma samen doet. Verzin niets: staat iets niet in de code, zeg dat dan.
 Geef geen volledige oplossing voor een oefening, alleen uitleg.
 
 Code:
-\`\`\`python
+\`\`\`javascript
 ${snippet}
 \`\`\``;
 }

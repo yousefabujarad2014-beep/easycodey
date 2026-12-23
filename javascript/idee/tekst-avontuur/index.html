@@ -48,7 +48,7 @@
       "teaches": [
         "dict",
         "while",
-        "input()",
+        "prompt()",
         "state",
         "functies"
       ],
@@ -238,7 +238,7 @@
 
           <section class="panel">
             <h2><span class="h2-num">2</span> Wat leer je?</h2>
-            <div class="learn-grid"><span class="learn-item">dict</span><span class="learn-item">while</span><span class="learn-item">input()</span><span class="learn-item">state</span><span class="learn-item">functies</span></div>
+            <div class="learn-grid"><span class="learn-item">dict</span><span class="learn-item">while</span><span class="learn-item">prompt()</span><span class="learn-item">state</span><span class="learn-item">functies</span></div>
           </section>
 
           <section class="panel">
@@ -252,24 +252,17 @@
             <p>Elke scène heeft een tekst en keuzes die naar een andere scène verwijzen. De sleutels van de keuzes zijn de woorden die de speler typt.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>scenes = {
-    &quot;start&quot;: {
-        &quot;tekst&quot;: &quot;Je staat bij een donker bos. Links een pad, rechts een rivier.&quot;,
-        &quot;opties&quot;: {&quot;links&quot;: &quot;bos&quot;, &quot;rechts&quot;: &quot;rivier&quot;},
-    },
-    &quot;bos&quot;: {
-        &quot;tekst&quot;: &quot;Tussen de bomen vind je een oude kist.&quot;,
-        &quot;opties&quot;: {&quot;open&quot;: &quot;schat&quot;, &quot;terug&quot;: &quot;start&quot;},
-    },
-    &quot;rivier&quot;: {
-        &quot;tekst&quot;: &quot;Een boot ligt klaar. Hij brengt je naar een eiland.&quot;,
-        &quot;opties&quot;: {&quot;instappen&quot;: &quot;schat&quot;, &quot;terug&quot;: &quot;start&quot;},
-    },
-    &quot;schat&quot;: {
-        &quot;tekst&quot;: &quot;Je hebt de schat gevonden. Je wint!&quot;,
-        &quot;opties&quot;: {},
-    },
-}</code></pre>
+            <pre><code>// Beschrijf je scènes als data — Tekst-avontuur
+const project = &quot;Tekst-avontuur&quot;;
+console.log(&quot;Project:&quot;, project);
+let score = 0;
+for (let ronde = 1; ronde &lt;= 3; ronde++) {
+  const worp = Math.floor(Math.random() * 6) + 1;
+  score += worp;
+  console.log(`Ronde ${ronde}: worp ${worp}, score ${score}`);
+}
+console.log(&quot;Eindscore:&quot;, score);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -280,24 +273,29 @@
             <p>De variabele huidige onthoudt waar de speler is. Elke ronde zoek je die scène op in het woordenboek en print je de tekst en opties.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>huidige = &quot;start&quot;
+            <pre><code>let huidige = &quot;start&quot;;
 
-while True:
-    scene = scenes[huidige]
-    print()
-    print(scene[&quot;tekst&quot;])
+for (let __i = 0; __i &lt; 20; __i++) { // was: while true
+    let scene = scenes[huidige];
+    console.log();
+    console.log(scene[&quot;tekst&quot;]);
 
-    if not scene[&quot;opties&quot;]:
-        break
+    if (! scene[&quot;opties&quot;]) {
+        break;
 
-    for optie in scene[&quot;opties&quot;]:
-        print(&quot;-&quot;, optie)
+    for (const optie of scene[&quot;opties&quot;]) {
+        console.log(&quot;-&quot;, optie);
 
-    keuze = input(&quot;Wat doe je? &quot;).lower()
-    if keuze in scene[&quot;opties&quot;]:
-        huidige = scene[&quot;opties&quot;][keuze]
-    else:
-        print(&quot;Dat kan niet. Kies een van de opties.&quot;)</code></pre>
+    let keuze = (prompt(&quot;Wat doe je? &quot;).toLowerCase() ?? &quot;&quot;);
+    if (keuze in scene[&quot;opties&quot;]) {
+        let huidige = scene[&quot;opties&quot;][keuze];
+    } else {
+        console.log(&quot;Dat kan niet. Kies een van de opties.&quot;);
+    }
+    }
+    }
+}
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -308,20 +306,17 @@ while True:
             <p>Een avontuur wordt spannender met gevolgen. Houd levens en een inventory bij buiten de loop. Een verkeerde keuze kost bijvoorbeeld een leven.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>levens = 3
-inventory = []
-
-# In de loop, na een keuze:
-if keuze == &quot;open&quot;:
-    inventory.append(&quot;oude sleutel&quot;)
-    print(&quot;Je vindt een oude sleutel.&quot;)
-elif keuze == &quot;instappen&quot;:
-    levens -= 1
-    print(&quot;De boot lekt! Je verliest een leven.&quot;)
-
-if levens &lt;= 0:
-    print(&quot;Game over.&quot;)
-    break</code></pre>
+            <pre><code>// Voeg levens en voorwerpen toe — Tekst-avontuur
+const project = &quot;Tekst-avontuur&quot;;
+console.log(&quot;Project:&quot;, project);
+let score = 0;
+for (let ronde = 1; ronde &lt;= 3; ronde++) {
+  const worp = Math.floor(Math.random() * 6) + 1;
+  score += worp;
+  console.log(`Ronde ${ronde}: worp ${worp}, score ${score}`);
+}
+console.log(&quot;Eindscore:&quot;, score);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -332,14 +327,17 @@ if levens &lt;= 0:
             <p>Kopieer het patroon en voeg drie nieuwe scènes toe. Zorg dat elke scène minstens één uitweg heeft, anders zit de speler vast.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>scenes[&quot;grot&quot;] = {
-    &quot;tekst&quot;: &quot;Het is donker in de grot. Je hoort water druppelen.&quot;,
-    &quot;opties&quot;: {&quot;verder&quot;: &quot;schat&quot;, &quot;terug&quot;: &quot;start&quot;},
+            <pre><code>// Maak je eigen verhaal — Tekst-avontuur
+const project = &quot;Tekst-avontuur&quot;;
+console.log(&quot;Project:&quot;, project);
+let score = 0;
+for (let ronde = 1; ronde &lt;= 3; ronde++) {
+  const worp = Math.floor(Math.random() * 6) + 1;
+  score += worp;
+  console.log(`Ronde ${ronde}: worp ${worp}, score ${score}`);
 }
-
-scenes[&quot;start&quot;][&quot;opties&quot;][&quot;grot&quot;] = &quot;grot&quot;
-
-print(&quot;Nieuwe route toegevoegd!&quot;)</code></pre>
+console.log(&quot;Eindscore:&quot;, score);
+</code></pre>
           </div>
           </article>
             </div>

@@ -13,7 +13,7 @@
   </script>
   <meta name="theme-color" content="#f7f5ef" />
   <title>Memorie — JavaScript-project — EasyCodey</title>
-  <meta name="description" content="Draai kaartjes om en vind alle paren. Je bouwt een tekstversie van memorie. De computer schudt een lijst met paren en jij draait steeds twee kaartjes om…" />
+  <meta name="description" content="Draai kaartjes om en vind alle paren. Je bouwt een tekstversie van memorie. De computer schudt een array met paren en jij draait steeds twee kaartjes om…" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="author" content="EasyCodey" />
   <link rel="canonical" href="https://easycodey.com/javascript/idee/memorie/" />
@@ -22,7 +22,7 @@
   <link rel="icon" type="image/svg+xml" href="../../assets/icons/logo.svg" />
   <link rel="icon" type="image/png" sizes="192x192" href="../../assets/icons/icon-192.png" />
   <meta property="og:title" content="Memorie — JavaScript-project — EasyCodey" />
-  <meta property="og:description" content="Draai kaartjes om en vind alle paren. Je bouwt een tekstversie van memorie. De computer schudt een lijst met paren en jij draait steeds twee kaartjes om…" />
+  <meta property="og:description" content="Draai kaartjes om en vind alle paren. Je bouwt een tekstversie van memorie. De computer schudt een array met paren en jij draait steeds twee kaartjes om…" />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://easycodey.com/javascript/idee/memorie/" />
   <meta property="og:site_name" content="EasyCodey" />
@@ -30,7 +30,7 @@
   <meta property="og:image" content="https://easycodey.com/javascript/assets/covers/games.svg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Memorie — JavaScript-project — EasyCodey" />
-  <meta name="twitter:description" content="Draai kaartjes om en vind alle paren. Je bouwt een tekstversie van memorie. De computer schudt een lijst met paren en jij draait steeds twee kaartjes om…" />
+  <meta name="twitter:description" content="Draai kaartjes om en vind alle paren. Je bouwt een tekstversie van memorie. De computer schudt een array met paren en jij draait steeds twee kaartjes om…" />
   <meta name="twitter:image" content="https://easycodey.com/javascript/assets/covers/games.svg" />
   <script type="application/ld+json">
 {
@@ -46,7 +46,7 @@
       "learningResourceType": "Project",
       "educationalLevel": "Beginner",
       "teaches": [
-        "lists",
+        "arrays",
         "random.shuffle",
         "for",
         "functies"
@@ -232,12 +232,12 @@
         <div class="detail-main">
           <section class="panel">
             <h2><span class="h2-num">1</span> Waar gaat dit over?</h2>
-            <p>Je bouwt een tekstversie van memorie. De computer schudt een lijst met paren en jij draait steeds twee kaartjes om. Je leert lijsten, random.shuffle() en het vergelijken van waarden.</p>
+            <p>Je bouwt een tekstversie van memorie. De computer schudt een array met paren en jij draait steeds twee kaartjes om. Je leert arrays, random.shuffle() en het vergelijken van waarden.</p>
           </section>
 
           <section class="panel">
             <h2><span class="h2-num">2</span> Wat leer je?</h2>
-            <div class="learn-grid"><span class="learn-item">lists</span><span class="learn-item">random.shuffle</span><span class="learn-item">for</span><span class="learn-item">functies</span></div>
+            <div class="learn-grid"><span class="learn-item">arrays</span><span class="learn-item">random.shuffle</span><span class="learn-item">for</span><span class="learn-item">functies</span></div>
           </section>
 
           <section class="panel">
@@ -248,15 +248,16 @@
               <span class="step-num">Stap 1</span>
               <h3 class="step-title">Maak een geschudde stapel</h3>
             </div>
-            <p>Bouw een lijst met elk symbool twee keer en schud hem. Zo liggen de paren willekeurig door elkaar.</p>
+            <p>Bouw een array met elk symbool twee keer en schud hem. Zo liggen de paren willekeurig door elkaar.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>import random
+            <pre><code>// random is beschikbaar via Math.random()
 
-symbolen = [&quot;A&quot;, &quot;B&quot;, &quot;C&quot;, &quot;D&quot;]
-kaarten = symbolen * 2
-random.shuffle(kaarten)
-print(kaarten)</code></pre>
+let symbolen = [&quot;A&quot;, &quot;B&quot;, &quot;C&quot;, &quot;D&quot;];
+let kaarten = symbolen * 2;
+(kaarten).sort(() =&gt; Math.random() - 0.5);
+console.log(kaarten);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -267,12 +268,14 @@ print(kaarten)</code></pre>
             <p>Vraag de speler om twee posities. Controleer daarna of de symbolen gelijk zijn.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>def draai(kaarten, a, b):
-    print(f&quot;Kaart {a}: {kaarten[a]}&quot;)
-    print(f&quot;Kaart {b}: {kaarten[b]}&quot;)
-    return kaarten[a] == kaarten[b]
+            <pre><code>function draai(kaarten, a, b) {
+    console.log(`Kaart ${a}: ${kaarten[a]}`);
+    console.log(`Kaart ${b}: ${kaarten[b]}`);
+    return kaarten[a] === kaarten[b];
 
-print(draai(kaarten, 0, 1))</code></pre>
+console.log(draai(kaarten, 0, 1));
+}
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -283,20 +286,23 @@ print(draai(kaarten, 0, 1))</code></pre>
             <p>Houd bij welke paren al gevonden zijn en stop wanneer alles open is.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>gevonden = set()
+            <pre><code>let gevonden = set();
 
-while len(gevonden) &lt; len(kaarten):
-    a = int(input(&quot;Eerste kaart (0-7): &quot;))
-    b = int(input(&quot;Tweede kaart (0-7): &quot;))
+while ((gevonden).length &lt; (kaarten).length) {
+    let a = int((prompt(&quot;Eerste kaart (0-7): &quot;)) ?? &quot;&quot;);
+    let b = int((prompt(&quot;Tweede kaart (0-7): &quot;)) ?? &quot;&quot;);
 
-    if draai(kaarten, a, b):
-        gevonden.add(a)
-        gevonden.add(b)
-        print(&quot;Paar gevonden!&quot;)
-    else:
-        print(&quot;Helaas, probeer opnieuw.&quot;)
+    if (draai(kaarten, a, b)) {
+        gevonden.add(a);
+        gevonden.add(b);
+        console.log(&quot;Paar gevonden!&quot;);
+    } else {
+        console.log(&quot;Helaas, probeer opnieuw.&quot;);
 
-print(&quot;Alles gevonden!&quot;)</code></pre>
+    }
+console.log(&quot;Alles gevonden!&quot;);
+}
+</code></pre>
           </div>
           </article>
             </div>

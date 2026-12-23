@@ -251,12 +251,13 @@
             <p>Prooien groeien; roofdieren eten prooien.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>prooien = 40
-roofdieren = 9
-alpha = 0.1
-beta = 0.01
-delta = 0.005
-gamma = 0.1</code></pre>
+            <pre><code>let prooien = 40;
+let roofdieren = 9;
+let alpha = 0.1;
+let beta = 0.01;
+let delta = 0.005;
+let gamma = 0.1;
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -267,13 +268,16 @@ gamma = 0.1</code></pre>
             <p>De Lotka-Volterra-vergelijkingen beschrijven de verandering.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>for dag in range(200):
-    groei_prooi = alpha * prooien - beta * prooien * roofdieren
-    groei_roof = delta * prooien * roofdieren - gamma * roofdieren
-    prooien += groei_prooi
-    roofdieren += groei_roof
-    if dag % 20 == 0:
-        print(dag, round(prooien, 1), round(roofdieren, 1))</code></pre>
+            <pre><code>for (let dag = 0; dag &lt; 200; dag++) {
+    let groei_prooi = alpha * prooien - beta * prooien * roofdieren;
+    let groei_roof = delta * prooien * roofdieren - gamma * roofdieren;
+    prooien += groei_prooi;
+    roofdieren += groei_roof;
+    if (dag % 20 === 0) {
+        console.log(dag, Math.round(prooien, 1), Math.round(roofdieren, 1));
+    }
+}
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -284,8 +288,9 @@ gamma = 0.1</code></pre>
             <p>Populaties kunnen niet negatief worden.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>prooien = max(0.0, prooien)
-roofdieren = max(0.0, roofdieren)</code></pre>
+            <pre><code>let prooien = max(0.0, prooien);
+let roofdieren = max(0.0, roofdieren);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -296,7 +301,8 @@ roofdieren = max(0.0, roofdieren)</code></pre>
             <p>Kleine veranderingen kunnen grote gevolgen hebben.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code># Probeer prooien = 10 en roofdieren = 20.</code></pre>
+            <pre><code>// Probeer prooien = 10 en roofdieren = 20.
+</code></pre>
           </div>
           </article>
             </div>

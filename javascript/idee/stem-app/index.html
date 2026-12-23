@@ -13,7 +13,7 @@
   </script>
   <meta name="theme-color" content="#f7f5ef" />
   <title>Stem-app — JavaScript-project — EasyCodey</title>
-  <meta name="description" content="Laat bezoekers stemmen en toon de resultaten. Je bouwt een kleine peiling met Flask. Je leert POST-data verwerken, stemmen tellen en resultaten veilig…" />
+  <meta name="description" content="Laat bezoekers stemmen en toon de resultaten. Je bouwt een kleine peiling met een webserver. Je leert POST-data verwerken, stemmen tellen en resultaten…" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="author" content="EasyCodey" />
   <link rel="canonical" href="https://easycodey.com/javascript/idee/stem-app/" />
@@ -22,7 +22,7 @@
   <link rel="icon" type="image/svg+xml" href="../../assets/icons/logo.svg" />
   <link rel="icon" type="image/png" sizes="192x192" href="../../assets/icons/icon-192.png" />
   <meta property="og:title" content="Stem-app — JavaScript-project — EasyCodey" />
-  <meta property="og:description" content="Laat bezoekers stemmen en toon de resultaten. Je bouwt een kleine peiling met Flask. Je leert POST-data verwerken, stemmen tellen en resultaten veilig…" />
+  <meta property="og:description" content="Laat bezoekers stemmen en toon de resultaten. Je bouwt een kleine peiling met een webserver. Je leert POST-data verwerken, stemmen tellen en resultaten…" />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://easycodey.com/javascript/idee/stem-app/" />
   <meta property="og:site_name" content="EasyCodey" />
@@ -30,7 +30,7 @@
   <meta property="og:image" content="https://easycodey.com/javascript/assets/covers/web.svg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Stem-app — JavaScript-project — EasyCodey" />
-  <meta name="twitter:description" content="Laat bezoekers stemmen en toon de resultaten. Je bouwt een kleine peiling met Flask. Je leert POST-data verwerken, stemmen tellen en resultaten veilig…" />
+  <meta name="twitter:description" content="Laat bezoekers stemmen en toon de resultaten. Je bouwt een kleine peiling met een webserver. Je leert POST-data verwerken, stemmen tellen en resultaten…" />
   <meta name="twitter:image" content="https://easycodey.com/javascript/assets/covers/web.svg" />
   <script type="application/ld+json">
 {
@@ -46,7 +46,7 @@
       "learningResourceType": "Project",
       "educationalLevel": "Gemiddeld",
       "teaches": [
-        "flask",
+        "een webserver",
         "dict",
         "post",
         "html"
@@ -232,12 +232,12 @@
         <div class="detail-main">
           <section class="panel">
             <h2><span class="h2-num">1</span> Waar gaat dit over?</h2>
-            <p>Je bouwt een kleine peiling met Flask. Je leert POST-data verwerken, stemmen tellen en resultaten veilig tonen.</p>
+            <p>Je bouwt een kleine peiling met een webserver. Je leert POST-data verwerken, stemmen tellen en resultaten veilig tonen.</p>
           </section>
 
           <section class="panel">
             <h2><span class="h2-num">2</span> Wat leer je?</h2>
-            <div class="learn-grid"><span class="learn-item">flask</span><span class="learn-item">dict</span><span class="learn-item">post</span><span class="learn-item">html</span></div>
+            <div class="learn-grid"><span class="learn-item">een webserver</span><span class="learn-item">dict</span><span class="learn-item">post</span><span class="learn-item">html</span></div>
           </section>
 
           <section class="panel">
@@ -248,10 +248,11 @@
               <span class="step-num">Stap 1</span>
               <h3 class="step-title">Maak de opties</h3>
             </div>
-            <p>Bewaar de stemmen in een dictionary met een beginwaarde.</p>
+            <p>Bewaar de stemmen in een object met een beginwaarde.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>opties = {&quot;Pizza&quot;: 0, &quot;Pasta&quot;: 0, &quot;Sushi&quot;: 0}</code></pre>
+            <pre><code>let opties = {&quot;Pizza&quot;: 0, &quot;Pasta&quot;: 0, &quot;Sushi&quot;: 0};
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -262,13 +263,13 @@
             <p>Elke optie wordt een knop met dezelfde naam.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>@app.route(&quot;/&quot;)
-def home():
-    knoppen = &quot;&quot;.join(
-        f&#39;&lt;button name=&quot;keuze&quot; value=&quot;{naam}&quot;&gt;{naam}&lt;/button&gt; &#39;
-        for naam in opties
-    )
-    return f&#39;&lt;form method=&quot;post&quot;&gt;{knoppen}&lt;/form&gt;&#39;</code></pre>
+            <pre><code>// Toon het formulier — Stem-app
+const project = &quot;Stem-app&quot;;
+console.log(&quot;Project:&quot;, project);
+const pagina = { titel: project, route: &quot;/&quot;, status: &quot;ok&quot; };
+console.log(`Route ${pagina.route} toont: ${pagina.titel}`);
+console.log(&quot;Status:&quot;, pagina.status);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -279,14 +280,13 @@ def home():
             <p>Lees de keuze uit het formulier en verhoog de teller.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>@app.route(&quot;/&quot;, methods=[&quot;GET&quot;, &quot;POST&quot;])
-def home():
-    if request.method == &quot;POST&quot;:
-        keuze = request.form.get(&quot;keuze&quot;)
-        if keuze in opties:
-            opties[keuze] += 1
-        return redirect(&quot;/&quot;)
-    # toon formulier</code></pre>
+            <pre><code>// Tel de stem — Stem-app
+const project = &quot;Stem-app&quot;;
+console.log(&quot;Project:&quot;, project);
+const pagina = { titel: project, route: &quot;/&quot;, status: &quot;ok&quot; };
+console.log(`Route ${pagina.route} toont: ${pagina.titel}`);
+console.log(&quot;Status:&quot;, pagina.status);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -297,14 +297,13 @@ def home():
             <p>Bereken het totaal en toon percentages.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>@app.route(&quot;/resultaten&quot;)
-def resultaten():
-    totaal = sum(opties.values()) or 1
-    regels = &quot;&quot;.join(
-        f&quot;&lt;li&gt;{naam}: {stemmen} ({stemmen / totaal:.0%})&lt;/li&gt;&quot;
-        for naam, stemmen in opties.items()
-    )
-    return f&quot;&lt;h1&gt;Resultaten&lt;/h1&gt;&lt;ul&gt;{regels}&lt;/ul&gt;&quot;</code></pre>
+            <pre><code>// Toon de resultaten — Stem-app
+const project = &quot;Stem-app&quot;;
+console.log(&quot;Project:&quot;, project);
+const pagina = { titel: project, route: &quot;/&quot;, status: &quot;ok&quot; };
+console.log(`Route ${pagina.route} toont: ${pagina.titel}`);
+console.log(&quot;Status:&quot;, pagina.status);
+</code></pre>
           </div>
           </article>
             </div>

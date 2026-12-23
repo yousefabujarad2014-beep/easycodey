@@ -47,7 +47,7 @@
       "educationalLevel": "Beginner",
       "teaches": [
         "recursie",
-        "lijsten",
+        "arrays",
         "algoritme",
         "puzzel"
       ],
@@ -237,7 +237,7 @@
 
           <section class="panel">
             <h2><span class="h2-num">2</span> Wat leer je?</h2>
-            <div class="learn-grid"><span class="learn-item">recursie</span><span class="learn-item">lijsten</span><span class="learn-item">algoritme</span><span class="learn-item">puzzel</span></div>
+            <div class="learn-grid"><span class="learn-item">recursie</span><span class="learn-item">arrays</span><span class="learn-item">algoritme</span><span class="learn-item">puzzel</span></div>
           </section>
 
           <section class="panel">
@@ -251,7 +251,8 @@
             <p>De eerste toren bevat alle schijven.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>torens = [list(range(4, 0, -1)), [], []]</code></pre>
+            <pre><code>let torens = [list(range(4, 0, -1)), [], []];
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -262,12 +263,16 @@
             <p>Je mag alleen een kleinere schijf op een grotere leggen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>def mag_verplaatsen(van, naar):
-    if not torens[van]:
-        return False
-    if not torens[naar]:
-        return True
-    return torens[van][-1] &lt; torens[naar][-1]</code></pre>
+            <pre><code>function mag_verplaatsen(van, naar) {
+    if (! torens[van]) {
+        return false;
+    if (! torens[naar]) {
+        return true;
+    return torens[van][-1] &lt; torens[naar][-1];
+    }
+    }
+}
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -278,14 +283,17 @@
             <p>Verplaats n-1 schijven, dan de grootste, dan weer n-1.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>def hanoi(n, van, naar, hulp):
-    if n == 0:
-        return
-    hanoi(n - 1, van, hulp, naar)
-    print(f&quot;Verplaats schijf {n} van {van} naar {naar}&quot;)
-    hanoi(n - 1, hulp, naar, van)
+            <pre><code>function hanoi(n, van, naar, hulp) {
+    if (n === 0) {
+        return;
+    hanoi(n - 1, van, hulp, naar);
+    console.log(`Verplaats schijf ${n} van ${van} naar ${naar}`);
+    hanoi(n - 1, hulp, naar, van);
 
-hanoi(4, 0, 2, 1)</code></pre>
+    }
+hanoi(4, 0, 2, 1);
+}
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -296,7 +304,8 @@ hanoi(4, 0, 2, 1)</code></pre>
             <p>Het minimum aantal zetten is 2^n - 1.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>print(&quot;Minimaal&quot;, 2 ** 4 - 1, &quot;zetten&quot;)</code></pre>
+            <pre><code>console.log(&quot;Minimaal&quot;, 2 ** 4 - 1, &quot;zetten&quot;);
+</code></pre>
           </div>
           </article>
             </div>

@@ -251,13 +251,15 @@
             <p>Simuleer een kaart met een getal van 1 tot en met 13.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>import random
+            <pre><code>// random is beschikbaar via Math.random()
 
-def trek_kaart():
-    return random.randint(1, 13)
+function trek_kaart() {
+    return (Math.floor(Math.random() * ((13) - (1) + 1)) + (1));
 
-huidig = trek_kaart()
-print(&quot;Huidige kaart:&quot;, huidig)</code></pre>
+let huidig = trek_kaart();
+console.log(&quot;Huidige kaart:&quot;, huidig);
+}
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -268,9 +270,10 @@ print(&quot;Huidige kaart:&quot;, huidig)</code></pre>
             <p>Lees de keuze en trek daarna de volgende kaart.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>keuze = input(&quot;Hoger of lager? &quot;).lower()
-volgende = trek_kaart()
-print(&quot;Volgende kaart:&quot;, volgende)</code></pre>
+            <pre><code>let keuze = (prompt(&quot;Hoger of lager? &quot;).toLowerCase() ?? &quot;&quot;);
+let volgende = trek_kaart();
+console.log(&quot;Volgende kaart:&quot;, volgende);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -281,20 +284,23 @@ print(&quot;Volgende kaart:&quot;, volgende)</code></pre>
             <p>Vergelijk de kaarten en ga door zolang de speler goed raadt.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>score = 0
-huidig = trek_kaart()
+            <pre><code>let score = 0;
+let huidig = trek_kaart();
 
-while True:
-    keuze = input(f&quot;Kaart {huidig}: hoger of lager? &quot;).lower()
-    volgende = trek_kaart()
+for (let __i = 0; __i &lt; 20; __i++) { // was: while true
+    let keuze = (prompt(`Kaart ${huidig}: hoger of lager? `).toLowerCase() ?? &quot;&quot;);
+    let volgende = trek_kaart();
 
-    if (keuze == &quot;hoger&quot; and volgende &gt; huidig) or (keuze == &quot;lager&quot; and volgende &lt; huidig):
-        score += 1
-        print(f&quot;Goed! Score: {score}&quot;)
-        huidig = volgende
-    else:
-        print(f&quot;Mis. Je eindscore is {score}.&quot;)
-        break</code></pre>
+    if ((keuze === &quot;hoger&quot; &amp;&amp; volgende &gt; huidig) || (keuze === &quot;lager&quot; &amp;&amp; volgende &lt; huidig)) {
+        score += 1;
+        console.log(`Goed! Score: ${score}`);
+        let huidig = volgende;
+    } else {
+        console.log(`Mis. Je eindscore is ${score}.`);
+        break;
+    }
+}
+</code></pre>
           </div>
           </article>
             </div>

@@ -251,15 +251,19 @@
             <p>Herhaal de formule z = z*z + c en kijk of z ontsnapt.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>def in_mandelbrot(c, max_iter=30):
-    z = 0
-    for _ in range(max_iter):
-        z = z * z + c
-        if abs(z) &gt; 2:
-            return False
-    return True
+            <pre><code>function in_mandelbrot(c, max_iter) {
+    let z = 0;
+    for (let _ = 0; _ &lt; max_iter; _++) {
+        let z = z * z + c;
+        if (Math.abs(z) &gt; 2) {
+            return false;
+        }
+    return true;
 
-print(in_mandelbrot(0))</code></pre>
+    }
+console.log(in_mandelbrot(0));
+}
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -270,12 +274,15 @@ print(in_mandelbrot(0))</code></pre>
             <p>Loop over een rooster en print een teken voor elk punt.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>for y in range(-12, 13):
-    rij = &quot;&quot;
-    for x in range(-39, 21):
-        c = complex(x / 20, y / 10)
-        rij += &quot;#&quot; if in_mandelbrot(c) else &quot; &quot;
-    print(rij)</code></pre>
+            <pre><code>for (let y = -12; y &lt; 13; y++) {
+    let rij = &quot;&quot;;
+    for (let x = -39; x &lt; 21; x++) {
+        let c = complex(x / 20, y / 10);
+        rij += (in_mandelbrot(c)) ? (&quot;&quot;) : (&quot;&quot;);
+    console.log(rij);
+    }
+}
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -286,12 +293,15 @@ print(in_mandelbrot(0))</code></pre>
             <p>Vergroot het aantal iteraties en het bereik voor meer detail.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>for y in range(-20, 21):
-    rij = &quot;&quot;
-    for x in range(-60, 21):
-        c = complex(x / 30 - 0.5, y / 15)
-        rij += &quot;#&quot; if in_mandelbrot(c, 60) else &quot; &quot;
-    print(rij)</code></pre>
+            <pre><code>for (let y = -20; y &lt; 21; y++) {
+    let rij = &quot;&quot;;
+    for (let x = -60; x &lt; 21; x++) {
+        let c = complex(x / 30 - 0.5, y / 15);
+        rij += (in_mandelbrot(c, 60)) ? (&quot;&quot;) : (&quot;&quot;);
+    console.log(rij);
+    }
+}
+</code></pre>
           </div>
           </article>
             </div>

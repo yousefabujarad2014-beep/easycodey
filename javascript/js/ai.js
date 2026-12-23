@@ -137,7 +137,7 @@ export function renderMarkdown(value) {
     parts.push({ type: "text", value: source.slice(lastIndex, match.index) });
     parts.push({
       type: "code",
-      language: match[1].trim() || "python",
+      language: match[1].trim() || "javascript",
       value: match[2].replace(/\n$/, "")
     });
     lastIndex = pattern.lastIndex;
@@ -506,157 +506,134 @@ export function guessCategory(topic) {
 
 const GLOSSARY = [
   {
-    match: /(f-?string|format string)/,
-    title: "Een f-string",
-    text: "Een f-string is een tekst waarin je variabelen tussen accolades zet. Python vult ze meteen in. Zet een **f** voor de aanhalingstekens.",
-    code: `naam = "Yousef"\nleeftijd = 11\nprint(f"Hallo {naam}, je bent {leeftijd} jaar.")`
+    match: /(template literal|backtick|template string)/,
+    title: "Een template literal",
+    text: "Een template literal is een tekst met backticks waarin je variabelen tussen ${...} zet. JavaScript vult ze meteen in.",
+    code: `const naam = "Yousef";
+const leeftijd = 11;
+console.log(\`Hallo \${naam}, je bent \${leeftijd} jaar.\`);`
   },
   {
-    match: /(lijst|list)/,
-    title: "Een lijst",
-    text: "Een lijst bewaart meerdere waarden in volgorde. Je maakt er een met vierkante haken. De eerste plek is **0**, niet 1.",
-    code: `kleuren = ["rood", "groen", "blauw"]\nprint(kleuren[0])      # rood\nkleuren.append("geel")  # toevoegen\nprint(len(kleuren))     # 4`
+    match: /(array|lijst)/,
+    title: "Een array",
+    text: "Een array bewaart meerdere waarden in volgorde. Je maakt er een met vierkante haken. De eerste plek is 0, niet 1.",
+    code: `const kleuren = ["rood", "groen", "blauw"];
+console.log(kleuren[0]); // rood
+kleuren.push("geel");
+console.log(kleuren.length); // 4`
   },
   {
-    match: /(dictionary|dict\b)/,
-    title: "Een dictionary",
-    text: "Een dictionary bewaart paren van sleutel en waarde. Je zoekt op met de sleutel, niet met een nummer.",
-    code: `leerling = {"naam": "Yousef", "niveau": "Beginner"}\nprint(leerling["naam"])\nleerling["niveau"] = "Gemiddeld"`
+    match: /(object|dict\b)/,
+    title: "Een object",
+    text: "Een object bewaart paren van naam en waarde. Je leest een waarde met een punt of met vierkante haken.",
+    code: `const leerling = { naam: "Yousef", niveau: "Beginner" };
+console.log(leerling.naam);
+leerling.niveau = "Gemiddeld";`
   },
   {
-    match: /(functie|def\b)/,
+    match: /(functie|function\b)/,
     title: "Een functie",
-    text: "Een functie is een blokje code met een naam. Je schrijft het één keer en kunt het daarna steeds opnieuw gebruiken.",
-    code: `def begroet(naam):\n    return f"Hallo {naam}!"\n\nprint(begroet("Yousef"))`
+    text: "Een functie is een blokje code met een naam. Je schrijft het een keer en kunt het daarna steeds opnieuw gebruiken.",
+    code: `function begroet(naam) {
+  return \`Hallo \${naam}!\`;
+}
+
+console.log(begroet("Yousef"));`
   },
   {
     match: /(for-?loop|for\b|loop)/,
     title: "Een for-loop",
-    text: "Een for-loop herhaalt code voor elk item in een lijst of reeks. Zo hoef je niet steeds hetzelfde te typen.",
-    code: `for kleur in ["rood", "groen", "blauw"]:\n    print(kleur)\n\nfor getal in range(1, 4):\n    print(getal)`
+    text: "Een for-loop herhaalt code. Je kunt tellen met een index of door een array lopen met for...of.",
+    code: `for (const kleur of ["rood", "groen", "blauw"]) {
+  console.log(kleur);
+}
+
+for (let getal = 1; getal <= 3; getal++) {
+  console.log(getal);
+}`
   },
   {
     match: /(while\b)/,
     title: "Een while-loop",
-    text: "Een while-loop blijft herhalen zolang de voorwaarde waar is. Zorg dat de voorwaarde ooit onwaar wordt, anders blijft het programma hangen.",
-    code: `teller = 0\nwhile teller < 3:\n    print(teller)\n    teller += 1`
+    text: "Een while-loop blijft herhalen zolang de voorwaarde waar is. Zorg dat de voorwaarde ooit onwaar wordt.",
+    code: `let teller = 0;
+while (teller < 3) {
+  console.log(teller);
+  teller += 1;
+}`
   },
   {
     match: /(if\b|else\b|conditie|voorwaarde)/,
     title: "Een if-conditie",
-    text: "Met if kies je wat er gebeurt. De code achter if moet waar of onwaar zijn. Vergeet de dubbele punt niet.",
-    code: `cijfer = 14\nif cijfer >= 10:\n    print("Geslaagd")\nelse:\n    print("Nog even oefenen")`
+    text: "Met if kies je wat er gebeurt. De voorwaarde staat tussen haakjes en de code staat in accolades.",
+    code: `const cijfer = 14;
+if (cijfer >= 10) {
+  console.log("Geslaagd");
+} else {
+  console.log("Nog even oefenen");
+}`
   },
   {
-    match: /(variabele|variable)/,
+    match: /(variabele|let\b|const\b|variable)/,
     title: "Een variabele",
-    text: "Een variabele is een naam voor een waarde. Je maakt hem met een =-teken. Daarna kun je de waarde gebruiken of veranderen.",
-    code: `naam = "Yousef"\npunten = 10\npunten = punten + 5`
+    text: "Een variabele is een naam voor een waarde. Gebruik const als de waarde niet verandert en let als dat wel mag.",
+    code: `const naam = "Yousef";
+let punten = 10;
+punten = punten + 5;
+console.log(naam, punten);`
   },
   {
-    match: /(string|tekst)/,
-    title: "Een string",
-    text: "Een string is tekst tussen aanhalingstekens. Je kunt stukken tekst aan elkaar plakken met + of met een f-string.",
-    code: `voornaam = "Yousef"\nachternaam = "Abujarad"\nprint(voornaam + " " + achternaam)`
-  },
-  {
-    match: /(input\b)/,
-    title: "input()",
-    text: "Met input() vraag je iets aan de gebruiker. Het antwoord is altijd tekst. Wil je een getal, zet er dan int() of float() omheen.",
-    code: `naam = input("Hoe heet je? ")\nleeftijd = int(input("Hoe oud ben je? "))\nprint(f"Hallo {naam}, je bent {leeftijd}.")`
-  },
-  {
-    match: /(print\b)/,
-    title: "print()",
-    text: "Met print() laat je iets zien in de uitvoer. Je kunt meerdere dingen met een komma scheiden.",
-    code: `print("Hallo")\nprint("Ik ben", 11, "jaar")`
-  },
-  {
-    match: /(import|module|bibliotheek)/,
-    title: "Importeren",
-    text: "Met import gebruik je code die al in Python zit of die je hebt geïnstalleerd. Zet imports altijd bovenaan je bestand.",
-    code: `import random\n\nprint(random.randint(1, 6))`
-  },
-  {
-    match: /(try|except|fout afvangen)/,
-    title: "try en except",
-    text: "Met try en except vang je een fout op, zodat je programma niet stopt. Zet alleen de code die kan mislukken in het try-blok.",
-    code: `try:\n    getal = int(input("Getal: "))\n    print(10 / getal)\nexcept ValueError:\n    print("Dat is geen getal.")\nexcept ZeroDivisionError:\n    print("Delen door nul kan niet.")`
-  },
-  {
-    match: /(klasse|class\b|object)/,
-    title: "Een klasse",
-    text: "Een klasse is een soort mal voor objecten. Je maakt er een object mee en dat object heeft eigenschappen en functies.",
-    code: `class Hond:\n    def __init__(self, naam):\n        self.naam = naam\n\n    def blaf(self):\n        print(f"{self.naam} zegt woef!")\n\nhond = Hond("Max")\nhond.blaf()`
+    match: /(console\.log|loggen)/,
+    title: "console.log()",
+    text: "Met console.log() toon je iets in de uitvoer. Handig om te zien wat je code doet.",
+    code: `console.log("Hallo");
+console.log("Ik ben", 11, "jaar");`
   }
 ];
 
 const ERROR_HELP = [
   {
-    match: /nameerror/i,
-    title: "NameError",
-    text: "Python kent een naam niet. Meestal is de variabele nog niet gemaakt, staat er een typfout, of gebruik je hem vóór de regel waarin je hem maakt.",
-    code: `# Fout:\nprint(kleur)\n\n# Goed:\nkleur = "rood"\nprint(kleur)`
+    match: /(referenceerror|is not defined|niet gedefinieerd)/,
+    title: "Naam niet gevonden (ReferenceError)",
+    text: "JavaScript kent deze naam nog niet. Meestal is er een typfout of is de variabele nog niet gemaakt.",
+    code: `// Fout:
+console.log(kleur);
+
+// Goed:
+const kleur = "rood";
+console.log(kleur);`
   },
   {
-    match: /syntaxerror/i,
-    title: "SyntaxError",
-    text: "Er staat iets in de code dat Python niet kan lezen. Kijk naar de regel die genoemd wordt en naar de regel erboven. Meestal ontbreekt een dubbele punt, haakje of aanhalingsteken.",
-    code: `# Fout: dubbele punt ontbreekt\nif 5 > 3\n    print("ja")\n\n# Goed:\nif 5 > 3:\n    print("ja")`
+    match: /(syntaxerror|unexpected token|onverwacht teken)/,
+    title: "Syntax-fout (SyntaxError)",
+    text: "JavaScript kan deze regel niet lezen. Vaak ontbreekt een haakje, accolade, komma of aanhalingsteken.",
+    code: `// Fout:
+if (5 > 3 {
+  console.log("ja");
+}
+
+// Goed:
+if (5 > 3) {
+  console.log("ja");
+}`
   },
   {
-    match: /indentationerror/i,
-    title: "IndentationError",
-    text: "De inspringing klopt niet. Gebruik altijd 4 spaties per niveau en meng geen tabs met spaties. Regels die bij een if, for of def horen, moeten inspringen.",
-    code: `for i in range(3):\n    print(i)   # 4 spaties inspringen`
+    match: /(typeerror|is not a function|cannot read)/,
+    title: "Verkeerd type gebruikt (TypeError)",
+    text: "Je gebruikt een waarde op een manier die niet past. Controleer wat de waarde echt is met console.log().",
+    code: `const tekst = "hallo";
+console.log(typeof tekst);
+console.log(tekst.toUpperCase());`
   },
   {
-    match: /typeerror/i,
-    title: "TypeError",
-    text: "Je gebruikt een waarde van het verkeerde soort. Bijvoorbeeld tekst en een getal optellen. Maak ze eerst hetzelfde type met str() of int().",
-    code: `leeftijd = "11"\nprint("Ik ben " + leeftijd)   # tekst + tekst\nprint(int(leeftijd) + 1)      # getal + getal`
-  },
-  {
-    match: /valueerror/i,
-    title: "ValueError",
-    text: "Het soort waarde klopt, maar de inhoud niet. Bijvoorbeeld int(\"abc\"). Controleer wat de gebruiker invult of vang de fout op.",
-    code: `tekst = "abc"\ntry:\n    getal = int(tekst)\nexcept ValueError:\n    print("Dat is geen getal.")`
-  },
-  {
-    match: /modulenotfounderror|importerror/i,
-    title: "ModuleNotFoundError",
-    text: "Python vindt een module niet. Controleer de spelling en of je de module hebt geïnstalleerd met pip. Gebruik bij voorkeur de standaardbibliotheek.",
-    code: `# In de terminal:\n# pip install requests\n\nimport requests   # daarna werkt dit`
-  },
-  {
-    match: /indexerror/i,
-    title: "IndexError",
-    text: "Je vraagt een plek in een lijst die niet bestaat. Een lijst met 3 items heeft de plekken 0, 1 en 2.",
-    code: `kleuren = ["rood", "groen", "blauw"]\nprint(kleuren[2])   # blauw\nprint(len(kleuren)) # 3`
-  },
-  {
-    match: /keyerror/i,
-    title: "KeyError",
-    text: "Je zoekt een sleutel op die niet in de dictionary staat. Controleer de spelling of gebruik .get() met een standaardwaarde.",
-    code: `leerling = {"naam": "Yousef"}\nprint(leerling.get("niveau", "onbekend"))`
-  },
-  {
-    match: /attributeerror/i,
-    title: "AttributeError",
-    text: "Je gebruikt een functie die niet bij dat type hoort. Bijvoorbeeld .append() op een tekst in plaats van op een lijst.",
-    code: `lijst = []\nlijst.append("item")   # werkt\n# "tekst".append("x")  # geeft AttributeError`
-  },
-  {
-    match: /zerodivisionerror/i,
-    title: "ZeroDivisionError",
-    text: "Je deelt door nul. Dat kan niet. Controleer de deler voordat je deelt.",
-    code: `getal = 0\nif getal != 0:\n    print(10 / getal)\nelse:\n    print("Delen door nul kan niet.")`
-  },
-  {
-    match: /filenotfounderror/i,
-    title: "FileNotFoundError",
-    text: "Het bestand staat niet op de plek die je opgeeft. Controleer de naam, de map en of je het bestand eerst hebt gemaakt.",
-    code: `import os\n\nprint(os.getcwd())      # waar zoekt Python?\nprint(os.listdir("."))  # wat staat er?`
+    match: /(rangeerror|maximum call stack|oneindige)/,
+    title: "Te veel herhaling (RangeError / lus)",
+    text: "Een lus of functie stopt niet op tijd. Controleer de voorwaarde en zorg dat de waarde elke ronde verandert.",
+    code: `let teller = 0;
+while (teller < 3) {
+  console.log(teller);
+  teller += 1;
+}`
   }
 ];
 
@@ -684,12 +661,12 @@ ${step.text}
 
 ${why ? "De belangrijkste regel" : "Zo ziet de code eruit"}:
 
-\`\`\`python
+\`\`\`javascript
 ${step.code || "# Deze stap heeft geen codevoorbeeld."}
 \`\`\`
 
 ### Probeer dit nu
-1. Voer de code uit in de **Python-ruimte**.
+1. Voer de code uit in de **JavaScript-ruimte**.
 2. Verander één getal of één woord.
 3. Kijk wat er verandert in de uitvoer. Dat is hoe je begrijpt wat de regel doet.
 
@@ -703,7 +680,7 @@ function offlineErrorReply(question) {
 
 ${found.text}
 
-\`\`\`python
+\`\`\`javascript
 ${found.code}
 \`\`\`
 
@@ -719,12 +696,12 @@ Een foutmelding is een aanwijzing, geen ramp. Doe dit in deze volgorde:
 
 1. **Lees de laatste regel.** Daar staat het soort fout, bijvoorbeeld NameError of TypeError.
 2. **Kijk naar het regelnummer** erboven. Daar ging het mis.
-3. **Print tussenresultaten** met \`print()\` vlak voor die regel.
+3. **Print tussenresultaten** met \`console.log()\` vlak voor die regel.
 4. **Maak het klein.** Haal code weg tot de fout verdwijnt, dan weet je waar het zit.
 
-\`\`\`python
-# Handig om te zien wat een waarde echt is:
-print(type(mijn_waarde), repr(mijn_waarde))
+\`\`\`javascript
+// Handig om te zien wat een waarde echt is:
+console.log(typeof mijnWaarde, mijnWaarde)
 \`\`\`
 
 **Volgende stap:** plak je code en de volledige foutmelding hier.${offlineNote()}`;
@@ -737,7 +714,7 @@ function offlineConceptReply(question) {
 
 ${found.text}
 
-\`\`\`python
+\`\`\`javascript
 ${found.code}
 \`\`\`
 
@@ -751,7 +728,7 @@ function offlineSmallTalkReply(question) {
   if (!text) return null;
 
   if (/^(hoi|hallo|hey|hi|hello|goedemorgen|goedemiddag|goedenavond|dag)\b/.test(text)) {
-    return "Hoi! 👋 Leuk dat je er bent. Ik kan even meepraten, of meekijken met je Python-project.";
+    return "Hoi! 👋 Leuk dat je er bent. Ik kan even meepraten, of meekijken met je JavaScript-project.";
   }
 
   if (/(dank|bedankt|thanks|merci)/.test(text)) {
@@ -763,7 +740,7 @@ function offlineSmallTalkReply(question) {
   }
 
   if (/(wie ben je|wat ben je|wat kun je|wat doe je)/.test(text)) {
-    return "Ik ben EasyCoach, je gratis Python-coach in EasyCodey. Ik kan uitleg geven, meekijken met je code en ook gewoon even chatten.";
+    return "Ik ben EasyCoach, je gratis JavaScript-coach in EasyCodey. Ik kan uitleg geven, meekijken met je code en ook gewoon even chatten.";
   }
 
   if (/(tot ziens|tot later|doei|bye|ciao)/.test(text)) {
@@ -825,11 +802,11 @@ Programmeren is stapjes geven aan de computer. Ik leg het graag zo klein mogelij
 
 Je kunt me van alles vragen. Ik antwoord eerst in gewone taal en geef alleen code als die echt helpt.
 
-Vertel me kort wat je bezig bent: een vraag over Python, je project, of een foutmelding. Ik kijk mee en geef een kleine volgende stap als die nodig is.${offlineNote()}`;
+Vertel me kort wat je bezig bent: een vraag over JavaScript, je project, of een foutmelding. Ik kijk mee en geef een kleine volgende stap als die nodig is.${offlineNote()}`;
 }
 
 export function buildProjectRequest({ topic, level, time, category }) {
-  return `Maak een compleet Python-projectidee.
+  return `Maak een compleet JavaScript-projectidee.
 
 Onderwerp: ${topic || "een verrassend beginnersproject"}
 Niveau: ${level || "Beginner"}
@@ -850,7 +827,7 @@ Antwoord met ALLEEN geldige JSON, zonder markdown of uitleg eromheen. Gebruik ex
     {
       "title": "titel van de stap",
       "text": "uitleg in 1-3 zinnen",
-      "code": "werkende Python-code als tekst met \\n voor nieuwe regels"
+      "code": "werkende JavaScript-code als tekst met \\n voor nieuwe regels"
     }
   ],
   "tips": ["tip 1", "tip 2"]
@@ -859,84 +836,95 @@ Antwoord met ALLEEN geldige JSON, zonder markdown of uitleg eromheen. Gebruik ex
 Regels:
 - Nederlands.
 - Minimaal 3 en maximaal 5 stappen.
-- Elke stap bevat echte, uitvoerbare Python-code.
+- Elke stap bevat echte, uitvoerbare JavaScript-code.
 - Geen externe API-sleutels of betaalde diensten vereisen.
 - Houd het project haalbaar binnen de opgegeven tijd.`;
 }
 
 export function offlineGenerateIdea({ topic, level, time, category }) {
   const cleanTopic = String(topic || "").trim() || "mijn eigen project";
-  const title = `${capitalize(cleanTopic)} in Python`;
+  const title = `${capitalize(cleanTopic)} in JavaScript`;
   const chosenCategory = category || guessCategory(cleanTopic);
   const finalLevel = ["Beginner", "Gemiddeld", "Gevorderd"].includes(level) ? level : "Beginner";
 
   return {
     title,
-    emoji: "🧪",
+    emoji: "✨",
     category: chosenCategory,
     level: finalLevel,
     time: time || "45 min",
-    summary: `Een klein, werkend Python-project rond "${cleanTopic}".`,
-    description: `Je bouwt stap voor stap een programma rond "${cleanTopic}". Je begint met een eenvoudige gegevensstructuur, voegt daarna invoer en acties toe en sluit af met opslag en foutafhandeling.`,
-    learn: ["functies", "lijsten", "while", "json"],
+    summary: `Een klein, werkend JavaScript-project rond "${cleanTopic}".`,
+    description: `Je bouwt stap voor stap een programma rond "${cleanTopic}". Je begint met een eenvoudige gegevensstructuur, voegt daarna acties toe en sluit af met een duidelijke uitvoer.`,
+    learn: ["functies", "arrays", "loops", "objecten"],
     steps: [
       {
         title: "Zet je gegevens klaar",
-        text: `Bedenk welke gegevens het project nodig heeft. We bewaren alles in een lijst met dictionaries, zodat je het later makkelijk kunt uitbreiden.`,
-        code: `# Project: ${cleanTopic}
-items = []
+        text: `Bedenk welke gegevens het project nodig heeft. We bewaren alles in een array met objecten, zodat je het later makkelijk kunt uitbreiden.`,
+        code: `// Project: ${cleanTopic}
+const items = [];
 
-def toon_items():
-    if not items:
-        print("Nog niets opgeslagen.")
-        return
+function toonItems() {
+  if (items.length === 0) {
+    console.log("Nog niets opgeslagen.");
+    return;
+  }
+  for (let i = 0; i < items.length; i++) {
+    console.log(\`${i + 1}. ${items[i].naam}\`);
+  }
+}
 
-    for nummer, item in enumerate(items, start=1):
-        print(f"{nummer}. {item['naam']}")`
+toonItems();`
       },
       {
         title: "Voeg een actie toe",
         text: "Een functie houdt de code overzichtelijk. Deze functie voegt een nieuw item toe en controleert meteen of de invoer niet leeg is.",
-        code: `def voeg_toe(naam):
-    naam = naam.strip()
-    if not naam:
-        print("Naam mag niet leeg zijn.")
-        return
+        code: `function voegToe(naam) {
+  const schoon = String(naam).trim();
+  if (!schoon) {
+    console.log("Naam mag niet leeg zijn.");
+    return;
+  }
+  items.push({ naam: schoon, klaar: false });
+  console.log(\`Toegevoegd: ${schoon}\`);
+}
 
-    items.append({"naam": naam, "klaar": False})
-    print(f"Toegevoegd: {naam}")`
+voegToe("Eerste item");
+voegToe("Tweede item");
+toonItems();`
       },
       {
-        title: "Bouw een eenvoudig menu",
-        text: "Met een while-loop blijft het programma draaien. De gebruiker kiest een nummer en jij roept de juiste functie aan.",
-        code: `while True:
-    print("\\n1. Tonen  2. Toevoegen  3. Stoppen")
-    keuze = input("Keuze: ").strip()
-
-    if keuze == "1":
-        toon_items()
-    elif keuze == "2":
-        voeg_toe(input("Naam: "))
-    elif keuze == "3":
-        break
-    else:
-        print("Kies 1, 2 of 3.")`
+        title: "Bouw een eenvoudige menu",
+        text: "Met een lus en keuzes bepaal je wat het programma doet. Hier simuleren we keuzes met een array, zodat je het meteen kunt uitproberen.",
+        code: `const keuzes = ["1", "3"];
+for (const keuze of keuzes) {
+  console.log("\\n1. Tonen  2. Toevoegen  3. Stoppen");
+  console.log("Keuze:", keuze);
+  if (keuze === "1") toonItems();
+  else if (keuze === "2") voegToe("Nieuw item");
+  else if (keuze === "3") { console.log("Tot ziens!"); break; }
+  else console.log("Kies 1, 2 of 3.");
+}`
       },
       {
-        title: "Bewaar je gegevens",
-        text: "Met json sla je de lijst op in een bestand. Bij een volgend bezoek kun je de gegevens weer inladen.",
-        code: `import json
+        title: "Maak het compleet",
+        text: "Controleer of alles werkt en voeg een kleine verbetering toe, zoals tellen hoeveel items klaar zijn.",
+        code: `function telKlaar() {
+  let aantal = 0;
+  for (const item of items) {
+    if (item.klaar) aantal += 1;
+  }
+  return aantal;
+}
 
-with open("data.json", "w", encoding="utf-8") as bestand:
-    json.dump(items, bestand, ensure_ascii=False, indent=2)
-
-print("Opgeslagen in data.json")`
+if (items[0]) items[0].klaar = true;
+console.log("Klaar:", telKlaar(), "van", items.length);
+console.log("Project klaar!");`
       }
     ],
     tips: [
       "Test eerst met twee of drie items voordat je verder uitbreidt.",
-      "Voeg try/except toe rond json.load() voor het geval het bestand nog niet bestaat.",
-      "Maak de menutekst pas mooi als de kern werkt."
+      "Gebruik console.log() om tussenresultaten te controleren als iets niet klopt.",
+      "Maak de tekst pas mooi als de kern werkt."
     ],
     next: []
   };

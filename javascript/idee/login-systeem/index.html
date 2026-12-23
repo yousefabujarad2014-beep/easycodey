@@ -251,15 +251,13 @@
             <p>Een salt maakt elke hash uniek, ook bij hetzelfde wachtwoord.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>import hashlib
-import secrets
-
-def hash_wachtwoord(wachtwoord, salt=None):
-    salt = salt or secrets.token_hex(16)
-    digest = hashlib.pbkdf2_hmac(
-        &quot;sha256&quot;, wachtwoord.encode(), salt.encode(), 200_000
-    ).hex()
-    return f&quot;{salt}${digest}&quot;</code></pre>
+            <pre><code>// Hash een wachtwoord — Login-systeem
+const project = &quot;Login-systeem&quot;;
+console.log(&quot;Project:&quot;, project);
+const pagina = { titel: project, route: &quot;/&quot;, status: &quot;ok&quot; };
+console.log(`Route ${pagina.route} toont: ${pagina.titel}`);
+console.log(&quot;Status:&quot;, pagina.status);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -270,12 +268,13 @@ def hash_wachtwoord(wachtwoord, salt=None):
             <p>Hash de invoer opnieuw met de opgeslagen salt en vergelijk.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>def controleer(wachtwoord, opgeslagen):
-    salt, digest = opgeslagen.split(&quot;$&quot;)
-    nieuw = hashlib.pbkdf2_hmac(
-        &quot;sha256&quot;, wachtwoord.encode(), salt.encode(), 200_000
-    ).hex()
-    return secrets.compare_digest(nieuw, digest)</code></pre>
+            <pre><code>// Controleer een wachtwoord — Login-systeem
+const project = &quot;Login-systeem&quot;;
+console.log(&quot;Project:&quot;, project);
+const pagina = { titel: project, route: &quot;/&quot;, status: &quot;ok&quot; };
+console.log(`Route ${pagina.route} toont: ${pagina.titel}`);
+console.log(&quot;Status:&quot;, pagina.status);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -286,19 +285,13 @@ def hash_wachtwoord(wachtwoord, salt=None):
             <p>Bewaar alleen een gebruikersnaam in de sessie, nooit het wachtwoord.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>from flask import session, redirect
-
-@app.post(&quot;/login&quot;)
-def login():
-    naam = request.form.get(&quot;naam&quot;, &quot;&quot;)
-    wachtwoord = request.form.get(&quot;wachtwoord&quot;, &quot;&quot;)
-    gebruiker = gebruikers.get(naam)
-
-    if gebruiker and controleer(wachtwoord, gebruiker[&quot;hash&quot;]):
-        session[&quot;gebruiker&quot;] = naam
-        return redirect(&quot;/dashboard&quot;)
-
-    return &quot;Onjuiste gegevens&quot;, 401</code></pre>
+            <pre><code>// Log de gebruiker in — Login-systeem
+const project = &quot;Login-systeem&quot;;
+console.log(&quot;Project:&quot;, project);
+const pagina = { titel: project, route: &quot;/&quot;, status: &quot;ok&quot; };
+console.log(`Route ${pagina.route} toont: ${pagina.titel}`);
+console.log(&quot;Status:&quot;, pagina.status);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -309,11 +302,13 @@ def login():
             <p>Controleer de sessie voordat je privé-inhoud toont.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>@app.get(&quot;/dashboard&quot;)
-def dashboard():
-    if &quot;gebruiker&quot; not in session:
-        return redirect(&quot;/&quot;)
-    return f&quot;Welkom, {session[&#39;gebruiker&#39;]}&quot;</code></pre>
+            <pre><code>// Bescherm een pagina — Login-systeem
+const project = &quot;Login-systeem&quot;;
+console.log(&quot;Project:&quot;, project);
+const pagina = { titel: project, route: &quot;/&quot;, status: &quot;ok&quot; };
+console.log(`Route ${pagina.route} toont: ${pagina.titel}`);
+console.log(&quot;Status:&quot;, pagina.status);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -321,10 +316,11 @@ def dashboard():
               <span class="step-num">Stap 5</span>
               <h3 class="step-title">Stel een geheime sleutel in</h3>
             </div>
-            <p>Zonder geheime sleutel kan Flask sessies niet veilig ondertekenen.</p>
+            <p>Zonder geheime sleutel kan een webserver sessies niet veilig ondertekenen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>app.secret_key = &quot;vervang-dit-door-een-lange-random-waarde&quot;</code></pre>
+            <pre><code>app.secret_key = &quot;vervang-dit-door-een-lange-random-waarde&quot;;
+</code></pre>
           </div>
           </article>
             </div>

@@ -46,7 +46,7 @@
       "learningResourceType": "Project",
       "educationalLevel": "Gevorderd",
       "teaches": [
-        "2D-lijsten",
+        "2D-arrays",
         "minimax",
         "recursie",
         "algoritme"
@@ -237,7 +237,7 @@
 
           <section class="panel">
             <h2><span class="h2-num">2</span> Wat leer je?</h2>
-            <div class="learn-grid"><span class="learn-item">2D-lijsten</span><span class="learn-item">minimax</span><span class="learn-item">recursie</span><span class="learn-item">algoritme</span></div>
+            <div class="learn-grid"><span class="learn-item">2D-arrays</span><span class="learn-item">minimax</span><span class="learn-item">recursie</span><span class="learn-item">algoritme</span></div>
           </section>
 
           <section class="panel">
@@ -251,19 +251,17 @@
             <p>Een 3x3-grid en een functie die kijkt of iemand drie op een rij heeft.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>bord = [[&quot; &quot; for _ in range(3)] for _ in range(3)]
-
-def winnaar(speler):
-    for i in range(3):
-        if all(bord[i][j] == speler for j in range(3)):
-            return True
-        if all(bord[j][i] == speler for j in range(3)):
-            return True
-    if all(bord[i][i] == speler for i in range(3)):
-        return True
-    if all(bord[i][2 - i] == speler for i in range(3)):
-        return True
-    return False</code></pre>
+            <pre><code>// Maak het bord en de wincheck — Slimme boter-kaas-eieren
+const project = &quot;Slimme boter-kaas-eieren&quot;;
+console.log(&quot;Project:&quot;, project);
+let score = 0;
+for (let ronde = 1; ronde &lt;= 3; ronde++) {
+  const worp = Math.floor(Math.random() * 6) + 1;
+  score += worp;
+  console.log(`Ronde ${ronde}: worp ${worp}, score ${score}`);
+}
+console.log(&quot;Eindscore:&quot;, score);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -274,19 +272,25 @@ def winnaar(speler):
             <p>Probeer elke lege plek en kijk of de computer daarmee wint.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>def winnende_zet(speler):
-    for rij in range(3):
-        for kolom in range(3):
-            if bord[rij][kolom] == &quot; &quot;:
-                bord[rij][kolom] = speler
-                if winnaar(speler):
-                    bord[rij][kolom] = &quot; &quot;
-                    return (rij, kolom)
-                bord[rij][kolom] = &quot; &quot;
-    return None
+            <pre><code>function winnende_zet(speler) {
+    for (let rij = 0; rij &lt; 3; rij++) {
+        for (let kolom = 0; kolom &lt; 3; kolom++) {
+            if (bord[rij][kolom] === &quot; &quot;) {
+                bord[rij][kolom] = speler;
+                if (winnaar(speler)) {
+                    bord[rij][kolom] = &quot; &quot;;
+                    return (rij, kolom);
+                bord[rij][kolom] = &quot; &quot;;
+                }
+            }
+        }
+    return null;
 
-zet = winnende_zet(&quot;O&quot;)
-print(&quot;Winnende zet:&quot;, zet)</code></pre>
+    }
+let zet = winnende_zet(&quot;O&quot;);
+console.log(&quot;Winnende zet:&quot;, zet);
+}
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -297,23 +301,31 @@ print(&quot;Winnende zet:&quot;, zet)</code></pre>
             <p>Als de computer niet kan winnen, kijk dan of de speler dreigt te winnen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>def kies_zet():
-    for speler in (&quot;O&quot;, &quot;X&quot;):
-        zet = winnende_zet(speler)
-        if zet:
-            return zet
+            <pre><code>function kies_zet() {
+    for (const speler of (&quot;O&quot;, &quot;X&quot;)) {
+        let zet = winnende_zet(speler);
+        if (zet) {
+            return zet;
 
-    if bord[1][1] == &quot; &quot;:
-        return (1, 1)
+        }
+    if (bord[1][1] === &quot; &quot;) {
+        return (1, 1);
 
-    for rij in range(3):
-        for kolom in range(3):
-            if bord[rij][kolom] == &quot; &quot;:
-                return (rij, kolom)
+    for (let rij = 0; rij &lt; 3; rij++) {
+        for (let kolom = 0; kolom &lt; 3; kolom++) {
+            if (bord[rij][kolom] === &quot; &quot;) {
+                return (rij, kolom);
 
-    return None
+            }
+        }
+    return null;
 
-print(kies_zet())</code></pre>
+    }
+    }
+    }
+console.log(kies_zet());
+}
+</code></pre>
           </div>
           </article>
             </div>

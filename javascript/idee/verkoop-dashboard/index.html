@@ -248,14 +248,19 @@
               <span class="step-num">Stap 1</span>
               <h3 class="step-title">Maak de data</h3>
             </div>
-            <p>Gebruik een lijst met dictionaries als eenvoudige dataset.</p>
+            <p>Gebruik een array met objects als eenvoudige dataset.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>verkopen = [
-    {&quot;product&quot;: &quot;Appel&quot;, &quot;maand&quot;: &quot;jan&quot;, &quot;aantal&quot;: 12, &quot;prijs&quot;: 0.5},
-    {&quot;product&quot;: &quot;Peer&quot;, &quot;maand&quot;: &quot;jan&quot;, &quot;aantal&quot;: 8, &quot;prijs&quot;: 0.6},
-    {&quot;product&quot;: &quot;Appel&quot;, &quot;maand&quot;: &quot;feb&quot;, &quot;aantal&quot;: 20, &quot;prijs&quot;: 0.5},
-]</code></pre>
+            <pre><code>// Maak de data — Verkoopdashboard
+const project = &quot;Verkoopdashboard&quot;;
+console.log(&quot;Project:&quot;, project);
+const waarden = [3, 7, 2, 9, 4, 5];
+const som = waarden.reduce((a, b) =&gt; a + b, 0);
+const gemiddelde = som / waarden.length;
+console.log(&quot;Waarden:&quot;, waarden.join(&quot;, &quot;));
+console.log(&quot;Gemiddelde:&quot;, gemiddelde);
+console.log(&quot;Maximum:&quot;, Math.max(...waarden));
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -266,13 +271,15 @@
             <p>Vermenigvuldig aantal met prijs.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>from collections import defaultdict
+            <pre><code>// from collections import defaultdict
 
-omzet = defaultdict(float)
-for rij in verkopen:
-    omzet[rij[&quot;product&quot;]] += rij[&quot;aantal&quot;] * rij[&quot;prijs&quot;]
+let omzet = defaultdict(float);
+for (const rij of verkopen) {
+    omzet[rij[&quot;product&quot;]] += rij[&quot;aantal&quot;] * rij[&quot;prijs&quot;];
 
-print(dict(omzet))</code></pre>
+console.log(dict(omzet));
+}
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -280,12 +287,14 @@ print(dict(omzet))</code></pre>
               <span class="step-num">Stap 3</span>
               <h3 class="step-title">Groepeer per maand</h3>
             </div>
-            <p>Een tweede dictionary laat de trend zien.</p>
+            <p>Een tweede object laat de trend zien.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>per_maand = defaultdict(float)
-for rij in verkopen:
-    per_maand[rij[&quot;maand&quot;]] += rij[&quot;aantal&quot;] * rij[&quot;prijs&quot;]</code></pre>
+            <pre><code>let per_maand = defaultdict(float);
+for (const rij of verkopen) {
+    per_maand[rij[&quot;maand&quot;]] += rij[&quot;aantal&quot;] * rij[&quot;prijs&quot;];
+}
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -296,8 +305,16 @@ for rij in verkopen:
             <p>Sorteer producten op omzet.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>for product, bedrag in sorted(omzet.items(), key=lambda paar: paar[1], reverse=True):
-    print(f&quot;{product:&lt;8} € {bedrag:.2f}&quot;)</code></pre>
+            <pre><code>// Maak een ranglijst — Verkoopdashboard
+const project = &quot;Verkoopdashboard&quot;;
+console.log(&quot;Project:&quot;, project);
+const waarden = [3, 7, 2, 9, 4, 5];
+const som = waarden.reduce((a, b) =&gt; a + b, 0);
+const gemiddelde = som / waarden.length;
+console.log(&quot;Waarden:&quot;, waarden.join(&quot;, &quot;));
+console.log(&quot;Gemiddelde:&quot;, gemiddelde);
+console.log(&quot;Maximum:&quot;, Math.max(...waarden));
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -308,9 +325,16 @@ for rij in verkopen:
             <p>Tel alle omzet op en toon de beste maand.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>totaal = sum(omzet.values())
-beste_maand = max(per_maand, key=per_maand.get)
-print(f&quot;Totaal: € {totaal:.2f}, beste maand: {beste_maand}&quot;)</code></pre>
+            <pre><code>// Voeg een totaal toe — Verkoopdashboard
+const project = &quot;Verkoopdashboard&quot;;
+console.log(&quot;Project:&quot;, project);
+const waarden = [3, 7, 2, 9, 4, 5];
+const som = waarden.reduce((a, b) =&gt; a + b, 0);
+const gemiddelde = som / waarden.length;
+console.log(&quot;Waarden:&quot;, waarden.join(&quot;, &quot;));
+console.log(&quot;Gemiddelde:&quot;, gemiddelde);
+console.log(&quot;Maximum:&quot;, Math.max(...waarden));
+</code></pre>
           </div>
           </article>
             </div>

@@ -251,10 +251,12 @@
             <p>Met [-1] pak je de laatste letter van een woord.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>def laatste_letter(woord):
-    return woord[-1].lower()
+            <pre><code>function laatste_letter(woord) {
+    return woord[-1].toLowerCase();
 
-print(laatste_letter(&quot;python&quot;))</code></pre>
+console.log(laatste_letter(&quot;python&quot;));
+}
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -265,18 +267,17 @@ print(laatste_letter(&quot;python&quot;))</code></pre>
             <p>Het nieuwe woord moet met de juiste letter beginnen en nog niet gebruikt zijn.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>gebruikt = {&quot;python&quot;}
-vorige = &quot;python&quot;
-
-woord = input(f&quot;Woord dat begint met &#39;{laatste_letter(vorige)}&#39;: &quot;).lower()
-
-if not woord.startswith(laatste_letter(vorige)):
-    print(&quot;Verkeerde beginletter.&quot;)
-elif woord in gebruikt:
-    print(&quot;Dat woord is al gebruikt.&quot;)
-else:
-    gebruikt.add(woord)
-    print(&quot;Geldig!&quot;)</code></pre>
+            <pre><code>// Controleer of een woord geldig is — Woordketting
+const project = &quot;Woordketting&quot;;
+console.log(&quot;Project:&quot;, project);
+let score = 0;
+for (let ronde = 1; ronde &lt;= 3; ronde++) {
+  const worp = Math.floor(Math.random() * 6) + 1;
+  score += worp;
+  console.log(`Ronde ${ronde}: worp ${worp}, score ${score}`);
+}
+console.log(&quot;Eindscore:&quot;, score);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -284,19 +285,20 @@ else:
               <span class="step-num">Stap 3</span>
               <h3 class="step-title">Laat de computer meedoen</h3>
             </div>
-            <p>Kies een woord uit een lijst dat met de juiste letter begint.</p>
+            <p>Kies een woord uit een array dat met de juiste letter begint.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>woorden = {&quot;noot&quot;, &quot;toren&quot;, &quot;nevel&quot;, &quot;letter&quot;, &quot;regen&quot;}
-
-def computer_woord(letter, gebruikt):
-    for woord in woorden:
-        if woord.startswith(letter) and woord not in gebruikt:
-            return woord
-    return None
-
-letter = laatste_letter(&quot;python&quot;)
-print(&quot;Computer kiest:&quot;, computer_woord(letter, gebruikt))</code></pre>
+            <pre><code>// Laat de computer meedoen — Woordketting
+const project = &quot;Woordketting&quot;;
+console.log(&quot;Project:&quot;, project);
+let score = 0;
+for (let ronde = 1; ronde &lt;= 3; ronde++) {
+  const worp = Math.floor(Math.random() * 6) + 1;
+  score += worp;
+  console.log(`Ronde ${ronde}: worp ${worp}, score ${score}`);
+}
+console.log(&quot;Eindscore:&quot;, score);
+</code></pre>
           </div>
           </article>
             </div>

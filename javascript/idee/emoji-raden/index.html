@@ -13,7 +13,7 @@
   </script>
   <meta name="theme-color" content="#f7f5ef" />
   <title>Emoji raden — JavaScript-project — EasyCodey</title>
-  <meta name="description" content="Raad welk woord bij een reeks emoji&#39;s hoort. Een quizspel met emoji&#39;s als hints. Je leert dictionaries, random.choice en een score bijhouden. Leer het…" />
+  <meta name="description" content="Raad welk woord bij een reeks emoji&#39;s hoort. Een quizspel met emoji&#39;s als hints. Je leert objects, random.choice en een score bijhouden. Leer het stap…" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="author" content="EasyCodey" />
   <link rel="canonical" href="https://easycodey.com/javascript/idee/emoji-raden/" />
@@ -22,7 +22,7 @@
   <link rel="icon" type="image/svg+xml" href="../../assets/icons/logo.svg" />
   <link rel="icon" type="image/png" sizes="192x192" href="../../assets/icons/icon-192.png" />
   <meta property="og:title" content="Emoji raden — JavaScript-project — EasyCodey" />
-  <meta property="og:description" content="Raad welk woord bij een reeks emoji&#39;s hoort. Een quizspel met emoji&#39;s als hints. Je leert dictionaries, random.choice en een score bijhouden. Leer het…" />
+  <meta property="og:description" content="Raad welk woord bij een reeks emoji&#39;s hoort. Een quizspel met emoji&#39;s als hints. Je leert objects, random.choice en een score bijhouden. Leer het stap…" />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://easycodey.com/javascript/idee/emoji-raden/" />
   <meta property="og:site_name" content="EasyCodey" />
@@ -30,7 +30,7 @@
   <meta property="og:image" content="https://easycodey.com/javascript/assets/covers/games.svg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Emoji raden — JavaScript-project — EasyCodey" />
-  <meta name="twitter:description" content="Raad welk woord bij een reeks emoji&#39;s hoort. Een quizspel met emoji&#39;s als hints. Je leert dictionaries, random.choice en een score bijhouden. Leer het…" />
+  <meta name="twitter:description" content="Raad welk woord bij een reeks emoji&#39;s hoort. Een quizspel met emoji&#39;s als hints. Je leert objects, random.choice en een score bijhouden. Leer het stap…" />
   <meta name="twitter:image" content="https://easycodey.com/javascript/assets/covers/games.svg" />
   <script type="application/ld+json">
 {
@@ -232,7 +232,7 @@
         <div class="detail-main">
           <section class="panel">
             <h2><span class="h2-num">1</span> Waar gaat dit over?</h2>
-            <p>Een quizspel met emoji&#39;s als hints. Je leert dictionaries, random.choice en een score bijhouden.</p>
+            <p>Een quizspel met emoji&#39;s als hints. Je leert objects, random.choice en een score bijhouden.</p>
           </section>
 
           <section class="panel">
@@ -251,12 +251,17 @@
             <p>Koppel elke emoji-hint aan het juiste antwoord.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>vragen = {
-    &quot;🍎 + 🍌 + 🍇&quot;: &quot;fruit&quot;,
-    &quot;🌞 + 🌧️&quot;: &quot;regenboog&quot;,
-    &quot;🐍 + 💻&quot;: &quot;python&quot;,
-    &quot;🎮 + 🕹️&quot;: &quot;gamen&quot;
-}</code></pre>
+            <pre><code>// Maak een quizvragenlijst — Emoji raden
+const project = &quot;Emoji raden&quot;;
+console.log(&quot;Project:&quot;, project);
+let score = 0;
+for (let ronde = 1; ronde &lt;= 3; ronde++) {
+  const worp = Math.floor(Math.random() * 6) + 1;
+  score += worp;
+  console.log(`Ronde ${ronde}: worp ${worp}, score ${score}`);
+}
+console.log(&quot;Eindscore:&quot;, score);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -267,16 +272,18 @@
             <p>Kies een willekeurige vraag en vergelijk het antwoord.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>import random
+            <pre><code>// random is beschikbaar via Math.random()
 
-hint, antwoord = random.choice(list(vragen.items()))
-print(hint)
-gok = input(&quot;Wat is het? &quot;).lower()
+hint, antwoord = random.choice(list(vragen));
+console.log(hint);
+let gok = (prompt(&quot;Wat is het? &quot;).toLowerCase() ?? &quot;&quot;);
 
-if gok == antwoord:
-    print(&quot;Goed!&quot;)
-else:
-    print(&quot;Het antwoord was:&quot;, antwoord)</code></pre>
+if (gok === antwoord) {
+    console.log(&quot;Goed!&quot;);
+} else {
+    console.log(&quot;Het antwoord was:&quot;, antwoord);
+}
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -287,18 +294,21 @@ else:
             <p>Houd de score bij en stop na vijf vragen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>score = 0
+            <pre><code>let score = 0;
 
-for _ in range(5):
-    hint, antwoord = random.choice(list(vragen.items()))
-    print(&quot;\n&quot;, hint)
-    if input(&quot;Antwoord: &quot;).lower() == antwoord:
-        score += 1
-        print(&quot;Goed!&quot;)
-    else:
-        print(&quot;Fout, het was:&quot;, antwoord)
+for (let _ = 0; _ &lt; 5; _++) {
+    hint, antwoord = random.choice(list(vragen));
+    console.log(&quot;\n&quot;, hint);
+    if ((prompt(&quot;Antwoord: &quot;).toLowerCase() ?? &quot;&quot;) === antwoord) {
+        score += 1;
+        console.log(&quot;Goed!&quot;);
+    } else {
+        console.log(&quot;Fout, het was:&quot;, antwoord);
 
-print(&quot;Score:&quot;, score, &quot;van 5&quot;)</code></pre>
+    }
+console.log(&quot;Score:&quot;, score, &quot;van 5&quot;);
+}
+</code></pre>
           </div>
           </article>
             </div>

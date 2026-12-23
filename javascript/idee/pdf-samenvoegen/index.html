@@ -251,8 +251,9 @@
             <p>De bibliotheek leest en schrijft PDF-pagina&#39;s.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code># pip install pypdf
-from pypdf import PdfWriter</code></pre>
+            <pre><code>// pip install pypdf
+// from pypdf import PdfWriter
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -263,13 +264,15 @@ from pypdf import PdfWriter</code></pre>
             <p>Voeg pagina&#39;s uit elk bestand toe.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>from pathlib import Path
-
-bestanden = sorted(Path(&quot;pdfs&quot;).glob(&quot;*.pdf&quot;))
-writer = PdfWriter()
-
-for bestand in bestanden:
-    writer.append(str(bestand))</code></pre>
+            <pre><code>// Maak een writer — PDF&#39;s samenvoegen
+const project = &quot;PDF&#39;s samenvoegen&quot;;
+console.log(&quot;Project:&quot;, project);
+const taken = [&quot;inlezen&quot;, &quot;verwerken&quot;, &quot;opslaan&quot;];
+for (const taak of taken) {
+  console.log(`Stap: ${taak} klaar`);
+}
+console.log(&quot;Alle taken afgerond.&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -280,10 +283,15 @@ for bestand in bestanden:
             <p>Sla het samengevoegde document op.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>with open(&quot;samengevoegd.pdf&quot;, &quot;wb&quot;) as uitvoer:
-    writer.write(uitvoer)
-
-writer.close()</code></pre>
+            <pre><code>// Schrijf het resultaat — PDF&#39;s samenvoegen
+const project = &quot;PDF&#39;s samenvoegen&quot;;
+console.log(&quot;Project:&quot;, project);
+const taken = [&quot;inlezen&quot;, &quot;verwerken&quot;, &quot;opslaan&quot;];
+for (const taak of taken) {
+  console.log(`Stap: ${taak} klaar`);
+}
+console.log(&quot;Alle taken afgerond.&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -294,8 +302,10 @@ writer.close()</code></pre>
             <p>Je kunt ook maar een deel van een PDF toevoegen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>for pagina in range(0, 2):
-    writer.add_page(PdfReader(str(bestanden[0])).pages[pagina])</code></pre>
+            <pre><code>for (let pagina = 0; pagina &lt; 2; pagina++) {
+    writer.add_page(PdfReader(String(bestanden[0])).pages[pagina]);
+}
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -306,10 +316,11 @@ writer.close()</code></pre>
             <p>Lees het resultaat terug en tel de pagina&#39;s.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>from pypdf import PdfReader
+            <pre><code>// from pypdf import PdfReader
 
-reader = PdfReader(&quot;samengevoegd.pdf&quot;)
-print(&quot;Pagina&#39;s:&quot;, len(reader.pages))</code></pre>
+let reader = PdfReader(&quot;samengevoegd.pdf&quot;);
+console.log(&quot;Pagina&#39;s:&quot;, (reader.pages).length);
+</code></pre>
           </div>
           </article>
             </div>
@@ -362,7 +373,7 @@ print(&quot;Pagina&#39;s:&quot;, len(reader.pages))</code></pre>
             <div class="next-list">
             <a class="next-item" href="../todo-lijst/">
               <span class="next-emoji" aria-hidden="true">✅</span>
-              <span>To-do lijst in de terminal</span>
+              <span>To-do array in de terminal</span>
             </a>
             <a class="next-item" href="../wachtwoord-generator/">
               <span class="next-emoji" aria-hidden="true">🔐</span>

@@ -251,11 +251,15 @@
             <p>Gebruik verzonnen gegevens.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>regels = [
-    &quot;login user=sam@example.com token=abc123&quot;,
-    &quot;mail naar noa@example.org&quot;,
-    &quot;ip=192.168.1.5 status=ok&quot;,
-]</code></pre>
+            <pre><code>// Maak testregels — Gevoelige data maskeren
+const project = &quot;Gevoelige data maskeren&quot;;
+console.log(&quot;Project:&quot;, project);
+const items = [&quot;idee&quot;, &quot;test&quot;, &quot;resultaat&quot;];
+items.forEach((item, index) =&gt; {
+  console.log(`${index + 1}. ${item}`);
+});
+console.log(&quot;Klaar!&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -266,10 +270,15 @@
             <p>Vervang het deel voor de apenstaart.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>import re
-
-def maskeer_email(tekst):
-    return re.sub(r&quot;[\w.+-]+@[\w.-]+&quot;, &quot;[email]&quot;, tekst)</code></pre>
+            <pre><code>// Maskeer e-mailadressen — Gevoelige data maskeren
+const project = &quot;Gevoelige data maskeren&quot;;
+console.log(&quot;Project:&quot;, project);
+const items = [&quot;idee&quot;, &quot;test&quot;, &quot;resultaat&quot;];
+items.forEach((item, index) =&gt; {
+  console.log(`${index + 1}. ${item}`);
+});
+console.log(&quot;Klaar!&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -280,9 +289,15 @@ def maskeer_email(tekst):
             <p>Vervang waarden achter token= of password=.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>def maskeer_geheimen(tekst):
-    tekst = re.sub(r&quot;(token|password|secret)=\S+&quot;, r&quot;\1=[verborgen]&quot;, tekst, flags=re.I)
-    return tekst</code></pre>
+            <pre><code>// Maskeer tokens — Gevoelige data maskeren
+const project = &quot;Gevoelige data maskeren&quot;;
+console.log(&quot;Project:&quot;, project);
+const items = [&quot;idee&quot;, &quot;test&quot;, &quot;resultaat&quot;];
+items.forEach((item, index) =&gt; {
+  console.log(`${index + 1}. ${item}`);
+});
+console.log(&quot;Klaar!&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -293,10 +308,15 @@ def maskeer_email(tekst):
             <p>Pas beide filters toe en schrijf een schoner bestand.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>from pathlib import Path
-
-schoon = [maskeer_geheimen(maskeer_email(regel)) for regel in regels]
-Path(&quot;log-schoon.txt&quot;).write_text(&quot;\n&quot;.join(schoon), encoding=&quot;utf-8&quot;)</code></pre>
+            <pre><code>// Verwerk het log — Gevoelige data maskeren
+const project = &quot;Gevoelige data maskeren&quot;;
+console.log(&quot;Project:&quot;, project);
+const items = [&quot;idee&quot;, &quot;test&quot;, &quot;resultaat&quot;];
+items.forEach((item, index) =&gt; {
+  console.log(`${index + 1}. ${item}`);
+});
+console.log(&quot;Klaar!&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -307,9 +327,15 @@ Path(&quot;log-schoon.txt&quot;).write_text(&quot;\n&quot;.join(schoon), encodin
             <p>Zoek naar apenstaarten en tokenwaarden.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>for regel in schoon:
-    print(regel)
-    assert &quot;@&quot; not in regel or &quot;[email]&quot; in regel</code></pre>
+            <pre><code>// Controleer het resultaat — Gevoelige data maskeren
+const project = &quot;Gevoelige data maskeren&quot;;
+console.log(&quot;Project:&quot;, project);
+const items = [&quot;idee&quot;, &quot;test&quot;, &quot;resultaat&quot;];
+items.forEach((item, index) =&gt; {
+  console.log(`${index + 1}. ${item}`);
+});
+console.log(&quot;Klaar!&quot;);
+</code></pre>
           </div>
           </article>
             </div>

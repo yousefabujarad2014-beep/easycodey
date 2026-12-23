@@ -251,15 +251,19 @@
             <p>De Mandelbrot-set herhaalt z = z² + c en kijkt of z ontsnapt.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>def iteraties(c, maximum=50):
-    z = 0
-    for n in range(maximum):
-        z = z * z + c
-        if abs(z) &gt; 2:
-            return n
-    return maximum
+            <pre><code>function iteraties(c, maximum) {
+    let z = 0;
+    for (let n = 0; n &lt; maximum; n++) {
+        let z = z * z + c;
+        if (Math.abs(z) &gt; 2) {
+            return n;
+        }
+    return maximum;
 
-print(iteraties(complex(0, 0)))</code></pre>
+    }
+console.log(iteraties(complex(0, 0)));
+}
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -270,11 +274,14 @@ print(iteraties(complex(0, 0)))</code></pre>
             <p>Koppel het aantal iteraties aan een kleur.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>def kleur(n, maximum=50):
-    if n == maximum:
-        return (10, 10, 15)
-    deel = n / maximum
-    return (int(255 * deel), int(120 * (1 - deel)), int(255 * (1 - deel)))</code></pre>
+            <pre><code>function kleur(n, maximum) {
+    if (n === maximum) {
+        return (10, 10, 15);
+    let deel = n / maximum;
+    return (parseInt(255 * deel, 10), int(120 * (1 - deel)), int(255 * (1 - deel)));
+    }
+}
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -285,15 +292,18 @@ print(iteraties(complex(0, 0)))</code></pre>
             <p>Een lus over pixels is genoeg voor een eerste versie.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>BREEDTE, HOOGTE = 240, 160
-rijen = []
+            <pre><code>BREEDTE, HOOGTE = 240, 160;
+let rijen = [];
 
-for y in range(HOOGTE):
-    rij = []
-    for x in range(BREEDTE):
-        c = complex(-2.2 + 3.0 * x / BREEDTE, -1.2 + 2.4 * y / HOOGTE)
-        rij.append(kleur(iteraties(c)))
-    rijen.append(rij)</code></pre>
+for (let y = 0; y &lt; HOOGTE; y++) {
+    let rij = [];
+    for (let x = 0; x &lt; BREEDTE; x++) {
+        let c = complex(-2.2 + 3.0 * x / BREEDTE, -1.2 + 2.4 * y / HOOGTE);
+        rij.push(kleur(iteraties(c)));
+    rijen.push(rij);
+    }
+}
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -304,12 +314,15 @@ for y in range(HOOGTE):
             <p>PPM is een simpel tekstformaat dat veel viewers openen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>with open(&quot;fractal.ppm&quot;, &quot;w&quot;, encoding=&quot;ascii&quot;) as bestand:
-    bestand.write(f&quot;P3\n{BREEDTE} {HOOGTE}\n255\n&quot;)
-    for rij in rijen:
-        for r, g, b in rij:
-            bestand.write(f&quot;{r} {g} {b} &quot;)
-        bestand.write(&quot;\n&quot;)</code></pre>
+            <pre><code>// Schrijf een PPM-bestand — Fractal-kunst
+const project = &quot;Fractal-kunst&quot;;
+console.log(&quot;Project:&quot;, project);
+const items = [&quot;idee&quot;, &quot;test&quot;, &quot;resultaat&quot;];
+items.forEach((item, index) =&gt; {
+  console.log(`${index + 1}. ${item}`);
+});
+console.log(&quot;Klaar!&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -320,8 +333,9 @@ for y in range(HOOGTE):
             <p>Verklein het bereik rond een interessant punt.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code># Probeer: x van -0.8 tot -0.7, y van 0.05 tot 0.15
-# Meer iteraties geven meer detail, maar kosten tijd.</code></pre>
+            <pre><code>// Probeer: x van -0.8 tot -0.7, y van 0.05 tot 0.15
+// Meer iteraties geven meer detail, maar kosten tijd.
+</code></pre>
           </div>
           </article>
             </div>

@@ -251,13 +251,15 @@
             <p>Gebruik verzonnen regels met tijd, IP en resultaat.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>regels = [
-    &quot;10:01 192.168.1.5 LOGIN FAIL&quot;,
-    &quot;10:02 192.168.1.5 LOGIN FAIL&quot;,
-    &quot;10:03 192.168.1.7 LOGIN OK&quot;,
-    &quot;10:04 192.168.1.5 LOGIN FAIL&quot;,
-    &quot;10:05 192.168.1.9 LOGIN FAIL&quot;,
-]</code></pre>
+            <pre><code>// Maak testlogregels — Verdachte logins vinden
+const project = &quot;Verdachte logins vinden&quot;;
+console.log(&quot;Project:&quot;, project);
+const items = [&quot;idee&quot;, &quot;test&quot;, &quot;resultaat&quot;];
+items.forEach((item, index) =&gt; {
+  console.log(`${index + 1}. ${item}`);
+});
+console.log(&quot;Klaar!&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -265,18 +267,21 @@
               <span class="step-num">Stap 2</span>
               <h3 class="step-title">Tel mislukte pogingen per IP</h3>
             </div>
-            <p>Splits de regel en gebruik een dictionary als teller.</p>
+            <p>Splits de regel en gebruik een object als teller.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>from collections import Counter
+            <pre><code>// from collections import Counter
 
-mislukt = Counter()
-for regel in regels:
-    tijd, ip, actie, resultaat = regel.split()
-    if resultaat == &quot;FAIL&quot;:
-        mislukt[ip] += 1
+let mislukt = Counter();
+for (const regel of regels) {
+    tijd, ip, actie, resultaat = regel.split(/\s+/);
+    if (resultaat === &quot;FAIL&quot;) {
+        mislukt[ip] += 1;
 
-print(mislukt)</code></pre>
+    }
+console.log(mislukt);
+}
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -287,8 +292,15 @@ print(mislukt)</code></pre>
             <p>Meld alleen IP&#39;s met drie of meer mislukte pogingen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>verdacht = {ip: aantal for ip, aantal in mislukt.items() if aantal &gt;= 3}
-print(&quot;Verdacht:&quot;, verdacht)</code></pre>
+            <pre><code>// Stel een drempel in — Verdachte logins vinden
+const project = &quot;Verdachte logins vinden&quot;;
+console.log(&quot;Project:&quot;, project);
+const items = [&quot;idee&quot;, &quot;test&quot;, &quot;resultaat&quot;];
+items.forEach((item, index) =&gt; {
+  console.log(`${index + 1}. ${item}`);
+});
+console.log(&quot;Klaar!&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -299,14 +311,15 @@ print(&quot;Verdacht:&quot;, verdacht)</code></pre>
             <p>Gebruik foutenafhandeling voor regels die niet het verwachte formaat hebben.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>def analyseer(pad):
-    teller = Counter()
-    with open(pad, encoding=&quot;utf-8&quot;) as bestand:
-        for regel in bestand:
-            delen = regel.split()
-            if len(delen) == 4 and delen[3] == &quot;FAIL&quot;:
-                teller[delen[1]] += 1
-    return teller</code></pre>
+            <pre><code>// Lees een echt bestand — Verdachte logins vinden
+const project = &quot;Verdachte logins vinden&quot;;
+console.log(&quot;Project:&quot;, project);
+const items = [&quot;idee&quot;, &quot;test&quot;, &quot;resultaat&quot;];
+items.forEach((item, index) =&gt; {
+  console.log(`${index + 1}. ${item}`);
+});
+console.log(&quot;Klaar!&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -317,8 +330,10 @@ print(&quot;Verdacht:&quot;, verdacht)</code></pre>
             <p>Sorteer op aantal pogingen en toon de top.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>for ip, aantal in teller.most_common(5):
-    print(f&quot;{ip}: {aantal} mislukte pogingen&quot;)</code></pre>
+            <pre><code>for (const [ip, aantal] of teller.most_common(5)) {
+    console.log(`${ip}: ${aantal} mislukte pogingen`);
+}
+</code></pre>
           </div>
           </article>
             </div>

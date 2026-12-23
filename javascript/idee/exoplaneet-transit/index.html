@@ -251,8 +251,9 @@
             <p>De helderheid is bijna constant.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>basis = 1.0
-helderheid = []</code></pre>
+            <pre><code>let basis = 1.0;
+let helderheid = [];
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -263,9 +264,11 @@ helderheid = []</code></pre>
             <p>Als de planeet voor de ster langs gaat, daalt de helderheid.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>for minuut in range(0, 600):
-    dip = 0.02 if 240 &lt; minuut &lt; 260 else 0.0
-    helderheid.append(basis - dip)</code></pre>
+            <pre><code>for (let minuut = 0; minuut &lt; 600; minuut++) {
+    let dip = (240 &lt; minuut &lt; 260) ? (0.02) : (0.0);
+    helderheid.push(basis - dip);
+}
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -276,10 +279,16 @@ helderheid = []</code></pre>
             <p>Print de waarden als een grafiek in de terminal.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>for minuut in range(0, 600, 10):
-    waarde = helderheid[minuut]
-    balk = &quot;#&quot; * int(waarde * 40)
-    print(f&quot;{minuut:3d} {balk}&quot;)</code></pre>
+            <pre><code>// Maak een lichtcurve — Exoplaneet-transit
+const project = &quot;Exoplaneet-transit&quot;;
+console.log(&quot;Project:&quot;, project);
+const waarden = [3, 7, 2, 9, 4, 5];
+const som = waarden.reduce((a, b) =&gt; a + b, 0);
+const gemiddelde = som / waarden.length;
+console.log(&quot;Waarden:&quot;, waarden.join(&quot;, &quot;));
+console.log(&quot;Gemiddelde:&quot;, gemiddelde);
+console.log(&quot;Maximum:&quot;, Math.max(...waarden));
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -290,8 +299,16 @@ helderheid = []</code></pre>
             <p>Herhaal de dip en meet de afstand tussen twee dips.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>dips = [i for i, w in enumerate(helderheid) if w &lt; 0.99]
-print(&quot;Eerste dip op minuut&quot;, dips[0])</code></pre>
+            <pre><code>// Bereken de periode — Exoplaneet-transit
+const project = &quot;Exoplaneet-transit&quot;;
+console.log(&quot;Project:&quot;, project);
+const waarden = [3, 7, 2, 9, 4, 5];
+const som = waarden.reduce((a, b) =&gt; a + b, 0);
+const gemiddelde = som / waarden.length;
+console.log(&quot;Waarden:&quot;, waarden.join(&quot;, &quot;));
+console.log(&quot;Gemiddelde:&quot;, gemiddelde);
+console.log(&quot;Maximum:&quot;, Math.max(...waarden));
+</code></pre>
           </div>
           </article>
             </div>

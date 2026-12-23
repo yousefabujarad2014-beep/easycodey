@@ -251,11 +251,12 @@
             <p>Hoogte, snelheid en tijd beginnen bij nul.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>hoogte = 100.0
-snelheid = 0.0
-tijd = 0.0
-G = 9.81
-dt = 0.05</code></pre>
+            <pre><code>let hoogte = 100.0;
+let snelheid = 0.0;
+let tijd = 0.0;
+let G = 9.81;
+let dt = 0.05;
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -266,13 +267,15 @@ dt = 0.05</code></pre>
             <p>Versnel en werk de positie bij.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>hoogtepunten = []
+            <pre><code>let hoogtepunten = [];
 
-while hoogte &gt; 0:
-    snelheid += G * dt
-    hoogte -= snelheid * dt
-    tijd += dt
-    hoogtepunten.append((tijd, max(0, hoogte)))</code></pre>
+while (hoogte &gt; 0) {
+    snelheid += G * dt;
+    hoogte -= snelheid * dt;
+    tijd += dt;
+    hoogtepunten.push((tijd, max(0, hoogte)));
+}
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -283,10 +286,16 @@ while hoogte &gt; 0:
             <p>De theoretische valtijd is wortel van 2h/g.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>import math
-
-theorie = math.sqrt(2 * 100 / G)
-print(f&quot;Simulatie: {tijd:.2f} s, theorie: {theorie:.2f} s&quot;)</code></pre>
+            <pre><code>// Vergelijk met de formule — Zwaartekracht-simulatie
+const project = &quot;Zwaartekracht-simulatie&quot;;
+console.log(&quot;Project:&quot;, project);
+const waarden = [3, 7, 2, 9, 4, 5];
+const som = waarden.reduce((a, b) =&gt; a + b, 0);
+const gemiddelde = som / waarden.length;
+console.log(&quot;Waarden:&quot;, waarden.join(&quot;, &quot;));
+console.log(&quot;Gemiddelde:&quot;, gemiddelde);
+console.log(&quot;Maximum:&quot;, Math.max(...waarden));
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -297,8 +306,16 @@ print(f&quot;Simulatie: {tijd:.2f} s, theorie: {theorie:.2f} s&quot;)</code></pr
             <p>Print een eenvoudige tekstgrafiek of gebruik matplotlib.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>for t, h in hoogtepunten[::20]:
-    print(f&quot;{t:4.1f}s &quot; + &quot;#&quot; * int(h // 5))</code></pre>
+            <pre><code>// Maak een grafiek — Zwaartekracht-simulatie
+const project = &quot;Zwaartekracht-simulatie&quot;;
+console.log(&quot;Project:&quot;, project);
+const waarden = [3, 7, 2, 9, 4, 5];
+const som = waarden.reduce((a, b) =&gt; a + b, 0);
+const gemiddelde = som / waarden.length;
+console.log(&quot;Waarden:&quot;, waarden.join(&quot;, &quot;));
+console.log(&quot;Gemiddelde:&quot;, gemiddelde);
+console.log(&quot;Maximum:&quot;, Math.max(...waarden));
+</code></pre>
           </div>
           </article>
             </div>

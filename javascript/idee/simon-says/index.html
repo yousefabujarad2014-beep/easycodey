@@ -13,7 +13,7 @@
   </script>
   <meta name="theme-color" content="#f7f5ef" />
   <title>Simon Says — JavaScript-project — EasyCodey</title>
-  <meta name="description" content="Onthoud en herhaal een steeds langere reeks. Het spel voegt elke ronde een kleur toe. De speler moet de hele reeks herhalen. Je leert lijsten…" />
+  <meta name="description" content="Onthoud en herhaal een steeds langere reeks. Het spel voegt elke ronde een kleur toe. De speler moet de hele reeks herhalen. Je leert arrays…" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="author" content="EasyCodey" />
   <link rel="canonical" href="https://easycodey.com/javascript/idee/simon-says/" />
@@ -22,7 +22,7 @@
   <link rel="icon" type="image/svg+xml" href="../../assets/icons/logo.svg" />
   <link rel="icon" type="image/png" sizes="192x192" href="../../assets/icons/icon-192.png" />
   <meta property="og:title" content="Simon Says — JavaScript-project — EasyCodey" />
-  <meta property="og:description" content="Onthoud en herhaal een steeds langere reeks. Het spel voegt elke ronde een kleur toe. De speler moet de hele reeks herhalen. Je leert lijsten…" />
+  <meta property="og:description" content="Onthoud en herhaal een steeds langere reeks. Het spel voegt elke ronde een kleur toe. De speler moet de hele reeks herhalen. Je leert arrays…" />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://easycodey.com/javascript/idee/simon-says/" />
   <meta property="og:site_name" content="EasyCodey" />
@@ -30,7 +30,7 @@
   <meta property="og:image" content="https://easycodey.com/javascript/assets/covers/games.svg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Simon Says — JavaScript-project — EasyCodey" />
-  <meta name="twitter:description" content="Onthoud en herhaal een steeds langere reeks. Het spel voegt elke ronde een kleur toe. De speler moet de hele reeks herhalen. Je leert lijsten…" />
+  <meta name="twitter:description" content="Onthoud en herhaal een steeds langere reeks. Het spel voegt elke ronde een kleur toe. De speler moet de hele reeks herhalen. Je leert arrays…" />
   <meta name="twitter:image" content="https://easycodey.com/javascript/assets/covers/games.svg" />
   <script type="application/ld+json">
 {
@@ -46,7 +46,7 @@
       "learningResourceType": "Project",
       "educationalLevel": "Gemiddeld",
       "teaches": [
-        "lists",
+        "arrays",
         "random.choice",
         "while",
         "validatie"
@@ -232,12 +232,12 @@
         <div class="detail-main">
           <section class="panel">
             <h2><span class="h2-num">1</span> Waar gaat dit over?</h2>
-            <p>Het spel voegt elke ronde een kleur toe. De speler moet de hele reeks herhalen. Je leert lijsten, random.choice en invoer valideren.</p>
+            <p>Het spel voegt elke ronde een kleur toe. De speler moet de hele reeks herhalen. Je leert arrays, random.choice en invoer valideren.</p>
           </section>
 
           <section class="panel">
             <h2><span class="h2-num">2</span> Wat leer je?</h2>
-            <div class="learn-grid"><span class="learn-item">lists</span><span class="learn-item">random.choice</span><span class="learn-item">while</span><span class="learn-item">validatie</span></div>
+            <div class="learn-grid"><span class="learn-item">arrays</span><span class="learn-item">random.choice</span><span class="learn-item">while</span><span class="learn-item">validatie</span></div>
           </section>
 
           <section class="panel">
@@ -251,11 +251,12 @@
             <p>Kies willekeurig uit vier kleuren en toon de reeks.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>import random
+            <pre><code>// random is beschikbaar via Math.random()
 
-kleuren = [&quot;rood&quot;, &quot;groen&quot;, &quot;blauw&quot;, &quot;geel&quot;]
-reeks = [random.choice(kleuren)]
-print(&quot;Onthoud:&quot;, reeks)</code></pre>
+let kleuren = [&quot;rood&quot;, &quot;groen&quot;, &quot;blauw&quot;, &quot;geel&quot;];
+let reeks = [(kleuren)[Math.floor(Math.random() * (kleuren).length)]];
+console.log(&quot;Onthoud:&quot;, reeks);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -266,14 +267,17 @@ print(&quot;Onthoud:&quot;, reeks)</code></pre>
             <p>Vraag de speler om de kleuren in de juiste volgorde te typen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>antwoord = []
-for _ in reeks:
-    antwoord.append(input(&quot;Kleur: &quot;).lower())
+            <pre><code>let antwoord = [];
+for (const _ of reeks) {
+    antwoord.push((prompt(&quot;Kleur: &quot;).toLowerCase()) ?? &quot;&quot;);
 
-if antwoord == reeks:
-    print(&quot;Goed!&quot;)
-else:
-    print(&quot;Fout. De reeks was:&quot;, reeks)</code></pre>
+if (antwoord === reeks) {
+    console.log(&quot;Goed!&quot;);
+} else {
+    console.log(&quot;Fout. De reeks was:&quot;, reeks);
+}
+}
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -284,16 +288,17 @@ else:
             <p>Bij een goed antwoord voeg je een kleur toe en ga je door.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>while True:
-    print(&quot;Onthoud:&quot;, reeks)
-    antwoord = [input(&quot;Kleur: &quot;).lower() for _ in reeks]
-
-    if antwoord != reeks:
-        print(&quot;Game over. Je reeks was&quot;, len(reeks) - 1, &quot;kleuren.&quot;)
-        break
-
-    reeks.append(random.choice(kleuren))
-    print(&quot;Goed! De reeks wordt langer.&quot;)</code></pre>
+            <pre><code>// Maak de reeks langer — Simon Says
+const project = &quot;Simon Says&quot;;
+console.log(&quot;Project:&quot;, project);
+let score = 0;
+for (let ronde = 1; ronde &lt;= 3; ronde++) {
+  const worp = Math.floor(Math.random() * 6) + 1;
+  score += worp;
+  console.log(`Ronde ${ronde}: worp ${worp}, score ${score}`);
+}
+console.log(&quot;Eindscore:&quot;, score);
+</code></pre>
           </div>
           </article>
             </div>

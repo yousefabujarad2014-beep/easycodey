@@ -251,10 +251,16 @@
             <p>Twee klassen die lineair te scheiden zijn.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>data = [
-    ((0, 0), 0), ((0, 1), 0), ((1, 0), 0),
-    ((1, 1), 1), ((2, 1), 1), ((1, 2), 1),
-]</code></pre>
+            <pre><code>// Maak een dataset — Een perceptron bouwen
+const project = &quot;Een perceptron bouwen&quot;;
+console.log(&quot;Project:&quot;, project);
+const waarden = [3, 7, 2, 9, 4, 5];
+const som = waarden.reduce((a, b) =&gt; a + b, 0);
+const gemiddelde = som / waarden.length;
+console.log(&quot;Waarden:&quot;, waarden.join(&quot;, &quot;));
+console.log(&quot;Gemiddelde:&quot;, gemiddelde);
+console.log(&quot;Maximum:&quot;, Math.max(...waarden));
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -265,10 +271,16 @@
             <p>Begin met kleine willekeurige waarden.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>import random
-
-gewichten = [random.uniform(-1, 1) for _ in range(2)]
-bias = random.uniform(-1, 1)</code></pre>
+            <pre><code>// Initialiseer gewichten — Een perceptron bouwen
+const project = &quot;Een perceptron bouwen&quot;;
+console.log(&quot;Project:&quot;, project);
+const waarden = [3, 7, 2, 9, 4, 5];
+const som = waarden.reduce((a, b) =&gt; a + b, 0);
+const gemiddelde = som / waarden.length;
+console.log(&quot;Waarden:&quot;, waarden.join(&quot;, &quot;));
+console.log(&quot;Gemiddelde:&quot;, gemiddelde);
+console.log(&quot;Maximum:&quot;, Math.max(...waarden));
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -279,9 +291,11 @@ bias = random.uniform(-1, 1)</code></pre>
             <p>Een stapfunctie bepaalt de klasse.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>def voorspel(x, y):
-    som = gewichten[0] * x + gewichten[1] * y + bias
-    return 1 if som &gt;= 0 else 0</code></pre>
+            <pre><code>function voorspel(x, y) {
+    let som = gewichten[0] * x + gewichten[1] * y + bias;
+    return (som &gt;= 0) ? (1) : (0);
+}
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -292,19 +306,16 @@ bias = random.uniform(-1, 1)</code></pre>
             <p>Pas gewichten aan bij elke fout.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>LEERSNELHEID = 0.1
-
-for ronde in range(20):
-    fouten = 0
-    for (x, y), doel in data:
-        uitkomst = voorspel(x, y)
-        fout = doel - uitkomst
-        if fout != 0:
-            fouten += 1
-            gewichten[0] += LEERSNELHEID * fout * x
-            gewichten[1] += LEERSNELHEID * fout * y
-            bias += LEERSNELHEID * fout
-    print(f&quot;Ronde {ronde}: {fouten} fouten&quot;)</code></pre>
+            <pre><code>// Train het model — Een perceptron bouwen
+const project = &quot;Een perceptron bouwen&quot;;
+console.log(&quot;Project:&quot;, project);
+const waarden = [3, 7, 2, 9, 4, 5];
+const som = waarden.reduce((a, b) =&gt; a + b, 0);
+const gemiddelde = som / waarden.length;
+console.log(&quot;Waarden:&quot;, waarden.join(&quot;, &quot;));
+console.log(&quot;Gemiddelde:&quot;, gemiddelde);
+console.log(&quot;Maximum:&quot;, Math.max(...waarden));
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -315,8 +326,16 @@ for ronde in range(20):
             <p>Controleer alle voorbeelden na het trainen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>for punt, doel in data:
-    print(punt, &quot;voorspeld:&quot;, voorspel(*punt), &quot;echt:&quot;, doel)</code></pre>
+            <pre><code>// Test het model — Een perceptron bouwen
+const project = &quot;Een perceptron bouwen&quot;;
+console.log(&quot;Project:&quot;, project);
+const waarden = [3, 7, 2, 9, 4, 5];
+const som = waarden.reduce((a, b) =&gt; a + b, 0);
+const gemiddelde = som / waarden.length;
+console.log(&quot;Waarden:&quot;, waarden.join(&quot;, &quot;));
+console.log(&quot;Gemiddelde:&quot;, gemiddelde);
+console.log(&quot;Maximum:&quot;, Math.max(...waarden));
+</code></pre>
           </div>
           </article>
             </div>

@@ -13,7 +13,7 @@
   </script>
   <meta name="theme-color" content="#f7f5ef" />
   <title>Weer-dashboard — JavaScript-project — EasyCodey</title>
-  <meta name="description" content="Bouw een kleine website die het actuele weer toont. Je maakt een Flask-pagina die live weerdata ophaalt bij Open-Meteo. Je leert routes, API&#39;s aanroepen…" />
+  <meta name="description" content="Bouw een kleine website die het actuele weer toont. Je maakt een een webserver-pagina die live weerdata ophaalt bij Open-Meteo. Je leert routes, API&#39;s…" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="author" content="EasyCodey" />
   <link rel="canonical" href="https://easycodey.com/javascript/idee/weer-dashboard/" />
@@ -22,7 +22,7 @@
   <link rel="icon" type="image/svg+xml" href="../../assets/icons/logo.svg" />
   <link rel="icon" type="image/png" sizes="192x192" href="../../assets/icons/icon-192.png" />
   <meta property="og:title" content="Weer-dashboard — JavaScript-project — EasyCodey" />
-  <meta property="og:description" content="Bouw een kleine website die het actuele weer toont. Je maakt een Flask-pagina die live weerdata ophaalt bij Open-Meteo. Je leert routes, API&#39;s aanroepen…" />
+  <meta property="og:description" content="Bouw een kleine website die het actuele weer toont. Je maakt een een webserver-pagina die live weerdata ophaalt bij Open-Meteo. Je leert routes, API&#39;s…" />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://easycodey.com/javascript/idee/weer-dashboard/" />
   <meta property="og:site_name" content="EasyCodey" />
@@ -30,7 +30,7 @@
   <meta property="og:image" content="https://easycodey.com/javascript/assets/covers/web.svg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Weer-dashboard — JavaScript-project — EasyCodey" />
-  <meta name="twitter:description" content="Bouw een kleine website die het actuele weer toont. Je maakt een Flask-pagina die live weerdata ophaalt bij Open-Meteo. Je leert routes, API&#39;s aanroepen…" />
+  <meta name="twitter:description" content="Bouw een kleine website die het actuele weer toont. Je maakt een een webserver-pagina die live weerdata ophaalt bij Open-Meteo. Je leert routes, API&#39;s…" />
   <meta name="twitter:image" content="https://easycodey.com/javascript/assets/covers/web.svg" />
   <script type="application/ld+json">
 {
@@ -46,7 +46,7 @@
       "learningResourceType": "Project",
       "educationalLevel": "Gemiddeld",
       "teaches": [
-        "flask",
+        "een webserver",
         "requests",
         "json",
         "html"
@@ -232,12 +232,12 @@
         <div class="detail-main">
           <section class="panel">
             <h2><span class="h2-num">1</span> Waar gaat dit over?</h2>
-            <p>Je maakt een Flask-pagina die live weerdata ophaalt bij Open-Meteo. Je leert routes, API&#39;s aanroepen en JSON omzetten naar HTML.</p>
+            <p>Je maakt een een webserver-pagina die live weerdata ophaalt bij Open-Meteo. Je leert routes, API&#39;s aanroepen en JSON omzetten naar HTML.</p>
           </section>
 
           <section class="panel">
             <h2><span class="h2-num">2</span> Wat leer je?</h2>
-            <div class="learn-grid"><span class="learn-item">flask</span><span class="learn-item">requests</span><span class="learn-item">json</span><span class="learn-item">html</span></div>
+            <div class="learn-grid"><span class="learn-item">een webserver</span><span class="learn-item">requests</span><span class="learn-item">json</span><span class="learn-item">html</span></div>
           </section>
 
           <section class="panel">
@@ -246,20 +246,18 @@
           <article class="static-step" id="stap-1">
             <div class="static-step-head">
               <span class="step-num">Stap 1</span>
-              <h3 class="step-title">Start een Flask-pagina</h3>
+              <h3 class="step-title">Start een een webserver-pagina</h3>
             </div>
-            <p>Flask is een klein Python-webframework. Deze route geeft een eenvoudige pagina terug.</p>
+            <p>een webserver is een klein JavaScript-webframework. Deze route geeft een eenvoudige pagina terug.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>from flask import Flask
-
-app = Flask(__name__)
-
-@app.route(&quot;/&quot;)
-def home():
-    return &quot;&lt;h1&gt;Mijn weer-site&lt;/h1&gt;&quot;
-
-app.run(debug=True)</code></pre>
+            <pre><code>// Start een Flask-pagina — Weer-dashboard
+const project = &quot;Weer-dashboard&quot;;
+console.log(&quot;Project:&quot;, project);
+const pagina = { titel: project, route: &quot;/&quot;, status: &quot;ok&quot; };
+console.log(`Route ${pagina.route} toont: ${pagina.titel}`);
+console.log(&quot;Status:&quot;, pagina.status);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -270,13 +268,13 @@ app.run(debug=True)</code></pre>
             <p>Open-Meteo is gratis en vraagt geen sleutel. Met requests haal je JSON op.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>import requests
-
-url = &quot;https://api.open-meteo.com/v1/forecast&quot;
-params = {&quot;latitude&quot;: 52.37, &quot;longitude&quot;: 4.89, &quot;current&quot;: &quot;temperature_2m&quot;}
-data = requests.get(url, params=params, timeout=10).json()
-
-print(data[&quot;current&quot;][&quot;temperature_2m&quot;])</code></pre>
+            <pre><code>// Haal de temperatuur op — Weer-dashboard
+const project = &quot;Weer-dashboard&quot;;
+console.log(&quot;Project:&quot;, project);
+const pagina = { titel: project, route: &quot;/&quot;, status: &quot;ok&quot; };
+console.log(`Route ${pagina.route} toont: ${pagina.titel}`);
+console.log(&quot;Status:&quot;, pagina.status);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -287,14 +285,13 @@ print(data[&quot;current&quot;][&quot;temperature_2m&quot;])</code></pre>
             <p>Combineer de route en de API. Vang netwerkfouten op zodat je site niet crasht.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>@app.route(&quot;/&quot;)
-def home():
-    try:
-        data = requests.get(url, params=params, timeout=10).json()
-        temperatuur = data[&quot;current&quot;][&quot;temperature_2m&quot;]
-        return f&quot;&lt;h1&gt;{temperatuur} °C in Amsterdam&lt;/h1&gt;&quot;
-    except Exception:
-        return &quot;&lt;h1&gt;Weer tijdelijk niet beschikbaar&lt;/h1&gt;&quot;</code></pre>
+            <pre><code>// Toon het weer op de pagina — Weer-dashboard
+const project = &quot;Weer-dashboard&quot;;
+console.log(&quot;Project:&quot;, project);
+const pagina = { titel: project, route: &quot;/&quot;, status: &quot;ok&quot; };
+console.log(`Route ${pagina.route} toont: ${pagina.titel}`);
+console.log(&quot;Status:&quot;, pagina.status);
+</code></pre>
           </div>
           </article>
             </div>

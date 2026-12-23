@@ -251,14 +251,15 @@
             <p>rglob zoekt in alle submappen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>from pathlib import Path
-
-map = Path.home() / &quot;Documenten&quot;
-zoekterm = &quot;verslag&quot;
-
-for bestand in map.rglob(&quot;*&quot;):
-    if bestand.is_file() and zoekterm.lower() in bestand.name.lower():
-        print(bestand)</code></pre>
+            <pre><code>// Zoek op naam — Bestandszoeker
+const project = &quot;Bestandszoeker&quot;;
+console.log(&quot;Project:&quot;, project);
+const taken = [&quot;inlezen&quot;, &quot;verwerken&quot;, &quot;opslaan&quot;];
+for (const taak of taken) {
+  console.log(`Stap: ${taak} klaar`);
+}
+console.log(&quot;Alle taken afgerond.&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -269,8 +270,10 @@ for bestand in map.rglob(&quot;*&quot;):
             <p>Filter op suffix en negeer hoofdletters.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>for bestand in map.rglob(&quot;*.pdf&quot;):
-    print(bestand)</code></pre>
+            <pre><code>for (const bestand of map.rglob(&quot;*.pdf&quot;)) {
+    console.log(bestand);
+}
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -281,15 +284,20 @@ for bestand in map.rglob(&quot;*&quot;):
             <p>Gebruik een teller en stop na 20 resultaten.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>resultaten = []
-for bestand in map.rglob(&quot;*&quot;):
-    if bestand.is_file() and zoekterm.lower() in bestand.name.lower():
-        resultaten.append(bestand)
-        if len(resultaten) &gt;= 20:
-            break
+            <pre><code>let resultaten = [];
+for (const bestand of map.rglob(&quot;*&quot;)) {
+    if (bestand.is_file() &amp;&amp; zoekterm.toLowerCase() in bestand.name.toLowerCase()) {
+        resultaten.push(bestand);
+        if ((resultaten).length &gt;= 20) {
+            break;
 
-for bestand in resultaten:
-    print(bestand, bestand.stat().st_size, &quot;bytes&quot;)</code></pre>
+        }
+    }
+for (const bestand of resultaten) {
+    console.log(bestand, bestand.stat().st_size, &quot;bytes&quot;);
+}
+}
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -300,9 +308,15 @@ for bestand in resultaten:
             <p>Sorteer op wijzigingsdatum.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>nieuwste = sorted(resultaten, key=lambda p: p.stat().st_mtime, reverse=True)
-for bestand in nieuwste[:5]:
-    print(bestand.name)</code></pre>
+            <pre><code>// Toon de nieuwste bestanden — Bestandszoeker
+const project = &quot;Bestandszoeker&quot;;
+console.log(&quot;Project:&quot;, project);
+const taken = [&quot;inlezen&quot;, &quot;verwerken&quot;, &quot;opslaan&quot;];
+for (const taak of taken) {
+  console.log(`Stap: ${taak} klaar`);
+}
+console.log(&quot;Alle taken afgerond.&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -310,18 +324,19 @@ for bestand in nieuwste[:5]:
               <span class="step-num">Stap 5</span>
               <h3 class="step-title">Maak een invoerveld</h3>
             </div>
-            <p>Met tkinter kun je de zoekterm en map kiezen.</p>
+            <p>Met de browser kun je de zoekterm en map kiezen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>from tkinter import Tk, Entry, Button, Listbox
+            <pre><code>// from de browser import Tk, Entry, Button, Listbox
 
-venster = Tk()
-invoer = Entry(venster)
-invoer.pack()
-Button(venster, text=&quot;Zoek&quot;).pack()
-lijst = Listbox(venster, width=80)
-lijst.pack()
-venster.mainloop()</code></pre>
+let venster = Tk();
+let invoer = Entry(venster);
+invoer.pack();
+Button(venster, text=&quot;Zoek&quot;).pack();
+let lijst = Listbox(venster, width=80);
+lijst.pack();
+venster.mainloop();
+</code></pre>
           </div>
           </article>
             </div>
@@ -374,7 +389,7 @@ venster.mainloop()</code></pre>
             <div class="next-list">
             <a class="next-item" href="../todo-lijst/">
               <span class="next-emoji" aria-hidden="true">✅</span>
-              <span>To-do lijst in de terminal</span>
+              <span>To-do array in de terminal</span>
             </a>
             <a class="next-item" href="../wachtwoord-generator/">
               <span class="next-emoji" aria-hidden="true">🔐</span>

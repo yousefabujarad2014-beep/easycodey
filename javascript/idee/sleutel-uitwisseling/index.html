@@ -251,10 +251,11 @@
             <p>Een priemgetal en een grondtal mogen openbaar zijn.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>p = 23
-g = 5
+            <pre><code>let p = 23;
+let g = 5;
 
-print(&quot;Publiek:&quot;, p, g)</code></pre>
+console.log(&quot;Publiek:&quot;, p, g);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -265,8 +266,9 @@ print(&quot;Publiek:&quot;, p, g)</code></pre>
             <p>Alice en Bob houden hun eigen getal geheim.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>alice_geheim = 6
-bob_geheim = 15</code></pre>
+            <pre><code>let alice_geheim = 6;
+let bob_geheim = 15;
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -277,11 +279,12 @@ bob_geheim = 15</code></pre>
             <p>Stuur alleen deze waarden over het netwerk.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>alice_publiek = pow(g, alice_geheim, p)
-bob_publiek = pow(g, bob_geheim, p)
+            <pre><code>let alice_publiek = pow(g, alice_geheim, p);
+let bob_publiek = pow(g, bob_geheim, p);
 
-print(&quot;Alice stuurt:&quot;, alice_publiek)
-print(&quot;Bob stuurt:&quot;, bob_publiek)</code></pre>
+console.log(&quot;Alice stuurt:&quot;, alice_publiek);
+console.log(&quot;Bob stuurt:&quot;, bob_publiek);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -292,10 +295,11 @@ print(&quot;Bob stuurt:&quot;, bob_publiek)</code></pre>
             <p>Beide partijen komen op hetzelfde getal uit.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>alice_sleutel = pow(bob_publiek, alice_geheim, p)
-bob_sleutel = pow(alice_publiek, bob_geheim, p)
+            <pre><code>let alice_sleutel = pow(bob_publiek, alice_geheim, p);
+let bob_sleutel = pow(alice_publiek, bob_geheim, p);
 
-print(alice_sleutel, bob_sleutel, alice_sleutel == bob_sleutel)</code></pre>
+console.log(alice_sleutel, bob_sleutel, alice_sleutel === bob_sleutel);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -306,8 +310,9 @@ print(alice_sleutel, bob_sleutel, alice_sleutel == bob_sleutel)</code></pre>
             <p>Kleine getallen zijn makkelijk te kraken; echte systemen gebruiken enorme priemgetallen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code># In de praktijk: 2048 bits of meer.
-# Deze demo is alleen voor begrip, niet voor echte beveiliging.</code></pre>
+            <pre><code>// In de praktijk: 2048 bits of meer.
+// Deze demo is alleen voor begrip, niet voor echte beveiliging.
+</code></pre>
           </div>
           </article>
             </div>

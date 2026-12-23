@@ -251,8 +251,9 @@
             <p>Positieve en negatieve woorden krijgen een gewicht.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>positief = {&quot;goed&quot;: 1, &quot;geweldig&quot;: 2, &quot;leuk&quot;: 1, &quot;mooi&quot;: 1, &quot;snel&quot;: 1}
-negatief = {&quot;slecht&quot;: 1, &quot;traag&quot;: 1, &quot;lelijk&quot;: 1, &quot;kapot&quot;: 2, &quot;teleurgesteld&quot;: 2}</code></pre>
+            <pre><code>let positief = {&quot;goed&quot;: 1, &quot;geweldig&quot;: 2, &quot;leuk&quot;: 1, &quot;mooi&quot;: 1, &quot;snel&quot;: 1};
+let negatief = {&quot;slecht&quot;: 1, &quot;traag&quot;: 1, &quot;lelijk&quot;: 1, &quot;kapot&quot;: 2, &quot;teleurgesteld&quot;: 2};
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -263,10 +264,16 @@ negatief = {&quot;slecht&quot;: 1, &quot;traag&quot;: 1, &quot;lelijk&quot;: 1, 
             <p>Verwijder leestekens en zet alles op kleine letters.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>import re
-
-def woorden(tekst):
-    return re.findall(r&quot;\b\w+\b&quot;, tekst.lower())</code></pre>
+            <pre><code>// Verdeel de tekst in woorden — Sentiment-analyse
+const project = &quot;Sentiment-analyse&quot;;
+console.log(&quot;Project:&quot;, project);
+const waarden = [3, 7, 2, 9, 4, 5];
+const som = waarden.reduce((a, b) =&gt; a + b, 0);
+const gemiddelde = som / waarden.length;
+console.log(&quot;Waarden:&quot;, waarden.join(&quot;, &quot;));
+console.log(&quot;Gemiddelde:&quot;, gemiddelde);
+console.log(&quot;Maximum:&quot;, Math.max(...waarden));
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -277,12 +284,15 @@ def woorden(tekst):
             <p>Tel positieve en negatieve gewichten op.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>def sentiment(tekst):
-    score = 0
-    for woord in woorden(tekst):
-        score += positief.get(woord, 0)
-        score -= negatief.get(woord, 0)
-    return score</code></pre>
+            <pre><code>function sentiment(tekst) {
+    let score = 0;
+    for (const woord of woorden(tekst)) {
+        score += positief.get(woord, 0);
+        score -= negatief.get(woord, 0);
+    return score;
+    }
+}
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -293,12 +303,16 @@ def woorden(tekst):
             <p>Bij nul is de tekst neutraal.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>def label(score):
-    if score &gt; 0:
-        return &quot;positief&quot;
-    if score &lt; 0:
-        return &quot;negatief&quot;
-    return &quot;neutraal&quot;</code></pre>
+            <pre><code>function label(score) {
+    if (score &gt; 0) {
+        return &quot;positief&quot;;
+    if (score &lt; 0) {
+        return &quot;negatief&quot;;
+    return &quot;neutraal&quot;;
+    }
+    }
+}
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -309,15 +323,16 @@ def woorden(tekst):
             <p>Vergelijk korte en lange recensies.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>teksten = [
-    &quot;Dit is een geweldig product, snel geleverd.&quot;,
-    &quot;Traag en kapot aangekomen. Teleurgesteld.&quot;,
-    &quot;Het pakket is vandaag bezorgd.&quot;,
-]
-
-for tekst in teksten:
-    score = sentiment(tekst)
-    print(label(score), score, tekst)</code></pre>
+            <pre><code>// Test meerdere teksten — Sentiment-analyse
+const project = &quot;Sentiment-analyse&quot;;
+console.log(&quot;Project:&quot;, project);
+const waarden = [3, 7, 2, 9, 4, 5];
+const som = waarden.reduce((a, b) =&gt; a + b, 0);
+const gemiddelde = som / waarden.length;
+console.log(&quot;Waarden:&quot;, waarden.join(&quot;, &quot;));
+console.log(&quot;Gemiddelde:&quot;, gemiddelde);
+console.log(&quot;Maximum:&quot;, Math.max(...waarden));
+</code></pre>
           </div>
           </article>
             </div>

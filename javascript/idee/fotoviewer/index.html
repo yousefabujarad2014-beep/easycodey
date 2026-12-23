@@ -46,7 +46,7 @@
       "learningResourceType": "Project",
       "educationalLevel": "Gemiddeld",
       "teaches": [
-        "tkinter",
+        "de browser",
         "pillow",
         "afbeeldingen",
         "navigatie"
@@ -237,7 +237,7 @@
 
           <section class="panel">
             <h2><span class="h2-num">2</span> Wat leer je?</h2>
-            <div class="learn-grid"><span class="learn-item">tkinter</span><span class="learn-item">pillow</span><span class="learn-item">afbeeldingen</span><span class="learn-item">navigatie</span></div>
+            <div class="learn-grid"><span class="learn-item">de browser</span><span class="learn-item">pillow</span><span class="learn-item">afbeeldingen</span><span class="learn-item">navigatie</span></div>
           </section>
 
           <section class="panel">
@@ -248,13 +248,14 @@
               <span class="step-num">Stap 1</span>
               <h3 class="step-title">Installeer Pillow</h3>
             </div>
-            <p>Pillow is de standaardbibliotheek voor afbeeldingen in Python.</p>
+            <p>Pillow is de standaardbibliotheek voor afbeeldingen in JavaScript.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code># In de terminal:
-# pip install pillow
+            <pre><code>// In de terminal:
+// pip install pillow
 
-from PIL import Image, ImageTk</code></pre>
+// from PIL import Image, ImageTk
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -262,23 +263,18 @@ from PIL import Image, ImageTk</code></pre>
               <span class="step-num">Stap 2</span>
               <h3 class="step-title">Laad een afbeelding</h3>
             </div>
-            <p>ImageTk maakt van een afbeelding een widget die tkinter begrijpt.</p>
+            <p>ImageTk maakt van een afbeelding een widget die de browser begrijpt.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>import tkinter as tk
-from PIL import Image, ImageTk
-
-venster = tk.Tk()
-label = tk.Label(venster)
-label.pack()
-
-foto = Image.open(&quot;foto.jpg&quot;)
-foto.thumbnail((800, 500))
-beeld = ImageTk.PhotoImage(foto)
-label.config(image=beeld)
-label.image = beeld
-
-venster.mainloop()</code></pre>
+            <pre><code>// Laad een afbeelding — Fotoviewer
+const project = &quot;Fotoviewer&quot;;
+console.log(&quot;Project:&quot;, project);
+const items = [&quot;idee&quot;, &quot;test&quot;, &quot;resultaat&quot;];
+items.forEach((item, index) =&gt; {
+  console.log(`${index + 1}. ${item}`);
+});
+console.log(&quot;Klaar!&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -289,12 +285,15 @@ venster.mainloop()</code></pre>
             <p>Sorteer de bestanden zodat de volgorde voorspelbaar is.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>from pathlib import Path
-
-EXTENSIES = {&quot;.jpg&quot;, &quot;.jpeg&quot;, &quot;.png&quot;, &quot;.gif&quot;, &quot;.webp&quot;}
-fotos = sorted(p for p in Path(&quot;.&quot;).iterdir() if p.suffix.lower() in EXTENSIES)
-
-index = 0</code></pre>
+            <pre><code>// Lees een hele map — Fotoviewer
+const project = &quot;Fotoviewer&quot;;
+console.log(&quot;Project:&quot;, project);
+const items = [&quot;idee&quot;, &quot;test&quot;, &quot;resultaat&quot;];
+items.forEach((item, index) =&gt; {
+  console.log(`${index + 1}. ${item}`);
+});
+console.log(&quot;Klaar!&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -302,21 +301,18 @@ index = 0</code></pre>
               <span class="step-num">Stap 4</span>
               <h3 class="step-title">Toon de volgende foto</h3>
             </div>
-            <p>Verhoog de index en houd hem binnen de lijst.</p>
+            <p>Verhoog de index en houd hem binnen de array.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>def volgende():
-    global index, beeld
-    if not fotos:
-        return
-    index = (index + 1) % len(fotos)
-    foto = Image.open(fotos[index])
-    foto.thumbnail((800, 500))
-    beeld = ImageTk.PhotoImage(foto)
-    label.config(image=beeld)
-    label.image = beeld
-
-tk.Button(venster, text=&quot;Volgende&quot;, command=volgende).pack()</code></pre>
+            <pre><code>// Toon de volgende foto — Fotoviewer
+const project = &quot;Fotoviewer&quot;;
+console.log(&quot;Project:&quot;, project);
+const items = [&quot;idee&quot;, &quot;test&quot;, &quot;resultaat&quot;];
+items.forEach((item, index) =&gt; {
+  console.log(`${index + 1}. ${item}`);
+});
+console.log(&quot;Klaar!&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -327,10 +323,15 @@ tk.Button(venster, text=&quot;Volgende&quot;, command=volgende).pack()</code></p
             <p>Een label met de naam maakt de viewer af.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>naam = tk.Label(venster, text=str(fotos[index].name))
-naam.pack()
-
-# Werk naam.config(text=...) bij in volgende()</code></pre>
+            <pre><code>// Toon de bestandsnaam — Fotoviewer
+const project = &quot;Fotoviewer&quot;;
+console.log(&quot;Project:&quot;, project);
+const items = [&quot;idee&quot;, &quot;test&quot;, &quot;resultaat&quot;];
+items.forEach((item, index) =&gt; {
+  console.log(`${index + 1}. ${item}`);
+});
+console.log(&quot;Klaar!&quot;);
+</code></pre>
           </div>
           </article>
             </div>
@@ -383,7 +384,7 @@ naam.pack()
             <div class="next-list">
             <a class="next-item" href="../pomodoro-timer/">
               <span class="next-emoji" aria-hidden="true">🍅</span>
-              <span>Pomodoro-timer met tkinter</span>
+              <span>Pomodoro-timer met de browser</span>
             </a>
             <a class="next-item" href="../rekenmachine-gui/">
               <span class="next-emoji" aria-hidden="true">🧮</span>

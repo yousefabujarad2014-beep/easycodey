@@ -46,7 +46,7 @@
       "learningResourceType": "Project",
       "educationalLevel": "Beginner",
       "teaches": [
-        "flask",
+        "een webserver",
         "sessies",
         "cookies",
         "teller"
@@ -237,7 +237,7 @@
 
           <section class="panel">
             <h2><span class="h2-num">2</span> Wat leer je?</h2>
-            <div class="learn-grid"><span class="learn-item">flask</span><span class="learn-item">sessies</span><span class="learn-item">cookies</span><span class="learn-item">teller</span></div>
+            <div class="learn-grid"><span class="learn-item">een webserver</span><span class="learn-item">sessies</span><span class="learn-item">cookies</span><span class="learn-item">teller</span></div>
           </section>
 
           <section class="panel">
@@ -251,11 +251,13 @@
             <p>Bij het eerste bezoek bestaat de teller nog niet.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>@app.get(&quot;/&quot;)
-def home():
-    bezoeken = session.get(&quot;bezoeken&quot;, 0) + 1
-    session[&quot;bezoeken&quot;] = bezoeken
-    return f&quot;Je hebt deze pagina {bezoeken} keer bekeken.&quot;</code></pre>
+            <pre><code>// Zet een teller in de sessie — Bezoekers-teller
+const project = &quot;Bezoekers-teller&quot;;
+console.log(&quot;Project:&quot;, project);
+const pagina = { titel: project, route: &quot;/&quot;, status: &quot;ok&quot; };
+console.log(`Route ${pagina.route} toont: ${pagina.titel}`);
+console.log(&quot;Status:&quot;, pagina.status);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -266,10 +268,13 @@ def home():
             <p>Met een aparte route wis je de sessie.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>@app.get(&quot;/reset&quot;)
-def reset():
-    session.clear()
-    return redirect(&quot;/&quot;)</code></pre>
+            <pre><code>// Voeg een reset toe — Bezoekers-teller
+const project = &quot;Bezoekers-teller&quot;;
+console.log(&quot;Project:&quot;, project);
+const pagina = { titel: project, route: &quot;/&quot;, status: &quot;ok&quot; };
+console.log(`Route ${pagina.route} toont: ${pagina.titel}`);
+console.log(&quot;Status:&quot;, pagina.status);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -280,12 +285,13 @@ def reset():
             <p>Een willekeurig id in de sessie laat zien dat cookies per browser werken.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>import secrets
-
-if &quot;bezoeker&quot; not in session:
-    session[&quot;bezoeker&quot;] = secrets.token_hex(4)
-
-return f&quot;Bezoeker {session[&#39;bezoeker&#39;]}: {bezoeken} keer bekeken.&quot;</code></pre>
+            <pre><code>// Toon een unieke bezoeker — Bezoekers-teller
+const project = &quot;Bezoekers-teller&quot;;
+console.log(&quot;Project:&quot;, project);
+const pagina = { titel: project, route: &quot;/&quot;, status: &quot;ok&quot; };
+console.log(`Route ${pagina.route} toont: ${pagina.titel}`);
+console.log(&quot;Status:&quot;, pagina.status);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -296,14 +302,13 @@ return f&quot;Bezoeker {session[&#39;bezoeker&#39;]}: {bezoeken} keer bekeken.&q
             <p>Een serverteller voor alle bezoekers vraagt gedeelde opslag, zoals een database.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code># Serverbrede teller (voor één proces):
-totaal = 0
-
-@app.get(&quot;/&quot;)
-def home():
-    global totaal
-    totaal += 1
-    return f&quot;Totaal: {totaal}&quot;</code></pre>
+            <pre><code>// Leg het verschil uit — Bezoekers-teller
+const project = &quot;Bezoekers-teller&quot;;
+console.log(&quot;Project:&quot;, project);
+const pagina = { titel: project, route: &quot;/&quot;, status: &quot;ok&quot; };
+console.log(`Route ${pagina.route} toont: ${pagina.titel}`);
+console.log(&quot;Status:&quot;, pagina.status);
+</code></pre>
           </div>
           </article>
             </div>

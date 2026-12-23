@@ -248,28 +248,33 @@
               <span class="step-num">Stap 1</span>
               <h3 class="step-title">Bouw een tekstgrid</h3>
             </div>
-            <p>Een lijst met lijsten is een simpel bord. Zet de slang en het voedsel erin.</p>
+            <p>Een array met arrays is een simpel bord. Zet de slang en het voedsel erin.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>from collections import deque
+            <pre><code>// from collections import deque
 
-breedte, hoogte = 12, 8
-slang = deque([(3, 3), (2, 3), (1, 3)])
-voedsel = (7, 4)
+breedte, hoogte = 12, 8;
+let slang = deque([(3, 3), (2, 3), (1, 3)]);
+let voedsel = (7, 4);
 
-def toon():
-    for y in range(hoogte):
-        rij = &quot;&quot;
-        for x in range(breedte):
-            if (x, y) == voedsel:
-                rij += &quot;*&quot;
-            elif (x, y) in slang:
-                rij += &quot;o&quot;
-            else:
-                rij += &quot;.&quot;
-        print(rij)
+function toon() {
+    for (let y = 0; y &lt; hoogte; y++) {
+        let rij = &quot;&quot;;
+        for (let x = 0; x &lt; breedte; x++) {
+            if ((x, y) === voedsel) {
+                rij += &quot;*&quot;;
+            } else if ((x, y) in slang) {
+                rij += &quot;o&quot;;
+            } else {
+                rij += &quot;.&quot;;
+            }
+        console.log(rij);
 
-toon()</code></pre>
+        }
+    }
+toon();
+}
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -280,17 +285,20 @@ toon()</code></pre>
             <p>Voeg een nieuwe kop toe en verwijder de staart. Zo groeit de slang alleen als hij eet.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>def stap(richting):
-    kop_x, kop_y = slang[0]
-    dx, dy = richting
-    nieuwe_kop = (kop_x + dx, kop_y + dy)
+            <pre><code>function stap(richting) {
+    kop_x, kop_y = slang[0];
+    dx, dy = richting;
+    let nieuwe_kop = (kop_x + dx, kop_y + dy);
 
-    slang.appendleft(nieuwe_kop)
-    if nieuwe_kop != voedsel:
-        slang.pop()
+    slang.appendleft(nieuwe_kop);
+    if (nieuwe_kop !== voedsel) {
+        slang.pop();
 
-stap((1, 0))
-toon()</code></pre>
+    }
+stap((1, 0));
+toon();
+}
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -301,22 +309,28 @@ toon()</code></pre>
             <p>Bereken het verschil tussen de kop en het voedsel. De AI kiest eerst de horizontale richting en daarna de verticale.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>def kies_richting():
-    kop_x, kop_y = slang[0]
-    voedsel_x, voedsel_y = voedsel
+            <pre><code>function kies_richting() {
+    kop_x, kop_y = slang[0];
+    voedsel_x, voedsel_y = voedsel;
 
-    if kop_x &lt; voedsel_x:
-        return (1, 0)
-    if kop_x &gt; voedsel_x:
-        return (-1, 0)
-    if kop_y &lt; voedsel_y:
-        return (0, 1)
-    return (0, -1)
+    if (kop_x &lt; voedsel_x) {
+        return (1, 0);
+    if (kop_x &gt; voedsel_x) {
+        return (-1, 0);
+    if (kop_y &lt; voedsel_y) {
+        return (0, 1);
+    return (0, -1);
 
-for _ in range(10):
-    stap(kies_richting())
-    toon()
-    print()</code></pre>
+    }
+    }
+    }
+for (let _ = 0; _ &lt; 10; _++) {
+    stap(kies_richting());
+    toon();
+    console.log();
+}
+}
+</code></pre>
           </div>
           </article>
             </div>

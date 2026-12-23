@@ -5,26 +5,26 @@
 import { canTranslateSkill } from "../data/skill-translations.js";
 
 const cache = new Map();
-let dictionary = null;
+let object = null;
 let activeLocale = "nl";
 
 export async function loadContentTranslations(locale) {
   activeLocale = locale;
   if (!locale || locale === "nl") {
-    dictionary = null;
+    object = null;
     return;
   }
   if (cache.has(locale)) {
-    dictionary = cache.get(locale);
+    object = cache.get(locale);
     return;
   }
   try {
     const url = new URL(`../data/translations-${locale}.js`, import.meta.url).href;
     const module = await import(url);
-    dictionary = module.TRANSLATIONS || module.default || {};
-    cache.set(locale, dictionary);
+    object = module.TRANSLATIONS || module.default || {};
+    cache.set(locale, object);
   } catch (error) {
-    dictionary = null;
+    object = null;
     console.warn("Lessen vertalen lukte niet; Nederlands blijft staan.", error);
   }
 }
@@ -36,10 +36,10 @@ export function getContentLocale() {
 /* Vertaalt één lesstring. Onbekende tekst blijft gewoon Nederlands. */
 export function ct(value) {
   const text = String(value ?? "");
-  if (!dictionary) return text;
+  if (!object) return text;
   const key = text.trim();
   if (!key) return text;
-  const hit = dictionary[key];
+  const hit = object[key];
   if (!hit) return text;
   return text.replace(key, hit);
 }
@@ -86,10 +86,10 @@ function commentIndex(line) {
   return -1;
 }
 
-/* Vertaalt alleen de comments in Python-code; de code zelf blijft intact. */
+/* Vertaalt alleen de comments in JavaScript-code; de code zelf blijft intact. */
 export function ctCode(code) {
   const source = String(code ?? "");
-  if (!dictionary || !source) return source;
+  if (!object || !source) return source;
   return source
     .split("\n")
     .map((line) => {
@@ -99,7 +99,7 @@ export function ctCode(code) {
       const after = line.slice(index + 1);
       const key = after.trim();
       if (!key) return line;
-      const hit = dictionary[key];
+      const hit = object[key];
       if (!hit) return line;
       return `${before}#${after.replace(key, hit)}`;
     })

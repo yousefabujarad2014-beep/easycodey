@@ -251,11 +251,12 @@
             <p>Een leeg beeld met een achtergrondkleur is je poster.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>from PIL import Image, ImageDraw
+            <pre><code>// from PIL import Image, ImageDraw
 
-BREEDTE, HOOGTE = 1080, 1350
-beeld = Image.new(&quot;RGB&quot;, (BREEDTE, HOOGTE), &quot;#15150f&quot;)
-draw = ImageDraw.Draw(beeld)</code></pre>
+BREEDTE, HOOGTE = 1080, 1350;
+let beeld = Image.new(&quot;RGB&quot;, (BREEDTE, HOOGTE), &quot;#15150f&quot;);
+let draw = ImageDraw.Draw(beeld);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -266,9 +267,10 @@ draw = ImageDraw.Draw(beeld)</code></pre>
             <p>Rechthoeken en cirkels geven de poster ritme.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>draw.rectangle((80, 80, 1000, 1270), outline=&quot;#ffd43b&quot;, width=6)
-draw.ellipse((620, 220, 980, 580), fill=&quot;#ff6b4a&quot;)
-draw.rectangle((120, 760, 700, 820), fill=&quot;#1f5eff&quot;)</code></pre>
+            <pre><code>draw.rectangle((80, 80, 1000, 1270), outline=&quot;#ffd43b&quot;, width=6);
+draw.ellipse((620, 220, 980, 580), fill=&quot;#ff6b4a&quot;);
+draw.rectangle((120, 760, 700, 820), fill=&quot;#1f5eff&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -279,14 +281,15 @@ draw.rectangle((120, 760, 700, 820), fill=&quot;#1f5eff&quot;)</code></pre>
             <p>Gebruik een systeemfont of een eigen TTF-bestand.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>from PIL import ImageFont
+            <pre><code>// from PIL import ImageFont
 
-font_groot = ImageFont.truetype(&quot;arial.ttf&quot;, 96)
-font_klein = ImageFont.truetype(&quot;arial.ttf&quot;, 36)
+let font_groot = ImageFont.truetype(&quot;arial.ttf&quot;, 96);
+let font_klein = ImageFont.truetype(&quot;arial.ttf&quot;, 36);
 
-draw.text((120, 880), &quot;MAAK&quot;, font=font_groot, fill=&quot;#fffefb&quot;)
-draw.text((120, 980), &quot;IETS&quot;, font=font_groot, fill=&quot;#ffd43b&quot;)
-draw.text((120, 1120), &quot;met Python&quot;, font=font_klein, fill=&quot;#cfc9b8&quot;)</code></pre>
+draw.text((120, 880), &quot;MAAK&quot;, font=font_groot, fill=&quot;#fffefb&quot;);
+draw.text((120, 980), &quot;IETS&quot;, font=font_groot, fill=&quot;#ffd43b&quot;);
+draw.text((120, 1120), &quot;met Python&quot;, font=font_klein, fill=&quot;#cfc9b8&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -297,8 +300,9 @@ draw.text((120, 1120), &quot;met Python&quot;, font=font_klein, fill=&quot;#cfc9
             <p>PNG is scherp en ondersteunt veel kleuren.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>beeld.save(&quot;poster.png&quot;)
-print(&quot;Klaar: poster.png&quot;)</code></pre>
+            <pre><code>beeld.save(&quot;poster.png&quot;);
+console.log(&quot;Klaar: poster.png&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -309,11 +313,12 @@ print(&quot;Klaar: poster.png&quot;)</code></pre>
             <p>Verander de kleuren en tekst per run.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>import random
+            <pre><code>// random is beschikbaar via Math.random()
 
-kleuren = [&quot;#ff6b4a&quot;, &quot;#ffd43b&quot;, &quot;#1f5eff&quot;, &quot;#0f9d58&quot;, &quot;#a21caf&quot;]
-accent = random.choice(kleuren)
-draw.ellipse((620, 220, 980, 580), fill=accent)</code></pre>
+let kleuren = [&quot;#ff6b4a&quot;, &quot;#ffd43b&quot;, &quot;#1f5eff&quot;, &quot;#0f9d58&quot;, &quot;#a21caf&quot;];
+let accent = (kleuren)[Math.floor(Math.random() * (kleuren).length)];
+draw.ellipse((620, 220, 980, 580), fill=accent);
+</code></pre>
           </div>
           </article>
             </div>

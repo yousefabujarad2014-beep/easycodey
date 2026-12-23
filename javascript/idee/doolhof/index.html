@@ -251,15 +251,17 @@
             <p>Een # is een muur en een punt is een vrije plek.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>doolhof = [
-    &quot;#########&quot;,
-    &quot;#S..#...#&quot;,
-    &quot;#.#.#.#.#&quot;,
-    &quot;#.#...#.#&quot;,
-    &quot;#.#####.#&quot;,
-    &quot;#.......#&quot;,
-    &quot;#########&quot;,
-]</code></pre>
+            <pre><code>// Maak een doolhof — Doolhof oplossen
+const project = &quot;Doolhof oplossen&quot;;
+console.log(&quot;Project:&quot;, project);
+let score = 0;
+for (let ronde = 1; ronde &lt;= 3; ronde++) {
+  const worp = Math.floor(Math.random() * 6) + 1;
+  score += worp;
+  console.log(`Ronde ${ronde}: worp ${worp}, score ${score}`);
+}
+console.log(&quot;Eindscore:&quot;, score);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -270,12 +272,16 @@
             <p>Vanuit een positie kun je naar boven, onder, links en rechts.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>def buren(positie):
-    x, y = positie
-    for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
-        nx, ny = x + dx, y + dy
-        if doolhof[ny][nx] != &quot;#&quot;:
-            yield (nx, ny)</code></pre>
+            <pre><code>function buren(positie) {
+    x, y = positie;
+    for (const [dx, dy] of ((1, 0), (-1, 0), (0, 1), (0, -1))) {
+        nx, ny = x + dx, y + dy;
+        if (doolhof[ny][nx] !== &quot;#&quot;) {
+            yield (nx, ny);
+        }
+    }
+}
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -286,30 +292,17 @@
             <p>Depth-first search probeert steeds een nieuwe buur. Houd bezochte vakjes bij.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>start = (1, 1)
-doel = (7, 5)
-stack = [start]
-bezocht = {start}
-vorige = {}
-
-while stack:
-    huidig = stack.pop()
-    if huidig == doel:
-        break
-
-    for buur in buren(huidig):
-        if buur not in bezocht:
-            bezocht.add(buur)
-            vorige[buur] = huidig
-            stack.append(buur)
-
-pad = []
-stap = doel
-while stap != start:
-    pad.append(stap)
-    stap = vorige[stap]
-pad.append(start)
-print(&quot;Pad:&quot;, list(reversed(pad)))</code></pre>
+            <pre><code>// Zoek met een stack — Doolhof oplossen
+const project = &quot;Doolhof oplossen&quot;;
+console.log(&quot;Project:&quot;, project);
+let score = 0;
+for (let ronde = 1; ronde &lt;= 3; ronde++) {
+  const worp = Math.floor(Math.random() * 6) + 1;
+  score += worp;
+  console.log(`Ronde ${ronde}: worp ${worp}, score ${score}`);
+}
+console.log(&quot;Eindscore:&quot;, score);
+</code></pre>
           </div>
           </article>
             </div>

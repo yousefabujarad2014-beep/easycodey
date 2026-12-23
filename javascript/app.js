@@ -30,9 +30,10 @@ import {
   parseGeneratedIdea,
   guessCategory
 } from "./js/ai.js";
-import { formatPythonError, explainPythonError } from "./js/python-errors.js";
+import { formatJavaScriptError, explainJavaScriptError } from "./js/js-errors.js";
+import { runJavaScript } from "./js/js-runner.js";
 import * as pro from "./js/pro.js";
-import { checkPythonCode } from "./js/code-check.js";
+import { checkJavaScriptCode } from "./js/code-check.js";
 import { BUG_HUNT, findBug, normalizeOutput, outputMatches } from "./js/bug-hunt.js";
 import * as friends from "./js/friends.js";
 import * as daily from "./js/daily.js";
@@ -118,6 +119,7 @@ const aiMic = document.querySelector("#ai-mic");
 const aiSetupEl = document.querySelector("#ai-setup");
 const aiStatusEl = document.querySelector("#ai-status");
 const settingsModal = document.querySelector("#settings-modal");
+let settingsReturnHash = "#/";
 const generatorModal = document.querySelector("#generator-modal");
 const donateModal = document.querySelector("#donate-modal");
 const playgroundModal = document.querySelector("#playground-modal");
@@ -175,7 +177,7 @@ let searchFeedback = { scores: new Map(), fuzzy: [], suggestions: [] };
 let toastTimer = null;
 let donateAmount = 5;
 let roadCategory = "Alle";
-let lastPythonError = null;
+let lastJsError = null;
 let pendingRunContext = null;
 let practiceSession = null;
 let practiceTimerId = null;
@@ -183,8 +185,8 @@ let quizSession = null;
 let bugHuntResult = null;
 let duelSession = null;
 let duelTimerId = null;
-/* Python in de browser wordt pas bij gebruik geladen; daarna werkt hij offline. */
-let pythonOfflineReady = false;
+/* JavaScript draait ingebouwd in de browser en werkt ook offline. */
+let jsOfflineReady = false;
 let lastFocusedElement = null;
 let networkTimer = null;
 const performanceStats = { domReady: 0, load: 0, lcp: 0 };
@@ -274,7 +276,7 @@ function renderProBanner() {
   </section>`;
 }
 
-function codeBlock(code, language = "python", meta = {}) {
+function codeBlock(code, language = "javascript", meta = {}) {
   const attributes = [
     Number.isInteger(meta.stepIndex) ? `data-step-index="${meta.stepIndex}"` : "",
     meta.ideaId ? `data-idea-id="${e(meta.ideaId)}"` : ""
@@ -294,15 +296,15 @@ function codeBlock(code, language = "python", meta = {}) {
 function combinedIdeaCode(idea) {
   if (!idea) return "";
   const header = [
-    `# ${ct(idea.title)} — EasyCodey`,
-    `# ${ct(idea.summary)}`,
-    `# ${idea.steps.length} ${t("stappen")} · ${ct(idea.level)} · ${ct(idea.time)}`,
+    `// ${ct(idea.title)} — EasyCodey`,
+    `// ${ct(idea.summary)}`,
+    `// ${idea.steps.length} ${t("stappen")} · ${ct(idea.level)} · ${ct(idea.time)}`,
     ""
   ].join("\n");
 
   const steps = idea.steps.map((step, index) => {
-    const title = `# --- ${t("Stap")} ${index + 1}: ${ct(step.title)} ---`;
-    return `${title}\n${ctCode(step.code || `# (${t("geen code bij deze stap")})`).trim()}`;
+    const title = `// --- ${t("Stap")} ${index + 1}: ${ct(step.title)} ---`;
+    return `${title}\n${ctCode(step.code || `// (${t("geen code bij deze stap")})`).trim()}`;
   });
 
   return `${header}\n${steps.join("\n\n")}\n`;
@@ -371,7 +373,7 @@ function shareProgress() {
     `Mijn EasyCodey-voortgang: ${stats.completed} van ${stats.total} projecten afgerond (${stats.percent}% van alle stappen).`
   ];
   if (streak.current > 1) lines.push(`Ik ben al ${streak.current} dagen op rij aan het oefenen.`);
-  lines.push("Leer gratis Python met 161 projecten op EasyCodey.");
+  lines.push("Leer gratis JavaScript met 161 projecten op EasyCodey.");
   return shareMessage({
     title: "Mijn EasyCodey-voortgang",
     text: lines.join(" "),
@@ -380,18 +382,18 @@ function shareProgress() {
 }
 
 /* Een diploma delen mag alleen als het echt verdiend is. De naam komt van het
-   lokale profiel; zonder account staat er "Python-programmeur". */
+   lokale profiel; zonder account staat er "JavaScript-programmeur". */
 function shareDiploma(button) {
   const title = button?.dataset.diplomaTitle || "EasyCodey-diploma";
   const id = button?.dataset.diplomaId || "";
   const kind = button?.dataset.diplomaKind || "";
   const active = store.getActiveProfile();
-  const name = active?.name?.trim() || "Python-programmeur";
+  const name = active?.name?.trim() || "JavaScript-programmeur";
   const label = `het diploma "${title}"${id ? ` (${id})` : ""}`;
   const text =
     kind === "owner"
       ? `${name} heeft ${label} ontvangen en is daarmee de oprichter en eigenaar van EasyCodey.`
-      : `${name} heeft ${label} van EasyCodey gehaald! Rond zelf 10 Python-projecten af en verdien ook een diploma.`;
+      : `${name} heeft ${label} van EasyCodey gehaald! Rond zelf 10 JavaScript-projecten af en verdien ook een diploma.`;
   return shareMessage({
     title: `EasyCodey-diploma: ${title}`,
     text,
@@ -575,7 +577,7 @@ function emptyState(title, text, actions = "", level = 3) {
   // Op plekken waar de pagina al een h1 heeft, blijft het een h3.
   const tag = level === 1 ? "h1" : "h3";
   return `<div class="empty-state">
-    <div class="big">🐍</div>
+    <div class="big">🟨</div>
     <${tag}>${e(t(title))}</${tag}>
     <p>${e(t(text))}</p>
     ${actions}
@@ -650,6 +652,8 @@ function navigate(hash) {
 }
 
 function route() {
+  const current = location.hash || "#/";
+  if (!current.startsWith("#/instellingen")) settingsReturnHash = current;
   try {
     renderRoute();
   } finally {
@@ -879,7 +883,7 @@ function renderProfile() {
           </div>
         </div>
         <p class="profile-text">
-          Stel een vraag over Python, je project of een foutmelding. Je kunt chatten op je
+          Stel een vraag over JavaScript, je project of een foutmelding. Je kunt chatten op je
           laptop en op je telefoon, gewoon vanuit de app.
         </p>
         <button class="btn brand profile-chat-button" type="button" data-action="open-ai">
@@ -1964,11 +1968,11 @@ function renderDailyCard() {
     })
     .join("");
 
-  return `<section class="panel daily-card" id="daily-card" aria-label="${t("Dagelijkse Python-uitdaging")}">
+  return `<section class="panel daily-card" id="daily-card" aria-label="${t("Dagelijkse JavaScript-uitdaging")}">
     <div class="daily-head">
       <span class="daily-icon" aria-hidden="true">📅</span>
       <div class="daily-head-copy">
-        <p class="profile-kicker">${t("Dagelijkse Python-uitdaging")}</p>
+        <p class="profile-kicker">${t("Dagelijkse JavaScript-uitdaging")}</p>
         <h2>${e(t(puzzle.title))}</h2>
       </div>
       <span class="daily-streak" title="${t("Je leerserie")}">🔥 <strong>${streak.current}</strong> ${label}</span>
@@ -2161,7 +2165,7 @@ function renderHome(params) {
         <p class="eyebrow">EasyCodey · leren door te bouwen</p>
         <h1>Kies een project.<br /><span class="grad">Bouw het echt.</span></h1>
         <p class="hero-sub">
-          ${ideas.length} Python-projecten met uitleg, code en een stappenplan.
+          ${ideas.length} JavaScript-projecten met uitleg, code en een stappenplan.
           De eerste 50 zijn gratis. Bewaar je voortgang en programmeer zelf in de browser.
         </p>
         ${renderStreakChip()}
@@ -2191,12 +2195,13 @@ function renderHome(params) {
       <div class="hero-side">
         <div class="hero-aside">
           <div class="hero-aside-head"><i></i><i></i><i></i></div>
-          <pre><span class="cm"># easycodey.py</span>
-<span class="kw">def</span> <span class="fn">kies_project</span>():
-    <span class="kw">return</span> <span class="st">"raad-het-getal"</span>
+          <pre><span class="cm">// easycodey.js</span>
+<span class="kw">function</span> <span class="fn">kiesProject</span>() {
+  <span class="kw">return</span> <span class="st">"raad-het-getal"</span>;
+}
 
-<span class="cm">${e(t("# Jij kiest, wij leggen uit."))}</span>
-<span class="fn">print</span>(kies_project())</pre>
+<span class="cm">${e(t("// Jij kiest, wij leggen uit."))}</span>
+<span class="fn">console.log</span>(kiesProject());</pre>
           <span class="hero-aside-tag">✦ AI-coach inbegrepen</span>
         </div>
         <div class="hero-stats">
@@ -2219,12 +2224,12 @@ function renderHome(params) {
         <p class="muted">${t("Kies de route die bij jou past. Je kan altijd wisselen.")}</p>
       </div>
       <div class="track-grid">
-        <a class="track-choice is-active" href="./" >
+        <a class="track-choice" href="../python/" target="_blank" rel="noopener">
           <strong>🐍 Python</strong>
           <span>${t("Schrijven met code. Goed voor echte programma's, games en tools.")}</span>
           <small>${t("Aparte versie — werkt nu")}</small>
         </a>
-        <a class="track-choice" href="../javascript/" target="_blank" rel="noopener">
+        <a class="track-choice is-active" href="./" >
           <strong>🟨 JavaScript</strong>
           <span>${t("Code voor websites en interactieve apps.")}</span>
           <small>${t("Aparte versie — werkt nu")}</small>
@@ -2303,7 +2308,7 @@ function renderHome(params) {
     </section>
   `;
 
-  document.title = t("EasyCodey — Leer Python door te bouwen");
+  document.title = t("EasyCodey — Leer JavaScript door te bouwen");
   const search = document.querySelector("#home-search");
   search.value = homeState.q;
   searchTyped = false;
@@ -2658,6 +2663,9 @@ function filteredIdeas() {
 }
 
 function updateHomeURL() {
+  /* Op de instellingenroute wordt renderHome() alleen als achtergrond gebruikt;
+     de hash moet #/instellingen blijven zodat sluiten terug kan. */
+  if (location.hash.startsWith("#/instellingen")) return;
   const params = new URLSearchParams();
   // Een gebruikersnaam is nooit een zoekopdracht: die mag niet in de URL staan.
   const searchQuery = isProfileName(homeState.q) ? "" : homeState.q.trim();
@@ -2871,20 +2879,20 @@ function routeCard(ideaId) {
           <span class="route-arrow" aria-hidden="true">→</span>
         </a>
       </li>
-      <li class="route-step is-current">
-        <a href="/python/idee/${e(ideaId)}/" aria-current="page">
+      <li class="route-step">
+        <a href="/python/idee/${e(ideaId)}/">
           <span class="route-index">02</span>
           <span class="route-mark" style="--route-color:#ffd43b" aria-hidden="true">Py</span>
           <span class="route-name">Python</span>
-          <span class="route-arrow" aria-hidden="true">•</span>
+          <span class="route-arrow" aria-hidden="true">→</span>
         </a>
       </li>
-      <li class="route-step">
-        <a href="/javascript/idee/${e(ideaId)}/">
+      <li class="route-step is-current">
+        <a href="/javascript/idee/${e(ideaId)}/" aria-current="page">
           <span class="route-index">03</span>
           <span class="route-mark" style="--route-color:#7dd3fc" aria-hidden="true">JS</span>
           <span class="route-name">JavaScript</span>
-          <span class="route-arrow" aria-hidden="true">→</span>
+          <span class="route-arrow" aria-hidden="true">•</span>
         </a>
       </li>
     </ol>
@@ -2931,7 +2939,7 @@ function renderDetail(id) {
         </div>
         <div class="step-body">
           <p>${e(ct(step.text))}</p>
-          ${step.code ? codeBlock(step.code, "python", { ideaId: idea.id, stepIndex: index }) : ""}
+          ${step.code ? codeBlock(step.code, "javascript", { ideaId: idea.id, stepIndex: index }) : ""}
           <div class="step-actions">
             <button class="ask-ai" type="button" data-action="ask-step" data-idea-id="${e(
               idea.id
@@ -2996,7 +3004,7 @@ function renderDetail(id) {
           )}">⌨ Programmeer zelf</button>
           <button class="btn ghost" type="button" data-action="download-idea" data-idea-id="${e(
             idea.id
-          )}">⤓ Download .py</button>
+          )}">⤓ Download .js</button>
           <a class="btn ghost" href="#/oefen?idee=${encodeURIComponent(idea.id)}&van=1&tot=${idea.steps.length}">🎯 Oefen dit project</a>
           <button class="btn ghost" type="button" data-action="copy-idea-code" data-idea-id="${e(
             idea.id
@@ -3353,7 +3361,7 @@ function renderPractice(params) {
         t("Niets te oefenen op dit moment"),
         hasWaiting
           ? t("Je lastige stappen zijn nog even niet aan de beurt. Kom later terug of bekijk ze allemaal.")
-          : t("Er zijn nog geen lastige stappen. Voer code uit in de Python-ruimte; als een stap fout gaat, komt hij hier terecht."),
+          : t("Er zijn nog geen lastige stappen. Voer code uit in de JavaScript-ruimte; als een stap fout gaat, komt hij hier terecht."),
         `<div class="hero-actions">
           ${
             hasWaiting
@@ -3396,7 +3404,7 @@ function renderPracticeScreen(title, lead) {
     : codeFirst
       ? t("Wat doet deze code?")
       : t("Schrijf de code bij deze uitleg.");
-  const codeMarkup = codeBlock(current.step.code, "python", {
+  const codeMarkup = codeBlock(current.step.code, "javascript", {
     ideaId: current.idea.id,
     stepIndex: current.index
   });
@@ -3702,7 +3710,7 @@ function renderProgressOverview() {
         <h2>${t("Voortgang per concept")}</h2>
         <span class="overview-pill">${concepts.size}</span>
       </div>
-      <p class="panel-lead">${t("Zo zie je welke onderdelen van Python al goed gaan en welke nog aandacht nodig hebben.")}</p>
+      <p class="panel-lead">${t("Zo zie je welke onderdelen van JavaScript al goed gaan en welke nog aandacht nodig hebben.")}</p>
       <div class="bar-chart">${
         conceptRows || `<p class="muted">${t("Nog geen concepten gemeten. Begin met een project en vink stappen af.")}</p>`
       }</div>
@@ -3720,7 +3728,7 @@ function renderProgressOverview() {
       }</p>
       ${
         difficultRows ||
-        `<p class="muted">${t("Nog geen lastige stappen. Voer code uit in de Python-ruimte; een foutmelding zet de stap hier automatisch bij.")}</p>`
+        `<p class="muted">${t("Nog geen lastige stappen. Voer code uit in de JavaScript-ruimte; een foutmelding zet de stap hier automatisch bij.")}</p>`
       }
       ${
         difficult.length
@@ -3764,7 +3772,7 @@ function renderDiploma() {
   const ideas = allIdeas();
   const stats = store.getStats(ideas);
   const active = store.getActiveProfile();
-  const name = active?.name?.trim() || "Python-programmeur";
+  const name = active?.name?.trim() || "JavaScript-programmeur";
   const today = new Date().toLocaleDateString(localeTag(), {
     day: "numeric",
     month: "long",
@@ -3837,7 +3845,7 @@ function renderDiploma() {
     id: `EC-${year}-PRO`,
     title: "Groot EasyCodey-diploma",
     unlocked: bigUnlocked,
-    text: "Je hebt 10 Python-projecten helemaal afgerond en laten zien dat je stap voor stap kunt bouwen, testen en verbeteren.",
+    text: "Je hebt 10 JavaScript-projecten helemaal afgerond en laten zien dat je stap voor stap kunt bouwen, testen en verbeteren.",
     done: stats.completed,
     total: 10,
     need: bigNeed,
@@ -3941,7 +3949,7 @@ function renderDiploma() {
       <ul>
         <li><strong>Groot diploma:</strong> 10 projecten helemaal afronden.</li>
         <li><strong>Niveau-diploma:</strong> 5 projecten in hetzelfde niveau afronden.</li>
-        <li>Je naam komt van je profiel. Zonder account staat er <strong>Python-programmeur</strong>.</li>
+        <li>Je naam komt van je profiel. Zonder account staat er <strong>JavaScript-programmeur</strong>.</li>
         <li>Je voortgang blijft op dit toestel. Er wordt niets verstuurd.</li>
         <li>Delen gaat via de deelknop van je toestel of zet de tekst op je klembord. Jij bepaalt zelf waar het naartoe gaat.</li>
       </ul>
@@ -4379,7 +4387,7 @@ function renderPro(params = new URLSearchParams()) {
         <div class="pro-feature"><span>✦</span><strong>${t("100 AI-vragen per dag")}</strong><p>${t("Stel meer vragen aan EasyCoach. De offline coach blijft altijd gratis.")}</p></div>
         <div class="pro-feature"><span>👥</span><strong>${t("Voor 3 personen")}</strong><p>${t("Gebruik dezelfde toegangscode op maximaal 3 profielen. De app toont of je code al gebruikt is.")}</p></div>
         <div class="pro-feature"><span>🎓</span><strong>${t("Pro-certificaat")}</strong><p>${t("Een persoonlijk certificaat dat je kunt printen of delen.")}</p></div>
-        <div class="pro-feature"><span>⌨</span><strong>${t("Offline editor")}</strong><p>${t("De editor en Python in je browser blijven gratis, ook zonder Pro.")}</p></div>
+        <div class="pro-feature"><span>⌨</span><strong>${t("Offline editor")}</strong><p>${t("De editor en JavaScript in je browser blijven gratis, ook zonder Pro.")}</p></div>
       </div>
       <div class="pro-price-row">${priceCards}</div>
       <p class="pro-friends-cta">
@@ -4962,7 +4970,7 @@ async function runBugHunt(id) {
   };
 
   try {
-    await executePython(bug.broken, append);
+    await executeJavaScript(bug.broken, append);
   } catch (error) {
     failed = true;
     const message = String(error?.message || error || t("Onbekende fout"));
@@ -4988,7 +4996,7 @@ async function runBugHunt(id) {
     resultEl.innerHTML = `<strong>${t("Nog niet goed.")}</strong>
       <p>${
         failed
-          ? t("Python stopte met een fout. Lees de foutmelding en bekijk de hint.")
+          ? t("JavaScript stopte met een fout. Lees de foutmelding en bekijk de hint.")
           : t("De code loopt, maar de uitvoer is nog niet wat er verwacht wordt. Vergelijk regel voor regel.")
       }</p>`;
   }
@@ -5754,7 +5762,7 @@ function ensureGreeting() {
     "assistant",
     `## ${hello}, ik ben EasyCoach
 
-Vraag me gewoon iets over Python, je project of een foutmelding. Je kunt ook even kletsen. Ik kijk mee met de stap en de code waar je nu naar kijkt, en geef een kleine volgende stap als die helpt.`,
+Vraag me gewoon iets over JavaScript, je project of een foutmelding. Je kunt ook even kletsen. Ik kijk mee met de stap en de code waar je nu naar kijkt, en geef een kleine volgende stap als die helpt.`,
     { keep: false }
   );
 }
@@ -6293,50 +6301,36 @@ function closeDonate() {
   restoreFocus();
 }
 
-/* ------------------------------ python-uitvoer ------------------------------ */
-
-const PYODIDE_VERSION = "0.28.3";
-const PYODIDE_BASE = `https://cdn.jsdelivr.net/pyodide/v${PYODIDE_VERSION}/full/`;
+/* ------------------------------ javascript-uitvoer ------------------------------ */
 
 const PLAYGROUND_EXAMPLES = {
-  hallo: 'print("Hallo EasyCodey!")',
-  rekenen: 'naam = "EasyCodey"\nleeftijd = 1\nprint(f"{naam} is {leeftijd} jaar.")\nprint("2 + 3 =", 2 + 3)',
-  loop: 'for i in range(1, 6):\n    print("Stap", i)\n\nprint("Klaar!")',
-  lijst: 'projecten = ["Raad het getal", "Weer-app", "Pingpong"]\nprojecten.sort()\n\nfor project in projecten:\n    print("-", project)',
-  functie: 'def begroet(naam):\n    return f"Hallo, {naam}!"\n\nprint(begroet("Python"))\nprint(begroet("EasyCodey"))',
-  raad: 'geheim = 7\n\nfor gok in [3, 7, 9]:\n    if gok < geheim:\n        print(gok, "is te laag")\n    elif gok > geheim:\n        print(gok, "is te hoog")\n    else:\n        print(gok, "is goed!")'
+  hallo: 'console.log("Hallo EasyCodey!");',
+  rekenen: 'const naam = "EasyCodey";\nconst leeftijd = 1;\nconsole.log(`${naam} is ${leeftijd} jaar.`);\nconsole.log("2 + 3 =", 2 + 3);',
+  loop: 'for (let i = 1; i <= 5; i++) {\n  console.log("Stap", i);\n}\n\nconsole.log("Klaar!");',
+  lijst: 'const projecten = ["Raad het getal", "Weer-app", "Pingpong"];\nprojecten.sort();\n\nfor (const project of projecten) {\n  console.log("-", project);\n}',
+  functie: 'function begroet(naam) {\n  return `Hallo, ${naam}!`;\n}\n\nconsole.log(begroet("JavaScript"));\nconsole.log(begroet("EasyCodey"));',
+  raad: 'const geheim = 7;\n\nfor (const gok of [3, 7, 9]) {\n  if (gok < geheim) console.log(gok, "is te laag");\n  else if (gok > geheim) console.log(gok, "is te hoog");\n  else console.log(gok, "is goed!");\n}'
 };
 
-let pyodidePromise = null;
-let pyodideLoaded = false;
-const PYTHON_READY_KEY = "easycodey.python.ready.v1";
+const JS_READY_KEY = "easycodey.javascript.ready.v1";
 
-function setPythonReady(ready) {
-  pythonOfflineReady = Boolean(ready);
-  try {
-    if (ready) localStorage.setItem(PYTHON_READY_KEY, "1");
-  } catch {
-    // Zonder opslag blijft Python gewoon werken.
-  }
-  updatePythonBadges();
+function setJsReady(ready) {
+  jsOfflineReady = Boolean(ready);
+  updateJsBadges();
 }
 
-function updatePythonBadges() {
-  document.querySelectorAll("[data-python-ready]").forEach((badge) => {
-    badge.hidden = !pythonOfflineReady;
+function updateJsBadges() {
+  document.querySelectorAll("[data-js-ready]").forEach((badge) => {
+    badge.hidden = !jsOfflineReady;
   });
 }
 
-function readPythonReady() {
-  try {
-    pythonOfflineReady = localStorage.getItem(PYTHON_READY_KEY) === "1";
-  } catch {
-    pythonOfflineReady = false;
-  }
-  updatePythonBadges();
+function readJsReady() {
+  /* JavaScript draait ingebouwd in de browser: altijd klaar, ook offline. */
+  setJsReady(true);
 }
 
-function pythonErrorElements(source) {
+function jsErrorElements(source) {
   const editor = source === "editor";
   return {
     help: document.querySelector(editor ? "#editor-ai-help" : "#playground-ai-help"),
@@ -6344,26 +6338,26 @@ function pythonErrorElements(source) {
   };
 }
 
-function clearPythonError(source) {
-  lastPythonError = null;
-  const { help, jump } = pythonErrorElements(source);
+function clearJsError(source) {
+  lastJsError = null;
+  const { help, jump } = jsErrorElements(source);
   if (help) help.hidden = true;
   if (jump) jump.hidden = true;
 }
 
-function showPythonError(error, code, output, source) {
-  const info = explainPythonError(error, code);
-  const friendly = formatPythonError(error, code);
+function showJsError(error, code, output, source) {
+  const info = explainJavaScriptError(error, code);
+  const friendly = formatJavaScriptError(error, code);
   output.classList.add("error");
   output.textContent = friendly;
   const line = Number(info?.line) || 0;
-  lastPythonError = {
+  lastJsError = {
     source,
     code: String(code || ""),
     message: String(error?.message || error || ""),
     line
   };
-  const { help, jump } = pythonErrorElements(source);
+  const { help, jump } = jsErrorElements(source);
   if (help) help.hidden = false;
   if (jump) {
     jump.hidden = line <= 0;
@@ -6371,86 +6365,19 @@ function showPythonError(error, code, output, source) {
   }
 }
 
-async function prepareOfflinePython(button) {
+async function prepareOfflineJs(button) {
   const source = button?.dataset?.source === "editor" ? "editor" : "playground";
   const status = document.querySelector(source === "editor" ? "#editor-status" : "#playground-status");
+  setJsReady(true);
   if (status) {
-    status.className = "playground-status busy";
-    status.textContent = pythonOfflineReady ? "Python is al klaar voor offline gebruik." : "Python wordt gedownload (eenmalig, ±10 MB)…";
+    status.className = "playground-status";
+    status.textContent = "JavaScript werkt ingebouwd in je browser, ook zonder internet.";
   }
-  try {
-    const pyodide = await loadPyodideRuntime();
-    await pyodide.runPythonAsync("1 + 1");
-    setPythonReady(true);
-    if (status) {
-      status.className = "playground-status";
-      status.textContent = "Klaar: Python werkt nu ook zonder internet.";
-    }
-    toast("Python is klaar voor offline gebruik.");
-  } catch (error) {
-    if (status) {
-      status.className = "playground-status error";
-      status.textContent = "Downloaden lukte niet. Controleer je internet en probeer opnieuw.";
-    }
-    toast("Python kon niet worden gedownload. Probeer het later opnieuw.");
-  }
+  toast("JavaScript is klaar voor offline gebruik.");
 }
 
-const PYTHON_LOAD_FACTS = [
-  "Wist je dat? Python is genoemd naar Monty Python, niet naar de slang.",
-  "Wist je dat? Python wordt gebruikt door NASA, Google en Spotify.",
-  "Wist je dat? Met print() toon je tekst op het scherm.",
-  "Wist je dat? In Python is inspringen (spaties) heel belangrijk.",
-  "Wist je dat? Variabelen zijn doosjes waar je een waarde in bewaart.",
-  "Wist je dat? Met een for-lus kun je iets meerdere keren herhalen."
-];
-let pythonLoadTimer = null;
-function startPythonLoadUI(statusEl) {
-  if (!statusEl || pyodideLoaded) return;
-  const fact = PYTHON_LOAD_FACTS[Math.floor(Math.random() * PYTHON_LOAD_FACTS.length)];
-  let pct = 8;
-  statusEl.className = "playground-status busy";
-  statusEl.innerHTML = `<span class="py-load"><span class="py-load-top"><strong>Python laden...</strong><span class="py-load-pct">8%</span></span><span class="py-load-bar" aria-hidden="true"><i style="width:8%"></i></span><span class="py-load-fact">${fact}</span></span>`;
-  clearInterval(pythonLoadTimer);
-  pythonLoadTimer = setInterval(() => {
-    pct = Math.min(92, pct + Math.max(1, Math.round((95 - pct) / 8)));
-    const pctEl = statusEl.querySelector('.py-load-pct');
-    const bar = statusEl.querySelector('.py-load-bar i');
-    if (pctEl) pctEl.textContent = pct + '%';
-    if (bar) bar.style.width = pct + '%';
-  }, 700);
-}
-function finishPythonLoadUI(statusEl, ok = true) {
-  clearInterval(pythonLoadTimer);
-  pythonLoadTimer = null;
-  if (!statusEl) return;
-  const bar = statusEl.querySelector('.py-load-bar i');
-  const pctEl = statusEl.querySelector('.py-load-pct');
-  if (bar) bar.style.width = '100%';
-  if (pctEl) pctEl.textContent = '100%';
-}
-
-function loadPyodideRuntime() {
-  if (!pyodidePromise) {
-    pyodidePromise = new Promise((resolve, reject) => {
-      const script = document.createElement("script");
-      script.src = `${PYODIDE_BASE}pyodide.js`;
-      script.onload = () => {
-        if (typeof window.loadPyodide !== "function") {
-          reject(new Error("Pyodide kon niet worden geladen."));
-          return;
-        }
-        window.loadPyodide({ indexURL: PYODIDE_BASE }).then(resolve, reject);
-      };
-      script.onerror = () => reject(new Error("Pyodide kon niet worden geladen. Controleer je internetverbinding."));
-      document.head.appendChild(script);
-    }).catch((error) => {
-      pyodidePromise = null;
-      throw error;
-    });
-  }
-  return pyodidePromise;
-}
+function startJsLoadUI() {}
+function finishJsLoadUI() {}
 
 function loadPlaygroundExample() {
   const key = document.querySelector("#playground-example").value;
@@ -6467,7 +6394,7 @@ function openPlayground(initialCode = "", context = null) {
     loadPlaygroundExample();
   }
   playgroundModal.hidden = false;
-  updatePythonBadges();
+  updateJsBadges();
   window.setTimeout(() => {
     playgroundCode.focus();
     playgroundCode.setSelectionRange(playgroundCode.value.length, playgroundCode.value.length);
@@ -6483,7 +6410,7 @@ function clearPlayground() {
   playgroundCode.value = "";
   playgroundOutput.textContent = "Uitvoer verschijnt hier.";
   playgroundOutput.classList.remove("error");
-  clearPythonError("playground");
+  clearJsError("playground");
   playgroundStatus.textContent = "";
   playgroundStatus.className = "playground-status";
   const check = document.querySelector("#playground-check");
@@ -6491,60 +6418,16 @@ function clearPlayground() {
   playgroundCode.focus();
 }
 
-function askInBrowser(question) {
-  const text = String(question || "").trim();
-  const message = text
-    ? `${text}\n\nTyp je antwoord en druk op Enter:`
-    : "Het programma vraagt om invoer.\n\nTyp je antwoord en druk op Enter:";
-  const value = window.prompt(message, "");
-  return value === null ? "" : value;
-}
-
-window.easyCodeyAsk = askInBrowser;
-
-const INPUT_OVERRIDE_PY = `
-import builtins as _builtins
-from js import window as _window
-
-def _easycodey_input(prompt=""):
-    answer = _window.easyCodeyAsk("" if prompt is None else str(prompt))
-    if answer is None:
-        return ""
-    return str(answer)
-
-_builtins.input = _easycodey_input
-`;
-
-let inputOverrideInstalled = false;
-
-async function executePython(code, append) {
-  const pyodide = await loadPyodideRuntime();
-  pyodideLoaded = true;
-  setPythonReady(true);
-  pyodide.setStdout({ batched: append });
-  pyodide.setStderr({ batched: append });
-  pyodide.setStdin({
-    stdin: () => {
-      playgroundStatus.className = "playground-status busy";
-      playgroundStatus.textContent = "Typ je antwoord in het venster bovenaan…";
-      const value = window.prompt("Het programma vraagt om invoer.\n\nTyp je antwoord en druk op Enter:");
-      playgroundStatus.className = "playground-status busy";
-      playgroundStatus.textContent = "Bezig.";
-      return value === null ? "" : value;
-    }
-  });
-  if (!inputOverrideInstalled) {
-    await pyodide.runPythonAsync(INPUT_OVERRIDE_PY);
-    inputOverrideInstalled = true;
-  }
-  await pyodide.runPythonAsync(code);
+async function executeJavaScript(code, append) {
+  setJsReady(true);
+  await runJavaScript(code, append);
 }
 
 const CODE_CHECK_ICONS = { error: "⛔", warning: "⚠️", tip: "💡" };
 
 function renderCodeCheck(container, code) {
   if (!container) return;
-  const result = checkPythonCode(code);
+  const result = checkJavaScriptCode(code);
   if (!result.findings.length) {
     container.hidden = false;
     container.className = "code-check is-ok";
@@ -6596,10 +6479,10 @@ async function runPlayground() {
   playgroundOutput.textContent = "";
   playgroundOutput.classList.remove("error");
   playgroundOutput.setAttribute("aria-busy", "true");
-  clearPythonError("playground");
+  clearJsError("playground");
   renderCodeCheck(document.querySelector("#playground-check"), playgroundCode.value);
   playgroundStatus.className = "playground-status busy";
-  playgroundStatus.textContent = pyodideLoaded ? "Bezig…" : "Python laden (eenmalig, ±10 MB)…";
+  playgroundStatus.textContent = "Bezig…";
 
   const runContext = pendingRunContext;
   let output = "";
@@ -6609,7 +6492,7 @@ async function runPlayground() {
   };
 
   try {
-    await executePython(playgroundCode.value, append);
+    await executeJavaScript(playgroundCode.value, append);
     if (!output.trim()) output = "(geen uitvoer)";
     playgroundOutput.textContent = output;
     playgroundStatus.className = "playground-status";
@@ -6621,7 +6504,7 @@ async function runPlayground() {
     }
   } catch (error) {
     const prefix = output.trim() ? `${output}\n` : "";
-    showPythonError(error, playgroundCode.value, playgroundOutput, "playground");
+    showJsError(error, playgroundCode.value, playgroundOutput, "playground");
     playgroundOutput.textContent = prefix + playgroundOutput.textContent;
     playgroundStatus.className = "playground-status error";
     playgroundStatus.textContent = "Er ging iets mis. Lees de uitleg onder de uitvoer.";
@@ -6667,23 +6550,23 @@ function editorExampleOptions(selected = "hallo") {
 
 /* ------------------------------ editor-decoratie ------------------------------ */
 
-const PYTHON_KEYWORDS = new Set([
-  "and", "as", "assert", "async", "await", "break", "class", "continue", "def", "del",
-  "elif", "else", "except", "False", "finally", "for", "from", "global", "if", "import",
-  "in", "is", "lambda", "None", "nonlocal", "not", "or", "pass", "raise", "return",
-  "True", "try", "while", "with", "yield"
+const JS_KEYWORDS = new Set([
+  "async", "await", "break", "case", "catch", "class", "const", "continue", "debugger",
+  "default", "delete", "do", "else", "export", "extends", "false", "finally", "for",
+  "function", "if", "import", "in", "instanceof", "let", "new", "null", "of", "return",
+  "static", "super", "switch", "this", "throw", "true", "try", "typeof", "undefined",
+  "var", "void", "while", "yield"
 ]);
 
-const PYTHON_BUILTINS = new Set([
-  "abs", "all", "any", "bool", "dict", "enumerate", "filter", "float", "format", "input",
-  "int", "isinstance", "len", "list", "map", "max", "min", "open", "print", "range",
-  "reversed", "round", "set", "sorted", "str", "sum", "tuple", "type", "zip"
+const JS_BUILTINS = new Set([
+  "Array", "Boolean", "console", "Date", "document", "JSON", "Math", "Number",
+  "Object", "parseFloat", "parseInt", "prompt", "RegExp", "String", "window"
 ]);
 
 /* Kleurt de code zonder de textarea zelf aan te passen. De textarea blijft de
    echte invoer; de laag eronder toont alleen kleuren. Zo blijft typen, undo en
    selecteren precies werken zoals in een gewone textarea. */
-function highlightPython(code) {
+function highlightJavaScript(code) {
   const text = String(code ?? "");
   const length = text.length;
   let html = "";
@@ -6692,7 +6575,7 @@ function highlightPython(code) {
   while (index < length) {
     const char = text[index];
 
-    if (char === "#") {
+    if (char === "/" && text[index + 1] === "/") {
       let end = text.indexOf("\n", index);
       if (end === -1) end = length;
       html += `<span class="tok-comment">${e(text.slice(index, end))}</span>`;
@@ -6700,15 +6583,15 @@ function highlightPython(code) {
       continue;
     }
 
-    if (char === '"' || char === "'") {
-      const triple = text.slice(index, index + 3);
-      if (triple === '"""' || triple === "'''") {
-        const found = text.indexOf(triple, index + 3);
-        const end = found === -1 ? length : found + 3;
-        html += `<span class="tok-string">${e(text.slice(index, end))}</span>`;
-        index = end;
-        continue;
-      }
+    if (char === "/" && text[index + 1] === "*") {
+      let end = text.indexOf("*/", index + 2);
+      end = end === -1 ? length : end + 2;
+      html += `<span class="tok-comment">${e(text.slice(index, end))}</span>`;
+      index = end;
+      continue;
+    }
+
+    if (char === '"' || char === "'" || char === "`") {
       let cursor = index + 1;
       while (cursor < length) {
         const current = text[cursor];
@@ -6716,7 +6599,7 @@ function highlightPython(code) {
           cursor += 2;
           continue;
         }
-        if (current === "\n") break;
+        if (char !== "`" && current === "\n") break;
         if (current === char) {
           cursor += 1;
           break;
@@ -6728,12 +6611,12 @@ function highlightPython(code) {
       continue;
     }
 
-    if (/[A-Za-z_]/.test(char)) {
+    if (/[A-Za-z_$]/.test(char)) {
       let end = index + 1;
-      while (end < length && /[A-Za-z0-9_]/.test(text[end])) end += 1;
+      while (end < length && /[A-Za-z0-9_$]/.test(text[end])) end += 1;
       const word = text.slice(index, end);
-      if (PYTHON_KEYWORDS.has(word)) html += `<span class="tok-keyword">${e(word)}</span>`;
-      else if (PYTHON_BUILTINS.has(word)) html += `<span class="tok-builtin">${e(word)}</span>`;
+      if (JS_KEYWORDS.has(word)) html += `<span class="tok-keyword">${e(word)}</span>`;
+      else if (JS_BUILTINS.has(word)) html += `<span class="tok-builtin">${e(word)}</span>`;
       else html += e(word);
       index = end;
       continue;
@@ -6747,7 +6630,7 @@ function highlightPython(code) {
       continue;
     }
 
-    if ("=+-*/%<>!&|^~".includes(char)) {
+    if ("=+-*/%<>!&|^~?:".includes(char)) {
       html += `<span class="tok-op">${e(char)}</span>`;
       index += 1;
       continue;
@@ -6790,7 +6673,7 @@ function updateEditorDecorations() {
   const code = textarea.value;
 
   try {
-    if (highlightCode) highlightCode.innerHTML = `${highlightPython(code)}\n`;
+    if (highlightCode) highlightCode.innerHTML = `${highlightJavaScript(code)}\n`;
     if (gutter) {
       const count = Math.max(code.split("\n").length, 1);
       let numbers = "";
@@ -6816,15 +6699,15 @@ function insertEditorText(text) {
   const end = textarea.selectionEnd;
 
   // Enter op een nieuwe regel: neem de inspringing over en zet na een
-  // dubbele punt automatisch vier spaties klaar. Dat is precies wat Python
-  // nodig heeft en scheelt beginners veel frustratie.
+  // geopende accolade automatisch twee spaties klaar. Dat scheelt beginners
+  // veel frustratie bij blokken in JavaScript.
   if (insert === "\n" && start === end) {
     const value = textarea.value;
     const lineStart = value.lastIndexOf("\n", start - 1) + 1;
     const line = value.slice(lineStart, start);
     const indent = (line.match(/^[ \t]*/) || [""])[0];
-    const extra = /:\s*(#.*)?$/.test(line) ? "    " : "";
-    insert = `\n${indent}${extra}`;
+    const opensBlock = /\{\s*(\/\/.*)?$/.test(line);
+    insert = `\n${indent}${opensBlock ? "  " : ""}`;
   }
 
   textarea.setRangeText(insert, start, end, "end");
@@ -6903,14 +6786,14 @@ function renderEditor(params) {
   app.innerHTML = `<div class="editor-page">
     <header class="editor-hero">
       <div>
-        <p class="eyebrow">Jouw Python-ruimte</p>
+        <p class="eyebrow">Jouw JavaScript-ruimte</p>
         <h1>Programmeer op EasyCodey</h1>
-        <p>Schrijf Python, voer het meteen uit en bewaar je code in deze browser. Geen account nodig.</p>
+        <p>Schrijf JavaScript, voer het meteen uit en bewaar je code in deze browser. Geen account nodig.</p>
       </div>
       <div class="editor-hero-actions">
         <button class="btn brand" type="button" data-action="editor-run">▶ Uitvoeren</button>
         <button class="btn ghost" type="button" data-action="editor-explain">🧠 Leg uit</button>
-        <button class="btn ghost" type="button" data-action="editor-download">⤓ Download .py</button>
+        <button class="btn ghost" type="button" data-action="editor-download">⤓ Download .js</button>
         <button class="btn ghost" type="button" data-action="editor-copy">Kopieer</button>
       </div>
     </header>
@@ -6943,16 +6826,17 @@ function renderEditor(params) {
           <button class="btn ghost tiny" type="button" data-action="editor-load-example">Voorbeeld laden</button>
           <span class="editor-save-status" id="editor-save-status" role="status" aria-live="polite">Opgeslagen</span>
         </div>
-        <label class="editor-code-label" for="editor-code">Python-code</label>
+        <label class="editor-code-label" for="editor-code">JavaScript-code</label>
         <div class="editor-code-wrap">
           <div class="editor-gutter" id="editor-gutter" aria-hidden="true"></div>
           <div class="editor-code-stack" id="editor-code-stack">
             <pre class="editor-highlight" id="editor-highlight" aria-hidden="true"><code></code></pre>
-            <textarea id="editor-code" class="editor-code" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off" aria-label="Python-code" aria-describedby="editor-cursor"></textarea>
+            <textarea id="editor-code" class="editor-code" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off" aria-label="JavaScript-code" aria-describedby="editor-cursor"></textarea>
           </div>
         </div>
         <div class="editor-keys" role="toolbar" aria-label="Sneltoetsen voor code">
-          <button type="button" data-action="editor-insert" data-insert=":">:</button>
+          <button type="button" data-action="editor-insert" data-insert="{">{</button>
+          <button type="button" data-action="editor-insert" data-insert="}">}</button>
           <button type="button" data-action="editor-insert" data-insert="(">(</button>
           <button type="button" data-action="editor-insert" data-insert=")">)</button>
           <button type="button" data-action="editor-insert" data-insert="[">[</button>
@@ -6960,8 +6844,8 @@ function renderEditor(params) {
           <button type="button" data-action="editor-insert" data-insert="&quot;">&quot;</button>
           <button type="button" data-action="editor-insert" data-insert="'">'</button>
           <button type="button" data-action="editor-insert" data-insert="=">=</button>
-          <button type="button" data-action="editor-insert" data-insert="#">#</button>
-          <button type="button" class="editor-keys-wide" data-action="editor-insert" data-insert="    ">4 spaties</button>
+          <button type="button" data-action="editor-insert" data-insert="//">//</button>
+          <button type="button" class="editor-keys-wide" data-action="editor-insert" data-insert="  ">2 spaties</button>
           <button type="button" data-action="editor-insert" data-insert="&#10;">Enter</button>
         </div>
         <div class="editor-hint-row">
@@ -6976,21 +6860,20 @@ function renderEditor(params) {
           <h2>Uitvoer</h2>
           <div class="editor-output-tools">
             <span class="playground-status" id="editor-status" role="status" aria-live="polite"></span>
-            <button class="btn ghost tiny" type="button" data-action="prepare-python" data-source="editor">📥 Offline klaarzetten</button>
+            <button class="btn ghost tiny" type="button" data-action="prepare-js" data-source="editor" hidden>📥 Offline klaarzetten</button>
             <button class="btn ghost tiny" type="button" data-action="editor-clear-output">Wissen</button>
           </div>
         </div>
         <pre class="editor-output" id="editor-output" aria-live="polite">Uitvoer verschijnt hier.</pre>
         <div class="code-check" id="editor-check" hidden></div>
-        <div class="python-error-actions">
+        <div class="code-error-actions">
           <button class="btn ghost tiny" type="button" id="editor-ai-help" data-action="ask-error" data-source="editor" hidden>✦ Vraag EasyCoach om hulp</button>
           <button class="btn ghost tiny" type="button" id="editor-jump-error" data-action="jump-error-line" data-source="editor" hidden>Bekijk regel</button>
-          <span class="python-offline-badge" data-python-ready hidden>✅ Python werkt nu ook offline</span>
         </div>
         <div class="editor-explain" id="editor-explain" hidden></div>
         <div class="editor-note">
-          <p>Python draait via <strong>Pyodide</strong> in je browser. De eerste keer wordt ongeveer 10 MB geladen.</p>
-          <p><code>input()</code> opent een pop-up met de vraag van je programma. Typ je antwoord in dat venster en druk op Enter. Een oneindige loop stopt pas als je het tabblad sluit.</p>
+          <p>JavaScript draait <strong>direct in je browser</strong>, ook zonder internet. Niets om te downloaden.</p>
+          <p>Gebruik <code>console.log()</code> om uitvoer te tonen. Een script dat te lang duurt wordt automatisch gestopt, zodat je browser niet vastloopt.</p>
         </div>
       </section>
     </div>
@@ -7020,14 +6903,14 @@ function renderEditor(params) {
       if (event.shiftKey) {
         const lineStart = textarea.value.lastIndexOf("\n", start - 1) + 1;
         const before = textarea.value.slice(lineStart, start);
-        const remove = before.match(/ {1,4}$/);
+        const remove = before.match(/ {1,2}$/);
         if (remove) {
           textarea.setRangeText("", start - remove[0].length, start, "end");
           textarea.dispatchEvent(new Event("input", { bubbles: true }));
         }
         return;
       }
-      textarea.setRangeText("    ", start, end, "end");
+      textarea.setRangeText("  ", start, end, "end");
       textarea.dispatchEvent(new Event("input", { bubbles: true }));
       return;
     }
@@ -7044,7 +6927,7 @@ function renderEditor(params) {
 
   if (project) toast(`Code van “${project.title}” staat in de editor.`);
   initEditorDecorations();
-  updatePythonBadges();
+  updateJsBadges();
 }
 
 /* Uitleg van de code. Eerst lokaal en altijd beschikbaar; daarna vraagt de
@@ -7150,10 +7033,10 @@ async function runEditorCode() {
   output.textContent = "";
   output.classList.remove("error");
   output.setAttribute("aria-busy", "true");
-  clearPythonError("editor");
+  clearJsError("editor");
   renderCodeCheck(document.querySelector("#editor-check"), textarea.value);
   status.className = "playground-status busy";
-  status.textContent = pyodideLoaded ? "Bezig…" : "Python laden (eenmalig, ±10 MB)…";
+  status.textContent = "Bezig…";
 
   let result = "";
   const append = (text) => {
@@ -7162,14 +7045,14 @@ async function runEditorCode() {
   };
 
   try {
-    await executePython(textarea.value, append);
+    await executeJavaScript(textarea.value, append);
     if (!result.trim()) result = "(geen uitvoer)";
     output.textContent = result;
     status.className = "playground-status";
     status.textContent = "Klaar.";
   } catch (error) {
     const prefix = result.trim() ? `${result}\n` : "";
-    showPythonError(error, textarea.value, output, "editor");
+    showJsError(error, textarea.value, output, "editor");
     output.textContent = prefix + output.textContent;
     status.className = "playground-status error";
     status.textContent = "Er ging iets mis. Lees de uitleg onder de uitvoer.";
@@ -7204,7 +7087,7 @@ function clearEditorOutput() {
     output.textContent = "Uitvoer verschijnt hier.";
     output.classList.remove("error");
   }
-  clearPythonError("editor");
+  clearJsError("editor");
   const check = document.querySelector("#editor-check");
   if (check) check.hidden = true;
   if (status) {
@@ -7233,7 +7116,7 @@ function downloadEditorCode() {
 
   const projectId = new URLSearchParams(location.hash.split("?")[1] || "").get("project");
   const idea = projectId ? findIdea(projectId) : null;
-  downloadText(idea ? `${slugify(idea.title)}.py` : "easycodey-programma.py", textarea.value, "text/x-python");
+  downloadText(idea ? `${slugify(idea.title)}.js` : "easycodey-programma.js", textarea.value, "text/javascript");
   toast("Je code is gedownload.");
 }
 
@@ -7304,7 +7187,7 @@ function reloadEditorProject(ideaId) {
 function downloadIdeaCode(ideaId) {
   const idea = findIdea(ideaId);
   if (!idea) return;
-  downloadText(`${slugify(idea.title)}.py`, combinedIdeaCode(idea), "text/x-python");
+  downloadText(`${slugify(idea.title)}.js`, combinedIdeaCode(idea), "text/javascript");
   toast("Projectcode gedownload.");
 }
 
@@ -7494,12 +7377,14 @@ document.addEventListener("click", async (event) => {
     if (action === "open-ai") openAI();
     if (action === "close-ai") closeAI();
     if (action === "settings") {
+      const current = location.hash || "#/";
+      if (!current.startsWith("#/instellingen")) settingsReturnHash = current;
       location.hash = "#/instellingen";
       return;
     }
     if (action === "close-settings") {
       closeSettings();
-      if ((location.hash || "#/").replace(/^#\/?/, "") === "instellingen") location.hash = "#/";
+      if ((location.hash || "#/").replace(/^#\/?/, "") === "instellingen") location.hash = settingsReturnHash || "#/";
       return;
     }
     if (action === "save-settings") saveSettings();
@@ -7532,16 +7417,16 @@ document.addEventListener("click", async (event) => {
       retryAIMessage(actionEl.dataset.prompt || "");
     }
     if (action === "ask-error") {
-      if (!lastPythonError || !lastPythonError.message) {
+      if (!lastJsError || !lastJsError.message) {
         toast("Voer eerst je code uit. Daarna kan ik de fout uitleggen.");
         return;
       }
-      const info = explainPythonError(
-        { message: lastPythonError.message },
-        lastPythonError.code
+      const info = explainJavaScriptError(
+        { message: lastJsError.message },
+        lastJsError.code
       );
-      const code = lastPythonError.code.slice(0, 2200);
-      const message = lastPythonError.message.slice(0, 1600);
+      const code = lastJsError.code.slice(0, 2200);
+      const message = lastJsError.message.slice(0, 1600);
       const type = (message.match(/([A-Za-z]+Error)/) || [])[1] || "";
       openAI({
         ...(currentContext || {}),
@@ -7549,13 +7434,13 @@ document.addEventListener("click", async (event) => {
         error: {
           type,
           message,
-          line: lastPythonError.line || 0,
+          line: lastJsError.line || 0,
           hint: info?.hint || ""
         }
       });
       sendAIMessage("Deze code geeft een fout. Leg uit wat er mis is, geef de kleinste fix en zeg hoe ik het test.");
     }
-    if (action === "prepare-python") prepareOfflinePython(actionEl);
+    if (action === "prepare-js") prepareOfflineJs(actionEl);
     if (action === "open-generator") openGenerator();
     if (action === "close-generator") closeGenerator();
     if (action === "open-donate") openDonate();
@@ -7892,7 +7777,7 @@ document.addEventListener("click", async (event) => {
       const source = actionEl.dataset.source === "playground" ? "playground" : "editor";
       const textarea =
         source === "playground" ? playgroundCode : document.querySelector("#editor-code");
-      const line = lastPythonError?.line || 0;
+      const line = lastJsError?.line || 0;
       if (textarea && line > 0) {
         if (source === "playground" && playgroundModal.hidden) playgroundModal.hidden = false;
         jumpTextareaToLine(textarea, line);
@@ -8717,7 +8602,7 @@ async function init() {
   initNetworkStatus();
   measurePerformance();
   initPWA();
-  readPythonReady();
+  readJsReady();
   try {
     if (sessionStorage.getItem("easycodey.wiped.v1") === "1") {
       sessionStorage.removeItem("easycodey.wiped.v1");

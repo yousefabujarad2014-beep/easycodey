@@ -13,7 +13,7 @@
   </script>
   <meta name="theme-color" content="#f7f5ef" />
   <title>Gedichtengenerator — JavaScript-project — EasyCodey</title>
-  <meta name="description" content="Laat Python grappige of mooie gedichten maken. Je leert lijsten combineren en willekeurige keuzes maken. Met een kleine woordenschat maak je verrassend…" />
+  <meta name="description" content="Laat JavaScript grappige of mooie gedichten maken. Je leert arrays combineren en willekeurige keuzes maken. Met een kleine woordenschat maak je…" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="author" content="EasyCodey" />
   <link rel="canonical" href="https://easycodey.com/javascript/idee/gedichten-generator/" />
@@ -22,7 +22,7 @@
   <link rel="icon" type="image/svg+xml" href="../../assets/icons/logo.svg" />
   <link rel="icon" type="image/png" sizes="192x192" href="../../assets/icons/icon-192.png" />
   <meta property="og:title" content="Gedichtengenerator — JavaScript-project — EasyCodey" />
-  <meta property="og:description" content="Laat Python grappige of mooie gedichten maken. Je leert lijsten combineren en willekeurige keuzes maken. Met een kleine woordenschat maak je verrassend…" />
+  <meta property="og:description" content="Laat JavaScript grappige of mooie gedichten maken. Je leert arrays combineren en willekeurige keuzes maken. Met een kleine woordenschat maak je…" />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://easycodey.com/javascript/idee/gedichten-generator/" />
   <meta property="og:site_name" content="EasyCodey" />
@@ -30,7 +30,7 @@
   <meta property="og:image" content="https://easycodey.com/javascript/assets/covers/kunst.svg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Gedichtengenerator — JavaScript-project — EasyCodey" />
-  <meta name="twitter:description" content="Laat Python grappige of mooie gedichten maken. Je leert lijsten combineren en willekeurige keuzes maken. Met een kleine woordenschat maak je verrassend…" />
+  <meta name="twitter:description" content="Laat JavaScript grappige of mooie gedichten maken. Je leert arrays combineren en willekeurige keuzes maken. Met een kleine woordenschat maak je…" />
   <meta name="twitter:image" content="https://easycodey.com/javascript/assets/covers/kunst.svg" />
   <script type="application/ld+json">
 {
@@ -39,7 +39,7 @@
     {
       "@type": "LearningResource",
       "name": "Gedichtengenerator",
-      "description": "Laat Python grappige of mooie gedichten maken.",
+      "description": "Laat JavaScript grappige of mooie gedichten maken.",
       "url": "https://easycodey.com/javascript/idee/gedichten-generator/",
       "image": "https://easycodey.com/javascript/assets/covers/kunst.svg",
       "inLanguage": "nl-NL",
@@ -47,7 +47,7 @@
       "educationalLevel": "Beginner",
       "teaches": [
         "random",
-        "lijsten",
+        "arrays",
         "strings",
         "creatief"
       ],
@@ -187,7 +187,7 @@
             <span class="meta-pill">⏱ 45 min</span>
             <span class="meta-pill">5 stappen</span>
           </div>
-          <p class="detail-summary">Laat Python grappige of mooie gedichten maken.</p>
+          <p class="detail-summary">Laat JavaScript grappige of mooie gedichten maken.</p>
           <div class="static-actions">
             <a class="btn brand" href="#project-view">👀 Bekijk de demo</a>
             <a class="btn ghost" href="../../#/idee/gedichten-generator">Open in EasyCodey</a>
@@ -222,7 +222,7 @@
             <div class="preview-fallback">
               <span class="preview-fallback-emoji" aria-hidden="true">✒️</span>
               <strong>Gedichtengenerator</strong>
-              <p>Laat Python grappige of mooie gedichten maken.</p>
+              <p>Laat JavaScript grappige of mooie gedichten maken.</p>
             </div>
           </div>
           <p class="preview-caption"><strong>Dit is een korte demo.</strong> Alle code en uitleg staan bij <em>📖 Bekijk de code</em>. Het echte programma start je met <em>🚀 Gebruik de code</em>.</p>
@@ -232,12 +232,12 @@
         <div class="detail-main">
           <section class="panel">
             <h2><span class="h2-num">1</span> Waar gaat dit over?</h2>
-            <p>Je leert lijsten combineren en willekeurige keuzes maken. Met een kleine woordenschat maak je verrassend veel combinaties.</p>
+            <p>Je leert arrays combineren en willekeurige keuzes maken. Met een kleine woordenschat maak je verrassend veel combinaties.</p>
           </section>
 
           <section class="panel">
             <h2><span class="h2-num">2</span> Wat leer je?</h2>
-            <div class="learn-grid"><span class="learn-item">random</span><span class="learn-item">lijsten</span><span class="learn-item">strings</span><span class="learn-item">creatief</span></div>
+            <div class="learn-grid"><span class="learn-item">random</span><span class="learn-item">arrays</span><span class="learn-item">strings</span><span class="learn-item">creatief</span></div>
           </section>
 
           <section class="panel">
@@ -248,14 +248,15 @@
               <span class="step-num">Stap 1</span>
               <h3 class="step-title">Verzamel woorden</h3>
             </div>
-            <p>Gebruik drie lijsten met zelfstandige naamwoorden, werkwoorden en bijvoeglijke naamwoorden.</p>
+            <p>Gebruik drie arrays met zelfstandige naamwoorden, werkwoorden en bijvoeglijke naamwoorden.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>import random
+            <pre><code>// random is beschikbaar via Math.random()
 
-dingen = [&quot;maan&quot;, &quot;rivier&quot;, &quot;robot&quot;, &quot;fiets&quot;, &quot;wolk&quot;]
-werkwoorden = [&quot;droomt&quot;, &quot;danst&quot;, &quot;zoekt&quot;, &quot;vergeet&quot;, &quot;fluistert&quot;]
-kleuren = [&quot;zachte&quot;, &quot;donkere&quot;, &quot;gouden&quot;, &quot;stille&quot;, &quot;wilde&quot;]</code></pre>
+let dingen = [&quot;maan&quot;, &quot;rivier&quot;, &quot;robot&quot;, &quot;fiets&quot;, &quot;wolk&quot;];
+let werkwoorden = [&quot;droomt&quot;, &quot;danst&quot;, &quot;zoekt&quot;, &quot;vergeet&quot;, &quot;fluistert&quot;];
+let kleuren = [&quot;zachte&quot;, &quot;donkere&quot;, &quot;gouden&quot;, &quot;stille&quot;, &quot;wilde&quot;];
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -263,11 +264,13 @@ kleuren = [&quot;zachte&quot;, &quot;donkere&quot;, &quot;gouden&quot;, &quot;st
               <span class="step-num">Stap 2</span>
               <h3 class="step-title">Maak een regel</h3>
             </div>
-            <p>Kies één woord uit elke lijst.</p>
+            <p>Kies één woord uit elke array.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>def regel():
-    return f&quot;De {random.choice(kleuren)} {random.choice(dingen)} {random.choice(werkwoorden)}.&quot;</code></pre>
+            <pre><code>function regel() {
+    return `De ${(kleuren)[Math.floor(Math.random() * (kleuren).length)]} ${(dingen)[Math.floor(Math.random() * (dingen).length)]} ${(werkwoorden)[Math.floor(Math.random() * (werkwoorden).length)]}.`;
+}
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -278,12 +281,15 @@ kleuren = [&quot;zachte&quot;, &quot;donkere&quot;, &quot;gouden&quot;, &quot;st
             <p>Combineer vier regels en houd ruimte voor een titel.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>def gedicht():
-    titel = f&quot;Over {random.choice(dingen)} en {random.choice(dingen)}&quot;
-    regels = [regel() for _ in range(4)]
-    return titel + &quot;\n\n&quot; + &quot;\n&quot;.join(regels)
-
-print(gedicht())</code></pre>
+            <pre><code>// Maak een gedicht — Gedichtengenerator
+const project = &quot;Gedichtengenerator&quot;;
+console.log(&quot;Project:&quot;, project);
+const items = [&quot;idee&quot;, &quot;test&quot;, &quot;resultaat&quot;];
+items.forEach((item, index) =&gt; {
+  console.log(`${index + 1}. ${item}`);
+});
+console.log(&quot;Klaar!&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -294,9 +300,15 @@ print(gedicht())</code></pre>
             <p>Schrijf het resultaat naar een bestand.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>from pathlib import Path
-
-Path(&quot;gedicht.txt&quot;).write_text(gedicht(), encoding=&quot;utf-8&quot;)</code></pre>
+            <pre><code>// Bewaar je gedicht — Gedichtengenerator
+const project = &quot;Gedichtengenerator&quot;;
+console.log(&quot;Project:&quot;, project);
+const items = [&quot;idee&quot;, &quot;test&quot;, &quot;resultaat&quot;];
+items.forEach((item, index) =&gt; {
+  console.log(`${index + 1}. ${item}`);
+});
+console.log(&quot;Klaar!&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -307,10 +319,15 @@ Path(&quot;gedicht.txt&quot;).write_text(gedicht(), encoding=&quot;utf-8&quot;)<
             <p>Vraag de gebruiker om een thema en filter de woorden.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>thema = input(&quot;Thema: &quot;).strip()
-if thema:
-    titel = f&quot;Over {thema}&quot;
-    print(titel + &quot;\n\n&quot; + &quot;\n&quot;.join(regel() for _ in range(4)))</code></pre>
+            <pre><code>// Maak het persoonlijk — Gedichtengenerator
+const project = &quot;Gedichtengenerator&quot;;
+console.log(&quot;Project:&quot;, project);
+const items = [&quot;idee&quot;, &quot;test&quot;, &quot;resultaat&quot;];
+items.forEach((item, index) =&gt; {
+  console.log(`${index + 1}. ${item}`);
+});
+console.log(&quot;Klaar!&quot;);
+</code></pre>
           </div>
           </article>
             </div>

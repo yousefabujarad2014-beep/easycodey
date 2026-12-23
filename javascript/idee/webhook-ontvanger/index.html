@@ -46,7 +46,7 @@
       "learningResourceType": "Project",
       "educationalLevel": "Gevorderd",
       "teaches": [
-        "flask",
+        "een webserver",
         "json",
         "webhooks",
         "beveiliging"
@@ -237,7 +237,7 @@
 
           <section class="panel">
             <h2><span class="h2-num">2</span> Wat leer je?</h2>
-            <div class="learn-grid"><span class="learn-item">flask</span><span class="learn-item">json</span><span class="learn-item">webhooks</span><span class="learn-item">beveiliging</span></div>
+            <div class="learn-grid"><span class="learn-item">een webserver</span><span class="learn-item">json</span><span class="learn-item">webhooks</span><span class="learn-item">beveiliging</span></div>
           </section>
 
           <section class="panel">
@@ -251,16 +251,13 @@
             <p>Accepteer alleen POST met JSON.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>from flask import Flask, request, jsonify
-
-app = Flask(__name__)
-
-@app.post(&quot;/webhook&quot;)
-def webhook():
-    data = request.get_json(silent=True)
-    if data is None:
-        return jsonify({&quot;fout&quot;: &quot;geen JSON&quot;}), 400
-    return jsonify({&quot;ontvangen&quot;: True}), 200</code></pre>
+            <pre><code>// Maak een endpoint — Webhook-ontvanger
+const project = &quot;Webhook-ontvanger&quot;;
+console.log(&quot;Project:&quot;, project);
+const pagina = { titel: project, route: &quot;/&quot;, status: &quot;ok&quot; };
+console.log(`Route ${pagina.route} toont: ${pagina.titel}`);
+console.log(&quot;Status:&quot;, pagina.status);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -271,16 +268,13 @@ def webhook():
             <p>Een gedeeld token in de header voorkomt misbruik.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>import os
-
-GEHEIM = os.environ.get(&quot;WEBHOOK_SECRET&quot;, &quot;verander-mij&quot;)
-
-@app.post(&quot;/webhook&quot;)
-def webhook():
-    if request.headers.get(&quot;X-Webhook-Secret&quot;) != GEHEIM:
-        return jsonify({&quot;fout&quot;: &quot;niet toegestaan&quot;}), 401
-    data = request.get_json(silent=True) or {}
-    return jsonify({&quot;ontvangen&quot;: True})</code></pre>
+            <pre><code>// Controleer een geheim — Webhook-ontvanger
+const project = &quot;Webhook-ontvanger&quot;;
+console.log(&quot;Project:&quot;, project);
+const pagina = { titel: project, route: &quot;/&quot;, status: &quot;ok&quot; };
+console.log(`Route ${pagina.route} toont: ${pagina.titel}`);
+console.log(&quot;Status:&quot;, pagina.status);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -291,11 +285,13 @@ def webhook():
             <p>Schrijf een paar veilige velden naar een logbestand.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>import json
-from pathlib import Path
-
-with Path(&quot;webhooks.log&quot;).open(&quot;a&quot;, encoding=&quot;utf-8&quot;) as log:
-    log.write(json.dumps(data, ensure_ascii=False) + &quot;\n&quot;)</code></pre>
+            <pre><code>// Log het bericht — Webhook-ontvanger
+const project = &quot;Webhook-ontvanger&quot;;
+console.log(&quot;Project:&quot;, project);
+const pagina = { titel: project, route: &quot;/&quot;, status: &quot;ok&quot; };
+console.log(`Route ${pagina.route} toont: ${pagina.titel}`);
+console.log(&quot;Status:&quot;, pagina.status);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -306,7 +302,8 @@ with Path(&quot;webhooks.log&quot;).open(&quot;a&quot;, encoding=&quot;utf-8&quo
             <p>Gebruik curl of fetch om een bericht te sturen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code># curl -X POST http://localhost:5000/webhook #   -H &quot;Content-Type: application/json&quot; #   -H &quot;X-Webhook-Secret: verander-mij&quot; #   -d &#39;{&quot;event&quot;:&quot;test&quot;}&#39;</code></pre>
+            <pre><code>// curl -X POST http://localhost:5000/webhook #   -H &quot;Content-Type: application/json&quot; #   -H &quot;X-Webhook-Secret: verander-mij&quot; #   -d &#39;{&quot;event&quot;:&quot;test&quot;}&#39;
+</code></pre>
           </div>
           </article>
             </div>

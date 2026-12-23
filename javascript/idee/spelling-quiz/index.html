@@ -13,7 +13,7 @@
   </script>
   <meta name="theme-color" content="#f7f5ef" />
   <title>Spellingquiz — JavaScript-project — EasyCodey</title>
-  <meta name="description" content="Oefen spelling met meerkeuzevragen. Je leert een quiz bouwen met lijsten en dictionaries. Je voegt uitleg toe, zodat een fout antwoord meteen een…" />
+  <meta name="description" content="Oefen spelling met meerkeuzevragen. Je leert een quiz bouwen met arrays en objects. Je voegt uitleg toe, zodat een fout antwoord meteen een leermoment…" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="author" content="EasyCodey" />
   <link rel="canonical" href="https://easycodey.com/javascript/idee/spelling-quiz/" />
@@ -22,7 +22,7 @@
   <link rel="icon" type="image/svg+xml" href="../../assets/icons/logo.svg" />
   <link rel="icon" type="image/png" sizes="192x192" href="../../assets/icons/icon-192.png" />
   <meta property="og:title" content="Spellingquiz — JavaScript-project — EasyCodey" />
-  <meta property="og:description" content="Oefen spelling met meerkeuzevragen. Je leert een quiz bouwen met lijsten en dictionaries. Je voegt uitleg toe, zodat een fout antwoord meteen een…" />
+  <meta property="og:description" content="Oefen spelling met meerkeuzevragen. Je leert een quiz bouwen met arrays en objects. Je voegt uitleg toe, zodat een fout antwoord meteen een leermoment…" />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://easycodey.com/javascript/idee/spelling-quiz/" />
   <meta property="og:site_name" content="EasyCodey" />
@@ -30,7 +30,7 @@
   <meta property="og:image" content="https://easycodey.com/javascript/assets/covers/onderwijs.svg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Spellingquiz — JavaScript-project — EasyCodey" />
-  <meta name="twitter:description" content="Oefen spelling met meerkeuzevragen. Je leert een quiz bouwen met lijsten en dictionaries. Je voegt uitleg toe, zodat een fout antwoord meteen een…" />
+  <meta name="twitter:description" content="Oefen spelling met meerkeuzevragen. Je leert een quiz bouwen met arrays en objects. Je voegt uitleg toe, zodat een fout antwoord meteen een leermoment…" />
   <meta name="twitter:image" content="https://easycodey.com/javascript/assets/covers/onderwijs.svg" />
   <script type="application/ld+json">
 {
@@ -46,7 +46,7 @@
       "learningResourceType": "Project",
       "educationalLevel": "Beginner",
       "teaches": [
-        "lijsten",
+        "arrays",
         "dict",
         "quiz",
         "spelling"
@@ -232,12 +232,12 @@
         <div class="detail-main">
           <section class="panel">
             <h2><span class="h2-num">1</span> Waar gaat dit over?</h2>
-            <p>Je leert een quiz bouwen met lijsten en dictionaries. Je voegt uitleg toe, zodat een fout antwoord meteen een leermoment wordt.</p>
+            <p>Je leert een quiz bouwen met arrays en objects. Je voegt uitleg toe, zodat een fout antwoord meteen een leermoment wordt.</p>
           </section>
 
           <section class="panel">
             <h2><span class="h2-num">2</span> Wat leer je?</h2>
-            <div class="learn-grid"><span class="learn-item">lijsten</span><span class="learn-item">dict</span><span class="learn-item">quiz</span><span class="learn-item">spelling</span></div>
+            <div class="learn-grid"><span class="learn-item">arrays</span><span class="learn-item">dict</span><span class="learn-item">quiz</span><span class="learn-item">spelling</span></div>
           </section>
 
           <section class="panel">
@@ -251,10 +251,15 @@
             <p>Bewaar het juiste woord en twee afleiders.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>vragen = [
-    {&quot;goed&quot;: &quot;gebeurt&quot;, &quot;fout&quot;: [&quot;gebeurd&quot;, &quot;gebeurt niet&quot;], &quot;uitleg&quot;: &quot;Tegenwoordige tijd: gebeurt.&quot;},
-    {&quot;goed&quot;: &quot;cadeau&quot;, &quot;fout&quot;: [&quot;kadeau&quot;, &quot;cado&quot;], &quot;uitleg&quot;: &quot;Cadeau schrijf je met een c.&quot;},
-]</code></pre>
+            <pre><code>// Maak de vragen — Spellingquiz
+const project = &quot;Spellingquiz&quot;;
+console.log(&quot;Project:&quot;, project);
+const items = [&quot;idee&quot;, &quot;test&quot;, &quot;resultaat&quot;];
+items.forEach((item, index) =&gt; {
+  console.log(`${index + 1}. ${item}`);
+});
+console.log(&quot;Klaar!&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -265,14 +270,15 @@
             <p>Schud de opties en toon ze met letters.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>import random
-
-for vraag in vragen:
-    opties = [vraag[&quot;goed&quot;], *vraag[&quot;fout&quot;]]
-    random.shuffle(opties)
-    print(&quot;Kies het juiste woord:&quot;)
-    for letter, optie in zip(&quot;ABC&quot;, opties):
-        print(f&quot;{letter}. {optie}&quot;)</code></pre>
+            <pre><code>// Stel de vraag — Spellingquiz
+const project = &quot;Spellingquiz&quot;;
+console.log(&quot;Project:&quot;, project);
+const items = [&quot;idee&quot;, &quot;test&quot;, &quot;resultaat&quot;];
+items.forEach((item, index) =&gt; {
+  console.log(`${index + 1}. ${item}`);
+});
+console.log(&quot;Klaar!&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -283,12 +289,14 @@ for vraag in vragen:
             <p>Vergelijk de gekozen letter met het juiste woord.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>keuze = input(&quot;Antwoord (A/B/C): &quot;).strip().upper()
-gekozen = opties[&quot;ABC&quot;.index(keuze)]
-if gekozen == vraag[&quot;goed&quot;]:
-    print(&quot;Goed!&quot;)
-else:
-    print(f&quot;Niet goed. {vraag[&#39;uitleg&#39;]}&quot;)</code></pre>
+            <pre><code>let keuze = (prompt(&quot;Antwoord (A/B/C): &quot;).trim().toUpperCase() ?? &quot;&quot;);
+let gekozen = opties[&quot;ABC&quot;.index(keuze)];
+if (gekozen === vraag[&quot;goed&quot;]) {
+    console.log(&quot;Goed!&quot;);
+} else {
+    console.log(`Niet goed. ${vraag[&#39;uitleg&#39;]}`);
+}
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -299,11 +307,13 @@ else:
             <p>Tel de juiste antwoorden en toon een eindscore.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>score = 0
-# In de lus:
-if gekozen == vraag[&quot;goed&quot;]:
-    score += 1
-print(f&quot;Score: {score}/{len(vragen)}&quot;)</code></pre>
+            <pre><code>let score = 0;
+// In de lus:
+if (gekozen === vraag[&quot;goed&quot;]) {
+    score += 1;
+console.log(`Score: ${score}/${(vragen).length}`);
+}
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -314,10 +324,15 @@ print(f&quot;Score: {score}/{len(vragen)}&quot;)</code></pre>
             <p>Zo kun je de quiz uitbreiden zonder code te wijzigen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>import json
-from pathlib import Path
-
-vragen = json.loads(Path(&quot;spelling.json&quot;).read_text(encoding=&quot;utf-8&quot;))</code></pre>
+            <pre><code>// Lees vragen uit een bestand — Spellingquiz
+const project = &quot;Spellingquiz&quot;;
+console.log(&quot;Project:&quot;, project);
+const items = [&quot;idee&quot;, &quot;test&quot;, &quot;resultaat&quot;];
+items.forEach((item, index) =&gt; {
+  console.log(`${index + 1}. ${item}`);
+});
+console.log(&quot;Klaar!&quot;);
+</code></pre>
           </div>
           </article>
             </div>

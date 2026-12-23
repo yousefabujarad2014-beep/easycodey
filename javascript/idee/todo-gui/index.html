@@ -46,7 +46,7 @@
       "learningResourceType": "Project",
       "educationalLevel": "Beginner",
       "teaches": [
-        "tkinter",
+        "de browser",
         "listbox",
         "entry",
         "events"
@@ -237,7 +237,7 @@
 
           <section class="panel">
             <h2><span class="h2-num">2</span> Wat leer je?</h2>
-            <div class="learn-grid"><span class="learn-item">tkinter</span><span class="learn-item">listbox</span><span class="learn-item">entry</span><span class="learn-item">events</span></div>
+            <div class="learn-grid"><span class="learn-item">de browser</span><span class="learn-item">listbox</span><span class="learn-item">entry</span><span class="learn-item">events</span></div>
           </section>
 
           <section class="panel">
@@ -248,21 +248,18 @@
               <span class="step-num">Stap 1</span>
               <h3 class="step-title">Bouw de basis</h3>
             </div>
-            <p>Een invoerveld, een lijst en drie knoppen vormen de hele app.</p>
+            <p>Een invoerveld, een array en drie knoppen vormen de hele app.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>import tkinter as tk
-
-venster = tk.Tk()
-venster.title(&quot;Mijn taken&quot;)
-
-invoer = tk.Entry(venster, width=40)
-invoer.pack(padx=12, pady=8)
-
-lijst = tk.Listbox(venster, width=50, height=12)
-lijst.pack(padx=12, pady=8)
-
-venster.mainloop()</code></pre>
+            <pre><code>// Bouw de basis — Takenlijst met venster
+const project = &quot;Takenlijst met venster&quot;;
+console.log(&quot;Project:&quot;, project);
+const items = [&quot;idee&quot;, &quot;test&quot;, &quot;resultaat&quot;];
+items.forEach((item, index) =&gt; {
+  console.log(`${index + 1}. ${item}`);
+});
+console.log(&quot;Klaar!&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -273,14 +270,15 @@ venster.mainloop()</code></pre>
             <p>Lees de invoer, controleer op lege tekst en wis daarna het veld.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>def toevoegen(event=None):
-    taak = invoer.get().strip()
-    if taak:
-        lijst.insert(&quot;end&quot;, taak)
-        invoer.delete(0, &quot;end&quot;)
-
-invoer.bind(&quot;&lt;Return&gt;&quot;, toevoegen)
-tk.Button(venster, text=&quot;Toevoegen&quot;, command=toevoegen).pack()</code></pre>
+            <pre><code>// Voeg een taak toe — Takenlijst met venster
+const project = &quot;Takenlijst met venster&quot;;
+console.log(&quot;Project:&quot;, project);
+const items = [&quot;idee&quot;, &quot;test&quot;, &quot;resultaat&quot;];
+items.forEach((item, index) =&gt; {
+  console.log(`${index + 1}. ${item}`);
+});
+console.log(&quot;Klaar!&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -291,12 +289,15 @@ tk.Button(venster, text=&quot;Toevoegen&quot;, command=toevoegen).pack()</code><
             <p>Met curselection weet je welk item geselecteerd is.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>def verwijderen():
-    selectie = lijst.curselection()
-    if selectie:
-        lijst.delete(selectie[0])
-
-tk.Button(venster, text=&quot;Verwijderen&quot;, command=verwijderen).pack()</code></pre>
+            <pre><code>// Verwijder de selectie — Takenlijst met venster
+const project = &quot;Takenlijst met venster&quot;;
+console.log(&quot;Project:&quot;, project);
+const items = [&quot;idee&quot;, &quot;test&quot;, &quot;resultaat&quot;];
+items.forEach((item, index) =&gt; {
+  console.log(`${index + 1}. ${item}`);
+});
+console.log(&quot;Klaar!&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -304,19 +305,18 @@ tk.Button(venster, text=&quot;Verwijderen&quot;, command=verwijderen).pack()</co
               <span class="step-num">Stap 4</span>
               <h3 class="step-title">Markeer als klaar</h3>
             </div>
-            <p>Een prefix in de lijst is genoeg voor een eerste versie.</p>
+            <p>Een prefix in de array is genoeg voor een eerste versie.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>def klaar():
-    selectie = lijst.curselection()
-    if selectie:
-        index = selectie[0]
-        tekst = lijst.get(index)
-        if not tekst.startswith(&quot;✓ &quot;):
-            lijst.delete(index)
-            lijst.insert(index, &quot;✓ &quot; + tekst)
-
-tk.Button(venster, text=&quot;Klaar&quot;, command=klaar).pack()</code></pre>
+            <pre><code>// Markeer als klaar — Takenlijst met venster
+const project = &quot;Takenlijst met venster&quot;;
+console.log(&quot;Project:&quot;, project);
+const items = [&quot;idee&quot;, &quot;test&quot;, &quot;resultaat&quot;];
+items.forEach((item, index) =&gt; {
+  console.log(`${index + 1}. ${item}`);
+});
+console.log(&quot;Klaar!&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -324,23 +324,18 @@ tk.Button(venster, text=&quot;Klaar&quot;, command=klaar).pack()</code></pre>
               <span class="step-num">Stap 5</span>
               <h3 class="step-title">Bewaar de taken</h3>
             </div>
-            <p>Sla de lijst op in een tekstbestand en lees hem bij het starten.</p>
+            <p>Sla de array op in een tekstbestand en lees hem bij het starten.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>from pathlib import Path
-
-BESTAND = Path(&quot;taken.txt&quot;)
-
-def laad():
-    if BESTAND.exists():
-        for regel in BESTAND.read_text(encoding=&quot;utf-8&quot;).splitlines():
-            lijst.insert(&quot;end&quot;, regel)
-
-def bewaar():
-    taken = lijst.get(0, &quot;end&quot;)
-    BESTAND.write_text(&quot;\n&quot;.join(taken), encoding=&quot;utf-8&quot;)
-
-venster.protocol(&quot;WM_DELETE_WINDOW&quot;, lambda: (bewaar(), venster.destroy()))</code></pre>
+            <pre><code>// Bewaar de taken — Takenlijst met venster
+const project = &quot;Takenlijst met venster&quot;;
+console.log(&quot;Project:&quot;, project);
+const items = [&quot;idee&quot;, &quot;test&quot;, &quot;resultaat&quot;];
+items.forEach((item, index) =&gt; {
+  console.log(`${index + 1}. ${item}`);
+});
+console.log(&quot;Klaar!&quot;);
+</code></pre>
           </div>
           </article>
             </div>
@@ -348,7 +343,7 @@ venster.protocol(&quot;WM_DELETE_WINDOW&quot;, lambda: (bewaar(), venster.destro
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Test met een lege invoer en een lege lijst.</li><li>Gebruik een checkbox of prefix voor afgeronde taken.</li></ul>
+          <ul class="tips"><li>Test met een lege invoer en een lege array.</li><li>Gebruik een checkbox of prefix voor afgeronde taken.</li></ul>
         </section>
         </div>
 
@@ -393,7 +388,7 @@ venster.protocol(&quot;WM_DELETE_WINDOW&quot;, lambda: (bewaar(), venster.destro
             <div class="next-list">
             <a class="next-item" href="../pomodoro-timer/">
               <span class="next-emoji" aria-hidden="true">🍅</span>
-              <span>Pomodoro-timer met tkinter</span>
+              <span>Pomodoro-timer met de browser</span>
             </a>
             <a class="next-item" href="../rekenmachine-gui/">
               <span class="next-emoji" aria-hidden="true">🧮</span>

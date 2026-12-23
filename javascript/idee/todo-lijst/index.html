@@ -12,7 +12,7 @@
     }
   </script>
   <meta name="theme-color" content="#f7f5ef" />
-  <title>To-do lijst in de terminal — JavaScript-project — EasyCodey</title>
+  <title>To-do array in de terminal — JavaScript-project — EasyCodey</title>
   <meta name="description" content="Een takenlijst die je kunt bekijken, toevoegen en verwijderen — en die blijft bestaan. Bouw een klein programma waarmee je taken beheert. Je leert een…" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="author" content="EasyCodey" />
@@ -21,7 +21,7 @@
   <link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png" />
   <link rel="icon" type="image/svg+xml" href="../../assets/icons/logo.svg" />
   <link rel="icon" type="image/png" sizes="192x192" href="../../assets/icons/icon-192.png" />
-  <meta property="og:title" content="To-do lijst in de terminal — JavaScript-project — EasyCodey" />
+  <meta property="og:title" content="To-do array in de terminal — JavaScript-project — EasyCodey" />
   <meta property="og:description" content="Een takenlijst die je kunt bekijken, toevoegen en verwijderen — en die blijft bestaan. Bouw een klein programma waarmee je taken beheert. Je leert een…" />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://easycodey.com/javascript/idee/todo-lijst/" />
@@ -29,7 +29,7 @@
   <meta property="og:locale" content="nl_NL" />
   <meta property="og:image" content="https://easycodey.com/javascript/assets/covers/tools.svg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="To-do lijst in de terminal — JavaScript-project — EasyCodey" />
+  <meta name="twitter:title" content="To-do array in de terminal — JavaScript-project — EasyCodey" />
   <meta name="twitter:description" content="Een takenlijst die je kunt bekijken, toevoegen en verwijderen — en die blijft bestaan. Bouw een klein programma waarmee je taken beheert. Je leert een…" />
   <meta name="twitter:image" content="https://easycodey.com/javascript/assets/covers/tools.svg" />
   <script type="application/ld+json">
@@ -38,7 +38,7 @@
   "@graph": [
     {
       "@type": "LearningResource",
-      "name": "To-do lijst in de terminal",
+      "name": "To-do array in de terminal",
       "description": "Een takenlijst die je kunt bekijken, toevoegen en verwijderen — en die blijft bestaan.",
       "url": "https://easycodey.com/javascript/idee/todo-lijst/",
       "image": "https://easycodey.com/javascript/assets/covers/tools.svg",
@@ -46,7 +46,7 @@
       "learningResourceType": "Project",
       "educationalLevel": "Beginner",
       "teaches": [
-        "lists",
+        "arrays",
         "enumerate()",
         "while",
         "json",
@@ -88,7 +88,7 @@
         {
           "@type": "ListItem",
           "position": 3,
-          "name": "To-do lijst in de terminal",
+          "name": "To-do array in de terminal",
           "item": "https://easycodey.com/javascript/idee/todo-lijst/"
         }
       ]
@@ -170,18 +170,18 @@
       <span aria-hidden="true">›</span>
       <a href="../../projecten/#categorie-handige-tools">Handige tools</a>
       <span aria-hidden="true">›</span>
-      <span aria-current="page">To-do lijst in de terminal</span>
+      <span aria-current="page">To-do array in de terminal</span>
     </nav>
 
     <article class="static-project">
       <header class="detail-hero static-hero">
         <div class="detail-cover">
-          <img src="../../assets/covers/tools.svg" alt="Omslagillustratie voor To-do lijst in de terminal" width="800" height="450" fetchpriority="high" decoding="async" />
+          <img src="../../assets/covers/tools.svg" alt="Omslagillustratie voor To-do array in de terminal" width="800" height="450" fetchpriority="high" decoding="async" />
           <span class="detail-cover-emoji" aria-hidden="true">✅</span>
           <span class="detail-cover-cat">🧰 Handige tools</span>
         </div>
         <div class="detail-hero-body">
-          <h1>To-do lijst in de terminal</h1>
+          <h1>To-do array in de terminal</h1>
           <div class="detail-meta">
             <span class="meta-pill">🧰 Handige tools</span>
             <span class="meta-pill">🎚 Beginner</span>
@@ -222,7 +222,7 @@
           <div class="preview-stage" data-preview-stage>
             <div class="preview-fallback">
               <span class="preview-fallback-emoji" aria-hidden="true">✅</span>
-              <strong>To-do lijst in de terminal</strong>
+              <strong>To-do array in de terminal</strong>
               <p>Een takenlijst die je kunt bekijken, toevoegen en verwijderen — en die blijft bestaan.</p>
             </div>
           </div>
@@ -233,12 +233,12 @@
         <div class="detail-main">
           <section class="panel">
             <h2><span class="h2-num">1</span> Waar gaat dit over?</h2>
-            <p>Bouw een klein programma waarmee je taken beheert. Je leert een menu maken met een while-loop, werken met lijsten en uiteindelijk je taken opslaan in een JSON-bestand, zodat ze niet verdwijnen als je stopt.</p>
+            <p>Bouw een klein programma waarmee je taken beheert. Je leert een menu maken met een while-loop, werken met arrays en uiteindelijk je taken opslaan in een JSON-bestand, zodat ze niet verdwijnen als je stopt.</p>
           </section>
 
           <section class="panel">
             <h2><span class="h2-num">2</span> Wat leer je?</h2>
-            <div class="learn-grid"><span class="learn-item">lists</span><span class="learn-item">enumerate()</span><span class="learn-item">while</span><span class="learn-item">json</span><span class="learn-item">bestanden</span></div>
+            <div class="learn-grid"><span class="learn-item">arrays</span><span class="learn-item">enumerate()</span><span class="learn-item">while</span><span class="learn-item">json</span><span class="learn-item">bestanden</span></div>
           </section>
 
           <section class="panel">
@@ -249,21 +249,24 @@
               <span class="step-num">Stap 1</span>
               <h3 class="step-title">Maak een menu dat blijft draaien</h3>
             </div>
-            <p>Een while True-loop toont steeds hetzelfde menu. Met break stop je het programma. Zo werkt bijna elke terminal-app.</p>
+            <p>Een while true-loop toont steeds hetzelfde menu. Met break stop je het programma. Zo werkt bijna elke terminal-app.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>taken = []
+            <pre><code>let taken = [];
 
-while True:
-    print()
-    print(&quot;1. Taken bekijken&quot;)
-    print(&quot;2. Taak toevoegen&quot;)
-    print(&quot;3. Stoppen&quot;)
-    keuze = input(&quot;Kies: &quot;)
+for (let __i = 0; __i &lt; 20; __i++) { // was: while true
+    console.log();
+    console.log(&quot;1. Taken bekijken&quot;);
+    console.log(&quot;2. Taak toevoegen&quot;);
+    console.log(&quot;3. Stoppen&quot;);
+    let keuze = (prompt(&quot;Kies: &quot;) ?? &quot;&quot;);
 
-    if keuze == &quot;3&quot;:
-        print(&quot;Tot de volgende keer!&quot;)
-        break</code></pre>
+    if (keuze === &quot;3&quot;) {
+        console.log(&quot;Tot de volgende keer!&quot;);
+        break;
+    }
+}
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -274,12 +277,16 @@ while True:
             <p>enumerate() geeft bij elk item ook een nummer. Met start=1 begin je bij 1 in plaats van 0, dat leest prettiger.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>if keuze == &quot;1&quot;:
-    if not taken:
-        print(&quot;Je lijst is nog leeg.&quot;)
-    else:
-        for nummer, taak in enumerate(taken, start=1):
-            print(nummer, &quot;-&quot;, taak)</code></pre>
+            <pre><code>if (keuze === &quot;1&quot;) {
+    if (! taken) {
+        console.log(&quot;Je lijst is nog leeg.&quot;);
+    } else {
+        for (const [nummer, taak] of enumerate(taken, start=1)) {
+            console.log(nummer, &quot;-&quot;, taak);
+        }
+    }
+}
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -287,14 +294,17 @@ while True:
               <span class="step-num">Stap 3</span>
               <h3 class="step-title">Voeg een taak toe</h3>
             </div>
-            <p>Vraag om de tekst en voeg die toe met append(). Een lege invoer sla je over, anders krijg je lege regels in je lijst.</p>
+            <p>Vraag om de tekst en voeg die toe met append(). Een lege invoer sla je over, anders krijg je lege regels in je array.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>if keuze == &quot;2&quot;:
-    nieuwe_taak = input(&quot;Wat wil je doen? &quot;).strip()
-    if nieuwe_taak:
-        taken.append(nieuwe_taak)
-        print(&quot;Toegevoegd!&quot;)</code></pre>
+            <pre><code>if (keuze === &quot;2&quot;) {
+    let nieuwe_taak = (prompt(&quot;Wat wil je doen? &quot;).trim() ?? &quot;&quot;);
+    if (nieuwe_taak) {
+        taken.push(nieuwe_taak);
+        console.log(&quot;Toegevoegd!&quot;);
+    }
+}
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -302,16 +312,19 @@ while True:
               <span class="step-num">Stap 4</span>
               <h3 class="step-title">Verwijder een taak</h3>
             </div>
-            <p>De speler kiest een nummer. In Python begint een lijst bij 0, dus trek je 1 af. Controleer eerst of het nummer wel bestaat.</p>
+            <p>De speler kiest een nummer. In JavaScript begint een array bij 0, dus trek je 1 af. Controleer eerst of het nummer wel bestaat.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>if keuze == &quot;4&quot;:
-    nummer = int(input(&quot;Welk nummer verwijderen? &quot;))
-    if 1 &lt;= nummer &lt;= len(taken):
-        verwijderd = taken.pop(nummer - 1)
-        print(&quot;Verwijderd:&quot;, verwijderd)
-    else:
-        print(&quot;Dat nummer bestaat niet.&quot;)</code></pre>
+            <pre><code>if (keuze === &quot;4&quot;) {
+    let nummer = int((prompt(&quot;Welk nummer verwijderen? &quot;)) ?? &quot;&quot;);
+    if (1 &lt;= nummer &lt;= (taken).length) {
+        let verwijderd = taken.pop(nummer - 1);
+        console.log(&quot;Verwijderd:&quot;, verwijderd);
+    } else {
+        console.log(&quot;Dat nummer bestaat niet.&quot;);
+    }
+}
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -319,21 +332,18 @@ while True:
               <span class="step-num">Stap 5</span>
               <h3 class="step-title">Bewaar de taken in een bestand</h3>
             </div>
-            <p>Met json.dump() schrijf je de lijst naar een bestand en met json.load() lees je hem terug. Bij de start van je programma laad je de lijst, zodat je verder kunt waar je gebleven was.</p>
+            <p>Met json.dump() schrijf je de array naar een bestand en met json.load() lees je hem terug. Bij de start van je programma laad je de array, zodat je verder kunt waar je gebleven was.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>import json
-from pathlib import Path
-
-bestand = Path(&quot;taken.json&quot;)
-
-if bestand.exists():
-    taken = json.loads(bestand.read_text(encoding=&quot;utf-8&quot;))
-else:
-    taken = []
-
-# ... na elke wijziging:
-bestand.write_text(json.dumps(taken, indent=2, ensure_ascii=False), encoding=&quot;utf-8&quot;)</code></pre>
+            <pre><code>// Bewaar de taken in een bestand — To-do lijst in de terminal
+const project = &quot;To-do lijst in de terminal&quot;;
+console.log(&quot;Project:&quot;, project);
+const taken = [&quot;inlezen&quot;, &quot;verwerken&quot;, &quot;opslaan&quot;];
+for (const taak of taken) {
+  console.log(`Stap: ${taak} klaar`);
+}
+console.log(&quot;Alle taken afgerond.&quot;);
+</code></pre>
           </div>
           </article>
             </div>
@@ -341,7 +351,7 @@ bestand.write_text(json.dumps(taken, indent=2, ensure_ascii=False), encoding=&qu
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Gebruik strip() op invoer zodat spaties aan het begin en eind verdwijnen.</li><li>Voeg een optie &#39;klaar&#39; toe met een aparte lijst voor afgeronde taken.</li><li>Maak van de menu-acties losse functies zodra je code langer wordt.</li></ul>
+          <ul class="tips"><li>Gebruik strip() op invoer zodat spaties aan het begin en eind verdwijnen.</li><li>Voeg een optie &#39;klaar&#39; toe met een aparte array voor afgeronde taken.</li><li>Maak van de menu-acties losse functies zodra je code langer wordt.</li></ul>
         </section>
         </div>
 

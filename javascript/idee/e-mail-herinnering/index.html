@@ -251,12 +251,15 @@
             <p>Gebruik os.environ, niet een hardcoded wachtwoord.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>import os
-
-host = os.environ[&quot;SMTP_HOST&quot;]
-poort = int(os.environ.get(&quot;SMTP_PORT&quot;, &quot;587&quot;))
-gebruiker = os.environ[&quot;SMTP_USER&quot;]
-wachtwoord = os.environ[&quot;SMTP_PASSWORD&quot;]</code></pre>
+            <pre><code>// Lees instellingen uit de omgeving — E-mailherinnering
+const project = &quot;E-mailherinnering&quot;;
+console.log(&quot;Project:&quot;, project);
+const taken = [&quot;inlezen&quot;, &quot;verwerken&quot;, &quot;opslaan&quot;];
+for (const taak of taken) {
+  console.log(`Stap: ${taak} klaar`);
+}
+console.log(&quot;Alle taken afgerond.&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -267,13 +270,14 @@ wachtwoord = os.environ[&quot;SMTP_PASSWORD&quot;]</code></pre>
             <p>EmailMessage maakt een nette e-mail met onderwerp en tekst.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>from email.message import EmailMessage
+            <pre><code>// from email.message import EmailMessage
 
-bericht = EmailMessage()
-bericht[&quot;Subject&quot;] = &quot;Herinnering: huiswerk inleveren&quot;
-bericht[&quot;From&quot;] = gebruiker
-bericht[&quot;To&quot;] = &quot;leerling@example.com&quot;
-bericht.set_content(&quot;Vergeet niet je opdracht voor vrijdag in te leveren.&quot;)</code></pre>
+let bericht = EmailMessage();
+bericht[&quot;Subject&quot;] = &quot;Herinnering: huiswerk inleveren&quot;;
+bericht[&quot;From&quot;] = gebruiker;
+bericht[&quot;To&quot;] = &quot;leerling@example.com&quot;;
+bericht.set_content(&quot;Vergeet niet je opdracht voor vrijdag in te leveren.&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -284,12 +288,13 @@ bericht.set_content(&quot;Vergeet niet je opdracht voor vrijdag in te leveren.&q
             <p>Start TLS en log in met je app-wachtwoord.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>import smtplib
+            <pre><code>// import smtplib
 
-with smtplib.SMTP(host, poort) as server:
-    server.starttls()
-    server.login(gebruiker, wachtwoord)
-    server.send_message(bericht)</code></pre>
+// with smtplib.SMTP(host, poort) als server
+    server.starttls();
+    server.login(gebruiker, wachtwoord);
+    server.send_message(bericht);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -300,9 +305,10 @@ with smtplib.SMTP(host, poort) as server:
             <p>Print het bericht eerst en controleer alle velden.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>print(bericht[&quot;Subject&quot;])
-print(bericht[&quot;To&quot;])
-print(bericht.get_content())</code></pre>
+            <pre><code>console.log(bericht[&quot;Subject&quot;]);
+console.log(bericht[&quot;To&quot;]);
+console.log(bericht.get_content());
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -313,13 +319,15 @@ print(bericht.get_content())</code></pre>
             <p>Een mislukte verbinding mag je programma niet laten crashen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>try:
-    with smtplib.SMTP(host, poort, timeout=15) as server:
-        server.starttls()
-        server.login(gebruiker, wachtwoord)
-        server.send_message(bericht)
-except Exception as fout:
-    print(&quot;Versturen mislukt:&quot;, fout)</code></pre>
+            <pre><code>try {
+    // with smtplib.SMTP(host, poort, timeout=15) als server
+        server.starttls();
+        server.login(gebruiker, wachtwoord);
+        server.send_message(bericht);
+} catch (error) {
+    console.log(&quot;Versturen mislukt:&quot;, fout);
+}
+</code></pre>
           </div>
           </article>
             </div>

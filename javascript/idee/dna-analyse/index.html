@@ -13,7 +13,7 @@
   </script>
   <meta name="theme-color" content="#f7f5ef" />
   <title>DNA-analyse — JavaScript-project — EasyCodey</title>
-  <meta name="description" content="Tel basen en zoek patronen in een DNA-string. Je analyseert een DNA-sequentie met tekstfuncties. Je leert strings, dictionaries en zoeken naar patronen…" />
+  <meta name="description" content="Tel basen en zoek patronen in een DNA-string. Je analyseert een DNA-sequentie met tekstfuncties. Je leert strings, objects en zoeken naar patronen. Leer…" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="author" content="EasyCodey" />
   <link rel="canonical" href="https://easycodey.com/javascript/idee/dna-analyse/" />
@@ -22,7 +22,7 @@
   <link rel="icon" type="image/svg+xml" href="../../assets/icons/logo.svg" />
   <link rel="icon" type="image/png" sizes="192x192" href="../../assets/icons/icon-192.png" />
   <meta property="og:title" content="DNA-analyse — JavaScript-project — EasyCodey" />
-  <meta property="og:description" content="Tel basen en zoek patronen in een DNA-string. Je analyseert een DNA-sequentie met tekstfuncties. Je leert strings, dictionaries en zoeken naar patronen…" />
+  <meta property="og:description" content="Tel basen en zoek patronen in een DNA-string. Je analyseert een DNA-sequentie met tekstfuncties. Je leert strings, objects en zoeken naar patronen. Leer…" />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://easycodey.com/javascript/idee/dna-analyse/" />
   <meta property="og:site_name" content="EasyCodey" />
@@ -30,7 +30,7 @@
   <meta property="og:image" content="https://easycodey.com/javascript/assets/covers/wetenschap.svg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="DNA-analyse — JavaScript-project — EasyCodey" />
-  <meta name="twitter:description" content="Tel basen en zoek patronen in een DNA-string. Je analyseert een DNA-sequentie met tekstfuncties. Je leert strings, dictionaries en zoeken naar patronen…" />
+  <meta name="twitter:description" content="Tel basen en zoek patronen in een DNA-string. Je analyseert een DNA-sequentie met tekstfuncties. Je leert strings, objects en zoeken naar patronen. Leer…" />
   <meta name="twitter:image" content="https://easycodey.com/javascript/assets/covers/wetenschap.svg" />
   <script type="application/ld+json">
 {
@@ -232,7 +232,7 @@
         <div class="detail-main">
           <section class="panel">
             <h2><span class="h2-num">1</span> Waar gaat dit over?</h2>
-            <p>Je analyseert een DNA-sequentie met tekstfuncties. Je leert strings, dictionaries en zoeken naar patronen.</p>
+            <p>Je analyseert een DNA-sequentie met tekstfuncties. Je leert strings, objects en zoeken naar patronen.</p>
           </section>
 
           <section class="panel">
@@ -251,9 +251,11 @@
             <p>Met count() tel je hoe vaak A, C, G en T voorkomen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>dna = &quot;ATGCGATACGCTTGA&quot;
-for base in &quot;ACGT&quot;:
-    print(base, dna.count(base))</code></pre>
+            <pre><code>let dna = &quot;ATGCGATACGCTTGA&quot;;
+for (const base of &quot;ACGT&quot;) {
+    console.log(base, dna.count(base));
+}
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -264,13 +266,15 @@ for base in &quot;ACGT&quot;:
             <p>Met find() vind je de eerste positie van een stukje DNA.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>patroon = &quot;GCTA&quot;
-positie = dna.find(patroon)
+            <pre><code>let patroon = &quot;GCTA&quot;;
+let positie = dna.find(patroon);
 
-if positie &gt;= 0:
-    print(f&quot;Gevonden op positie {positie}&quot;)
-else:
-    print(&quot;Niet gevonden&quot;)</code></pre>
+if (positie &gt;= 0) {
+    console.log(`Gevonden op positie ${positie}`);
+} else {
+    console.log(&quot;Niet gevonden&quot;);
+}
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -281,9 +285,16 @@ else:
             <p>Het percentage G en C zegt iets over de stabiliteit van DNA.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>gc = dna.count(&quot;G&quot;) + dna.count(&quot;C&quot;)
-percentage = gc / len(dna) * 100
-print(f&quot;GC-inhoud: {percentage:.1f}%&quot;)</code></pre>
+            <pre><code>// Bereken de GC-inhoud — DNA-analyse
+const project = &quot;DNA-analyse&quot;;
+console.log(&quot;Project:&quot;, project);
+const waarden = [3, 7, 2, 9, 4, 5];
+const som = waarden.reduce((a, b) =&gt; a + b, 0);
+const gemiddelde = som / waarden.length;
+console.log(&quot;Waarden:&quot;, waarden.join(&quot;, &quot;));
+console.log(&quot;Gemiddelde:&quot;, gemiddelde);
+console.log(&quot;Maximum:&quot;, Math.max(...waarden));
+</code></pre>
           </div>
           </article>
             </div>

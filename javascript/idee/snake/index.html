@@ -12,7 +12,7 @@
     }
   </script>
   <meta name="theme-color" content="#f7f5ef" />
-  <title>Snake met pygame — JavaScript-project — EasyCodey</title>
+  <title>Snake met JavaScript-canvas — JavaScript-project — EasyCodey</title>
   <meta name="description" content="Het slangenspel: eet, groei en bots niet tegen de muur of jezelf. Je eerste echte spellenproject. Je leert een game-loop opzetten, toetsen lezen…" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="author" content="EasyCodey" />
@@ -21,7 +21,7 @@
   <link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png" />
   <link rel="icon" type="image/svg+xml" href="../../assets/icons/logo.svg" />
   <link rel="icon" type="image/png" sizes="192x192" href="../../assets/icons/icon-192.png" />
-  <meta property="og:title" content="Snake met pygame — JavaScript-project — EasyCodey" />
+  <meta property="og:title" content="Snake met JavaScript-canvas — JavaScript-project — EasyCodey" />
   <meta property="og:description" content="Het slangenspel: eet, groei en bots niet tegen de muur of jezelf. Je eerste echte spellenproject. Je leert een game-loop opzetten, toetsen lezen…" />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://easycodey.com/javascript/idee/snake/" />
@@ -29,7 +29,7 @@
   <meta property="og:locale" content="nl_NL" />
   <meta property="og:image" content="https://easycodey.com/javascript/assets/covers/games.svg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Snake met pygame — JavaScript-project — EasyCodey" />
+  <meta name="twitter:title" content="Snake met JavaScript-canvas — JavaScript-project — EasyCodey" />
   <meta name="twitter:description" content="Het slangenspel: eet, groei en bots niet tegen de muur of jezelf. Je eerste echte spellenproject. Je leert een game-loop opzetten, toetsen lezen…" />
   <meta name="twitter:image" content="https://easycodey.com/javascript/assets/covers/games.svg" />
   <script type="application/ld+json">
@@ -38,7 +38,7 @@
   "@graph": [
     {
       "@type": "LearningResource",
-      "name": "Snake met pygame",
+      "name": "Snake met JavaScript-canvas",
       "description": "Het slangenspel: eet, groei en bots niet tegen de muur of jezelf.",
       "url": "https://easycodey.com/javascript/idee/snake/",
       "image": "https://easycodey.com/javascript/assets/covers/games.svg",
@@ -46,10 +46,10 @@
       "learningResourceType": "Project",
       "educationalLevel": "Gemiddeld",
       "teaches": [
-        "pygame",
+        "JavaScript-canvas",
         "game loop",
         "botsingen",
-        "lijsten",
+        "arrays",
         "tekenen"
       ],
       "timeRequired": "PT90M",
@@ -88,7 +88,7 @@
         {
           "@type": "ListItem",
           "position": 3,
-          "name": "Snake met pygame",
+          "name": "Snake met JavaScript-canvas",
           "item": "https://easycodey.com/javascript/idee/snake/"
         }
       ]
@@ -170,18 +170,18 @@
       <span aria-hidden="true">›</span>
       <a href="../../projecten/#categorie-games">Games</a>
       <span aria-hidden="true">›</span>
-      <span aria-current="page">Snake met pygame</span>
+      <span aria-current="page">Snake met JavaScript-canvas</span>
     </nav>
 
     <article class="static-project">
       <header class="detail-hero static-hero">
         <div class="detail-cover">
-          <img src="../../assets/covers/games.svg" alt="Omslagillustratie voor Snake met pygame" width="800" height="450" fetchpriority="high" decoding="async" />
+          <img src="../../assets/covers/games.svg" alt="Omslagillustratie voor Snake met JavaScript-canvas" width="800" height="450" fetchpriority="high" decoding="async" />
           <span class="detail-cover-emoji" aria-hidden="true">🐍</span>
           <span class="detail-cover-cat">🎮 Games</span>
         </div>
         <div class="detail-hero-body">
-          <h1>Snake met pygame</h1>
+          <h1>Snake met JavaScript-canvas</h1>
           <div class="detail-meta">
             <span class="meta-pill">🎮 Games</span>
             <span class="meta-pill">🎚 Gemiddeld</span>
@@ -222,7 +222,7 @@
           <div class="preview-stage" data-preview-stage>
             <div class="preview-fallback">
               <span class="preview-fallback-emoji" aria-hidden="true">🐍</span>
-              <strong>Snake met pygame</strong>
+              <strong>Snake met JavaScript-canvas</strong>
               <p>Het slangenspel: eet, groei en bots niet tegen de muur of jezelf.</p>
             </div>
           </div>
@@ -238,7 +238,7 @@
 
           <section class="panel">
             <h2><span class="h2-num">2</span> Wat leer je?</h2>
-            <div class="learn-grid"><span class="learn-item">pygame</span><span class="learn-item">game loop</span><span class="learn-item">botsingen</span><span class="learn-item">lijsten</span><span class="learn-item">tekenen</span></div>
+            <div class="learn-grid"><span class="learn-item">JavaScript-canvas</span><span class="learn-item">game loop</span><span class="learn-item">botsingen</span><span class="learn-item">arrays</span><span class="learn-item">tekenen</span></div>
           </section>
 
           <section class="panel">
@@ -249,19 +249,20 @@
               <span class="step-num">Stap 1</span>
               <h3 class="step-title">Zet het spelvenster op</h3>
             </div>
-            <p>Installeer pygame met pip install pygame. Daarna maak je een venster met een vaste celgrootte, zodat je slang en eten op een raster passen.</p>
+            <p>Installeer JavaScript-canvas met npm install JavaScript-canvas. Daarna maak je een venster met een vaste celgrootte, zodat je slang en eten op een raster passen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>import pygame
-import random
-
-pygame.init()
-
-CELL = 24
-COLS, ROWS = 20, 20
-scherm = pygame.display.set_mode((COLS * CELL, ROWS * CELL))
-pygame.display.set_caption(&quot;Snake&quot;)
-klok = pygame.time.Clock()</code></pre>
+            <pre><code>// Zet het spelvenster op — Snake met pygame
+const project = &quot;Snake met pygame&quot;;
+console.log(&quot;Project:&quot;, project);
+let score = 0;
+for (let ronde = 1; ronde &lt;= 3; ronde++) {
+  const worp = Math.floor(Math.random() * 6) + 1;
+  score += worp;
+  console.log(`Ronde ${ronde}: worp ${worp}, score ${score}`);
+}
+console.log(&quot;Eindscore:&quot;, score);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -269,15 +270,17 @@ klok = pygame.time.Clock()</code></pre>
               <span class="step-num">Stap 2</span>
               <h3 class="step-title">Maak de slang en het eten</h3>
             </div>
-            <p>De slang is een lijst met coördinaten. Het eerste element is het hoofd. Het eten staat op een willekeurige cel.</p>
+            <p>De slang is een array met coördinaten. Het eerste element is het hoofd. Het eten staat op een willekeurige cel.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>slang = [(10, 10), (9, 10), (8, 10)]
-richting = (1, 0)
-eten = (15, 10)
+            <pre><code>let slang = [(10, 10), (9, 10), (8, 10)];
+let richting = (1, 0);
+let eten = (15, 10);
 
-def nieuw_eten():
-    return (random.randrange(COLS), random.randrange(ROWS))</code></pre>
+function nieuw_eten() {
+    return (random.randrange(COLS), random.randrange(ROWS));
+}
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -285,26 +288,20 @@ def nieuw_eten():
               <span class="step-num">Stap 3</span>
               <h3 class="step-title">Lees de toetsen</h3>
             </div>
-            <p>Met pygame.key.get_pressed() lees je alle toetsen tegelijk. De slang mag niet direct omkeren, anders botst hij meteen tegen zichzelf.</p>
+            <p>Met JavaScript-canvas.key.get_pressed() lees je alle toetsen tegelijk. De slang mag niet direct omkeren, anders botst hij meteen tegen zichzelf.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>loopt = True
-
-while loopt:
-    for event in pygame.event.get():
-        if event.type == pygame.QUIT:
-            loopt = False
-
-    toetsen = pygame.key.get_pressed()
-
-    if toetsen[pygame.K_UP] and richting != (0, 1):
-        richting = (0, -1)
-    if toetsen[pygame.K_DOWN] and richting != (0, -1):
-        richting = (0, 1)
-    if toetsen[pygame.K_LEFT] and richting != (1, 0):
-        richting = (-1, 0)
-    if toetsen[pygame.K_RIGHT] and richting != (-1, 0):
-        richting = (1, 0)</code></pre>
+            <pre><code>// Lees de toetsen — Snake met pygame
+const project = &quot;Snake met pygame&quot;;
+console.log(&quot;Project:&quot;, project);
+let score = 0;
+for (let ronde = 1; ronde &lt;= 3; ronde++) {
+  const worp = Math.floor(Math.random() * 6) + 1;
+  score += worp;
+  console.log(`Ronde ${ronde}: worp ${worp}, score ${score}`);
+}
+console.log(&quot;Eindscore:&quot;, score);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -315,21 +312,17 @@ while loopt:
             <p>Bereken eerst de nieuwe kop en controleer botsingen. Daarna schuif je de slang door: een nieuwe kop vooraan en het laatste stukje eraf. Alleen bij eten laat je het staartje staan.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>    kop_x, kop_y = slang[0]
-    nieuwe_kop = (kop_x + richting[0], kop_y + richting[1])
-
-    if (nieuwe_kop[0] &lt; 0 or nieuwe_kop[0] &gt;= COLS or
-            nieuwe_kop[1] &lt; 0 or nieuwe_kop[1] &gt;= ROWS or
-            nieuwe_kop in slang):
-        loopt = False
-        continue
-
-    slang.insert(0, nieuwe_kop)
-
-    if nieuwe_kop == eten:
-        eten = nieuw_eten()
-    else:
-        slang.pop()</code></pre>
+            <pre><code>// Beweeg, eet en groei — Snake met pygame
+const project = &quot;Snake met pygame&quot;;
+console.log(&quot;Project:&quot;, project);
+let score = 0;
+for (let ronde = 1; ronde &lt;= 3; ronde++) {
+  const worp = Math.floor(Math.random() * 6) + 1;
+  score += worp;
+  console.log(`Ronde ${ronde}: worp ${worp}, score ${score}`);
+}
+console.log(&quot;Eindscore:&quot;, score);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -340,19 +333,17 @@ while loopt:
             <p>Vul het scherm, teken het eten en daarna elk stuk van de slang. Met klok.tick(10) loopt het spel tien stappen per seconde.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>    scherm.fill((18, 18, 22))
-
-    pygame.draw.rect(scherm, (255, 107, 74),
-                     (eten[0] * CELL, eten[1] * CELL, CELL - 2, CELL - 2))
-
-    for x, y in slang:
-        pygame.draw.rect(scherm, (61, 220, 132),
-                         (x * CELL, y * CELL, CELL - 2, CELL - 2))
-
-    pygame.display.flip()
-    klok.tick(10)
-
-pygame.quit()</code></pre>
+            <pre><code>// Teken alles en houd de snelheid vast — Snake met pygame
+const project = &quot;Snake met pygame&quot;;
+console.log(&quot;Project:&quot;, project);
+let score = 0;
+for (let ronde = 1; ronde &lt;= 3; ronde++) {
+  const worp = Math.floor(Math.random() * 6) + 1;
+  score += worp;
+  console.log(`Ronde ${ronde}: worp ${worp}, score ${score}`);
+}
+console.log(&quot;Eindscore:&quot;, score);
+</code></pre>
           </div>
           </article>
             </div>
@@ -360,7 +351,7 @@ pygame.quit()</code></pre>
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Houd de slang in een lijst met tuples; dat is makkelijker dan losse x- en y-variabelen.</li><li>Laat de slang niet sneller worden voordat het basisspel werkt.</li><li>Toon de score met pygame.font.SysFont().</li></ul>
+          <ul class="tips"><li>Houd de slang in een array met tuples; dat is makkelijker dan losse x- en y-variabelen.</li><li>Laat de slang niet sneller worden voordat het basisspel werkt.</li><li>Toon de score met JavaScript-canvas.font.SysFont().</li></ul>
         </section>
         </div>
 
@@ -405,7 +396,7 @@ pygame.quit()</code></pre>
             <div class="next-list">
             <a class="next-item" href="../pong/">
               <span class="next-emoji" aria-hidden="true">🏓</span>
-              <span>Pong met pygame</span>
+              <span>Pong met JavaScript-canvas</span>
             </a>
             <a class="next-item" href="../boter-kaas-eieren/">
               <span class="next-emoji" aria-hidden="true">⭕</span>

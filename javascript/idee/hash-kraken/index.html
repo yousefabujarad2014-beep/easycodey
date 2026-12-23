@@ -251,10 +251,11 @@
             <p>Hash een zwak testwachtwoord.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>import hashlib
+            <pre><code>// import hashlib
 
-doel = hashlib.sha256(&quot;appel&quot;.encode()).hexdigest()
-print(doel)</code></pre>
+let doel = hashlib.sha256(&quot;appel&quot;.encode()).hexdigest();
+console.log(doel);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -262,15 +263,18 @@ print(doel)</code></pre>
               <span class="step-num">Stap 2</span>
               <h3 class="step-title">Probeer woorden</h3>
             </div>
-            <p>Hash elk woord uit een kleine lijst en vergelijk.</p>
+            <p>Hash elk woord uit een kleine array en vergelijk.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>woorden = [&quot;appel&quot;, &quot;banaan&quot;, &quot;peer&quot;, &quot;wachtwoord&quot;, &quot;123456&quot;]
+            <pre><code>let woorden = [&quot;appel&quot;, &quot;banaan&quot;, &quot;peer&quot;, &quot;wachtwoord&quot;, &quot;123456&quot;];
 
-for woord in woorden:
-    if hashlib.sha256(woord.encode()).hexdigest() == doel:
-        print(&quot;Gevonden:&quot;, woord)
-        break</code></pre>
+for (const woord of woorden) {
+    if (hashlib.sha256(woord.encode()).hexdigest() === doel) {
+        console.log(&quot;Gevonden:&quot;, woord);
+        break;
+    }
+}
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -281,11 +285,15 @@ for woord in woorden:
             <p>Echte aanvallers proberen ook varianten.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>for woord in woorden:
-    for cijfer in range(100):
-        kandidaat = f&quot;{woord}{cijfer}&quot;
-        if hashlib.sha256(kandidaat.encode()).hexdigest() == doel:
-            print(&quot;Gevonden:&quot;, kandidaat)</code></pre>
+            <pre><code>for (const woord of woorden) {
+    for (let cijfer = 0; cijfer &lt; 100; cijfer++) {
+        let kandidaat = `${woord}${cijfer}`;
+        if (hashlib.sha256(kandidaat.encode()).hexdigest() === doel) {
+            console.log(&quot;Gevonden:&quot;, kandidaat);
+        }
+    }
+}
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -296,7 +304,8 @@ for woord in woorden:
             <p>Lange wachtwoorden en een salt maken dit veel moeilijker.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>print(&quot;Gebruik een wachtwoordmanager en unieke wachtwoorden.&quot;)</code></pre>
+            <pre><code>console.log(&quot;Gebruik een wachtwoordmanager en unieke wachtwoorden.&quot;);
+</code></pre>
           </div>
           </article>
             </div>

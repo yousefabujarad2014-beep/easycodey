@@ -251,17 +251,19 @@
             <p>Kies willekeurige posities en bewaar ze in een set.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>import random
+            <pre><code>// random is beschikbaar via Math.random()
 
-grootte = 8
-mijnen = set()
+let grootte = 8;
+let mijnen = set();
 
-while len(mijnen) &lt; 10:
-    x = random.randrange(grootte)
-    y = random.randrange(grootte)
-    mijnen.add((x, y))
+while ((mijnen).length &lt; 10) {
+    let x = random.randrange(grootte);
+    let y = random.randrange(grootte);
+    mijnen.add((x, y));
 
-print(mijnen)</code></pre>
+console.log(mijnen);
+}
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -272,19 +274,17 @@ print(mijnen)</code></pre>
             <p>Loop over de acht buren en tel hoeveel mijnen er staan.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>def buren(x, y):
-    for dx in (-1, 0, 1):
-        for dy in (-1, 0, 1):
-            if dx == 0 and dy == 0:
-                continue
-            nx, ny = x + dx, y + dy
-            if 0 &lt;= nx &lt; grootte and 0 &lt;= ny &lt; grootte:
-                yield nx, ny
-
-def aantal_mijnen(x, y):
-    return sum((bx, by) in mijnen for bx, by in buren(x, y))
-
-print(aantal_mijnen(3, 3))</code></pre>
+            <pre><code>// Tel de mijnen rond een vakje — Mijnenveger
+const project = &quot;Mijnenveger&quot;;
+console.log(&quot;Project:&quot;, project);
+let score = 0;
+for (let ronde = 1; ronde &lt;= 3; ronde++) {
+  const worp = Math.floor(Math.random() * 6) + 1;
+  score += worp;
+  console.log(`Ronde ${ronde}: worp ${worp}, score ${score}`);
+}
+console.log(&quot;Eindscore:&quot;, score);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -295,22 +295,26 @@ print(aantal_mijnen(3, 3))</code></pre>
             <p>Vraag om een vakje en stop bij een mijn. Houd gevonden veilige vakjes bij.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>veilig = set()
+            <pre><code>let veilig = set();
 
-while True:
-    x = int(input(&quot;X: &quot;))
-    y = int(input(&quot;Y: &quot;))
+for (let __i = 0; __i &lt; 20; __i++) { // was: while true
+    let x = int((prompt(&quot;X: &quot;)) ?? &quot;&quot;);
+    let y = int((prompt(&quot;Y: &quot;)) ?? &quot;&quot;);
 
-    if (x, y) in mijnen:
-        print(&quot;BOEM! Je hebt verloren.&quot;)
-        break
+    if ((x, y) in mijnen) {
+        console.log(&quot;BOEM! Je hebt verloren.&quot;);
+        break;
 
-    veilig.add((x, y))
-    print(&quot;Mijnen rond dit vakje:&quot;, aantal_mijnen(x, y))
+    veilig.add((x, y));
+    console.log(&quot;Mijnen rond dit vakje:&quot;, aantal_mijnen(x, y));
 
-    if len(veilig) == grootte * grootte - len(mijnen):
-        print(&quot;Gewonnen!&quot;)
-        break</code></pre>
+    if ((veilig).length === grootte * grootte - (mijnen).length) {
+        console.log(&quot;Gewonnen!&quot;);
+        break;
+    }
+    }
+}
+</code></pre>
           </div>
           </article>
             </div>

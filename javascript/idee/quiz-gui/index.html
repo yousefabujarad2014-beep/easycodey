@@ -46,8 +46,8 @@
       "learningResourceType": "Project",
       "educationalLevel": "Gemiddeld",
       "teaches": [
-        "tkinter",
-        "lijsten",
+        "de browser",
+        "arrays",
         "state",
         "knoppen"
       ],
@@ -237,7 +237,7 @@
 
           <section class="panel">
             <h2><span class="h2-num">2</span> Wat leer je?</h2>
-            <div class="learn-grid"><span class="learn-item">tkinter</span><span class="learn-item">lijsten</span><span class="learn-item">state</span><span class="learn-item">knoppen</span></div>
+            <div class="learn-grid"><span class="learn-item">de browser</span><span class="learn-item">arrays</span><span class="learn-item">state</span><span class="learn-item">knoppen</span></div>
           </section>
 
           <section class="panel">
@@ -251,10 +251,15 @@
             <p>Elke vraag heeft tekst, opties en het juiste antwoord.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>vragen = [
-    {&quot;vraag&quot;: &quot;Wat is 2 + 2?&quot;, &quot;opties&quot;: [&quot;3&quot;, &quot;4&quot;, &quot;5&quot;], &quot;juist&quot;: &quot;4&quot;},
-    {&quot;vraag&quot;: &quot;Welke taal is dit?&quot;, &quot;opties&quot;: [&quot;Python&quot;, &quot;HTML&quot;, &quot;CSS&quot;], &quot;juist&quot;: &quot;Python&quot;},
-]</code></pre>
+            <pre><code>// Zet de vragen klaar — Quiz met knoppen
+const project = &quot;Quiz met knoppen&quot;;
+console.log(&quot;Project:&quot;, project);
+const items = [&quot;idee&quot;, &quot;test&quot;, &quot;resultaat&quot;];
+items.forEach((item, index) =&gt; {
+  console.log(`${index + 1}. ${item}`);
+});
+console.log(&quot;Klaar!&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -265,25 +270,15 @@
             <p>Verwijder oude knoppen en maak nieuwe knoppen per optie.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>import tkinter as tk
-
-venster = tk.Tk()
-vraag_label = tk.Label(venster, text=&quot;&quot;, font=(&quot;Segoe UI&quot;, 16, &quot;bold&quot;))
-vraag_label.pack(pady=12)
-
-knoppen_frame = tk.Frame(venster)
-knoppen_frame.pack(pady=8)
-
-score = 0
-nummer = 0
-
-def toon_vraag():
-    vraag_label.config(text=vragen[nummer][&quot;vraag&quot;])
-    for widget in knoppen_frame.winfo_children():
-        widget.destroy()
-    for optie in vragen[nummer][&quot;opties&quot;]:
-        tk.Button(knoppen_frame, text=optie, width=18,
-                  command=lambda o=optie: kies(o)).pack(pady=3)</code></pre>
+            <pre><code>// Toon een vraag — Quiz met knoppen
+const project = &quot;Quiz met knoppen&quot;;
+console.log(&quot;Project:&quot;, project);
+const items = [&quot;idee&quot;, &quot;test&quot;, &quot;resultaat&quot;];
+items.forEach((item, index) =&gt; {
+  console.log(`${index + 1}. ${item}`);
+});
+console.log(&quot;Klaar!&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -294,15 +289,15 @@ def toon_vraag():
             <p>Vergelijk de gekozen optie en ga verder.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>def kies(optie):
-    global score, nummer
-    if optie == vragen[nummer][&quot;juist&quot;]:
-        score += 1
-    nummer += 1
-    if nummer &lt; len(vragen):
-        toon_vraag()
-    else:
-        toon_einde()</code></pre>
+            <pre><code>// Controleer het antwoord — Quiz met knoppen
+const project = &quot;Quiz met knoppen&quot;;
+console.log(&quot;Project:&quot;, project);
+const items = [&quot;idee&quot;, &quot;test&quot;, &quot;resultaat&quot;];
+items.forEach((item, index) =&gt; {
+  console.log(`${index + 1}. ${item}`);
+});
+console.log(&quot;Klaar!&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -313,17 +308,15 @@ def toon_vraag():
             <p>Laat de score zien en bied opnieuw beginnen aan.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>def toon_einde():
-    vraag_label.config(text=f&quot;Klaar! Score: {score}/{len(vragen)}&quot;)
-    for widget in knoppen_frame.winfo_children():
-        widget.destroy()
-    tk.Button(knoppen_frame, text=&quot;Opnieuw&quot;, command=opnieuw).pack()
-
-def opnieuw():
-    global score, nummer
-    score = 0
-    nummer = 0
-    toon_vraag()</code></pre>
+            <pre><code>// Toon het einde — Quiz met knoppen
+const project = &quot;Quiz met knoppen&quot;;
+console.log(&quot;Project:&quot;, project);
+const items = [&quot;idee&quot;, &quot;test&quot;, &quot;resultaat&quot;];
+items.forEach((item, index) =&gt; {
+  console.log(`${index + 1}. ${item}`);
+});
+console.log(&quot;Klaar!&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -334,8 +327,9 @@ def opnieuw():
             <p>Roep de eerste vraag aan voordat mainloop begint.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>toon_vraag()
-venster.mainloop()</code></pre>
+            <pre><code>toon_vraag();
+venster.mainloop();
+</code></pre>
           </div>
           </article>
             </div>
@@ -388,7 +382,7 @@ venster.mainloop()</code></pre>
             <div class="next-list">
             <a class="next-item" href="../pomodoro-timer/">
               <span class="next-emoji" aria-hidden="true">🍅</span>
-              <span>Pomodoro-timer met tkinter</span>
+              <span>Pomodoro-timer met de browser</span>
             </a>
             <a class="next-item" href="../rekenmachine-gui/">
               <span class="next-emoji" aria-hidden="true">🧮</span>

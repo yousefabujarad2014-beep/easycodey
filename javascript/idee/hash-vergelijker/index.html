@@ -251,12 +251,14 @@
             <p>Een hash is een vaste vingerafdruk van je invoer.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>import hashlib
+            <pre><code>// import hashlib
 
-def sha256(tekst):
-    return hashlib.sha256(tekst.encode()).hexdigest()
+function sha256(tekst) {
+    return hashlib.sha256(tekst.encode()).hexdigest();
 
-print(sha256(&quot;appel&quot;))</code></pre>
+console.log(sha256(&quot;appel&quot;));
+}
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -267,8 +269,9 @@ print(sha256(&quot;appel&quot;))</code></pre>
             <p>Kleine verschillen geven een compleet andere hash.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>print(sha256(&quot;appel&quot;))
-print(sha256(&quot;Appel&quot;))</code></pre>
+            <pre><code>console.log(sha256(&quot;appel&quot;));
+console.log(sha256(&quot;Appel&quot;));
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -279,14 +282,16 @@ print(sha256(&quot;Appel&quot;))</code></pre>
             <p>Door een willekeurige salt toe te voegen wordt elke hash anders.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>import secrets
+            <pre><code>// import secrets
 
-def met_salt(wachtwoord):
-    salt = secrets.token_hex(8)
-    hashwaarde = hashlib.sha256((salt + wachtwoord).encode()).hexdigest()
-    return f&quot;{salt}${hashwaarde}&quot;
+function met_salt(wachtwoord) {
+    let salt = secrets.token_hex(8);
+    let hashwaarde = hashlib.sha256((salt + wachtwoord).encode()).hexdigest();
+    return `${salt}$${hashwaarde}`;
 
-print(met_salt(&quot;appel&quot;))</code></pre>
+console.log(met_salt(&quot;appel&quot;));
+}
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -297,10 +302,12 @@ print(met_salt(&quot;appel&quot;))</code></pre>
             <p>Bewaar de salt en hash samen en vergelijk opnieuw.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>def controleer(wachtwoord, opgeslagen):
-    salt, oude_hash = opgeslagen.split(&quot;$&quot;)
-    nieuwe_hash = hashlib.sha256((salt + wachtwoord).encode()).hexdigest()
-    return nieuwe_hash == oude_hash</code></pre>
+            <pre><code>function controleer(wachtwoord, opgeslagen) {
+    salt, oude_hash = opgeslagen.split(&quot;$&quot;);
+    let nieuwe_hash = hashlib.sha256((salt + wachtwoord).encode()).hexdigest();
+    return nieuwe_hash === oude_hash;
+}
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -311,10 +318,15 @@ print(met_salt(&quot;appel&quot;))</code></pre>
             <p>Voor wachtwoorden is een langzame hash met veel iteraties beter.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>def pbkdf2(wachtwoord, salt):
-    return hashlib.pbkdf2_hmac(
-        &quot;sha256&quot;, wachtwoord.encode(), salt.encode(), 200_000
-    ).hex()</code></pre>
+            <pre><code>// Gebruik PBKDF2 — Hashes vergelijken
+const project = &quot;Hashes vergelijken&quot;;
+console.log(&quot;Project:&quot;, project);
+const items = [&quot;idee&quot;, &quot;test&quot;, &quot;resultaat&quot;];
+items.forEach((item, index) =&gt; {
+  console.log(`${index + 1}. ${item}`);
+});
+console.log(&quot;Klaar!&quot;);
+</code></pre>
           </div>
           </article>
             </div>

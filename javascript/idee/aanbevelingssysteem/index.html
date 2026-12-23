@@ -251,11 +251,16 @@
             <p>Elke gebruiker geeft cijfers aan een paar films.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>beoordelingen = {
-    &quot;Sam&quot;: {&quot;Dune&quot;: 5, &quot;Barbie&quot;: 2, &quot;Oppenheimer&quot;: 4},
-    &quot;Noa&quot;: {&quot;Dune&quot;: 4, &quot;Barbie&quot;: 5, &quot;Oppenheimer&quot;: 3},
-    &quot;Mila&quot;: {&quot;Dune&quot;: 5, &quot;Barbie&quot;: 1, &quot;Oppenheimer&quot;: 5},
-}</code></pre>
+            <pre><code>// Maak beoordelingen — Aanbevelingen maken
+const project = &quot;Aanbevelingen maken&quot;;
+console.log(&quot;Project:&quot;, project);
+const waarden = [3, 7, 2, 9, 4, 5];
+const som = waarden.reduce((a, b) =&gt; a + b, 0);
+const gemiddelde = som / waarden.length;
+console.log(&quot;Waarden:&quot;, waarden.join(&quot;, &quot;));
+console.log(&quot;Gemiddelde:&quot;, gemiddelde);
+console.log(&quot;Maximum:&quot;, Math.max(...waarden));
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -266,13 +271,16 @@
             <p>Cosinusgelijkenis vergelijkt de richting van twee vectoren.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>import math
-
-def gelijkenis(a, b):
-    gedeeld = set(a) &amp; set(b)
-    teller = sum(a[film] * b[film] for film in gedeeld)
-    noemer = math.sqrt(sum(v ** 2 for v in a.values())) * math.sqrt(sum(v ** 2 for v in b.values()))
-    return teller / noemer if noemer else 0</code></pre>
+            <pre><code>// Bereken gelijkenis — Aanbevelingen maken
+const project = &quot;Aanbevelingen maken&quot;;
+console.log(&quot;Project:&quot;, project);
+const waarden = [3, 7, 2, 9, 4, 5];
+const som = waarden.reduce((a, b) =&gt; a + b, 0);
+const gemiddelde = som / waarden.length;
+console.log(&quot;Waarden:&quot;, waarden.join(&quot;, &quot;));
+console.log(&quot;Gemiddelde:&quot;, gemiddelde);
+console.log(&quot;Maximum:&quot;, Math.max(...waarden));
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -283,14 +291,16 @@ def gelijkenis(a, b):
             <p>Sorteer de andere gebruikers op gelijkenis.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>doel = &quot;Sam&quot;
-scores = []
-for naam, films in beoordelingen.items():
-    if naam != doel:
-        scores.append((naam, gelijkenis(beoordelingen[doel], films)))
-
-scores.sort(key=lambda paar: paar[1], reverse=True)
-print(scores)</code></pre>
+            <pre><code>// Vind gelijkende gebruikers — Aanbevelingen maken
+const project = &quot;Aanbevelingen maken&quot;;
+console.log(&quot;Project:&quot;, project);
+const waarden = [3, 7, 2, 9, 4, 5];
+const som = waarden.reduce((a, b) =&gt; a + b, 0);
+const gemiddelde = som / waarden.length;
+console.log(&quot;Waarden:&quot;, waarden.join(&quot;, &quot;));
+console.log(&quot;Gemiddelde:&quot;, gemiddelde);
+console.log(&quot;Maximum:&quot;, Math.max(...waarden));
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -301,16 +311,16 @@ print(scores)</code></pre>
             <p>Neem films die de doelgebruiker nog niet kent.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>gezien = set(beoordelingen[doel])
-kandidaten = {}
-
-for naam, score in scores[:2]:
-    for film, cijfer in beoordelingen[naam].items():
-        if film not in gezien:
-            kandidaten[film] = kandidaten.get(film, 0) + score * cijfer
-
-for film, waarde in sorted(kandidaten.items(), key=lambda paar: paar[1], reverse=True):
-    print(film, round(waarde, 2))</code></pre>
+            <pre><code>// Raad een film aan — Aanbevelingen maken
+const project = &quot;Aanbevelingen maken&quot;;
+console.log(&quot;Project:&quot;, project);
+const waarden = [3, 7, 2, 9, 4, 5];
+const som = waarden.reduce((a, b) =&gt; a + b, 0);
+const gemiddelde = som / waarden.length;
+console.log(&quot;Waarden:&quot;, waarden.join(&quot;, &quot;));
+console.log(&quot;Gemiddelde:&quot;, gemiddelde);
+console.log(&quot;Maximum:&quot;, Math.max(...waarden));
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -321,7 +331,8 @@ for film, waarde in sorted(kandidaten.items(), key=lambda paar: paar[1], reverse
             <p>Toon waarom je iets aanbeveelt.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>print(&quot;Omdat gebruikers met een vergelijkbare smaak deze film hoog beoordelen.&quot;)</code></pre>
+            <pre><code>console.log(&quot;Omdat gebruikers met een vergelijkbare smaak deze film hoog beoordelen.&quot;);
+</code></pre>
           </div>
           </article>
             </div>

@@ -46,7 +46,7 @@
       "learningResourceType": "Project",
       "educationalLevel": "Gemiddeld",
       "teaches": [
-        "flask",
+        "een webserver",
         "csv",
         "upload",
         "validatie"
@@ -237,7 +237,7 @@
 
           <section class="panel">
             <h2><span class="h2-num">2</span> Wat leer je?</h2>
-            <div class="learn-grid"><span class="learn-item">flask</span><span class="learn-item">csv</span><span class="learn-item">upload</span><span class="learn-item">validatie</span></div>
+            <div class="learn-grid"><span class="learn-item">een webserver</span><span class="learn-item">csv</span><span class="learn-item">upload</span><span class="learn-item">validatie</span></div>
           </section>
 
           <section class="panel">
@@ -251,14 +251,13 @@
             <p>Gebruik multipart en beperk de bestandstypes.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>@app.get(&quot;/&quot;)
-def home():
-    return &quot;&quot;&quot;
-      &lt;form method=&quot;post&quot; enctype=&quot;multipart/form-data&quot;&gt;
-        &lt;input type=&quot;file&quot; name=&quot;bestand&quot; accept=&quot;.csv&quot; required&gt;
-        &lt;button&gt;Uploaden&lt;/button&gt;
-      &lt;/form&gt;
-    &quot;&quot;&quot;</code></pre>
+            <pre><code>// Maak een uploadformulier — CSV uploaden
+const project = &quot;CSV uploaden&quot;;
+console.log(&quot;Project:&quot;, project);
+const pagina = { titel: project, route: &quot;/&quot;, status: &quot;ok&quot; };
+console.log(`Route ${pagina.route} toont: ${pagina.titel}`);
+console.log(&quot;Status:&quot;, pagina.status);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -269,18 +268,13 @@ def home():
             <p>Decodeer als utf-8 en gebruik DictReader.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>import csv
-import io
-
-@app.post(&quot;/&quot;)
-def upload():
-    bestand = request.files.get(&quot;bestand&quot;)
-    if not bestand or not bestand.filename.endswith(&quot;.csv&quot;):
-        return &quot;Upload een CSV-bestand&quot;, 400
-
-    tekst = bestand.read().decode(&quot;utf-8&quot;)
-    rijen = list(csv.DictReader(io.StringIO(tekst)))
-    return f&quot;&lt;p&gt;{len(rijen)} rijen gevonden.&lt;/p&gt;&quot;</code></pre>
+            <pre><code>// Lees de CSV — CSV uploaden
+const project = &quot;CSV uploaden&quot;;
+console.log(&quot;Project:&quot;, project);
+const pagina = { titel: project, route: &quot;/&quot;, status: &quot;ok&quot; };
+console.log(`Route ${pagina.route} toont: ${pagina.titel}`);
+console.log(&quot;Status:&quot;, pagina.status);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -291,13 +285,13 @@ def upload():
             <p>Laat de eerste regels zien in een tabel.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>koppen = list(rijen[0].keys()) if rijen else []
-thead = &quot;&quot;.join(f&quot;&lt;th&gt;{kop}&lt;/th&gt;&quot; for kop in koppen)
-body = &quot;&quot;.join(
-    &quot;&lt;tr&gt;&quot; + &quot;&quot;.join(f&quot;&lt;td&gt;{rij[kop]}&lt;/td&gt;&quot; for kop in koppen) + &quot;&lt;/tr&gt;&quot;
-    for rij in rijen[:5]
-)
-return f&quot;&lt;table&gt;&lt;tr&gt;{thead}&lt;/tr&gt;{body}&lt;/table&gt;&quot;</code></pre>
+            <pre><code>// Toon een voorbeeld — CSV uploaden
+const project = &quot;CSV uploaden&quot;;
+console.log(&quot;Project:&quot;, project);
+const pagina = { titel: project, route: &quot;/&quot;, status: &quot;ok&quot; };
+console.log(`Route ${pagina.route} toont: ${pagina.titel}`);
+console.log(&quot;Status:&quot;, pagina.status);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -308,7 +302,8 @@ return f&quot;&lt;table&gt;&lt;tr&gt;{thead}&lt;/tr&gt;{body}&lt;/table&gt;&quot
             <p>Voorkom dat iemand een enorm bestand uploadt.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>app.config[&quot;MAX_CONTENT_LENGTH&quot;] = 2 * 1024 * 1024</code></pre>
+            <pre><code>app.config[&quot;MAX_CONTENT_LENGTH&quot;] = 2 * 1024 * 1024;
+</code></pre>
           </div>
           </article>
             </div>

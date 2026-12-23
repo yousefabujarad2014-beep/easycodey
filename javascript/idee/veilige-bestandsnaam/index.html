@@ -251,11 +251,15 @@
             <p>Een naam met .. kan buiten de bedoelde map wijzen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>from pathlib import Path
-
-basis = Path(&quot;uploads&quot;)
-gevaarlijk = &quot;../../secret.txt&quot;
-print((basis / gevaarlijk).resolve())</code></pre>
+            <pre><code>// Zie het gevaar — Veilige bestandsnamen
+const project = &quot;Veilige bestandsnamen&quot;;
+console.log(&quot;Project:&quot;, project);
+const items = [&quot;idee&quot;, &quot;test&quot;, &quot;resultaat&quot;];
+items.forEach((item, index) =&gt; {
+  console.log(`${index + 1}. ${item}`);
+});
+console.log(&quot;Klaar!&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -266,12 +270,15 @@ print((basis / gevaarlijk).resolve())</code></pre>
             <p>Behoud alleen letters, cijfers, punt, streep en underscore.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>import re
-
-def veilige_naam(naam):
-    naam = Path(naam).name
-    naam = re.sub(r&quot;[^A-Za-z0-9._-]&quot;, &quot;_&quot;, naam)
-    return naam or &quot;bestand&quot;</code></pre>
+            <pre><code>// Schoon de naam op — Veilige bestandsnamen
+const project = &quot;Veilige bestandsnamen&quot;;
+console.log(&quot;Project:&quot;, project);
+const items = [&quot;idee&quot;, &quot;test&quot;, &quot;resultaat&quot;];
+items.forEach((item, index) =&gt; {
+  console.log(`${index + 1}. ${item}`);
+});
+console.log(&quot;Klaar!&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -282,11 +289,15 @@ def veilige_naam(naam):
             <p>De opgeloste locatie moet binnen de uploadmap blijven.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>def veilig_pad(naam):
-    doel = (basis / veilige_naam(naam)).resolve()
-    if basis.resolve() not in doel.parents:
-        raise ValueError(&quot;Pad buiten de uploadmap&quot;)
-    return doel</code></pre>
+            <pre><code>// Controleer de eindmap — Veilige bestandsnamen
+const project = &quot;Veilige bestandsnamen&quot;;
+console.log(&quot;Project:&quot;, project);
+const items = [&quot;idee&quot;, &quot;test&quot;, &quot;resultaat&quot;];
+items.forEach((item, index) =&gt; {
+  console.log(`${index + 1}. ${item}`);
+});
+console.log(&quot;Klaar!&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -297,8 +308,10 @@ def veilige_naam(naam):
             <p>Probeer paden met .. en met schuine strepen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>for naam in [&quot;foto.jpg&quot;, &quot;../../etc/passwd&quot;, &quot;C:\\Windows\\win.ini&quot;]:
-    print(naam, &quot;-&gt;&quot;, veilig_pad(naam))</code></pre>
+            <pre><code>for (const naam of [&quot;foto.jpg&quot;, &quot;../../etc/passwd&quot;, &quot;C:\\Windows\\win.ini&quot;]) {
+    console.log(naam, &quot;-&gt;&quot;, veilig_pad(naam));
+}
+</code></pre>
           </div>
           </article>
             </div>

@@ -13,7 +13,7 @@
   </script>
   <meta name="theme-color" content="#f7f5ef" />
   <title>Priemgetallen zoeken — JavaScript-project — EasyCodey</title>
-  <meta name="description" content="Vind alle priemgetallen tot een grens. Je schrijft een efficiënte zeef van Eratosthenes. Je leert lijsten, bereik en wiskundig redeneren. Leer het stap…" />
+  <meta name="description" content="Vind alle priemgetallen tot een grens. Je schrijft een efficiënte zeef van Eratosthenes. Je leert arrays, bereik en wiskundig redeneren. Leer het stap…" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="author" content="EasyCodey" />
   <link rel="canonical" href="https://easycodey.com/javascript/idee/priemgetallen/" />
@@ -22,7 +22,7 @@
   <link rel="icon" type="image/svg+xml" href="../../assets/icons/logo.svg" />
   <link rel="icon" type="image/png" sizes="192x192" href="../../assets/icons/icon-192.png" />
   <meta property="og:title" content="Priemgetallen zoeken — JavaScript-project — EasyCodey" />
-  <meta property="og:description" content="Vind alle priemgetallen tot een grens. Je schrijft een efficiënte zeef van Eratosthenes. Je leert lijsten, bereik en wiskundig redeneren. Leer het stap…" />
+  <meta property="og:description" content="Vind alle priemgetallen tot een grens. Je schrijft een efficiënte zeef van Eratosthenes. Je leert arrays, bereik en wiskundig redeneren. Leer het stap…" />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://easycodey.com/javascript/idee/priemgetallen/" />
   <meta property="og:site_name" content="EasyCodey" />
@@ -30,7 +30,7 @@
   <meta property="og:image" content="https://easycodey.com/javascript/assets/covers/wetenschap.svg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Priemgetallen zoeken — JavaScript-project — EasyCodey" />
-  <meta name="twitter:description" content="Vind alle priemgetallen tot een grens. Je schrijft een efficiënte zeef van Eratosthenes. Je leert lijsten, bereik en wiskundig redeneren. Leer het stap…" />
+  <meta name="twitter:description" content="Vind alle priemgetallen tot een grens. Je schrijft een efficiënte zeef van Eratosthenes. Je leert arrays, bereik en wiskundig redeneren. Leer het stap…" />
   <meta name="twitter:image" content="https://easycodey.com/javascript/assets/covers/wetenschap.svg" />
   <script type="application/ld+json">
 {
@@ -46,7 +46,7 @@
       "learningResourceType": "Project",
       "educationalLevel": "Beginner",
       "teaches": [
-        "lists",
+        "arrays",
         "for",
         "wiskunde",
         "algoritme"
@@ -232,12 +232,12 @@
         <div class="detail-main">
           <section class="panel">
             <h2><span class="h2-num">1</span> Waar gaat dit over?</h2>
-            <p>Je schrijft een efficiënte zeef van Eratosthenes. Je leert lijsten, bereik en wiskundig redeneren.</p>
+            <p>Je schrijft een efficiënte zeef van Eratosthenes. Je leert arrays, bereik en wiskundig redeneren.</p>
           </section>
 
           <section class="panel">
             <h2><span class="h2-num">2</span> Wat leer je?</h2>
-            <div class="learn-grid"><span class="learn-item">lists</span><span class="learn-item">for</span><span class="learn-item">wiskunde</span><span class="learn-item">algoritme</span></div>
+            <div class="learn-grid"><span class="learn-item">arrays</span><span class="learn-item">for</span><span class="learn-item">wiskunde</span><span class="learn-item">algoritme</span></div>
           </section>
 
           <section class="panel">
@@ -246,14 +246,15 @@
           <article class="static-step" id="stap-1">
             <div class="static-step-head">
               <span class="step-num">Stap 1</span>
-              <h3 class="step-title">Maak een lijst met kandidaten</h3>
+              <h3 class="step-title">Maak een array met kandidaten</h3>
             </div>
             <p>Begin met alle getallen van 2 tot en met de grens.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>grens = 50
-kandidaten = list(range(2, grens + 1))
-print(kandidaten)</code></pre>
+            <pre><code>let grens = 50;
+let kandidaten = list(range(2, grens + 1));
+console.log(kandidaten);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -264,13 +265,18 @@ print(kandidaten)</code></pre>
             <p>Voor elk priemgetal streep je alle veelvouden weg.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>for getal in range(2, int(grens ** 0.5) + 1):
-    if getal in kandidaten:
-        for veelvoud in range(getal * getal, grens + 1, getal):
-            if veelvoud in kandidaten:
-                kandidaten.remove(veelvoud)
+            <pre><code>for (let getal = 2; getal &lt; parseInt(grens ** 0.5, 10) + 1; getal++) {
+    if (getal in kandidaten) {
+        for (let veelvoud = getal * getal; veelvoud &lt; grens + 1; veelvoud += getal) {
+            if (veelvoud in kandidaten) {
+                kandidaten.remove(veelvoud);
 
-print(kandidaten)</code></pre>
+            }
+        }
+    }
+console.log(kandidaten);
+}
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -281,8 +287,16 @@ print(kandidaten)</code></pre>
             <p>Toon hoeveel priemgetallen je hebt gevonden.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>print(&quot;Aantal:&quot;, len(kandidaten))
-print(&quot;Priemgetallen:&quot;, &quot;, &quot;.join(str(n) for n in kandidaten))</code></pre>
+            <pre><code>// Tel en print de priemgetallen — Priemgetallen zoeken
+const project = &quot;Priemgetallen zoeken&quot;;
+console.log(&quot;Project:&quot;, project);
+const waarden = [3, 7, 2, 9, 4, 5];
+const som = waarden.reduce((a, b) =&gt; a + b, 0);
+const gemiddelde = som / waarden.length;
+console.log(&quot;Waarden:&quot;, waarden.join(&quot;, &quot;));
+console.log(&quot;Gemiddelde:&quot;, gemiddelde);
+console.log(&quot;Maximum:&quot;, Math.max(...waarden));
+</code></pre>
           </div>
           </article>
             </div>

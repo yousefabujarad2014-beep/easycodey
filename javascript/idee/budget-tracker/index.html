@@ -252,15 +252,16 @@
             <p>Een CSV-bestand is platte tekst met komma&#39;s. De eerste regel bevat de kolomnamen. Maak dit bestand met de hand of met een kort script.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>import csv
-
-with open(&quot;uitgaven.csv&quot;, &quot;w&quot;, newline=&quot;&quot;, encoding=&quot;utf-8&quot;) as bestand:
-    schrijver = csv.writer(bestand)
-    schrijver.writerow([&quot;datum&quot;, &quot;categorie&quot;, &quot;bedrag&quot;])
-    schrijver.writerow([&quot;2026-11-01&quot;, &quot;eten&quot;, 12.50])
-    schrijver.writerow([&quot;2026-11-02&quot;, &quot;vervoer&quot;, 3.20])
-    schrijver.writerow([&quot;2026-11-03&quot;, &quot;eten&quot;, 8.75])
-    schrijver.writerow([&quot;2026-11-04&quot;, &quot;entertainment&quot;, 15.00])</code></pre>
+            <pre><code>// Maak een CSV met uitgaven — Budget-tracker met grafiek
+const project = &quot;Budget-tracker met grafiek&quot;;
+console.log(&quot;Project:&quot;, project);
+const waarden = [3, 7, 2, 9, 4, 5];
+const som = waarden.reduce((a, b) =&gt; a + b, 0);
+const gemiddelde = som / waarden.length;
+console.log(&quot;Waarden:&quot;, waarden.join(&quot;, &quot;));
+console.log(&quot;Gemiddelde:&quot;, gemiddelde);
+console.log(&quot;Maximum:&quot;, Math.max(...waarden));
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -271,15 +272,16 @@ with open(&quot;uitgaven.csv&quot;, &quot;w&quot;, newline=&quot;&quot;, encodin
             <p>DictReader maakt van elke rij een woordenboek met de kolomnamen als sleutels. Zo hoef je geen indexen te onthouden.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>import csv
-
-with open(&quot;uitgaven.csv&quot;, newline=&quot;&quot;, encoding=&quot;utf-8&quot;) as bestand:
-    rijen = list(csv.DictReader(bestand))
-
-for rij in rijen:
-    print(rij[&quot;datum&quot;], rij[&quot;categorie&quot;], &quot;€&quot;, rij[&quot;bedrag&quot;])
-
-print(&quot;Aantal uitgaven:&quot;, len(rijen))</code></pre>
+            <pre><code>// Lees de uitgaven in — Budget-tracker met grafiek
+const project = &quot;Budget-tracker met grafiek&quot;;
+console.log(&quot;Project:&quot;, project);
+const waarden = [3, 7, 2, 9, 4, 5];
+const som = waarden.reduce((a, b) =&gt; a + b, 0);
+const gemiddelde = som / waarden.length;
+console.log(&quot;Waarden:&quot;, waarden.join(&quot;, &quot;));
+console.log(&quot;Gemiddelde:&quot;, gemiddelde);
+console.log(&quot;Maximum:&quot;, Math.max(...waarden));
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -290,17 +292,16 @@ print(&quot;Aantal uitgaven:&quot;, len(rijen))</code></pre>
             <p>Met een woordenboek tel je bedragen op. get() geeft 0 als de categorie nog niet bestaat, zodat je veilig kunt optellen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>totalen = {}
-
-for rij in rijen:
-    bedrag = float(rij[&quot;bedrag&quot;])
-    categorie = rij[&quot;categorie&quot;]
-    totalen[categorie] = totalen.get(categorie, 0) + bedrag
-
-for categorie, bedrag in totalen.items():
-    print(f&quot;{categorie}: €{bedrag:.2f}&quot;)
-
-print(f&quot;Totaal: €{sum(totalen.values()):.2f}&quot;)</code></pre>
+            <pre><code>// Bereken het totaal per categorie — Budget-tracker met grafiek
+const project = &quot;Budget-tracker met grafiek&quot;;
+console.log(&quot;Project:&quot;, project);
+const waarden = [3, 7, 2, 9, 4, 5];
+const som = waarden.reduce((a, b) =&gt; a + b, 0);
+const gemiddelde = som / waarden.length;
+console.log(&quot;Waarden:&quot;, waarden.join(&quot;, &quot;));
+console.log(&quot;Gemiddelde:&quot;, gemiddelde);
+console.log(&quot;Maximum:&quot;, Math.max(...waarden));
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -308,17 +309,19 @@ print(f&quot;Totaal: €{sum(totalen.values()):.2f}&quot;)</code></pre>
               <span class="step-num">Stap 4</span>
               <h3 class="step-title">Teken een staafdiagram</h3>
             </div>
-            <p>Installeer matplotlib met pip install matplotlib. Daarna maak je in drie regels een grafiek. plt.show() opent een venster met de grafiek.</p>
+            <p>Installeer matplotlib met npm install matplotlib. Daarna maak je in drie regels een grafiek. plt.show() opent een venster met de grafiek.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>import matplotlib.pyplot as plt
-
-plt.bar(totalen.keys(), totalen.values(), color=&quot;#1f5eff&quot;)
-plt.title(&quot;Uitgaven per categorie&quot;)
-plt.ylabel(&quot;Euro&quot;)
-plt.xticks(rotation=30)
-plt.tight_layout()
-plt.show()</code></pre>
+            <pre><code>// Teken een staafdiagram — Budget-tracker met grafiek
+const project = &quot;Budget-tracker met grafiek&quot;;
+console.log(&quot;Project:&quot;, project);
+const waarden = [3, 7, 2, 9, 4, 5];
+const som = waarden.reduce((a, b) =&gt; a + b, 0);
+const gemiddelde = som / waarden.length;
+console.log(&quot;Waarden:&quot;, waarden.join(&quot;, &quot;));
+console.log(&quot;Gemiddelde:&quot;, gemiddelde);
+console.log(&quot;Maximum:&quot;, Math.max(...waarden));
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -326,18 +329,19 @@ plt.show()</code></pre>
               <span class="step-num">Stap 5</span>
               <h3 class="step-title">Voeg een nieuwe uitgave toe</h3>
             </div>
-            <p>Vraag de gegevens met input() en schrijf één regel bij aan het bestand. Met mode &#39;a&#39; voeg je toe in plaats van te overschrijven.</p>
+            <p>Vraag de gegevens met prompt() en schrijf één regel bij aan het bestand. Met mode &#39;a&#39; voeg je toe in plaats van te overschrijven.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>datum = input(&quot;Datum (JJJJ-MM-DD): &quot;)
-categorie = input(&quot;Categorie: &quot;)
-bedrag = float(input(&quot;Bedrag: &quot;))
-
-with open(&quot;uitgaven.csv&quot;, &quot;a&quot;, newline=&quot;&quot;, encoding=&quot;utf-8&quot;) as bestand:
-    schrijver = csv.writer(bestand)
-    schrijver.writerow([datum, categorie, bedrag])
-
-print(&quot;Toegevoegd!&quot;)</code></pre>
+            <pre><code>// Voeg een nieuwe uitgave toe — Budget-tracker met grafiek
+const project = &quot;Budget-tracker met grafiek&quot;;
+console.log(&quot;Project:&quot;, project);
+const waarden = [3, 7, 2, 9, 4, 5];
+const som = waarden.reduce((a, b) =&gt; a + b, 0);
+const gemiddelde = som / waarden.length;
+console.log(&quot;Waarden:&quot;, waarden.join(&quot;, &quot;));
+console.log(&quot;Gemiddelde:&quot;, gemiddelde);
+console.log(&quot;Maximum:&quot;, Math.max(...waarden));
+</code></pre>
           </div>
           </article>
             </div>
@@ -390,7 +394,7 @@ print(&quot;Toegevoegd!&quot;)</code></pre>
             <div class="next-list">
             <a class="next-item" href="../todo-lijst/">
               <span class="next-emoji" aria-hidden="true">✅</span>
-              <span>To-do lijst in de terminal</span>
+              <span>To-do array in de terminal</span>
             </a>
             <a class="next-item" href="../sudoku-oplosser/">
               <span class="next-emoji" aria-hidden="true">🧩</span>

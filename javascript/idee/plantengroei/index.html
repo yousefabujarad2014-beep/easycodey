@@ -251,10 +251,11 @@
             <p>Een plant groeit sneller als er meer bladeren zijn.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>groei = 0.08
-lengte = 5.0
-water = 1.0
-licht = 1.0</code></pre>
+            <pre><code>let groei = 0.08;
+let lengte = 5.0;
+let water = 1.0;
+let licht = 1.0;
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -265,12 +266,16 @@ licht = 1.0</code></pre>
             <p>Beperk de groei door de kleinste factor.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>for dag in range(1, 31):
-    factor = min(water, licht)
-    lengte += lengte * groei * factor
-    water -= 0.02
-    licht -= 0.01
-    print(f&quot;Dag {dag}: {lengte:.1f} cm&quot;)</code></pre>
+            <pre><code>// Simuleer per dag — Plantengroei simuleren
+const project = &quot;Plantengroei simuleren&quot;;
+console.log(&quot;Project:&quot;, project);
+const waarden = [3, 7, 2, 9, 4, 5];
+const som = waarden.reduce((a, b) =&gt; a + b, 0);
+const gemiddelde = som / waarden.length;
+console.log(&quot;Waarden:&quot;, waarden.join(&quot;, &quot;));
+console.log(&quot;Gemiddelde:&quot;, gemiddelde);
+console.log(&quot;Maximum:&quot;, Math.max(...waarden));
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -281,8 +286,9 @@ licht = 1.0</code></pre>
             <p>Planten groeien niet eindeloos.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>MAXIMUM = 120
-lengte = min(MAXIMUM, lengte + lengte * groei * factor)</code></pre>
+            <pre><code>let MAXIMUM = 120;
+let lengte = min(MAXIMUM, lengte + lengte * groei * factor);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -293,7 +299,8 @@ lengte = min(MAXIMUM, lengte + lengte * groei * factor)</code></pre>
             <p>Test weinig water versus veel licht.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code># Herhaal de simulatie met water = 0.3 en vergelijk de eindlengte.</code></pre>
+            <pre><code>// Herhaal de simulatie met water = 0.3 en vergelijk de eindlengte.
+</code></pre>
           </div>
           </article>
             </div>

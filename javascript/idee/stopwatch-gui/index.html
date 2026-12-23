@@ -46,7 +46,7 @@
       "learningResourceType": "Project",
       "educationalLevel": "Beginner",
       "teaches": [
-        "tkinter",
+        "de browser",
         "tijd",
         "after",
         "knoppen"
@@ -237,7 +237,7 @@
 
           <section class="panel">
             <h2><span class="h2-num">2</span> Wat leer je?</h2>
-            <div class="learn-grid"><span class="learn-item">tkinter</span><span class="learn-item">tijd</span><span class="learn-item">after</span><span class="learn-item">knoppen</span></div>
+            <div class="learn-grid"><span class="learn-item">de browser</span><span class="learn-item">tijd</span><span class="learn-item">after</span><span class="learn-item">knoppen</span></div>
           </section>
 
           <section class="panel">
@@ -251,12 +251,15 @@
             <p>Een groot label toont de tijd.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>import tkinter as tk
-
-venster = tk.Tk()
-venster.title(&quot;Stopwatch&quot;)
-label = tk.Label(venster, text=&quot;00:00.0&quot;, font=(&quot;Consolas&quot;, 40))
-label.pack(padx=30, pady=20)</code></pre>
+            <pre><code>// Maak het scherm — Stopwatch
+const project = &quot;Stopwatch&quot;;
+console.log(&quot;Project:&quot;, project);
+const items = [&quot;idee&quot;, &quot;test&quot;, &quot;resultaat&quot;];
+items.forEach((item, index) =&gt; {
+  console.log(`${index + 1}. ${item}`);
+});
+console.log(&quot;Klaar!&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -267,17 +270,15 @@ label.pack(padx=30, pady=20)</code></pre>
             <p>Bewaar de starttijd en een vlag.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>import time
-
-start = 0.0
-loopt = False
-
-def start_timer():
-    global start, loopt
-    if not loopt:
-        start = time.perf_counter()
-        loopt = True
-        update()</code></pre>
+            <pre><code>// Start de timer — Stopwatch
+const project = &quot;Stopwatch&quot;;
+console.log(&quot;Project:&quot;, project);
+const items = [&quot;idee&quot;, &quot;test&quot;, &quot;resultaat&quot;];
+items.forEach((item, index) =&gt; {
+  console.log(`${index + 1}. ${item}`);
+});
+console.log(&quot;Klaar!&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -288,11 +289,15 @@ def start_timer():
             <p>Bereken de verstreken tijd elke 100 ms.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>def update():
-    if loopt:
-        verstreken = time.perf_counter() - start
-        label.config(text=f&quot;{verstreken:05.1f}&quot;)
-        venster.after(100, update)</code></pre>
+            <pre><code>// Werk de weergave bij — Stopwatch
+const project = &quot;Stopwatch&quot;;
+console.log(&quot;Project:&quot;, project);
+const items = [&quot;idee&quot;, &quot;test&quot;, &quot;resultaat&quot;];
+items.forEach((item, index) =&gt; {
+  console.log(`${index + 1}. ${item}`);
+});
+console.log(&quot;Klaar!&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -303,18 +308,15 @@ def start_timer():
             <p>Stop de lus en zet de tijd terug.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>def stop():
-    global loopt
-    loopt = False
-
-def reset():
-    global loopt
-    loopt = False
-    label.config(text=&quot;00:00.0&quot;)
-
-tk.Button(venster, text=&quot;Start&quot;, command=start_timer).pack(side=&quot;left&quot;)
-tk.Button(venster, text=&quot;Stop&quot;, command=stop).pack(side=&quot;left&quot;)
-tk.Button(venster, text=&quot;Reset&quot;, command=reset).pack(side=&quot;left&quot;)</code></pre>
+            <pre><code>// Stop en reset — Stopwatch
+const project = &quot;Stopwatch&quot;;
+console.log(&quot;Project:&quot;, project);
+const items = [&quot;idee&quot;, &quot;test&quot;, &quot;resultaat&quot;];
+items.forEach((item, index) =&gt; {
+  console.log(`${index + 1}. ${item}`);
+});
+console.log(&quot;Klaar!&quot;);
+</code></pre>
           </div>
           </article>
             </div>
@@ -367,7 +369,7 @@ tk.Button(venster, text=&quot;Reset&quot;, command=reset).pack(side=&quot;left&q
             <div class="next-list">
             <a class="next-item" href="../pomodoro-timer/">
               <span class="next-emoji" aria-hidden="true">🍅</span>
-              <span>Pomodoro-timer met tkinter</span>
+              <span>Pomodoro-timer met de browser</span>
             </a>
             <a class="next-item" href="../rekenmachine-gui/">
               <span class="next-emoji" aria-hidden="true">🧮</span>

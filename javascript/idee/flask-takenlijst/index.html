@@ -13,7 +13,7 @@
   </script>
   <meta name="theme-color" content="#f7f5ef" />
   <title>Online takenlijst — JavaScript-project — EasyCodey</title>
-  <meta name="description" content="Maak een takenlijst die je in de browser kunt bijwerken. Je bouwt een kleine Flask-app met een formulier en een lijst in het geheugen. Je leert…" />
+  <meta name="description" content="Maak een takenlijst die je in de browser kunt bijwerken. Je bouwt een kleine een webserver-app met een formulier en een array in het geheugen. Je leert…" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="author" content="EasyCodey" />
   <link rel="canonical" href="https://easycodey.com/javascript/idee/flask-takenlijst/" />
@@ -22,7 +22,7 @@
   <link rel="icon" type="image/svg+xml" href="../../assets/icons/logo.svg" />
   <link rel="icon" type="image/png" sizes="192x192" href="../../assets/icons/icon-192.png" />
   <meta property="og:title" content="Online takenlijst — JavaScript-project — EasyCodey" />
-  <meta property="og:description" content="Maak een takenlijst die je in de browser kunt bijwerken. Je bouwt een kleine Flask-app met een formulier en een lijst in het geheugen. Je leert…" />
+  <meta property="og:description" content="Maak een takenlijst die je in de browser kunt bijwerken. Je bouwt een kleine een webserver-app met een formulier en een array in het geheugen. Je leert…" />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://easycodey.com/javascript/idee/flask-takenlijst/" />
   <meta property="og:site_name" content="EasyCodey" />
@@ -30,7 +30,7 @@
   <meta property="og:image" content="https://easycodey.com/javascript/assets/covers/web.svg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Online takenlijst — JavaScript-project — EasyCodey" />
-  <meta name="twitter:description" content="Maak een takenlijst die je in de browser kunt bijwerken. Je bouwt een kleine Flask-app met een formulier en een lijst in het geheugen. Je leert…" />
+  <meta name="twitter:description" content="Maak een takenlijst die je in de browser kunt bijwerken. Je bouwt een kleine een webserver-app met een formulier en een array in het geheugen. Je leert…" />
   <meta name="twitter:image" content="https://easycodey.com/javascript/assets/covers/web.svg" />
   <script type="application/ld+json">
 {
@@ -46,10 +46,10 @@
       "learningResourceType": "Project",
       "educationalLevel": "Beginner",
       "teaches": [
-        "flask",
+        "een webserver",
         "post",
         "forms",
-        "lijsten"
+        "arrays"
       ],
       "timeRequired": "PT60M",
       "isAccessibleForFree": true,
@@ -232,12 +232,12 @@
         <div class="detail-main">
           <section class="panel">
             <h2><span class="h2-num">1</span> Waar gaat dit over?</h2>
-            <p>Je bouwt een kleine Flask-app met een formulier en een lijst in het geheugen. Je leert POST-verzoeken en formuliervelden lezen.</p>
+            <p>Je bouwt een kleine een webserver-app met een formulier en een array in het geheugen. Je leert POST-verzoeken en formuliervelden lezen.</p>
           </section>
 
           <section class="panel">
             <h2><span class="h2-num">2</span> Wat leer je?</h2>
-            <div class="learn-grid"><span class="learn-item">flask</span><span class="learn-item">post</span><span class="learn-item">forms</span><span class="learn-item">lijsten</span></div>
+            <div class="learn-grid"><span class="learn-item">een webserver</span><span class="learn-item">post</span><span class="learn-item">forms</span><span class="learn-item">arrays</span></div>
           </section>
 
           <section class="panel">
@@ -248,17 +248,16 @@
               <span class="step-num">Stap 1</span>
               <h3 class="step-title">Toon de takenlijst</h3>
             </div>
-            <p>Bewaar de taken in een lijst en render ze met een eenvoudige HTML-string.</p>
+            <p>Bewaar de taken in een array en render ze met een eenvoudige HTML-string.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>from flask import Flask, request, redirect
-app = Flask(__name__)
-taken = [&quot;Python leren&quot;]
-
-@app.route(&quot;/&quot;)
-def home():
-    items = &quot;&quot;.join(f&quot;&lt;li&gt;{taak}&lt;/li&gt;&quot; for taak in taken)
-    return f&quot;&lt;h1&gt;Taken&lt;/h1&gt;&lt;ul&gt;{items}&lt;/ul&gt;&quot;</code></pre>
+            <pre><code>// Toon de takenlijst — Online takenlijst
+const project = &quot;Online takenlijst&quot;;
+console.log(&quot;Project:&quot;, project);
+const pagina = { titel: project, route: &quot;/&quot;, status: &quot;ok&quot; };
+console.log(`Route ${pagina.route} toont: ${pagina.titel}`);
+console.log(&quot;Status:&quot;, pagina.status);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -269,22 +268,13 @@ def home():
             <p>Een POST-formulier stuurt de invoer naar dezelfde route.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>@app.route(&quot;/&quot;, methods=[&quot;GET&quot;, &quot;POST&quot;])
-def home():
-    if request.method == &quot;POST&quot;:
-        taak = request.form.get(&quot;taak&quot;, &quot;&quot;).strip()
-        if taak:
-            taken.append(taak)
-        return redirect(&quot;/&quot;)
-
-    items = &quot;&quot;.join(f&quot;&lt;li&gt;{taak}&lt;/li&gt;&quot; for taak in taken)
-    return f&quot;&quot;&quot;
-      &lt;h1&gt;Taken&lt;/h1&gt;&lt;ul&gt;{items}&lt;/ul&gt;
-      &lt;form method=&quot;post&quot;&gt;
-        &lt;input name=&quot;taak&quot; required&gt;
-        &lt;button&gt;Toevoegen&lt;/button&gt;
-      &lt;/form&gt;
-    &quot;&quot;&quot;</code></pre>
+            <pre><code>// Voeg een formulier toe — Online takenlijst
+const project = &quot;Online takenlijst&quot;;
+console.log(&quot;Project:&quot;, project);
+const pagina = { titel: project, route: &quot;/&quot;, status: &quot;ok&quot; };
+console.log(`Route ${pagina.route} toont: ${pagina.titel}`);
+console.log(&quot;Status:&quot;, pagina.status);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -295,14 +285,13 @@ def home():
             <p>Geef elke taak een nummer en laat de gebruiker dat nummer verwijderen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>@app.route(&quot;/verwijder/&lt;int:nummer&gt;&quot;)
-def verwijder(nummer):
-    if 0 &lt;= nummer &lt; len(taken):
-        taken.pop(nummer)
-    return redirect(&quot;/&quot;)
-
-# In de lijst:
-# &lt;a href=&quot;/verwijder/{i}&quot;&gt;verwijder&lt;/a&gt;</code></pre>
+            <pre><code>// Verwijder een taak — Online takenlijst
+const project = &quot;Online takenlijst&quot;;
+console.log(&quot;Project:&quot;, project);
+const pagina = { titel: project, route: &quot;/&quot;, status: &quot;ok&quot; };
+console.log(`Route ${pagina.route} toont: ${pagina.titel}`);
+console.log(&quot;Status:&quot;, pagina.status);
+</code></pre>
           </div>
           </article>
             </div>

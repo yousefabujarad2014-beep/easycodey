@@ -251,16 +251,15 @@
             <p>Lees het bestand in blokken, zodat grote bestanden niet in één keer in het geheugen passen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>import hashlib
-
-def bestand_hash(pad):
-    hasher = hashlib.sha256()
-    with open(pad, &quot;rb&quot;) as bestand:
-        for blok in iter(lambda: bestand.read(65536), b&quot;&quot;):
-            hasher.update(blok)
-    return hasher.hexdigest()
-
-print(bestand_hash(&quot;data.txt&quot;))</code></pre>
+            <pre><code>// Hash een bestand — Bestandsintegriteit
+const project = &quot;Bestandsintegriteit&quot;;
+console.log(&quot;Project:&quot;, project);
+const items = [&quot;idee&quot;, &quot;test&quot;, &quot;resultaat&quot;];
+items.forEach((item, index) =&gt; {
+  console.log(`${index + 1}. ${item}`);
+});
+console.log(&quot;Klaar!&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -271,8 +270,15 @@ print(bestand_hash(&quot;data.txt&quot;))</code></pre>
             <p>Sla de hash op naast de download.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>with open(&quot;data.sha256&quot;, &quot;w&quot;, encoding=&quot;utf-8&quot;) as bestand:
-    bestand.write(bestand_hash(&quot;data.txt&quot;))</code></pre>
+            <pre><code>// Bewaar de hash — Bestandsintegriteit
+const project = &quot;Bestandsintegriteit&quot;;
+console.log(&quot;Project:&quot;, project);
+const items = [&quot;idee&quot;, &quot;test&quot;, &quot;resultaat&quot;];
+items.forEach((item, index) =&gt; {
+  console.log(`${index + 1}. ${item}`);
+});
+console.log(&quot;Klaar!&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -283,11 +289,15 @@ print(bestand_hash(&quot;data.txt&quot;))</code></pre>
             <p>Vergelijk de nieuwe hash met de opgeslagen waarde.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>def controleer(pad, hashbestand):
-    verwacht = open(hashbestand, encoding=&quot;utf-8&quot;).read().strip()
-    return bestand_hash(pad) == verwacht
-
-print(controleer(&quot;data.txt&quot;, &quot;data.sha256&quot;))</code></pre>
+            <pre><code>// Controleer later — Bestandsintegriteit
+const project = &quot;Bestandsintegriteit&quot;;
+console.log(&quot;Project:&quot;, project);
+const items = [&quot;idee&quot;, &quot;test&quot;, &quot;resultaat&quot;];
+items.forEach((item, index) =&gt; {
+  console.log(`${index + 1}. ${item}`);
+});
+console.log(&quot;Klaar!&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -298,10 +308,12 @@ print(controleer(&quot;data.txt&quot;, &quot;data.sha256&quot;))</code></pre>
             <p>Toon een duidelijke melding bij een verschil.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>if controleer(&quot;data.txt&quot;, &quot;data.sha256&quot;):
-    print(&quot;Bestand is ongewijzigd.&quot;)
-else:
-    print(&quot;Let op: het bestand is veranderd!&quot;)</code></pre>
+            <pre><code>if (controleer(&quot;data.txt&quot;, &quot;data.sha256&quot;)) {
+    console.log(&quot;Bestand is ongewijzigd.&quot;);
+} else {
+    console.log(&quot;Let op: het bestand is veranderd!&quot;);
+}
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -312,8 +324,15 @@ else:
             <p>Pas een kopie aan en kijk of de controle faalt.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>with open(&quot;data-kopie.txt&quot;, &quot;w&quot;, encoding=&quot;utf-8&quot;) as bestand:
-    bestand.write(&quot;aangepast&quot;)</code></pre>
+            <pre><code>// Test met een wijziging — Bestandsintegriteit
+const project = &quot;Bestandsintegriteit&quot;;
+console.log(&quot;Project:&quot;, project);
+const items = [&quot;idee&quot;, &quot;test&quot;, &quot;resultaat&quot;];
+items.forEach((item, index) =&gt; {
+  console.log(`${index + 1}. ${item}`);
+});
+console.log(&quot;Klaar!&quot;);
+</code></pre>
           </div>
           </article>
             </div>

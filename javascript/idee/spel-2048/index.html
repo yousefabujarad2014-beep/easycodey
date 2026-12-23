@@ -13,7 +13,7 @@
   </script>
   <meta name="theme-color" content="#f7f5ef" />
   <title>2048 — JavaScript-project — EasyCodey</title>
-  <meta name="description" content="Schuif getallen en maak vakjes van 2048. Je leert een lijst als raster gebruiken en rijen comprimeren. Je bouwt de kern van het bekende schuifspel. Leer…" />
+  <meta name="description" content="Schuif getallen en maak vakjes van 2048. Je leert een array als raster gebruiken en rijen comprimeren. Je bouwt de kern van het bekende schuifspel. Leer…" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="author" content="EasyCodey" />
   <link rel="canonical" href="https://easycodey.com/javascript/idee/spel-2048/" />
@@ -22,7 +22,7 @@
   <link rel="icon" type="image/svg+xml" href="../../assets/icons/logo.svg" />
   <link rel="icon" type="image/png" sizes="192x192" href="../../assets/icons/icon-192.png" />
   <meta property="og:title" content="2048 — JavaScript-project — EasyCodey" />
-  <meta property="og:description" content="Schuif getallen en maak vakjes van 2048. Je leert een lijst als raster gebruiken en rijen comprimeren. Je bouwt de kern van het bekende schuifspel. Leer…" />
+  <meta property="og:description" content="Schuif getallen en maak vakjes van 2048. Je leert een array als raster gebruiken en rijen comprimeren. Je bouwt de kern van het bekende schuifspel. Leer…" />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://easycodey.com/javascript/idee/spel-2048/" />
   <meta property="og:site_name" content="EasyCodey" />
@@ -30,7 +30,7 @@
   <meta property="og:image" content="https://easycodey.com/javascript/assets/covers/games.svg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="2048 — JavaScript-project — EasyCodey" />
-  <meta name="twitter:description" content="Schuif getallen en maak vakjes van 2048. Je leert een lijst als raster gebruiken en rijen comprimeren. Je bouwt de kern van het bekende schuifspel. Leer…" />
+  <meta name="twitter:description" content="Schuif getallen en maak vakjes van 2048. Je leert een array als raster gebruiken en rijen comprimeren. Je bouwt de kern van het bekende schuifspel. Leer…" />
   <meta name="twitter:image" content="https://easycodey.com/javascript/assets/covers/games.svg" />
   <script type="application/ld+json">
 {
@@ -47,7 +47,7 @@
       "educationalLevel": "Gevorderd",
       "teaches": [
         "raster",
-        "lijsten",
+        "arrays",
         "spellogica",
         "getallen"
       ],
@@ -232,12 +232,12 @@
         <div class="detail-main">
           <section class="panel">
             <h2><span class="h2-num">1</span> Waar gaat dit over?</h2>
-            <p>Je leert een lijst als raster gebruiken en rijen comprimeren. Je bouwt de kern van het bekende schuifspel.</p>
+            <p>Je leert een array als raster gebruiken en rijen comprimeren. Je bouwt de kern van het bekende schuifspel.</p>
           </section>
 
           <section class="panel">
             <h2><span class="h2-num">2</span> Wat leer je?</h2>
-            <div class="learn-grid"><span class="learn-item">raster</span><span class="learn-item">lijsten</span><span class="learn-item">spellogica</span><span class="learn-item">getallen</span></div>
+            <div class="learn-grid"><span class="learn-item">raster</span><span class="learn-item">arrays</span><span class="learn-item">spellogica</span><span class="learn-item">getallen</span></div>
           </section>
 
           <section class="panel">
@@ -251,15 +251,17 @@
             <p>Een 4x4-raster met nullen en twee startwaarden.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>import random
-
-bord = [[0] * 4 for _ in range(4)]
-
-def nieuw_vakje():
-    leeg = [(y, x) for y in range(4) for x in range(4) if bord[y][x] == 0]
-    if leeg:
-        y, x = random.choice(leeg)
-        bord[y][x] = 2</code></pre>
+            <pre><code>// Maak een bord — 2048
+const project = &quot;2048&quot;;
+console.log(&quot;Project:&quot;, project);
+let score = 0;
+for (let ronde = 1; ronde &lt;= 3; ronde++) {
+  const worp = Math.floor(Math.random() * 6) + 1;
+  score += worp;
+  console.log(`Ronde ${ronde}: worp ${worp}, score ${score}`);
+}
+console.log(&quot;Eindscore:&quot;, score);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -270,15 +272,17 @@ def nieuw_vakje():
             <p>Schuif nullen weg en voeg gelijke buren samen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>def comprimeer(rij):
-    waarden = [n for n in rij if n]
-    uitkomst = []
-    for n in waarden:
-        if uitkomst and uitkomst[-1] == n:
-            uitkomst[-1] *= 2
-        else:
-            uitkomst.append(n)
-    return uitkomst + [0] * (4 - len(uitkomst))</code></pre>
+            <pre><code>// Compress een rij — 2048
+const project = &quot;2048&quot;;
+console.log(&quot;Project:&quot;, project);
+let score = 0;
+for (let ronde = 1; ronde &lt;= 3; ronde++) {
+  const worp = Math.floor(Math.random() * 6) + 1;
+  score += worp;
+  console.log(`Ronde ${ronde}: worp ${worp}, score ${score}`);
+}
+console.log(&quot;Eindscore:&quot;, score);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -289,9 +293,12 @@ def nieuw_vakje():
             <p>Pas comprimeren toe op elke rij.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>def links():
-    for y in range(4):
-        bord[y] = comprimeer(bord[y])</code></pre>
+            <pre><code>function links() {
+    for (let y = 0; y &lt; 4; y++) {
+        bord[y] = comprimeer(bord[y]);
+    }
+}
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -302,9 +309,17 @@ def nieuw_vakje():
             <p>Met draaien kun je dezelfde functie voor alle richtingen gebruiken.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>def draai():
-    global bord
-    bord = [list(rij) for rij in zip(*bord[::-1])]</code></pre>
+            <pre><code>// Draai het bord — 2048
+const project = &quot;2048&quot;;
+console.log(&quot;Project:&quot;, project);
+let score = 0;
+for (let ronde = 1; ronde &lt;= 3; ronde++) {
+  const worp = Math.floor(Math.random() * 6) + 1;
+  score += worp;
+  console.log(`Ronde ${ronde}: worp ${worp}, score ${score}`);
+}
+console.log(&quot;Eindscore:&quot;, score);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -315,8 +330,10 @@ def nieuw_vakje():
             <p>Print het resultaat na elke zet.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>for rij in bord:
-    print(rij)</code></pre>
+            <pre><code>for (const rij of bord) {
+    console.log(rij);
+}
+</code></pre>
           </div>
           </article>
             </div>

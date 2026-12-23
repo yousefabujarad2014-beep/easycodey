@@ -1,10 +1,9 @@
 /* EasyCodey service worker - installeerbare app en offline modus.
    Bij een grote wijziging: verhoog VERSION, dan wordt de oude cache opgeruimd. */
 
-const VERSION = "easycodey-v54";
+const VERSION = "easycodey-v55";
 const SHELL_CACHE = `${VERSION}-shell`;
-/* De Python-runtime is groot (ongeveer 10 MB). Bewaar hem in een vaste cache,
-   zodat een app-update hem niet opnieuw hoeft te downloaden. */
+/* JavaScript draait ingebouwd in de browser: geen externe runtime nodig. */
 const RUNTIME_CACHE = "easycodey-runtime-v1";
 
 const SHELL = [
@@ -24,7 +23,8 @@ const SHELL = [
   "./js/prompts.js",
   "./js/i18n.js",
   "./js/content-i18n.js",
-  "./js/python-errors.js",
+  "./js/js-errors.js",
+  "./js/js-runner.js",
   "./js/store.js",
   "./js/pro.js",
   "./js/qrcode-generator.js",
@@ -40,6 +40,16 @@ const SHELL = [
   "./js/counter.js",
   "./js/previews.js",
   "./data/index.js",
+  "./data/javascriptify.js",
+  "../data/index.js",
+  "../data/helper.js",
+  "../data/ideas-01.js",
+  "../data/ideas-02.js",
+  "../data/ideas-03.js",
+  "../data/ideas-04.js",
+  "../data/ideas-05.js",
+  "../data/ideas-06.js",
+  "../data/ideas-07.js",
   "./data/helper.js",
   "./data/ideas-01.js",
   "./data/ideas-02.js",
@@ -233,10 +243,4 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // De Python-runtime (Pyodide) wordt pas bij gebruik bewaard, zodat de app
-  // daarna ook zonder internet werkt. De lettertypen staan lokaal in de app.
-  const cdnHosts = ["cdn.jsdelivr.net"];
-  if (cdnHosts.includes(url.hostname)) {
-    event.respondWith(cacheFirst(request, RUNTIME_CACHE));
-  }
 });

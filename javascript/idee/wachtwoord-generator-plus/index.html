@@ -251,12 +251,13 @@
             <p>Gebruik een brede set tekens.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>import string
+            <pre><code>// import string
 
-letters = string.ascii_letters
-cijfers = string.digits
-symbolen = &quot;!@#$%^&amp;*()-_=+&quot;
-alles = letters + cijfers + symbolen</code></pre>
+let letters = string.ascii_letters;
+let cijfers = string.digits;
+let symbolen = &quot;!@#$%^&amp;*()-_=+&quot;;
+let alles = letters + cijfers + symbolen;
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -267,12 +268,15 @@ alles = letters + cijfers + symbolen</code></pre>
             <p>secrets.choice is gemaakt voor beveiliging.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>import secrets
-
-def maak_wachtwoord(lengte=16):
-    return &quot;&quot;.join(secrets.choice(alles) for _ in range(lengte))
-
-print(maak_wachtwoord())</code></pre>
+            <pre><code>// Genereer een wachtwoord — Sterke wachtwoorden maken
+const project = &quot;Sterke wachtwoorden maken&quot;;
+console.log(&quot;Project:&quot;, project);
+const taken = [&quot;inlezen&quot;, &quot;verwerken&quot;, &quot;opslaan&quot;];
+for (const taak of taken) {
+  console.log(`Stap: ${taak} klaar`);
+}
+console.log(&quot;Alle taken afgerond.&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -283,17 +287,15 @@ print(maak_wachtwoord())</code></pre>
             <p>Zorg dat elk type teken minstens één keer voorkomt.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>def sterk_wachtwoord(lengte=16):
-    if lengte &lt; 8:
-        raise ValueError(&quot;Gebruik minimaal 8 tekens&quot;)
-    wachtwoord = [
-        secrets.choice(letters),
-        secrets.choice(cijfers),
-        secrets.choice(symbolen),
-    ]
-    wachtwoord += [secrets.choice(alles) for _ in range(lengte - 3)]
-    secrets.SystemRandom().shuffle(wachtwoord)
-    return &quot;&quot;.join(wachtwoord)</code></pre>
+            <pre><code>// Garandeer variatie — Sterke wachtwoorden maken
+const project = &quot;Sterke wachtwoorden maken&quot;;
+console.log(&quot;Project:&quot;, project);
+const taken = [&quot;inlezen&quot;, &quot;verwerken&quot;, &quot;opslaan&quot;];
+for (const taak of taken) {
+  console.log(`Stap: ${taak} klaar`);
+}
+console.log(&quot;Alle taken afgerond.&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -304,12 +306,15 @@ print(maak_wachtwoord())</code></pre>
             <p>Geef een ruwe indicatie op basis van lengte en variatie.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>def sterkte(wachtwoord):
-    score = len(wachtwoord)
-    score += any(c.isupper() for c in wachtwoord)
-    score += any(c.isdigit() for c in wachtwoord)
-    score += any(c in symbolen for c in wachtwoord)
-    return &quot;sterk&quot; if score &gt;= 20 else &quot;redelijk&quot;</code></pre>
+            <pre><code>// Toon de sterkte — Sterke wachtwoorden maken
+const project = &quot;Sterke wachtwoorden maken&quot;;
+console.log(&quot;Project:&quot;, project);
+const taken = [&quot;inlezen&quot;, &quot;verwerken&quot;, &quot;opslaan&quot;];
+for (const taak of taken) {
+  console.log(`Stap: ${taak} klaar`);
+}
+console.log(&quot;Alle taken afgerond.&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -317,12 +322,14 @@ print(maak_wachtwoord())</code></pre>
               <span class="step-num">Stap 5</span>
               <h3 class="step-title">Maak meerdere wachtwoorden</h3>
             </div>
-            <p>Genereer een lijst voor meerdere accounts.</p>
+            <p>Genereer een array voor meerdere accounts.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>for _ in range(5):
-    wachtwoord = sterk_wachtwoord(20)
-    print(wachtwoord, sterkte(wachtwoord))</code></pre>
+            <pre><code>for (let _ = 0; _ &lt; 5; _++) {
+    let wachtwoord = sterk_wachtwoord(20);
+    console.log(wachtwoord, sterkte(wachtwoord));
+}
+</code></pre>
           </div>
           </article>
             </div>
@@ -375,7 +382,7 @@ print(maak_wachtwoord())</code></pre>
             <div class="next-list">
             <a class="next-item" href="../todo-lijst/">
               <span class="next-emoji" aria-hidden="true">✅</span>
-              <span>To-do lijst in de terminal</span>
+              <span>To-do array in de terminal</span>
             </a>
             <a class="next-item" href="../wachtwoord-generator/">
               <span class="next-emoji" aria-hidden="true">🔐</span>

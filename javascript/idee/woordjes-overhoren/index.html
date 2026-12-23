@@ -251,12 +251,15 @@
             <p>Bewaar Nederlandse en Engelse woorden als paren.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>woorden = {
-    &quot;appel&quot;: &quot;apple&quot;,
-    &quot;fiets&quot;: &quot;bicycle&quot;,
-    &quot;school&quot;: &quot;school&quot;,
-    &quot;vriend&quot;: &quot;friend&quot;,
-}</code></pre>
+            <pre><code>// Maak een woordenlijst — Woordjes overhoren
+const project = &quot;Woordjes overhoren&quot;;
+console.log(&quot;Project:&quot;, project);
+const items = [&quot;idee&quot;, &quot;test&quot;, &quot;resultaat&quot;];
+items.forEach((item, index) =&gt; {
+  console.log(`${index + 1}. ${item}`);
+});
+console.log(&quot;Klaar!&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -267,10 +270,11 @@
             <p>Kies een willekeurig woord en vraag de vertaling.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>import random
+            <pre><code>// random is beschikbaar via Math.random()
 
-nederlands = random.choice(list(woorden))
-antwoord = input(f&quot;Vertaal &#39;{nederlands}&#39; naar het Engels: &quot;)</code></pre>
+let nederlands = random.choice(list(woorden));
+let antwoord = (prompt(`Vertaal &#39;${nederlands}&#39; naar het Engels: `) ?? &quot;&quot;);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -281,11 +285,13 @@ antwoord = input(f&quot;Vertaal &#39;{nederlands}&#39; naar het Engels: &quot;)<
             <p>Negeer hoofdletters en extra spaties.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>juist = woorden[nederlands]
-if antwoord.strip().lower() == juist.lower():
-    print(&quot;Goed!&quot;)
-else:
-    print(f&quot;Niet goed. Het is &#39;{juist}&#39;.&quot;)</code></pre>
+            <pre><code>let juist = woorden[nederlands];
+if (antwoord.trim().toLowerCase() === juist.toLowerCase()) {
+    console.log(&quot;Goed!&quot;);
+} else {
+    console.log(`Niet goed. Het is &#39;${juist}&#39;.`);
+}
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -296,12 +302,15 @@ else:
             <p>Herhaal alle woorden en houd de score bij.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>score = 0
-for nederlands, juist in woorden.items():
-    antwoord = input(f&quot;{nederlands}: &quot;)
-    if antwoord.strip().lower() == juist.lower():
-        score += 1
-print(f&quot;Score: {score}/{len(woorden)}&quot;)</code></pre>
+            <pre><code>let score = 0;
+for (const [nederlands, juist] of Object.entries(woorden)) {
+    let antwoord = (prompt(`${nederlands}: `) ?? &quot;&quot;);
+    if (antwoord.trim().toLowerCase() === juist.toLowerCase()) {
+        score += 1;
+    }
+console.log(`Score: ${score}/${(woorden).length}`);
+}
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -312,10 +321,12 @@ print(f&quot;Score: {score}/{len(woorden)}&quot;)</code></pre>
             <p>Wissel Nederlands en Engels af.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>richting = random.choice([&quot;nl-en&quot;, &quot;en-nl&quot;])
-if richting == &quot;en-nl&quot;:
-    engels, nederlands = random.choice(list(woorden.items()))
-    antwoord = input(f&quot;{engels}: &quot;)</code></pre>
+            <pre><code>let richting = ([&quot;nl-en&quot;, &quot;en-nl&quot;])[Math.floor(Math.random() * ([&quot;nl-en&quot;, &quot;en-nl&quot;]).length)];
+if (richting === &quot;en-nl&quot;) {
+    engels, nederlands = random.choice(list(woorden));
+    let antwoord = (prompt(`${engels}: `) ?? &quot;&quot;);
+}
+</code></pre>
           </div>
           </article>
             </div>
@@ -323,7 +334,7 @@ if richting == &quot;en-nl&quot;:
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Accepteer kleine spelfouten pas als je dat bewust wilt.</li><li>Gebruik een lijst uit je eigen lesboek.</li></ul>
+          <ul class="tips"><li>Accepteer kleine spelfouten pas als je dat bewust wilt.</li><li>Gebruik een array uit je eigen lesboek.</li></ul>
         </section>
         </div>
 

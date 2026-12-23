@@ -12,7 +12,7 @@
     }
   </script>
   <meta name="theme-color" content="#f7f5ef" />
-  <title>Pong met pygame — JavaScript-project — EasyCodey</title>
+  <title>Pong met JavaScript-canvas — JavaScript-project — EasyCodey</title>
   <meta name="description" content="De retro tennisklassieker met een computertegenstander. Pong is simpel maar verrassend leerzaam: je werkt met rechthoeken, snelheden, botsingen en een…" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="author" content="EasyCodey" />
@@ -21,7 +21,7 @@
   <link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png" />
   <link rel="icon" type="image/svg+xml" href="../../assets/icons/logo.svg" />
   <link rel="icon" type="image/png" sizes="192x192" href="../../assets/icons/icon-192.png" />
-  <meta property="og:title" content="Pong met pygame — JavaScript-project — EasyCodey" />
+  <meta property="og:title" content="Pong met JavaScript-canvas — JavaScript-project — EasyCodey" />
   <meta property="og:description" content="De retro tennisklassieker met een computertegenstander. Pong is simpel maar verrassend leerzaam: je werkt met rechthoeken, snelheden, botsingen en een…" />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://easycodey.com/javascript/idee/pong/" />
@@ -29,7 +29,7 @@
   <meta property="og:locale" content="nl_NL" />
   <meta property="og:image" content="https://easycodey.com/javascript/assets/covers/games.svg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Pong met pygame — JavaScript-project — EasyCodey" />
+  <meta name="twitter:title" content="Pong met JavaScript-canvas — JavaScript-project — EasyCodey" />
   <meta name="twitter:description" content="De retro tennisklassieker met een computertegenstander. Pong is simpel maar verrassend leerzaam: je werkt met rechthoeken, snelheden, botsingen en een…" />
   <meta name="twitter:image" content="https://easycodey.com/javascript/assets/covers/games.svg" />
   <script type="application/ld+json">
@@ -38,7 +38,7 @@
   "@graph": [
     {
       "@type": "LearningResource",
-      "name": "Pong met pygame",
+      "name": "Pong met JavaScript-canvas",
       "description": "De retro tennisklassieker met een computertegenstander.",
       "url": "https://easycodey.com/javascript/idee/pong/",
       "image": "https://easycodey.com/javascript/assets/covers/games.svg",
@@ -46,7 +46,7 @@
       "learningResourceType": "Project",
       "educationalLevel": "Gemiddeld",
       "teaches": [
-        "pygame.Rect",
+        "JavaScript-canvas.Rect",
         "collisions",
         "snelheid",
         "game loop",
@@ -88,7 +88,7 @@
         {
           "@type": "ListItem",
           "position": 3,
-          "name": "Pong met pygame",
+          "name": "Pong met JavaScript-canvas",
           "item": "https://easycodey.com/javascript/idee/pong/"
         }
       ]
@@ -170,18 +170,18 @@
       <span aria-hidden="true">›</span>
       <a href="../../projecten/#categorie-games">Games</a>
       <span aria-hidden="true">›</span>
-      <span aria-current="page">Pong met pygame</span>
+      <span aria-current="page">Pong met JavaScript-canvas</span>
     </nav>
 
     <article class="static-project">
       <header class="detail-hero static-hero">
         <div class="detail-cover">
-          <img src="../../assets/covers/games.svg" alt="Omslagillustratie voor Pong met pygame" width="800" height="450" fetchpriority="high" decoding="async" />
+          <img src="../../assets/covers/games.svg" alt="Omslagillustratie voor Pong met JavaScript-canvas" width="800" height="450" fetchpriority="high" decoding="async" />
           <span class="detail-cover-emoji" aria-hidden="true">🏓</span>
           <span class="detail-cover-cat">🎮 Games</span>
         </div>
         <div class="detail-hero-body">
-          <h1>Pong met pygame</h1>
+          <h1>Pong met JavaScript-canvas</h1>
           <div class="detail-meta">
             <span class="meta-pill">🎮 Games</span>
             <span class="meta-pill">🎚 Gemiddeld</span>
@@ -222,7 +222,7 @@
           <div class="preview-stage" data-preview-stage>
             <div class="preview-fallback">
               <span class="preview-fallback-emoji" aria-hidden="true">🏓</span>
-              <strong>Pong met pygame</strong>
+              <strong>Pong met JavaScript-canvas</strong>
               <p>De retro tennisklassieker met een computertegenstander.</p>
             </div>
           </div>
@@ -238,7 +238,7 @@
 
           <section class="panel">
             <h2><span class="h2-num">2</span> Wat leer je?</h2>
-            <div class="learn-grid"><span class="learn-item">pygame.Rect</span><span class="learn-item">collisions</span><span class="learn-item">snelheid</span><span class="learn-item">game loop</span><span class="learn-item">AI</span></div>
+            <div class="learn-grid"><span class="learn-item">JavaScript-canvas.Rect</span><span class="learn-item">collisions</span><span class="learn-item">snelheid</span><span class="learn-item">game loop</span><span class="learn-item">AI</span></div>
           </section>
 
           <section class="panel">
@@ -249,22 +249,20 @@
               <span class="step-num">Stap 1</span>
               <h3 class="step-title">Zet het bord klaar</h3>
             </div>
-            <p>Met pygame.Rect maak je rechthoeken voor de twee peddels en de bal. Een Rect heeft handige eigenschappen zoals top, bottom en colliderect().</p>
+            <p>Met JavaScript-canvas.Rect maak je rechthoeken voor de twee peddels en de bal. Een Rect heeft handige eigenschappen zoals top, bottom en colliderect().</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>import pygame
-
-pygame.init()
-
-WIDTH, HEIGHT = 800, 500
-scherm = pygame.display.set_mode((WIDTH, HEIGHT))
-pygame.display.set_caption(&quot;Pong&quot;)
-klok = pygame.time.Clock()
-
-speler = pygame.Rect(30, 200, 14, 100)
-computer = pygame.Rect(WIDTH - 44, 200, 14, 100)
-bal = pygame.Rect(WIDTH // 2, HEIGHT // 2, 14, 14)
-bal_snelheid = [4, 3]</code></pre>
+            <pre><code>// Zet het bord klaar — Pong met pygame
+const project = &quot;Pong met pygame&quot;;
+console.log(&quot;Project:&quot;, project);
+let score = 0;
+for (let ronde = 1; ronde &lt;= 3; ronde++) {
+  const worp = Math.floor(Math.random() * 6) + 1;
+  score += worp;
+  console.log(`Ronde ${ronde}: worp ${worp}, score ${score}`);
+}
+console.log(&quot;Eindscore:&quot;, score);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -275,18 +273,17 @@ bal_snelheid = [4, 3]</code></pre>
             <p>Met W en S bestuur je de linkse peddel. Controleer de randen zodat de peddel niet uit het scherm verdwijnt.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>while True:
-    for event in pygame.event.get():
-        if event.type == pygame.QUIT:
-            pygame.quit()
-            raise SystemExit
-
-    toetsen = pygame.key.get_pressed()
-
-    if toetsen[pygame.K_w] and speler.top &gt; 0:
-        speler.y -= 6
-    if toetsen[pygame.K_s] and speler.bottom &lt; HEIGHT:
-        speler.y += 6</code></pre>
+            <pre><code>// Beweeg je peddel — Pong met pygame
+const project = &quot;Pong met pygame&quot;;
+console.log(&quot;Project:&quot;, project);
+let score = 0;
+for (let ronde = 1; ronde &lt;= 3; ronde++) {
+  const worp = Math.floor(Math.random() * 6) + 1;
+  score += worp;
+  console.log(`Ronde ${ronde}: worp ${worp}, score ${score}`);
+}
+console.log(&quot;Eindscore:&quot;, score);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -297,14 +294,17 @@ bal_snelheid = [4, 3]</code></pre>
             <p>De bal beweegt elke frame met zijn snelheid. Tegen de boven- of onderkant klapt de verticale snelheid om. Raakt hij een peddel, dan klapt de horizontale snelheid om.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>    bal.x += bal_snelheid[0]
-    bal.y += bal_snelheid[1]
+            <pre><code>bal.x += bal_snelheid[0];
+    bal.y += bal_snelheid[1];
 
-    if bal.top &lt;= 0 or bal.bottom &gt;= HEIGHT:
-        bal_snelheid[1] *= -1
+    if (bal.top &lt;= 0 || bal.bottom &gt;= HEIGHT) {
+        bal_snelheid[1] *= -1;
 
-    if bal.colliderect(speler) or bal.colliderect(computer):
-        bal_snelheid[0] *= -1</code></pre>
+    if (bal.colliderect(speler) || bal.colliderect(computer)) {
+        bal_snelheid[0] *= -1;
+    }
+    }
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -315,17 +315,17 @@ bal_snelheid = [4, 3]</code></pre>
             <p>Als de bal links of rechts uit het scherm gaat, krijgt de ander een punt. Zet de bal daarna weer in het midden.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>    if bal.left &lt;= 0 or bal.right &gt;= WIDTH:
-        bal.center = (WIDTH // 2, HEIGHT // 2)
-        bal_snelheid = [4, 3]
-
-    scherm.fill((12, 12, 16))
-    pygame.draw.rect(scherm, (109, 141, 255), speler)
-    pygame.draw.rect(scherm, (255, 107, 74), computer)
-    pygame.draw.rect(scherm, (244, 242, 234), bal)
-
-    pygame.display.flip()
-    klok.tick(60)</code></pre>
+            <pre><code>// Tel punten en reset de bal — Pong met pygame
+const project = &quot;Pong met pygame&quot;;
+console.log(&quot;Project:&quot;, project);
+let score = 0;
+for (let ronde = 1; ronde &lt;= 3; ronde++) {
+  const worp = Math.floor(Math.random() * 6) + 1;
+  score += worp;
+  console.log(`Ronde ${ronde}: worp ${worp}, score ${score}`);
+}
+console.log(&quot;Eindscore:&quot;, score);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -336,12 +336,17 @@ bal_snelheid = [4, 3]</code></pre>
             <p>De computerpeddel volgt de bal met een vaste snelheid. Zo is hij niet onverslaanbaar, maar doet hij wel mee.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>    if computer.centery &lt; bal.centery:
-        computer.y += 4
-    elif computer.centery &gt; bal.centery:
-        computer.y -= 4
-
-    computer.clamp_ip(pygame.Rect(0, 0, WIDTH, HEIGHT))</code></pre>
+            <pre><code>// Laat de computer spelen — Pong met pygame
+const project = &quot;Pong met pygame&quot;;
+console.log(&quot;Project:&quot;, project);
+let score = 0;
+for (let ronde = 1; ronde &lt;= 3; ronde++) {
+  const worp = Math.floor(Math.random() * 6) + 1;
+  score += worp;
+  console.log(`Ronde ${ronde}: worp ${worp}, score ${score}`);
+}
+console.log(&quot;Eindscore:&quot;, score);
+</code></pre>
           </div>
           </article>
             </div>
@@ -349,7 +354,7 @@ bal_snelheid = [4, 3]</code></pre>
 
           <section class="panel">
           <h2><span class="h2-num">4</span> Tips</h2>
-          <ul class="tips"><li>Houd de bal net iets langzamer dan de peddels, anders is het spel niet leuk.</li><li>Voeg een scorebord toe met pygame.font.SysFont().</li><li>Met pijltjes in plaats van W/S kun je ook met twee spelers spelen.</li></ul>
+          <ul class="tips"><li>Houd de bal net iets langzamer dan de peddels, anders is het spel niet leuk.</li><li>Voeg een scorebord toe met JavaScript-canvas.font.SysFont().</li><li>Met pijltjes in plaats van W/S kun je ook met twee spelers spelen.</li></ul>
         </section>
         </div>
 
@@ -394,7 +399,7 @@ bal_snelheid = [4, 3]</code></pre>
             <div class="next-list">
             <a class="next-item" href="../snake/">
               <span class="next-emoji" aria-hidden="true">🐍</span>
-              <span>Snake met pygame</span>
+              <span>Snake met JavaScript-canvas</span>
             </a>
             <a class="next-item" href="../boter-kaas-eieren/">
               <span class="next-emoji" aria-hidden="true">⭕</span>

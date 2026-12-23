@@ -1794,7 +1794,7 @@ button { cursor: pointer; }
 
 .install-check .btn { margin-top: 8px; }
 
-.python-error-actions {
+.code-error-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -1809,7 +1809,7 @@ button { cursor: pointer; }
 }
 
 .python-offline-badge[hidden],
-.python-error-actions [hidden] {
+.code-error-actions [hidden] {
   display: none;
 }
 
@@ -11361,12 +11361,12 @@ select.pv-input option {
 @media (max-width:700px){.home-pro-card{flex-direction:column;align-items:flex-start}}
 
 /* v48 python load */
-.py-load{display:grid;gap:6px;min-width:220px;max-width:420px}
-.py-load-top{display:flex;justify-content:space-between;gap:10px;font-size:.9rem}
-.py-load-bar{height:10px;border-radius:999px;background:rgba(0,0,0,.08);overflow:hidden}
-.py-load-bar i{display:block;height:100%;width:8%;border-radius:999px;background:linear-gradient(90deg,var(--green),#7ed9a3);transition:width .5s ease}
-.py-load-fact{font-size:.82rem;color:var(--ink-soft);line-height:1.35}
-.dark .py-load-bar{background:rgba(255,255,255,.12)}
+.js-load{display:grid;gap:6px;min-width:220px;max-width:420px}
+.js-load-top{display:flex;justify-content:space-between;gap:10px;font-size:.9rem}
+.js-load-bar{height:10px;border-radius:999px;background:rgba(0,0,0,.08);overflow:hidden}
+.js-load-bar i{display:block;height:100%;width:8%;border-radius:999px;background:linear-gradient(90deg,var(--green),#7ed9a3);transition:width .5s ease}
+.js-load-fact{font-size:.82rem;color:var(--ink-soft);line-height:1.35}
+.dark .js-load-bar{background:rgba(255,255,255,.12)}
 
 /* v49 track chooser */
 .home-track-card{margin:18px 0;padding:20px 22px}

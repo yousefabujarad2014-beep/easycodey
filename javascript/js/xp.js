@@ -133,14 +133,14 @@ export const BADGES = [
     id: "dag-5",
     icon: "📅",
     title: "Vijf uitdagingen",
-    description: "Vijf dagelijkse Python-uitdagingen opgelost.",
+    description: "Vijf dagelijkse JavaScript-uitdagingen opgelost.",
     check: (context) => context.dailyDays >= 5
   },
   {
     id: "dag-20",
     icon: "🗓️",
     title: "Twintig uitdagingen",
-    description: "Twintig dagelijkse Python-uitdagingen opgelost.",
+    description: "Twintig dagelijkse JavaScript-uitdagingen opgelost.",
     check: (context) => context.dailyDays >= 20
   },
   {

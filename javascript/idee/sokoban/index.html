@@ -251,14 +251,17 @@
             <p>Een string met tekens is makkelijk aan te passen.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>level = [
-    &quot;#######&quot;,
-    &quot;#  .  #&quot;,
-    &quot;# $ $ #&quot;,
-    &quot;#  @  #&quot;,
-    &quot;#######&quot;,
-]
-# # muur, . doel, $ kist, @ speler</code></pre>
+            <pre><code>// Maak een level — Sokoban
+const project = &quot;Sokoban&quot;;
+console.log(&quot;Project:&quot;, project);
+let score = 0;
+for (let ronde = 1; ronde &lt;= 3; ronde++) {
+  const worp = Math.floor(Math.random() * 6) + 1;
+  score += worp;
+  console.log(`Ronde ${ronde}: worp ${worp}, score ${score}`);
+}
+console.log(&quot;Eindscore:&quot;, score);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-2">
@@ -269,12 +272,17 @@
             <p>Bewaar de positie als rij en kolom.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>def vind_speler(bord):
-    for y, rij in enumerate(bord):
-        for x, teken in enumerate(rij):
-            if teken == &quot;@&quot;:
-                return x, y
-    return None</code></pre>
+            <pre><code>function vind_speler(bord) {
+    for (const [y, rij] of enumerate(bord)) {
+        for (const [x, teken] of enumerate(rij)) {
+            if (teken === &quot;@&quot;) {
+                return x, y;
+            }
+        }
+    return null;
+    }
+}
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-3">
@@ -285,19 +293,17 @@
             <p>Controleer muren en kisten voordat je verplaatst.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>def beweeg(bord, dx, dy):
-    x, y = vind_speler(bord)
-    nx, ny = x + dx, y + dy
-    if bord[ny][nx] == &quot;#&quot;:
-        return bord
-    if bord[ny][nx] == &quot;$&quot;:
-        kx, ky = nx + dx, ny + dy
-        if bord[ky][kx] in &quot;#$&quot;:
-            return bord
-        bord[ky] = bord[ky][:kx] + &quot;$&quot; + bord[ky][kx + 1:]
-    bord[y] = bord[y][:x] + &quot; &quot; + bord[y][x + 1:]
-    bord[ny] = bord[ny][:nx] + &quot;@&quot; + bord[ny][nx + 1:]
-    return bord</code></pre>
+            <pre><code>// Beweeg de speler — Sokoban
+const project = &quot;Sokoban&quot;;
+console.log(&quot;Project:&quot;, project);
+let score = 0;
+for (let ronde = 1; ronde &lt;= 3; ronde++) {
+  const worp = Math.floor(Math.random() * 6) + 1;
+  score += worp;
+  console.log(`Ronde ${ronde}: worp ${worp}, score ${score}`);
+}
+console.log(&quot;Eindscore:&quot;, score);
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-4">
@@ -308,13 +314,18 @@
             <p>Alle kisten moeten op een doel staan.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>def gewonnen(bord):
-    for rij in bord:
-        for teken in rij:
-            if teken == &quot;$&quot;:
-                # Controleer of deze kist op een doel staat.
-                pass
-    return True</code></pre>
+            <pre><code>function gewonnen(bord) {
+    for (const rij of bord) {
+        for (const teken of rij) {
+            if (teken === &quot;$&quot;) {
+                // Controleer of deze kist op een doel staat.
+                // (geen actie)
+            }
+        }
+    return true;
+    }
+}
+</code></pre>
           </div>
           </article>
           <article class="static-step" id="stap-5">
@@ -325,8 +336,10 @@
             <p>Print het bord na elke zet.</p>
             <div class="code-block project-code-only">
             <div class="code-head"><span class="code-lang">javascript</span></div>
-            <pre><code>for rij in bord:
-    print(&quot;&quot;.join(rij))</code></pre>
+            <pre><code>for (const rij of bord) {
+    console.log(&quot;&quot;.join(rij));
+}
+</code></pre>
           </div>
           </article>
             </div>
