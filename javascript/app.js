@@ -4906,25 +4906,27 @@ function renderBugHunt(params = new URLSearchParams()) {
 function renderBugHuntDetail(bug) {
   const solved = store.getSolvedBugs().includes(bug.id);
   app.innerHTML = `<div class="bug-page bug-detail">
-    <a class="back-link" href="#/bugjacht">← ${t("Alle bugs")}</a>
+    <a class="back-link" href="#/bugjacht">? ${t("Alle bugs")}</a>
     <div class="bug-detail-head">
       <span class="bug-emoji" aria-hidden="true">${e(bug.emoji)}</span>
       <div>
-        <p class="eyebrow">${t("Bug-jacht")} · ${e(ct(bug.level))}</p>
+        <p class="eyebrow">${t("Bug-jacht")} ? ${e(ct(bug.level))}</p>
         <h1>${e(t(bug.title))}</h1>
         <p>${e(t(bug.intro))}</p>
-        ${solved ? `<span class="bug-solved-badge">✓ ${t("Deze bug heb je al opgelost")}</span>` : ""}
+        ${solved ? `<span class="bug-solved-badge">? ${t("Deze bug heb je al opgelost")}</span>` : ""}
       </div>
     </div>
 
     <div class="bug-workbench">
       <section class="bug-pane">
         <h2>${t("De code")}</h2>
-        <pre class="bug-code"><code>${e(bug.broken)}</code></pre>
+        <p class="muted">${t("Pas de code aan en voer hem uit. Er zit precies ??n fout in.")}</p>
+        <textarea class="bug-code bug-editor" id="bughunt-code" spellcheck="false" aria-label="${e(t("Bug-code bewerken"))}">${e(bug.broken)}</textarea>
         <div class="bug-actions">
-          <button class="btn brand" type="button" data-action="bughunt-run" data-bug-id="${e(bug.id)}">🚀 ${t("Voer uit")}</button>
-          <button class="btn ghost" type="button" data-action="bughunt-hint">💡 ${t("Hint")}</button>
-          <button class="btn ghost" type="button" data-action="bughunt-solution">🔧 ${t("Toon oplossing")}</button>
+          <button class="btn brand" type="button" data-action="bughunt-run" data-bug-id="${e(bug.id)}">? ${t("Voer uit")}</button>
+          <button class="btn ghost" type="button" data-action="bughunt-reset" data-bug-id="${e(bug.id)}">? ${t("Reset")}</button>
+          <button class="btn ghost" type="button" data-action="bughunt-hint">?? ${t("Hint")}</button>
+          <button class="btn ghost" type="button" data-action="bughunt-solution" data-bug-id="${e(bug.id)}">?? ${t("Toon oplossing")}</button>
         </div>
         <div class="bug-hint" id="bughunt-hint" hidden>
           <strong>${t("Hint")}</strong>
@@ -4932,7 +4934,6 @@ function renderBugHuntDetail(bug) {
         </div>
         <div class="bug-solution" id="bughunt-solution" hidden>
           <strong>${t("Oplossing")}</strong>
-          <pre class="bug-code"><code>${e(bug.fix)}</code></pre>
           <p>${e(t(bug.explanation))}</p>
         </div>
       </section>
@@ -4946,7 +4947,7 @@ function renderBugHuntDetail(bug) {
       </section>
     </div>
   </div>`;
-  document.title = `${t(bug.title)} — EasyCodey`;
+  document.title = `${t(bug.title)} - EasyCodey`;
 }
 
 async function runBugHunt(id) {

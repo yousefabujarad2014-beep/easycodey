@@ -11415,3 +11415,7 @@ select.pv-input option {
 .route-name { flex: 1; font-weight: 600; }
 .route-arrow { font-family: var(--mono); color: var(--accent); }
 @media (prefers-reduced-motion: reduce) { .route-step a { transition: none; } }
+
+
+/* Bug-jacht: bewerkbare code */
+textarea.bug-editor{display:block;width:100%;min-height:180px;resize:vertical;font:inherit;line-height:1.5;tab-size:2;white-space:pre;}
