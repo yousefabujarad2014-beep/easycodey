@@ -55,6 +55,7 @@ import { mountBlockEditor } from "./js/block-editor.js";
 /* De preview-module is groot. We laden hem pas wanneer iemand een project opent,
    zodat een trage of mislukte download nooit de hele site kan blokkeren. */
 let previewsPromise = null;
+let bugBlockEditor = null;
 
 function loadPreviews() {
   if (!previewsPromise) {
@@ -684,6 +685,10 @@ function trackCurrentView() {
 }
 
 function renderRoute() {
+  if (bugBlockEditor) {
+    bugBlockEditor.destroy();
+    bugBlockEditor = null;
+  }
   syncProfileChatUI();
   syncSecurityBadge();
   showOwnerNotice();
@@ -4901,6 +4906,16 @@ function renderBugHunt(params = new URLSearchParams()) {
   document.title = t("Bug-jacht — EasyCodey");
 }
 
+function mountBugBlockEditor(blocks) {
+  if (bugBlockEditor) bugBlockEditor.destroy();
+  bugBlockEditor = mountBlockEditor(document.querySelector("#bughunt-blocks"), {
+    bugBlocks: blocks,
+    compact: true,
+    t,
+    toast
+  }) || null;
+}
+
 function renderBugHuntDetail(bug) {
   const solved = store.getSolvedBugs().includes(bug.id);
   app.innerHTML = `<div class="bug-page bug-detail">
@@ -4918,11 +4933,13 @@ function renderBugHuntDetail(bug) {
     <div class="bug-workbench">
       <section class="bug-pane">
         <h2>${t("De blokken")}</h2>
-        ${renderBugBlocks(bug.broken)}
+        <p class="muted">${t("Pas de blokken aan en voer ze uit. Er zit precies één fout in.")}</p>
+        <div id="bughunt-blocks" class="bug-blocks-editor"></div>
         <div class="bug-actions">
           <button class="btn brand" type="button" data-action="bughunt-run" data-bug-id="${e(bug.id)}">🚀 ${t("Voer uit")}</button>
+          <button class="btn ghost" type="button" data-action="bughunt-reset" data-bug-id="${e(bug.id)}">↻ ${t("Reset")}</button>
           <button class="btn ghost" type="button" data-action="bughunt-hint">💡 ${t("Hint")}</button>
-          <button class="btn ghost" type="button" data-action="bughunt-solution">🔧 ${t("Toon oplossing")}</button>
+          <button class="btn ghost" type="button" data-action="bughunt-solution" data-bug-id="${e(bug.id)}">🔧 ${t("Toon oplossing")}</button>
         </div>
         <div class="bug-hint" id="bughunt-hint" hidden>
           <strong>${t("Hint")}</strong>
@@ -4944,6 +4961,7 @@ function renderBugHuntDetail(bug) {
       </section>
     </div>
   </div>`;
+  mountBugBlockEditor(bug.broken);
   document.title = `${t(bug.title)} — EasyCodey`;
 }
 
@@ -4964,7 +4982,8 @@ async function runBugHunt(id) {
   let failed = false;
 
   try {
-    const result = await runBugBlocks(bug.broken);
+    const blocks = bugBlockEditor?.getBlocks() ?? bug.broken;
+    const result = await runBugBlocks(blocks);
     output = result.output;
     failed = Boolean(result.error);
     if (failed) output += `${output ? "\n" : ""}${result.error}`;
@@ -7622,13 +7641,30 @@ document.addEventListener("click", async (event) => {
       }
     }
     if (action === "bughunt-run") runBugHunt(actionEl.dataset.bugId || "");
+    if (action === "bughunt-reset") {
+      const bug = findBug(actionEl.dataset.bugId || "");
+      if (bug) bugBlockEditor?.setBlocks(bug.broken);
+      const output = document.querySelector("#bughunt-output");
+      if (output) {
+        output.textContent = t("De boodschappen verschijnen hier.");
+        output.classList.remove("is-error");
+      }
+      const result = document.querySelector("#bughunt-result");
+      if (result) result.hidden = true;
+      const hint = document.querySelector("#bughunt-hint");
+      if (hint) hint.hidden = true;
+      const solution = document.querySelector("#bughunt-solution");
+      if (solution) solution.hidden = true;
+    }
     if (action === "bughunt-hint") {
       const hint = document.querySelector("#bughunt-hint");
       if (hint) hint.hidden = false;
     }
     if (action === "bughunt-solution") {
+      const bug = findBug(actionEl.dataset.bugId || "");
       const solution = document.querySelector("#bughunt-solution");
       if (solution) solution.hidden = false;
+      if (bug) bugBlockEditor?.setBlocks(bug.fix);
     }
     if (action === "friend-copy-code") {
       const code = actionEl.dataset.code || friends.getMyCode();

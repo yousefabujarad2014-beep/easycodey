@@ -11531,3 +11531,12 @@ select.pv-input option {
 @media (max-width: 1100px) { .be-layout { grid-template-columns: 190px minmax(0, 1fr); } .be-stage-area { grid-column: 1 / -1; } .be-stage { max-width: 520px; margin: 0 auto; } }
 @media (max-width: 720px) { .be-layout { grid-template-columns: 1fr; } .be-stage-area { grid-column: auto; } .be-palette-list { max-height: 220px; } }
 @media (prefers-reduced-motion: reduce) { .be-block, .be-cat, .be-flag { transition: none; } }
+
+/* Bug-jacht: bewerkbare blokken in het detailpaneel */
+.bug-blocks-editor .be-layout { grid-template-columns: 150px minmax(0, 1fr); gap: 10px; }
+.bug-blocks-editor .be-palette-list { max-height: 260px; }
+.bug-blocks-editor .be-palette-hint { display: none; }
+.bug-blocks-editor .be-script-list { min-height: 230px; max-height: 420px; }
+.bug-blocks-editor .be-block-head { padding: 5px 8px 7px; }
+.bug-blocks-editor .be-slot input, .bug-blocks-editor .be-slot select { max-width: 110px; }
+@media (max-width: 720px) { .bug-blocks-editor .be-layout { grid-template-columns: 1fr; } }

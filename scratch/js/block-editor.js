@@ -30,7 +30,13 @@ function starterModel(project) {
   return { blocks: [hat, say, move], vars: ["score"] };
 }
 
-function loadModel(project) {
+function loadModel(project, bugBlocks = null) {
+  if (Array.isArray(bugBlocks)) {
+    return {
+      blocks: JSON.parse(JSON.stringify(bugBlocks)).filter((b) => BLOCKS[b?.type]),
+      vars: ["score", "teller", "levens", "x", "y", "size", "richting"]
+    };
+  }
   try {
     const raw = localStorage.getItem(storageKey(project));
     if (raw) {
@@ -79,9 +85,9 @@ function removeBlock(model, id) {
   return walk(model.blocks);
 }
 
-export function mountBlockEditor(app, { project = null, t = (s) => s, toast = () => {} } = {}) {
+export function mountBlockEditor(app, { project = null, t = (s) => s, toast = () => {}, bugBlocks = null, compact = false } = {}) {
   if (!app) return false;
-  const model = loadModel(project);
+  const model = loadModel(project, bugBlocks);
   let activeTarget = { parentId: null, key: "c" };
   let drag = null;
   let running = false;
@@ -101,8 +107,8 @@ export function mountBlockEditor(app, { project = null, t = (s) => s, toast = ()
   let cleanupKeys = () => {};
 
   app.innerHTML = `
-    <div class="block-editor">
-      <header class="be-hero">
+    <div class="block-editor${compact ? " is-compact" : ""}">
+      ${compact ? "" : `<header class="be-hero">
         <div>
           <p class="eyebrow">Scratch-blokken op EasyCodey</p>
           <h1>Bouw met blokken</h1>
@@ -115,9 +121,9 @@ export function mountBlockEditor(app, { project = null, t = (s) => s, toast = ()
           <button class="btn ghost" type="button" data-be="download">⬇ Download .sb3</button>
           <button class="btn ghost" type="button" data-be="upload">⬆ Upload .sb3</button>
         </div>
-      </header>
+      </header>`}
 
-      ${project ? `<div class="be-project">
+      ${!compact && project ? `<div class="be-project">
         <span class="be-project-emoji" aria-hidden="true">${escapeHtml(project.emoji || "🧩")}</span>
         <div><strong>${escapeHtml(project.title)}</strong><span>Bouw dit project met blokken. Je eigen script staat hier klaar.</span></div>
         <a class="btn ghost tiny" href="#/idee/${encodeURIComponent(project.id)}">Terug naar project</a>
@@ -135,20 +141,20 @@ export function mountBlockEditor(app, { project = null, t = (s) => s, toast = ()
 
         <section class="be-scripts" aria-label="Script">
           <div class="be-scripts-head">
-            <p class="be-pane-title">Mijn script</p>
-            <div class="be-script-tools">
+            <p class="be-pane-title">${compact ? "Jouw blokken" : "Mijn script"}</p>
+            ${compact ? "" : `<div class="be-script-tools">
               <label class="be-var-field">Variabele <input id="be-new-var" type="text" maxlength="20" placeholder="nieuw" /></label>
               <button class="btn ghost tiny" type="button" data-be="add-var">+</button>
               <button class="link-btn" type="button" data-be="clear">Leegmaken</button>
-            </div>
+            </div>`}
           </div>
-          <div class="be-vars" id="be-vars"></div>
+          ${compact ? "" : `<div class="be-vars" id="be-vars"></div>`}
           <div class="be-script-list" id="be-script-list">
             <p class="be-drop-hint">Sleep hier je eerste blok heen — of klik op een blok in het palet.</p>
           </div>
         </section>
 
-        <section class="be-stage-area" aria-label="Podium">
+        ${compact ? "" : `<section class="be-stage-area" aria-label="Podium">
           <div class="be-stage-head">
             <p class="be-pane-title">Podium</p>
             <span class="be-status" id="be-status" role="status" aria-live="polite">Klaar</span>
@@ -160,9 +166,9 @@ export function mountBlockEditor(app, { project = null, t = (s) => s, toast = ()
           </div>
           <canvas class="be-stage" id="be-stage" width="${STAGE_W}" height="${STAGE_H}" aria-label="Scratch-podium"></canvas>
           <p class="be-stage-note">Download je werk daarna als <strong>.sb3</strong> en upload het op <a href="https://scratch.mit.edu/" target="_blank" rel="noopener">scratch.mit.edu</a> via <em>Bestand → Upload project</em>.</p>
-        </section>
+        </section>`}
       </div>
-      <input id="be-file" type="file" accept=".sb3,.zip,application/zip" hidden />
+      ${compact ? "" : `<input id="be-file" type="file" accept=".sb3,.zip,application/zip" hidden />`}
     </div>`;
 
   canvas = document.querySelector("#be-stage");
@@ -176,6 +182,7 @@ export function mountBlockEditor(app, { project = null, t = (s) => s, toast = ()
   const varsEl = document.querySelector("#be-vars");
 
   function save() {
+    if (Array.isArray(bugBlocks)) return;
     try {
       localStorage.setItem(storageKey(project), JSON.stringify(model));
       if (statusEl && !running) statusEl.textContent = "Opgeslagen in deze browser";
@@ -288,7 +295,7 @@ export function mountBlockEditor(app, { project = null, t = (s) => s, toast = ()
     if (!model.blocks.length) {
       scriptList.innerHTML = `<p class="be-drop-hint">Sleep hier je eerste blok heen — of klik op een blok in het palet.</p>`;
     }
-    varsEl.innerHTML = (model.vars || []).map((name) =>
+    if (varsEl) varsEl.innerHTML = (model.vars || []).map((name) =>
       `<span class="be-var-chip">${escapeHtml(name)}</span>`).join("") || `<span class="be-vars-empty">Nog geen variabelen</span>`;
   }
 
@@ -542,6 +549,7 @@ export function mountBlockEditor(app, { project = null, t = (s) => s, toast = ()
   }
 
   function renderVars(vars) {
+    if (!varsEl) return;
     varsEl.innerHTML = (model.vars || []).map((name) => {
       const value = vars?.[name] ?? 0;
       return `<span class="be-var-chip">${escapeHtml(name)} <strong>${escapeHtml(value)}</strong></span>`;
@@ -849,11 +857,22 @@ export function mountBlockEditor(app, { project = null, t = (s) => s, toast = ()
     mouseY = STAGE_H / 2 - (event.clientY - rect.top) * (STAGE_H / rect.height);
   });
   canvas?.addEventListener("pointerdown", () => { mouseDown = true; });
-  window.addEventListener("pointerup", () => { mouseDown = false; });
+  const onMouseUp = () => { mouseDown = false; };
+  window.addEventListener("pointerup", onMouseUp);
 
   renderPalette();
   renderWorkspace();
   renderVars({});
   draw();
-  return true;
+  return {
+    getBlocks: () => JSON.parse(JSON.stringify(model.blocks)),
+    setBlocks: (blocks) => {
+      model.blocks = JSON.parse(JSON.stringify(blocks || [])).filter((b) => BLOCKS[b?.type]);
+      renderWorkspace();
+    },
+    destroy: () => {
+      cleanupKeys();
+      window.removeEventListener("pointerup", onMouseUp);
+    }
+  };
 }

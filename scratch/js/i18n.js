@@ -185,6 +185,8 @@ const PAIRS = {
   "Python-ruimte": ["Python playground", "Espace Python"],
   "Code-kleuren konden niet worden getekend.": ["Code colours could not be rendered.", "Les couleurs du code n'ont pas pu être affichées."],
   "Uitvoer verschijnt hier.": ["Output appears here.", "La sortie apparaît ici."],
+  "Pas de blokken aan en voer ze uit. Er zit precies één fout in.": ["Edit the blocks and run them. There is exactly one bug.", "Modifiez les blocs et exécutez-les. Il y a exactement une erreur."],
+  "Reset": ["Reset", "Réinitialiser"],
   "(geen uitvoer)": ["(no output)", "(aucune sortie)"],
   "Typ eerst wat code.": ["Type some code first.", "Tapez d'abord du code."],
   "Voer eerst je code uit. Daarna kan ik de fout uitleggen.": ["Run your code first. Then I can explain the error.", "Exécutez d'abord votre code. Je pourrai ensuite expliquer l'erreur."],
