@@ -1,7 +1,7 @@
 /* EasyCodey service worker - installeerbare app en offline modus.
    Bij een grote wijziging: verhoog VERSION, dan wordt de oude cache opgeruimd. */
 
-const VERSION = "easycodey-v56";
+const VERSION = "easycodey-v57";
 const SHELL_CACHE = `${VERSION}-shell`;
 /* JavaScript draait ingebouwd in de browser: geen externe runtime nodig. */
 const RUNTIME_CACHE = "easycodey-runtime-v1";

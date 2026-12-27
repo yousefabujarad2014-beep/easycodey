@@ -2182,12 +2182,12 @@ function renderHome(params) {
           </label>
         </div>
         <div class="hero-quick-links" aria-label="${t("Snel starten")}">
-          <a class="hero-quick-link" href="#/leerpad"><span aria-hidden="true">??</span><span>${t("Leerpad")}</span></a>
-          <a class="hero-quick-link" href="#/voortgang"><span aria-hidden="true">??</span><span>${t("Voortgang")}</span></a>
-          <a class="hero-quick-link" href="#/mijn-ideeen"><span aria-hidden="true">??</span><span>${t("Mijn idee?n")}</span></a>
-          <a class="hero-quick-link" href="#/bugjacht"><span aria-hidden="true">??</span><span>${t("Bug-jacht")}</span></a>
-          <a class="hero-quick-link" href="#/vrienden"><span aria-hidden="true">??</span><span>${t("Vrienden")}</span></a>
-          <button class="hero-quick-link" type="button" data-action="open-donate"><span aria-hidden="true">??</span><span>${t("Doneren")}</span></button>
+          <a class="hero-quick-link" href="#/leerpad"><span aria-hidden="true">🗺️</span><span>${t("Leerpad")}</span></a>
+          <a class="hero-quick-link" href="#/voortgang"><span aria-hidden="true">📈</span><span>${t("Voortgang")}</span></a>
+          <a class="hero-quick-link" href="#/mijn-ideeen"><span aria-hidden="true">💡</span><span>${t("Mijn ideeën")}</span></a>
+          <a class="hero-quick-link" href="#/bugjacht"><span aria-hidden="true">🐞</span><span>${t("Bug-jacht")}</span></a>
+          <a class="hero-quick-link" href="#/vrienden"><span aria-hidden="true">👥</span><span>${t("Vrienden")}</span></a>
+          <button class="hero-quick-link" type="button" data-action="open-donate"><span aria-hidden="true">💛</span><span>${t("Doneren")}</span></button>
         </div>
         <p class="search-hint">Typ een titel, vaardigheid of onderwerp — kleine typfouten zijn geen probleem. Snel zoeken met <kbd>/</kbd> · kies met <kbd>↓</kbd> <kbd>↑</kbd> en open met <kbd>Enter</kbd>.</p>
         <p class="search-note" id="search-note" role="status" aria-live="polite" hidden></p>
@@ -2219,7 +2219,7 @@ function renderHome(params) {
 
     <section class="panel home-track-card" aria-label="${t("Kies je leerroute")}">
       <div>
-        <p class="eyebrow">?? ${t("Kies je route")}</p>
+        <p class="eyebrow">✨ ${t("Kies je route")}</p>
         <h2>${t("Python, JavaScript of Scratch?")}</h2>
         <p class="muted">${t("Kies de route die bij jou past. Je kan altijd wisselen.")}</p>
       </div>
@@ -2256,7 +2256,7 @@ function renderHome(params) {
 
     <section class="panel home-pro-card" aria-label="${t("Gratis en Pro")}">
       <div>
-        <p class="eyebrow">? ${t("Gratis & Pro")}</p>
+        <p class="eyebrow">💎 ${t("Gratis & Pro")}</p>
         <h2>${t("Gratis starten, upgraden wanneer jij wil")}</h2>
         <p class="muted">${t("Gratis: eerste 50 projecten + offline editor. Pro: alle 161 projecten, meer AI-hulp en Pro-certificaat.")}</p>
       </div>
@@ -3051,6 +3051,16 @@ function renderDetail(id) {
               </section>`
             : ""
         }
+
+        <section class="panel project-challenge">
+          <h2><span class="h2-num">${idea.tips?.length ? 5 : 4}</span> ${t("Uitdaging (zelf proberen)")}</h2>
+          <p class="muted">${t("Geen kant-en-klare oplossing: probeer dit zelf te bouwen.")}</p>
+          <ul class="tips">
+            <li>${t("Voeg iets extra's toe, zoals een score, teller of nieuw level.")}</li>
+            <li>${t("Verander de teksten, kleuren of regels en maak je eigen versie.")}</li>
+            <li>${t("Bedenk één nieuwe functie en test stap voor stap of die werkt.")}</li>
+          </ul>
+        </section>
       </div>
 
       <aside class="detail-side">
@@ -3984,8 +3994,8 @@ function printDiploma(button) {
 function renderMyIdeas() {
   const ideas = store.getCustomIdeas().sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
   app.innerHTML = `<div class="road-hero">
-    <p class="eyebrow">EasyCodey ? ${t("Mijn projecten")}</p>
-    <h1>${t("Mijn idee?n")}</h1>
+    <p class="eyebrow">EasyCodey · ${t("Mijn projecten")}</p>
+    <h1>${t("Mijn ideeën")}</h1>
     <p>${ideas.length ? (ideas.length + " " + t("eigen projecten. Ze staan lokaal op dit toestel bewaard.")) : t("Maak je eigen project met de AI-generator. Het wordt lokaal op dit toestel bewaard.")}</p>
     <div class="hero-actions">
       <button class="btn" type="button" data-action="open-generator">✦ AI-idee maken</button>
@@ -4406,10 +4416,10 @@ function renderPro(params = new URLSearchParams()) {
         )}</p>
       </div>
       <div class="pro-pay-switch" role="group" aria-label="${t("Betaalmethode")}">
-        <button type="button" class="pay-method${method === "paypal" ? " is-active" : ""}" data-action="pro-pay-method" data-method="paypal" aria-pressed="${method === "paypal"}">??? PayPal</button>
+        <button type="button" class="pay-method${method === "paypal" ? " is-active" : ""}" data-action="pro-pay-method" data-method="paypal" aria-pressed="${method === "paypal"}">💙 PayPal</button>
         <button type="button" class="pay-method${method === "googlepay" ? " is-active" : ""}" data-action="pro-pay-method" data-method="googlepay" aria-pressed="${method === "googlepay"}">G Pay</button>
-        <button type="button" class="pay-method${method === "applepay" ? " is-active" : ""}" data-action="pro-pay-method" data-method="applepay" aria-pressed="${method === "applepay"}">? Apple Pay</button>
-        <button type="button" class="pay-method${method === "bank" ? " is-active" : ""}" data-action="pro-pay-method" data-method="bank" aria-pressed="${method === "bank"}">?? ${t("Bankapp / QR")}</button>
+        <button type="button" class="pay-method${method === "applepay" ? " is-active" : ""}" data-action="pro-pay-method" data-method="applepay" aria-pressed="${method === "applepay"}">🍎 Apple Pay</button>
+        <button type="button" class="pay-method${method === "bank" ? " is-active" : ""}" data-action="pro-pay-method" data-method="bank" aria-pressed="${method === "bank"}">🏦 ${t("Bankapp / QR")}</button>
       </div>
       <div class="pro-pay-method-body">
         ${usesPaypal
@@ -4988,7 +4998,7 @@ async function runBugHunt(id) {
     store.markBugSolved(bug.id);
     resultEl.className = "bug-result is-ok";
     resultEl.innerHTML = `<strong>✅ ${t("Gevonden! De uitvoer klopt.")}</strong>
-      <p>${t("Bekijk de oplossing hiernaast en onthoud de fout voor de volgende keer.")}</p>
+      <p>${t("Bekijk de oplossing hieronder en onthoud de fout voor de volgende keer.")}</p>
       <a class="btn ghost tiny" href="#/bugjacht">${t("Volgende bug")} →</a>`;
     celebrate();
     toast(t("Bug opgelost! 🎉"));

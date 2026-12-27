@@ -1623,7 +1623,7 @@ export const UI_PAIRS = {
   "Onbekende fout": ["Unknown error", "Erreur inconnue"],
   "(geen uitvoer)": ["(no output)", "(pas de sortie)"],
   "Gevonden! De uitvoer klopt.": ["Found! The output is correct.", "Trouvé! La sortie est correcte."],
-  "Bekijk de oplossing hiernaast en onthoud de fout voor de volgende keer.": ["Check out the solution below and remember the error for next time.", "Découvrez la solution ci-dessous et souvenez-vous de l'erreur pour la prochaine fois."],
+  "Bekijk de oplossing hieronder en onthoud de fout voor de volgende keer.": ["Check out the solution below and remember the error for next time.", "Découvrez la solution ci-dessous et souvenez-vous de l'erreur pour la prochaine fois."],
   "Volgende bug": ["Next bug", "Bogue suivant"],
   "Bug opgelost! 🎉": ["Bug fixed! 🎉", "Bug corrigé ! 🎉"],
   "Nog niet goed.": ["Not good yet.", "Pas encore bon."],
