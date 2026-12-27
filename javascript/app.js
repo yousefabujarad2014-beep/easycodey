@@ -4906,27 +4906,27 @@ function renderBugHunt(params = new URLSearchParams()) {
 function renderBugHuntDetail(bug) {
   const solved = store.getSolvedBugs().includes(bug.id);
   app.innerHTML = `<div class="bug-page bug-detail">
-    <a class="back-link" href="#/bugjacht">? ${t("Alle bugs")}</a>
+    <a class="back-link" href="#/bugjacht">← ${t("Alle bugs")}</a>
     <div class="bug-detail-head">
       <span class="bug-emoji" aria-hidden="true">${e(bug.emoji)}</span>
       <div>
-        <p class="eyebrow">${t("Bug-jacht")} ? ${e(ct(bug.level))}</p>
+        <p class="eyebrow">${t("Bug-jacht")} · ${e(ct(bug.level))}</p>
         <h1>${e(t(bug.title))}</h1>
         <p>${e(t(bug.intro))}</p>
-        ${solved ? `<span class="bug-solved-badge">? ${t("Deze bug heb je al opgelost")}</span>` : ""}
+        ${solved ? `<span class="bug-solved-badge">✓ ${t("Deze bug heb je al opgelost")}</span>` : ""}
       </div>
     </div>
 
     <div class="bug-workbench">
       <section class="bug-pane">
         <h2>${t("De code")}</h2>
-        <p class="muted">${t("Pas de code aan en voer hem uit. Er zit precies ??n fout in.")}</p>
+        <p class="muted">${t("Pas de code aan en voer hem uit. Er zit precies één fout in.")}</p>
         <textarea class="bug-code bug-editor" id="bughunt-code" spellcheck="false" aria-label="${e(t("Bug-code bewerken"))}">${e(bug.broken)}</textarea>
         <div class="bug-actions">
-          <button class="btn brand" type="button" data-action="bughunt-run" data-bug-id="${e(bug.id)}">? ${t("Voer uit")}</button>
-          <button class="btn ghost" type="button" data-action="bughunt-reset" data-bug-id="${e(bug.id)}">? ${t("Reset")}</button>
-          <button class="btn ghost" type="button" data-action="bughunt-hint">?? ${t("Hint")}</button>
-          <button class="btn ghost" type="button" data-action="bughunt-solution" data-bug-id="${e(bug.id)}">?? ${t("Toon oplossing")}</button>
+          <button class="btn brand" type="button" data-action="bughunt-run" data-bug-id="${e(bug.id)}">🚀 ${t("Voer uit")}</button>
+          <button class="btn ghost" type="button" data-action="bughunt-reset" data-bug-id="${e(bug.id)}">↻ ${t("Reset")}</button>
+          <button class="btn ghost" type="button" data-action="bughunt-hint">💡 ${t("Hint")}</button>
+          <button class="btn ghost" type="button" data-action="bughunt-solution" data-bug-id="${e(bug.id)}">🔧 ${t("Toon oplossing")}</button>
         </div>
         <div class="bug-hint" id="bughunt-hint" hidden>
           <strong>${t("Hint")}</strong>
@@ -4947,7 +4947,7 @@ function renderBugHuntDetail(bug) {
       </section>
     </div>
   </div>`;
-  document.title = `${t(bug.title)} - EasyCodey`;
+  document.title = `${t(bug.title)} — EasyCodey`;
 }
 
 async function runBugHunt(id) {
@@ -4970,8 +4970,9 @@ async function runBugHunt(id) {
     outputEl.textContent = output;
   };
 
+  const code = document.querySelector("#bughunt-code")?.value ?? bug.broken;
   try {
-    await executeJavaScript(bug.broken, append);
+    await executeJavaScript(code, append);
   } catch (error) {
     failed = true;
     const message = String(error?.message || error || t("Onbekende fout"));
@@ -7496,13 +7497,32 @@ document.addEventListener("click", async (event) => {
       }
     }
     if (action === "bughunt-run") runBugHunt(actionEl.dataset.bugId || "");
+    if (action === "bughunt-reset") {
+      const bug = findBug(actionEl.dataset.bugId || "");
+      const editor = document.querySelector("#bughunt-code");
+      if (bug && editor) editor.value = bug.broken;
+      const output = document.querySelector("#bughunt-output");
+      if (output) {
+        output.textContent = t("Uitvoer verschijnt hier.");
+        output.classList.remove("is-error");
+      }
+      const result = document.querySelector("#bughunt-result");
+      if (result) result.hidden = true;
+      const hint = document.querySelector("#bughunt-hint");
+      if (hint) hint.hidden = true;
+      const solution = document.querySelector("#bughunt-solution");
+      if (solution) solution.hidden = true;
+    }
     if (action === "bughunt-hint") {
       const hint = document.querySelector("#bughunt-hint");
       if (hint) hint.hidden = false;
     }
     if (action === "bughunt-solution") {
+      const bug = findBug(actionEl.dataset.bugId || "");
       const solution = document.querySelector("#bughunt-solution");
       if (solution) solution.hidden = false;
+      const editor = document.querySelector("#bughunt-code");
+      if (bug && editor) editor.value = bug.fix;
     }
     if (action === "friend-copy-code") {
       const code = actionEl.dataset.code || friends.getMyCode();
